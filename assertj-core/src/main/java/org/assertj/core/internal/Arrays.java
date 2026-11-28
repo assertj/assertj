@@ -17,6 +17,7 @@ package org.assertj.core.internal;
 
 import static java.lang.reflect.Array.getLength;
 import static java.util.Objects.requireNonNull;
+import static java.util.stream.Collectors.toList;
 import static org.assertj.core.error.ActualIsNotEmpty.actualIsNotEmpty;
 import static org.assertj.core.error.ConditionAndGroupGenericParameterTypeShouldBeTheSame.shouldBeSameGenericBetweenIterableAndCondition;
 import static org.assertj.core.error.ElementsShouldBe.elementsShouldBe;
@@ -51,12 +52,17 @@ import static org.assertj.core.error.ShouldContainSubsequence.actualDoesNotHaveE
 import static org.assertj.core.error.ShouldContainSubsequence.shouldContainSubsequence;
 import static org.assertj.core.error.ShouldContainsOnlyOnce.shouldContainsOnlyOnce;
 import static org.assertj.core.error.ShouldEndWith.shouldEndWith;
+import static org.assertj.core.error.ShouldHaveAtLeastOneElementOfType.shouldHaveAtLeastOneElementOfType;
+import static org.assertj.core.error.ShouldHaveExactlyTypes.elementsTypesDifferAtIndex;
+import static org.assertj.core.error.ShouldHaveExactlyTypes.shouldHaveTypes;
+import static org.assertj.core.error.ShouldHaveOnlyElementsOfType.shouldHaveOnlyElementsOfType;
 import static org.assertj.core.error.ShouldNotBeEmpty.shouldNotBeEmpty;
 import static org.assertj.core.error.ShouldNotContain.shouldNotContain;
 import static org.assertj.core.error.ShouldNotContainAtIndex.shouldNotContainAtIndex;
 import static org.assertj.core.error.ShouldNotContainNull.shouldNotContainNull;
 import static org.assertj.core.error.ShouldNotContainSequence.shouldNotContainSequence;
 import static org.assertj.core.error.ShouldNotContainSubsequence.shouldNotContainSubsequence;
+import static org.assertj.core.error.ShouldNotHaveAnyElementsOfTypes.shouldNotHaveAnyElementsOfTypes;
 import static org.assertj.core.error.ShouldNotHaveDuplicates.shouldNotHaveDuplicates;
 import static org.assertj.core.error.ShouldOnlyHaveElementsOfTypes.shouldOnlyHaveElementsOfTypes;
 import static org.assertj.core.error.ShouldStartWith.shouldStartWith;
@@ -80,6 +86,7 @@ import static org.assertj.core.util.Arrays.isArrayEmpty;
 import static org.assertj.core.util.Arrays.prepend;
 import static org.assertj.core.util.Arrays.sizeOf;
 import static org.assertj.core.util.IterableUtil.isNullOrEmpty;
+import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Lists.newArrayList;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
@@ -87,10 +94,13 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.stream.Stream;
 
 import org.assertj.core.api.AssertionInfo;
 import org.assertj.core.api.Condition;
@@ -468,8 +478,8 @@ public class Arrays {
     }
   }
 
-  public void assertHasOnlyElementsOfTypes(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual,
-                                           Class<?>[] expectedTypes) {
+  public static void assertHasOnlyElementsOfTypes(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual,
+                                                  Class<?>[] expectedTypes) {
     checkIsNotNull(expectedTypes);
     assertNotNull(info, actual);
 
@@ -960,6 +970,66 @@ public class Arrays {
                                                        Object actual,
                                                        Object values) {
     if (isArrayEmpty(values)) throw assertionErrorCreator.assertionError(info, actualIsNotEmpty(actual));
+  }
+
+  public <T> void assertDoesNotContainAnyElementsOf(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                    Object[] actual, Iterable<? extends T> iterable) {
+    CommonValidations.checkIsNotNullAndNotEmpty(iterable);
+    List<T> values = newArrayList(iterable);
+    assertDoesNotContain(info, assertionErrorCreator, actual, values.toArray());
+  }
+
+  public static void assertHasAtLeastOneElementOfType(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                      Object[] actual, Class<?> type) {
+    Objects.instance().assertNotNull(info, actual);
+    for (Object element : actual) {
+      if (type.isInstance(element)) return;
+    }
+    throw assertionErrorCreator.assertionError(info, shouldHaveAtLeastOneElementOfType(actual, type));
+  }
+
+  public static void assertHasOnlyElementsOfType(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                 Object[] actual, Class<?> type) {
+    Objects.instance().assertNotNull(info, actual);
+    for (Object element : actual) {
+      if (!type.isInstance(element)) {
+        throw assertionErrorCreator.assertionError(info, shouldHaveOnlyElementsOfType(actual, type,
+                                                                                      element == null ? null
+                                                                                          : element.getClass()));
+      }
+    }
+  }
+
+  public static void assertHasExactlyElementsOfTypes(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                     Object[] actual, Class<?>... expectedTypes) {
+    Objects.instance().assertNotNull(info, actual);
+    List<Class<?>> actualTypeList = Stream.of(actual).map(Object::getClass).collect(toList());
+    IterableDiff<Class<?>> typesDiff = diff(actualTypeList, list(expectedTypes));
+    if (typesDiff.differencesFound()) {
+      throw assertionErrorCreator.assertionError(info, shouldHaveTypes(actual, list(expectedTypes), typesDiff.missing,
+                                                                       typesDiff.unexpected));
+    }
+    // actual elements have the expected types but are they in the correct order?
+    for (int i = 0; i < actual.length; i++) {
+      if (!java.util.Objects.equals(actual[i].getClass(), expectedTypes[i])) {
+        throw assertionErrorCreator.assertionError(info, elementsTypesDifferAtIndex(actual[i], expectedTypes[i], i));
+      }
+    }
+  }
+
+  public static void assertDoesNotHaveAnyElementsOfTypes(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                         Object[] actual, Class<?>... unexpectedTypes) {
+    Objects.instance().assertNotNull(info, actual);
+    Map<Class<?>, List<Object>> nonMatchingElementsByType = new LinkedHashMap<>();
+    for (Object element : actual) {
+      for (Class<?> type : unexpectedTypes) {
+        if (type.isInstance(element)) nonMatchingElementsByType.computeIfAbsent(type, key -> new ArrayList<>()).add(element);
+      }
+    }
+    if (!nonMatchingElementsByType.isEmpty()) {
+      throw assertionErrorCreator.assertionError(info, shouldNotHaveAnyElementsOfTypes(actual, unexpectedTypes,
+                                                                                       nonMatchingElementsByType));
+    }
   }
 
 }

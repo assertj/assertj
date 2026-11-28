@@ -131,6 +131,7 @@ import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguratio
 import org.assertj.core.condition.Not;
 import org.assertj.core.configuration.Configuration;
 import org.assertj.core.description.Description;
+import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.groups.FieldsOrPropertiesExtractor;
 import org.assertj.core.groups.Tuple;
 import org.assertj.core.internal.CommonErrors;
@@ -138,7 +139,6 @@ import org.assertj.core.internal.ConfigurableRecursiveFieldByFieldComparator;
 import org.assertj.core.internal.ExtendedByTypesComparator;
 import org.assertj.core.internal.GroupElementsAssertions;
 import org.assertj.core.internal.IndexedDiff;
-import org.assertj.core.internal.ObjectArrays;
 import org.assertj.core.internal.Objects;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.presentation.PredicateDescription;
@@ -747,7 +747,10 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   public SELF hasAtLeastOneElementOfType(Class<?> expectedType) {
     // reuse code from object arrays as the logic is the same
     // (ok since this assertion doesn't rely on a comparison strategy)
-    return executeAssertion(() -> ObjectArrays.instance().assertHasAtLeastOneElementOfType(info, toArray(actual), expectedType));
+    return executeAssertion(() -> org.assertj.core.internal.Arrays.assertHasAtLeastOneElementOfType(info,
+                                                                                                    AssertionErrorCreator.instance(),
+                                                                                                    toArray(actual),
+                                                                                                    expectedType));
   }
 
   /**
@@ -776,7 +779,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   public SELF hasOnlyElementsOfType(Class<?> expectedType) {
     // reuse code from object arrays as the logic is the same
     // (ok since this assertion doesn't rely on a comparison strategy)
-    return executeAssertion(() -> ObjectArrays.instance().assertHasOnlyElementsOfType(info, toArray(actual), expectedType));
+    return executeAssertion(() -> org.assertj.core.internal.Arrays.assertHasOnlyElementsOfType(info,
+                                                                                               AssertionErrorCreator.instance(),
+                                                                                               toArray(actual), expectedType));
   }
 
   /**
@@ -802,8 +807,10 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    */
   @Override
   public SELF doesNotHaveAnyElementsOfTypes(Class<?>... unexpectedTypes) {
-    return executeAssertion(() -> ObjectArrays.instance().assertDoesNotHaveAnyElementsOfTypes(info, toArray(actual),
-                                                                                              unexpectedTypes));
+    return executeAssertion(() -> org.assertj.core.internal.Arrays.assertDoesNotHaveAnyElementsOfTypes(info,
+                                                                                                       AssertionErrorCreator.instance(),
+                                                                                                       toArray(actual),
+                                                                                                       unexpectedTypes));
   }
 
   /**
@@ -811,7 +818,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    */
   @Override
   public SELF hasOnlyElementsOfTypes(Class<?>... types) {
-    return executeAssertion(() -> ObjectArrays.instance().assertHasOnlyElementsOfTypes(info, toArray(actual), types));
+    return executeAssertion(() -> org.assertj.core.internal.Arrays.assertHasOnlyElementsOfTypes(info,
+                                                                                                AssertionErrorCreator.instance(),
+                                                                                                toArray(actual), types));
   }
 
   /**
@@ -819,7 +828,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    */
   @Override
   public SELF hasExactlyElementsOfTypes(Class<?>... types) {
-    return executeAssertion(() -> ObjectArrays.instance().assertHasExactlyElementsOfTypes(info, toArray(actual), types));
+    return executeAssertion(() -> org.assertj.core.internal.Arrays.assertHasExactlyElementsOfTypes(info,
+                                                                                                   AssertionErrorCreator.instance(),
+                                                                                                   toArray(actual), types));
   }
 
   @Override

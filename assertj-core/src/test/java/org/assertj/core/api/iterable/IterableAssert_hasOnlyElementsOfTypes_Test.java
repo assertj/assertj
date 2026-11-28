@@ -20,11 +20,10 @@ import static org.assertj.core.util.Lists.newArrayList;
 
 import java.util.List;
 
-import org.assertj.core.internal.ObjectArrays;
 import org.junit.jupiter.api.Test;
 
 /**
- * Only make one test since assertion is delegated to {@link ObjectArrays} which has its own tests.
+ * Only make one test since assertion is delegated to the same internal logic as ObjectArrayAssert, which has its own tests.
  */
 class IterableAssert_hasOnlyElementsOfTypes_Test {
 
