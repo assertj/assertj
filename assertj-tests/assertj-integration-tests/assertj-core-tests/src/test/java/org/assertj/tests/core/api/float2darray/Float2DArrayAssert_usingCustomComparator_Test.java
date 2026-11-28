@@ -13,27 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.internal.float2darrays;
+package org.assertj.tests.core.api.float2darray;
 
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.alwaysEqual;
 
-import org.assertj.core.api.AssertionInfo;
-import org.assertj.core.internal.Float2DArrays;
-import org.assertj.core.internal.Float2DArraysBaseTest;
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for <code>{@link Float2DArrays#assertNotEmpty(AssertionInfo, float[][])}</code>.
- *
- * @author Maciej Wajcht
- */
-class Float2DArrays_assertNotEmpty_Test extends Float2DArraysBaseTest {
+class Float2DArrayAssert_usingCustomComparator_Test {
 
   @Test
-  void should_delegate_to_Arrays2D() {
-    // WHEN
-    float2dArrays.assertNotEmpty(info, actual);
-    // THEN
-    verify(arrays2d).assertNotEmpty(info, assertionErrorCreator, actual);
+  void should_honor_comparator() {
+    assertThat(new float[][] {}).usingComparator(alwaysEqual())
+                                .isEqualTo(new float[][] { { 1.0f, 2.0f }, { 3.0f, 4.0f } });
   }
+
 }
