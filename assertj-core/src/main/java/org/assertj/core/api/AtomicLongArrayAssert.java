@@ -23,7 +23,8 @@ import java.util.concurrent.atomic.AtomicLongArray;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.data.Index;
-import org.assertj.core.internal.LongArrays;
+import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.internal.Arrays;
 
 /**
  * Assertions for {@link AtomicLongArray} values.
@@ -31,9 +32,8 @@ import org.assertj.core.internal.LongArrays;
 public class AtomicLongArrayAssert
     extends AbstractEnumerableAssert<AtomicLongArrayAssert, AtomicLongArray, Long> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  /** Internal assertions for long arrays. */
-  protected LongArrays arrays = LongArrays.instance();
+  private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
+  private Arrays arrays = Arrays.instance();
 
   private long[] array;
 
@@ -85,7 +85,7 @@ public class AtomicLongArrayAssert
    */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays.assertEmpty(info, array));
+    executeAssertion(() -> arrays.assertEmpty(info, assertionErrorCreator, array));
   }
 
   /**
@@ -104,7 +104,7 @@ public class AtomicLongArrayAssert
    */
   @Override
   public AtomicLongArrayAssert isNotEmpty() {
-    return executeAssertion(() -> arrays.assertNotEmpty(info, array));
+    return executeAssertion(() -> arrays.assertNotEmpty(info, assertionErrorCreator, array));
   }
 
   /**
@@ -125,7 +125,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert hasArray(long[] expected) {
-    return executeAssertion(() -> arrays.assertContainsExactly(info, array, expected));
+    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, array, expected));
   }
 
   /**
@@ -310,7 +310,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert contains(long... values) {
-    return executeAssertion(() -> arrays.assertContains(info, array, values));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, array, values));
   }
 
   /**
@@ -338,7 +338,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert containsOnly(long... values) {
-    return executeAssertion(() -> arrays.assertContainsOnly(info, array, values));
+    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, array, values));
   }
 
   /**
@@ -364,7 +364,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert containsOnlyOnce(long... values) {
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, array, values));
+    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, array, values));
   }
 
   /**
@@ -388,7 +388,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert containsSequence(long... sequence) {
-    return executeAssertion(() -> arrays.assertContainsSequence(info, array, sequence));
+    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, array, sequence));
   }
 
   /**
@@ -412,7 +412,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert containsSubsequence(long... subsequence) {
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, array, subsequence));
+    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, array, subsequence));
   }
 
   /**
@@ -440,7 +440,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert contains(long value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, array, value, index));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, array, value, index));
   }
 
   /**
@@ -464,7 +464,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert doesNotContain(long... values) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, array, values));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, array, values));
   }
 
   /**
@@ -490,7 +490,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert doesNotContain(long value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, array, value, index));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, array, value, index));
   }
 
   /**
@@ -511,7 +511,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert doesNotHaveDuplicates() {
-    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, array));
+    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, assertionErrorCreator, array));
   }
 
   /**
@@ -537,7 +537,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert startsWith(long... sequence) {
-    return executeAssertion(() -> arrays.assertStartsWith(info, array, sequence));
+    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, array, sequence));
   }
 
   /**
@@ -563,7 +563,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert endsWith(long... sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, array, sequence));
+    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, array, sequence));
   }
 
   /**
@@ -578,7 +578,7 @@ public class AtomicLongArrayAssert
    * @throws AssertionError if the actual AtomicLongArray is {@code null}.
    */
   public AtomicLongArrayAssert isSorted() {
-    return executeAssertion(() -> arrays.assertIsSorted(info, array));
+    return executeAssertion(() -> arrays.assertIsSorted(info, assertionErrorCreator, array));
   }
 
   /**
@@ -595,7 +595,7 @@ public class AtomicLongArrayAssert
    * @throws NullPointerException if the given comparator is {@code null}.
    */
   public AtomicLongArrayAssert isSortedAccordingTo(Comparator<? super Long> comparator) {
-    return executeAssertion(() -> arrays.assertIsSortedAccordingToComparator(info, array, comparator));
+    return executeAssertion(() -> Arrays.assertIsSortedAccordingToComparator(info, assertionErrorCreator, array, comparator));
   }
 
   /**
@@ -618,14 +618,14 @@ public class AtomicLongArrayAssert
   @Override
   @CheckReturnValue
   public AtomicLongArrayAssert usingElementComparator(Comparator<? super Long> customComparator) {
-    this.arrays = new LongArrays(new ComparatorBasedComparisonStrategy(customComparator));
+    this.arrays = new Arrays(new ComparatorBasedComparisonStrategy(customComparator));
     return myself;
   }
 
   /** {@inheritDoc} */
   @Override
   public AtomicLongArrayAssert usingDefaultElementComparator() {
-    this.arrays = LongArrays.instance();
+    this.arrays = Arrays.instance();
     return myself;
   }
 
@@ -650,7 +650,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert containsExactly(long... values) {
-    return executeAssertion(() -> arrays.assertContainsExactly(info, array, values));
+    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, array, values));
   }
 
   /**
@@ -675,7 +675,7 @@ public class AtomicLongArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicLongArrayAssert containsExactlyInAnyOrder(long... values) {
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, array, values));
+    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, array, values));
   }
 
   /**
@@ -704,7 +704,7 @@ public class AtomicLongArrayAssert
    * @since 2.9.0 / 3.9.0
    */
   public AtomicLongArrayAssert containsAnyOf(long... values) {
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, array, values));
+    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, array, values));
   }
 
 }

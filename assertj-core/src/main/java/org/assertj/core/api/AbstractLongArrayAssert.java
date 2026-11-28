@@ -15,13 +15,13 @@
  */
 package org.assertj.core.api;
 
-import java.util.Arrays;
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.data.Index;
-import org.assertj.core.internal.LongArrays;
+import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.internal.Arrays;
 
 /**
  * Base class for assertions on {@code long} arrays.
@@ -31,9 +31,8 @@ import org.assertj.core.internal.LongArrays;
 public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAssert<SELF>>
     extends AbstractArrayAssert<SELF, long[], Long> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  /** Internal assertions for {@code long} arrays. */
-  protected LongArrays arrays = LongArrays.instance();
+  private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
+  private Arrays arrays = Arrays.instance();
 
   /**
    * Creates a new {@code long} array assertion.
@@ -48,19 +47,19 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
   /** {@inheritDoc} */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> arrays.assertNullOrEmpty(info, actual));
+    executeAssertion(() -> arrays.assertNullOrEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays.assertEmpty(info, actual));
+    executeAssertion(() -> arrays.assertEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotEmpty() {
-    return executeAssertion(() -> arrays.assertNotEmpty(info, actual));
+    return executeAssertion(() -> arrays.assertNotEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
@@ -201,7 +200,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    * @throws AssertionError if the actual array does not contain the given values.
    */
   public SELF contains(long... values) {
-    return executeAssertion(() -> arrays.assertContains(info, actual, values));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -227,7 +226,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    */
   public SELF contains(Long[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContains(info, actual, toPrimitiveLongArray(values)));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, toPrimitiveLongArray(values)));
   }
 
   /**
@@ -252,7 +251,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    *           or none of the given values, or the actual array contains more values than the given ones.
    */
   public SELF containsOnly(long... values) {
-    return executeAssertion(() -> arrays.assertContainsOnly(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -279,7 +278,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    */
   public SELF containsOnly(Long[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnly(info, actual, toPrimitiveLongArray(values)));
+    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual, toPrimitiveLongArray(values)));
   }
 
   /**
@@ -303,7 +302,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    *           or none of the given values, or the actual group contains more than once these values.
    */
   public SELF containsOnlyOnce(long... values) {
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -329,7 +328,8 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    */
   public SELF containsOnlyOnce(Long[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, actual, toPrimitiveLongArray(values)));
+    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual,
+                                                                toPrimitiveLongArray(values)));
   }
 
   /**
@@ -351,7 +351,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    * @throws AssertionError if the actual array does not contain the given sequence.
    */
   public SELF containsSequence(long... sequence) {
-    return executeAssertion(() -> arrays.assertContainsSequence(info, actual, sequence));
+    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual, sequence));
   }
 
   /**
@@ -375,7 +375,8 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    */
   public SELF containsSequence(Long[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertContainsSequence(info, actual, toPrimitiveLongArray(sequence)));
+    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual,
+                                                                toPrimitiveLongArray(sequence)));
   }
 
   /**
@@ -397,7 +398,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    * @throws AssertionError if the actual array does not contain the given subsequence.
    */
   public SELF containsSubsequence(long... subsequence) {
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, actual, subsequence));
+    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual, subsequence));
   }
 
   /**
@@ -421,7 +422,8 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    */
   public SELF containsSubsequence(Long[] subsequence) {
     requireNonNullParameter(subsequence, "subsequence");
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, actual, toPrimitiveLongArray(subsequence)));
+    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual,
+                                                                   toPrimitiveLongArray(subsequence)));
   }
 
   /**
@@ -446,7 +448,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    * @throws AssertionError if the actual array does not contain the given value at the given index.
    */
   public SELF contains(long value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, actual, value, index));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, value, index));
   }
 
   /**
@@ -467,7 +469,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    * @throws AssertionError if the actual array contains any of the given values.
    */
   public SELF doesNotContain(long... values) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, values));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -490,7 +492,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    */
   public SELF doesNotContain(Long[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, toPrimitiveLongArray(values)));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, toPrimitiveLongArray(values)));
   }
 
   /**
@@ -513,7 +515,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    * @throws AssertionError if the actual array contains the given value at the given index.
    */
   public SELF doesNotContain(long value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, value, index));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, value, index));
   }
 
   /**
@@ -531,7 +533,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    * @throws AssertionError if the actual array contains duplicates.
    */
   public SELF doesNotHaveDuplicates() {
-    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, actual));
+    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -554,7 +556,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    * @throws AssertionError if the actual array does not start with the given sequence.
    */
   public SELF startsWith(long... sequence) {
-    return executeAssertion(() -> arrays.assertStartsWith(info, actual, sequence));
+    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual, sequence));
   }
 
   /**
@@ -579,7 +581,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    */
   public SELF startsWith(Long[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertStartsWith(info, actual, toPrimitiveLongArray(sequence)));
+    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual, toPrimitiveLongArray(sequence)));
   }
 
   /**
@@ -601,7 +603,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    * @throws AssertionError if the actual array does not end with the given sequence.
    */
   public SELF endsWith(long... sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, actual, sequence));
+    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual, sequence));
   }
 
   /**
@@ -625,26 +627,26 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    */
   public SELF endsWith(Long[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertEndsWith(info, actual, toPrimitiveLongArray(sequence)));
+    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual, toPrimitiveLongArray(sequence)));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isSorted() {
-    return executeAssertion(() -> arrays.assertIsSorted(info, actual));
+    return executeAssertion(() -> arrays.assertIsSorted(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isSortedAccordingTo(Comparator<? super Long> comparator) {
-    return executeAssertion(() -> arrays.assertIsSortedAccordingToComparator(info, actual, comparator));
+    return executeAssertion(() -> Arrays.assertIsSortedAccordingToComparator(info, assertionErrorCreator, actual, comparator));
   }
 
   /** {@inheritDoc} */
   @Override
   @CheckReturnValue
   public SELF usingElementComparator(Comparator<? super Long> customComparator) {
-    this.arrays = new LongArrays(new ComparatorBasedComparisonStrategy(customComparator));
+    this.arrays = new Arrays(new ComparatorBasedComparisonStrategy(customComparator));
     return myself;
   }
 
@@ -652,7 +654,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
   @Override
   @CheckReturnValue
   public SELF usingDefaultElementComparator() {
-    this.arrays = LongArrays.instance();
+    this.arrays = Arrays.instance();
     return myself;
   }
 
@@ -678,7 +680,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    *           or values are the same but the order is not.
    */
   public SELF containsExactly(long... values) {
-    return executeAssertion(() -> arrays.assertContainsExactly(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -705,7 +707,8 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    */
   public SELF containsExactly(Long[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactly(info, actual, toPrimitiveLongArray(values)));
+    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, actual,
+                                                               toPrimitiveLongArray(values)));
   }
 
   /**
@@ -731,7 +734,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsExactlyInAnyOrder(long... values) {
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -758,7 +761,8 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    */
   public SELF containsExactlyInAnyOrder(Long[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, actual, toPrimitiveLongArray(values)));
+    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual,
+                                                                         toPrimitiveLongArray(values)));
   }
 
   /**
@@ -787,7 +791,7 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    * @since 2.9.0 / 3.9.0
    */
   public SELF containsAnyOf(long... values) {
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -817,11 +821,11 @@ public abstract class AbstractLongArrayAssert<SELF extends AbstractLongArrayAsse
    */
   public SELF containsAnyOf(Long[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, actual, toPrimitiveLongArray(values)));
+    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual, toPrimitiveLongArray(values)));
   }
 
   private static long[] toPrimitiveLongArray(Long[] values) {
-    return Arrays.stream(values).mapToLong(Long::longValue).toArray();
+    return java.util.Arrays.stream(values).mapToLong(Long::longValue).toArray();
   }
 
 }
