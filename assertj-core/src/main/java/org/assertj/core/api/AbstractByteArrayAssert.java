@@ -26,7 +26,8 @@ import java.util.Comparator;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.data.Index;
-import org.assertj.core.internal.ByteArrays;
+import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.internal.Arrays;
 
 /**
  * Base class for assertions on {@code byte} arrays.
@@ -36,9 +37,8 @@ import org.assertj.core.internal.ByteArrays;
 public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAssert<SELF>>
     extends AbstractArrayAssert<SELF, byte[], Byte> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  /** Internal assertions for {@code byte} arrays. */
-  protected ByteArrays arrays = ByteArrays.instance();
+  private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
+  private Arrays arrays = Arrays.instance();
 
   /**
    * Creates a new {@code byte} array assertion.
@@ -55,7 +55,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> arrays.assertNullOrEmpty(info, actual));
+    executeAssertion(() -> arrays.assertNullOrEmpty(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -63,7 +63,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays.assertEmpty(info, actual));
+    executeAssertion(() -> arrays.assertEmpty(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -71,7 +71,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   @Override
   public SELF isNotEmpty() {
-    return executeAssertion(() -> arrays.assertNotEmpty(info, actual));
+    return executeAssertion(() -> arrays.assertNotEmpty(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -229,7 +229,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @throws AssertionError       if the actual array does not contain the given values.
    */
   public SELF contains(byte... values) {
-    return executeAssertion(() -> arrays.assertContains(info, actual, values));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -255,7 +255,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   public SELF contains(Byte[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContains(info, actual, toPrimitiveByteArray(values)));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, toPrimitiveByteArray(values)));
   }
 
   /**
@@ -280,7 +280,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF contains(int... values) {
-    return executeAssertion(() -> arrays.assertContains(info, actual, values));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, toByteArray(values)));
   }
 
   /**
@@ -306,7 +306,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    *                              given ones.
    */
   public SELF containsOnly(byte... values) {
-    return executeAssertion(() -> arrays.assertContainsOnly(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -334,7 +334,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   public SELF containsOnly(Byte[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnly(info, actual, toPrimitiveByteArray(values)));
+    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual, toPrimitiveByteArray(values)));
   }
 
   /**
@@ -361,7 +361,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsOnly(int... values) {
-    return executeAssertion(() -> arrays.assertContainsOnly(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual, toByteArray(values)));
   }
 
   /**
@@ -386,7 +386,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    *                              values.
    */
   public SELF containsOnlyOnce(byte... values) {
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -413,7 +413,8 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   public SELF containsOnlyOnce(Byte[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, actual, toPrimitiveByteArray(values)));
+    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual,
+                                                                toPrimitiveByteArray(values)));
   }
 
   /**
@@ -439,7 +440,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsOnlyOnce(int... values) {
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual, toByteArray(values)));
   }
 
   /**
@@ -463,7 +464,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @throws AssertionError if the actual array does not contain the given sequence.
    */
   public SELF containsSequence(byte... sequence) {
-    return executeAssertion(() -> arrays.assertContainsSequence(info, actual, sequence));
+    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual, sequence));
   }
 
   /**
@@ -489,7 +490,8 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   public SELF containsSequence(Byte[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertContainsSequence(info, actual, toPrimitiveByteArray(sequence)));
+    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual,
+                                                                toPrimitiveByteArray(sequence)));
   }
 
   /**
@@ -514,7 +516,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsSequence(int... sequence) {
-    return executeAssertion(() -> arrays.assertContainsSequence(info, actual, sequence));
+    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual, toByteArray(sequence)));
   }
 
   /**
@@ -539,7 +541,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @throws AssertionError if the actual array does not contain the given subsequence.
    */
   public SELF containsSubsequence(byte... subsequence) {
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, actual, subsequence));
+    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual, subsequence));
   }
 
   /**
@@ -566,7 +568,8 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   public SELF containsSubsequence(Byte[] subsequence) {
     requireNonNullParameter(subsequence, "subsequence");
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, actual, toPrimitiveByteArray(subsequence)));
+    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual,
+                                                                   toPrimitiveByteArray(subsequence)));
   }
 
   /**
@@ -592,7 +595,8 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsSubsequence(int... subsequence) {
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, actual, subsequence));
+    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual,
+                                                                   toByteArray(subsequence)));
   }
 
   /**
@@ -617,7 +621,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @throws AssertionError            if the actual array does not contain the given value at the given index.
    */
   public SELF contains(byte value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, actual, value, index));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, value, index));
   }
 
   /**
@@ -643,7 +647,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF contains(int value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, actual, value, index));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, (byte) value, index));
   }
 
   /**
@@ -664,7 +668,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @throws AssertionError           if the actual array contains any of the given values.
    */
   public SELF doesNotContain(byte... values) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, values));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -687,7 +691,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   public SELF doesNotContain(Byte[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, toPrimitiveByteArray(values)));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, toPrimitiveByteArray(values)));
   }
 
   /**
@@ -709,7 +713,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF doesNotContain(int... values) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, values));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, toByteArray(values)));
   }
 
   /**
@@ -732,7 +736,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @throws AssertionError       if the actual array contains the given value at the given index.
    */
   public SELF doesNotContain(byte value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, value, index));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, value, index));
   }
 
   /**
@@ -756,7 +760,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF doesNotContain(int value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, value, index));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, (byte) value, index));
   }
 
   /**
@@ -774,7 +778,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @throws AssertionError if the actual array contains duplicates.
    */
   public SELF doesNotHaveDuplicates() {
-    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, actual));
+    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -797,7 +801,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @throws AssertionError       if the actual array does not start with the given sequence.
    */
   public SELF startsWith(byte... sequence) {
-    return executeAssertion(() -> arrays.assertStartsWith(info, actual, sequence));
+    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual, sequence));
   }
 
   /**
@@ -822,7 +826,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   public SELF startsWith(Byte[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertStartsWith(info, actual, toPrimitiveByteArray(sequence)));
+    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual, toPrimitiveByteArray(sequence)));
   }
 
   /**
@@ -846,7 +850,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF startsWith(int... sequence) {
-    return executeAssertion(() -> arrays.assertStartsWith(info, actual, sequence));
+    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual, toByteArray(sequence)));
   }
 
   /**
@@ -868,7 +872,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @throws AssertionError       if the actual array does not end with the given sequence.
    */
   public SELF endsWith(byte... sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, actual, sequence));
+    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual, sequence));
   }
 
   /**
@@ -892,7 +896,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   public SELF endsWith(Byte[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertEndsWith(info, actual, toPrimitiveByteArray(sequence)));
+    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual, toPrimitiveByteArray(sequence)));
   }
 
   /**
@@ -915,7 +919,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF endsWith(int... sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, actual, sequence));
+    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual, toByteArray(sequence)));
   }
 
   /**
@@ -923,7 +927,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   @Override
   public SELF isSorted() {
-    return executeAssertion(() -> arrays.assertIsSorted(info, actual));
+    return executeAssertion(() -> arrays.assertIsSorted(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -931,7 +935,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   @Override
   public SELF isSortedAccordingTo(Comparator<? super Byte> comparator) {
-    return executeAssertion(() -> arrays.assertIsSortedAccordingToComparator(info, actual, comparator));
+    return executeAssertion(() -> Arrays.assertIsSortedAccordingToComparator(info, assertionErrorCreator, actual, comparator));
   }
 
   /**
@@ -940,7 +944,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
   @Override
   @CheckReturnValue
   public SELF usingElementComparator(Comparator<? super Byte> customComparator) {
-    this.arrays = new ByteArrays(new ComparatorBasedComparisonStrategy(customComparator));
+    this.arrays = new Arrays(new ComparatorBasedComparisonStrategy(customComparator));
     return myself;
   }
 
@@ -950,7 +954,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
   @Override
   @CheckReturnValue
   public SELF usingDefaultElementComparator() {
-    this.arrays = ByteArrays.instance();
+    this.arrays = Arrays.instance();
     return myself;
   }
 
@@ -1045,7 +1049,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsExactly(int... values) {
-    return executeAssertion(() -> arrays.assertContainsExactly(info, actual, arrays.toByteArray(values)));
+    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, actual, toByteArray(values)));
   }
 
   /**
@@ -1071,7 +1075,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsExactlyInAnyOrder(byte... values) {
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -1098,7 +1102,8 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   public SELF containsExactlyInAnyOrder(Byte[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, actual, toPrimitiveByteArray(values)));
+    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual,
+                                                                         toPrimitiveByteArray(values)));
   }
 
   /**
@@ -1124,7 +1129,8 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsExactlyInAnyOrder(int... values) {
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, actual, arrays.toByteArray(values)));
+    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual,
+                                                                         toByteArray(values)));
   }
 
   /**
@@ -1153,7 +1159,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.9.0 / 3.9.0
    */
   public SELF containsAnyOf(byte... values) {
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -1183,7 +1189,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    */
   public SELF containsAnyOf(Byte[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, actual, toPrimitiveByteArray(values)));
+    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual, toPrimitiveByteArray(values)));
   }
 
   /**
@@ -1212,7 +1218,7 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 2.9.0 / 3.9.0
    */
   public SELF containsAnyOf(int... values) {
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, actual, arrays.toByteArray(values)));
+    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual, toByteArray(values)));
   }
 
   /**
@@ -1350,4 +1356,12 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
     return bytes;
   }
 
+  private static byte[] toByteArray(int[] ints) {
+    if (ints == null) return null;
+    byte[] bytes = new byte[ints.length];
+    for (int i = 0; i < bytes.length; i++) {
+      bytes[i] = (byte) ints[i];
+    }
+    return bytes;
+  }
 }
