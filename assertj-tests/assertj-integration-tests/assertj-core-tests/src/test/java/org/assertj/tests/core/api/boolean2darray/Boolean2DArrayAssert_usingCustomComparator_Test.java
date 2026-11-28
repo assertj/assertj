@@ -13,27 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.internal.boolean2darrays;
+package org.assertj.tests.core.api.boolean2darray;
 
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.alwaysEqual;
 
-import org.assertj.core.api.AssertionInfo;
-import org.assertj.core.internal.Boolean2DArrays;
-import org.assertj.core.internal.Boolean2DArraysBaseTest;
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for <code>{@link Boolean2DArrays#assertNullOrEmpty(AssertionInfo, boolean[][])}</code>.
- *
- * @author Maciej Wajcht
- */
-class Boolean2DArrays_assertNullOrEmpty_Test extends Boolean2DArraysBaseTest {
+class Boolean2DArrayAssert_usingCustomComparator_Test {
 
   @Test
-  void should_delegate_to_Arrays2D() {
-    // WHEN
-    boolean2dArrays.assertNullOrEmpty(info, actual);
-    // THEN
-    verify(arrays2d).assertNullOrEmpty(info, assertionErrorCreator, actual);
+  void should_honor_comparator() {
+    assertThat(new boolean[][] {}).usingComparator(alwaysEqual())
+                                  .isEqualTo(new boolean[][] { { true, false }, { true, false } });
   }
+
 }
