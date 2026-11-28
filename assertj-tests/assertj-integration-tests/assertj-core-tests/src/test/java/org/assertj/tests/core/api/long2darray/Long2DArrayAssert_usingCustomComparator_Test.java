@@ -13,27 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.internal.long2darrays;
+package org.assertj.tests.core.api.long2darray;
 
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.alwaysEqual;
 
-import org.assertj.core.api.AssertionInfo;
-import org.assertj.core.internal.Long2DArrays;
-import org.assertj.core.internal.Long2DArraysBaseTest;
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for <code>{@link Long2DArrays#assertNullOrEmpty(AssertionInfo, long[][])}</code>.
- *
- * @author Maciej Wajcht
- */
-class Long2DArrays_assertNullOrEmpty_Test extends Long2DArraysBaseTest {
+class Long2DArrayAssert_usingCustomComparator_Test {
 
   @Test
-  void should_delegate_to_Arrays2D() {
-    // WHEN
-    long2dArrays.assertNullOrEmpty(info, actual);
-    // THEN
-    verify(arrays2d).assertNullOrEmpty(info, assertionErrorCreator, actual);
+  void should_honor_comparator() {
+    assertThat(new long[][] {}).usingComparator(alwaysEqual())
+                               .isEqualTo(new long[][] { { 1, 2 }, { 3, 4 } });
   }
+
 }
