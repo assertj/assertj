@@ -19,9 +19,11 @@ import static java.util.stream.IntStream.range;
 
 import java.util.Comparator;
 
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Arrays;
+import org.assertj.core.internal.ArrayElementsAssertions;
 
 /**
  * Base class for assertions on {@code boolean} arrays.
@@ -32,7 +34,7 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
     extends AbstractArrayAssert<SELF, boolean[], Boolean> {
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
-  private final Arrays arrays = Arrays.instance();
+  private ComparisonStrategy elementComparisonStrategy = StandardComparisonStrategy.instance();
 
   /**
    * Creates a new {@code boolean} array assertion.
@@ -47,19 +49,19 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
   /** {@inheritDoc} */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> arrays.assertNullOrEmpty(info, assertionErrorCreator, actual));
+    executeAssertion(() -> ArrayElementsAssertions.assertNullOrEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays.assertEmpty(info, assertionErrorCreator, actual));
+    executeAssertion(() -> ArrayElementsAssertions.assertEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotEmpty() {
-    return executeAssertion(() -> arrays.assertNotEmpty(info, assertionErrorCreator, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertNotEmpty(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -74,7 +76,7 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   @Override
   public SELF hasSize(int expected) {
-    return executeAssertion(() -> arrays.assertHasSize(info, actual, expected));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSize(info, actual, expected));
   }
 
   /**
@@ -94,7 +96,7 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   @Override
   public SELF hasSizeGreaterThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThan(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThan(info, actual, boundary));
   }
 
   /**
@@ -115,7 +117,7 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   @Override
   public SELF hasSizeGreaterThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
   }
 
   /**
@@ -135,7 +137,7 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   @Override
   public SELF hasSizeLessThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThan(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThan(info, actual, boundary));
   }
 
   /**
@@ -156,7 +158,7 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   @Override
   public SELF hasSizeLessThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
   }
 
   /**
@@ -178,7 +180,7 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   @Override
   public SELF hasSizeBetween(int lowerBoundary, int higherBoundary) {
-    return executeAssertion(() -> arrays.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
   }
 
   /**
@@ -193,7 +195,7 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   @Override
   public SELF hasSameSizeAs(Iterable<?> other) {
-    return executeAssertion(() -> arrays.assertHasSameSizeAs(info, actual, other));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, actual, other));
   }
 
   /**
@@ -216,7 +218,8 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    * @throws AssertionError if the actual array does not contain the given values.
    */
   public SELF contains(boolean... values) {
-    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, values));
   }
 
   /**
@@ -241,7 +244,8 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   public SELF contains(Boolean[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, toPrimitiveBooleanArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, toPrimitiveBooleanArray(values)));
   }
 
   /**
@@ -266,7 +270,8 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    *           or none of the given values, or the actual array contains more values than the given ones.
    */
   public SELF containsOnly(boolean... values) {
-    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
+                                                                             elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -292,8 +297,9 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   public SELF containsOnly(Boolean[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual,
-                                                            toPrimitiveBooleanArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
+                                                                             elementComparisonStrategy, actual,
+                                                                             toPrimitiveBooleanArray(values)));
   }
 
   /**
@@ -317,7 +323,8 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    *           or none of the given values, or the actual group contains more than once these values.
    */
   public SELF containsOnlyOnce(boolean... values) {
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -342,8 +349,9 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   public SELF containsOnlyOnce(Boolean[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual,
-                                                                toPrimitiveBooleanArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual,
+                                                                                 toPrimitiveBooleanArray(values)));
   }
 
   /**
@@ -365,7 +373,8 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    * @throws AssertionError if the actual array does not contain the given sequence.
    */
   public SELF containsSequence(boolean... sequence) {
-    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual, sequence));
   }
 
   /**
@@ -388,8 +397,9 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   public SELF containsSequence(Boolean[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual,
-                                                                toPrimitiveBooleanArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual,
+                                                                                 toPrimitiveBooleanArray(sequence)));
   }
 
   /**
@@ -411,7 +421,9 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    * @throws AssertionError if the actual array does not contain the given subsequence.
    */
   public SELF containsSubsequence(boolean... subsequence) {
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual, subsequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
+                                                                                    elementComparisonStrategy, actual,
+                                                                                    subsequence));
   }
 
   /**
@@ -434,8 +446,9 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   public SELF containsSubsequence(Boolean[] subsequence) {
     requireNonNullParameter(subsequence, "subsequence");
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual,
-                                                                   toPrimitiveBooleanArray(subsequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
+                                                                                    elementComparisonStrategy, actual,
+                                                                                    toPrimitiveBooleanArray(subsequence)));
   }
 
   /**
@@ -460,7 +473,8 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    * @throws AssertionError if the actual array does not contain the given value at the given index.
    */
   public SELF contains(boolean value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, value, index));
   }
 
   /**
@@ -481,7 +495,8 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    * @throws AssertionError if the actual array contains any of the given values.
    */
   public SELF doesNotContain(boolean... values) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -503,8 +518,9 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   public SELF doesNotContain(Boolean[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual,
-                                                              toPrimitiveBooleanArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual,
+                                                                               toPrimitiveBooleanArray(values)));
   }
 
   /**
@@ -527,7 +543,8 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    * @throws AssertionError if the actual array contains the given value at the given index.
    */
   public SELF doesNotContain(boolean value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual, value, index));
   }
 
   /**
@@ -545,7 +562,8 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    * @throws AssertionError if the actual array contains duplicates.
    */
   public SELF doesNotHaveDuplicates() {
-    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, assertionErrorCreator, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotHaveDuplicates(info, assertionErrorCreator,
+                                                                                      elementComparisonStrategy, actual));
   }
 
   /**
@@ -568,7 +586,8 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    * @throws AssertionError if the actual array does not start with the given sequence.
    */
   public SELF startsWith(boolean... sequence) {
-    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                           actual, sequence));
   }
 
   /**
@@ -592,8 +611,9 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   public SELF startsWith(Boolean[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual,
-                                                          toPrimitiveBooleanArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                           actual,
+                                                                           toPrimitiveBooleanArray(sequence)));
   }
 
   /**
@@ -615,7 +635,8 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    * @throws AssertionError if the actual array does not end with the given sequence.
    */
   public SELF endsWith(boolean... sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, sequence));
   }
 
   /**
@@ -638,19 +659,22 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   public SELF endsWith(Boolean[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual, toPrimitiveBooleanArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, toPrimitiveBooleanArray(sequence)));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isSorted() {
-    return executeAssertion(() -> arrays.assertIsSorted(info, assertionErrorCreator, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSorted(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isSortedAccordingTo(Comparator<? super Boolean> comparator) {
-    return executeAssertion(() -> Arrays.assertIsSortedAccordingToComparator(info, assertionErrorCreator, actual, comparator));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSortedAccordingToComparator(info, assertionErrorCreator, actual,
+                                                                                              comparator));
   }
 
   /**
@@ -697,7 +721,8 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    *           or values are the same but the order is not.
    */
   public SELF containsExactly(boolean... values) {
-    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator,
+                                                                                elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -722,8 +747,9 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   public SELF containsExactly(Boolean[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, actual,
-                                                               toPrimitiveBooleanArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator,
+                                                                                elementComparisonStrategy, actual,
+                                                                                toPrimitiveBooleanArray(values)));
   }
 
   /**
@@ -749,7 +775,9 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsExactlyInAnyOrder(boolean... values) {
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactlyInAnyOrder(info, assertionErrorCreator,
+                                                                                          elementComparisonStrategy, actual,
+                                                                                          values));
   }
 
   /**
@@ -776,8 +804,9 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   public SELF containsExactlyInAnyOrder(Boolean[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual,
-                                                                         toPrimitiveBooleanArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactlyInAnyOrder(info, assertionErrorCreator,
+                                                                                          elementComparisonStrategy, actual,
+                                                                                          toPrimitiveBooleanArray(values)));
   }
 
   /**
@@ -803,7 +832,8 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    * @since 2.9.0 / 3.9.0
    */
   public SELF containsAnyOf(boolean... values) {
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAnyOf(info, assertionErrorCreator,
+                                                                              elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -830,8 +860,9 @@ public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArr
    */
   public SELF containsAnyOf(Boolean[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual,
-                                                             toPrimitiveBooleanArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAnyOf(info, assertionErrorCreator,
+                                                                              elementComparisonStrategy, actual,
+                                                                              toPrimitiveBooleanArray(values)));
   }
 
   private static boolean[] toPrimitiveBooleanArray(Boolean[] values) {

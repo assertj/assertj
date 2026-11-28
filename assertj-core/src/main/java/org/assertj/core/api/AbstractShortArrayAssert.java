@@ -21,9 +21,11 @@ import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Arrays;
+import org.assertj.core.internal.ArrayElementsAssertions;
 
 /**
  * Base class for assertions on {@code short} arrays.
@@ -34,7 +36,7 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
     extends AbstractArrayAssert<SELF, short[], Short> {
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
-  private Arrays arrays = Arrays.instance();
+  private ComparisonStrategy elementComparisonStrategy = StandardComparisonStrategy.instance();
 
   /**
    * Creates a new {@code short} array assertion.
@@ -49,25 +51,25 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
   /** {@inheritDoc} */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> arrays.assertNullOrEmpty(info, assertionErrorCreator, actual));
+    executeAssertion(() -> ArrayElementsAssertions.assertNullOrEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays.assertEmpty(info, assertionErrorCreator, actual));
+    executeAssertion(() -> ArrayElementsAssertions.assertEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotEmpty() {
-    return executeAssertion(() -> arrays.assertNotEmpty(info, assertionErrorCreator, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertNotEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF hasSize(int expected) {
-    return executeAssertion(() -> arrays.assertHasSize(info, actual, expected));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSize(info, actual, expected));
   }
 
   /**
@@ -87,7 +89,7 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   @Override
   public SELF hasSizeGreaterThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThan(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThan(info, actual, boundary));
   }
 
   /**
@@ -108,7 +110,7 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   @Override
   public SELF hasSizeGreaterThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
   }
 
   /**
@@ -128,7 +130,7 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   @Override
   public SELF hasSizeLessThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThan(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThan(info, actual, boundary));
   }
 
   /**
@@ -149,7 +151,7 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   @Override
   public SELF hasSizeLessThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
   }
 
   /**
@@ -172,13 +174,13 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   @Override
   public SELF hasSizeBetween(int lowerBoundary, int higherBoundary) {
-    return executeAssertion(() -> arrays.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF hasSameSizeAs(Iterable<?> other) {
-    return executeAssertion(() -> arrays.assertHasSameSizeAs(info, actual, other));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, actual, other));
   }
 
   /**
@@ -202,7 +204,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @throws AssertionError if the actual array does not contain the given values.
    */
   public SELF contains(short... values) {
-    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, values));
   }
 
   /**
@@ -228,7 +231,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   public SELF contains(Short[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, toPrimitiveShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, toPrimitiveShortArray(values)));
   }
 
   /**
@@ -253,7 +257,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 3.16.0
    */
   public SELF contains(int... values) {
-    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, toShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, toShortArray(values)));
   }
 
   /**
@@ -278,7 +283,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    *           or none of the given values, or the actual array contains more values than the given ones.
    */
   public SELF containsOnly(short... values) {
-    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
+                                                                             elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -305,7 +311,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   public SELF containsOnly(Short[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual, toPrimitiveShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
+                                                                             elementComparisonStrategy, actual,
+                                                                             toPrimitiveShortArray(values)));
   }
 
   /**
@@ -331,7 +339,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 3.16.0
    */
   public SELF containsOnly(int... values) {
-    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual, toShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
+                                                                             elementComparisonStrategy, actual,
+                                                                             toShortArray(values)));
   }
 
   /**
@@ -355,7 +365,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    *           or none of the given values, or the actual group contains more than once these values.
    */
   public SELF containsOnlyOnce(short... values) {
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -381,8 +392,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   public SELF containsOnlyOnce(Short[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual,
-                                                                toPrimitiveShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual,
+                                                                                 toPrimitiveShortArray(values)));
   }
 
   /**
@@ -407,7 +419,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 3.16.0
    */
   public SELF containsOnlyOnce(int... values) {
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual, toShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual,
+                                                                                 toShortArray(values)));
   }
 
   /**
@@ -429,7 +443,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @throws AssertionError if the actual array does not contain the given sequence.
    */
   public SELF containsSequence(short... sequence) {
-    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual, sequence));
   }
 
   /**
@@ -453,8 +468,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   public SELF containsSequence(Short[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual,
-                                                                toPrimitiveShortArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual,
+                                                                                 toPrimitiveShortArray(sequence)));
   }
 
   /**
@@ -477,7 +493,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 3.16.0
    */
   public SELF containsSequence(int... sequence) {
-    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual, toShortArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual,
+                                                                                 toShortArray(sequence)));
   }
 
   /**
@@ -499,7 +517,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @throws AssertionError if the actual array does not contain the given subsequence.
    */
   public SELF containsSubsequence(short... subsequence) {
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual, subsequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
+                                                                                    elementComparisonStrategy, actual,
+                                                                                    subsequence));
   }
 
   /**
@@ -523,8 +543,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   public SELF containsSubsequence(Short[] subsequence) {
     requireNonNullParameter(subsequence, "subsequence");
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual,
-                                                                   toPrimitiveShortArray(subsequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
+                                                                                    elementComparisonStrategy, actual,
+                                                                                    toPrimitiveShortArray(subsequence)));
   }
 
   /**
@@ -547,8 +568,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 3.16.0
    */
   public SELF containsSubsequence(int... subsequence) {
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual,
-                                                                   toShortArray(subsequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
+                                                                                    elementComparisonStrategy, actual,
+                                                                                    toShortArray(subsequence)));
   }
 
   /**
@@ -573,7 +595,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @throws AssertionError if the actual array does not contain the given value at the given index.
    */
   public SELF contains(short value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, value, index));
   }
 
   /**
@@ -599,7 +622,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 3.16.0
    */
   public SELF contains(int value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, toShort(value), index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, toShort(value), index));
   }
 
   /**
@@ -620,7 +644,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @throws AssertionError if the actual array contains any of the given values.
    */
   public SELF doesNotContain(short... values) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -643,8 +668,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   public SELF doesNotContain(Short[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual,
-                                                              toPrimitiveShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual,
+                                                                               toPrimitiveShortArray(values)));
   }
 
   /**
@@ -666,7 +692,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 3.16.0
    */
   public SELF doesNotContain(int... values) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, toShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual,
+                                                                               toShortArray(values)));
   }
 
   /**
@@ -689,7 +717,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @throws AssertionError if the actual array contains the given value at the given index.
    */
   public SELF doesNotContain(short value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual, value, index));
   }
 
   /**
@@ -713,7 +742,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 3.16.0
    */
   public SELF doesNotContain(int value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, toShort(value), index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual, toShort(value),
+                                                                               index));
   }
 
   /**
@@ -731,7 +762,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @throws AssertionError if the actual array contains duplicates.
    */
   public SELF doesNotHaveDuplicates() {
-    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, assertionErrorCreator, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotHaveDuplicates(info, assertionErrorCreator,
+                                                                                      elementComparisonStrategy, actual));
   }
 
   /**
@@ -754,7 +786,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @throws AssertionError if the actual array does not start with the given sequence.
    */
   public SELF startsWith(short... sequence) {
-    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                           actual, sequence));
   }
 
   /**
@@ -779,7 +812,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   public SELF startsWith(Short[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual, toPrimitiveShortArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                           actual, toPrimitiveShortArray(sequence)));
   }
 
   /**
@@ -803,7 +837,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 3.16.0
    */
   public SELF startsWith(int... sequence) {
-    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual, toShortArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                           actual, toShortArray(sequence)));
   }
 
   /**
@@ -825,7 +860,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @throws AssertionError if the actual array does not end with the given sequence.
    */
   public SELF endsWith(short... sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, sequence));
   }
 
   /**
@@ -849,7 +885,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   public SELF endsWith(Short[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual, toPrimitiveShortArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, toPrimitiveShortArray(sequence)));
   }
 
   /**
@@ -872,26 +909,29 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 3.16.0
    */
   public SELF endsWith(int... sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual, toShortArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, toShortArray(sequence)));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isSorted() {
-    return executeAssertion(() -> arrays.assertIsSorted(info, assertionErrorCreator, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSorted(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isSortedAccordingTo(Comparator<? super Short> comparator) {
-    return executeAssertion(() -> Arrays.assertIsSortedAccordingToComparator(info, assertionErrorCreator, actual, comparator));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSortedAccordingToComparator(info, assertionErrorCreator, actual,
+                                                                                              comparator));
   }
 
   /** {@inheritDoc} */
   @Override
   @CheckReturnValue
   public SELF usingElementComparator(Comparator<? super Short> customComparator) {
-    this.arrays = new Arrays(new ComparatorBasedComparisonStrategy(customComparator));
+    this.elementComparisonStrategy = new ComparatorBasedComparisonStrategy(customComparator);
     return myself;
   }
 
@@ -899,7 +939,7 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
   @Override
   @CheckReturnValue
   public SELF usingDefaultElementComparator() {
-    this.arrays = Arrays.instance();
+    this.elementComparisonStrategy = StandardComparisonStrategy.instance();
     return myself;
   }
 
@@ -925,7 +965,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    *           or values are the same but the order is not.
    */
   public SELF containsExactly(short... values) {
-    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator,
+                                                                                elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -952,8 +993,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   public SELF containsExactly(Short[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, actual,
-                                                               toPrimitiveShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator,
+                                                                                elementComparisonStrategy, actual,
+                                                                                toPrimitiveShortArray(values)));
   }
 
   /**
@@ -979,7 +1021,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 3.16.0
    */
   public SELF containsExactly(int... values) {
-    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, actual, toShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator,
+                                                                                elementComparisonStrategy, actual,
+                                                                                toShortArray(values)));
   }
 
   /**
@@ -1005,7 +1049,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsExactlyInAnyOrder(short... values) {
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactlyInAnyOrder(info, assertionErrorCreator,
+                                                                                          elementComparisonStrategy, actual,
+                                                                                          values));
   }
 
   /**
@@ -1032,8 +1078,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   public SELF containsExactlyInAnyOrder(Short[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual,
-                                                                         toPrimitiveShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactlyInAnyOrder(info, assertionErrorCreator,
+                                                                                          elementComparisonStrategy, actual,
+                                                                                          toPrimitiveShortArray(values)));
   }
 
   /**
@@ -1059,8 +1106,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 3.16.0
    */
   public SELF containsExactlyInAnyOrder(int... values) {
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual,
-                                                                         toShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactlyInAnyOrder(info, assertionErrorCreator,
+                                                                                          elementComparisonStrategy, actual,
+                                                                                          toShortArray(values)));
   }
 
   /**
@@ -1089,7 +1137,8 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 2.9.0 / 3.9.0
    */
   public SELF containsAnyOf(short... values) {
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAnyOf(info, assertionErrorCreator,
+                                                                              elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -1119,7 +1168,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    */
   public SELF containsAnyOf(Short[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual, toPrimitiveShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAnyOf(info, assertionErrorCreator,
+                                                                              elementComparisonStrategy, actual,
+                                                                              toPrimitiveShortArray(values)));
   }
 
   /**
@@ -1148,7 +1199,9 @@ public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAs
    * @since 3.16.0
    */
   public SELF containsAnyOf(int... values) {
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual, toShortArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAnyOf(info, assertionErrorCreator,
+                                                                              elementComparisonStrategy, actual,
+                                                                              toShortArray(values)));
   }
 
   private static short[] toShortArray(int[] ints) {

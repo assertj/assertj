@@ -21,9 +21,11 @@ import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Arrays;
+import org.assertj.core.internal.ArrayElementsAssertions;
 
 /**
  * Base class for assertions on {@code char} arrays.
@@ -34,7 +36,7 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
     extends AbstractArrayAssert<SELF, char[], Character> {
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
-  private Arrays arrays = Arrays.instance();
+  private ComparisonStrategy elementComparisonStrategy = StandardComparisonStrategy.instance();
 
   /**
    * Creates a new {@code char} array assertion.
@@ -49,19 +51,19 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
   /** {@inheritDoc} */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> arrays.assertNullOrEmpty(info, assertionErrorCreator, actual));
+    executeAssertion(() -> ArrayElementsAssertions.assertNullOrEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays.assertEmpty(info, assertionErrorCreator, actual));
+    executeAssertion(() -> ArrayElementsAssertions.assertEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotEmpty() {
-    return executeAssertion(() -> arrays.assertNotEmpty(info, assertionErrorCreator, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertNotEmpty(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -77,7 +79,7 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   @Override
   public SELF hasSize(int expected) {
-    return executeAssertion(() -> arrays.assertHasSize(info, actual, expected));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSize(info, actual, expected));
   }
 
   /**
@@ -97,7 +99,7 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   @Override
   public SELF hasSizeGreaterThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThan(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThan(info, actual, boundary));
   }
 
   /**
@@ -118,7 +120,7 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   @Override
   public SELF hasSizeGreaterThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
   }
 
   /**
@@ -138,7 +140,7 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   @Override
   public SELF hasSizeLessThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThan(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThan(info, actual, boundary));
   }
 
   /**
@@ -159,7 +161,7 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   @Override
   public SELF hasSizeLessThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
   }
 
   /**
@@ -181,7 +183,7 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   @Override
   public SELF hasSizeBetween(int lowerBoundary, int higherBoundary) {
-    return executeAssertion(() -> arrays.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
   }
 
   /**
@@ -197,7 +199,7 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   @Override
   public SELF hasSameSizeAs(Iterable<?> other) {
-    return executeAssertion(() -> arrays.assertHasSameSizeAs(info, actual, other));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, actual, other));
   }
 
   /**
@@ -221,7 +223,8 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    * @throws AssertionError if the actual array does not contain the given values.
    */
   public SELF contains(char... values) {
-    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, values));
   }
 
   /**
@@ -247,7 +250,8 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   public SELF contains(Character[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, toPrimitiveCharacterArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, toPrimitiveCharacterArray(values)));
   }
 
   /**
@@ -272,7 +276,8 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    *           or none of the given values, or the actual array contains more values than the given ones.
    */
   public SELF containsOnly(char... values) {
-    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
+                                                                             elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -299,8 +304,9 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   public SELF containsOnly(Character[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual,
-                                                            toPrimitiveCharacterArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
+                                                                             elementComparisonStrategy, actual,
+                                                                             toPrimitiveCharacterArray(values)));
   }
 
   /**
@@ -324,7 +330,8 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    *           or none of the given values, or the actual group contains more than once these values.
    */
   public SELF containsOnlyOnce(char... values) {
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -350,8 +357,9 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   public SELF containsOnlyOnce(Character[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual,
-                                                                toPrimitiveCharacterArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual,
+                                                                                 toPrimitiveCharacterArray(values)));
   }
 
   /**
@@ -375,7 +383,8 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    * @throws AssertionError if the actual array does not contain the given sequence.
    */
   public SELF containsSequence(char... sequence) {
-    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual, sequence));
   }
 
   /**
@@ -401,8 +410,9 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   public SELF containsSequence(Character[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual,
-                                                                toPrimitiveCharacterArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual,
+                                                                                 toPrimitiveCharacterArray(sequence)));
   }
 
   /**
@@ -427,7 +437,9 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    * @throws AssertionError if the actual array does not contain the given subsequence.
    */
   public SELF containsSubsequence(char... subsequence) {
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual, subsequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
+                                                                                    elementComparisonStrategy, actual,
+                                                                                    subsequence));
   }
 
   /**
@@ -454,8 +466,9 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   public SELF containsSubsequence(Character[] subsequence) {
     requireNonNullParameter(subsequence, "subsequence");
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual,
-                                                                   toPrimitiveCharacterArray(subsequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
+                                                                                    elementComparisonStrategy, actual,
+                                                                                    toPrimitiveCharacterArray(subsequence)));
   }
 
   /**
@@ -480,7 +493,8 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    * @throws AssertionError if the actual array does not contain the given value at the given index.
    */
   public SELF contains(char value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, value, index));
   }
 
   /**
@@ -501,7 +515,8 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    * @throws AssertionError if the actual array contains any of the given values.
    */
   public SELF doesNotContain(char... values) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -524,8 +539,9 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   public SELF doesNotContain(Character[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual,
-                                                              toPrimitiveCharacterArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual,
+                                                                               toPrimitiveCharacterArray(values)));
   }
 
   /**
@@ -548,7 +564,8 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    * @throws AssertionError if the actual array contains the given value at the given index.
    */
   public SELF doesNotContain(char value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual, value, index));
   }
 
   /**
@@ -566,7 +583,8 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    * @throws AssertionError if the actual array contains duplicates.
    */
   public SELF doesNotHaveDuplicates() {
-    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, assertionErrorCreator, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotHaveDuplicates(info, assertionErrorCreator,
+                                                                                      elementComparisonStrategy, actual));
   }
 
   /**
@@ -589,7 +607,8 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    * @throws AssertionError if the actual array does not start with the given sequence.
    */
   public SELF startsWith(char... sequence) {
-    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                           actual, sequence));
   }
 
   /**
@@ -614,8 +633,9 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   public SELF startsWith(Character[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual,
-                                                          toPrimitiveCharacterArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                           actual,
+                                                                           toPrimitiveCharacterArray(sequence)));
   }
 
   /**
@@ -637,7 +657,8 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    * @throws AssertionError if the actual array does not end with the given sequence.
    */
   public SELF endsWith(char... sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, sequence));
   }
 
   /**
@@ -661,27 +682,30 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   public SELF endsWith(Character[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual,
-                                                        toPrimitiveCharacterArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual,
+                                                                         toPrimitiveCharacterArray(sequence)));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isSorted() {
-    return executeAssertion(() -> arrays.assertIsSorted(info, assertionErrorCreator, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSorted(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isSortedAccordingTo(Comparator<? super Character> comparator) {
-    return executeAssertion(() -> Arrays.assertIsSortedAccordingToComparator(info, assertionErrorCreator, actual, comparator));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSortedAccordingToComparator(info, assertionErrorCreator, actual,
+                                                                                              comparator));
   }
 
   /** {@inheritDoc} */
   @Override
   @CheckReturnValue
   public SELF usingElementComparator(Comparator<? super Character> customComparator) {
-    this.arrays = new Arrays(new ComparatorBasedComparisonStrategy(customComparator));
+    this.elementComparisonStrategy = new ComparatorBasedComparisonStrategy(customComparator);
     return myself;
   }
 
@@ -689,7 +713,7 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
   @Override
   @CheckReturnValue
   public SELF usingDefaultElementComparator() {
-    this.arrays = Arrays.instance();
+    this.elementComparisonStrategy = StandardComparisonStrategy.instance();
     return myself;
   }
 
@@ -713,7 +737,8 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    *           or values are the same but the order is not.
    */
   public SELF containsExactly(char... values) {
-    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator,
+                                                                                elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -738,8 +763,9 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   public SELF containsExactly(Character[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, actual,
-                                                               toPrimitiveCharacterArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator,
+                                                                                elementComparisonStrategy, actual,
+                                                                                toPrimitiveCharacterArray(values)));
   }
 
   /**
@@ -765,7 +791,9 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsExactlyInAnyOrder(char... values) {
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactlyInAnyOrder(info, assertionErrorCreator,
+                                                                                          elementComparisonStrategy, actual,
+                                                                                          values));
   }
 
   /**
@@ -792,8 +820,9 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   public SELF containsExactlyInAnyOrder(Character[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual,
-                                                                         toPrimitiveCharacterArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactlyInAnyOrder(info, assertionErrorCreator,
+                                                                                          elementComparisonStrategy, actual,
+                                                                                          toPrimitiveCharacterArray(values)));
   }
 
   /**
@@ -847,7 +876,8 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    * @since 2.9.0 / 3.9.0
    */
   public SELF containsAnyOf(char... values) {
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAnyOf(info, assertionErrorCreator,
+                                                                              elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -877,8 +907,9 @@ public abstract class AbstractCharArrayAssert<SELF extends AbstractCharArrayAsse
    */
   public SELF containsAnyOf(Character[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual,
-                                                             toPrimitiveCharacterArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAnyOf(info, assertionErrorCreator,
+                                                                              elementComparisonStrategy, actual,
+                                                                              toPrimitiveCharacterArray(values)));
   }
 
   private static char[] toPrimitiveCharacterArray(Character[] values) {

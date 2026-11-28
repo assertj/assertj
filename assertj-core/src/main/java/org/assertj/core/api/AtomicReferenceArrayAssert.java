@@ -35,6 +35,7 @@ import static org.assertj.core.util.Preconditions.checkArgument;
 import static org.assertj.core.util.Preconditions.checkNotNull;
 
 import java.lang.reflect.Array;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -47,6 +48,8 @@ import java.util.function.Predicate;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.AtomicReferenceArrayElementComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.api.filter.FilterOperator;
 import org.assertj.core.api.filter.Filters;
 import org.assertj.core.api.iterable.ThrowingExtractor;
@@ -57,7 +60,7 @@ import org.assertj.core.description.Description;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.groups.FieldsOrPropertiesExtractor;
 import org.assertj.core.groups.Tuple;
-import org.assertj.core.internal.Arrays;
+import org.assertj.core.internal.ArrayElementsAssertions;
 import org.assertj.core.internal.CommonErrors;
 import org.assertj.core.internal.ConfigurableRecursiveFieldByFieldComparator;
 import org.assertj.core.internal.ExtendedByTypesComparator;
@@ -82,7 +85,7 @@ public class AtomicReferenceArrayAssert<T>
 
   private final T[] array;
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
-  Arrays arrays = Arrays.instance();
+  ComparisonStrategy elementComparisonStrategy = StandardComparisonStrategy.instance();
 
   private TypeComparators comparatorsByType;
   private TypeComparators comparatorsForElementPropertyOrFieldTypes;
@@ -147,7 +150,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays.assertEmpty(info, assertionErrorCreator, array));
+    executeAssertion(() -> ArrayElementsAssertions.assertEmpty(info, assertionErrorCreator, array));
   }
 
   /**
@@ -166,7 +169,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> isNotEmpty() {
-    return executeAssertion(() -> arrays.assertNotEmpty(info, assertionErrorCreator, array));
+    return executeAssertion(() -> ArrayElementsAssertions.assertNotEmpty(info, assertionErrorCreator, array));
   }
 
   /**
@@ -208,7 +211,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasSize(int expected) {
-    return executeAssertion(() -> arrays.assertHasSize(info, array, expected));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSize(info, array, expected));
   }
 
   /**
@@ -230,7 +233,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasSizeGreaterThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThan(info, array, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThan(info, array, boundary));
   }
 
   /**
@@ -252,7 +255,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasSizeGreaterThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThanOrEqualTo(info, array, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThanOrEqualTo(info, array, boundary));
   }
 
   /**
@@ -274,7 +277,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasSizeLessThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThan(info, array, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThan(info, array, boundary));
   }
 
   /**
@@ -296,7 +299,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasSizeLessThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThanOrEqualTo(info, array, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThanOrEqualTo(info, array, boundary));
   }
 
   /**
@@ -319,7 +322,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasSizeBetween(int lowerBoundary, int higherBoundary) {
-    return executeAssertion(() -> arrays.assertHasSizeBetween(info, array, lowerBoundary, higherBoundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeBetween(info, array, lowerBoundary, higherBoundary));
   }
 
   /**
@@ -347,7 +350,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasSameSizeAs(Object other) {
-    return executeAssertion(() -> arrays.assertHasSameSizeAs(info, array, other));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, array, other));
   }
 
   /**
@@ -361,7 +364,7 @@ public class AtomicReferenceArrayAssert<T>
    * assertThat(abc).hasSameSizeAs(elvesRings);
    *
    * // assertion will fail
-   * assertThat(abc).hasSameSizeAs(java.util.Arrays.asList("a", "b"));</code></pre>
+   * assertThat(abc).hasSameSizeAs(Arrays.asList("a", "b"));</code></pre>
    *
    * @param other the {@code Iterable} to compare size with actual AtomicReferenceArray.
    * @return {@code this} assertion object.
@@ -372,7 +375,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasSameSizeAs(Iterable<?> other) {
-    return executeAssertion(() -> arrays.assertHasSameSizeAs(info, array, other));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, array, other));
   }
 
   /**
@@ -409,7 +412,7 @@ public class AtomicReferenceArrayAssert<T>
    * @param values the expected values
    */
   protected void assertContains(T[] values) {
-    arrays.assertContains(info, assertionErrorCreator, array, values);
+    ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy, array, values);
   }
 
   /**
@@ -448,7 +451,7 @@ public class AtomicReferenceArrayAssert<T>
    * @param values the expected values
    */
   protected void assertContainsOnly(T[] values) {
-    arrays.assertContainsOnly(info, assertionErrorCreator, array, values);
+    ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator, elementComparisonStrategy, array, values);
   }
 
   /**
@@ -474,7 +477,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> containsOnlyNulls() {
-    return executeAssertion(() -> arrays.assertContainsOnlyNulls(info, assertionErrorCreator, array));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyNulls(info, assertionErrorCreator, array));
   }
 
   /**
@@ -541,7 +544,7 @@ public class AtomicReferenceArrayAssert<T>
    * @param values the values expected once
    */
   protected void assertContainsOnlyOnce(T[] values) {
-    arrays.assertContainsOnlyOnce(info, assertionErrorCreator, array, values);
+    ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator, elementComparisonStrategy, array, values);
   }
 
   /**
@@ -585,7 +588,7 @@ public class AtomicReferenceArrayAssert<T>
    * @param values the expected values
    */
   protected void assertContainsExactly(T[] values) {
-    arrays.assertContainsExactly(info, assertionErrorCreator, array, values);
+    ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator, elementComparisonStrategy, array, values);
   }
 
   /**
@@ -620,7 +623,8 @@ public class AtomicReferenceArrayAssert<T>
    * @param values the expected values
    */
   protected void assertContainsExactlyInAnyOrder(T[] values) {
-    arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, array, values);
+    ArrayElementsAssertions.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, elementComparisonStrategy, array,
+                                                            values);
   }
 
   /**
@@ -706,7 +710,7 @@ public class AtomicReferenceArrayAssert<T>
    * @param sequence the expected sequence
    */
   protected void assertContainsSequence(T[] sequence) {
-    arrays.assertContainsSequence(info, assertionErrorCreator, array, sequence);
+    ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator, elementComparisonStrategy, array, sequence);
   }
 
   /**
@@ -771,7 +775,7 @@ public class AtomicReferenceArrayAssert<T>
    * @param sequence the sequence expected to be absent
    */
   protected void assertDoesNotContainSequence(T[] sequence) {
-    arrays.assertDoesNotContainSequence(info, assertionErrorCreator, array, sequence);
+    ArrayElementsAssertions.assertDoesNotContainSequence(info, assertionErrorCreator, elementComparisonStrategy, array, sequence);
   }
 
   /**
@@ -833,7 +837,7 @@ public class AtomicReferenceArrayAssert<T>
    * @param subsequence the expected subsequence
    */
   protected void assertContainsSubsequence(T[] subsequence) {
-    arrays.assertContainsSubsequence(info, assertionErrorCreator, array, subsequence);
+    ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator, elementComparisonStrategy, array, subsequence);
   }
 
   /**
@@ -893,7 +897,8 @@ public class AtomicReferenceArrayAssert<T>
    * @param subsequence the subsequence expected to be absent
    */
   protected void assertDoesNotContainSubsequence(T[] subsequence) {
-    arrays.assertDoesNotContainSubsequence(info, assertionErrorCreator, array, subsequence);
+    ArrayElementsAssertions.assertDoesNotContainSubsequence(info, assertionErrorCreator, elementComparisonStrategy, array,
+                                                            subsequence);
   }
 
   /**
@@ -949,7 +954,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> contains(T value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, array, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         array, value, index));
   }
 
   /**
@@ -976,7 +982,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasOnlyElementsOfTypes(Class<?>... types) {
-    return executeAssertion(() -> Arrays.assertHasOnlyElementsOfTypes(info, assertionErrorCreator, array, types));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasOnlyElementsOfTypes(info, assertionErrorCreator, array,
+                                                                                       types));
   }
 
   /**
@@ -1006,7 +1013,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasExactlyElementsOfTypes(Class<?>... expectedTypes) {
-    return executeAssertion(() -> Arrays.assertHasExactlyElementsOfTypes(info, assertionErrorCreator, array, expectedTypes));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasExactlyElementsOfTypes(info, assertionErrorCreator, array,
+                                                                                          expectedTypes));
   }
 
   /**
@@ -1034,7 +1042,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> doesNotContain(T value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, array, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, array, value, index));
   }
 
   /**
@@ -1070,7 +1079,7 @@ public class AtomicReferenceArrayAssert<T>
    * @param values the values expected to be absent
    */
   protected void assertDoesNotContain(T[] values) {
-    arrays.assertDoesNotContain(info, assertionErrorCreator, array, values);
+    ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator, elementComparisonStrategy, array, values);
   }
 
   /**
@@ -1095,7 +1104,9 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> doesNotContainAnyElementsOf(Iterable<? extends T> iterable) {
-    return executeAssertion(() -> arrays.assertDoesNotContainAnyElementsOf(info, assertionErrorCreator, array, iterable));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContainAnyElementsOf(info, assertionErrorCreator,
+                                                                                            elementComparisonStrategy, array,
+                                                                                            iterable));
   }
 
   /**
@@ -1117,7 +1128,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> doesNotHaveDuplicates() {
-    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, assertionErrorCreator, array));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotHaveDuplicates(info, assertionErrorCreator,
+                                                                                      elementComparisonStrategy, array));
   }
 
   /**
@@ -1153,7 +1165,7 @@ public class AtomicReferenceArrayAssert<T>
    * @param sequence the expected starting sequence
    */
   protected void assertStartsWith(T[] sequence) {
-    arrays.assertStartsWith(info, assertionErrorCreator, array, sequence);
+    ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy, array, sequence);
   }
 
   /**
@@ -1190,7 +1202,7 @@ public class AtomicReferenceArrayAssert<T>
    * @param sequence the remaining expected ending elements
    */
   protected void assertEndsWith(T first, T[] sequence) {
-    arrays.assertEndsWith(info, assertionErrorCreator, array, first, sequence);
+    ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy, array, first, sequence);
   }
 
   /**
@@ -1216,7 +1228,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> endsWith(T[] sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, array, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         array, sequence));
   }
 
   /**
@@ -1274,7 +1287,7 @@ public class AtomicReferenceArrayAssert<T>
    * @param values the values that may be present
    */
   protected void assertIsSubsetOf(Iterable<?> values) {
-    arrays.assertIsSubsetOf(info, assertionErrorCreator, array, values);
+    ArrayElementsAssertions.assertIsSubsetOf(info, assertionErrorCreator, elementComparisonStrategy, array, values);
   }
 
   /**
@@ -1296,7 +1309,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> containsNull() {
-    return executeAssertion(() -> arrays.assertContainsNull(info, assertionErrorCreator, array));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsNull(info, assertionErrorCreator,
+                                                                             elementComparisonStrategy, array));
   }
 
   /**
@@ -1318,7 +1332,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> doesNotContainNull() {
-    return executeAssertion(() -> arrays.assertDoesNotContainNull(info, assertionErrorCreator, array));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContainNull(info, assertionErrorCreator,
+                                                                                   elementComparisonStrategy, array));
   }
 
   /**
@@ -1345,7 +1360,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> are(Condition<? super T> condition) {
-    return executeAssertion(() -> arrays.assertAre(info, assertionErrorCreator, array, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertAre(info, assertionErrorCreator, array, condition));
   }
 
   /**
@@ -1372,7 +1387,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> areNot(Condition<? super T> condition) {
-    return executeAssertion(() -> arrays.assertAreNot(info, assertionErrorCreator, array, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertAreNot(info, assertionErrorCreator, array, condition));
   }
 
   /**
@@ -1399,7 +1414,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> have(Condition<? super T> condition) {
-    return executeAssertion(() -> arrays.assertHave(info, assertionErrorCreator, array, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHave(info, assertionErrorCreator, array, condition));
   }
 
   /**
@@ -1426,7 +1441,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> doNotHave(Condition<? super T> condition) {
-    return executeAssertion(() -> arrays.assertHaveNot(info, assertionErrorCreator, array, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHaveNot(info, assertionErrorCreator, array, condition));
   }
 
   /**
@@ -1452,7 +1467,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> areAtLeast(int times, Condition<? super T> condition) {
-    return executeAssertion(() -> arrays.assertAreAtLeast(info, assertionErrorCreator, array, times, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertAreAtLeast(info, assertionErrorCreator, array, times, condition));
   }
 
   /**
@@ -1498,7 +1513,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> areAtMost(int times, Condition<? super T> condition) {
-    return executeAssertion(() -> arrays.assertAreAtMost(info, assertionErrorCreator, array, times, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertAreAtMost(info, assertionErrorCreator, array, times, condition));
   }
 
   /**
@@ -1525,7 +1540,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> areExactly(int times, Condition<? super T> condition) {
-    return executeAssertion(() -> arrays.assertAreExactly(info, assertionErrorCreator, array, times, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertAreExactly(info, assertionErrorCreator, array, times, condition));
   }
 
   /**
@@ -1564,7 +1579,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> haveAtLeast(int times, Condition<? super T> condition) {
-    return executeAssertion(() -> arrays.assertHaveAtLeast(info, assertionErrorCreator, array, times, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHaveAtLeast(info, assertionErrorCreator, array, times,
+                                                                            condition));
   }
 
   /**
@@ -1586,7 +1602,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> haveAtMost(int times, Condition<? super T> condition) {
-    return executeAssertion(() -> arrays.assertHaveAtMost(info, assertionErrorCreator, array, times, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHaveAtMost(info, assertionErrorCreator, array, times, condition));
   }
 
   /**
@@ -1608,7 +1624,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> haveExactly(int times, Condition<? super T> condition) {
-    return executeAssertion(() -> arrays.assertHaveExactly(info, assertionErrorCreator, array, times, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHaveExactly(info, assertionErrorCreator, array, times,
+                                                                            condition));
   }
 
   /**
@@ -1631,7 +1648,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasAtLeastOneElementOfType(Class<?> expectedType) {
-    return executeAssertion(() -> Arrays.assertHasAtLeastOneElementOfType(info, assertionErrorCreator, array, expectedType));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasAtLeastOneElementOfType(info, assertionErrorCreator, array,
+                                                                                           expectedType));
   }
 
   /**
@@ -1654,7 +1672,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasOnlyElementsOfType(Class<?> expectedType) {
-    return executeAssertion(() -> Arrays.assertHasOnlyElementsOfType(info, assertionErrorCreator, array, expectedType));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasOnlyElementsOfType(info, assertionErrorCreator, array,
+                                                                                      expectedType));
   }
 
   /**
@@ -1677,8 +1696,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> doesNotHaveAnyElementsOfTypes(Class<?>... unexpectedTypes) {
-    return executeAssertion(() -> Arrays.assertDoesNotHaveAnyElementsOfTypes(info, assertionErrorCreator, array,
-                                                                             unexpectedTypes));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotHaveAnyElementsOfTypes(info, assertionErrorCreator, array,
+                                                                                              unexpectedTypes));
   }
 
   /**
@@ -1686,7 +1705,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> isSorted() {
-    return executeAssertion(() -> arrays.assertIsSorted(info, assertionErrorCreator, array));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSorted(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         array));
   }
 
   /**
@@ -1694,7 +1714,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> isSortedAccordingTo(Comparator<? super T> comparator) {
-    return executeAssertion(() -> Arrays.assertIsSortedAccordingToComparator(info, assertionErrorCreator, array, comparator));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSortedAccordingToComparator(info, assertionErrorCreator, array,
+                                                                                              comparator));
   }
 
   /**
@@ -1704,11 +1725,11 @@ public class AtomicReferenceArrayAssert<T>
    * <pre><code class='java'> AtomicReferenceArray&lt;String&gt; abc = new AtomicReferenceArray&lt;&gt;(new String[]{"a", "b", "c"});
    *
    * // assertion will pass
-   * assertThat(abc).containsAll(java.util.Arrays.asList("b", "c"));
+   * assertThat(abc).containsAll(Arrays.asList("b", "c"));
    *
    * // assertions will fail
-   * assertThat(abc).containsAll(java.util.Arrays.asList("d"));
-   * assertThat(abc).containsAll(java.util.Arrays.asList("a", "b", "c", "d"));</code></pre>
+   * assertThat(abc).containsAll(Arrays.asList("d"));
+   * assertThat(abc).containsAll(Arrays.asList("a", "b", "c", "d"));</code></pre>
    *
    * @param iterable the given {@code Iterable} we will get elements from.
    * @return {@code this} assertion object.
@@ -1718,7 +1739,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> containsAll(Iterable<? extends T> iterable) {
-    return executeAssertion(() -> arrays.assertcontainsAll(info, assertionErrorCreator, array, iterable));
+    return executeAssertion(() -> ArrayElementsAssertions.assertcontainsAll(info, assertionErrorCreator,
+                                                                            elementComparisonStrategy, array, iterable));
   }
 
   /**
@@ -1754,7 +1776,7 @@ public class AtomicReferenceArrayAssert<T>
   @Override
   @CheckReturnValue
   public AtomicReferenceArrayAssert<T> usingElementComparator(Comparator<? super T> elementComparator) {
-    this.arrays = new Arrays(new ComparatorBasedComparisonStrategy(elementComparator));
+    this.elementComparisonStrategy = new ComparatorBasedComparisonStrategy(elementComparator);
     objects = new Objects(new AtomicReferenceArrayElementComparisonStrategy<>(elementComparator));
     return myself;
   }
@@ -1765,7 +1787,7 @@ public class AtomicReferenceArrayAssert<T>
   @Override
   @CheckReturnValue
   public AtomicReferenceArrayAssert<T> usingDefaultElementComparator() {
-    this.arrays = Arrays.instance();
+    this.elementComparisonStrategy = StandardComparisonStrategy.instance();
     return myself;
   }
 
@@ -1787,7 +1809,7 @@ public class AtomicReferenceArrayAssert<T>
    */
   @CheckReturnValue
   public <C> AtomicReferenceArrayAssert<T> usingComparatorForType(Comparator<C> comparator, Class<C> type) {
-    if (arrays.getComparator() == null) {
+    if (!(elementComparisonStrategy instanceof ComparatorBasedComparisonStrategy)) {
       usingElementComparator(new ExtendedByTypesComparator(getComparatorsByType()));
     }
 
@@ -2171,7 +2193,7 @@ public class AtomicReferenceArrayAssert<T>
   @CheckReturnValue
   public ObjectArrayAssert<Tuple> extracting(String... propertiesOrFields) {
     Object[] values = FieldsOrPropertiesExtractor.extract(array, byName(propertiesOrFields));
-    Tuple[] result = java.util.Arrays.copyOf(values, values.length, Tuple[].class);
+    Tuple[] result = Arrays.copyOf(values, values.length, Tuple[].class);
     String extractedDescription = extractedDescriptionOf(propertiesOrFields);
     String description = mostRelevantDescription(info.description(), extractedDescription);
     return new ObjectArrayAssert<>(result).as(description);
@@ -2359,7 +2381,7 @@ public class AtomicReferenceArrayAssert<T>
   }
 
   private <U, C extends Collection<U>> ObjectArrayAssert<U> doFlatExtracting(Function<? super T, C> extractor) {
-    List<U> result = FieldsOrPropertiesExtractor.extract(java.util.Arrays.asList(array), extractor).stream()
+    List<U> result = FieldsOrPropertiesExtractor.extract(Arrays.asList(array), extractor).stream()
                                                 .flatMap(Collection::stream).collect(toList());
     return new ObjectArrayAssert<>(toArray(result));
   }
@@ -2397,7 +2419,7 @@ public class AtomicReferenceArrayAssert<T>
   @CheckReturnValue
   public ObjectArrayAssert<Object> flatExtracting(String propertyName) {
     List<Object> extractedValues = newArrayList();
-    List<?> extractedGroups = FieldsOrPropertiesExtractor.extract(java.util.Arrays.asList(array), byName(propertyName));
+    List<?> extractedGroups = FieldsOrPropertiesExtractor.extract(Arrays.asList(array), byName(propertyName));
     for (Object group : extractedGroups) {
       // expecting AtomicReferenceArray to be an iterable or an array
       if (isArray(group)) {
@@ -3517,7 +3539,7 @@ public class AtomicReferenceArrayAssert<T>
    * @param values the values of which at least one is expected
    */
   protected void assertContainsAnyOf(T[] values) {
-    arrays.assertContainsAnyOf(info, assertionErrorCreator, array, values);
+    ArrayElementsAssertions.assertContainsAnyOf(info, assertionErrorCreator, elementComparisonStrategy, array, values);
   }
 
   /**
@@ -3527,15 +3549,15 @@ public class AtomicReferenceArrayAssert<T>
    * <pre><code class='java'> AtomicReferenceArray&lt;String&gt; abc = new AtomicReferenceArray&lt;&gt;(new String[]{"a", "b", "c"});
    *
    * // assertions will pass
-   * assertThat(abc).containsAnyElementsOf(java.util.Arrays.asList("b"))
-   *                .containsAnyElementsOf(java.util.Arrays.asList("b", "c"))
-   *                .containsAnyElementsOf(java.util.Arrays.asList("a", "b", "c"))
-   *                .containsAnyElementsOf(java.util.Arrays.asList("a", "b", "c", "d"))
-   *                .containsAnyElementsOf(java.util.Arrays.asList("e", "f", "g", "b"));
+   * assertThat(abc).containsAnyElementsOf(Arrays.asList("b"))
+   *                .containsAnyElementsOf(Arrays.asList("b", "c"))
+   *                .containsAnyElementsOf(Arrays.asList("a", "b", "c"))
+   *                .containsAnyElementsOf(Arrays.asList("a", "b", "c", "d"))
+   *                .containsAnyElementsOf(Arrays.asList("e", "f", "g", "b"));
    *
    * // assertions will fail
-   * assertThat(abc).containsAnyElementsOf(java.util.Arrays.asList("d"));
-   * assertThat(abc).containsAnyElementsOf(java.util.Arrays.asList("d", "e", "f", "g"));</code></pre>
+   * assertThat(abc).containsAnyElementsOf(Arrays.asList("d"));
+   * assertThat(abc).containsAnyElementsOf(Arrays.asList("d", "e", "f", "g"));</code></pre>
    *
    * @param iterable the iterable whose at least one element is expected to be in the {@code AtomicReferenceArray} under test.
    * @return {@code this} assertion object.

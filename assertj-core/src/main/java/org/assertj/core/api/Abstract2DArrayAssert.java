@@ -25,7 +25,7 @@ import static org.assertj.core.error.ShouldHaveSameDimensionsAs.shouldHaveSameDi
 import static org.assertj.core.error.ShouldNotBeEmpty.shouldNotBeEmpty;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.error.ShouldNotContainAtIndex.shouldNotContainAtIndex;
-import static org.assertj.core.internal.Arrays.assertIsArray;
+import static org.assertj.core.internal.ArrayElementsAssertions.assertIsArray;
 import static org.assertj.core.internal.CommonValidations.checkIndexValueIsValid;
 import static org.assertj.core.util.Arrays.sizeOf;
 

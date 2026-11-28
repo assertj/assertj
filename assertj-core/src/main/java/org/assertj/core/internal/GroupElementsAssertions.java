@@ -30,7 +30,7 @@ import static org.assertj.core.error.ShouldNotBeEmpty.shouldNotBeEmpty;
 import static org.assertj.core.error.ShouldSatisfy.shouldSatisfyExactlyInAnyOrder;
 import static org.assertj.core.error.ShouldSatisfyOnlyOnce.shouldSatisfyOnlyOnce;
 import static org.assertj.core.error.ZippedElementsShouldSatisfy.zippedElementsShouldSatisfy;
-import static org.assertj.core.internal.Arrays.assertIsArray;
+import static org.assertj.core.internal.ArrayElementsAssertions.assertIsArray;
 import static org.assertj.core.internal.CommonValidations.checkPredicateIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkSizes;
 import static org.assertj.core.internal.CommonValidations.hasSameSizeAsCheck;

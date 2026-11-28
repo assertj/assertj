@@ -106,67 +106,22 @@ import org.assertj.core.api.AssertionInfo;
 import org.assertj.core.api.Condition;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
-import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.util.ArrayWrapperList;
 
-/**
- * Assertions for object and primitive arrays. It trades off performance for DRY.
- *
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Nicolas François
- * @author Florent Biville
- */
-public class Arrays {
+/// Stateless assertions for object and primitive arrays, shared by the array asserts.
+///
+/// Assertions comparing array elements take the [ComparisonStrategy] to use.
+/// It trades off performance for DRY.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Nicolas François
+/// @author Florent Biville
+public final class ArrayElementsAssertions {
 
-  private static final Arrays INSTANCE = new Arrays();
-  private final ComparisonStrategy comparisonStrategy;
-
-  /**
-   * Returns the singleton instance of this class based on {@link StandardComparisonStrategy}.
-   *
-   * @return the singleton instance of this class based on {@link StandardComparisonStrategy}.
-   */
-  public static Arrays instance() {
-    return INSTANCE;
-  }
-
-  /** Creates array assertions using the standard comparison strategy. */
-  public Arrays() {
-    this(StandardComparisonStrategy.instance());
-  }
-
-  /**
-   * Creates array assertions using the given comparison strategy.
-   *
-   * @param comparisonStrategy the comparison strategy to use
-   */
-  public Arrays(ComparisonStrategy comparisonStrategy) {
-    this.comparisonStrategy = comparisonStrategy;
-  }
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  /**
-   * Returns the configured comparator, if any.
-   *
-   * @return the configured comparator or {@code null}
-   */
-  public Comparator<?> getComparator() {
-    if (!(comparisonStrategy instanceof ComparatorBasedComparisonStrategy)) return null;
-    return ((ComparatorBasedComparisonStrategy) comparisonStrategy).getComparator();
-  }
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  /**
-   * Returns the configured comparison strategy.
-   *
-   * @return the comparison strategy
-   */
-  public ComparisonStrategy getComparisonStrategy() {
-    return comparisonStrategy;
-  }
+  private ArrayElementsAssertions() {}
 
   /**
    * Verifies that the given value is an array.
@@ -178,52 +133,52 @@ public class Arrays {
     if (!isArray(array)) throw AssertionErrorCreator.instance().assertionError(info, shouldBeAnArray(array));
   }
 
-  public void assertNullOrEmpty(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array) {
+  public static void assertNullOrEmpty(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array) {
     if (array != null && !isArrayEmpty(array)) throw assertionErrorCreator.assertionError(info, shouldBeNullOrEmpty(array));
   }
 
-  public void assertEmpty(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array) {
+  public static void assertEmpty(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array) {
     assertNotNull(info, array);
     if (!isArrayEmpty(array)) throw assertionErrorCreator.assertionError(info, shouldBeEmpty(array));
   }
 
-  public void assertHasSize(AssertionInfo info, Object array, int expectedSize) {
+  public static void assertHasSize(AssertionInfo info, Object array, int expectedSize) {
     assertNotNull(info, array);
     int sizeOfActual = sizeOf(array);
     checkSizes(array, sizeOfActual, expectedSize, info);
   }
 
-  public void assertHasSizeGreaterThan(AssertionInfo info, Object array, int boundary) {
+  public static void assertHasSizeGreaterThan(AssertionInfo info, Object array, int boundary) {
     assertNotNull(info, array);
     int sizeOfActual = sizeOf(array);
     checkSizeGreaterThan(array, boundary, sizeOfActual, info);
   }
 
-  public void assertHasSizeGreaterThanOrEqualTo(AssertionInfo info, Object array, int boundary) {
+  public static void assertHasSizeGreaterThanOrEqualTo(AssertionInfo info, Object array, int boundary) {
     assertNotNull(info, array);
     int sizeOfActual = sizeOf(array);
     checkSizeGreaterThanOrEqualTo(array, boundary, sizeOfActual, info);
   }
 
-  public void assertHasSizeLessThan(AssertionInfo info, Object array, int boundary) {
+  public static void assertHasSizeLessThan(AssertionInfo info, Object array, int boundary) {
     assertNotNull(info, array);
     int sizeOfActual = sizeOf(array);
     checkSizeLessThan(array, boundary, sizeOfActual, info);
   }
 
-  public void assertHasSizeLessThanOrEqualTo(AssertionInfo info, Object array, int expectedSize) {
+  public static void assertHasSizeLessThanOrEqualTo(AssertionInfo info, Object array, int expectedSize) {
     assertNotNull(info, array);
     int sizeOfActual = sizeOf(array);
     checkSizeLessThanOrEqualTo(array, expectedSize, sizeOfActual, info);
   }
 
-  public void assertHasSizeBetween(AssertionInfo info, Object array, int lowerBoundary, int higherBoundary) {
+  public static void assertHasSizeBetween(AssertionInfo info, Object array, int lowerBoundary, int higherBoundary) {
     assertNotNull(info, array);
     int sizeOfActual = sizeOf(array);
     checkSizeBetween(array, lowerBoundary, higherBoundary, sizeOfActual, info);
   }
 
-  public void assertHasSameSizeAs(AssertionInfo info, Object array, Iterable<?> other) {
+  public static void assertHasSameSizeAs(AssertionInfo info, Object array, Iterable<?> other) {
     assertNotNull(info, array);
     hasSameSizeAsCheck(info, array, other, sizeOf(array));
   }
@@ -235,7 +190,7 @@ public class Arrays {
    * @param array the actual array
    * @param other the array to compare with
    */
-  public void assertHasSameSizeAs(AssertionInfo info, Object array, Object other) {
+  public static void assertHasSameSizeAs(AssertionInfo info, Object array, Object other) {
     assertNotNull(info, array);
     assertIsArray(info, array);
     assertIsArray(info, other);
@@ -248,68 +203,74 @@ public class Arrays {
    *
    * @param info assertion information
    * @param assertionErrorCreator assertionError handler
+   * @param comparisonStrategy the strategy used to compare the array elements
    * @param actual the actual array
    * @param values the expected values
    */
-  public void assertContains(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual, Object values) {
+  public static void assertContains(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                    ComparisonStrategy comparisonStrategy, Object actual, Object values) {
     if (commonChecks(info, assertionErrorCreator, actual, values)) return;
     Set<Object> notFound = new LinkedHashSet<>();
     int valueCount = sizeOf(values);
     for (int i = 0; i < valueCount; i++) {
       Object value = Array.get(values, i);
-      if (!arrayContains(actual, value)) notFound.add(value);
+      if (!arrayContains(comparisonStrategy, actual, value)) notFound.add(value);
     }
     if (!notFound.isEmpty())
       throw assertionErrorCreator.assertionError(info, shouldContain(actual, values, notFound, comparisonStrategy));
   }
 
-  public void assertcontainsAll(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
-                                Iterable<?> iterable) {
+  public static void assertcontainsAll(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                       ComparisonStrategy comparisonStrategy, Object array,
+                                       Iterable<?> iterable) {
     if (iterable == null) throw iterableToLookForIsNull();
     assertNotNull(info, array);
     Object[] values = newArrayList(iterable).toArray();
     Set<Object> notFound = new LinkedHashSet<>();
     for (Object value : values) {
-      if (!arrayContains(array, value)) notFound.add(value);
+      if (!arrayContains(comparisonStrategy, array, value)) notFound.add(value);
     }
     if (!notFound.isEmpty())
       throw assertionErrorCreator.assertionError(info, shouldContain(array, values, notFound, comparisonStrategy));
   }
 
-  public void assertContains(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array, Object value,
-                             Index index) {
+  public static void assertContains(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                    ComparisonStrategy comparisonStrategy, Object array, Object value,
+                                    Index index) {
     assertNotNull(info, array);
     assertNotEmpty(info, assertionErrorCreator, array);
     checkIndexValueIsValid(index, sizeOf(array) - 1);
     Object actualElement = Array.get(array, index.value);
-    if (!areEqual(actualElement, value))
+    if (!areEqual(comparisonStrategy, actualElement, value))
       throw assertionErrorCreator.assertionError(info, shouldContainAtIndex(array, value, index, Array.get(array, index.value),
                                                                             comparisonStrategy));
   }
 
-  public void assertNotEmpty(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array) {
+  public static void assertNotEmpty(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array) {
     assertNotNull(info, array);
     if (isArrayEmpty(array)) throw assertionErrorCreator.assertionError(info, shouldNotBeEmpty());
   }
 
-  public void assertDoesNotContain(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array, Object value,
-                                   Index index) {
+  public static void assertDoesNotContain(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                          ComparisonStrategy comparisonStrategy, Object array, Object value,
+                                          Index index) {
     assertNotNull(info, array);
     checkIndexValueIsValid(index, Integer.MAX_VALUE);
     if (index.value >= sizeOf(array)) return;
-    if (areEqual(Array.get(array, index.value), value))
+    if (areEqual(comparisonStrategy, Array.get(array, index.value), value))
       throw assertionErrorCreator.assertionError(info, shouldNotContainAtIndex(array, value, index, comparisonStrategy));
   }
 
-  public void assertContainsOnly(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual, Object values) {
+  public static void assertContainsOnly(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                        ComparisonStrategy comparisonStrategy, Object actual, Object values) {
     if (commonChecks(info, assertionErrorCreator, actual, values)) return;
     List<Object> notExpected = asList(actual);
     List<Object> notFound = asList(values);
 
     for (Object value : asList(values)) {
-      if (iterableContains(notExpected, value)) {
-        iterableRemoves(notExpected, value);
-        iterableRemoves(notFound, value);
+      if (iterableContains(comparisonStrategy, notExpected, value)) {
+        iterableRemoves(comparisonStrategy, notExpected, value);
+        iterableRemoves(comparisonStrategy, notFound, value);
       }
     }
 
@@ -320,7 +281,7 @@ public class Arrays {
     }
   }
 
-  public void assertContainsOnlyNulls(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object[] actual) {
+  public static void assertContainsOnlyNulls(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object[] actual) {
     assertNotNull(info, actual);
     // empty => no null elements => assertionError
     if (actual.length == 0) throw assertionErrorCreator.assertionError(info, shouldContainOnlyNulls(actual));
@@ -333,8 +294,9 @@ public class Arrays {
       throw assertionErrorCreator.assertionError(info, shouldContainOnlyNulls(actual, nonNullElements));
   }
 
-  public void assertContainsExactly(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual,
-                                    Object values) {
+  public static void assertContainsExactly(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                           ComparisonStrategy comparisonStrategy, Object actual,
+                                           Object values) {
     if (commonChecks(info, assertionErrorCreator, actual, values)) return;
     assertIsArray(info, actual);
     assertIsArray(info, values);
@@ -347,7 +309,7 @@ public class Arrays {
       for (int i = 0; i < arrayLength; i++) {
         Object actualElement = Array.get(actual, i);
         Object expectedElement = Array.get(values, i);
-        if (!areEqual(actualElement, expectedElement))
+        if (!areEqual(comparisonStrategy, actualElement, expectedElement))
           throw assertionErrorCreator.assertionError(info,
                                                      elementsDifferAtIndex(actualElement, expectedElement, i,
                                                                            comparisonStrategy),
@@ -361,16 +323,17 @@ public class Arrays {
                                                asList(actual), asList(values));
   }
 
-  public void assertContainsExactlyInAnyOrder(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual,
-                                              Object values) {
+  public static void assertContainsExactlyInAnyOrder(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                     ComparisonStrategy comparisonStrategy, Object actual,
+                                                     Object values) {
     if (commonChecks(info, assertionErrorCreator, actual, values)) return;
     List<Object> notExpected = asList(actual);
     List<Object> notFound = asList(values);
 
     for (Object value : asList(values)) {
-      if (iterableContains(notExpected, value)) {
-        iterablesRemoveFirst(notExpected, value);
-        iterablesRemoveFirst(notFound, value);
+      if (iterableContains(comparisonStrategy, notExpected, value)) {
+        iterablesRemoveFirst(comparisonStrategy, notExpected, value);
+        iterablesRemoveFirst(comparisonStrategy, notFound, value);
       }
     }
 
@@ -380,17 +343,18 @@ public class Arrays {
                                                                                     comparisonStrategy));
   }
 
-  public void assertContainsOnlyOnce(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual,
-                                     Object values) {
+  public static void assertContainsOnlyOnce(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                            ComparisonStrategy comparisonStrategy, Object actual,
+                                            Object values) {
     if (commonChecks(info, assertionErrorCreator, actual, values))
       return;
     Iterable<?> actualDuplicates = comparisonStrategy.duplicatesFrom(asList(actual));
     Set<Object> notFound = new LinkedHashSet<>();
     Set<Object> notOnlyOnce = new LinkedHashSet<>();
     for (Object expectedElement : asList(values)) {
-      if (!arrayContains(actual, expectedElement)) {
+      if (!arrayContains(comparisonStrategy, actual, expectedElement)) {
         notFound.add(expectedElement);
-      } else if (iterableContains(actualDuplicates, expectedElement)) {
+      } else if (iterableContains(comparisonStrategy, actualDuplicates, expectedElement)) {
         notOnlyOnce.add(expectedElement);
       }
     }
@@ -400,37 +364,39 @@ public class Arrays {
     // assertion succeeded
   }
 
-  private boolean iterableContains(Iterable<?> actual, Object value) {
+  private static boolean iterableContains(ComparisonStrategy comparisonStrategy, Iterable<?> actual, Object value) {
     return comparisonStrategy.iterableContains(actual, value);
   }
 
-  private void iterablesRemoveFirst(Collection<?> actual, Object value) {
+  private static void iterablesRemoveFirst(ComparisonStrategy comparisonStrategy, Collection<?> actual, Object value) {
     comparisonStrategy.iterablesRemoveFirst(actual, value);
   }
 
-  private void iterableRemoves(Collection<?> actual, Object value) {
+  private static void iterableRemoves(ComparisonStrategy comparisonStrategy, Collection<?> actual, Object value) {
     comparisonStrategy.iterableRemoves(actual, value);
   }
 
-  public void assertContainsSequence(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual,
-                                     Object sequence) {
+  public static void assertContainsSequence(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                            ComparisonStrategy comparisonStrategy, Object actual,
+                                            Object sequence) {
     if (commonChecks(info, assertionErrorCreator, actual, sequence)) return;
     // look for given sequence, stop check when there are not enough elements remaining in actual to contain sequence
     int lastIndexWhereSequenceCanBeFound = sizeOf(actual) - sizeOf(sequence);
     for (int actualIndex = 0; actualIndex <= lastIndexWhereSequenceCanBeFound; actualIndex++) {
-      if (containsSequenceAtGivenIndex(actualIndex, actual, sequence)) return;
+      if (containsSequenceAtGivenIndex(comparisonStrategy, actualIndex, actual, sequence)) return;
     }
     throw assertionErrorCreator.assertionError(info, shouldContainSequence(actual, sequence, comparisonStrategy));
   }
 
-  public void assertDoesNotContainSequence(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual,
-                                           Object sequence) {
+  public static void assertDoesNotContainSequence(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                  ComparisonStrategy comparisonStrategy, Object actual,
+                                                  Object sequence) {
     if (commonChecks(info, assertionErrorCreator, actual, sequence)) return;
 
     // look for given sequence, stop check when there are not enough elements remaining in actual to contain sequence
     int lastIndexWhereSequenceCanBeFound = sizeOf(actual) - sizeOf(sequence);
     for (int actualIndex = 0; actualIndex <= lastIndexWhereSequenceCanBeFound; actualIndex++) {
-      if (containsSequenceAtGivenIndex(actualIndex, actual, sequence)) {
+      if (containsSequenceAtGivenIndex(comparisonStrategy, actualIndex, actual, sequence)) {
         throw assertionErrorCreator.assertionError(info,
                                                    shouldNotContainSequence(actual, sequence, actualIndex, comparisonStrategy));
       }
@@ -440,22 +406,25 @@ public class Arrays {
   /**
    * Return true if actualArray contains exactly the given sequence at given starting index, false otherwise.
    *
+   * @param comparisonStrategy the strategy used to compare the array elements
    * @param actualStartIndex the index to start looking for sequence in actualArray
    * @param actualArray the actual array to search sequence in
    * @param sequence the sequence to look for
    * @return true if actualArray contains exactly the given sequence at given starting index, false otherwise.
    */
-  private boolean containsSequenceAtGivenIndex(int actualStartIndex, Object actualArray, Object sequence) {
+  private static boolean containsSequenceAtGivenIndex(ComparisonStrategy comparisonStrategy, int actualStartIndex,
+                                                      Object actualArray, Object sequence) {
     int sequenceSize = sizeOf(sequence);
     for (int i = 0; i < sequenceSize; i++) {
-      if (areEqual(Array.get(sequence, i), Array.get(actualArray, i + actualStartIndex))) continue;
+      if (areEqual(comparisonStrategy, Array.get(sequence, i), Array.get(actualArray, i + actualStartIndex))) continue;
       return false;
     }
     return true;
   }
 
-  public void assertContainsSubsequence(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual,
-                                        Object subsequence) {
+  public static void assertContainsSubsequence(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                               ComparisonStrategy comparisonStrategy, Object actual,
+                                               Object subsequence) {
     if (commonChecks(info, assertionErrorCreator, actual, subsequence)) return;
 
     int sizeOfActual = sizeOf(actual);
@@ -467,7 +436,7 @@ public class Arrays {
     int actualIndex = 0;
     int subsequenceIndex = 0;
     while (actualIndex < sizeOfActual && subsequenceIndex < sizeOfSubsequence) {
-      if (areEqual(Array.get(actual, actualIndex), Array.get(subsequence, subsequenceIndex))) {
+      if (areEqual(comparisonStrategy, Array.get(actual, actualIndex), Array.get(subsequence, subsequenceIndex))) {
         subsequenceIndex++;
       }
       actualIndex++;
@@ -498,8 +467,9 @@ public class Arrays {
     }
   }
 
-  public void assertDoesNotContainSubsequence(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual,
-                                              Object subsequence) {
+  public static void assertDoesNotContainSubsequence(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                     ComparisonStrategy comparisonStrategy, Object actual,
+                                                     Object subsequence) {
     if (commonChecks(info, assertionErrorCreator, actual, subsequence)) return;
 
     int sizeOfActual = sizeOf(actual);
@@ -513,7 +483,7 @@ public class Arrays {
     int subsequenceStartIndex = 0;
 
     while (actualIndex <= lastIndexWhereEndOfSubsequenceCanBeFound && subsequenceIndex < sizeOfSubsequence) {
-      if (areEqual(Array.get(actual, actualIndex), Array.get(subsequence, subsequenceIndex))) {
+      if (areEqual(comparisonStrategy, Array.get(actual, actualIndex), Array.get(subsequence, subsequenceIndex))) {
         if (subsequenceIndex == 0) {
           subsequenceStartIndex = actualIndex;
         }
@@ -529,28 +499,30 @@ public class Arrays {
     }
   }
 
-  private boolean areEqual(Object actual, Object other) {
+  private static boolean areEqual(ComparisonStrategy comparisonStrategy, Object actual, Object other) {
     return comparisonStrategy.areEqual(actual, other);
   }
 
-  public void assertDoesNotContain(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array, Object values) {
+  public static void assertDoesNotContain(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                          ComparisonStrategy comparisonStrategy, Object array, Object values) {
     checkIsNotNullAndNotEmpty(values);
     assertNotNull(info, array);
     Set<Object> found = new LinkedHashSet<>();
     int valuesSize = sizeOf(values);
     for (int i = 0; i < valuesSize; i++) {
       Object value = Array.get(values, i);
-      if (arrayContains(array, value)) found.add(value);
+      if (arrayContains(comparisonStrategy, array, value)) found.add(value);
     }
     if (!found.isEmpty())
       throw assertionErrorCreator.assertionError(info, shouldNotContain(array, values, found, comparisonStrategy));
   }
 
-  private boolean arrayContains(Object array, Object value) {
+  private static boolean arrayContains(ComparisonStrategy comparisonStrategy, Object array, Object value) {
     return comparisonStrategy.arrayContains(array, value);
   }
 
-  public void assertDoesNotHaveDuplicates(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array) {
+  public static void assertDoesNotHaveDuplicates(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                 ComparisonStrategy comparisonStrategy, Object array) {
     assertNotNull(info, array);
     ArrayWrapperList wrapped = wrap(array);
     Iterable<?> duplicates = comparisonStrategy.duplicatesFrom(wrapped);
@@ -558,15 +530,17 @@ public class Arrays {
       throw assertionErrorCreator.assertionError(info, shouldNotHaveDuplicates(array, duplicates, comparisonStrategy));
   }
 
-  public void assertStartsWith(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual, Object sequence) {
+  public static void assertStartsWith(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                      ComparisonStrategy comparisonStrategy, Object actual, Object sequence) {
     if (commonChecks(info, assertionErrorCreator, actual, sequence))
       return;
     int sequenceSize = sizeOf(sequence);
     int arraySize = sizeOf(actual);
-    if (arraySize < sequenceSize) throw arrayDoesNotStartWithSequence(info, assertionErrorCreator, actual, sequence);
+    if (arraySize < sequenceSize)
+      throw arrayDoesNotStartWithSequence(info, assertionErrorCreator, comparisonStrategy, actual, sequence);
     for (int i = 0; i < sequenceSize; i++) {
-      if (!areEqual(Array.get(sequence, i), Array.get(actual, i)))
-        throw arrayDoesNotStartWithSequence(info, assertionErrorCreator, actual, sequence);
+      if (!areEqual(comparisonStrategy, Array.get(sequence, i), Array.get(actual, i)))
+        throw arrayDoesNotStartWithSequence(info, assertionErrorCreator, comparisonStrategy, actual, sequence);
     }
   }
 
@@ -585,28 +559,32 @@ public class Arrays {
     assertNotNull(info, actual);
   }
 
-  private AssertionError arrayDoesNotStartWithSequence(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
-                                                       Object array,
-                                                       Object sequence) {
+  private static AssertionError arrayDoesNotStartWithSequence(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                              ComparisonStrategy comparisonStrategy,
+                                                              Object array,
+                                                              Object sequence) {
     return assertionErrorCreator.assertionError(info, shouldStartWith(array, sequence, comparisonStrategy));
   }
 
-  public void assertEndsWith(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual, Object first,
-                             Object[] rest) {
+  public static void assertEndsWith(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                    ComparisonStrategy comparisonStrategy, Object actual, Object first,
+                                    Object[] rest) {
     Object[] sequence = prepend(first, rest);
-    assertEndsWith(info, assertionErrorCreator, actual, sequence);
+    assertEndsWith(info, assertionErrorCreator, comparisonStrategy, actual, sequence);
   }
 
-  public void assertEndsWith(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual, Object sequence) {
+  public static void assertEndsWith(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                    ComparisonStrategy comparisonStrategy, Object actual, Object sequence) {
     checkNulls(info, actual, sequence);
     int sequenceSize = sizeOf(sequence);
     int arraySize = sizeOf(actual);
-    if (arraySize < sequenceSize) throw arrayDoesNotEndWithSequence(info, assertionErrorCreator, actual, sequence);
+    if (arraySize < sequenceSize)
+      throw arrayDoesNotEndWithSequence(info, assertionErrorCreator, comparisonStrategy, actual, sequence);
     for (int i = 0; i < sequenceSize; i++) {
       int sequenceIndex = sequenceSize - (i + 1);
       int arrayIndex = arraySize - (i + 1);
-      if (!areEqual(Array.get(sequence, sequenceIndex), Array.get(actual, arrayIndex)))
-        throw arrayDoesNotEndWithSequence(info, assertionErrorCreator, actual, sequence);
+      if (!areEqual(comparisonStrategy, Array.get(sequence, sequenceIndex), Array.get(actual, arrayIndex)))
+        throw arrayDoesNotEndWithSequence(info, assertionErrorCreator, comparisonStrategy, actual, sequence);
     }
   }
 
@@ -615,18 +593,20 @@ public class Arrays {
    *
    * @param info assertion information
    * @param assertionErrorCreator assertionError handler
+   * @param comparisonStrategy the strategy used to compare the array elements
    * @param actual the actual array
    * @param values the values that may be present
    */
-  public void assertIsSubsetOf(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual,
-                               Iterable<?> values) {
+  public static void assertIsSubsetOf(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                      ComparisonStrategy comparisonStrategy, Object actual,
+                                      Iterable<?> values) {
     assertNotNull(info, actual);
     checkIterableIsNotNull(values);
     List<Object> extra = newArrayList();
     int sizeOfActual = sizeOf(actual);
     for (int i = 0; i < sizeOfActual; i++) {
       Object actualElement = Array.get(actual, i);
-      if (!iterableContains(values, actualElement)) {
+      if (!iterableContains(comparisonStrategy, values, actualElement)) {
         extra.add(actualElement);
       }
     }
@@ -635,14 +615,18 @@ public class Arrays {
     }
   }
 
-  public void assertContainsNull(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array) {
+  public static void assertContainsNull(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                        ComparisonStrategy comparisonStrategy, Object array) {
     assertNotNull(info, array);
-    if (!arrayContains(array, null)) throw assertionErrorCreator.assertionError(info, shouldContainNull(array));
+    if (!arrayContains(comparisonStrategy, array, null))
+      throw assertionErrorCreator.assertionError(info, shouldContainNull(array));
   }
 
-  public void assertDoesNotContainNull(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array) {
+  public static void assertDoesNotContainNull(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                              ComparisonStrategy comparisonStrategy, Object array) {
     assertNotNull(info, array);
-    if (arrayContains(array, null)) throw assertionErrorCreator.assertionError(info, shouldNotContainNull(array));
+    if (arrayContains(comparisonStrategy, array, null))
+      throw assertionErrorCreator.assertionError(info, shouldNotContainNull(array));
   }
 
   /**
@@ -654,8 +638,8 @@ public class Arrays {
    * @param array the actual array
    * @param condition the condition to satisfy
    */
-  public <E> void assertAre(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
-                            Condition<E> condition) {
+  public static <E> void assertAre(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
+                                   Condition<E> condition) {
     List<E> notMatchingCondition = getElementsNotMatchingCondition(info, assertionErrorCreator, array, condition);
     if (!notMatchingCondition.isEmpty())
       throw assertionErrorCreator.assertionError(info, elementsShouldBe(array, notMatchingCondition, condition));
@@ -670,8 +654,8 @@ public class Arrays {
    * @param array the actual array
    * @param condition the condition not to satisfy
    */
-  public <E> void assertAreNot(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
-                               Condition<E> condition) {
+  public static <E> void assertAreNot(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
+                                      Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
     if (!matchingElements.isEmpty())
       throw assertionErrorCreator.assertionError(info, elementsShouldNotBe(array, matchingElements, condition));
@@ -686,8 +670,8 @@ public class Arrays {
    * @param array the actual array
    * @param condition the condition to have
    */
-  public <E> void assertHave(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
-                             Condition<E> condition) {
+  public static <E> void assertHave(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
+                                    Condition<E> condition) {
     List<E> notMatchingCondition = getElementsNotMatchingCondition(info, assertionErrorCreator, array, condition);
     if (!notMatchingCondition.isEmpty())
       throw assertionErrorCreator.assertionError(info, elementsShouldHave(array, notMatchingCondition, condition));
@@ -702,8 +686,8 @@ public class Arrays {
    * @param array the actual array
    * @param condition the condition not to have
    */
-  public <E> void assertHaveNot(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
-                                Condition<E> condition) {
+  public static <E> void assertHaveNot(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
+                                       Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
     if (!matchingElements.isEmpty())
       throw assertionErrorCreator.assertionError(info, elementsShouldNotHave(array, matchingElements, condition));
@@ -719,8 +703,8 @@ public class Arrays {
    * @param times the minimum number of matches
    * @param condition the condition to satisfy
    */
-  public <E> void assertAreAtLeast(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
-                                   int times, Condition<E> condition) {
+  public static <E> void assertAreAtLeast(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
+                                          int times, Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
     if (matchingElements.size() < times)
       throw assertionErrorCreator.assertionError(info, elementsShouldBeAtLeast(array, times, condition));
@@ -736,8 +720,8 @@ public class Arrays {
    * @param times the maximum number of matches
    * @param condition the condition to satisfy
    */
-  public <E> void assertAreAtMost(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
-                                  int times, Condition<E> condition) {
+  public static <E> void assertAreAtMost(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
+                                         int times, Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
     if (matchingElements.size() > times)
       throw assertionErrorCreator.assertionError(info, elementsShouldBeAtMost(array, times, condition));
@@ -753,8 +737,8 @@ public class Arrays {
    * @param times the expected number of matches
    * @param condition the condition to satisfy
    */
-  public <E> void assertAreExactly(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
-                                   int times, Condition<E> condition) {
+  public static <E> void assertAreExactly(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
+                                          int times, Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
     if (matchingElements.size() != times)
       throw assertionErrorCreator.assertionError(info, elementsShouldBeExactly(array, times, condition));
@@ -770,8 +754,8 @@ public class Arrays {
    * @param times the minimum number of matches
    * @param condition the condition to have
    */
-  public <E> void assertHaveAtLeast(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
-                                    int times, Condition<E> condition) {
+  public static <E> void assertHaveAtLeast(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
+                                           int times, Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
     if (matchingElements.size() < times)
       throw assertionErrorCreator.assertionError(info, elementsShouldHaveAtLeast(array, times, condition));
@@ -788,8 +772,8 @@ public class Arrays {
    * @param times the maximum number of matches
    * @param condition the condition to have
    */
-  public <E> void assertHaveAtMost(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
-                                   int times, Condition<E> condition) {
+  public static <E> void assertHaveAtMost(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
+                                          int times, Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
     if (matchingElements.size() > times)
       throw assertionErrorCreator.assertionError(info, elementsShouldHaveAtMost(array, times, condition));
@@ -806,8 +790,8 @@ public class Arrays {
    * @param times the expected number of matches
    * @param condition the condition to have
    */
-  public <E> void assertHaveExactly(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
-                                    int times, Condition<E> condition) {
+  public static <E> void assertHaveExactly(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
+                                           int times, Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
     if (matchingElements.size() != times)
       throw assertionErrorCreator.assertionError(info, elementsShouldHaveExactly(array, times, condition));
@@ -818,35 +802,38 @@ public class Arrays {
    *
    * @param info assertion information
    * @param assertionErrorCreator assertionError handler
+   * @param comparisonStrategy the strategy used to compare the array elements
    * @param actual the actual array
    * @param values the values of which at least one is expected
    */
-  public void assertContainsAnyOf(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object actual, Object values) {
+  public static void assertContainsAnyOf(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                         ComparisonStrategy comparisonStrategy, Object actual, Object values) {
     if (commonChecks(info, assertionErrorCreator, actual, values)) return;
     assertIsArray(info, actual);
     assertIsArray(info, values);
 
     List<Object> valuesToSearchFor = asList(values);
     for (Object element : asList(actual)) {
-      if (iterableContains(valuesToSearchFor, element)) return;
+      if (iterableContains(comparisonStrategy, valuesToSearchFor, element)) return;
     }
     throw assertionErrorCreator.assertionError(info, shouldContainAnyOf(actual, values, comparisonStrategy));
 
   }
 
-  private <E> List<E> getElementsMatchingCondition(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
-                                                   Condition<E> condition) {
+  private static <E> List<E> getElementsMatchingCondition(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                          Object array,
+                                                          Condition<E> condition) {
     return filterElements(info, assertionErrorCreator, array, condition, false);
   }
 
-  private <E> List<E> getElementsNotMatchingCondition(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
-                                                      Object array, Condition<E> condition) {
+  private static <E> List<E> getElementsNotMatchingCondition(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                             Object array, Condition<E> condition) {
     return filterElements(info, assertionErrorCreator, array, condition, true);
   }
 
   @SuppressWarnings("unchecked")
-  private <E> List<E> filterElements(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
-                                     Condition<E> condition, boolean negateCondition) throws AssertionError {
+  private static <E> List<E> filterElements(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
+                                            Condition<E> condition, boolean negateCondition) throws AssertionError {
     assertNotNull(info, array);
     checkConditionIsNotNull(condition);
     try {
@@ -862,7 +849,8 @@ public class Arrays {
     }
   }
 
-  public void assertIsSorted(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array) {
+  public static void assertIsSorted(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                    ComparisonStrategy comparisonStrategy, Object array) {
     assertNotNull(info, array);
     if (comparisonStrategy instanceof ComparatorBasedComparisonStrategy strategy) {
       // instead of comparing array elements with their natural comparator, use the one set by client.
@@ -956,9 +944,10 @@ public class Arrays {
     if (values == null) throw arrayOfValuesToLookForIsNull();
   }
 
-  private AssertionError arrayDoesNotEndWithSequence(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
-                                                     Object array,
-                                                     Object sequence) {
+  private static AssertionError arrayDoesNotEndWithSequence(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                            ComparisonStrategy comparisonStrategy,
+                                                            Object array,
+                                                            Object sequence) {
     return assertionErrorCreator.assertionError(info, shouldEndWith(array, sequence, comparisonStrategy));
   }
 
@@ -972,11 +961,12 @@ public class Arrays {
     if (isArrayEmpty(values)) throw assertionErrorCreator.assertionError(info, actualIsNotEmpty(actual));
   }
 
-  public <T> void assertDoesNotContainAnyElementsOf(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
-                                                    Object[] actual, Iterable<? extends T> iterable) {
+  public static <T> void assertDoesNotContainAnyElementsOf(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+                                                           ComparisonStrategy comparisonStrategy,
+                                                           Object[] actual, Iterable<? extends T> iterable) {
     CommonValidations.checkIsNotNullAndNotEmpty(iterable);
     List<T> values = newArrayList(iterable);
-    assertDoesNotContain(info, assertionErrorCreator, actual, values.toArray());
+    assertDoesNotContain(info, assertionErrorCreator, comparisonStrategy, actual, values.toArray());
   }
 
   public static void assertHasAtLeastOneElementOfType(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
