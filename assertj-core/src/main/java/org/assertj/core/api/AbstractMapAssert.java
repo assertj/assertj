@@ -16,17 +16,59 @@
 package org.assertj.core.api;
 
 import static java.util.Collections.singleton;
+import static java.util.Objects.deepEquals;
+import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.Assertions.entry;
 import static org.assertj.core.api.MapSizeAssert.nullMapSizeAssert;
 import static org.assertj.core.description.Description.mostRelevantDescription;
+import static org.assertj.core.error.ElementsShouldBe.elementsShouldBe;
+import static org.assertj.core.error.ElementsShouldSatisfy.elementsShouldSatisfy;
+import static org.assertj.core.error.ElementsShouldSatisfy.elementsShouldSatisfyAny;
+import static org.assertj.core.error.NoElementsShouldSatisfy.noElementsShouldSatisfy;
+import static org.assertj.core.error.ShouldBeEmpty.shouldBeEmpty;
+import static org.assertj.core.error.ShouldBeNullOrEmpty.shouldBeNullOrEmpty;
 import static org.assertj.core.error.ShouldBeUnmodifiable.shouldBeUnmodifiable;
+import static org.assertj.core.error.ShouldContainAnyOf.shouldContainAnyOf;
+import static org.assertj.core.error.ShouldContainEntries.shouldContainEntries;
+import static org.assertj.core.error.ShouldContainEntry.shouldContainEntry;
+import static org.assertj.core.error.ShouldContainExactly.elementsDifferAtIndex;
+import static org.assertj.core.error.ShouldContainExactly.shouldContainExactly;
+import static org.assertj.core.error.ShouldContainKey.shouldContainKey;
+import static org.assertj.core.error.ShouldContainKeys.shouldContainKeys;
+import static org.assertj.core.error.ShouldContainOnly.shouldContainOnly;
+import static org.assertj.core.error.ShouldContainOnlyKeys.shouldContainOnlyKeys;
+import static org.assertj.core.error.ShouldContainValue.shouldContainValue;
+import static org.assertj.core.error.ShouldContainValues.shouldContainValues;
+import static org.assertj.core.error.ShouldNotBeEmpty.shouldNotBeEmpty;
+import static org.assertj.core.error.ShouldNotContain.shouldNotContain;
+import static org.assertj.core.error.ShouldNotContainKeys.shouldNotContainKeys;
+import static org.assertj.core.error.ShouldNotContainValue.shouldNotContainValue;
 import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.extractor.Extractors.descriptionOf;
+import static org.assertj.core.internal.Arrays.assertIsArray;
+import static org.assertj.core.internal.CommonValidations.checkConditionIsNotNull;
+import static org.assertj.core.internal.CommonValidations.checkSizeBetween;
+import static org.assertj.core.internal.CommonValidations.checkSizeGreaterThan;
+import static org.assertj.core.internal.CommonValidations.checkSizeGreaterThanOrEqualTo;
+import static org.assertj.core.internal.CommonValidations.checkSizeLessThan;
+import static org.assertj.core.internal.CommonValidations.checkSizeLessThanOrEqualTo;
+import static org.assertj.core.internal.CommonValidations.checkSizes;
+import static org.assertj.core.internal.CommonValidations.hasSameSizeAsCheck;
+import static org.assertj.core.internal.ErrorMessages.entriesToLookForIsNull;
+import static org.assertj.core.internal.ErrorMessages.entryToLookForIsNull;
+import static org.assertj.core.internal.ErrorMessages.keysToLookForIsEmpty;
+import static org.assertj.core.internal.ErrorMessages.keysToLookForIsNull;
+import static org.assertj.core.internal.ErrorMessages.mapOfEntriesToLookForIsNull;
+import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsEmpty;
 import static org.assertj.core.util.Arrays.array;
+import static org.assertj.core.util.Arrays.asList;
 import static org.assertj.core.util.Arrays.isArray;
+import static org.assertj.core.util.IterableUtil.toArray;
 import static org.assertj.core.util.IterableUtil.toCollection;
+import static org.assertj.core.util.Preconditions.checkArgument;
 
+import java.lang.reflect.InvocationTargetException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -34,13 +76,19 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.NavigableMap;
+import java.util.Optional;
+import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 import org.assertj.core.annotation.Beta;
@@ -48,8 +96,8 @@ import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionConfiguration;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
 import org.assertj.core.description.Description;
+import org.assertj.core.error.UnsatisfiedRequirement;
 import org.assertj.core.groups.Tuple;
-import org.assertj.core.internal.Maps;
 import org.assertj.core.util.Strings;
 
 /**
@@ -72,8 +120,6 @@ import org.assertj.core.util.Strings;
 public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACTUAL, K, V>, ACTUAL extends Map<K, V>, K, V>
     extends AbstractAssert<SELF, ACTUAL> implements EnumerableAssert<SELF, Map.Entry<? extends K, ? extends V>> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Maps maps = Maps.instance();
   private BiPredicate<? super V, ? super V> valueEquals;
 
   /**
@@ -117,7 +163,7 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @since 3.9.0
    */
   public SELF allSatisfy(BiConsumer<? super K, ? super V> entryRequirements) {
-    return executeAssertion(() -> maps.assertAllSatisfy(info, actual, entryRequirements));
+    return executeAssertion(() -> assertAllSatisfy(entryRequirements));
   }
 
   /**
@@ -149,7 +195,7 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @since 3.12.0
    */
   public SELF anySatisfy(BiConsumer<? super K, ? super V> entryRequirements) {
-    return executeAssertion(() -> maps.assertAnySatisfy(info, actual, entryRequirements));
+    return executeAssertion(() -> assertAnySatisfy(entryRequirements));
   }
 
   /**
@@ -183,7 +229,7 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @since 3.12.0
    */
   public SELF noneSatisfy(BiConsumer<? super K, ? super V> entryRequirements) {
-    return executeAssertion(() -> maps.assertNoneSatisfy(info, actual, entryRequirements));
+    return executeAssertion(() -> assertNoneSatisfy(entryRequirements));
   }
 
   /**
@@ -204,7 +250,9 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> maps.assertNullOrEmpty(info, actual));
+    executeAssertion(() -> {
+      if (actual != null && !actual.isEmpty()) throwAssertionError(shouldBeNullOrEmpty(actual));
+    });
   }
 
   /**
@@ -223,7 +271,10 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> maps.assertEmpty(info, actual));
+    executeAssertion(() -> {
+      isNotNull();
+      if (!actual.isEmpty()) throwAssertionError(shouldBeEmpty(actual));
+    });
   }
 
   /**
@@ -244,7 +295,10 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    */
   @Override
   public SELF isNotEmpty() {
-    return executeAssertion(() -> maps.assertNotEmpty(info, actual));
+    return executeAssertion(() -> {
+      isNotNull();
+      if (actual.isEmpty()) throwAssertionError(shouldNotBeEmpty());
+    });
   }
 
   /**
@@ -268,7 +322,10 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    */
   @Override
   public SELF hasSize(int expected) {
-    return executeAssertion(() -> maps.assertHasSize(info, actual, expected));
+    return executeAssertion(() -> {
+      isNotNull();
+      checkSizes(actual, actual.size(), expected, info);
+    });
   }
 
   /**
@@ -292,7 +349,10 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    */
   @Override
   public SELF hasSizeGreaterThan(int boundary) {
-    return executeAssertion(() -> maps.assertHasSizeGreaterThan(info, actual, boundary));
+    return executeAssertion(() -> {
+      isNotNull();
+      checkSizeGreaterThan(actual, boundary, actual.size(), info);
+    });
   }
 
   /**
@@ -318,7 +378,10 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    */
   @Override
   public SELF hasSizeGreaterThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> maps.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> {
+      isNotNull();
+      checkSizeGreaterThanOrEqualTo(actual, boundary, actual.size(), info);
+    });
   }
 
   /**
@@ -343,7 +406,10 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    */
   @Override
   public SELF hasSizeLessThan(int boundary) {
-    return executeAssertion(() -> maps.assertHasSizeLessThan(info, actual, boundary));
+    return executeAssertion(() -> {
+      isNotNull();
+      checkSizeLessThan(actual, boundary, actual.size(), info);
+    });
   }
 
   /**
@@ -369,7 +435,10 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    */
   @Override
   public SELF hasSizeLessThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> maps.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> {
+      isNotNull();
+      checkSizeLessThanOrEqualTo(actual, boundary, actual.size(), info);
+    });
   }
 
   /**
@@ -395,7 +464,10 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    */
   @Override
   public SELF hasSizeBetween(int lowerBoundary, int higherBoundary) {
-    return executeAssertion(() -> maps.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
+    return executeAssertion(() -> {
+      isNotNull();
+      checkSizeBetween(actual, lowerBoundary, higherBoundary, actual.size(), info);
+    });
   }
 
   /**
@@ -426,7 +498,11 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    */
   @Override
   public SELF hasSameSizeAs(Object other) {
-    return executeAssertion(() -> maps.assertHasSameSizeAs(info, actual, other));
+    return executeAssertion(() -> {
+      isNotNull();
+      assertIsArray(info, other);
+      hasSameSizeAsCheck(info, actual, other, actual.size());
+    });
   }
 
   /**
@@ -453,7 +529,10 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    */
   @Override
   public SELF hasSameSizeAs(Iterable<?> other) {
-    return executeAssertion(() -> maps.assertHasSameSizeAs(info, actual, other));
+    return executeAssertion(() -> {
+      isNotNull();
+      hasSameSizeAsCheck(info, actual, other, actual.size());
+    });
   }
 
   /**
@@ -486,7 +565,10 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @throws AssertionError       if the actual map and the given {@code Map} don't have the same size
    */
   public SELF hasSameSizeAs(Map<?, ?> other) {
-    return executeAssertion(() -> maps.assertHasSameSizeAs(info, actual, other));
+    return executeAssertion(() -> {
+      isNotNull();
+      hasSameSizeAsCheck(info, actual, other, actual.size());
+    });
   }
 
   /**
@@ -528,7 +610,12 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @param entries the expected entries
    */
   protected void assertContains(Map.Entry<? extends K, ? extends V>[] entries) {
-    maps.assertContains(info, actual, entries, valueEquals);
+    failIfNull(entries);
+    isNotNull();
+    // if both actual and values are empty, then assertion passes.
+    if (actual.isEmpty() && entries.length == 0) return;
+    failIfEntriesIsEmptySinceActualIsNotEmpty(entries);
+    failIfAnyEntryNotFoundInActualMap(entries);
   }
 
   /**
@@ -568,7 +655,15 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @param entries the entries of which at least one is expected
    */
   protected void assertContainsAnyOf(Map.Entry<? extends K, ? extends V>[] entries) {
-    maps.assertContainsAnyOf(info, actual, entries, valueEquals);
+    failIfNull(entries);
+    isNotNull();
+    // if both actual and values are empty, then assertion passes.
+    if (actual.isEmpty() && entries.length == 0) return;
+    failIfEntriesIsEmptySinceActualIsNotEmpty(entries);
+    for (Entry<? extends K, ? extends V> entry : entries) {
+      if (mapContainsEntry(actual, entry)) return;
+    }
+    throwAssertionError(shouldContainAnyOf(actual, entries));
   }
 
   /**
@@ -601,7 +696,13 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @throws AssertionError       if the actual map does not contain the given entries.
    */
   public SELF containsAllEntriesOf(Map<? extends K, ? extends V> other) {
-    return executeAssertion(() -> maps.assertContainsAllEntriesOf(info, actual, other, valueEquals));
+    return executeAssertion(() -> {
+      requireNonNull(other, mapOfEntriesToLookForIsNull());
+      isNotNull();
+      // assertion passes if other is empty since actual contains all other entries.
+      if (other.isEmpty()) return;
+      failIfAnyEntryNotFoundInActualMap(toEntries(other));
+    });
   }
 
   /**
@@ -758,7 +859,12 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @since 2.6.0 / 3.6.0
    */
   public SELF hasEntrySatisfying(K key, Condition<? super V> valueCondition) {
-    return executeAssertion(() -> maps.assertHasEntrySatisfying(info, actual, key, valueCondition));
+    return executeAssertion(() -> {
+      assertContainsKeys(array(key));
+      checkConditionIsNotNull(valueCondition);
+      V value = actual.get(key);
+      if (!valueCondition.matches(value)) throwAssertionError(elementsShouldBe(actual, value, valueCondition));
+    });
   }
 
   /**
@@ -792,7 +898,11 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @since 3.6.0
    */
   public SELF hasEntrySatisfying(K key, Consumer<? super V> valueRequirements) {
-    return executeAssertion(() -> maps.assertHasEntrySatisfying(info, actual, key, valueRequirements));
+    return executeAssertion(() -> {
+      assertContainsKeys(array(key));
+      requireNonNull(valueRequirements, "The Consumer<V> expressing the assertions requirements must not be null");
+      valueRequirements.accept(actual.get(key));
+    });
   }
 
   /**
@@ -828,7 +938,14 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @since 2.7.0 / 3.7.0
    */
   public SELF hasEntrySatisfying(Condition<? super Map.Entry<K, V>> entryCondition) {
-    return executeAssertion(() -> maps.assertHasEntrySatisfying(info, actual, entryCondition));
+    return executeAssertion(() -> {
+      isNotNull();
+      checkConditionIsNotNull(entryCondition);
+      for (Entry<K, V> entry : actual.entrySet()) {
+        if (entryCondition.matches(entry)) return;
+      }
+      throwAssertionError(shouldContainEntry(actual, entryCondition));
+    });
   }
 
   /**
@@ -871,7 +988,15 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @since 2.7.0  / 3.7.0
    */
   public SELF hasEntrySatisfying(Condition<? super K> keyCondition, Condition<? super V> valueCondition) {
-    return executeAssertion(() -> maps.assertHasEntrySatisfyingConditions(info, actual, keyCondition, valueCondition));
+    return executeAssertion(() -> {
+      isNotNull();
+      requireNonNull(keyCondition, "The condition to evaluate for entries key should not be null");
+      requireNonNull(valueCondition, "The condition to evaluate for entries value should not be null");
+      for (Entry<K, V> entry : actual.entrySet()) {
+        if (keyCondition.matches(entry.getKey()) && valueCondition.matches(entry.getValue())) return;
+      }
+      throwAssertionError(shouldContainEntry(actual, keyCondition, valueCondition));
+    });
   }
 
   /**
@@ -910,7 +1035,14 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @since 2.7.0  / 3.7.0
    */
   public SELF hasKeySatisfying(Condition<? super K> keyCondition) {
-    return executeAssertion(() -> maps.assertHasKeySatisfying(info, actual, keyCondition));
+    return executeAssertion(() -> {
+      isNotNull();
+      checkConditionIsNotNull(keyCondition);
+      for (K key : actual.keySet()) {
+        if (keyCondition.matches(key)) return;
+      }
+      throwAssertionError(shouldContainKey(actual, keyCondition));
+    });
   }
 
   /**
@@ -949,7 +1081,14 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @since 2.7.0  / 3.7.0
    */
   public SELF hasValueSatisfying(Condition<? super V> valueCondition) {
-    return executeAssertion(() -> maps.assertHasValueSatisfying(info, actual, valueCondition));
+    return executeAssertion(() -> {
+      isNotNull();
+      checkConditionIsNotNull(valueCondition);
+      for (V value : actual.values()) {
+        if (valueCondition.matches(value)) return;
+      }
+      throwAssertionError(shouldContainValue(actual, valueCondition));
+    });
   }
 
   /**
@@ -987,7 +1126,14 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @param entries the entries expected to be absent
    */
   protected void assertDoesNotContain(Map.Entry<? extends K, ? extends V>[] entries) {
-    maps.assertDoesNotContain(info, actual, entries, valueEquals);
+    requireNonNull(entries, entriesToLookForIsNull());
+    checkArgument(entries.length > 0, "The array of entries to look for should not be empty");
+    isNotNull();
+    Set<Entry<? extends K, ? extends V>> found = new LinkedHashSet<>();
+    for (Entry<? extends K, ? extends V> entry : entries) {
+      if (mapContainsEntry(actual, entry)) found.add(entry);
+    }
+    if (!found.isEmpty()) throwAssertionError(shouldNotContain(actual, entries, found));
   }
 
   /**
@@ -1075,7 +1221,12 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @param keys the expected keys
    */
   protected void assertContainsKeys(K[] keys) {
-    maps.assertContainsKeys(info, actual, keys);
+    isNotNull();
+    requireNonNull(keys, () -> keysToLookForIsNull("array of keys"));
+    if (actual.isEmpty() && keys.length == 0) return;
+    failIfEmpty(keys, () -> keysToLookForIsEmpty("array of keys"));
+    Set<K> notFound = getNotFoundKeys(keys);
+    if (!notFound.isEmpty()) throwAssertionError(shouldContainKeys(actual, notFound));
   }
 
   /**
@@ -1134,7 +1285,10 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @param keys the keys expected to be absent
    */
   protected void assertDoesNotContainKeys(K[] keys) {
-    maps.assertDoesNotContainKeys(info, actual, keys);
+    isNotNull();
+    requireNonNull(keys, () -> keysToLookForIsNull("array of keys"));
+    Set<K> found = getFoundKeys(keys);
+    if (!found.isEmpty()) throwAssertionError(shouldNotContainKeys(actual, found));
   }
 
   /**
@@ -1176,7 +1330,7 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @param keys the expected keys
    */
   protected void assertContainsOnlyKeys(K[] keys) {
-    maps.assertContainsOnlyKeys(info, actual, keys);
+    assertContainsOnlyKeys("array of keys", keys);
   }
 
   /**
@@ -1214,9 +1368,9 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
       if (keys instanceof Path) {
         // do not treat Path as an Iterable
         K path = (K) keys;
-        maps.assertContainsOnlyKeys(info, actual, singleton(path));
+        assertContainsOnlyKeys("keys iterable", toArray(singleton(path)));
       } else {
-        maps.assertContainsOnlyKeys(info, actual, keys);
+        assertContainsOnlyKeys("keys iterable", toArray(keys));
       }
     });
   }
@@ -1243,7 +1397,10 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @throws AssertionError if the actual map does not contain the given value.
    */
   public SELF containsValue(V value) {
-    return executeAssertion(() -> maps.assertContainsValue(info, actual, value, valueEquals));
+    return executeAssertion(() -> {
+      isNotNull();
+      if (!actualContainsValue(value)) throwAssertionError(shouldContainValue(actual, value));
+    });
   }
 
   /**
@@ -1279,7 +1436,15 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @param values the expected values
    */
   protected void assertContainsValues(V[] values) {
-    maps.assertContainsValues(info, actual, values, valueEquals);
+    isNotNull();
+    requireNonNull(values, "The array of values to look for should not be null");
+    if (actual.isEmpty() && values.length == 0) return;
+    failIfEmpty(values, () -> valuesToLookForIsEmpty());
+    Set<V> notFound = new LinkedHashSet<>();
+    for (V value : values) {
+      if (!actualContainsValue(value)) notFound.add(value);
+    }
+    if (!notFound.isEmpty()) throwAssertionError(shouldContainValues(actual, notFound));
   }
 
   /**
@@ -1304,7 +1469,10 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @throws AssertionError if the actual map contains the given value.
    */
   public SELF doesNotContainValue(V value) {
-    return executeAssertion(() -> maps.assertDoesNotContainValue(info, actual, value, valueEquals));
+    return executeAssertion(() -> {
+      isNotNull();
+      if (actualContainsValue(value)) throwAssertionError(shouldNotContainValue(actual, value));
+    });
   }
 
   /**
@@ -1352,7 +1520,20 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @param entries the expected entries
    */
   protected void assertContainsOnly(Map.Entry<? extends K, ? extends V>[] entries) {
-    maps.assertContainsOnly(info, actual, entries, valueEquals);
+    isNotNull();
+    failIfNull(entries);
+    if (actual.isEmpty() && entries.length == 0) return;
+    failIfEntriesIsEmptySinceActualIsNotEmpty(entries);
+    Set<Entry<? extends K, ? extends V>> notFound = new LinkedHashSet<>();
+    for (Entry<? extends K, ? extends V> entry : entries) {
+      if (!mapContainsEntry(actual, entry)) notFound.add(entry);
+    }
+    Set<Entry<K, V>> notExpected = new LinkedHashSet<>();
+    for (Entry<K, V> entry : actualWithoutExpectedEntries(entries).entrySet()) {
+      notExpected.add(entry(entry.getKey(), entry.getValue()));
+    }
+    if (!(notFound.isEmpty() && notExpected.isEmpty()))
+      throwAssertionError(shouldContainOnly(actual, entries, notFound, notExpected));
   }
 
   /**
@@ -1401,7 +1582,30 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
    * @param entries the expected entries
    */
   protected void assertContainsExactly(Map.Entry<? extends K, ? extends V>[] entries) {
-    maps.assertContainsExactly(info, actual, entries, valueEquals);
+    isNotNull();
+    failIfNull(entries);
+    if (actual.isEmpty() && entries.length == 0) return;
+    failIfEntriesIsEmptySinceActualIsNotEmpty(entries);
+    hasSameSizeAsCheck(info, actual, entries, actual.size());
+
+    Set<Entry<? extends K, ? extends V>> notFound = new LinkedHashSet<>();
+    Set<Entry<? extends K, ? extends V>> notExpected = new LinkedHashSet<>();
+    compareActualMapAndExpectedEntries(entries, notExpected, notFound);
+
+    if (notExpected.isEmpty() && notFound.isEmpty()) {
+      // check entries order
+      int index = 0;
+      for (K keyFromActual : actual.keySet()) {
+        if (!deepEquals(keyFromActual, entries[index].getKey())) {
+          Entry<K, V> actualEntry = entry(keyFromActual, actual.get(keyFromActual));
+          throwAssertionError(elementsDifferAtIndex(actualEntry, entries[index], index));
+        }
+        index++;
+      }
+      // all entries are in the same order.
+      return;
+    }
+    throwAssertionError(shouldContainExactly(actual, asList(entries), notFound, notExpected));
   }
 
   /**
@@ -2218,5 +2422,224 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
       isNotNull();
       return new CollectionAssert<>(actual.values());
     }, CollectionAssert::nullCollectionAssert);
+  }
+
+  private void assertAllSatisfy(BiConsumer<? super K, ? super V> entryRequirements) {
+    requireNonNull(entryRequirements, "The BiConsumer<K, V> expressing the assertions requirements must not be null");
+    isNotNull();
+    List<UnsatisfiedRequirement> unsatisfiedRequirements = actual.entrySet().stream()
+                                                                 .map(entry -> failsRequirements(entryRequirements, entry))
+                                                                 .flatMap(Optional::stream)
+                                                                 .collect(toList());
+    if (!unsatisfiedRequirements.isEmpty())
+      throwAssertionError(elementsShouldSatisfy(actual, unsatisfiedRequirements, info));
+  }
+
+  private void assertAnySatisfy(BiConsumer<? super K, ? super V> entryRequirements) {
+    requireNonNull(entryRequirements, "The BiConsumer<K, V> expressing the assertions requirements must not be null");
+    isNotNull();
+    List<UnsatisfiedRequirement> unsatisfiedRequirements = new ArrayList<>();
+    for (Entry<K, V> entry : actual.entrySet()) {
+      Optional<UnsatisfiedRequirement> result = failsRequirements(entryRequirements, entry);
+      if (result.isEmpty()) return; // entry satisfied the requirements
+      unsatisfiedRequirements.add(result.get());
+    }
+    throwAssertionError(elementsShouldSatisfyAny(actual, unsatisfiedRequirements, info));
+  }
+
+  private void assertNoneSatisfy(BiConsumer<? super K, ? super V> entryRequirements) {
+    requireNonNull(entryRequirements, "The BiConsumer<K, V> expressing the assertions requirements must not be null");
+    isNotNull();
+    List<Entry<K, V>> erroneousEntries = actual.entrySet().stream()
+                                               .filter(entry -> failsRequirements(entryRequirements, entry).isEmpty())
+                                               .collect(toList());
+    if (!erroneousEntries.isEmpty()) throwAssertionError(noElementsShouldSatisfy(actual, erroneousEntries));
+  }
+
+  private Optional<UnsatisfiedRequirement> failsRequirements(BiConsumer<? super K, ? super V> entryRequirements,
+                                                             Entry<K, V> entry) {
+    try {
+      entryRequirements.accept(entry.getKey(), entry.getValue());
+    } catch (AssertionError ex) {
+      return Optional.of(new UnsatisfiedRequirement(entry, ex));
+    }
+    return Optional.empty();
+  }
+
+  private void assertContainsOnlyKeys(String placeholderForErrorMessages, K[] keys) {
+    isNotNull();
+    requireNonNull(keys, () -> keysToLookForIsNull(placeholderForErrorMessages));
+    if (actual.isEmpty() && keys.length == 0) return;
+    failIfEmpty(keys, () -> keysToLookForIsEmpty(placeholderForErrorMessages));
+    Set<K> notFound = getNotFoundKeys(keys);
+    Set<K> notExpected = getNotExpectedKeys(keys);
+    if (!notFound.isEmpty() || !notExpected.isEmpty())
+      throwAssertionError(shouldContainOnlyKeys(actual, keys, notFound, notExpected));
+  }
+
+  private Set<K> getFoundKeys(K[] expectedKeys) {
+    // Stream API avoided for performance reasons
+    Set<K> found = new LinkedHashSet<>();
+    for (K expectedKey : expectedKeys) {
+      if (actualContainsKey(expectedKey)) found.add(expectedKey);
+    }
+    return found;
+  }
+
+  private Set<K> getNotFoundKeys(K[] expectedKeys) {
+    // Stream API avoided for performance reasons
+    Set<K> notFound = new LinkedHashSet<>();
+    for (K expectedKey : expectedKeys) {
+      if (!actualContainsKey(expectedKey)) notFound.add(expectedKey);
+    }
+    return notFound;
+  }
+
+  private boolean actualContainsKey(K key) {
+    try {
+      return actual.containsKey(key);
+    } catch (NullPointerException e) {
+      if (key == null) return false; // null keys not permitted
+      throw e;
+    }
+  }
+
+  private Set<K> getNotExpectedKeys(K[] expectedKeys) {
+    // Stream API avoided for performance reasons
+    try {
+      Map<K, V> clonedMap = cloneMap(actual);
+      for (K expectedKey : expectedKeys) {
+        clonedMap.remove(expectedKey);
+      }
+      return clonedMap.keySet();
+    } catch (NoSuchMethodException | RuntimeException e) {
+      // actual cannot be cloned or is unmodifiable, falling back to LinkedHashMap
+      Map<K, V> copiedMap = new LinkedHashMap<>(actual);
+      for (K expectedKey : expectedKeys) {
+        copiedMap.remove(expectedKey);
+      }
+      return copiedMap.keySet();
+    }
+  }
+
+  @SuppressWarnings("unchecked")
+  private static <KEY, VALUE> Map<KEY, VALUE> cloneMap(Map<KEY, VALUE> map) throws NoSuchMethodException {
+    if (isMultiValueMapAdapterInstance(map)) throw new IllegalArgumentException("Cannot clone MultiValueMapAdapter");
+    try {
+      if (map instanceof Cloneable) {
+        return (Map<KEY, VALUE>) map.getClass().getMethod("clone").invoke(map);
+      }
+      try {
+        // try with copying constructor
+        return map.getClass().getConstructor(map.getClass()).newInstance(map);
+      } catch (NoSuchMethodException e) {
+        // try with default constructor
+        Map<KEY, VALUE> newMap = map.getClass().getConstructor().newInstance();
+        newMap.putAll(map);
+        return newMap;
+      }
+    } catch (IllegalAccessException | InvocationTargetException | InstantiationException e) {
+      throw new IllegalStateException(e);
+    }
+  }
+
+  private static boolean isMultiValueMapAdapterInstance(Map<?, ?> map) {
+    try {
+      Class<?> type = Class.forName("org.springframework.util.MultiValueMapAdapter");
+      return type.isInstance(map);
+    } catch (ClassNotFoundException e) {
+      return false;
+    }
+  }
+
+  private boolean actualContainsValue(V value) {
+    try {
+      return valueEquals == null
+          ? actual.containsValue(value)
+          : actual.values().stream().anyMatch(actualValue -> valueEquals.test(value, actualValue));
+    } catch (NullPointerException e) {
+      if (value == null) return false; // null values not permitted
+      throw e;
+    }
+  }
+
+  private Map<K, V> actualWithoutExpectedEntries(Entry<? extends K, ? extends V>[] expectedEntries) {
+    try {
+      Map<K, V> clonedMap = cloneMap(actual);
+      removeEntries(clonedMap, expectedEntries);
+      return clonedMap;
+    } catch (NoSuchMethodException | RuntimeException e) {
+      // actual cannot be cloned or is unmodifiable, falling back to LinkedHashMap
+      Map<K, V> copiedMap = new LinkedHashMap<>(actual);
+      removeEntries(copiedMap, expectedEntries);
+      return copiedMap;
+    }
+  }
+
+  private void removeEntries(Map<K, V> map, Entry<? extends K, ? extends V>[] entries) {
+    // Stream API avoided for performance reasons
+    for (Entry<? extends K, ? extends V> entry : entries) {
+      // must perform deep equals comparison on values as Map.remove(Object, Object) relies on
+      // Objects.equals which does not handle deep equality (e.g. arrays in map entry values)
+      if (mapContainsEntry(map, entry)) map.remove(entry.getKey());
+    }
+  }
+
+  private void compareActualMapAndExpectedEntries(Entry<? extends K, ? extends V>[] entries,
+                                                  Set<Entry<? extends K, ? extends V>> notExpected,
+                                                  Set<Entry<? extends K, ? extends V>> notFound) {
+    Map<K, V> expectedEntries = new LinkedHashMap<>();
+    for (Entry<? extends K, ? extends V> entry : entries) {
+      expectedEntries.put(entry.getKey(), entry.getValue());
+    }
+    Map<K, V> actualEntries = new LinkedHashMap<>(actual);
+    for (Entry<K, V> entry : expectedEntries.entrySet()) {
+      if (mapContainsEntry(actualEntries, entry(entry.getKey(), entry.getValue()))) {
+        // this is an expected entry
+        actualEntries.remove(entry.getKey());
+      } else {
+        // this is a not found entry
+        notFound.add(entry(entry.getKey(), entry.getValue()));
+      }
+    }
+    // All remaining entries from actual copy are not expected entries.
+    for (Entry<K, V> entry : actualEntries.entrySet()) {
+      notExpected.add(entry(entry.getKey(), entry.getValue()));
+    }
+  }
+
+  private void failIfAnyEntryNotFoundInActualMap(Entry<? extends K, ? extends V>[] entries) {
+    Set<Entry<? extends K, ? extends V>> entriesWithKeyNotFound = new LinkedHashSet<>();
+    Set<Entry<? extends K, ? extends V>> entriesWithWrongValue = new LinkedHashSet<>();
+    for (Entry<? extends K, ? extends V> entry : entries) {
+      requireNonNull(entry, entryToLookForIsNull());
+      if (!actual.containsKey(entry.getKey())) entriesWithKeyNotFound.add(entry);
+      else if (!mapContainsEntry(actual, entry)) entriesWithWrongValue.add(entry); // can only be wrong value since key was found
+    }
+    if (!entriesWithWrongValue.isEmpty() || !entriesWithKeyNotFound.isEmpty())
+      throwAssertionError(shouldContainEntries(actual, entries, entriesWithWrongValue, entriesWithKeyNotFound,
+                                               info.representation()));
+  }
+
+  private static void failIfEmpty(Object[] values, Supplier<String> errorMessageSupplier) {
+    checkArgument(values.length > 0, errorMessageSupplier);
+  }
+
+  private static void failIfNull(Entry<?, ?>[] entries) {
+    requireNonNull(entries, entriesToLookForIsNull());
+  }
+
+  // this should be only called when actual is not empty
+  private void failIfEntriesIsEmptySinceActualIsNotEmpty(Entry<? extends K, ? extends V>[] entries) {
+    if (entries.length == 0) throwAssertionError(shouldBeEmpty(actual));
+  }
+
+  private boolean mapContainsEntry(Map<K, V> map, Entry<? extends K, ? extends V> entry) {
+    requireNonNull(entry, entryToLookForIsNull());
+    if (!map.containsKey(entry.getKey())) return false;
+    V actualEntryValue = map.get(entry.getKey());
+    V expectedEntryValue = entry.getValue();
+    return valueEquals != null ? valueEquals.test(actualEntryValue, expectedEntryValue)
+        : deepEquals(actualEntryValue, expectedEntryValue);
   }
 }

@@ -1,0 +1,141 @@
+/*
+ * Copyright 2012-2026 the original author or authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.assertj.tests.core.api.map;
+
+import static java.util.Collections.emptyMap;
+import static java.util.Collections.emptySet;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchNullPointerException;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.core.data.MapEntry.entry;
+import static org.assertj.core.error.ShouldContainEntries.shouldContainEntries;
+import static org.assertj.core.internal.ErrorMessages.mapOfEntriesToLookForIsNull;
+import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
+import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.core.util.Sets.set;
+import static org.assertj.tests.core.testkit.Maps.mapOf;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
+
+import java.util.Map;
+import java.util.Map.Entry;
+
+import org.junit.jupiter.api.Test;
+
+class MapAssert_containsAllEntriesOf_Test {
+
+  private static final Map<String, String> ACTUAL = mapOf(entry("name", "Yoda"), entry("color", "green"));
+
+  @Test
+  void should_pass_if_actual_contains_given_map_entries() {
+    assertThat(ACTUAL).containsAllEntriesOf(mapOf(entry("name", "Yoda")));
+  }
+
+  @Test
+  void should_pass_if_actual_contains_given_map_entries_in_different_order() {
+    assertThat(ACTUAL).containsAllEntriesOf(mapOf(entry("color", "green"), entry("name", "Yoda")));
+  }
+
+  @Test
+  void should_pass_if_actual_contains_all_given_map_entries() {
+    assertThat(ACTUAL).containsAllEntriesOf(mapOf(entry("name", "Yoda"), entry("color", "green")));
+  }
+
+  @Test
+  void should_pass_if_actual_and_given_map_are_empty() {
+    assertThat(Map.<String, String> of()).containsAllEntriesOf(emptyMap());
+  }
+
+  @Test
+  void should_pass_if_actual_is_not_empty_and_given_map_is_empty() {
+    assertThat(ACTUAL).containsAllEntriesOf(emptyMap());
+  }
+
+  @Test
+  void should_pass_with_immutable_maps() {
+    // GIVEN
+    Map<String, String> actual = Map.of("key1", "value1", "key2", "value2");
+    // WHEN/THEN
+    then(actual).containsAllEntriesOf(Map.of("key2", "value2", "key1", "value1"));
+  }
+
+  @Test
+  void should_honor_custom_value_equals_when_comparing_entry_values() {
+    // GIVEN
+    var map = Map.of("key1", "value1", "key2", "value2");
+    // WHEN/THEN
+    then(map).usingEqualsForValues(String::equalsIgnoreCase)
+             .containsAllEntriesOf(Map.of("key2", "VALUE2", "key1", "VALUE1"));
+  }
+
+  @Test
+  void should_throw_error_if_map_of_entries_to_look_for_is_null() {
+    // GIVEN
+    Map<String, String> other = null;
+    // WHEN
+    var npe = catchNullPointerException(() -> assertThat(ACTUAL).containsAllEntriesOf(other));
+    // THEN
+    then(npe).hasMessage(mapOfEntriesToLookForIsNull());
+  }
+
+  @Test
+  void should_fail_if_actual_is_null() {
+    // GIVEN
+    Map<String, String> actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).containsAllEntriesOf(mapOf(entry("name", "Yoda"))));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
+  }
+
+  @Test
+  void should_fail_if_actual_does_not_contain_map_entries() {
+    // GIVEN
+    Map<String, String> expected = mapOf(entry("name", "Yoda"), entry("job", "Jedi"));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).containsAllEntriesOf(expected));
+    // THEN
+    then(assertionError).hasMessage(shouldContainEntries(ACTUAL, asEntriesArray(expected), emptySet(),
+                                                         set(entry("job", "Jedi")), STANDARD_REPRESENTATION).create());
+  }
+
+  @Test
+  void should_fail_if_actual_does_not_contain_entries_because_values_differ_for_the_same_key() {
+    // GIVEN
+    Map<String, String> expected = mapOf(entry("name", "Yoda"), entry("color", "red"));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).containsAllEntriesOf(expected));
+    // THEN
+    then(assertionError).hasMessage(shouldContainEntries(ACTUAL, asEntriesArray(expected), set(entry("color", "red")),
+                                                         emptySet(), STANDARD_REPRESENTATION).create());
+  }
+
+  @Test
+  void should_fail_if_actual_does_not_contain_entries_because_of_some_missing_keys_and_some_values_difference() {
+    // GIVEN
+    Map<String, String> expected = mapOf(entry("name", "Yoda"), entry("color", "red"), entry("job", "Jedi"));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).containsAllEntriesOf(expected));
+    // THEN
+    then(assertionError).hasMessage(shouldContainEntries(ACTUAL, asEntriesArray(expected), set(entry("color", "red")),
+                                                         set(entry("job", "Jedi")), STANDARD_REPRESENTATION).create());
+  }
+
+  @SuppressWarnings("unchecked")
+  private static Entry<String, String>[] asEntriesArray(Map<String, String> map) {
+    return map.entrySet().toArray(new Entry[0]);
+  }
+
+}

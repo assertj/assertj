@@ -1,0 +1,92 @@
+/*
+ * Copyright 2012-2026 the original author or authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.assertj.tests.core.testkit;
+
+import static java.lang.String.CASE_INSENSITIVE_ORDER;
+import static java.util.Comparator.naturalOrder;
+import static org.mockito.Answers.RETURNS_DEEP_STUBS;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+import org.apache.commons.collections4.map.CaseInsensitiveMap;
+import org.apache.commons.lang3.ArrayUtils;
+import org.hibernate.collection.spi.CollectionSemantics;
+import org.hibernate.collection.spi.PersistentMap;
+import org.hibernate.collection.spi.PersistentSortedMap;
+import org.hibernate.engine.spi.SharedSessionContractImplementor;
+import org.hibernate.persister.collection.CollectionPersister;
+import org.springframework.util.LinkedCaseInsensitiveMap;
+
+/// Suppliers of [Map] implementations with specific behaviors, used to verify that map assertions work with them.
+public final class MapSuppliers {
+
+  private static final Supplier<Map<String, String>> CASE_INSENSITIVE_TREE_MAP = () -> new TreeMap<>(CASE_INSENSITIVE_ORDER);
+
+  /// Case-insensitive map implementations.
+  ///
+  /// [CaseInsensitiveMap] is not included due to slightly different behavior.
+  @SuppressWarnings("unchecked")
+  public static final Supplier<Map<String, String>>[] CASE_INSENSITIVE_MAPS = new Supplier[] {
+      LinkedCaseInsensitiveMap::new,
+      CASE_INSENSITIVE_TREE_MAP
+  };
+
+  /// Modifiable map implementations, including the case-insensitive ones.
+  @SuppressWarnings("unchecked")
+  public static final Supplier<Map<String, String>>[] MODIFIABLE_MAPS = ArrayUtils.addAll(CASE_INSENSITIVE_MAPS,
+                                                                                          CaseInsensitiveMap::new,
+                                                                                          HashMap::new,
+                                                                                          IdentityHashMap::new,
+                                                                                          LinkedHashMap::new,
+                                                                                          MapSuppliers::persistentMap,
+                                                                                          MapSuppliers::persistentSortedMap);
+
+  private MapSuppliers() {}
+
+  private static <K, V> PersistentMap<K, V> persistentMap() {
+    return hibernateMap(PersistentMap::new, HashMap::new);
+  }
+
+  private static <K extends Comparable<? super K>, V> PersistentSortedMap<K, V> persistentSortedMap() {
+    return hibernateMap(session -> new PersistentSortedMap<K, V>(session, naturalOrder()), TreeMap::new);
+  }
+
+  private static <K, V, T extends PersistentMap<K, V>> T hibernateMap(Function<SharedSessionContractImplementor, T> supplier,
+                                                                      Supplier<Map<K, V>> innerMapSupplier) {
+    SharedSessionContractImplementor session = mock(SharedSessionContractImplementor.class, RETURNS_DEEP_STUBS);
+    T persistentMap = supplier.apply(session);
+
+    CollectionPersister persister = mock(CollectionPersister.class, RETURNS_DEEP_STUBS);
+    when(getCollectionSemantics(persister).instantiateRaw(0, persister)).thenReturn(innerMapSupplier.get());
+
+    persistentMap.initializeEmptyCollection(persister);
+    return persistentMap;
+  }
+
+  @SuppressWarnings("unchecked")
+  private static CollectionSemantics<Object, ?> getCollectionSemantics(CollectionPersister persister) {
+    return (CollectionSemantics<Object, ?>) persister.getCollectionSemantics();
+  }
+
+}

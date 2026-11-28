@@ -18,7 +18,9 @@ open module org.assertj.tests.core {
   requires com.fasterxml.jackson.databind;
   requires com.google.common;
   requires org.hamcrest;
+  requires org.hibernate.orm.core;
   requires java.sql;
+  requires jakarta.ws.rs;
   requires javax.servlet.api;
   requires nl.jqno.equalsverifier;
   requires org.apache.commons.lang3;
