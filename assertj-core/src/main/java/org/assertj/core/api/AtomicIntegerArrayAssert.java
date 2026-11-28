@@ -23,7 +23,8 @@ import java.util.concurrent.atomic.AtomicIntegerArray;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.data.Index;
-import org.assertj.core.internal.IntArrays;
+import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.internal.Arrays;
 
 /**
  * Assertions for {@link AtomicIntegerArray} values.
@@ -31,9 +32,8 @@ import org.assertj.core.internal.IntArrays;
 public class AtomicIntegerArrayAssert
     extends AbstractEnumerableAssert<AtomicIntegerArrayAssert, AtomicIntegerArray, Integer> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  /** Internal assertions for integer arrays. */
-  protected IntArrays arrays = IntArrays.instance();
+  private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
+  private Arrays arrays = Arrays.instance();
 
   private int[] array;
 
@@ -85,7 +85,7 @@ public class AtomicIntegerArrayAssert
    */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays.assertEmpty(info, array));
+    executeAssertion(() -> arrays.assertEmpty(info, assertionErrorCreator, array));
   }
 
   /**
@@ -104,7 +104,7 @@ public class AtomicIntegerArrayAssert
    */
   @Override
   public AtomicIntegerArrayAssert isNotEmpty() {
-    return executeAssertion(() -> arrays.assertNotEmpty(info, array));
+    return executeAssertion(() -> arrays.assertNotEmpty(info, assertionErrorCreator, array));
   }
 
   /**
@@ -125,7 +125,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert hasArray(int[] expected) {
-    return executeAssertion(() -> arrays.assertContainsExactly(info, array, expected));
+    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, array, expected));
   }
 
   /**
@@ -310,7 +310,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert contains(int... values) {
-    return executeAssertion(() -> arrays.assertContains(info, array, values));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, array, values));
   }
 
   /**
@@ -338,7 +338,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert containsOnly(int... values) {
-    return executeAssertion(() -> arrays.assertContainsOnly(info, array, values));
+    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, array, values));
   }
 
   /**
@@ -364,7 +364,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert containsOnlyOnce(int... values) {
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, array, values));
+    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, array, values));
   }
 
   /**
@@ -388,7 +388,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert containsSequence(int... sequence) {
-    return executeAssertion(() -> arrays.assertContainsSequence(info, array, sequence));
+    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, array, sequence));
   }
 
   /**
@@ -412,7 +412,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert containsSubsequence(int... subsequence) {
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, array, subsequence));
+    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, array, subsequence));
   }
 
   /**
@@ -440,7 +440,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert contains(int value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, array, value, index));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, array, value, index));
   }
 
   /**
@@ -464,7 +464,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert doesNotContain(int... values) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, array, values));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, array, values));
   }
 
   /**
@@ -490,7 +490,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert doesNotContain(int value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, array, value, index));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, array, value, index));
   }
 
   /**
@@ -511,7 +511,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert doesNotHaveDuplicates() {
-    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, array));
+    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, assertionErrorCreator, array));
   }
 
   /**
@@ -537,7 +537,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert startsWith(int... sequence) {
-    return executeAssertion(() -> arrays.assertStartsWith(info, array, sequence));
+    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, array, sequence));
   }
 
   /**
@@ -563,7 +563,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert endsWith(int... sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, array, sequence));
+    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, array, sequence));
   }
 
   /**
@@ -578,7 +578,7 @@ public class AtomicIntegerArrayAssert
    * @throws AssertionError if the actual AtomicIntegerArray is {@code null}.
    */
   public AtomicIntegerArrayAssert isSorted() {
-    return executeAssertion(() -> arrays.assertIsSorted(info, array));
+    return executeAssertion(() -> arrays.assertIsSorted(info, assertionErrorCreator, array));
   }
 
   /**
@@ -595,7 +595,7 @@ public class AtomicIntegerArrayAssert
    * @throws NullPointerException if the given comparator is {@code null}.
    */
   public AtomicIntegerArrayAssert isSortedAccordingTo(Comparator<? super Integer> comparator) {
-    return executeAssertion(() -> arrays.assertIsSortedAccordingToComparator(info, array, comparator));
+    return executeAssertion(() -> Arrays.assertIsSortedAccordingToComparator(info, assertionErrorCreator, array, comparator));
   }
 
   /**
@@ -618,7 +618,7 @@ public class AtomicIntegerArrayAssert
   @Override
   @CheckReturnValue
   public AtomicIntegerArrayAssert usingElementComparator(Comparator<? super Integer> customComparator) {
-    this.arrays = new IntArrays(new ComparatorBasedComparisonStrategy(customComparator));
+    this.arrays = new Arrays(new ComparatorBasedComparisonStrategy(customComparator));
     return myself;
   }
 
@@ -626,7 +626,7 @@ public class AtomicIntegerArrayAssert
   @Override
   @CheckReturnValue
   public AtomicIntegerArrayAssert usingDefaultElementComparator() {
-    this.arrays = IntArrays.instance();
+    this.arrays = Arrays.instance();
     return myself;
   }
 
@@ -651,7 +651,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert containsExactly(int... values) {
-    return executeAssertion(() -> arrays.assertContainsExactly(info, array, values));
+    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, array, values));
   }
 
   /**
@@ -676,7 +676,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.7.0 / 3.7.0
    */
   public AtomicIntegerArrayAssert containsExactlyInAnyOrder(int... values) {
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, array, values));
+    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, array, values));
   }
 
   /**
@@ -705,7 +705,7 @@ public class AtomicIntegerArrayAssert
    * @since 2.9.0 / 3.9.0
    */
   public AtomicIntegerArrayAssert containsAnyOf(int... values) {
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, array, values));
+    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, array, values));
   }
 
 }

@@ -15,13 +15,13 @@
  */
 package org.assertj.core.api;
 
-import java.util.Arrays;
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.data.Index;
-import org.assertj.core.internal.IntArrays;
+import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.internal.Arrays;
 
 /**
  * Base class for assertions on {@code int} arrays.
@@ -31,9 +31,8 @@ import org.assertj.core.internal.IntArrays;
 public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert<SELF>>
     extends AbstractArrayAssert<SELF, int[], Integer> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  /** Internal assertions for {@code int} arrays. */
-  protected IntArrays arrays = IntArrays.instance();
+  private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
+  private Arrays arrays = Arrays.instance();
 
   /**
    * Creates a new {@code int} array assertion.
@@ -48,19 +47,19 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
   /** {@inheritDoc} */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> arrays.assertNullOrEmpty(info, actual));
+    executeAssertion(() -> arrays.assertNullOrEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays.assertEmpty(info, actual));
+    executeAssertion(() -> arrays.assertEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotEmpty() {
-    return executeAssertion(() -> arrays.assertNotEmpty(info, actual));
+    return executeAssertion(() -> arrays.assertNotEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
@@ -201,7 +200,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    * @throws AssertionError if the actual array does not contain the given values.
    */
   public SELF contains(int... values) {
-    return executeAssertion(() -> arrays.assertContains(info, actual, values));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -227,7 +226,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    */
   public SELF contains(Integer[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContains(info, actual, toPrimitiveIntArray(values)));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, toPrimitiveIntArray(values)));
   }
 
   /**
@@ -252,7 +251,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    *           or none of the given values, or the actual array contains more values than the given ones.
    */
   public SELF containsOnly(int... values) {
-    return executeAssertion(() -> arrays.assertContainsOnly(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -279,7 +278,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    */
   public SELF containsOnly(Integer[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnly(info, actual, toPrimitiveIntArray(values)));
+    return executeAssertion(() -> arrays.assertContainsOnly(info, assertionErrorCreator, actual, toPrimitiveIntArray(values)));
   }
 
   /**
@@ -303,7 +302,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    *           or none of the given values, or the actual array contains more than once these values.
    */
   public SELF containsOnlyOnce(int... values) {
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -329,7 +328,8 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    */
   public SELF containsOnlyOnce(Integer[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, actual, toPrimitiveIntArray(values)));
+    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, assertionErrorCreator, actual,
+                                                                toPrimitiveIntArray(values)));
   }
 
   /**
@@ -351,7 +351,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    * @throws AssertionError if the actual array does not contain the given sequence.
    */
   public SELF containsSequence(int... sequence) {
-    return executeAssertion(() -> arrays.assertContainsSequence(info, actual, sequence));
+    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual, sequence));
   }
 
   /**
@@ -375,7 +375,8 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    */
   public SELF containsSequence(Integer[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertContainsSequence(info, actual, toPrimitiveIntArray(sequence)));
+    return executeAssertion(() -> arrays.assertContainsSequence(info, assertionErrorCreator, actual,
+                                                                toPrimitiveIntArray(sequence)));
   }
 
   /**
@@ -397,7 +398,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    * @throws AssertionError if the actual array does not contain the given subsequence.
    */
   public SELF containsSubsequence(int... subsequence) {
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, actual, subsequence));
+    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual, subsequence));
   }
 
   /**
@@ -421,7 +422,8 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    */
   public SELF containsSubsequence(Integer[] subsequence) {
     requireNonNullParameter(subsequence, "subsequence");
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, actual, toPrimitiveIntArray(subsequence)));
+    return executeAssertion(() -> arrays.assertContainsSubsequence(info, assertionErrorCreator, actual,
+                                                                   toPrimitiveIntArray(subsequence)));
   }
 
   /**
@@ -446,7 +448,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    * @throws AssertionError if the actual array does not contain the given value at the given index.
    */
   public SELF contains(int value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, actual, value, index));
+    return executeAssertion(() -> arrays.assertContains(info, assertionErrorCreator, actual, value, index));
   }
 
   /**
@@ -467,7 +469,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    * @throws AssertionError if the actual array contains any of the given values.
    */
   public SELF doesNotContain(int... values) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, values));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -490,7 +492,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    */
   public SELF doesNotContain(Integer[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, toPrimitiveIntArray(values)));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, toPrimitiveIntArray(values)));
   }
 
   /**
@@ -513,7 +515,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    * @throws AssertionError if the actual array contains the given value at the given index.
    */
   public SELF doesNotContain(int value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, value, index));
+    return executeAssertion(() -> arrays.assertDoesNotContain(info, assertionErrorCreator, actual, value, index));
   }
 
   /**
@@ -531,7 +533,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    * @throws AssertionError if the actual array contains duplicates.
    */
   public SELF doesNotHaveDuplicates() {
-    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, actual));
+    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -554,7 +556,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    * @throws AssertionError if the actual array does not start with the given sequence.
    */
   public SELF startsWith(int... sequence) {
-    return executeAssertion(() -> arrays.assertStartsWith(info, actual, sequence));
+    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual, sequence));
   }
 
   /**
@@ -579,7 +581,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    */
   public SELF startsWith(Integer[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertStartsWith(info, actual, toPrimitiveIntArray(sequence)));
+    return executeAssertion(() -> arrays.assertStartsWith(info, assertionErrorCreator, actual, toPrimitiveIntArray(sequence)));
   }
 
   /**
@@ -601,7 +603,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    * @throws AssertionError if the actual array does not end with the given sequence.
    */
   public SELF endsWith(int... sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, actual, sequence));
+    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual, sequence));
   }
 
   /**
@@ -625,26 +627,26 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    */
   public SELF endsWith(Integer[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertEndsWith(info, actual, toPrimitiveIntArray(sequence)));
+    return executeAssertion(() -> arrays.assertEndsWith(info, assertionErrorCreator, actual, toPrimitiveIntArray(sequence)));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isSorted() {
-    return executeAssertion(() -> arrays.assertIsSorted(info, actual));
+    return executeAssertion(() -> arrays.assertIsSorted(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isSortedAccordingTo(Comparator<? super Integer> comparator) {
-    return executeAssertion(() -> arrays.assertIsSortedAccordingToComparator(info, actual, comparator));
+    return executeAssertion(() -> Arrays.assertIsSortedAccordingToComparator(info, assertionErrorCreator, actual, comparator));
   }
 
   /** {@inheritDoc} */
   @Override
   @CheckReturnValue
   public SELF usingElementComparator(Comparator<? super Integer> customComparator) {
-    this.arrays = new IntArrays(new ComparatorBasedComparisonStrategy(customComparator));
+    this.arrays = new Arrays(new ComparatorBasedComparisonStrategy(customComparator));
     return myself;
   }
 
@@ -652,7 +654,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
   @Override
   @CheckReturnValue
   public SELF usingDefaultElementComparator() {
-    this.arrays = IntArrays.instance();
+    this.arrays = Arrays.instance();
     return myself;
   }
 
@@ -678,7 +680,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    *           or values are the same but the order is not.
    */
   public SELF containsExactly(int... values) {
-    return executeAssertion(() -> arrays.assertContainsExactly(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -703,7 +705,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    */
   public SELF containsExactly(Integer[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactly(info, actual, toPrimitiveIntArray(values)));
+    return executeAssertion(() -> arrays.assertContainsExactly(info, assertionErrorCreator, actual, toPrimitiveIntArray(values)));
   }
 
   /**
@@ -729,7 +731,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsExactlyInAnyOrder(int... values) {
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -756,7 +758,8 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    */
   public SELF containsExactlyInAnyOrder(Integer[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, actual, toPrimitiveIntArray(values)));
+    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, actual,
+                                                                         toPrimitiveIntArray(values)));
   }
 
   /**
@@ -785,7 +788,7 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    * @since 2.9.0 / 3.9.0
    */
   public SELF containsAnyOf(int... values) {
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, actual, values));
+    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual, values));
   }
 
   /**
@@ -815,11 +818,11 @@ public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert
    */
   public SELF containsAnyOf(Integer[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, actual, toPrimitiveIntArray(values)));
+    return executeAssertion(() -> arrays.assertContainsAnyOf(info, assertionErrorCreator, actual, toPrimitiveIntArray(values)));
   }
 
   private static int[] toPrimitiveIntArray(Integer[] values) {
-    return Arrays.stream(values).mapToInt(Integer::intValue).toArray();
+    return java.util.Arrays.stream(values).mapToInt(Integer::intValue).toArray();
   }
 
 }
