@@ -13,26 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.char2darray;
+package org.assertj.tests.core.api.char2darray;
 
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.alwaysEqual;
 
-import org.assertj.core.api.Char2DArrayAssert;
-import org.assertj.core.api.Char2DArrayAssertBaseTest;
+import org.junit.jupiter.api.Test;
 
-/**
- * @author Sekar Mylsamy
- */
-class Char2DArrayAssert_hasNumberOfRows_Test extends Char2DArrayAssertBaseTest {
+class Char2DArrayAssert_usingCustomComparator_Test {
 
-  @Override
-  protected Char2DArrayAssert invoke_api_method() {
-    return assertions.hasNumberOfRows(1);
-  }
-
-  @Override
-  protected void verify_internal_effects() {
-    verify(arrays).assertNumberOfRows(getInfo(assertions), getActual(assertions), 1);
+  @Test
+  void should_honor_comparator() {
+    assertThat(new char[][] {}).usingComparator(alwaysEqual())
+                               .isEqualTo(new char[][] { { 'b', 'c' }, { 'd', 'e' } });
   }
 
 }

@@ -13,28 +13,24 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.internal.char2darrays;
+package org.assertj.tests.core.api.char2darray;
 
-import static org.assertj.core.testkit.TestData.someInfo;
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
-import org.assertj.core.api.AssertionInfo;
-import org.assertj.core.internal.Char2DArrays;
-import org.assertj.core.internal.Char2DArraysBaseTest;
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for <code>{@link Char2DArrays#assertNotEmpty(AssertionInfo, char[][])}</code>.
- *
- * @author Maciej Wajcht
- */
-class Char2DArrays_assertNotEmpty_Test extends Char2DArraysBaseTest {
+class Char2DArrayAssert_inUnicode_Test {
 
   @Test
-  void should_delegate_to_Arrays2D() {
+  void should_use_unicode_representation_in_error_messages() {
+    // GIVEN
+    char[][] actual = { { 'a', 'ó' }, { 'c' } };
     // WHEN
-    char2DArrays.assertNotEmpty(someInfo(), actual);
+    var assertionError = expectAssertionError(() -> assertThat(actual).inUnicode().isNullOrEmpty());
     // THEN
-    verify(arrays2d).assertNotEmpty(info, assertionErrorCreator, actual);
+    then(assertionError).hasMessageContaining("[[a, \\u00f3], [c]]");
   }
+
 }
