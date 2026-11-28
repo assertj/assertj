@@ -24,7 +24,6 @@ import java.util.Comparator;
 
 import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Arrays2D;
 
 /**
  * Assertion methods for arrays of {@code short}s.
@@ -38,8 +37,6 @@ import org.assertj.core.internal.Arrays2D;
 public class Short2DArrayAssert extends Abstract2DArrayAssert<Short2DArrayAssert, short[][], Short> {
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
-
-  private final Arrays2D arrays2d = Arrays2D.instance();
 
   /**
    * Creates a new two-dimensional short array assertion.
@@ -148,7 +145,7 @@ public class Short2DArrayAssert extends Abstract2DArrayAssert<Short2DArrayAssert
    */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> arrays2d.assertNullOrEmpty(info, assertionErrorCreator, actual));
+    executeAssertion(() -> assertNullOrEmpty());
   }
 
   /**
@@ -171,7 +168,7 @@ public class Short2DArrayAssert extends Abstract2DArrayAssert<Short2DArrayAssert
    */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays2d.assertEmpty(info, assertionErrorCreator, actual));
+    executeAssertion(() -> assertEmpty());
   }
 
   /**
@@ -195,7 +192,7 @@ public class Short2DArrayAssert extends Abstract2DArrayAssert<Short2DArrayAssert
    */
   @Override
   public Short2DArrayAssert isNotEmpty() {
-    return executeAssertion(() -> arrays2d.assertNotEmpty(info, assertionErrorCreator, actual));
+    return executeAssertion(() -> assertNotEmpty());
   }
 
   /**
@@ -217,8 +214,8 @@ public class Short2DArrayAssert extends Abstract2DArrayAssert<Short2DArrayAssert
    */
   @Override
   public Short2DArrayAssert hasDimensions(int expectedFirstDimension, int expectedSecondDimension) {
-    return executeAssertion(() -> arrays2d.assertHasDimensions(info, assertionErrorCreator, actual, expectedFirstDimension,
-                                                               expectedSecondDimension));
+    return executeAssertion(() -> assertHasDimensions(expectedFirstDimension,
+                                                      expectedSecondDimension));
   }
 
   /**
@@ -240,7 +237,7 @@ public class Short2DArrayAssert extends Abstract2DArrayAssert<Short2DArrayAssert
    */
   @Override
   public Short2DArrayAssert hasNumberOfRows(int expected) {
-    return executeAssertion(() -> arrays2d.assertNumberOfRows(info, assertionErrorCreator, actual, expected));
+    return executeAssertion(() -> assertNumberOfRows(expected));
   }
 
   /**
@@ -268,7 +265,7 @@ public class Short2DArrayAssert extends Abstract2DArrayAssert<Short2DArrayAssert
    */
   @Override
   public Short2DArrayAssert hasSameDimensionsAs(Object array) {
-    return executeAssertion(() -> arrays2d.assertHasSameDimensionsAs(info, actual, array));
+    return executeAssertion(() -> assertHasSameDimensionsAs(array));
   }
 
   /**
@@ -292,7 +289,7 @@ public class Short2DArrayAssert extends Abstract2DArrayAssert<Short2DArrayAssert
    * @throws AssertionError if the actual {@code short[][]} does not contain the given value at the given index.
    */
   public Short2DArrayAssert contains(short[] value, Index index) {
-    return executeAssertion(() -> arrays2d.assertContains(info, assertionErrorCreator, actual, value, index));
+    return executeAssertion(() -> assertContains(value, index));
   }
 
   /**
@@ -316,7 +313,7 @@ public class Short2DArrayAssert extends Abstract2DArrayAssert<Short2DArrayAssert
    * @throws AssertionError if the actual {@code short[][]} does not contain the given value at the given index.
    */
   public Short2DArrayAssert contains(int[] value, Index index) {
-    return executeAssertion(() -> arrays2d.assertContains(info, assertionErrorCreator, actual, toShort(value), index));
+    return executeAssertion(() -> assertContains(toShort(value), index));
   }
 
   /**
@@ -339,7 +336,7 @@ public class Short2DArrayAssert extends Abstract2DArrayAssert<Short2DArrayAssert
    * @throws AssertionError if the actual {@code short[][]} contains the given value at the given index.
    */
   public Short2DArrayAssert doesNotContain(short[] value, Index index) {
-    return executeAssertion(() -> arrays2d.assertDoesNotContain(info, assertionErrorCreator, actual, value, index));
+    return executeAssertion(() -> assertDoesNotContain(value, index));
   }
 
   /**
@@ -362,7 +359,7 @@ public class Short2DArrayAssert extends Abstract2DArrayAssert<Short2DArrayAssert
    * @throws AssertionError if the actual {@code short[][]} contains the given value at the given index.
    */
   public Short2DArrayAssert doesNotContain(int[] value, Index index) {
-    return executeAssertion(() -> arrays2d.assertDoesNotContain(info, assertionErrorCreator, actual, toShort(value), index));
+    return executeAssertion(() -> assertDoesNotContain(toShort(value), index));
   }
 
   private static short[] toShort(int[] value) {

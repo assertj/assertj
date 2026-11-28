@@ -24,7 +24,6 @@ import java.util.Comparator;
 
 import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Arrays2D;
 
 /**
  * Assertion methods for two-dimensional arrays of {@code byte}s.
@@ -38,8 +37,6 @@ import org.assertj.core.internal.Arrays2D;
 public class Byte2DArrayAssert extends Abstract2DArrayAssert<Byte2DArrayAssert, byte[][], Byte> {
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
-
-  private final Arrays2D arrays2d = Arrays2D.instance();
 
   /**
    * Creates a new two-dimensional byte array assertion.
@@ -151,7 +148,7 @@ public class Byte2DArrayAssert extends Abstract2DArrayAssert<Byte2DArrayAssert, 
    */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> arrays2d.assertNullOrEmpty(info, assertionErrorCreator, actual));
+    executeAssertion(() -> assertNullOrEmpty());
   }
 
   /**
@@ -173,7 +170,7 @@ public class Byte2DArrayAssert extends Abstract2DArrayAssert<Byte2DArrayAssert, 
    */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays2d.assertEmpty(info, assertionErrorCreator, actual));
+    executeAssertion(() -> assertEmpty());
   }
 
   /**
@@ -197,7 +194,7 @@ public class Byte2DArrayAssert extends Abstract2DArrayAssert<Byte2DArrayAssert, 
    */
   @Override
   public Byte2DArrayAssert isNotEmpty() {
-    return executeAssertion(() -> arrays2d.assertNotEmpty(info, assertionErrorCreator, actual));
+    return executeAssertion(() -> assertNotEmpty());
   }
 
   /**
@@ -219,8 +216,8 @@ public class Byte2DArrayAssert extends Abstract2DArrayAssert<Byte2DArrayAssert, 
    */
   @Override
   public Byte2DArrayAssert hasDimensions(int expectedFirstDimension, int expectedSecondDimension) {
-    return executeAssertion(() -> arrays2d.assertHasDimensions(info, assertionErrorCreator, actual, expectedFirstDimension,
-                                                               expectedSecondDimension));
+    return executeAssertion(() -> assertHasDimensions(expectedFirstDimension,
+                                                      expectedSecondDimension));
   }
 
   /**
@@ -242,7 +239,7 @@ public class Byte2DArrayAssert extends Abstract2DArrayAssert<Byte2DArrayAssert, 
    */
   @Override
   public Byte2DArrayAssert hasNumberOfRows(int expected) {
-    return executeAssertion(() -> arrays2d.assertNumberOfRows(info, assertionErrorCreator, actual, expected));
+    return executeAssertion(() -> assertNumberOfRows(expected));
   }
 
   /**
@@ -270,7 +267,7 @@ public class Byte2DArrayAssert extends Abstract2DArrayAssert<Byte2DArrayAssert, 
    */
   @Override
   public Byte2DArrayAssert hasSameDimensionsAs(Object array) {
-    return executeAssertion(() -> arrays2d.assertHasSameDimensionsAs(info, actual, array));
+    return executeAssertion(() -> assertHasSameDimensionsAs(array));
   }
 
   /**
@@ -294,7 +291,7 @@ public class Byte2DArrayAssert extends Abstract2DArrayAssert<Byte2DArrayAssert, 
    * @throws AssertionError            if the actual {@code byte[][]} does not contain the given value at the given index.
    */
   public Byte2DArrayAssert contains(byte[] value, Index index) {
-    return executeAssertion(() -> arrays2d.assertContains(info, assertionErrorCreator, actual, value, index));
+    return executeAssertion(() -> assertContains(value, index));
   }
 
   /**
@@ -316,6 +313,6 @@ public class Byte2DArrayAssert extends Abstract2DArrayAssert<Byte2DArrayAssert, 
    * @throws AssertionError       if the actual {@code byte[][]} contains the given value at the given index.
    */
   public Byte2DArrayAssert doesNotContain(byte[] value, Index index) {
-    return executeAssertion(() -> arrays2d.assertDoesNotContain(info, assertionErrorCreator, actual, value, index));
+    return executeAssertion(() -> assertDoesNotContain(value, index));
   }
 }

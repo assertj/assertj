@@ -21,8 +21,14 @@ import static org.assertj.core.error.ShouldBeAnArray.shouldBeAnArray;
 import static org.assertj.core.error.ShouldHaveSameDimensionsAs.shouldHaveSameDimensionsAs;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
+import static org.junit.jupiter.params.provider.Arguments.arguments;
+
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /// @author Maciej Wajcht
 class Char2DArrayAssert_hasSameDimensionsAs_Test {
@@ -79,4 +85,36 @@ class Char2DArrayAssert_hasSameDimensionsAs_Test {
     then(assertionError).hasMessage(shouldHaveSameDimensionsAs(1, 3, 2, ACTUAL[1], other[1], ACTUAL, other).create());
   }
 
+  @ParameterizedTest
+  @MethodSource
+  void should_fail_if_first_dimensions_differ(String[][] other) {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).hasSameDimensionsAs(other));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveSameDimensionsAs(ACTUAL, other, ACTUAL.length, other.length).create());
+  }
+
+  static Stream<String[][]> should_fail_if_first_dimensions_differ() {
+    return Stream.of(new String[][] { { "a", "b" } },
+                     new String[][] { { "a", "b" }, { "c", "d" }, { "e", "f" } },
+                     new String[][] { { "a", "b" }, { "c", "d" }, { "e", "f" }, { "g", "h" } });
+  }
+
+  @ParameterizedTest
+  @MethodSource
+  void should_fail_if_any_row_dimensions_differ(String[][] other, int rowIndex, int otherRowSize) {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).hasSameDimensionsAs(other));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveSameDimensionsAs(rowIndex, ACTUAL[rowIndex].length, otherRowSize, ACTUAL[rowIndex],
+                                                               other[rowIndex], ACTUAL, other).create());
+  }
+
+  static Stream<Arguments> should_fail_if_any_row_dimensions_differ() {
+    return Stream.of(arguments(new String[][] { { "a" }, { "b", "c" } }, 0, 1),
+                     arguments(new String[][] { { "a", "b" }, { "c", "d", "e" } }, 0, 2),
+                     arguments(new String[][] { { "a", "b", "c" }, { "d", "e" } }, 1, 2),
+                     arguments(new String[][] { { "a", "b", "c" }, { "d", "e", "f", "g" } }, 1, 4),
+                     arguments(new String[][] { { "a", "b", "c", "d" }, { "e", "f", "g", "h" } }, 0, 4));
+  }
 }

@@ -21,7 +21,11 @@ import static org.assertj.core.error.ShouldNotBeEmpty.shouldNotBeEmpty;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
+import java.util.stream.Stream;
+
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /// @author Maciej Wajcht
 class Object2DArrayAssert_isNotEmpty_Test {
@@ -51,4 +55,19 @@ class Object2DArrayAssert_isNotEmpty_Test {
     then(assertionError).hasMessage(shouldNotBeEmpty().create());
   }
 
+  @ParameterizedTest
+  @MethodSource
+  void should_fail_if_actual_has_no_elements(String[][] actual) {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isNotEmpty());
+    // THEN
+    then(assertionError).hasMessage(shouldNotBeEmpty().create());
+  }
+
+  static Stream<String[][]> should_fail_if_actual_has_no_elements() {
+    // some arrays have multiple rows but no elements in them
+    return Stream.of(new String[][] {},
+                     new String[][] { {} },
+                     new String[][] { {}, {}, {} });
+  }
 }

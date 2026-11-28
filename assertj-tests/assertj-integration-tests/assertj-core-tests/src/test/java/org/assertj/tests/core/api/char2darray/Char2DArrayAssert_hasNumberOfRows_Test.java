@@ -21,7 +21,11 @@ import static org.assertj.core.error.ShouldHaveDimensions.shouldHaveFirstDimensi
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
+import java.util.stream.Stream;
+
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /// @author Sekar Mylsamy
 class Char2DArrayAssert_hasNumberOfRows_Test {
@@ -51,4 +55,24 @@ class Char2DArrayAssert_hasNumberOfRows_Test {
     then(assertionError).hasMessage(shouldHaveFirstDimension(actual, 2, 3).create());
   }
 
+  @ParameterizedTest
+  @MethodSource("arrays_with_three_rows")
+  void should_pass_if_number_of_rows_of_jagged_actual_is_equal_to_expected(char[][] actual) {
+    assertThat(actual).hasNumberOfRows(3);
+  }
+
+  @ParameterizedTest
+  @MethodSource("arrays_with_three_rows")
+  void should_fail_if_number_of_rows_of_jagged_actual_is_not_equal_to_expected(char[][] actual) {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasNumberOfRows(2));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveFirstDimension(actual, 3, 2).create());
+  }
+
+  static Stream<char[][]> arrays_with_three_rows() {
+    return Stream.of(new char[][] { { 'a', 'b', 'c' }, { 'd', 'e', 'f' }, { 'g', 'h', 'i' } },
+                     new char[][] { { 'a' }, { 'b' }, { 'c', 'd' } },
+                     new char[][] { { 'a', 'b' }, { 'c' }, { 'd', 'e', 'f' } });
+  }
 }

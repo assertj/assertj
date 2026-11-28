@@ -25,7 +25,6 @@ import java.util.Objects;
 
 import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Arrays2D;
 
 /**
  * Assertion methods for two-dimensional arrays of objects.
@@ -39,8 +38,6 @@ import org.assertj.core.internal.Arrays2D;
  */
 public class Object2DArrayAssert<ELEMENT> extends
     Abstract2DArrayAssert<Object2DArrayAssert<ELEMENT>, ELEMENT[][], ELEMENT> {
-
-  private final Arrays2D arrays2d = Arrays2D.instance();
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
@@ -153,7 +150,7 @@ public class Object2DArrayAssert<ELEMENT> extends
    */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> arrays2d.assertNullOrEmpty(info, assertionErrorCreator, actual));
+    executeAssertion(() -> assertNullOrEmpty());
   }
 
   /**
@@ -175,7 +172,7 @@ public class Object2DArrayAssert<ELEMENT> extends
    */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays2d.assertEmpty(info, assertionErrorCreator, actual));
+    executeAssertion(() -> assertEmpty());
   }
 
   /**
@@ -199,7 +196,7 @@ public class Object2DArrayAssert<ELEMENT> extends
    */
   @Override
   public Object2DArrayAssert<ELEMENT> isNotEmpty() {
-    return executeAssertion(() -> arrays2d.assertNotEmpty(info, assertionErrorCreator, actual));
+    return executeAssertion(() -> assertNotEmpty());
   }
 
   /**
@@ -221,8 +218,8 @@ public class Object2DArrayAssert<ELEMENT> extends
    */
   @Override
   public Object2DArrayAssert<ELEMENT> hasDimensions(int expectedFirstDimension, int expectedSecondDimension) {
-    return executeAssertion(() -> arrays2d.assertHasDimensions(info, assertionErrorCreator, actual, expectedFirstDimension,
-                                                               expectedSecondDimension));
+    return executeAssertion(() -> assertHasDimensions(expectedFirstDimension,
+                                                      expectedSecondDimension));
   }
 
   /**
@@ -244,7 +241,7 @@ public class Object2DArrayAssert<ELEMENT> extends
    */
   @Override
   public Object2DArrayAssert<ELEMENT> hasNumberOfRows(int expected) {
-    return executeAssertion(() -> arrays2d.assertNumberOfRows(info, assertionErrorCreator, actual, expected));
+    return executeAssertion(() -> assertNumberOfRows(expected));
   }
 
   /**
@@ -272,7 +269,7 @@ public class Object2DArrayAssert<ELEMENT> extends
    */
   @Override
   public Object2DArrayAssert<ELEMENT> hasSameDimensionsAs(Object array) {
-    return executeAssertion(() -> arrays2d.assertHasSameDimensionsAs(info, actual, array));
+    return executeAssertion(() -> assertHasSameDimensionsAs(array));
   }
 
   /**
@@ -295,7 +292,7 @@ public class Object2DArrayAssert<ELEMENT> extends
    * @throws AssertionError if the actual ELEMENT[][] does not contain the given value at the given index.
    */
   public Object2DArrayAssert<ELEMENT> contains(ELEMENT[] value, Index index) {
-    return executeAssertion(() -> arrays2d.assertContains(info, assertionErrorCreator, actual, value, index));
+    return executeAssertion(() -> assertContains(value, index));
   }
 
   /**
@@ -316,6 +313,6 @@ public class Object2DArrayAssert<ELEMENT> extends
    * @throws AssertionError if the actual ELEMENT[][] contains the given value at the given index.
    */
   public Object2DArrayAssert<ELEMENT> doesNotContain(ELEMENT[] value, Index index) {
-    return executeAssertion(() -> arrays2d.assertDoesNotContain(info, assertionErrorCreator, actual, value, index));
+    return executeAssertion(() -> assertDoesNotContain(value, index));
   }
 }
