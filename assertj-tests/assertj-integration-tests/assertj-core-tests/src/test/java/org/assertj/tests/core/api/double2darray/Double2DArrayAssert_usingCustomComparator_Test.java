@@ -13,27 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.internal.double2darrays;
+package org.assertj.tests.core.api.double2darray;
 
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.alwaysEqual;
 
-import org.assertj.core.api.AssertionInfo;
-import org.assertj.core.internal.Double2DArrays;
-import org.assertj.core.internal.Double2DArraysBaseTest;
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for <code>{@link Double2DArrays#assertEmpty(AssertionInfo, double[][])}</code>.
- *
- * @author Maciej Wajcht
- */
-class Double2DArrays_assertEmpty_Test extends Double2DArraysBaseTest {
+class Double2DArrayAssert_usingCustomComparator_Test {
 
   @Test
-  void should_delegate_to_Arrays2D() {
-    // WHEN
-    double2dArrays.assertEmpty(info, actual);
-    // THEN
-    verify(arrays2d).assertEmpty(info, assertionErrorCreator, actual);
+  void should_honor_comparator() {
+    assertThat(new double[][] {}).usingComparator(alwaysEqual())
+                                 .isEqualTo(new double[][] { { 1.0, 2.0 }, { 3.0, 4.0 } });
   }
+
 }
