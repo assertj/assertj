@@ -13,21 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.internal.object2darrays;
+package org.assertj.tests.core.api.object2darray;
 
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.alwaysEqual;
 
-import org.assertj.core.internal.Object2DArraysBaseTest;
 import org.junit.jupiter.api.Test;
 
-class Object2DArrays_assertNumberOfRows_Test extends Object2DArraysBaseTest {
+class Object2DArrayAssert_usingCustomComparator_Test {
 
   @Test
-  void should_delegate_to_Arrays2D() {
-    // WHEN
-    object2dArrays.assertNumberOfRows(info, actual, 2);
-    // THEN
-    verify(arrays2d).assertNumberOfRows(info, assertionErrorCreator, actual, 2);
+  void should_honor_comparator() {
+    assertThat(new String[][] {}).usingComparator(alwaysEqual())
+                                 .isEqualTo(new String[][] { { "b", "c" }, { "d", "e" } });
   }
 
 }
