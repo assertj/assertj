@@ -13,33 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.byte2darray;
+package org.assertj.tests.core.api.byte2darray;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.testkit.AlwaysEqualComparator.alwaysEqual;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.alwaysEqual;
 
-import org.assertj.core.api.Byte2DArrayAssert;
-import org.assertj.core.api.Byte2DArrayAssertBaseTest;
-import org.assertj.core.testkit.AlwaysEqualComparator;
 import org.junit.jupiter.api.Test;
 
-class Byte2DArrayAssert_usingCustomComparator_Test extends Byte2DArrayAssertBaseTest {
-
-  private static final AlwaysEqualComparator<byte[][]> ALWAYS_EQUAL = alwaysEqual();
-
-  @Override
-  protected Byte2DArrayAssert invoke_api_method() {
-    return assertions.usingComparator(ALWAYS_EQUAL);
-  }
-
-  @Override
-  protected void verify_internal_effects() {
-    assertThat(getObjects(assertions).getComparator()).isSameAs(ALWAYS_EQUAL);
-  }
+class Byte2DArrayAssert_usingCustomComparator_Test {
 
   @Test
   void should_honor_comparator() {
-    assertThat(new byte[][] {}).usingComparator(ALWAYS_EQUAL)
+    assertThat(new byte[][] {}).usingComparator(alwaysEqual())
                                .isEqualTo(new byte[][] { { 1, 2 }, { 3, 4 } });
   }
 
