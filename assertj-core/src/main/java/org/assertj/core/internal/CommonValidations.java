@@ -57,7 +57,13 @@ public final class CommonValidations {
 
   private CommonValidations() {}
 
-  static void checkIndexValueIsValid(Index index, int maximum) {
+  /// Verifies that the given index is not `null` and that its value is not greater than the given maximum.
+  ///
+  /// @param index the index to check
+  /// @param maximum the maximum allowed index value (inclusive)
+  /// @throws NullPointerException if the given index is `null`
+  /// @throws IndexOutOfBoundsException if the index value is greater than the given maximum
+  public static void checkIndexValueIsValid(Index index, int maximum) {
     requireNonNull(index, "Index should not be null");
     if (index.value <= maximum) return;
     String errorMessage = "Index should be between <0> and <%d> (inclusive) but was:%n <%d>";

@@ -16,14 +16,18 @@
 package org.assertj.tests.core.api.list;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchNullPointerException;
+import static org.assertj.core.api.Assertions.catchThrowableOfType;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.Index.atIndex;
+import static org.assertj.core.error.ShouldContainAtIndex.shouldContainAtIndex;
 import static org.assertj.core.error.ShouldNotBeEmpty.shouldNotBeEmpty;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.List;
 
+import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.tests.core.testkit.CaseInsensitiveStringComparator;
 import org.junit.jupiter.api.Test;
 
@@ -31,9 +35,11 @@ import org.junit.jupiter.api.Test;
 /// @author Joel Costigliola
 class ListAssert_contains_at_Index_Test {
 
+  private static final List<String> JEDIS = List.of("Yoda", "Luke", "Leia");
+
   @Test
   void should_pass_if_actual_contains_value_at_index() {
-    assertThat(List.of("Luke")).contains("Luke", atIndex(0));
+    assertThat(JEDIS).contains("Luke", atIndex(1));
   }
 
   @Test
@@ -57,9 +63,47 @@ class ListAssert_contains_at_Index_Test {
   }
 
   @Test
-  void should_pass_if_actual_contains_value_at_index_whatever_custom_comparison_strategy_is() {
-    assertThat(List.of("Luke")).usingElementComparator(CaseInsensitiveStringComparator.INSTANCE)
-                               .contains("luke", atIndex(0));
+  void should_throw_error_if_index_is_null() {
+    // WHEN
+    var exception = catchNullPointerException(() -> assertThat(JEDIS).contains("Yoda", null));
+    // THEN
+    then(exception).hasMessage("Index should not be null");
+  }
+
+  @Test
+  void should_throw_error_if_index_is_out_of_bounds() {
+    // WHEN
+    var exception = catchThrowableOfType(IndexOutOfBoundsException.class,
+                                         () -> assertThat(JEDIS).contains("Yoda", atIndex(6)));
+    // THEN
+    then(exception).hasMessageContaining("Index should be between <0> and <2> (inclusive) but was:%n <6>".formatted());
+  }
+
+  @Test
+  void should_fail_if_actual_does_not_contain_value_at_index() {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(JEDIS).contains("Han", atIndex(1)));
+    // THEN
+    then(assertionError).hasMessage(shouldContainAtIndex(JEDIS, "Han", atIndex(1), "Luke").create());
+  }
+
+  @Test
+  void should_pass_if_actual_contains_value_at_index_according_to_custom_comparison_strategy() {
+    assertThat(JEDIS).usingElementComparator(CaseInsensitiveStringComparator.INSTANCE)
+                     .contains("Luke", atIndex(1))
+                     .contains("luke", atIndex(1))
+                     .contains("LUKE", atIndex(1));
+  }
+
+  @Test
+  void should_fail_if_actual_does_not_contain_value_at_index_according_to_custom_comparison_strategy() {
+    // GIVEN
+    var comparisonStrategy = new ComparatorBasedComparisonStrategy(CaseInsensitiveStringComparator.INSTANCE);
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(JEDIS).usingElementComparator(CaseInsensitiveStringComparator.INSTANCE)
+                                                                     .contains("Han", atIndex(1)));
+    // THEN
+    then(assertionError).hasMessage(shouldContainAtIndex(JEDIS, "Han", atIndex(1), "Luke", comparisonStrategy).create());
   }
 
   @Test

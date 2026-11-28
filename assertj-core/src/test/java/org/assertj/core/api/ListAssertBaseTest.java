@@ -15,12 +15,8 @@
  */
 package org.assertj.core.api;
 
-import static org.mockito.Mockito.mock;
-
 import java.util.Collections;
 import java.util.List;
-
-import org.assertj.core.internal.Lists;
 
 /**
  * Base class for {@link ListAssert} tests.
@@ -29,22 +25,9 @@ import org.assertj.core.internal.Lists;
  */
 public abstract class ListAssertBaseTest extends BaseTestTemplate<ListAssert<String>, List<? extends String>> {
 
-  protected Lists lists;
-
   @Override
   protected ListAssert<String> create_assertions() {
     return new ListAssert<>(Collections.emptyList());
-  }
-
-  @Override
-  protected void inject_internal_objects() {
-    super.inject_internal_objects();
-    lists = mock(Lists.class);
-    assertions.lists = lists;
-  }
-
-  protected Lists getLists(ListAssert<String> assertions) {
-    return assertions.lists;
   }
 
 }

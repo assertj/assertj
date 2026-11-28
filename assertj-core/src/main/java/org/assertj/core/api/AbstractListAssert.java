@@ -15,6 +15,19 @@
  */
 package org.assertj.core.api;
 
+import static java.util.Objects.requireNonNull;
+import static org.assertj.core.error.ShouldBeAtIndex.shouldBeAtIndex;
+import static org.assertj.core.error.ShouldBeSorted.shouldBeSorted;
+import static org.assertj.core.error.ShouldBeSorted.shouldBeSortedAccordingToGivenComparator;
+import static org.assertj.core.error.ShouldBeSorted.shouldHaveComparableElementsAccordingToGivenComparator;
+import static org.assertj.core.error.ShouldBeSorted.shouldHaveMutuallyComparableElements;
+import static org.assertj.core.error.ShouldContainAtIndex.shouldContainAtIndex;
+import static org.assertj.core.error.ShouldHaveAtIndex.shouldHaveAtIndex;
+import static org.assertj.core.error.ShouldNotBeEmpty.shouldNotBeEmpty;
+import static org.assertj.core.error.ShouldNotContainAtIndex.shouldNotContainAtIndex;
+import static org.assertj.core.internal.CommonValidations.checkConditionIsNotNull;
+import static org.assertj.core.internal.CommonValidations.checkIndexValueIsValid;
+
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
@@ -24,7 +37,6 @@ import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.Index;
 import org.assertj.core.description.Description;
-import org.assertj.core.internal.Lists;
 
 /**
  * Base class for all implementations of assertions for {@link List}s.
@@ -49,9 +61,6 @@ public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, A
        extends AbstractCollectionAssert<SELF, ACTUAL, ELEMENT, ELEMENT_ASSERT>
        implements IndexedObjectEnumerableAssert<SELF, ELEMENT> {
 // @format:on
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Lists lists = Lists.instance();
 
   /**
    * Creates a new list assertion.
@@ -81,13 +90,28 @@ public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, A
   /** {@inheritDoc} */
   @Override
   public SELF contains(ELEMENT value, Index index) {
-    return executeAssertion(() -> lists.assertContains(info, actual, value, index));
+    return executeAssertion(() -> {
+      isNotNull();
+      if (actual.isEmpty()) throwAssertionError(shouldNotBeEmpty());
+      checkIndexValueIsValid(index, actual.size() - 1);
+      ComparisonStrategy elementComparisonStrategy = getElementComparisonStrategy();
+      Object actualElement = actual.get(index.value);
+      if (!elementComparisonStrategy.areEqual(actualElement, value))
+        throwAssertionError(shouldContainAtIndex(actual, value, index, actualElement, elementComparisonStrategy));
+    });
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF doesNotContain(ELEMENT value, Index index) {
-    return executeAssertion(() -> lists.assertDoesNotContain(info, actual, value, index));
+    return executeAssertion(() -> {
+      isNotNull();
+      checkIndexValueIsValid(index, Integer.MAX_VALUE);
+      if (index.value >= actual.size()) return;
+      ComparisonStrategy elementComparisonStrategy = getElementComparisonStrategy();
+      if (elementComparisonStrategy.areEqual(actual.get(index.value), value))
+        throwAssertionError(shouldNotContainAtIndex(actual, value, index, elementComparisonStrategy));
+    });
   }
 
   /**
@@ -105,7 +129,10 @@ public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, A
    *           {@code Condition} .
    */
   public SELF has(Condition<? super ELEMENT> condition, Index index) {
-    return executeAssertion(() -> lists.assertHas(info, actual, condition, index));
+    return executeAssertion(() -> {
+      if (!conditionIsMetAtIndex(condition, index))
+        throwAssertionError(shouldHaveAtIndex(actual, condition, index, actual.get(index.value)));
+    });
   }
 
   /**
@@ -123,7 +150,10 @@ public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, A
    *           {@code Condition} .
    */
   public SELF is(Condition<? super ELEMENT> condition, Index index) {
-    return executeAssertion(() -> lists.assertIs(info, actual, condition, index));
+    return executeAssertion(() -> {
+      if (!conditionIsMetAtIndex(condition, index))
+        throwAssertionError(shouldBeAtIndex(actual, condition, index, actual.get(index.value)));
+    });
   }
 
   /**
@@ -147,7 +177,30 @@ public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, A
    * @throws AssertionError if the actual list elements are not mutually {@link Comparable}.
    */
   public SELF isSorted() {
-    return executeAssertion(() -> lists.assertIsSorted(info, actual));
+    return executeAssertion(() -> {
+      isNotNull();
+      if (getElementComparisonStrategy() instanceof ComparatorBasedComparisonStrategy strategy) {
+        // instead of comparing elements with their natural comparator, use the one set by client.
+        assertIsSortedAccordingTo(strategy.getComparator());
+        return;
+      }
+      assertIsSortedAccordingToNaturalOrder();
+    });
+  }
+
+  @SuppressWarnings("unchecked")
+  private void assertIsSortedAccordingToNaturalOrder() {
+    try {
+      // sorted assertion is only relevant if elements are Comparable, we assume they are
+      List<Comparable<Object>> comparableList = actual.stream().map(element -> (Comparable<Object>) element).toList();
+      for (int i = 0; i < comparableList.size() - 1; i++) {
+        // list is sorted in ascending order iif element i is less or equal than element i+1
+        if (comparableList.get(i).compareTo(comparableList.get(i + 1)) > 0) throwAssertionError(shouldBeSorted(i, actual));
+      }
+    } catch (ClassCastException e) {
+      // elements are either not Comparable or not mutually Comparable (e.g. List<Object> containing String and Integer)
+      throwAssertionError(shouldHaveMutuallyComparableElements(actual));
+    }
   }
 
   /**
@@ -164,7 +217,31 @@ public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, A
    * @throws AssertionError if the actual list elements are not mutually comparable according to given Comparator.
    */
   public SELF isSortedAccordingTo(Comparator<? super ELEMENT> comparator) {
-    return executeAssertion(() -> lists.assertIsSortedAccordingToComparator(info, actual, comparator));
+    return executeAssertion(() -> {
+      isNotNull();
+      assertIsSortedAccordingTo(comparator);
+    });
+  }
+
+  @SuppressWarnings({ "rawtypes", "unchecked" })
+  private void assertIsSortedAccordingTo(Comparator<?> comparator) {
+    requireNonNull(comparator, "The given comparator should not be null");
+    // Empty lists are considered sorted even if comparator can't be applied to their element type
+    // We can't verify that point because of erasure type at runtime.
+    if (actual.isEmpty()) return;
+    Comparator rawComparator = comparator;
+    try {
+      // Compare a unique element with itself to verify that it is compatible with comparator (a ClassCastException is
+      // thrown if not).
+      if (actual.size() == 1) rawComparator.compare(actual.get(0), actual.get(0));
+      for (int i = 0; i < actual.size() - 1; i++) {
+        // list is sorted in comparator defined order if current element is less or equal than next element
+        if (rawComparator.compare(actual.get(i), actual.get(i + 1)) > 0)
+          throwAssertionError(shouldBeSortedAccordingToGivenComparator(i, actual, comparator));
+      }
+    } catch (ClassCastException e) {
+      throwAssertionError(shouldHaveComparableElementsAccordingToGivenComparator(actual, comparator));
+    }
   }
 
   /**
@@ -203,29 +280,20 @@ public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, A
    * @since 3.10.0
    */
   public SELF satisfies(Consumer<? super ELEMENT> requirements, Index index) {
-    return executeAssertion(() -> lists.satisfies(info, actual, requirements, index));
+    return executeAssertion(() -> {
+      isNotNull();
+      requireNonNull(requirements, "The Consumer expressing the assertions requirements must not be null");
+      checkIndexValueIsValid(index, actual.size() - 1);
+      requirements.accept(actual.get(index.value));
+    });
   }
 
-  @Override
-  @CheckReturnValue
-  public SELF usingElementComparator(Comparator<? super ELEMENT> customComparator) {
-    lists = new Lists(new ComparatorBasedComparisonStrategy(customComparator));
-    return super.usingElementComparator(customComparator);
-  }
-
-  @Override
-  @CheckReturnValue
-  public SELF usingDefaultElementComparator() {
-    lists = Lists.instance();
-    return super.usingDefaultElementComparator();
-  }
-
-  // can't really honor basic assertion consistently with this comparisonStrategy
-  @Override
-  protected SELF usingComparisonStrategy(ComparisonStrategy comparisonStrategy) {
-    super.usingComparisonStrategy(comparisonStrategy);
-    lists = new Lists(comparisonStrategy);
-    return myself;
+  private boolean conditionIsMetAtIndex(Condition<? super ELEMENT> condition, Index index) {
+    isNotNull();
+    checkConditionIsNotNull(condition);
+    if (actual.isEmpty()) throwAssertionError(shouldNotBeEmpty());
+    checkIndexValueIsValid(index, actual.size() - 1);
+    return condition.matches(actual.get(index.value));
   }
 
   //
