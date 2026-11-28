@@ -13,24 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.tests.core.internal.short2darrays;
+package org.assertj.tests.core.api.short2darray;
 
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.alwaysEqual;
 
 import org.junit.jupiter.api.Test;
 
-/**
- * @author Maciej Wajcht
- */
-class Short2DArrays_assertHasSameDimensionsAs_with_Array_Test extends Short2DArraysBaseTest {
+class Short2DArrayAssert_usingCustomComparator_Test {
 
   @Test
-  void should_delegate_to_Arrays2D() {
-    // GIVEN
-    short[][] other = new short[][] { { 0, 4 }, { 8, 12 } };
-    // WHEN
-    short2DArrays.assertHasSameDimensionsAs(info, actual, other);
-    // THEN
-    verify(arrays2d).assertHasSameDimensionsAs(info, actual, other);
+  void should_honor_comparator() {
+    assertThat(new short[][] {}).usingComparator(alwaysEqual())
+                                .isEqualTo(new short[][] { { 1, 2 }, { 3, 4 } });
   }
+
 }
