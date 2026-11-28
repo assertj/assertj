@@ -15,11 +15,14 @@
  */
 package org.assertj.core.api;
 
+import static org.assertj.core.error.ShouldBeLowerCase.shouldBeLowerCase;
+import static org.assertj.core.error.ShouldBeUpperCase.shouldBeUpperCase;
+
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.core.internal.Characters;
+import org.assertj.core.internal.Comparables;
 
 /**
  * Base class for all implementations of assertions for {@link Character}s.
@@ -38,8 +41,7 @@ import org.assertj.core.internal.Characters;
 public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAssert<SELF>> extends
     AbstractComparableAssert<SELF, Character> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Characters characters = Characters.instance();
+  private Comparables comparables = new Comparables();
 
   /**
    * Creates a new {@link Character} assertion.
@@ -68,7 +70,7 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
    * @throws AssertionError if the actual value is not equal to the given one.
    */
   public SELF isEqualTo(char expected) {
-    return executeAssertion(() -> characters.assertEqual(info, actual, expected));
+    return executeAssertion(() -> comparables.assertEqual(info, actual, expected));
   }
 
   /**
@@ -88,7 +90,7 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
    * @throws AssertionError if the actual value is equal to the given one.
    */
   public SELF isNotEqualTo(char other) {
-    return executeAssertion(() -> characters.assertNotEqual(info, actual, other));
+    return executeAssertion(() -> comparables.assertNotEqual(info, actual, other));
   }
 
   /**
@@ -110,7 +112,7 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
    * @throws AssertionError if the actual value is equal to or greater than the given one.
    */
   public SELF isLessThan(char other) {
-    return executeAssertion(() -> characters.assertLessThan(info, actual, other));
+    return executeAssertion(() -> comparables.assertLessThan(info, actual, other));
   }
 
   /**
@@ -130,7 +132,7 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
    * @throws AssertionError if the actual value is greater than the given one.
    */
   public SELF isLessThanOrEqualTo(char other) {
-    return executeAssertion(() -> characters.assertLessThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> comparables.assertLessThanOrEqualTo(info, actual, other));
   }
 
   /**
@@ -152,7 +154,7 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
    * @throws AssertionError if the actual value is equal to or less than the given one.
    */
   public SELF isGreaterThan(char other) {
-    return executeAssertion(() -> characters.assertGreaterThan(info, actual, other));
+    return executeAssertion(() -> comparables.assertGreaterThan(info, actual, other));
   }
 
   /**
@@ -200,7 +202,7 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
    * @throws AssertionError if the actual value is less than the given one.
    */
   public SELF isGreaterThanOrEqualTo(char other) {
-    return executeAssertion(() -> characters.assertGreaterThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> comparables.assertGreaterThanOrEqualTo(info, actual, other));
   }
 
   /**
@@ -222,7 +224,10 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
    */
 
   public SELF isLowerCase() {
-    return executeAssertion(() -> characters.assertLowerCase(info, actual));
+    return executeAssertion(() -> {
+      isNotNull();
+      if (!Character.isLowerCase(actual)) throwAssertionError(shouldBeLowerCase(actual));
+    });
   }
 
   /**
@@ -243,7 +248,10 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
    * @throws AssertionError if the actual value is not a uppercase character.
    */
   public SELF isUpperCase() {
-    return executeAssertion(() -> characters.assertUpperCase(info, actual));
+    return executeAssertion(() -> {
+      isNotNull();
+      if (!Character.isUpperCase(actual)) throwAssertionError(shouldBeUpperCase(actual));
+    });
   }
 
   @Override
@@ -255,14 +263,14 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super Character> customComparator, String customComparatorDescription) {
-    this.characters = new Characters(new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription));
+    this.comparables = new Comparables(new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription));
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    this.characters = Characters.instance();
+    this.comparables = new Comparables();
     return super.usingDefaultComparator();
   }
 }
