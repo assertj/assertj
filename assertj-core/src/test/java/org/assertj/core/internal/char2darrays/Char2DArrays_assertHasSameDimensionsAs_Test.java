@@ -17,16 +17,13 @@ package org.assertj.core.internal.char2darrays;
 
 import static org.mockito.Mockito.verify;
 
-import org.assertj.core.api.AssertionInfo;
 import org.assertj.core.internal.Char2DArraysBaseTest;
-import org.assertj.core.internal.Int2DArrays;
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for <code>{@link Int2DArrays#assertHasSameDimensionsAs(AssertionInfo, int[][], Object)}}</code>.
- *
- * @author Maciej Wajcht
- */
+/// Tests for
+/// [org.assertj.core.internal.Char2DArrays#assertHasSameDimensionsAs(org.assertj.core.api.AssertionInfo, char\[\]\[\], Object)].
+///
+/// @author Maciej Wajcht
 class Char2DArrays_assertHasSameDimensionsAs_Test extends Char2DArraysBaseTest {
 
   @Test

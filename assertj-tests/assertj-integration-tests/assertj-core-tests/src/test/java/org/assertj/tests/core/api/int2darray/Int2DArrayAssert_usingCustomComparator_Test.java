@@ -13,26 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.int2darray;
+package org.assertj.tests.core.api.int2darray;
 
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.alwaysEqual;
 
-import org.assertj.core.api.Int2DArrayAssert;
-import org.assertj.core.api.Int2DArrayAssertBaseTest;
+import org.junit.jupiter.api.Test;
 
-/**
- * @author Sekar Mylsamy
- */
-class Int2DArrayAssert_hasNumberOfRows_Test extends Int2DArrayAssertBaseTest {
+class Int2DArrayAssert_usingCustomComparator_Test {
 
-  @Override
-  protected Int2DArrayAssert invoke_api_method() {
-    return assertions.hasNumberOfRows(1);
-  }
-
-  @Override
-  protected void verify_internal_effects() {
-    verify(arrays).assertNumberOfRows(getInfo(assertions), getActual(assertions), 1);
+  @Test
+  void should_honor_comparator() {
+    assertThat(new int[][] {}).usingComparator(alwaysEqual())
+                              .isEqualTo(new int[][] { { 1, 2 }, { 3, 4 } });
   }
 
 }
