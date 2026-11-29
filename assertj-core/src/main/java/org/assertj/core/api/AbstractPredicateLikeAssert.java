@@ -20,7 +20,7 @@ import static org.assertj.core.error.ShouldNotAccept.shouldNotAccept;
 
 import java.util.function.Predicate;
 
-import org.assertj.core.internal.GroupElementsAssertions;
+import org.assertj.core.internal.IterableElementsAssertions;
 import org.assertj.core.presentation.PredicateDescription;
 
 /**
@@ -81,7 +81,7 @@ abstract class AbstractPredicateLikeAssert<SELF extends AbstractPredicateLikeAss
   protected SELF acceptsAllInternal(Iterable<? extends PRIMITIVE> values) {
     return executeAssertion(() -> {
       isNotNull();
-      GroupElementsAssertions.assertAllMatch(info, values, primitivePredicate, PredicateDescription.GIVEN);
+      IterableElementsAssertions.assertAllMatch(info, values, primitivePredicate, PredicateDescription.GIVEN);
     });
   }
 
@@ -94,7 +94,7 @@ abstract class AbstractPredicateLikeAssert<SELF extends AbstractPredicateLikeAss
   protected SELF rejectsAllInternal(Iterable<? extends PRIMITIVE> values) {
     return executeAssertion(() -> {
       isNotNull();
-      GroupElementsAssertions.assertNoneMatch(info, values, primitivePredicate, PredicateDescription.GIVEN);
+      IterableElementsAssertions.assertNoneMatch(info, values, primitivePredicate, PredicateDescription.GIVEN);
     });
   }
 }

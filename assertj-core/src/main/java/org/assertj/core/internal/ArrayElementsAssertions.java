@@ -220,7 +220,7 @@ public final class ArrayElementsAssertions {
       throw assertionErrorCreator.assertionError(info, shouldContain(actual, values, notFound, comparisonStrategy));
   }
 
-  public static void assertcontainsAll(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
+  public static void assertContainsAll(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
                                        ComparisonStrategy comparisonStrategy, Object array,
                                        Iterable<?> iterable) {
     if (iterable == null) throw iterableToLookForIsNull();

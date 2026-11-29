@@ -21,7 +21,7 @@ import static org.assertj.core.util.Lists.list;
 
 import java.util.function.Predicate;
 
-import org.assertj.core.internal.GroupElementsAssertions;
+import org.assertj.core.internal.IterableElementsAssertions;
 import org.assertj.core.presentation.PredicateDescription;
 
 /**
@@ -78,7 +78,7 @@ public abstract class AbstractPredicateAssert<SELF extends AbstractPredicateAsse
     if (values.length == 1) {
       if (!actual.test(values[0])) throwAssertionError(shouldAccept(actual, values[0], PredicateDescription.GIVEN));
     } else {
-      GroupElementsAssertions.assertAllMatch(info, list(values), actual, PredicateDescription.GIVEN);
+      IterableElementsAssertions.assertAllMatch(info, list(values), actual, PredicateDescription.GIVEN);
     }
   }
 
@@ -115,7 +115,7 @@ public abstract class AbstractPredicateAssert<SELF extends AbstractPredicateAsse
     if (values.length == 1) {
       if (actual.test(values[0])) throwAssertionError(shouldNotAccept(actual, values[0], PredicateDescription.GIVEN));
     } else {
-      GroupElementsAssertions.assertNoneMatch(info, list(values), actual, PredicateDescription.GIVEN);
+      IterableElementsAssertions.assertNoneMatch(info, list(values), actual, PredicateDescription.GIVEN);
     }
   }
 
@@ -138,7 +138,7 @@ public abstract class AbstractPredicateAssert<SELF extends AbstractPredicateAsse
   public SELF acceptsAll(Iterable<? extends T> iterable) {
     return executeAssertion(() -> {
       isNotNull();
-      GroupElementsAssertions.assertAllMatch(info, iterable, actual, PredicateDescription.GIVEN);
+      IterableElementsAssertions.assertAllMatch(info, iterable, actual, PredicateDescription.GIVEN);
     });
   }
 
@@ -161,7 +161,7 @@ public abstract class AbstractPredicateAssert<SELF extends AbstractPredicateAsse
   public SELF rejectsAll(Iterable<? extends T> iterable) {
     return executeAssertion(() -> {
       isNotNull();
-      GroupElementsAssertions.assertNoneMatch(info, iterable, actual, PredicateDescription.GIVEN);
+      IterableElementsAssertions.assertNoneMatch(info, iterable, actual, PredicateDescription.GIVEN);
     });
   }
 }

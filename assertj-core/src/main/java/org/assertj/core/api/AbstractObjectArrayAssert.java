@@ -27,7 +27,7 @@ import static org.assertj.core.extractor.Extractors.extractedDescriptionOfMethod
 import static org.assertj.core.extractor.Extractors.resultOf;
 import static org.assertj.core.internal.CommonValidations.checkSequenceIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkSubsequenceIsNotNull;
-import static org.assertj.core.internal.GroupElementsAssertions.byPassingAssertions;
+import static org.assertj.core.internal.IterableElementsAssertions.byPassingAssertions;
 import static org.assertj.core.internal.TypeComparators.defaultTypeComparators;
 import static org.assertj.core.util.Arrays.isArray;
 import static org.assertj.core.util.IterableUtil.toArray;
@@ -69,7 +69,7 @@ import org.assertj.core.internal.ArrayElementsAssertions;
 import org.assertj.core.internal.CommonErrors;
 import org.assertj.core.internal.ConfigurableRecursiveFieldByFieldComparator;
 import org.assertj.core.internal.ExtendedByTypesComparator;
-import org.assertj.core.internal.GroupElementsAssertions;
+import org.assertj.core.internal.IterableElementsAssertions;
 import org.assertj.core.internal.Objects;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.presentation.PredicateDescription;
@@ -1628,7 +1628,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF containsAll(Iterable<? extends ELEMENT> iterable) {
-    return executeAssertion(() -> ArrayElementsAssertions.assertcontainsAll(info, assertionErrorCreator,
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAll(info, assertionErrorCreator,
                                                                             elementComparisonStrategy, actual, iterable));
   }
 
@@ -2889,8 +2889,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF allMatch(Predicate<? super ELEMENT> predicate, String predicateDescription) {
-    return executeAssertion(() -> GroupElementsAssertions.assertAllMatch(info, newArrayList(actual), predicate,
-                                                                         new PredicateDescription(predicateDescription)));
+    return executeAssertion(() -> IterableElementsAssertions.assertAllMatch(info, newArrayList(actual), predicate,
+                                                                            new PredicateDescription(predicateDescription)));
   }
 
   /**
@@ -2898,7 +2898,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF allSatisfy(Consumer<? super ELEMENT> requirements) {
-    return executeAssertion(() -> GroupElementsAssertions.assertAllSatisfy(info, newArrayList(actual), requirements));
+    return executeAssertion(() -> IterableElementsAssertions.assertAllSatisfy(info, newArrayList(actual), requirements));
   }
 
   /**
@@ -2996,8 +2996,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF anyMatch(Predicate<? super ELEMENT> predicate, String predicateDescription) {
-    return executeAssertion(() -> GroupElementsAssertions.assertAnyMatch(info, newArrayList(actual), predicate,
-                                                                         new PredicateDescription(predicateDescription)));
+    return executeAssertion(() -> IterableElementsAssertions.assertAnyMatch(info, newArrayList(actual), predicate,
+                                                                            new PredicateDescription(predicateDescription)));
   }
 
   /**
@@ -3030,8 +3030,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   public <OTHER_ELEMENT> SELF zipSatisfy(OTHER_ELEMENT[] other,
                                          BiConsumer<? super ELEMENT, OTHER_ELEMENT> zipRequirements) {
-    return executeAssertion(() -> GroupElementsAssertions.assertZipSatisfy(info, newArrayList(actual), newArrayList(other),
-                                                                           zipRequirements));
+    return executeAssertion(() -> IterableElementsAssertions.assertZipSatisfy(info, newArrayList(actual), newArrayList(other),
+                                                                              zipRequirements));
   }
 
   /**
@@ -3039,7 +3039,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF anySatisfy(Consumer<? super ELEMENT> requirements) {
-    return executeAssertion(() -> GroupElementsAssertions.assertAnySatisfy(info, newArrayList(actual), requirements));
+    return executeAssertion(() -> IterableElementsAssertions.assertAnySatisfy(info, newArrayList(actual), requirements));
   }
 
   /**
@@ -3085,7 +3085,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF noneSatisfy(Consumer<? super ELEMENT> restrictions) {
-    return executeAssertion(() -> GroupElementsAssertions.assertNoneSatisfy(info, newArrayList(actual), restrictions));
+    return executeAssertion(() -> IterableElementsAssertions.assertNoneSatisfy(info, newArrayList(actual), restrictions));
   }
 
   /**
@@ -3179,7 +3179,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @return this assertion object
    */
   protected SELF assertSatisfiesExactly(Consumer<? super ELEMENT>[] requirements) {
-    GroupElementsAssertions.assertSatisfiesExactly(info, newArrayList(actual), requirements);
+    IterableElementsAssertions.assertSatisfiesExactly(info, newArrayList(actual), requirements);
     return myself;
   }
 
@@ -3298,7 +3298,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @return this assertion object
    */
   protected SELF assertSatisfiesExactlyInAnyOrder(Consumer<? super ELEMENT>[] requirements) {
-    GroupElementsAssertions.assertSatisfiesExactlyInAnyOrder(info, newArrayList(actual), requirements);
+    IterableElementsAssertions.assertSatisfiesExactlyInAnyOrder(info, newArrayList(actual), requirements);
     return myself;
   }
 
@@ -3384,7 +3384,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF satisfiesOnlyOnce(Consumer<? super ELEMENT> requirements) {
-    return executeAssertion(() -> GroupElementsAssertions.assertSatisfiesOnlyOnce(info, newArrayList(actual), requirements));
+    return executeAssertion(() -> IterableElementsAssertions.assertSatisfiesOnlyOnce(info, newArrayList(actual), requirements));
   }
 
   /**
@@ -3543,8 +3543,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF noneMatch(Predicate<? super ELEMENT> predicate, String predicateDescription) {
-    return executeAssertion(() -> GroupElementsAssertions.assertNoneMatch(info, newArrayList(actual), predicate,
-                                                                          new PredicateDescription(predicateDescription)));
+    return executeAssertion(() -> IterableElementsAssertions.assertNoneMatch(info, newArrayList(actual), predicate,
+                                                                             new PredicateDescription(predicateDescription)));
   }
 
   /**

@@ -69,11 +69,11 @@ import org.assertj.core.presentation.PredicateDescription;
 /// @author Nicolas François
 /// @author Joel Costigliola
 /// @author Florent Biville
-public final class GroupElementsAssertions {
+public final class IterableElementsAssertions {
 
   private static final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
-  private GroupElementsAssertions() {}
+  private IterableElementsAssertions() {}
 
   /**
    * Verifies that every element satisfies the given requirements.
@@ -356,7 +356,7 @@ public final class GroupElementsAssertions {
     // the remaining consumers?
     return elementsSatisfyingCurrentConsumer.stream()
                                             .map(element -> removeElement(satisfiedElementsPerConsumer, element))
-                                            .anyMatch(GroupElementsAssertions::areAllConsumersSatisfied);
+                                            .anyMatch(IterableElementsAssertions::areAllConsumersSatisfied);
   }
 
   private static <E> Queue<ElementsSatisfyingConsumer<E>> removeElement(Queue<ElementsSatisfyingConsumer<E>> satisfiedElementsPerConsumer,

@@ -64,6 +64,11 @@ import static org.assertj.core.extractor.Extractors.descriptionOf;
 import static org.assertj.core.extractor.Extractors.extractedDescriptionOf;
 import static org.assertj.core.extractor.Extractors.extractedDescriptionOfMethod;
 import static org.assertj.core.extractor.Extractors.resultOf;
+import static org.assertj.core.internal.ArrayElementsAssertions.assertDoesNotHaveAnyElementsOfTypes;
+import static org.assertj.core.internal.ArrayElementsAssertions.assertHasAtLeastOneElementOfType;
+import static org.assertj.core.internal.ArrayElementsAssertions.assertHasExactlyElementsOfTypes;
+import static org.assertj.core.internal.ArrayElementsAssertions.assertHasOnlyElementsOfType;
+import static org.assertj.core.internal.ArrayElementsAssertions.assertHasOnlyElementsOfTypes;
 import static org.assertj.core.internal.ArrayElementsAssertions.assertIsArray;
 import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsEmpty;
 import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsNull;
@@ -86,7 +91,7 @@ import static org.assertj.core.internal.ErrorMessages.emptySequence;
 import static org.assertj.core.internal.ErrorMessages.emptySubsequence;
 import static org.assertj.core.internal.ErrorMessages.nullSequence;
 import static org.assertj.core.internal.ErrorMessages.nullSubsequence;
-import static org.assertj.core.internal.GroupElementsAssertions.byPassingAssertions;
+import static org.assertj.core.internal.IterableElementsAssertions.byPassingAssertions;
 import static org.assertj.core.internal.TypeComparators.defaultTypeComparators;
 import static org.assertj.core.util.Arrays.isArray;
 import static org.assertj.core.util.Arrays.prepend;
@@ -134,12 +139,11 @@ import org.assertj.core.description.Description;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.groups.FieldsOrPropertiesExtractor;
 import org.assertj.core.groups.Tuple;
-import org.assertj.core.internal.ArrayElementsAssertions;
 import org.assertj.core.internal.CommonErrors;
 import org.assertj.core.internal.ConfigurableRecursiveFieldByFieldComparator;
 import org.assertj.core.internal.ExtendedByTypesComparator;
-import org.assertj.core.internal.GroupElementsAssertions;
 import org.assertj.core.internal.IndexedDiff;
+import org.assertj.core.internal.IterableElementsAssertions;
 import org.assertj.core.internal.Objects;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.presentation.PredicateDescription;
@@ -190,7 +194,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   /**
    * Creates a new iterable assertion.
    *
-   * @param actual the actual iterable to verify
+   * @param actual   the actual iterable to verify
    * @param selfType the type of the concrete assertion
    */
   protected AbstractIterableAssert(ACTUAL actual, Class<?> selfType) {
@@ -639,7 +643,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    * Verifies that the actual iterable ends with the given elements.
    *
    * @param first the first expected ending element
-   * @param rest the remaining expected ending elements
+   * @param rest  the remaining expected ending elements
    */
   protected void assertEndsWith(ELEMENT first, ELEMENT[] rest) {
     assertIterableEndsWith(prepend(first, rest));
@@ -748,10 +752,10 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   public SELF hasAtLeastOneElementOfType(Class<?> expectedType) {
     // reuse code from object arrays as the logic is the same
     // (ok since this assertion doesn't rely on a comparison strategy)
-    return executeAssertion(() -> ArrayElementsAssertions.assertHasAtLeastOneElementOfType(info,
-                                                                                           AssertionErrorCreator.instance(),
-                                                                                           toArray(actual),
-                                                                                           expectedType));
+    return executeAssertion(() -> assertHasAtLeastOneElementOfType(info,
+                                                                   AssertionErrorCreator.instance(),
+                                                                   toArray(actual),
+                                                                   expectedType));
   }
 
   /**
@@ -780,9 +784,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   public SELF hasOnlyElementsOfType(Class<?> expectedType) {
     // reuse code from object arrays as the logic is the same
     // (ok since this assertion doesn't rely on a comparison strategy)
-    return executeAssertion(() -> ArrayElementsAssertions.assertHasOnlyElementsOfType(info,
-                                                                                      AssertionErrorCreator.instance(),
-                                                                                      toArray(actual), expectedType));
+    return executeAssertion(() -> assertHasOnlyElementsOfType(info,
+                                                              AssertionErrorCreator.instance(),
+                                                              toArray(actual), expectedType));
   }
 
   /**
@@ -808,10 +812,10 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    */
   @Override
   public SELF doesNotHaveAnyElementsOfTypes(Class<?>... unexpectedTypes) {
-    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotHaveAnyElementsOfTypes(info,
-                                                                                              AssertionErrorCreator.instance(),
-                                                                                              toArray(actual),
-                                                                                              unexpectedTypes));
+    return executeAssertion(() -> assertDoesNotHaveAnyElementsOfTypes(info,
+                                                                      AssertionErrorCreator.instance(),
+                                                                      toArray(actual),
+                                                                      unexpectedTypes));
   }
 
   /**
@@ -819,9 +823,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    */
   @Override
   public SELF hasOnlyElementsOfTypes(Class<?>... types) {
-    return executeAssertion(() -> ArrayElementsAssertions.assertHasOnlyElementsOfTypes(info,
-                                                                                       AssertionErrorCreator.instance(),
-                                                                                       toArray(actual), types));
+    return executeAssertion(() -> assertHasOnlyElementsOfTypes(info,
+                                                               AssertionErrorCreator.instance(),
+                                                               toArray(actual), types));
   }
 
   /**
@@ -829,9 +833,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    */
   @Override
   public SELF hasExactlyElementsOfTypes(Class<?>... types) {
-    return executeAssertion(() -> ArrayElementsAssertions.assertHasExactlyElementsOfTypes(info,
-                                                                                          AssertionErrorCreator.instance(),
-                                                                                          toArray(actual), types));
+    return executeAssertion(() -> assertHasExactlyElementsOfTypes(info,
+                                                                  AssertionErrorCreator.instance(),
+                                                                  toArray(actual), types));
   }
 
   @Override
@@ -2438,6 +2442,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    * assertThat(list(derrickRose)).usingRecursiveFieldByFieldElementComparator(configuration)
    *                              .contains(jalenRose);</code></pre>
    * The recursive comparison is documented here: <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
+   *
    * @param fields the field names to exclude in the elements comparison.
    * @return {@code this} assertion object.
    * @see #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)
@@ -2511,6 +2516,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    * assertThat(list(derrickRose)).usingRecursiveFieldByFieldElementComparator(configuration)
    *                              .contains(jalenRose);</code></pre>
    * The recursive comparison is documented here: <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
+   *
    * @param fields the field names to exclude in the elements comparison.
    * @return {@code this} assertion object.
    * @see #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)
@@ -3140,6 +3146,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    * // assertion fails
    * assertThat(hobbits).element(1, 2)
    *                    .containsExactly(frodo, pippin);</code></pre>
+   *
    * @param indices the elements indices
    * @return the assertion on the given elements
    * @throws IllegalArgumentException if indices array is null or empty
@@ -3390,18 +3397,18 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
 
   @Override
   public SELF allMatch(Predicate<? super ELEMENT> predicate) {
-    return executeAssertion(() -> GroupElementsAssertions.assertAllMatch(info, actual, predicate, PredicateDescription.GIVEN));
+    return executeAssertion(() -> IterableElementsAssertions.assertAllMatch(info, actual, predicate, PredicateDescription.GIVEN));
   }
 
   @Override
   public SELF allMatch(Predicate<? super ELEMENT> predicate, String predicateDescription) {
-    return executeAssertion(() -> GroupElementsAssertions.assertAllMatch(info, actual, predicate,
-                                                                         new PredicateDescription(predicateDescription)));
+    return executeAssertion(() -> IterableElementsAssertions.assertAllMatch(info, actual, predicate,
+                                                                            new PredicateDescription(predicateDescription)));
   }
 
   @Override
   public SELF allSatisfy(Consumer<? super ELEMENT> requirements) {
-    return executeAssertion(() -> GroupElementsAssertions.assertAllSatisfy(info, actual, requirements));
+    return executeAssertion(() -> IterableElementsAssertions.assertAllSatisfy(info, actual, requirements));
   }
 
   @Override
@@ -3411,13 +3418,13 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
 
   @Override
   public SELF anyMatch(Predicate<? super ELEMENT> predicate) {
-    return executeAssertion(() -> GroupElementsAssertions.assertAnyMatch(info, actual, predicate, PredicateDescription.GIVEN));
+    return executeAssertion(() -> IterableElementsAssertions.assertAnyMatch(info, actual, predicate, PredicateDescription.GIVEN));
   }
 
   @Override
   public SELF anyMatch(Predicate<? super ELEMENT> predicate, String predicateDescription) {
-    return executeAssertion(() -> GroupElementsAssertions.assertAnyMatch(info, actual, predicate,
-                                                                         new PredicateDescription(predicateDescription)));
+    return executeAssertion(() -> IterableElementsAssertions.assertAnyMatch(info, actual, predicate,
+                                                                            new PredicateDescription(predicateDescription)));
   }
 
   /**
@@ -3450,12 +3457,12 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    */
   public <OTHER_ELEMENT> SELF zipSatisfy(Iterable<OTHER_ELEMENT> other,
                                          BiConsumer<? super ELEMENT, OTHER_ELEMENT> zipRequirements) {
-    return executeAssertion(() -> GroupElementsAssertions.assertZipSatisfy(info, actual, other, zipRequirements));
+    return executeAssertion(() -> IterableElementsAssertions.assertZipSatisfy(info, actual, other, zipRequirements));
   }
 
   @Override
   public SELF anySatisfy(Consumer<? super ELEMENT> requirements) {
-    return executeAssertion(() -> GroupElementsAssertions.assertAnySatisfy(info, actual, requirements));
+    return executeAssertion(() -> IterableElementsAssertions.assertAnySatisfy(info, actual, requirements));
   }
 
   @Override
@@ -3465,7 +3472,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
 
   @Override
   public SELF noneSatisfy(Consumer<? super ELEMENT> restrictions) {
-    return executeAssertion(() -> GroupElementsAssertions.assertNoneSatisfy(info, actual, restrictions));
+    return executeAssertion(() -> IterableElementsAssertions.assertNoneSatisfy(info, actual, restrictions));
   }
 
   @Override
@@ -3491,7 +3498,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    * @param requirements the requirements to satisfy
    */
   protected void assertSatisfiesExactly(Consumer<? super ELEMENT>[] requirements) {
-    GroupElementsAssertions.assertSatisfiesExactly(info, actual, requirements);
+    IterableElementsAssertions.assertSatisfiesExactly(info, actual, requirements);
   }
 
   @Override
@@ -3512,7 +3519,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    * @param requirements the requirements to satisfy
    */
   protected void assertSatisfiesExactlyInAnyOrder(Consumer<? super ELEMENT>[] requirements) {
-    GroupElementsAssertions.assertSatisfiesExactlyInAnyOrder(info, actual, requirements);
+    IterableElementsAssertions.assertSatisfiesExactlyInAnyOrder(info, actual, requirements);
   }
 
   @Override
@@ -3531,7 +3538,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    * @param requirements the requirement to satisfy once
    */
   protected void assertSatisfiesOnlyOnce(Consumer<? super ELEMENT> requirements) {
-    GroupElementsAssertions.assertSatisfiesOnlyOnce(info, actual, requirements);
+    IterableElementsAssertions.assertSatisfiesOnlyOnce(info, actual, requirements);
   }
 
   // override methods to avoid compilation error when chaining an AbstractAssert method with a AbstractIterableAssert
@@ -3683,14 +3690,14 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
 
   @Override
   public SELF noneMatch(Predicate<? super ELEMENT> predicate) {
-    return executeAssertion(() -> GroupElementsAssertions.assertNoneMatch(info, actual, predicate,
-                                                                          PredicateDescription.GIVEN));
+    return executeAssertion(() -> IterableElementsAssertions.assertNoneMatch(info, actual, predicate,
+                                                                             PredicateDescription.GIVEN));
   }
 
   @Override
   public SELF noneMatch(Predicate<? super ELEMENT> predicate, String predicateDescription) {
-    return executeAssertion(() -> GroupElementsAssertions.assertNoneMatch(info, actual, predicate,
-                                                                          new PredicateDescription(predicateDescription)));
+    return executeAssertion(() -> IterableElementsAssertions.assertNoneMatch(info, actual, predicate,
+                                                                             new PredicateDescription(predicateDescription)));
   }
 
   @Override
@@ -3762,6 +3769,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   }
 
   // lazy init TypeComparators
+
   /**
    * Returns the comparators registered by element type.
    *
@@ -3773,6 +3781,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   }
 
   // lazy init TypeComparators
+
   /**
    * Returns the comparators registered by element property or field type.
    *
@@ -4138,7 +4147,8 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     checkNotNullIterables(sequence);
 
     int sizeOfActual = sizeOf(actual);
-    if (sizeOfActual < sequence.length) throw assertionError(shouldEndWith(actual, sequence, elementComparisonStrategy));
+    if (sizeOfActual < sequence.length)
+      throw assertionError(shouldEndWith(actual, sequence, elementComparisonStrategy));
 
     int start = sizeOfActual - sequence.length;
     int sequenceIndex = 0, indexOfActual = 0;
@@ -4177,7 +4187,8 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     checkConditionIsNotNull(condition);
     try {
       List<? extends ELEMENT> notSatisfiesCondition = notSatisfyingCondition(condition);
-      if (!notSatisfiesCondition.isEmpty()) throw assertionError(elementsShouldBe(actual, notSatisfiesCondition, condition));
+      if (!notSatisfiesCondition.isEmpty())
+        throw assertionError(elementsShouldBe(actual, notSatisfiesCondition, condition));
     } catch (ClassCastException e) {
       throw assertionError(shouldBeSameGenericBetweenIterableAndCondition(actual, condition));
     }
@@ -4188,7 +4199,8 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     checkConditionIsNotNull(condition);
     try {
       List<? extends ELEMENT> satisfiesCondition = satisfyingCondition(condition);
-      if (!satisfiesCondition.isEmpty()) throw assertionError(elementsShouldNotBe(actual, satisfiesCondition, condition));
+      if (!satisfiesCondition.isEmpty())
+        throw assertionError(elementsShouldNotBe(actual, satisfiesCondition, condition));
     } catch (ClassCastException e) {
       throw assertionError(shouldBeSameGenericBetweenIterableAndCondition(actual, condition));
     }
