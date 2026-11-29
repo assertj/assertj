@@ -19,11 +19,15 @@ import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION_PROVIDER;
+import static org.assertj.core.error.ShouldContain.shouldContain;
+import static org.assertj.core.util.Sets.newLinkedHashSet;
 import static org.assertj.tests.core.testkit.ErrorMessagesForTest.shouldBeEqualMessage;
+import static org.assertj.tests.core.testkit.ObjectArrays.arrayOf;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
+import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
 import org.assertj.core.internal.ConfigurableRecursiveFieldByFieldComparator;
 import org.junit.jupiter.api.Test;
@@ -102,6 +106,35 @@ class AtomicReferenceArrayAssert_usingRecursiveFieldByFieldElementComparator_Tes
                                            "to be in:%n" +
                                            "  [[Foo(id=id, bar=Bar(id=2))]]%n" +
                                            "when comparing elements using %s", DEFAULT_RECURSIVE_COMPARATOR_DESCRIPTION));
+  }
+
+  @Test
+  void should_be_able_to_use_specific_RecursiveComparisonConfiguration_when_using_recursive_field_by_field_element_comparator() {
+    // GIVEN
+    AtomicReferenceArray<Foo> actual = atomicArrayOf(new Foo("1", new Bar(1)));
+    Foo other = new Foo("2", new Bar(1));
+    RecursiveComparisonConfiguration configuration = new RecursiveComparisonConfiguration();
+    configuration.ignoreFields("id");
+    // WHEN/THEN
+    then(actual).usingRecursiveFieldByFieldElementComparator(configuration)
+                .contains(other);
+  }
+
+  @Test
+  void should_fail_if_elements_differ_according_to_given_RecursiveComparisonConfiguration() {
+    // GIVEN
+    Object[] elements = arrayOf(new Foo("1", new Bar(1)));
+    AtomicReferenceArray<Object> actual = new AtomicReferenceArray<>(elements);
+    Foo other = new Foo("2", new Bar(1));
+    RecursiveComparisonConfiguration configuration = new RecursiveComparisonConfiguration();
+    configuration.ignoreFields("bar");
+    var comparisonStrategy = new ComparatorBasedComparisonStrategy(new ConfigurableRecursiveFieldByFieldComparator(configuration));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).usingRecursiveFieldByFieldElementComparator(configuration)
+                                                                      .contains(other));
+    // THEN
+    then(assertionError).hasMessage(shouldContain(elements, arrayOf(other), newLinkedHashSet(other),
+                                                  comparisonStrategy).create());
   }
 
   @SafeVarargs
