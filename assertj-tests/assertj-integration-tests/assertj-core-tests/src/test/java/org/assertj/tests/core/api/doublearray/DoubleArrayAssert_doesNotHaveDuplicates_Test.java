@@ -15,90 +15,18 @@
  */
 package org.assertj.tests.core.api.doublearray;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.withPrecision;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.error.ShouldNotHaveDuplicates.shouldNotHaveDuplicates;
-import static org.assertj.core.util.FailureMessages.actualIsNull;
-import static org.assertj.core.util.Sets.newLinkedHashSet;
 import static org.assertj.tests.core.testkit.DoubleArrays.arrayOf;
-import static org.assertj.tests.core.testkit.DoubleArrays.emptyArray;
-import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.tests.core.testkit.AbsValueComparator;
 import org.junit.jupiter.api.Test;
 
+/// Tests the precision variants of the [org.assertj.core.api.AbstractDoubleArrayAssert] `doesNotHaveDuplicates` assertions, the
+/// common cases being covered by `ArrayAssert_doesNotHaveDuplicates_Test`.
+///
 /// @author Alex Ruiz
 /// @author Joel Costigliola
 class DoubleArrayAssert_doesNotHaveDuplicates_Test {
-
-  private static final double[] ACTUAL = arrayOf(6.0, 8.0, 10.0);
-  private static final AbsValueComparator<Double> ABS_VALUE_COMPARATOR = new AbsValueComparator<>();
-  private static final ComparatorBasedComparisonStrategy ABS_VALUE_COMPARISON_STRATEGY = new ComparatorBasedComparisonStrategy(ABS_VALUE_COMPARATOR);
-
-  @Test
-  void should_pass_if_actual_does_not_have_duplicates() {
-    assertThat(ACTUAL).doesNotHaveDuplicates();
-  }
-
-  @Test
-  void should_pass_if_actual_is_empty() {
-    assertThat(emptyArray()).doesNotHaveDuplicates();
-  }
-
-  @Test
-  void should_fail_if_actual_is_null() {
-    // GIVEN
-    double[] actual = null;
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).doesNotHaveDuplicates());
-    // THEN
-    then(assertionError).hasMessage(actualIsNull());
-  }
-
-  @Test
-  void should_fail_if_actual_contains_duplicates() {
-    // GIVEN
-    double[] actual = arrayOf(6d, 8d, 6d, 8d);
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).doesNotHaveDuplicates());
-    // THEN
-    then(assertionError).hasMessage(shouldNotHaveDuplicates(actual, newLinkedHashSet(6d, 8d)).create());
-  }
-
-  @Test
-  void should_pass_if_actual_does_not_have_duplicates_according_to_custom_comparison_strategy() {
-    assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR).doesNotHaveDuplicates();
-  }
-
-  @Test
-  void should_pass_if_actual_is_empty_whatever_custom_comparison_strategy_is() {
-    assertThat(emptyArray()).usingElementComparator(ABS_VALUE_COMPARATOR).doesNotHaveDuplicates();
-  }
-
-  @Test
-  void should_fail_if_actual_is_null_whatever_custom_comparison_strategy_is() {
-    // GIVEN
-    double[] actual = null;
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).usingElementComparator(ABS_VALUE_COMPARATOR)
-                                                                      .doesNotHaveDuplicates());
-    // THEN
-    then(assertionError).hasMessage(actualIsNull());
-  }
-
-  @Test
-  void should_fail_if_actual_contains_duplicates_according_to_custom_comparison_strategy() {
-    // GIVEN
-    double[] actual = arrayOf(6d, -8d, 6d, -8d);
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).usingElementComparator(ABS_VALUE_COMPARATOR)
-                                                                      .doesNotHaveDuplicates());
-    // THEN
-    then(assertionError).hasMessage(shouldNotHaveDuplicates(actual, newLinkedHashSet(6d, -8d),
-                                                            ABS_VALUE_COMPARISON_STRATEGY).create());
-  }
 
   @Test
   void should_pass_with_precision_specified_as_last_argument() {

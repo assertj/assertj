@@ -19,7 +19,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldEndWith.shouldEndWith;
-import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.Comparator;
@@ -28,6 +27,10 @@ import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy
 import org.assertj.tests.core.testkit.CaseInsensitiveStringComparator;
 import org.junit.jupiter.api.Test;
 
+/// Tests the [org.assertj.core.api.AbstractObjectArrayAssert#endsWith(Object, Object...)] variant of the `endsWith`
+/// assertion taking the first element and the rest of the sequence separately, the common cases being covered by
+/// `ArrayAssert_endsWith_Test`.
+///
 /// @author Alex Ruiz
 /// @author Mikhail Mazursky
 /// @author Florent Biville
@@ -48,27 +51,6 @@ class ObjectArrayAssert_endsWith_Test {
   }
 
   @Test
-  void should_fail_if_actual_is_null() {
-    // GIVEN
-    String[] actual = null;
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).endsWith("Luke", "Yoda"));
-    // THEN
-    then(assertionError).hasMessage(actualIsNull());
-  }
-
-  @Test
-  void should_fail_if_sequence_is_bigger_than_actual() {
-    // GIVEN
-    String[] rest = { "Yoda", "Luke", "Leia", "Obi-Wan", "Han", "C-3PO", "R2-D2", "Anakin" };
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).endsWith("Luke", rest));
-    // THEN
-    then(assertionError).hasMessage(shouldEndWith(ACTUAL, new String[] { "Luke", "Yoda", "Luke", "Leia", "Obi-Wan", "Han",
-        "C-3PO", "R2-D2", "Anakin" }).create());
-  }
-
-  @Test
   void should_fail_if_actual_does_not_end_with_sequence() {
     // GIVEN
     String[] rest = { "Han", "C-3PO" };
@@ -79,16 +61,6 @@ class ObjectArrayAssert_endsWith_Test {
   }
 
   @Test
-  void should_fail_if_actual_ends_with_first_elements_of_sequence_only() {
-    // GIVEN
-    String[] rest = { "Leia", "Obi-Wan", "Han" };
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).endsWith("Luke", rest));
-    // THEN
-    then(assertionError).hasMessage(shouldEndWith(ACTUAL, new String[] { "Luke", "Leia", "Obi-Wan", "Han" }).create());
-  }
-
-  @Test
   void should_pass_if_actual_ends_with_first_then_sequence() {
     assertThat(ACTUAL).endsWith("Luke", "Leia", "Obi-Wan");
   }
@@ -96,22 +68,6 @@ class ObjectArrayAssert_endsWith_Test {
   @Test
   void should_pass_if_actual_and_first_then_sequence_are_equal() {
     assertThat(ACTUAL).endsWith("Yoda", "Luke", "Leia", "Obi-Wan");
-  }
-
-  // ------------------------------------------------------------------------------------------------------------------
-  // tests using a custom comparison strategy
-  // ------------------------------------------------------------------------------------------------------------------
-
-  @Test
-  void should_fail_if_sequence_is_bigger_than_actual_according_to_custom_comparison_strategy() {
-    // GIVEN
-    String[] rest = { "LUKE", "Leia", "Obi-Wan", "Han", "C-3PO", "R2-D2", "Anakin" };
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).usingElementComparator(CASE_INSENSITIVE_COMPARATOR)
-                                                                      .endsWith("Yoda", rest));
-    // THEN
-    then(assertionError).hasMessage(shouldEndWith(ACTUAL, new String[] { "Yoda", "LUKE", "Leia", "Obi-Wan", "Han", "C-3PO",
-        "R2-D2", "Anakin" }, CASE_INSENSITIVE_COMPARISON_STRATEGY).create());
   }
 
   @Test
@@ -127,27 +83,9 @@ class ObjectArrayAssert_endsWith_Test {
   }
 
   @Test
-  void should_fail_if_actual_ends_with_first_elements_of_sequence_only_according_to_custom_comparison_strategy() {
-    // GIVEN
-    String[] rest = { "Leia", "Obi-Wan", "Han" };
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).usingElementComparator(CASE_INSENSITIVE_COMPARATOR)
-                                                                      .endsWith("Luke", rest));
-    // THEN
-    then(assertionError).hasMessage(shouldEndWith(ACTUAL, new String[] { "Luke", "Leia", "Obi-Wan", "Han" },
-                                                  CASE_INSENSITIVE_COMPARISON_STRATEGY).create());
-  }
-
-  @Test
   void should_pass_if_actual_ends_with_sequence_according_to_custom_comparison_strategy() {
     assertThat(ACTUAL).usingElementComparator(CASE_INSENSITIVE_COMPARATOR)
                       .endsWith("LUKE", "Leia", "Obi-Wan");
-  }
-
-  @Test
-  void should_pass_if_actual_and_sequence_are_equal_according_to_custom_comparison_strategy() {
-    assertThat(ACTUAL).usingElementComparator(CASE_INSENSITIVE_COMPARATOR)
-                      .endsWith("Yoda", "LUKE", "Leia", "Obi-Wan");
   }
 
 }

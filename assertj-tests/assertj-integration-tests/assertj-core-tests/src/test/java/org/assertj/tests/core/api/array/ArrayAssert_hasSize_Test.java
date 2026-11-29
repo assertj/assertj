@@ -32,6 +32,12 @@ class ArrayAssert_hasSize_Test {
 
   @ParameterizedTest
   @EnumSource
+  void should_pass_if_size_of_actual_is_equal_to_expected_size(ArrayType type) {
+    type.assertThat(type.withSize(3)).hasSize(3);
+  }
+
+  @ParameterizedTest
+  @EnumSource
   void should_fail_if_actual_is_null(ArrayType type) {
     // GIVEN
     Object actual = null;
@@ -50,12 +56,6 @@ class ArrayAssert_hasSize_Test {
     var assertionError = expectAssertionError(() -> type.assertThat(actual).hasSize(2));
     // THEN
     then(assertionError).hasMessage(shouldHaveSize(actual, 3, 2).create());
-  }
-
-  @ParameterizedTest
-  @EnumSource
-  void should_pass_if_size_of_actual_is_equal_to_expected_size(ArrayType type) {
-    type.assertThat(type.withSize(3)).hasSize(3);
   }
 
 }

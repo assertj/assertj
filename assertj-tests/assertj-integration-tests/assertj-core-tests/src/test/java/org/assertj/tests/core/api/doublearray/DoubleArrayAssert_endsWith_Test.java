@@ -15,169 +15,19 @@
  */
 package org.assertj.tests.core.api.doublearray;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.Assertions.withPrecision;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.error.ShouldEndWith.shouldEndWith;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
-import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.testkit.DoubleArrays.arrayOf;
-import static org.assertj.tests.core.testkit.DoubleArrays.emptyArray;
-import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.tests.core.testkit.AbsValueComparator;
 import org.junit.jupiter.api.Test;
 
+/// Tests the precision variants of the [org.assertj.core.api.AbstractDoubleArrayAssert] `endsWith` assertions,
+/// the common cases being covered by `ArrayAssert_endsWith_Test`.
+///
 /// @author Alex Ruiz
 /// @author Joel Costigliola
 /// @author Florent Biville
 class DoubleArrayAssert_endsWith_Test {
-
-  private static final double[] ACTUAL = arrayOf(6d, 8d, 10d, 12d);
-  private static final AbsValueComparator<Double> ABS_VALUE_COMPARATOR = new AbsValueComparator<>();
-  private static final ComparatorBasedComparisonStrategy ABS_VALUE_COMPARISON_STRATEGY = new ComparatorBasedComparisonStrategy(ABS_VALUE_COMPARATOR);
-
-  @Test
-  void should_throw_error_if_sequence_is_null() {
-    // GIVEN
-    double[] sequence = null;
-    // WHEN
-    var npe = catchNullPointerException(() -> assertThat(ACTUAL).endsWith(sequence));
-    // THEN
-    then(npe).hasMessage(valuesToLookForIsNull());
-  }
-
-  @Test
-  void should_pass_if_actual_and_given_values_are_empty() {
-    assertThat(emptyArray()).endsWith(emptyArray());
-  }
-
-  @Test
-  void should_pass_if_array_of_values_to_look_for_is_empty_and_actual_is_not() {
-    assertThat(ACTUAL).endsWith(emptyArray());
-  }
-
-  @Test
-  void should_fail_if_actual_is_null() {
-    // GIVEN
-    double[] actual = null;
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).endsWith(8d));
-    // THEN
-    then(assertionError).hasMessage(actualIsNull());
-  }
-
-  @Test
-  void should_fail_if_sequence_is_bigger_than_actual() {
-    // GIVEN
-    double[] sequence = { 6d, 8d, 10d, 12d, 20d, 22d };
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).endsWith(sequence));
-    // THEN
-    then(assertionError).hasMessage(shouldEndWith(ACTUAL, sequence).create());
-  }
-
-  @Test
-  void should_fail_if_actual_does_not_end_with_sequence() {
-    // GIVEN
-    double[] sequence = { 20d, 22d };
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).endsWith(sequence));
-    // THEN
-    then(assertionError).hasMessage(shouldEndWith(ACTUAL, sequence).create());
-  }
-
-  @Test
-  void should_fail_if_actual_ends_with_first_elements_of_sequence_only() {
-    // GIVEN
-    double[] sequence = { 6d, 20d, 22d };
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).endsWith(sequence));
-    // THEN
-    then(assertionError).hasMessage(shouldEndWith(ACTUAL, sequence).create());
-  }
-
-  @Test
-  void should_pass_if_actual_ends_with_sequence() {
-    assertThat(ACTUAL).endsWith(8d, 10d, 12d);
-  }
-
-  @Test
-  void should_pass_if_actual_and_sequence_are_equal() {
-    assertThat(ACTUAL).endsWith(6d, 8d, 10d, 12d);
-  }
-
-  @Test
-  void should_throw_error_if_sequence_is_null_whatever_custom_comparison_strategy_is() {
-    // GIVEN
-    double[] sequence = null;
-    // WHEN
-    var npe = catchNullPointerException(() -> assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR)
-                                                                .endsWith(sequence));
-    // THEN
-    then(npe).hasMessage(valuesToLookForIsNull());
-  }
-
-  @Test
-  void should_pass_if_array_of_values_to_look_for_is_empty_and_actual_is_not_whatever_custom_comparison_strategy_is() {
-    assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR).endsWith(emptyArray());
-  }
-
-  @Test
-  void should_fail_if_actual_is_null_whatever_custom_comparison_strategy_is() {
-    // GIVEN
-    double[] actual = null;
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).usingElementComparator(ABS_VALUE_COMPARATOR)
-                                                                      .endsWith(-8d));
-    // THEN
-    then(assertionError).hasMessage(actualIsNull());
-  }
-
-  @Test
-  void should_fail_if_sequence_is_bigger_than_actual_according_to_custom_comparison_strategy() {
-    // GIVEN
-    double[] sequence = { 6d, -8d, 10d, 12d, 20d, 22d };
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR)
-                                                                      .endsWith(sequence));
-    // THEN
-    then(assertionError).hasMessage(shouldEndWith(ACTUAL, sequence, ABS_VALUE_COMPARISON_STRATEGY).create());
-  }
-
-  @Test
-  void should_fail_if_actual_does_not_end_with_sequence_according_to_custom_comparison_strategy() {
-    // GIVEN
-    double[] sequence = { 20d, 22d };
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR)
-                                                                      .endsWith(sequence));
-    // THEN
-    then(assertionError).hasMessage(shouldEndWith(ACTUAL, sequence, ABS_VALUE_COMPARISON_STRATEGY).create());
-  }
-
-  @Test
-  void should_fail_if_actual_ends_with_first_elements_of_sequence_only_according_to_custom_comparison_strategy() {
-    // GIVEN
-    double[] sequence = { 6d, 20d, 22d };
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR)
-                                                                      .endsWith(sequence));
-    // THEN
-    then(assertionError).hasMessage(shouldEndWith(ACTUAL, sequence, ABS_VALUE_COMPARISON_STRATEGY).create());
-  }
-
-  @Test
-  void should_pass_if_actual_ends_with_sequence_according_to_custom_comparison_strategy() {
-    assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR).endsWith(-8d, 10d, 12d);
-  }
-
-  @Test
-  void should_pass_if_actual_and_sequence_are_equal_according_to_custom_comparison_strategy() {
-    assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR).endsWith(6d, -8d, 10d, 12d);
-  }
 
   @Test
   void should_pass_with_precision_specified_as_last_argument() {

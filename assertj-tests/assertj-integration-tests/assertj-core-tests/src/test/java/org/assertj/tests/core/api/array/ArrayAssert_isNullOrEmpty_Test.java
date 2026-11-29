@@ -38,7 +38,7 @@ class ArrayAssert_isNullOrEmpty_Test {
   @ParameterizedTest
   @EnumSource
   void should_pass_if_actual_is_empty(ArrayType type) {
-    type.assertThat(type.empty()).isNullOrEmpty();
+    type.assertThat(type.emptyArray()).isNullOrEmpty();
   }
 
   @ParameterizedTest

@@ -15,132 +15,18 @@
  */
 package org.assertj.tests.core.api.floatarray;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchIllegalArgumentException;
-import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.Assertions.withPrecision;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.error.ShouldNotContain.shouldNotContain;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsEmpty;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
-import static org.assertj.core.util.Sets.newLinkedHashSet;
 import static org.assertj.tests.core.testkit.FloatArrays.arrayOf;
-import static org.assertj.tests.core.testkit.FloatArrays.emptyArray;
-import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.tests.core.testkit.AbsValueComparator;
 import org.junit.jupiter.api.Test;
 
+/// Tests the precision variants of the [org.assertj.core.api.AbstractFloatArrayAssert] `doesNotContain` assertions, the
+/// common cases being covered by `ArrayAssert_doesNotContain_Test`.
+///
 /// @author Alex Ruiz
 /// @author Joel Costigliola
 class FloatArrayAssert_doesNotContain_Test {
-
-  private static final float[] ACTUAL = { 6.0f, 8.0f, 10.0f };
-  private static final AbsValueComparator<Float> ABS_VALUE_COMPARATOR = new AbsValueComparator<>();
-
-  @Test
-  void should_pass_if_actual_does_not_contain_given_values() {
-    assertThat(ACTUAL).doesNotContain(12.0f);
-  }
-
-  @Test
-  void should_pass_if_actual_does_not_contain_given_values_even_if_duplicated() {
-    assertThat(ACTUAL).doesNotContain(12.0f, 12.0f, 20.0f);
-  }
-
-  @Test
-  void should_throw_error_if_array_of_values_to_look_for_is_empty() {
-    // WHEN
-    var exception = catchIllegalArgumentException(() -> assertThat(ACTUAL).doesNotContain(emptyArray()));
-    // THEN
-    then(exception).hasMessage(valuesToLookForIsEmpty());
-  }
-
-  @Test
-  void should_throw_error_if_array_of_values_to_look_for_is_null() {
-    // GIVEN
-    float[] values = null;
-    // WHEN
-    var exception = catchNullPointerException(() -> assertThat(ACTUAL).doesNotContain(values));
-    // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
-  }
-
-  @Test
-  void should_fail_if_actual_is_null() {
-    // GIVEN
-    float[] actual = null;
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).doesNotContain(8.0f));
-    // THEN
-    then(assertionError).hasMessage(shouldNotBeNull().create());
-  }
-
-  @Test
-  void should_fail_if_actual_contains_given_values() {
-    // GIVEN
-    float[] expected = { 6.0f, 8.0f, 20.0f };
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).doesNotContain(expected));
-    // THEN
-    then(assertionError).hasMessage(shouldNotContain(ACTUAL, expected, newLinkedHashSet(6.0f, 8.0f)).create());
-  }
-
-  @Test
-  void should_pass_if_actual_does_not_contain_given_values_according_to_custom_comparison_strategy() {
-    assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR).doesNotContain(12.0f);
-  }
-
-  @Test
-  void should_pass_if_actual_does_not_contain_given_values_even_if_duplicated_according_to_custom_comparison_strategy() {
-    assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR).doesNotContain(12.0f, 12.0f, 20.0f);
-  }
-
-  @Test
-  void should_throw_error_if_array_of_values_to_look_for_is_empty_whatever_custom_comparison_strategy_is() {
-    // WHEN
-    var exception = catchIllegalArgumentException(() -> assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR)
-                                                                          .doesNotContain(emptyArray()));
-    // THEN
-    then(exception).hasMessage(valuesToLookForIsEmpty());
-  }
-
-  @Test
-  void should_throw_error_if_array_of_values_to_look_for_is_null_whatever_custom_comparison_strategy_is() {
-    // GIVEN
-    float[] values = null;
-    // WHEN
-    var exception = catchNullPointerException(() -> assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR)
-                                                                      .doesNotContain(values));
-    // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
-  }
-
-  @Test
-  void should_fail_if_actual_is_null_whatever_custom_comparison_strategy_is() {
-    // GIVEN
-    float[] actual = null;
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).usingElementComparator(ABS_VALUE_COMPARATOR)
-                                                                      .doesNotContain(-8.0f));
-    // THEN
-    then(assertionError).hasMessage(shouldNotBeNull().create());
-  }
-
-  @Test
-  void should_fail_if_actual_contains_given_values_according_to_custom_comparison_strategy() {
-    // GIVEN
-    float[] expected = { 6.0f, -8.0f, 20.0f };
-    var comparisonStrategy = new ComparatorBasedComparisonStrategy(ABS_VALUE_COMPARATOR);
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR)
-                                                                      .doesNotContain(expected));
-    // THEN
-    then(assertionError).hasMessage(shouldNotContain(ACTUAL, expected, newLinkedHashSet(6.0f, -8.0f),
-                                                     comparisonStrategy).create());
-  }
 
   @Test
   void should_pass_with_precision_specified_as_last_argument() {

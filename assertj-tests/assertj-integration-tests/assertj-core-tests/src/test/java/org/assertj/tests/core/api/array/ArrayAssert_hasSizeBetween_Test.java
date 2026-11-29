@@ -29,6 +29,18 @@ class ArrayAssert_hasSizeBetween_Test {
 
   @ParameterizedTest
   @EnumSource
+  void should_pass_if_size_of_actual_is_between_boundaries(ArrayType type) {
+    type.assertThat(type.withSize(3)).hasSizeBetween(1, 6);
+  }
+
+  @ParameterizedTest
+  @EnumSource
+  void should_pass_if_size_of_actual_is_equal_to_both_boundaries(ArrayType type) {
+    type.assertThat(type.withSize(3)).hasSizeBetween(3, 3);
+  }
+
+  @ParameterizedTest
+  @EnumSource
   void should_fail_if_actual_is_null(ArrayType type) {
     // GIVEN
     Object actual = null;
@@ -69,18 +81,6 @@ class ArrayAssert_hasSizeBetween_Test {
     var assertionError = expectAssertionError(() -> type.assertThat(actual).hasSizeBetween(0, 2));
     // THEN
     then(assertionError).hasMessage(shouldHaveSizeBetween(actual, 3, 0, 2).create());
-  }
-
-  @ParameterizedTest
-  @EnumSource
-  void should_pass_if_size_of_actual_is_between_boundaries(ArrayType type) {
-    type.assertThat(type.withSize(3)).hasSizeBetween(1, 6);
-  }
-
-  @ParameterizedTest
-  @EnumSource
-  void should_pass_if_size_of_actual_is_equal_to_both_boundaries(ArrayType type) {
-    type.assertThat(type.withSize(3)).hasSizeBetween(3, 3);
   }
 
 }

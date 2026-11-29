@@ -28,6 +28,18 @@ class ArrayAssert_hasSizeGreaterThanOrEqualTo_Test {
 
   @ParameterizedTest
   @EnumSource
+  void should_pass_if_size_of_actual_is_greater_than_boundary(ArrayType type) {
+    type.assertThat(type.withSize(3)).hasSizeGreaterThanOrEqualTo(1);
+  }
+
+  @ParameterizedTest
+  @EnumSource
+  void should_pass_if_size_of_actual_is_equal_to_boundary(ArrayType type) {
+    type.assertThat(type.withSize(3)).hasSizeGreaterThanOrEqualTo(3);
+  }
+
+  @ParameterizedTest
+  @EnumSource
   void should_fail_if_actual_is_null(ArrayType type) {
     // GIVEN
     Object actual = null;
@@ -46,18 +58,6 @@ class ArrayAssert_hasSizeGreaterThanOrEqualTo_Test {
     var assertionError = expectAssertionError(() -> type.assertThat(actual).hasSizeGreaterThanOrEqualTo(6));
     // THEN
     then(assertionError).hasMessage(shouldHaveSizeGreaterThanOrEqualTo(actual, 3, 6).create());
-  }
-
-  @ParameterizedTest
-  @EnumSource
-  void should_pass_if_size_of_actual_is_greater_than_boundary(ArrayType type) {
-    type.assertThat(type.withSize(3)).hasSizeGreaterThanOrEqualTo(1);
-  }
-
-  @ParameterizedTest
-  @EnumSource
-  void should_pass_if_size_of_actual_is_equal_to_boundary(ArrayType type) {
-    type.assertThat(type.withSize(3)).hasSizeGreaterThanOrEqualTo(3);
   }
 
 }

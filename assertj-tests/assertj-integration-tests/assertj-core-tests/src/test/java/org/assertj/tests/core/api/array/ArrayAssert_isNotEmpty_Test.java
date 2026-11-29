@@ -32,6 +32,12 @@ class ArrayAssert_isNotEmpty_Test {
 
   @ParameterizedTest
   @EnumSource
+  void should_pass_if_actual_is_not_empty(ArrayType type) {
+    type.assertThat(type.withSize(1)).isNotEmpty();
+  }
+
+  @ParameterizedTest
+  @EnumSource
   void should_fail_if_actual_is_null(ArrayType type) {
     // GIVEN
     Object actual = null;
@@ -45,17 +51,11 @@ class ArrayAssert_isNotEmpty_Test {
   @EnumSource
   void should_fail_if_actual_is_empty(ArrayType type) {
     // GIVEN
-    Object actual = type.withSize(0);
+    Object actual = type.emptyArray();
     // WHEN
     var assertionError = expectAssertionError(() -> type.assertThat(actual).isNotEmpty());
     // THEN
     then(assertionError).hasMessage(shouldNotBeEmpty().create());
-  }
-
-  @ParameterizedTest
-  @EnumSource
-  void should_pass_if_actual_is_not_empty(ArrayType type) {
-    type.assertThat(type.withSize(1)).isNotEmpty();
   }
 
 }
