@@ -13,45 +13,51 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.tests.core.api.short2darray;
+package org.assertj.tests.core.api.array2d;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeEmpty.shouldBeEmpty;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
+/// Tests [org.assertj.core.api.Array2DAssert#isEmpty()] for every two-dimensional array type.
+///
 /// @author Maciej Wajcht
-class Short2DArrayAssert_isEmpty_Test {
+class Array2DAssert_isEmpty_Test {
 
-  @Test
-  void should_pass_if_actual_is_empty() {
-    assertThat(new short[][] {}).isEmpty();
+  @ParameterizedTest
+  @EnumSource
+  void should_pass_if_actual_is_empty(Array2DType type) {
+    type.assertThat(type.empty()).isEmpty();
   }
 
-  @Test
-  void should_pass_if_actual_has_only_empty_rows() {
-    assertThat(new short[][] { {}, {} }).isEmpty();
+  @ParameterizedTest
+  @EnumSource
+  void should_pass_if_actual_has_only_empty_rows(Array2DType type) {
+    type.assertThat(type.withRowSizes(0, 0)).isEmpty();
   }
 
-  @Test
-  void should_fail_if_actual_is_null() {
+  @ParameterizedTest
+  @EnumSource
+  void should_fail_if_actual_is_null(Array2DType type) {
     // GIVEN
-    short[][] actual = null;
+    Object actual = null;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).isEmpty());
+    var assertionError = expectAssertionError(() -> type.assertThat(actual).isEmpty());
     // THEN
     then(assertionError).hasMessage(shouldNotBeNull().create());
   }
 
-  @Test
-  void should_fail_if_actual_is_not_empty() {
+  @ParameterizedTest
+  @EnumSource
+  void should_fail_if_actual_is_not_empty(Array2DType type) {
     // GIVEN
-    short[][] actual = { {}, { 1 } };
+    Object actual = type.withRowSizes(0, 1);
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).isEmpty());
+    var assertionError = expectAssertionError(() -> type.assertThat(actual).isEmpty());
     // THEN
     then(assertionError).hasMessage(shouldBeEmpty(actual).create());
   }

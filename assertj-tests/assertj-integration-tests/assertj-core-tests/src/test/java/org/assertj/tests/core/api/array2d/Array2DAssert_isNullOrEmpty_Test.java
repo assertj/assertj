@@ -13,42 +13,45 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.tests.core.api.double2darray;
+package org.assertj.tests.core.api.array2d;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeNullOrEmpty.shouldBeNullOrEmpty;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
+/// Tests [org.assertj.core.api.Array2DAssert#isNullOrEmpty()] for every two-dimensional array type.
+///
 /// @author Maciej Wajcht
-class Double2DArrayAssert_isNullOrEmpty_Test {
+class Array2DAssert_isNullOrEmpty_Test {
 
-  @Test
-  void should_pass_if_actual_is_null() {
+  @ParameterizedTest
+  @EnumSource
+  void should_pass_if_actual_is_null(Array2DType type) {
+    type.assertThat(null).isNullOrEmpty();
+  }
+
+  @ParameterizedTest
+  @EnumSource
+  void should_pass_if_actual_is_empty(Array2DType type) {
+    type.assertThat(type.empty()).isNullOrEmpty();
+  }
+
+  @ParameterizedTest
+  @EnumSource
+  void should_pass_if_actual_has_only_empty_rows(Array2DType type) {
+    type.assertThat(type.withRowSizes(0, 0)).isNullOrEmpty();
+  }
+
+  @ParameterizedTest
+  @EnumSource
+  void should_fail_if_actual_is_not_empty(Array2DType type) {
     // GIVEN
-    double[][] actual = null;
-    // WHEN/THEN
-    assertThat(actual).isNullOrEmpty();
-  }
-
-  @Test
-  void should_pass_if_actual_is_empty() {
-    assertThat(new double[][] {}).isNullOrEmpty();
-  }
-
-  @Test
-  void should_pass_if_actual_has_only_empty_rows() {
-    assertThat(new double[][] { {}, {} }).isNullOrEmpty();
-  }
-
-  @Test
-  void should_fail_if_actual_is_not_empty() {
-    // GIVEN
-    double[][] actual = { { 1.0, 2.0 }, { 3.0 } };
+    Object actual = type.withRowSizes(2, 1);
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).isNullOrEmpty());
+    var assertionError = expectAssertionError(() -> type.assertThat(actual).isNullOrEmpty());
     // THEN
     then(assertionError).hasMessage(shouldBeNullOrEmpty(actual).create());
   }
