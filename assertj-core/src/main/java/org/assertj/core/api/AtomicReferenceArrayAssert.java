@@ -1846,7 +1846,8 @@ public class AtomicReferenceArrayAssert<T>
    * Person raj = new Person("Raj Koothrappali", true);
    * Person howard = new Person("Howard Wolowitz", true);
    *
-   * AtomicReferenceArray&lt;Person&gt; doctors = new AtomicReferenceArray&lt;&gt;(new Person[] { drSheldon, drLeonard, drRaj });
+   * AtomicReferenceArray&lt;Object&gt; doctors = new AtomicReferenceArray&lt;&gt;(array(drSheldon, drLeonard, drRaj));
+   * AtomicReferenceArray&lt;Person&gt; people = new AtomicReferenceArray&lt;&gt;(array(sheldon, leonard, raj));
    *
    * // assertion succeeds as both lists contains equivalent items in order.
    * assertThat(doctors).usingRecursiveFieldByFieldElementComparator()
@@ -1858,6 +1859,7 @@ public class AtomicReferenceArrayAssert<T>
    *                    .contains(misspelledLeonard);
    *
    * // assertion fails because howard is missing and leonard is not expected.
+   * people = new AtomicReferenceArray&lt;&gt;(array(howard, sheldon, raj));
    * assertThat(doctors).usingRecursiveFieldByFieldElementComparator()
    *                    .containsExactlyInAnyOrderElementsOf(List.of(howard, sheldon, raj));</code></pre>
    * <p>
@@ -1905,9 +1907,12 @@ public class AtomicReferenceArrayAssert<T>
    * Person raj = new Person("Raj Koothrappali", false);
    * Person howard = new Person("Howard Wolowitz", false);
    *
-   * AtomicReferenceArray&lt;Person&gt; doctors = new AtomicReferenceArray&lt;&gt;(new Person[] { drSheldon, drLeonard, drRaj });
+   * AtomicReferenceArray&lt;Object&gt; doctors = new AtomicReferenceArray&lt;&gt;(array(drSheldon, drLeonard, drRaj));
+   * AtomicReferenceArray&lt;Person&gt; people = new AtomicReferenceArray&lt;&gt;(array(sheldon, leonard, raj));
    *
-   * var configuration = RecursiveComparisonConfiguration.builder().withIgnoredFields("hasPhd").build();
+   * RecursiveComparisonConfiguration configuration = RecursiveComparisonConfiguration.builder()
+   *                                                                                  .withIgnoredFields("hasPhd")
+   *                                                                                  .build();
    *
    * // assertion succeeds: as both lists contains equivalent items in order since we ignored the hasPhd field
    * assertThat(doctors).usingRecursiveFieldByFieldElementComparator(configuration)
@@ -1919,6 +1924,7 @@ public class AtomicReferenceArrayAssert<T>
    *                    .contains(leonard);
    *
    * // assertion fails because howard is missing and leonard is not expected.
+   * people = new AtomicReferenceArray&lt;&gt;(array(howard, sheldon, raj));
    * assertThat(doctors).usingRecursiveFieldByFieldElementComparator(configuration)
    *                    .containsExactlyInAnyOrderElementsOf(List.of(howard, sheldon, raj));</code></pre>
    * <p>

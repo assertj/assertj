@@ -1737,7 +1737,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * Person raj = new Person("Raj Koothrappali", true);
    * Person howard = new Person("Howard Wolowitz", true);
    *
-   * Person[] doctors = array(drSheldon, drLeonard, drRaj);
+   * Object[] doctors = array(drSheldon, drLeonard, drRaj);
+   * Person[] people = array(sheldon, leonard, raj);
    *
    * // assertion succeeds as both lists contains equivalent items in order.
    * assertThat(doctors).usingRecursiveFieldByFieldElementComparator()
@@ -1749,6 +1750,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    *                    .contains(misspelledLeonard);
    *
    * // assertion fails because howard is missing and leonard is not expected.
+   * people = array(howard, sheldon, raj);
    * assertThat(doctors).usingRecursiveFieldByFieldElementComparator()
    *                    .containsExactlyInAnyOrderElementsOf(array(howard, sheldon, raj));</code></pre>
    * <p>
@@ -1796,9 +1798,12 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * Person raj = new Person("Raj Koothrappali", false);
    * Person howard = new Person("Howard Wolowitz", false);
    *
-   * Person[] doctors = new Person[] { drSheldon, drLeonard, drRaj };
+   * Object[] doctors = array(drSheldon, drLeonard, drRaj);
+   * Person[] people = array(sheldon, leonard, raj);
    *
-   * var configuration = RecursiveComparisonConfiguration.builder().withIgnoredFields("hasPhd").build();
+   * RecursiveComparisonConfiguration configuration = RecursiveComparisonConfiguration.builder()
+   *                                                                                  .withIgnoredFields("hasPhd")
+   *                                                                                  .build();
    *
    * // assertion succeeds: as both lists contains equivalent items in order since we ignored the hasPhd field
    * assertThat(doctors).usingRecursiveFieldByFieldElementComparator(configuration)
@@ -1810,6 +1815,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    *                    .contains(leonard);
    *
    * // assertion fails because howard is missing and leonard is not expected.
+   * people = array(howard, sheldon, raj);
    * assertThat(doctors).usingRecursiveFieldByFieldElementComparator(configuration)
    *                    .containsExactlyInAnyOrderElementsOf(List.of(howard, sheldon, raj));</code></pre>
    * <p>

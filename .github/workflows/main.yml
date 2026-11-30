@@ -107,9 +107,9 @@ jobs:
       - name: Test
         run: ./mvnw $MAVEN_ARGS -pl assertj-tests/assertj-integration-tests/assertj-core-kotlin -am -Dkotlin.version=${{ matrix.kotlin }} verify
 
-  javadoc:
+  documentation:
 
-    name: Javadoc
+    name: Documentation
     runs-on: ubuntu-latest
 
     steps:
@@ -120,15 +120,18 @@ jobs:
           distribution: 'zulu'
           java-version: '25'
           cache: 'maven'
-      - name: Generate Javadoc
-        run: ./mvnw $MAVEN_ARGS -DskipTests package javadoc:javadoc
-      - name: Upload Javadoc
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+      - name: Generate documentation
+        run: ./mvnw $MAVEN_ARGS -pl assertj-core,assertj-guava antora -Dnode.executable=node
+      - name: Upload documentation
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: javadoc
+          name: docs
           if-no-files-found: error
-          path: |
-            **/target/reports/apidocs
+          path: assertj-*/target/site
 
   sonar:
 
@@ -160,7 +163,7 @@ jobs:
   publish-snapshot:
 
     name: Publish Snapshot
-    needs: [java, javadoc]
+    needs: [java, documentation]
     runs-on: ubuntu-latest
     if: github.repository_owner == 'assertj' && github.event_name == 'push' && github.ref == 'refs/heads/main'
 
@@ -184,3 +187,13 @@ jobs:
           MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           MAVEN_CENTRAL_TOKEN: ${{ secrets.MAVEN_CENTRAL_TOKEN }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+
+  trigger-docs-build:
+
+    name: Trigger docs.assertj.dev build
+    needs: documentation
+    if: github.repository_owner == 'assertj' && github.event_name == 'push' && github.ref == 'refs/heads/3.x'
+    uses: assertj/.github/.github/workflows/trigger-docs-build.yml@main
+    secrets:
+      client-id: ${{ vars.ASSERTJ_BUILDS_CLIENT_ID }}
+      private-key: ${{ secrets.ASSERTJ_BUILDS_PRIVATE_KEY }}
