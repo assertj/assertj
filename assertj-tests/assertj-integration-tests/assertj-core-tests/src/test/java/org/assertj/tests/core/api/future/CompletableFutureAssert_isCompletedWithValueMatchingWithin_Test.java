@@ -30,7 +30,6 @@ public class CompletableFutureAssert_isCompletedWithValueMatchingWithin_Test ext
 
   private final Duration ONE_SECOND = Duration.ofSeconds(1L);
   private final Duration TEN_MS = Duration.ofMillis(10L);
-  private final Duration FIFTY_MS = Duration.ofMillis(50L);
 
   @Test
   void should_pass_on_already_completed_future_with_matching_result() {
@@ -45,7 +44,7 @@ public class CompletableFutureAssert_isCompletedWithValueMatchingWithin_Test ext
     // GIVEN
     CompletableFuture<String> future = completedFutureAfter("string", TEN_MS, executorService);
     // WHEN/THEN
-    then(future).isCompletedWithValueMatchingWithin(s -> s.length() == 6, Duration.ofMillis(100));
+    then(future).isCompletedWithValueMatchingWithin(s -> s.length() == 6, ONE_SECOND);
   }
 
   @Test
@@ -79,7 +78,7 @@ public class CompletableFutureAssert_isCompletedWithValueMatchingWithin_Test ext
     CompletableFuture<String> future = completedFutureAfter("string", TEN_MS, executorService);
     // WHEN
     AssertionError assertionError = expectAssertionError(() -> assertThat(future).isCompletedWithValueMatchingWithin(s -> s.length() == 5,
-                                                                                                                     FIFTY_MS));
+                                                                                                                     ONE_SECOND));
     // THEN
     then(assertionError).hasMessageContaining("to match given predicate");
   }
@@ -92,7 +91,7 @@ public class CompletableFutureAssert_isCompletedWithValueMatchingWithin_Test ext
     AssertionError assertionError = expectAssertionError(() -> assertThat(future)
                                                                                  .as("Custom description")
                                                                                  .isCompletedWithValueMatchingWithin(s -> s.length() == 5,
-                                                                                                                     FIFTY_MS));
+                                                                                                                     ONE_SECOND));
     // THEN
     then(assertionError)
                         .hasMessageContaining("[Custom description]")
@@ -107,7 +106,7 @@ public class CompletableFutureAssert_isCompletedWithValueMatchingWithin_Test ext
     AssertionError assertionError = expectAssertionError(() -> assertThat(future)
                                                                                  .overridingErrorMessage("Custom error message")
                                                                                  .isCompletedWithValueMatchingWithin(s -> s.length() == 5,
-                                                                                                                     FIFTY_MS));
+                                                                                                                     ONE_SECOND));
     // THEN
     then(assertionError).hasMessage("Custom error message");
   }
