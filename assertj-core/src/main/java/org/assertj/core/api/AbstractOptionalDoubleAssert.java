@@ -27,8 +27,8 @@ import java.util.OptionalDouble;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.internal.NumberAssertions;
 import org.assertj.core.internal.NumberType;
-import org.assertj.core.internal.Numbers;
 
 /**
  * Assertions for {@link java.util.OptionalDouble}.
@@ -41,8 +41,6 @@ import org.assertj.core.internal.Numbers;
  */
 public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptionalDoubleAssert<SELF>>
     extends AbstractAssertWithComparator<SELF, OptionalDouble> {
-
-  private final Numbers<Double> numbers = new Numbers<>(NumberType.DOUBLE);
 
   /**
    * Creates a new {@link OptionalDouble} assertion.
@@ -186,7 +184,7 @@ public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptional
       if (!actual.isPresent()) throwAssertionError(shouldHaveValueCloseToOffset(expectedValue));
       // Reuses numbers functionality, catches potential assertion error and throw correct one
       try {
-        numbers.assertIsCloseTo(info, actual.getAsDouble(), expectedValue, offset);
+        NumberAssertions.assertIsCloseTo(info, NumberType.DOUBLE, actual.getAsDouble(), expectedValue, offset);
       } catch (AssertionError assertionError) {
         throwAssertionError(shouldHaveValueCloseToOffset(actual, expectedValue, offset,
                                                          abs(expectedValue - actual.getAsDouble())));
@@ -222,7 +220,7 @@ public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptional
       isNotNull();
       if (!actual.isPresent()) throwAssertionError(shouldHaveValueCloseToPercentage(expectedValue));
       try {
-        numbers.assertIsCloseToPercentage(info, actual.getAsDouble(), expectedValue, percentage);
+        NumberAssertions.assertIsCloseToPercentage(info, NumberType.DOUBLE, actual.getAsDouble(), expectedValue, percentage);
       } catch (AssertionError assertionError) {
         throwAssertionError(shouldHaveValueCloseToPercentage(actual, expectedValue, percentage));
       }

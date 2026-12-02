@@ -28,8 +28,8 @@ import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.ComparableAssertions;
+import org.assertj.core.internal.NumberAssertions;
 import org.assertj.core.internal.NumberType;
-import org.assertj.core.internal.RealNumbers;
 
 /**
  * Base class for all implementations of assertions for {@link Double}s.
@@ -52,8 +52,6 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
     AbstractComparableAssert<SELF, Double> implements FloatingPointNumberAssert<SELF, Double> {
 
   private static final Double NEGATIVE_ZERO = -0.0;
-
-  private RealNumbers<Double> numbers = new RealNumbers<>(NumberType.DOUBLE, Double.NaN);
 
   private final boolean isPrimitive;
 
@@ -82,13 +80,13 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
   /** {@inheritDoc} */
   @Override
   public SELF isNaN() {
-    return executeAssertion(() -> numbers.assertIsNaN(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsNaN(info, NumberType.DOUBLE, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotNaN() {
-    return executeAssertion(() -> numbers.assertIsNotNaN(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsNotNaN(info, NumberType.DOUBLE, actual));
   }
 
   /**
@@ -113,7 +111,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
   public SELF isZero() {
     return executeAssertion(() -> {
       if (isPrimitive) assertIsPrimitiveZero();
-      else numbers.assertIsZero(info, actual);
+      else NumberAssertions.assertIsZero(info, NumberType.DOUBLE, actual);
     });
   }
 
@@ -141,38 +139,38 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
     return executeAssertion(() -> {
       if (isPrimitive) assertIsPrimitiveNonZero();
       else if (NEGATIVE_ZERO.equals(actual)) return;
-      else numbers.assertIsNotZero(info, actual);
+      else NumberAssertions.assertIsNotZero(info, NumberType.DOUBLE, actual);
     });
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isOne() {
-    return executeAssertion(() -> numbers.assertIsOne(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsOne(info, NumberType.DOUBLE, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isPositive() {
-    return executeAssertion(() -> numbers.assertIsPositive(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsPositive(info, comparisonStrategy, NumberType.DOUBLE, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNegative() {
-    return executeAssertion(() -> numbers.assertIsNegative(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsNegative(info, comparisonStrategy, NumberType.DOUBLE, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotNegative() {
-    return executeAssertion(() -> numbers.assertIsNotNegative(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsNotNegative(info, comparisonStrategy, NumberType.DOUBLE, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotPositive() {
-    return executeAssertion(() -> numbers.assertIsNotPositive(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsNotPositive(info, comparisonStrategy, NumberType.DOUBLE, actual));
   }
 
   /**
@@ -211,7 +209,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
    */
   // duplicate javadoc of isCloseTo(double other, Offset<Double> offset but can't define it in super class
   public SELF isCloseTo(final double expected, final Offset<Double> offset) {
-    return executeAssertion(() -> numbers.assertIsCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> NumberAssertions.assertIsCloseTo(info, NumberType.DOUBLE, actual, expected, offset));
   }
 
   /**
@@ -252,7 +250,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
    */
   // duplicate javadoc of isNotCloseTo(double other, Offset<Double> offset but can't define it in super class
   public SELF isNotCloseTo(final double expected, final Offset<Double> offset) {
-    return executeAssertion(() -> numbers.assertIsNotCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> NumberAssertions.assertIsNotCloseTo(info, NumberType.DOUBLE, actual, expected, offset));
   }
 
   /**
@@ -291,7 +289,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
    */
   @Override
   public SELF isCloseTo(Double expected, Offset<Double> offset) {
-    return executeAssertion(() -> numbers.assertIsCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> NumberAssertions.assertIsCloseTo(info, NumberType.DOUBLE, actual, expected, offset));
   }
 
   /**
@@ -332,7 +330,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
    */
   @Override
   public SELF isNotCloseTo(Double expected, Offset<Double> offset) {
-    return executeAssertion(() -> numbers.assertIsNotCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> NumberAssertions.assertIsNotCloseTo(info, NumberType.DOUBLE, actual, expected, offset));
   }
 
   /**
@@ -359,7 +357,8 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
 
   @Override
   public SELF isCloseTo(Double expected, Percentage percentage) {
-    return executeAssertion(() -> numbers.assertIsCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> NumberAssertions.assertIsCloseToPercentage(info, NumberType.DOUBLE, actual, expected,
+                                                                             percentage));
   }
 
   /**
@@ -384,7 +383,8 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
    */
   @Override
   public SELF isNotCloseTo(Double expected, Percentage percentage) {
-    return executeAssertion(() -> numbers.assertIsNotCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> NumberAssertions.assertIsNotCloseToPercentage(info, NumberType.DOUBLE, actual, expected,
+                                                                                percentage));
   }
 
   /**
@@ -409,7 +409,8 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
    * @throws AssertionError if the actual value is not close to the given one.
    */
   public SELF isCloseTo(double expected, Percentage percentage) {
-    return executeAssertion(() -> numbers.assertIsCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> NumberAssertions.assertIsCloseToPercentage(info, NumberType.DOUBLE, actual, expected,
+                                                                             percentage));
   }
 
   /**
@@ -433,7 +434,8 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
    * @since 2.6.0 / 3.6.0
    */
   public SELF isNotCloseTo(double expected, Percentage percentage) {
-    return executeAssertion(() -> numbers.assertIsNotCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> NumberAssertions.assertIsNotCloseToPercentage(info, NumberType.DOUBLE, actual, expected,
+                                                                                percentage));
   }
 
   /**
@@ -809,7 +811,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
    */
   @Override
   public SELF isBetween(Double start, Double end) {
-    return executeAssertion(() -> numbers.assertIsBetween(info, actual, start, end));
+    return executeAssertion(() -> NumberAssertions.assertIsBetween(info, comparisonStrategy, actual, start, end));
   }
 
   /**
@@ -828,7 +830,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
    */
   @Override
   public SELF isStrictlyBetween(Double start, Double end) {
-    return executeAssertion(() -> numbers.assertIsStrictlyBetween(info, actual, start, end));
+    return executeAssertion(() -> NumberAssertions.assertIsStrictlyBetween(info, comparisonStrategy, actual, start, end));
   }
 
   @Override
@@ -840,15 +842,12 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super Double> customComparator, String customComparatorDescription) {
-    super.usingComparator(customComparator, customComparatorDescription);
-    numbers = new RealNumbers<>(NumberType.DOUBLE, Double.NaN, comparisonStrategy);
-    return myself;
+    return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    numbers = new RealNumbers<>(NumberType.DOUBLE, Double.NaN);
     return super.usingDefaultComparator();
   }
 
@@ -889,7 +888,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
    */
   @Override
   public SELF isFinite() {
-    return executeAssertion(() -> numbers.assertIsFinite(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsFinite(info, actual));
   }
 
   /**
@@ -917,7 +916,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
    */
   @Override
   public SELF isNotFinite() {
-    return executeAssertion(() -> numbers.assertIsNotFinite(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsNotFinite(info, actual));
   }
 
   /**
@@ -943,7 +942,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
    */
   @Override
   public SELF isInfinite() {
-    return executeAssertion(() -> numbers.assertIsInfinite(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsInfinite(info, actual));
   }
 
   /**
@@ -969,6 +968,6 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
    */
   @Override
   public SELF isNotInfinite() {
-    return executeAssertion(() -> numbers.assertIsNotInfinite(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsNotInfinite(info, actual));
   }
 }

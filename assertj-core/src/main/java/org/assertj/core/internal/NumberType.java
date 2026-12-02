@@ -81,14 +81,14 @@ public final class NumberType<N extends Number & Comparable<N>> {
                                                                  NumberType::absDiff,
                                                                  (value, other) -> value.compareTo(other) > 0,
                                                                  Objects::equals,
-                                                                 null);
+                                                                 null, Float.NaN);
 
   /// [Double] operations.
   public static final NumberType<Double> DOUBLE = new NumberType<>(0.0d, 1.0d,
                                                                    NumberType::absDiff,
                                                                    (value, other) -> value.compareTo(other) > 0,
                                                                    Objects::equals,
-                                                                   null);
+                                                                   null, Double.NaN);
 
   private final N zero;
   private final N one;
@@ -96,15 +96,22 @@ public final class NumberType<N extends Number & Comparable<N>> {
   private final BiPredicate<N, N> isGreaterThan;
   private final BiPredicate<N, N> areEqual;
   private final Predicate<N> isEven;
+  private final N nan;
 
   private NumberType(N zero, N one, BinaryOperator<N> absDiff, BiPredicate<N, N> isGreaterThan,
                      BiPredicate<N, N> areEqual, Predicate<N> isEven) {
+    this(zero, one, absDiff, isGreaterThan, areEqual, isEven, null);
+  }
+
+  private NumberType(N zero, N one, BinaryOperator<N> absDiff, BiPredicate<N, N> isGreaterThan,
+                     BiPredicate<N, N> areEqual, Predicate<N> isEven, N nan) {
     this.zero = zero;
     this.one = one;
     this.absDiff = absDiff;
     this.isGreaterThan = isGreaterThan;
     this.areEqual = areEqual;
     this.isEven = isEven;
+    this.nan = nan;
   }
 
   /// Returns zero in this number type.
@@ -112,6 +119,13 @@ public final class NumberType<N extends Number & Comparable<N>> {
   /// @return zero
   public N zero() {
     return zero;
+  }
+
+  /// Returns the not-a-number value of this number type.
+  ///
+  /// @return the not-a-number value, `null` if this number type has none
+  public N nan() {
+    return nan;
   }
 
   /// Returns one in this number type.

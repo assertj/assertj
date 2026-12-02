@@ -28,8 +28,8 @@ import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.internal.ComparableAssertions;
+import org.assertj.core.internal.NumberAssertions;
 import org.assertj.core.internal.NumberType;
-import org.assertj.core.internal.Numbers;
 
 /**
  * Base class for all implementations of assertions for {@link LongAdder}s.
@@ -46,7 +46,6 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
     implements NumberAssert<SELF, Long>, ComparableAssert<SELF, Long> {
 
   private ComparisonStrategy valueComparisonStrategy = StandardComparisonStrategy.instance();
-  private Numbers<Long> numbers = new Numbers<>(NumberType.LONG);
 
   /**
    * Creates a new {@link LongAdder} assertion.
@@ -123,7 +122,6 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
     valueComparisonStrategy = new ComparatorBasedComparisonStrategy(new ValueHolderComparator<Long, LongAdder>(customComparator,
                                                                                                                AbstractLongAdderAssert::toLongAdder),
                                                                     customComparatorDescription);
-    numbers = new Numbers<>(NumberType.LONG, valueComparisonStrategy);
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
@@ -131,43 +129,46 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
   @CheckReturnValue
   public SELF usingDefaultComparator() {
     valueComparisonStrategy = StandardComparisonStrategy.instance();
-    numbers = new Numbers<>(NumberType.LONG);
     return super.usingDefaultComparator();
   }
 
   @Override
   public SELF isZero() {
-    return executeAssertion(() -> numbers.assertIsZero(info, actualValue()));
+    return executeAssertion(() -> NumberAssertions.assertIsZero(info, NumberType.LONG, actualValue()));
   }
 
   @Override
   public SELF isNotZero() {
-    return executeAssertion(() -> numbers.assertIsNotZero(info, actualValue()));
+    return executeAssertion(() -> NumberAssertions.assertIsNotZero(info, NumberType.LONG, actualValue()));
   }
 
   @Override
   public SELF isOne() {
-    return executeAssertion(() -> numbers.assertIsOne(info, actualValue()));
+    return executeAssertion(() -> NumberAssertions.assertIsOne(info, NumberType.LONG, actualValue()));
   }
 
   @Override
   public SELF isPositive() {
-    return executeAssertion(() -> numbers.assertIsPositive(info, actualValue()));
+    return executeAssertion(() -> NumberAssertions.assertIsPositive(info, valueComparisonStrategy, NumberType.LONG,
+                                                                    actualValue()));
   }
 
   @Override
   public SELF isNegative() {
-    return executeAssertion(() -> numbers.assertIsNegative(info, actualValue()));
+    return executeAssertion(() -> NumberAssertions.assertIsNegative(info, valueComparisonStrategy, NumberType.LONG,
+                                                                    actualValue()));
   }
 
   @Override
   public SELF isNotNegative() {
-    return executeAssertion(() -> numbers.assertIsNotNegative(info, actualValue()));
+    return executeAssertion(() -> NumberAssertions.assertIsNotNegative(info, valueComparisonStrategy, NumberType.LONG,
+                                                                       actualValue()));
   }
 
   @Override
   public SELF isNotPositive() {
-    return executeAssertion(() -> numbers.assertIsNotPositive(info, actualValue()));
+    return executeAssertion(() -> NumberAssertions.assertIsNotPositive(info, valueComparisonStrategy, NumberType.LONG,
+                                                                       actualValue()));
   }
 
   @Override
@@ -204,32 +205,35 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
 
   @Override
   public SELF isBetween(Long start, Long end) {
-    return executeAssertion(() -> numbers.assertIsBetween(info, actualValue(), start, end));
+    return executeAssertion(() -> NumberAssertions.assertIsBetween(info, valueComparisonStrategy, actualValue(), start, end));
   }
 
   @Override
   public SELF isStrictlyBetween(Long start, Long end) {
-    return executeAssertion(() -> numbers.assertIsStrictlyBetween(info, actualValue(), start, end));
+    return executeAssertion(() -> NumberAssertions.assertIsStrictlyBetween(info, valueComparisonStrategy, actualValue(), start,
+                                                                           end));
   }
 
   @Override
   public SELF isCloseTo(Long expected, Offset<Long> offset) {
-    return executeAssertion(() -> numbers.assertIsCloseTo(info, actualValue(), expected, offset));
+    return executeAssertion(() -> NumberAssertions.assertIsCloseTo(info, NumberType.LONG, actualValue(), expected, offset));
   }
 
   @Override
   public SELF isNotCloseTo(Long expected, Offset<Long> offset) {
-    return executeAssertion(() -> numbers.assertIsNotCloseTo(info, actualValue(), expected, offset));
+    return executeAssertion(() -> NumberAssertions.assertIsNotCloseTo(info, NumberType.LONG, actualValue(), expected, offset));
   }
 
   @Override
   public SELF isCloseTo(Long expected, Percentage percentage) {
-    return executeAssertion(() -> numbers.assertIsCloseToPercentage(info, actualValue(), expected, percentage));
+    return executeAssertion(() -> NumberAssertions.assertIsCloseToPercentage(info, NumberType.LONG, actualValue(), expected,
+                                                                             percentage));
   }
 
   @Override
   public SELF isNotCloseTo(Long expected, Percentage percentage) {
-    return executeAssertion(() -> numbers.assertIsNotCloseToPercentage(info, actualValue(), expected, percentage));
+    return executeAssertion(() -> NumberAssertions.assertIsNotCloseToPercentage(info, NumberType.LONG, actualValue(), expected,
+                                                                                percentage));
   }
 
   private long actualValue() {

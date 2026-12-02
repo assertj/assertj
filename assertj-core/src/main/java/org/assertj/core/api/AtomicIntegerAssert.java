@@ -28,8 +28,8 @@ import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.internal.ComparableAssertions;
+import org.assertj.core.internal.NumberAssertions;
 import org.assertj.core.internal.NumberType;
-import org.assertj.core.internal.Numbers;
 
 /**
  * Assertions for {@link AtomicInteger} values.
@@ -37,7 +37,6 @@ import org.assertj.core.internal.Numbers;
 public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicIntegerAssert, AtomicInteger> {
 
   private ComparisonStrategy valueComparisonStrategy = StandardComparisonStrategy.instance();
-  private Numbers<Integer> numbers = new Numbers<>(NumberType.INTEGER);
 
   /**
    * Creates a new atomic integer assertion.
@@ -74,7 +73,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   public AtomicIntegerAssert hasValueBetween(int startInclusive, int endInclusive) {
     return executeAssertion(() -> {
       isNotNull();
-      numbers.assertIsBetween(info, actual.get(), startInclusive, endInclusive);
+      NumberAssertions.assertIsBetween(info, valueComparisonStrategy, actual.get(), startInclusive, endInclusive);
     });
   }
 
@@ -202,7 +201,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   public AtomicIntegerAssert hasPositiveValue() {
     return executeAssertion(() -> {
       isNotNull();
-      numbers.assertIsPositive(info, actual.get());
+      NumberAssertions.assertIsPositive(info, valueComparisonStrategy, NumberType.INTEGER, actual.get());
     });
   }
 
@@ -226,7 +225,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   public AtomicIntegerAssert hasNonPositiveValue() {
     return executeAssertion(() -> {
       isNotNull();
-      numbers.assertIsNotPositive(info, actual.get());
+      NumberAssertions.assertIsNotPositive(info, valueComparisonStrategy, NumberType.INTEGER, actual.get());
     });
   }
 
@@ -250,7 +249,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   public AtomicIntegerAssert hasNegativeValue() {
     return executeAssertion(() -> {
       isNotNull();
-      numbers.assertIsNegative(info, actual.get());
+      NumberAssertions.assertIsNegative(info, valueComparisonStrategy, NumberType.INTEGER, actual.get());
     });
   }
 
@@ -274,7 +273,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   public AtomicIntegerAssert hasNonNegativeValue() {
     return executeAssertion(() -> {
       isNotNull();
-      numbers.assertIsNotNegative(info, actual.get());
+      NumberAssertions.assertIsNotNegative(info, valueComparisonStrategy, NumberType.INTEGER, actual.get());
     });
   }
 
@@ -303,7 +302,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   public AtomicIntegerAssert hasValueCloseTo(int expected, Percentage percentage) {
     return executeAssertion(() -> {
       isNotNull();
-      numbers.assertIsCloseToPercentage(info, actual.get(), expected, percentage);
+      NumberAssertions.assertIsCloseToPercentage(info, NumberType.INTEGER, actual.get(), expected, percentage);
     });
   }
 
@@ -344,7 +343,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   public AtomicIntegerAssert hasValueCloseTo(int expected, Offset<Integer> offset) {
     return executeAssertion(() -> {
       isNotNull();
-      numbers.assertIsCloseTo(info, actual.get(), expected, offset);
+      NumberAssertions.assertIsCloseTo(info, NumberType.INTEGER, actual.get(), expected, offset);
     });
   }
 
@@ -415,7 +414,6 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
     valueComparisonStrategy = new ComparatorBasedComparisonStrategy(new ValueHolderComparator<Integer, AtomicInteger>(customComparator,
                                                                                                                       AtomicInteger::new),
                                                                     customComparatorDescription);
-    numbers = new Numbers<>(NumberType.INTEGER, valueComparisonStrategy);
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
@@ -423,7 +421,6 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   @CheckReturnValue
   public AtomicIntegerAssert usingDefaultComparator() {
     valueComparisonStrategy = StandardComparisonStrategy.instance();
-    numbers = new Numbers<>(NumberType.INTEGER);
     return super.usingDefaultComparator();
   }
 

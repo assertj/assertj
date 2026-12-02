@@ -24,8 +24,8 @@ import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.internal.ComparableAssertions;
+import org.assertj.core.internal.NumberAssertions;
 import org.assertj.core.internal.NumberType;
-import org.assertj.core.internal.Numbers;
 
 /**
  * Base class for all implementations of assertions for {@link Byte}s.
@@ -45,8 +45,6 @@ import org.assertj.core.internal.Numbers;
  */
 public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> extends AbstractComparableAssert<SELF, Byte>
     implements NumberAssert<SELF, Byte> {
-
-  private Numbers<Byte> numbers = new Numbers<>(NumberType.BYTE);
 
   /**
    * Creates a new {@link Byte} assertion.
@@ -103,19 +101,19 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
   /** {@inheritDoc} */
   @Override
   public SELF isZero() {
-    return executeAssertion(() -> numbers.assertIsZero(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsZero(info, NumberType.BYTE, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotZero() {
-    return executeAssertion(() -> numbers.assertIsNotZero(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsNotZero(info, NumberType.BYTE, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isOne() {
-    return executeAssertion(() -> numbers.assertIsOne(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsOne(info, NumberType.BYTE, actual));
   }
 
   /**
@@ -131,7 +129,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   @Override
   public SELF isPositive() {
-    return executeAssertion(() -> numbers.assertIsPositive(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsPositive(info, comparisonStrategy, NumberType.BYTE, actual));
   }
 
   /**
@@ -147,7 +145,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   @Override
   public SELF isNegative() {
-    return executeAssertion(() -> numbers.assertIsNegative(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsNegative(info, comparisonStrategy, NumberType.BYTE, actual));
   }
 
   /**
@@ -163,7 +161,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   @Override
   public SELF isNotNegative() {
-    return executeAssertion(() -> numbers.assertIsNotNegative(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsNotNegative(info, comparisonStrategy, NumberType.BYTE, actual));
   }
 
   /**
@@ -179,7 +177,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   @Override
   public SELF isNotPositive() {
-    return executeAssertion(() -> numbers.assertIsNotPositive(info, actual));
+    return executeAssertion(() -> NumberAssertions.assertIsNotPositive(info, comparisonStrategy, NumberType.BYTE, actual));
   }
 
   /**
@@ -326,7 +324,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   @Override
   public SELF isBetween(Byte start, Byte end) {
-    return executeAssertion(() -> numbers.assertIsBetween(info, actual, start, end));
+    return executeAssertion(() -> NumberAssertions.assertIsBetween(info, comparisonStrategy, actual, start, end));
   }
 
   /**
@@ -345,7 +343,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   @Override
   public SELF isStrictlyBetween(Byte start, Byte end) {
-    return executeAssertion(() -> numbers.assertIsStrictlyBetween(info, actual, start, end));
+    return executeAssertion(() -> NumberAssertions.assertIsStrictlyBetween(info, comparisonStrategy, actual, start, end));
   }
 
   /**
@@ -382,7 +380,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    * @throws AssertionError if the actual value is not close enough to the given one.
    */
   public SELF isCloseTo(byte expected, Offset<Byte> offset) {
-    return executeAssertion(() -> numbers.assertIsCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> NumberAssertions.assertIsCloseTo(info, NumberType.BYTE, actual, expected, offset));
   }
 
   /**
@@ -417,7 +415,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    * @since 2.6.0 / 3.6.0
    */
   public SELF isNotCloseTo(byte expected, Offset<Byte> offset) {
-    return executeAssertion(() -> numbers.assertIsNotCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> NumberAssertions.assertIsNotCloseTo(info, NumberType.BYTE, actual, expected, offset));
   }
 
   /**
@@ -455,7 +453,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   @Override
   public SELF isCloseTo(Byte expected, Offset<Byte> offset) {
-    return executeAssertion(() -> numbers.assertIsCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> NumberAssertions.assertIsCloseTo(info, NumberType.BYTE, actual, expected, offset));
   }
 
   /**
@@ -491,7 +489,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   @Override
   public SELF isNotCloseTo(Byte expected, Offset<Byte> offset) {
-    return executeAssertion(() -> numbers.assertIsNotCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> NumberAssertions.assertIsNotCloseTo(info, NumberType.BYTE, actual, expected, offset));
   }
 
   /**
@@ -517,7 +515,8 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   @Override
   public SELF isCloseTo(Byte expected, Percentage percentage) {
-    return executeAssertion(() -> numbers.assertIsCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> NumberAssertions.assertIsCloseToPercentage(info, NumberType.BYTE, actual, expected,
+                                                                             percentage));
   }
 
   /**
@@ -542,7 +541,8 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   @Override
   public SELF isNotCloseTo(Byte expected, Percentage percentage) {
-    return executeAssertion(() -> numbers.assertIsNotCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> NumberAssertions.assertIsNotCloseToPercentage(info, NumberType.BYTE, actual, expected,
+                                                                                percentage));
   }
 
   /**
@@ -565,7 +565,8 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    * @throws AssertionError if the actual value is close to the given one.
    */
   public SELF isCloseTo(byte expected, Percentage percentage) {
-    return executeAssertion(() -> numbers.assertIsCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> NumberAssertions.assertIsCloseToPercentage(info, NumberType.BYTE, actual, expected,
+                                                                             percentage));
   }
 
   /**
@@ -589,7 +590,8 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    * @since 2.6.0 / 3.6.0
    */
   public SELF isNotCloseTo(byte expected, Percentage percentage) {
-    return executeAssertion(() -> numbers.assertIsNotCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> NumberAssertions.assertIsNotCloseToPercentage(info, NumberType.BYTE, actual, expected,
+                                                                                percentage));
   }
 
   @Override
@@ -601,15 +603,12 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super Byte> customComparator, String customComparatorDescription) {
-    super.usingComparator(customComparator, customComparatorDescription);
-    this.numbers = new Numbers<>(NumberType.BYTE, this.comparisonStrategy);
-    return myself;
+    return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    this.numbers = new Numbers<>(NumberType.BYTE);
     return super.usingDefaultComparator();
   }
 }
