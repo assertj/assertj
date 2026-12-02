@@ -27,7 +27,8 @@ import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Floats;
+import org.assertj.core.internal.NumberType;
+import org.assertj.core.internal.RealNumbers;
 
 /**
  * Base class for all implementations of assertions for {@link Float}s.
@@ -49,8 +50,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
 
   private static final Float NEGATIVE_ZERO = -0.0f;
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Floats floats = Floats.instance();
+  private RealNumbers<Float> numbers = new RealNumbers<>(NumberType.FLOAT, Float.NaN);
 
   private final boolean isPrimitive;
 
@@ -79,13 +79,13 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
   /** {@inheritDoc} */
   @Override
   public SELF isNaN() {
-    return executeAssertion(() -> floats.assertIsNaN(info, actual));
+    return executeAssertion(() -> numbers.assertIsNaN(info, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotNaN() {
-    return executeAssertion(() -> floats.assertIsNotNaN(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotNaN(info, actual));
   }
 
   /**
@@ -110,7 +110,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
   public SELF isZero() {
     return executeAssertion(() -> {
       if (isPrimitive) assertIsPrimitiveZero();
-      else floats.assertIsZero(info, actual);
+      else numbers.assertIsZero(info, actual);
     });
   }
 
@@ -148,38 +148,38 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
     return executeAssertion(() -> {
       if (isPrimitive) assertIsPrimitiveNonZero();
       else if (NEGATIVE_ZERO.equals(actual)) return;
-      else floats.assertIsNotZero(info, actual);
+      else numbers.assertIsNotZero(info, actual);
     });
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isOne() {
-    return executeAssertion(() -> floats.assertIsOne(info, actual));
+    return executeAssertion(() -> numbers.assertIsOne(info, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isPositive() {
-    return executeAssertion(() -> floats.assertIsPositive(info, actual));
+    return executeAssertion(() -> numbers.assertIsPositive(info, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNegative() {
-    return executeAssertion(() -> floats.assertIsNegative(info, actual));
+    return executeAssertion(() -> numbers.assertIsNegative(info, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotNegative() {
-    return executeAssertion(() -> floats.assertIsNotNegative(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotNegative(info, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotPositive() {
-    return executeAssertion(() -> floats.assertIsNotPositive(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotPositive(info, actual));
   }
 
   /**
@@ -218,7 +218,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
         // standard error message
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, expected, info.representation()));
       }
-      floats.assertEqual(info, actual, expected);
+      numbers.assertEqual(info, actual, expected);
     });
   }
 
@@ -282,7 +282,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   // duplicate javadoc of isCloseTo(Float other, Offset<Float> offset but can't define it in super class
   public SELF isCloseTo(final float expected, final Offset<Float> offset) {
-    return executeAssertion(() -> floats.assertIsCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> numbers.assertIsCloseTo(info, actual, expected, offset));
   }
 
   /**
@@ -323,7 +323,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   // duplicate javadoc of isNotCloseTo(Float other, Offset<Float> offset but can't define it in super class
   public SELF isNotCloseTo(final float expected, final Offset<Float> offset) {
-    return executeAssertion(() -> floats.assertIsNotCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> numbers.assertIsNotCloseTo(info, actual, expected, offset));
   }
 
   /**
@@ -362,7 +362,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   @Override
   public SELF isCloseTo(Float expected, Offset<Float> offset) {
-    return executeAssertion(() -> floats.assertIsCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> numbers.assertIsCloseTo(info, actual, expected, offset));
   }
 
   /**
@@ -403,7 +403,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   @Override
   public SELF isNotCloseTo(Float expected, Offset<Float> offset) {
-    return executeAssertion(() -> floats.assertIsNotCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> numbers.assertIsNotCloseTo(info, actual, expected, offset));
   }
 
   /**
@@ -429,7 +429,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   @Override
   public SELF isCloseTo(Float expected, Percentage percentage) {
-    return executeAssertion(() -> floats.assertIsCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> numbers.assertIsCloseToPercentage(info, actual, expected, percentage));
   }
 
   /**
@@ -454,7 +454,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   @Override
   public SELF isNotCloseTo(Float expected, Percentage percentage) {
-    return executeAssertion(() -> floats.assertIsNotCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> numbers.assertIsNotCloseToPercentage(info, actual, expected, percentage));
   }
 
   /**
@@ -479,7 +479,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    * @throws AssertionError if the actual value is not close to the given one.
    */
   public SELF isCloseTo(float expected, Percentage percentage) {
-    return executeAssertion(() -> floats.assertIsCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> numbers.assertIsCloseToPercentage(info, actual, expected, percentage));
   }
 
   /**
@@ -503,7 +503,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    * @since 2.6.0 / 3.6.0
    */
   public SELF isNotCloseTo(float expected, Percentage percentage) {
-    return executeAssertion(() -> floats.assertIsNotCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> numbers.assertIsNotCloseToPercentage(info, actual, expected, percentage));
   }
 
   /**
@@ -616,7 +616,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
         if (other != actual.doubleValue()) return;
         throw AssertionErrorCreator.instance().assertionError(info, shouldNotBeEqual(actual, other));
       }
-      floats.assertNotEqual(info, actual, other);
+      numbers.assertNotEqual(info, actual, other);
     });
   }
 
@@ -668,7 +668,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    * @throws AssertionError if the actual value is equal to or greater than the given one.
    */
   public SELF isLessThan(float other) {
-    return executeAssertion(() -> floats.assertLessThan(info, actual, other));
+    return executeAssertion(() -> numbers.assertLessThan(info, actual, other));
   }
 
   /**
@@ -702,7 +702,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
         if (actual <= other) return;
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeLessOrEqual(actual, other));
       }
-      floats.assertLessThanOrEqualTo(info, actual, other);
+      numbers.assertLessThanOrEqualTo(info, actual, other);
     });
   }
 
@@ -751,7 +751,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    * @throws AssertionError if the actual value is equal to or less than the given one.
    */
   public SELF isGreaterThan(float other) {
-    return executeAssertion(() -> floats.assertGreaterThan(info, actual, other));
+    return executeAssertion(() -> numbers.assertGreaterThan(info, actual, other));
   }
 
   /**
@@ -783,7 +783,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
         if (actual >= other) return;
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeGreaterOrEqual(actual, other));
       }
-      floats.assertGreaterThanOrEqualTo(info, actual, other);
+      numbers.assertGreaterThanOrEqualTo(info, actual, other);
     });
   }
 
@@ -829,7 +829,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   @Override
   public SELF isBetween(Float start, Float end) {
-    return executeAssertion(() -> floats.assertIsBetween(info, actual, start, end));
+    return executeAssertion(() -> numbers.assertIsBetween(info, actual, start, end));
   }
 
   /**
@@ -848,7 +848,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   @Override
   public SELF isStrictlyBetween(Float start, Float end) {
-    return executeAssertion(() -> floats.assertIsStrictlyBetween(info, actual, start, end));
+    return executeAssertion(() -> numbers.assertIsStrictlyBetween(info, actual, start, end));
   }
 
   @Override
@@ -860,19 +860,20 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super Float> customComparator, String customComparatorDescription) {
-    floats = new Floats(new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription));
+    numbers = new RealNumbers<>(NumberType.FLOAT, Float.NaN, new ComparatorBasedComparisonStrategy(customComparator,
+                                                                                                   customComparatorDescription));
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    floats = Floats.instance();
+    numbers = new RealNumbers<>(NumberType.FLOAT, Float.NaN);
     return super.usingDefaultComparator();
   }
 
   private boolean noCustomComparatorSet() {
-    return floats.getComparator() == null;
+    return numbers.getComparator() == null;
   }
 
   /**
@@ -898,7 +899,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   @Override
   public SELF isFinite() {
-    return executeAssertion(() -> floats.assertIsFinite(info, actual));
+    return executeAssertion(() -> numbers.assertIsFinite(info, actual));
   }
 
   /**
@@ -926,7 +927,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   @Override
   public SELF isNotFinite() {
-    return executeAssertion(() -> floats.assertIsNotFinite(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotFinite(info, actual));
   }
 
   /**
@@ -952,7 +953,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   @Override
   public SELF isInfinite() {
-    return executeAssertion(() -> floats.assertIsInfinite(info, actual));
+    return executeAssertion(() -> numbers.assertIsInfinite(info, actual));
   }
 
   /**
@@ -978,6 +979,6 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   @Override
   public SELF isNotInfinite() {
-    return executeAssertion(() -> floats.assertIsNotInfinite(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotInfinite(info, actual));
   }
 }

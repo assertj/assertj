@@ -31,7 +31,7 @@ import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
  * @param <NUMBER> the number type
  * @author Joel Costigliola
  */
-public abstract class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> extends Numbers<NUMBER> {
+public class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> extends Numbers<NUMBER> {
 
   private final NUMBER nan;
 
@@ -39,7 +39,7 @@ public abstract class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> ex
   ///
   /// @param numberType the number type
   /// @param nan the not-a-number value of the number type
-  protected RealNumbers(NumberType<NUMBER> numberType, NUMBER nan) {
+  public RealNumbers(NumberType<NUMBER> numberType, NUMBER nan) {
     super(numberType);
     this.nan = nan;
   }
@@ -49,7 +49,7 @@ public abstract class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> ex
   /// @param numberType the number type
   /// @param nan the not-a-number value of the number type
   /// @param comparisonStrategy the comparison strategy
-  protected RealNumbers(NumberType<NUMBER> numberType, NUMBER nan, ComparisonStrategy comparisonStrategy) {
+  public RealNumbers(NumberType<NUMBER> numberType, NUMBER nan, ComparisonStrategy comparisonStrategy) {
     super(numberType, comparisonStrategy);
     this.nan = nan;
   }

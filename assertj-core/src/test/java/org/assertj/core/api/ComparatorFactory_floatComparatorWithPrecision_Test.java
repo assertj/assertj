@@ -90,7 +90,15 @@ class ComparatorFactory_floatComparatorWithPrecision_Test {
                      arguments(NEGATIVE_INFINITY, NEGATIVE_INFINITY),
                      arguments(NaN, POSITIVE_INFINITY),
                      arguments(NaN, NEGATIVE_INFINITY),
-                     arguments(NaN, NaN));
+                     arguments(NaN, NaN),
+                     arguments(NaN, 1f),
+                     arguments(-1f, NaN),
+                     arguments(POSITIVE_INFINITY, 0f),
+                     arguments(0f, POSITIVE_INFINITY),
+                     arguments(NEGATIVE_INFINITY, -1f),
+                     arguments(1f, NEGATIVE_INFINITY),
+                     arguments(POSITIVE_INFINITY, Float.MAX_VALUE),
+                     arguments(-Float.MAX_VALUE, NEGATIVE_INFINITY));
   }
 
   @ParameterizedTest
@@ -104,5 +112,16 @@ class ComparatorFactory_floatComparatorWithPrecision_Test {
 
   static Stream<Float> should_fail_for_invalid_precision() {
     return Stream.of(NaN, POSITIVE_INFINITY, NEGATIVE_INFINITY);
+  }
+
+  @ParameterizedTest
+  @CsvSource({ "-1.0f", "0.0f", "1.0f" })
+  void should_not_fail_for_finite_precision(Float precision) {
+    // GIVEN
+    Comparator<Float> comparator = INSTANCE.floatComparatorWithPrecision(precision);
+    // WHEN
+    int comparisonValue = comparator.compare(1f, 1f);
+    // THEN
+    then(comparisonValue).isZero();
   }
 }
