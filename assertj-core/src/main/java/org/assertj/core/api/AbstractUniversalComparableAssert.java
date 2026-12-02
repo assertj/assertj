@@ -20,7 +20,9 @@ import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.core.internal.Comparables;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
+import org.assertj.core.internal.ComparableAssertions;
 
 /**
  * Base class for {@link Comparable} assertions.
@@ -61,7 +63,7 @@ public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUni
     extends AbstractObjectAssert<SELF, Comparable<T>> {
 
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Comparables comparables = new Comparables();
+  ComparisonStrategy comparisonStrategy = StandardComparisonStrategy.instance();
 
   /**
    * Creates a new comparable assertion.
@@ -92,7 +94,7 @@ public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUni
    * @throws AssertionError if the actual value is not equal when comparing to the given one.
    */
   public SELF isEqualByComparingTo(T other) {
-    return executeAssertion(() -> comparables.assertEqualByComparison(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertEqualByComparison(info, actual, other));
   }
 
   /**
@@ -114,7 +116,7 @@ public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUni
    * @throws AssertionError if the actual value is equal when comparing to the given one.
    */
   public SELF isNotEqualByComparingTo(T other) {
-    return executeAssertion(() -> comparables.assertNotEqualByComparison(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertNotEqualByComparison(info, actual, other));
   }
 
   /**
@@ -135,7 +137,7 @@ public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUni
    * @throws AssertionError if the actual value is equal to or greater than the given one.
    */
   public SELF isLessThan(T other) {
-    return executeAssertion(() -> comparables.assertLessThan(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertLessThan(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -157,7 +159,7 @@ public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUni
    * @throws AssertionError if the actual value is greater than the given one.
    */
   public SELF isLessThanOrEqualTo(T other) {
-    return executeAssertion(() -> comparables.assertLessThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertLessThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -178,7 +180,7 @@ public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUni
    * @throws AssertionError if the actual value is equal to or less than the given one.
    */
   public SELF isGreaterThan(T other) {
-    return executeAssertion(() -> comparables.assertGreaterThan(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertGreaterThan(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -199,7 +201,7 @@ public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUni
    * @throws AssertionError if the actual value is less than the given one.
    */
   public SELF isGreaterThanOrEqualTo(T other) {
-    return executeAssertion(() -> comparables.assertGreaterThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertGreaterThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -224,7 +226,8 @@ public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUni
    * @throws AssertionError if the actual value is not in [start, end] range.
    */
   public SELF isBetween(T startInclusive, T endInclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
+                                                                       endInclusive, true, true));
   }
 
   /**
@@ -249,7 +252,8 @@ public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUni
    * @throws AssertionError if the actual value is not in ]start, end[ range.
    */
   public SELF isStrictlyBetween(T startExclusive, T endExclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
+                                                                       endExclusive, false, false));
   }
 
   /** {@inheritDoc} */
@@ -263,7 +267,7 @@ public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUni
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super Comparable<T>> customComparator, String customComparatorDescription) {
-    this.comparables = new Comparables(new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription));
+    this.comparisonStrategy = new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription);
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
@@ -271,7 +275,7 @@ public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUni
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    this.comparables = new Comparables();
+    this.comparisonStrategy = StandardComparisonStrategy.instance();
     return super.usingDefaultComparator();
   }
 

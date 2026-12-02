@@ -27,6 +27,7 @@ import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.NumberType;
 import org.assertj.core.internal.RealNumbers;
 
@@ -219,7 +220,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
         // standard error message
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, expected, info.representation()));
       }
-      numbers.assertEqual(info, actual, expected);
+      ComparableAssertions.assertEqual(info, comparisonStrategy, actual, expected);
     });
   }
 
@@ -618,7 +619,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
         if (other != actual.doubleValue()) return;
         throw AssertionErrorCreator.instance().assertionError(info, shouldNotBeEqual(actual, other));
       }
-      numbers.assertNotEqual(info, actual, other);
+      ComparableAssertions.assertNotEqual(info, comparisonStrategy, actual, other);
     });
   }
 
@@ -670,7 +671,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    * @throws AssertionError if the actual value is equal to or greater than the given one.
    */
   public SELF isLessThan(float other) {
-    return executeAssertion(() -> numbers.assertLessThan(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertLessThan(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -705,7 +706,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
         if (actual <= other) return;
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeLessOrEqual(actual, other));
       }
-      numbers.assertLessThanOrEqualTo(info, actual, other);
+      ComparableAssertions.assertLessThanOrEqualTo(info, comparisonStrategy, actual, other);
     });
   }
 
@@ -754,7 +755,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    * @throws AssertionError if the actual value is equal to or less than the given one.
    */
   public SELF isGreaterThan(float other) {
-    return executeAssertion(() -> numbers.assertGreaterThan(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertGreaterThan(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -787,7 +788,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
         if (actual >= other) return;
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeGreaterOrEqual(actual, other));
       }
-      numbers.assertGreaterThanOrEqualTo(info, actual, other);
+      ComparableAssertions.assertGreaterThanOrEqualTo(info, comparisonStrategy, actual, other);
     });
   }
 
@@ -864,9 +865,9 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super Float> customComparator, String customComparatorDescription) {
-    numbers = new RealNumbers<>(NumberType.FLOAT, Float.NaN, new ComparatorBasedComparisonStrategy(customComparator,
-                                                                                                   customComparatorDescription));
-    return super.usingComparator(customComparator, customComparatorDescription);
+    super.usingComparator(customComparator, customComparatorDescription);
+    numbers = new RealNumbers<>(NumberType.FLOAT, Float.NaN, comparisonStrategy);
+    return myself;
   }
 
   @Override
@@ -877,7 +878,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
   }
 
   private boolean noCustomComparatorSet() {
-    return numbers.getComparator() == null;
+    return !(comparisonStrategy instanceof ComparatorBasedComparisonStrategy);
   }
 
   /**

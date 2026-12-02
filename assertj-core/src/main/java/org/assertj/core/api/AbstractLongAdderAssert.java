@@ -27,6 +27,7 @@ import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
+import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.NumberType;
 import org.assertj.core.internal.Numbers;
 
@@ -171,32 +172,34 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
 
   @Override
   public SELF isEqualByComparingTo(Long other) {
-    return executeAssertion(() -> numbers.assertEqualByComparison(info, actualValue(), other));
+    return executeAssertion(() -> ComparableAssertions.assertEqualByComparison(info, actualValue(), other));
   }
 
   @Override
   public SELF isNotEqualByComparingTo(Long other) {
-    return executeAssertion(() -> numbers.assertNotEqualByComparison(info, actualValue(), other));
+    return executeAssertion(() -> ComparableAssertions.assertNotEqualByComparison(info, actualValue(), other));
   }
 
   @Override
   public SELF isLessThan(Long other) {
-    return executeAssertion(() -> numbers.assertLessThan(info, actualValue(), other));
+    return executeAssertion(() -> ComparableAssertions.assertLessThan(info, valueComparisonStrategy, actualValue(), other));
   }
 
   @Override
   public SELF isLessThanOrEqualTo(Long other) {
-    return executeAssertion(() -> numbers.assertLessThanOrEqualTo(info, actualValue(), other));
+    return executeAssertion(() -> ComparableAssertions.assertLessThanOrEqualTo(info, valueComparisonStrategy, actualValue(),
+                                                                               other));
   }
 
   @Override
   public SELF isGreaterThan(Long other) {
-    return executeAssertion(() -> numbers.assertGreaterThan(info, actualValue(), other));
+    return executeAssertion(() -> ComparableAssertions.assertGreaterThan(info, valueComparisonStrategy, actualValue(), other));
   }
 
   @Override
   public SELF isGreaterThanOrEqualTo(Long other) {
-    return executeAssertion(() -> numbers.assertGreaterThanOrEqualTo(info, actualValue(), other));
+    return executeAssertion(() -> ComparableAssertions.assertGreaterThanOrEqualTo(info, valueComparisonStrategy, actualValue(),
+                                                                                  other));
   }
 
   @Override

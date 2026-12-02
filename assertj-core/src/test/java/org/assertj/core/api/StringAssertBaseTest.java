@@ -15,28 +15,11 @@
  */
 package org.assertj.core.api;
 
-import static org.mockito.Mockito.mock;
-
-import org.assertj.core.internal.Comparables;
-
 public abstract class StringAssertBaseTest extends BaseTestTemplate<StringAssert, String> {
-
-  protected Comparables comparables;
-
-  @Override
-  protected void inject_internal_objects() {
-    super.inject_internal_objects();
-    comparables = mock(Comparables.class);
-    assertions.comparables = comparables;
-  }
 
   @Override
   protected StringAssert create_assertions() {
     return new StringAssert("foo");
-  }
-
-  protected Comparables getComparables(StringAssert someAssertions) {
-    return someAssertions.comparables;
   }
 
 }

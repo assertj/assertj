@@ -21,9 +21,9 @@ import static org.assertj.core.error.ShouldBeOdd.shouldBeOdd;
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
+import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.NumberType;
 import org.assertj.core.internal.Numbers;
 
@@ -76,7 +76,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    * @throws AssertionError if the actual value is not equal to the given one.
    */
   public SELF isEqualTo(byte expected) {
-    return executeAssertion(() -> numbers.assertEqual(info, actual, expected));
+    return executeAssertion(() -> ComparableAssertions.assertEqual(info, comparisonStrategy, actual, expected));
   }
 
   /**
@@ -97,7 +97,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    * @throws AssertionError if the actual value is equal to the given one.
    */
   public SELF isNotEqualTo(byte other) {
-    return executeAssertion(() -> numbers.assertNotEqual(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertNotEqual(info, comparisonStrategy, actual, other));
   }
 
   /** {@inheritDoc} */
@@ -247,7 +247,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    * @throws AssertionError if the actual value is equal to or greater than the given one.
    */
   public SELF isLessThan(byte other) {
-    return executeAssertion(() -> numbers.assertLessThan(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertLessThan(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -267,7 +267,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    * @throws AssertionError if the actual value is greater than the given one.
    */
   public SELF isLessThanOrEqualTo(byte other) {
-    return executeAssertion(() -> numbers.assertLessThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertLessThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -287,7 +287,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    * @throws AssertionError if the actual value is equal to or less than the given one.
    */
   public SELF isGreaterThan(byte other) {
-    return executeAssertion(() -> numbers.assertGreaterThan(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertGreaterThan(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -307,7 +307,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    * @throws AssertionError if the actual value is less than the given one.
    */
   public SELF isGreaterThanOrEqualTo(byte other) {
-    return executeAssertion(() -> numbers.assertGreaterThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertGreaterThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -601,9 +601,9 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super Byte> customComparator, String customComparatorDescription) {
-    this.numbers = new Numbers<>(NumberType.BYTE, new ComparatorBasedComparisonStrategy(customComparator,
-                                                                                        customComparatorDescription));
-    return super.usingComparator(customComparator, customComparatorDescription);
+    super.usingComparator(customComparator, customComparatorDescription);
+    this.numbers = new Numbers<>(NumberType.BYTE, this.comparisonStrategy);
+    return myself;
   }
 
   @Override

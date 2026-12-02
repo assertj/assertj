@@ -19,7 +19,9 @@ import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.core.internal.Comparables;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
+import org.assertj.core.internal.ComparableAssertions;
 
 /**
  * Base class for all implementations of <code>{@link ComparableAssert}</code>.
@@ -36,7 +38,7 @@ public abstract class AbstractComparableAssert<SELF extends AbstractComparableAs
     extends AbstractObjectAssert<SELF, ACTUAL> implements ComparableAssert<SELF, ACTUAL> {
 
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Comparables comparables = new Comparables();
+  ComparisonStrategy comparisonStrategy = StandardComparisonStrategy.instance();
 
   /**
    * Creates a new comparable assertion.
@@ -51,49 +53,51 @@ public abstract class AbstractComparableAssert<SELF extends AbstractComparableAs
   /** {@inheritDoc} */
   @Override
   public SELF isEqualByComparingTo(ACTUAL other) {
-    return executeAssertion(() -> comparables.assertEqualByComparison(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertEqualByComparison(info, actual, other));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotEqualByComparingTo(ACTUAL other) {
-    return executeAssertion(() -> comparables.assertNotEqualByComparison(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertNotEqualByComparison(info, actual, other));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isLessThan(ACTUAL other) {
-    return executeAssertion(() -> comparables.assertLessThan(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertLessThan(info, comparisonStrategy, actual, other));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isLessThanOrEqualTo(ACTUAL other) {
-    return executeAssertion(() -> comparables.assertLessThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertLessThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isGreaterThan(ACTUAL other) {
-    return executeAssertion(() -> comparables.assertGreaterThan(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertGreaterThan(info, comparisonStrategy, actual, other));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isGreaterThanOrEqualTo(ACTUAL other) {
-    return executeAssertion(() -> comparables.assertGreaterThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertGreaterThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isBetween(ACTUAL startInclusive, ACTUAL endInclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
+                                                                       endInclusive, true, true));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isStrictlyBetween(ACTUAL startExclusive, ACTUAL endExclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
+                                                                       endExclusive, false, false));
   }
 
   @Override
@@ -105,14 +109,14 @@ public abstract class AbstractComparableAssert<SELF extends AbstractComparableAs
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super ACTUAL> customComparator, String customComparatorDescription) {
-    this.comparables = new Comparables(new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription));
+    this.comparisonStrategy = new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription);
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    this.comparables = new Comparables();
+    this.comparisonStrategy = StandardComparisonStrategy.instance();
     return super.usingDefaultComparator();
   }
 

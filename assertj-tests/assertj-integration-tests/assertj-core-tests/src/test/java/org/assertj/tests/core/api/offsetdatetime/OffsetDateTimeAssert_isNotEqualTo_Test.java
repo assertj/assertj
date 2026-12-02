@@ -1,0 +1,149 @@
+/*
+ * Copyright 2012-2026 the original author or authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.assertj.tests.core.api.offsetdatetime;
+
+import static java.time.temporal.ChronoUnit.DAYS;
+import static java.util.Comparator.comparing;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchIllegalArgumentException;
+import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
+
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeParseException;
+import java.util.Comparator;
+
+import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+
+/// @author Joel Costigliola
+/// @author Marcin Zajączkowski
+class OffsetDateTimeAssert_isNotEqualTo_Test {
+
+  private static final OffsetDateTime REFERENCE = OffsetDateTime.parse("2000-01-02T00:00Z");
+  private static final OffsetDateTime AFTER = OffsetDateTime.parse("2000-01-03T00:00Z");
+  private static final ComparatorBasedComparisonStrategy DEFAULT_COMPARISON_STRATEGY = new ComparatorBasedComparisonStrategy(OffsetDateTime.timeLineOrder(),
+                                                                                                                             "OffsetDateTime.timeLineOrder()");
+  private static final Comparator<OffsetDateTime> BY_DAY = comparing(dateTime -> dateTime.truncatedTo(DAYS));
+  private static final String BY_DAY_DESCRIPTION = "day comparator";
+  private static final ComparatorBasedComparisonStrategy BY_DAY_STRATEGY = new ComparatorBasedComparisonStrategy(BY_DAY,
+                                                                                                                 BY_DAY_DESCRIPTION);
+
+  @Test
+  void should_pass_if_actual_is_not_equal_to_other() {
+    assertThat(AFTER).isNotEqualTo(REFERENCE);
+  }
+
+  @Test
+  void should_pass_if_actual_is_not_equal_to_other_as_string() {
+    assertThat(AFTER).isNotEqualTo(REFERENCE.toString());
+  }
+
+  @Test
+  void should_pass_if_actual_is_null() {
+    // GIVEN
+    OffsetDateTime actual = null;
+    // WHEN/THEN
+    then(actual).isNotEqualTo(REFERENCE);
+  }
+
+  @Test
+  void should_pass_if_actual_is_not_equal_to_other_according_to_custom_comparison_strategy() {
+    assertThat(REFERENCE).usingComparator(BY_DAY).isNotEqualTo(REFERENCE.plusDays(1));
+  }
+
+  @Disabled("isNotEqualTo(Object) should pass but throws a ClassCastException when the given object is not an OffsetDateTime")
+  @Test
+  void should_pass_if_other_is_not_an_OffsetDateTime() {
+    // GIVEN
+    Object other = new Object();
+    // WHEN/THEN
+    then(REFERENCE).isNotEqualTo(other);
+  }
+
+  @Test
+  void should_fail_if_actual_is_equal_to_other() {
+    // GIVEN
+    OffsetDateTime other = OffsetDateTime.parse(REFERENCE.toString());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(REFERENCE).isNotEqualTo(other));
+    // THEN
+    then(assertionError).hasMessage(shouldNotBeEqual(REFERENCE, other, DEFAULT_COMPARISON_STRATEGY).create());
+  }
+
+  @Test
+  void should_fail_if_actual_is_equal_to_other_as_string() {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(REFERENCE).isNotEqualTo(REFERENCE.toString()));
+    // THEN
+    then(assertionError).hasMessage(shouldNotBeEqual(REFERENCE, REFERENCE, DEFAULT_COMPARISON_STRATEGY).create());
+  }
+
+  @Test
+  void should_fail_if_both_are_null() {
+    // GIVEN
+    OffsetDateTime actual = null;
+    OffsetDateTime other = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isNotEqualTo(other));
+    // THEN
+    then(assertionError).hasMessage(shouldNotBeEqual(actual, other).create());
+  }
+
+  @Test
+  void should_fail_if_actual_is_at_the_same_instant_as_other_in_another_offset() {
+    // GIVEN
+    OffsetDateTime other = REFERENCE.withOffsetSameInstant(ZoneOffset.ofHours(3));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(REFERENCE).isNotEqualTo(other));
+    // THEN
+    then(assertionError).hasMessage(shouldNotBeEqual(REFERENCE, other, DEFAULT_COMPARISON_STRATEGY).create());
+  }
+
+  @Test
+  void should_fail_if_actual_is_equal_to_other_according_to_custom_comparison_strategy() {
+    // GIVEN
+    OffsetDateTime other = REFERENCE.plusHours(1);
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(REFERENCE).usingComparator(BY_DAY, BY_DAY_DESCRIPTION)
+                                                                         .isNotEqualTo(other));
+    // THEN
+    then(assertionError).hasMessage(shouldNotBeEqual(REFERENCE, other, BY_DAY_STRATEGY).create());
+  }
+
+  @Test
+  void should_fail_if_offsetDateTime_as_string_parameter_is_null() {
+    // GIVEN
+    String other = null;
+    // WHEN
+    var exception = catchIllegalArgumentException(() -> assertThat(REFERENCE).isNotEqualTo(other));
+    // THEN
+    then(exception).hasMessage("The String representing the OffsetDateTime to compare actual with should not be null");
+  }
+
+  @Test
+  void should_throw_a_DateTimeParseException_if_string_parameter_cannot_be_parsed() {
+    // WHEN
+    Throwable thrown = catchThrowable(() -> assertThat(REFERENCE).isNotEqualTo("not an OffsetDateTime"));
+    // THEN
+    then(thrown).isInstanceOf(DateTimeParseException.class);
+  }
+
+}

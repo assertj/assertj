@@ -24,9 +24,10 @@ import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Comparables;
 import org.assertj.core.internal.Objects;
 
 /**
@@ -40,7 +41,7 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
     extends AbstractAssertWithComparator<SELF, TEMPORAL> {
 
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Comparables comparables;
+  ComparisonStrategy comparisonStrategy;
 
   /**
    * Creates a new <code>{@link org.assertj.core.api.AbstractTemporalAssert}</code>.
@@ -49,7 +50,7 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
    */
   protected AbstractTemporalAssert(TEMPORAL actual, Class<?> selfType) {
     super(actual, selfType);
-    comparables = new Comparables();
+    comparisonStrategy = StandardComparisonStrategy.instance();
   }
 
   /**
@@ -129,7 +130,7 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super TEMPORAL> customComparator, String customComparatorDescription) {
-    this.comparables = new Comparables(new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription));
+    this.comparisonStrategy = new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription);
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
@@ -137,7 +138,7 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    this.comparables = new Comparables();
+    this.comparisonStrategy = StandardComparisonStrategy.instance();
     return super.usingDefaultComparator();
   }
 }

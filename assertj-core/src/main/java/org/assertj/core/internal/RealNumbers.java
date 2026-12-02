@@ -19,6 +19,7 @@ import static org.assertj.core.error.ShouldBeFinite.shouldBeFinite;
 import static org.assertj.core.error.ShouldBeInfinite.shouldBeInfinite;
 import static org.assertj.core.error.ShouldNotBeFinite.shouldNotBeFinite;
 import static org.assertj.core.error.ShouldNotBeInfinite.shouldNotBeInfinite;
+import static org.assertj.core.internal.ComparableAssertions.assertNotNull;
 
 import java.math.BigDecimal;
 
@@ -63,7 +64,7 @@ public class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> extends Num
    * @throws AssertionError if the actual value is not equal to {@code NaN}.
    */
   public void assertIsNaN(AssertionInfo info, NUMBER actual) {
-    assertEqualByComparison(info, actual, NaN());
+    ComparableAssertions.assertEqualByComparison(info, actual, NaN());
   }
 
   /**
@@ -93,7 +94,7 @@ public class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> extends Num
    * @throws AssertionError if the actual value is equal to {@code NaN}.
    */
   public void assertIsNotNaN(AssertionInfo info, NUMBER actual) {
-    assertNotEqualByComparison(info, actual, NaN());
+    ComparableAssertions.assertNotEqualByComparison(info, actual, NaN());
   }
 
   /**

@@ -23,14 +23,17 @@ import static org.assertj.core.error.ShouldNotBeEqualWithinPercentage.shouldNotB
 import static org.assertj.core.internal.CommonValidations.checkNumberIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkOffsetIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkPercentageIsNotNull;
+import static org.assertj.core.internal.ComparableAssertions.assertNotNull;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
 import org.assertj.core.api.AssertionInfo;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
+import org.assertj.core.error.AssertionErrorCreator;
 
 /**
  * Base class of reusable assertions for numbers.
@@ -40,16 +43,17 @@ import org.assertj.core.data.Percentage;
  * @author Joel Costigliola
  * @author Nicolas François
  */
-public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Comparables {
+public class Numbers<NUMBER extends Number & Comparable<NUMBER>> {
 
   private final NumberType<NUMBER> numberType;
+  private final ComparisonStrategy comparisonStrategy;
+  final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
   /// Creates number assertions for the given number type using the standard comparison strategy.
   ///
   /// @param numberType the number type
   public Numbers(NumberType<NUMBER> numberType) {
-    super();
-    this.numberType = numberType;
+    this(numberType, StandardComparisonStrategy.instance());
   }
 
   /// Creates number assertions for the given number type using the given comparison strategy.
@@ -57,8 +61,8 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
   /// @param numberType the number type
   /// @param comparisonStrategy the comparison strategy
   public Numbers(NumberType<NUMBER> numberType, ComparisonStrategy comparisonStrategy) {
-    super(comparisonStrategy);
     this.numberType = numberType;
+    this.comparisonStrategy = comparisonStrategy;
   }
 
   /// Returns the number type these assertions operate on.
@@ -96,7 +100,7 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
    * @throws AssertionError if the actual value is not equal to zero.
    */
   public void assertIsZero(AssertionInfo info, NUMBER actual) {
-    assertEqualByComparison(info, actual, zero());
+    ComparableAssertions.assertEqualByComparison(info, actual, zero());
   }
 
   /**
@@ -109,7 +113,7 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
    * @throws AssertionError if the actual value is equal to zero.
    */
   public void assertIsNotZero(AssertionInfo info, NUMBER actual) {
-    assertNotEqualByComparison(info, actual, zero());
+    ComparableAssertions.assertNotEqualByComparison(info, actual, zero());
   }
 
   /**
@@ -122,7 +126,7 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
    * @throws AssertionError if the actual value is not equal to one.
    */
   public void assertIsOne(AssertionInfo info, NUMBER actual) {
-    assertEqualByComparison(info, actual, one());
+    ComparableAssertions.assertEqualByComparison(info, actual, one());
   }
 
   /**
@@ -134,7 +138,7 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
    * @throws AssertionError if the actual value is not negative: it is either equal to or greater than zero.
    */
   public void assertIsNegative(AssertionInfo info, NUMBER actual) {
-    assertLessThan(info, actual, zero());
+    ComparableAssertions.assertLessThan(info, comparisonStrategy, actual, zero());
   }
 
   /**
@@ -146,7 +150,7 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
    * @throws AssertionError if the actual value is not positive: it is either equal to or less than zero.
    */
   public void assertIsPositive(AssertionInfo info, NUMBER actual) {
-    assertGreaterThan(info, actual, zero());
+    ComparableAssertions.assertGreaterThan(info, comparisonStrategy, actual, zero());
   }
 
   /**
@@ -158,7 +162,7 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
    * @throws AssertionError if the actual value is negative.
    */
   public void assertIsNotNegative(AssertionInfo info, NUMBER actual) {
-    assertGreaterThanOrEqualTo(info, actual, zero());
+    ComparableAssertions.assertGreaterThanOrEqualTo(info, comparisonStrategy, actual, zero());
   }
 
   /**
@@ -170,7 +174,7 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
    * @throws AssertionError if the actual value is positive.
    */
   public void assertIsNotPositive(AssertionInfo info, NUMBER actual) {
-    assertLessThanOrEqualTo(info, actual, zero());
+    ComparableAssertions.assertLessThanOrEqualTo(info, comparisonStrategy, actual, zero());
   }
 
   /**
@@ -187,7 +191,7 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
    * @throws AssertionError if the actual value is not in [start, end] range.
    */
   public void assertIsBetween(AssertionInfo info, NUMBER actual, NUMBER start, NUMBER end) {
-    assertIsBetween(info, actual, start, end, true, true);
+    ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, start, end, true, true);
   }
 
   /**
@@ -203,7 +207,7 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
    * @throws AssertionError if the actual value is not in ]start, end[ range.
    */
   public void assertIsStrictlyBetween(AssertionInfo info, NUMBER actual, NUMBER start, NUMBER end) {
-    assertIsBetween(info, actual, start, end, false, false);
+    ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, start, end, false, false);
   }
 
   /**

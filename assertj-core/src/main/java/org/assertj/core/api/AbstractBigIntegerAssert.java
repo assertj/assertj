@@ -19,7 +19,6 @@ import java.math.BigInteger;
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.internal.NumberType;
@@ -445,9 +444,9 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super BigInteger> customComparator, String customComparatorDescription) {
-    this.numbers = new Numbers<>(NumberType.BIG_INTEGER, new ComparatorBasedComparisonStrategy(customComparator,
-                                                                                               customComparatorDescription));
-    return super.usingComparator(customComparator, customComparatorDescription);
+    super.usingComparator(customComparator, customComparatorDescription);
+    this.numbers = new Numbers<>(NumberType.BIG_INTEGER, this.comparisonStrategy);
+    return myself;
   }
 
   @Override

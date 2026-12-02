@@ -30,10 +30,11 @@ import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.data.TemporalUnitOffset;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Comparables;
+import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.Objects;
 import org.assertj.core.internal.OffsetDateTimeByInstantComparator;
 
@@ -61,7 +62,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   protected AbstractOffsetDateTimeAssert(OffsetDateTime actual, Class<?> selfType) {
     super(actual, selfType);
-    comparables = buildDefaultComparables();
+    comparisonStrategy = buildDefaultComparisonStrategy();
   }
 
   /**
@@ -94,7 +95,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isBefore(OffsetDateTime other) {
     assertOffsetDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsBefore(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertIsBefore(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -165,7 +166,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isBeforeOrEqualTo(OffsetDateTime other) {
     assertOffsetDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsBeforeOrEqualTo(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -234,7 +235,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isAfterOrEqualTo(OffsetDateTime other) {
     assertOffsetDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsAfterOrEqualTo(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -304,7 +305,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isAfter(OffsetDateTime other) {
     assertOffsetDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsAfter(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertIsAfter(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -377,7 +378,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
       if (actual == null || other == null) {
         super.isEqualTo(other);
       } else {
-        comparables.assertEqual(info, actual, other);
+        ComparableAssertions.assertEqual(info, comparisonStrategy, actual, other);
       }
     });
   }
@@ -502,7 +503,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
       if (actual == null || other == null) {
         super.isNotEqualTo(other);
       } else {
-        comparables.assertNotEqual(info, actual, other);
+        ComparableAssertions.assertNotEqual(info, comparisonStrategy, actual, other);
       }
     });
   }
@@ -708,7 +709,8 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    * @since 3.7.1
    */
   public SELF isBetween(OffsetDateTime startInclusive, OffsetDateTime endInclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
+                                                                       endInclusive, true, true));
   }
 
   /**
@@ -789,7 +791,8 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(OffsetDateTime startExclusive, OffsetDateTime endExclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
+                                                                       endExclusive, false, false));
   }
 
   /**
@@ -838,13 +841,13 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
   @CheckReturnValue
   public SELF usingDefaultComparator() {
     SELF self = super.usingDefaultComparator();
-    self.comparables = buildDefaultComparables();
+    self.comparisonStrategy = buildDefaultComparisonStrategy();
     return self;
   }
 
-  private Comparables buildDefaultComparables() {
+  private ComparisonStrategy buildDefaultComparisonStrategy() {
     OffsetDateTimeByInstantComparator defaultComparator = OffsetDateTimeByInstantComparator.getInstance();
-    return new Comparables(new ComparatorBasedComparisonStrategy(defaultComparator, defaultComparator.description()));
+    return new ComparatorBasedComparisonStrategy(defaultComparator, defaultComparator.description());
   }
 
   /**

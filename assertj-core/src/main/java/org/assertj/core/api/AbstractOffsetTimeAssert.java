@@ -29,6 +29,7 @@ import java.time.temporal.TemporalUnit;
 
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.Objects;
 
 /**
@@ -464,7 +465,8 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
    * @since 3.7.1
    */
   public SELF isBetween(OffsetTime startInclusive, OffsetTime endInclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
+                                                                       endInclusive, true, true));
   }
 
   /**
@@ -526,7 +528,8 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(OffsetTime startExclusive, OffsetTime endExclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
+                                                                       endExclusive, false, false));
   }
 
   /**

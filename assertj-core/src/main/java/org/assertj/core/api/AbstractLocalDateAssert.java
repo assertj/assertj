@@ -32,6 +32,7 @@ import java.time.format.DateTimeParseException;
 import java.util.Arrays;
 
 import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.Objects;
 
 /**
@@ -411,7 +412,8 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
    * @since 3.7.1
    */
   public SELF isBetween(LocalDate startInclusive, LocalDate endInclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
+                                                                       endInclusive, true, true));
   }
 
   /**
@@ -473,7 +475,8 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(LocalDate startExclusive, LocalDate endExclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
+                                                                       endExclusive, false, false));
   }
 
   /**

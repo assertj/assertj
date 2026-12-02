@@ -27,7 +27,7 @@ import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
-import org.assertj.core.internal.Comparables;
+import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.NumberType;
 import org.assertj.core.internal.Numbers;
 
@@ -35,9 +35,6 @@ import org.assertj.core.internal.Numbers;
  * Assertions for {@link AtomicInteger} values.
  */
 public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicIntegerAssert, AtomicInteger> {
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Comparables comparables = new Comparables();
 
   private ComparisonStrategy valueComparisonStrategy = StandardComparisonStrategy.instance();
   private Numbers<Integer> numbers = new Numbers<>(NumberType.INTEGER);
@@ -103,7 +100,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   public AtomicIntegerAssert hasValueLessThan(int other) {
     return executeAssertion(() -> {
       isNotNull();
-      numbers.assertLessThan(info, actual.get(), other);
+      ComparableAssertions.assertLessThan(info, valueComparisonStrategy, actual.get(), other);
     });
   }
 
@@ -129,7 +126,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   public AtomicIntegerAssert hasValueLessThanOrEqualTo(int other) {
     return executeAssertion(() -> {
       isNotNull();
-      numbers.assertLessThanOrEqualTo(info, actual.get(), other);
+      ComparableAssertions.assertLessThanOrEqualTo(info, valueComparisonStrategy, actual.get(), other);
     });
   }
 
@@ -155,7 +152,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   public AtomicIntegerAssert hasValueGreaterThan(int other) {
     return executeAssertion(() -> {
       isNotNull();
-      numbers.assertGreaterThan(info, actual.get(), other);
+      ComparableAssertions.assertGreaterThan(info, valueComparisonStrategy, actual.get(), other);
     });
   }
 
@@ -181,7 +178,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   public AtomicIntegerAssert hasValueGreaterThanOrEqualTo(int other) {
     return executeAssertion(() -> {
       isNotNull();
-      numbers.assertGreaterThanOrEqualTo(info, actual.get(), other);
+      ComparableAssertions.assertGreaterThanOrEqualTo(info, valueComparisonStrategy, actual.get(), other);
     });
   }
 

@@ -22,7 +22,6 @@ import static org.mockito.Mockito.spy;
 
 import org.assertj.core.api.abstract_.AbstractAssert_isNull_Test;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Comparables;
 import org.assertj.core.internal.Objects;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -40,23 +39,15 @@ public abstract class AbstractUniversalComparableAssertBaseTest {
     setRemoveAssertJRelatedElementsFromStackTrace(false);
   }
 
-  protected Comparables comparables;
-
   protected void inject_internal_objects() {
     objects = mock(Objects.class);
     assertions.objects = objects;
     assertionErrorCreator = spy(assertions.assertionErrorCreator);
     assertions.assertionErrorCreator = assertionErrorCreator;
-    comparables = mock(Comparables.class);
-    assertions.comparables = comparables;
   }
 
   protected UniversalComparableAssert<String> create_assertions() {
     return new UniversalComparableAssert<>("abc");
-  }
-
-  protected Comparables getComparables(UniversalComparableAssert<String> someAssertions) {
-    return someAssertions.comparables;
   }
 
   @Test

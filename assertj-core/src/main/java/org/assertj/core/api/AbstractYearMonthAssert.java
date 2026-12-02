@@ -32,6 +32,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Arrays;
 
+import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.Objects;
 
 /**
@@ -412,7 +413,8 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    * @throws AssertionError if the actual value is not in [start, end] period.
    */
   public SELF isBetween(YearMonth startInclusive, YearMonth endInclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
+                                                                       endInclusive, true, true));
   }
 
   /**
@@ -472,7 +474,8 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    * @throws AssertionError if the actual value is not in ]start, end[ period.
    */
   public SELF isStrictlyBetween(YearMonth startExclusive, YearMonth endExclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
+                                                                       endExclusive, false, false));
   }
 
   /**

@@ -28,6 +28,7 @@ import java.time.format.DateTimeParseException;
 import java.util.Arrays;
 
 import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.internal.ComparableAssertions;
 
 /**
  * Assertions for {@link Instant} type from new Date &amp; Time API introduced in Java 8.
@@ -405,7 +406,8 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
    * @since 3.7.1
    */
   public SELF isBetween(Instant startInclusive, Instant endInclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
+                                                                       endInclusive, true, true));
   }
 
   /**
@@ -468,7 +470,8 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(Instant startExclusive, Instant endExclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
+                                                                       endExclusive, false, false));
   }
 
   /**

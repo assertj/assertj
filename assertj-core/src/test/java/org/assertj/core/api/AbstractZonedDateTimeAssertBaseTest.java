@@ -15,16 +15,10 @@
  */
 package org.assertj.core.api;
 
-import static org.mockito.Mockito.mock;
-
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.core.internal.ChronoZonedDateTimeByInstantComparator;
-import org.assertj.core.internal.Comparables;
-
-public abstract class AbstractZonedDateTimeAssertBaseTest extends TemporalAssertBaseTest<ZonedDateTimeAssert, ZonedDateTime> {
+public abstract class AbstractZonedDateTimeAssertBaseTest extends BaseTestTemplate<ZonedDateTimeAssert, ZonedDateTime> {
 
   private static final ZoneId TOKYO_ZONE_ID = ZoneId.of("Asia/Tokyo");
 
@@ -36,27 +30,9 @@ public abstract class AbstractZonedDateTimeAssertBaseTest extends TemporalAssert
   protected static final ZonedDateTime YESTERDAY_WITH_DIFFERENT_ZONE = NOW_WITH_DIFFERENT_ZONE.minusDays(1);
   protected static final ZonedDateTime TOMORROW_WITH_DIFFERENT_ZONE = NOW_WITH_DIFFERENT_ZONE.plusDays(1);
 
-  protected static final ComparatorBasedComparisonStrategy COMPARISON_STRATEGY = comparisonStrategy();
-
-  @Override
-  protected void inject_internal_objects() {
-    super.inject_internal_objects();
-    comparables = mock(Comparables.class);
-    assertions.comparables = comparables;
-  }
-
   @Override
   protected ZonedDateTimeAssert create_assertions() {
     return new ZonedDateTimeAssert(NOW);
   }
 
-  @Override
-  public Comparables getComparables(ZonedDateTimeAssert someAssertions) {
-    return assertions.comparables;
-  }
-
-  private static ComparatorBasedComparisonStrategy comparisonStrategy() {
-    ChronoZonedDateTimeByInstantComparator comparator = ChronoZonedDateTimeByInstantComparator.getInstance();
-    return new ComparatorBasedComparisonStrategy(comparator, comparator.description());
-  }
 }

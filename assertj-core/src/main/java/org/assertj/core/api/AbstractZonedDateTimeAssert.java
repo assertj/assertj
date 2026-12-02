@@ -28,10 +28,11 @@ import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.ChronoZonedDateTimeByInstantComparator;
-import org.assertj.core.internal.Comparables;
+import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.Objects;
 
 /**
@@ -85,7 +86,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isBefore(ZonedDateTime other) {
     assertDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsBefore(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertIsBefore(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -152,7 +153,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isBeforeOrEqualTo(ZonedDateTime other) {
     assertDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsBeforeOrEqualTo(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -218,7 +219,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isAfterOrEqualTo(ZonedDateTime other) {
     assertDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsAfterOrEqualTo(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -285,7 +286,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isAfter(ZonedDateTime other) {
     assertDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsAfter(info, actual, other));
+    return executeAssertion(() -> ComparableAssertions.assertIsAfter(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -355,7 +356,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
       if (actual == null || expected == null) {
         super.isEqualTo(expected);
       } else {
-        comparables.assertEqual(info, actual, expected);
+        ComparableAssertions.assertEqual(info, comparisonStrategy, actual, expected);
       }
     });
   }
@@ -424,7 +425,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
       if (actual == null || expected == null) {
         super.isNotEqualTo(expected);
       } else {
-        comparables.assertNotEqual(info, actual, expected);
+        ComparableAssertions.assertNotEqual(info, comparisonStrategy, actual, expected);
       }
     });
   }
@@ -628,7 +629,8 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    * @since 3.7.1
    */
   public SELF isBetween(ZonedDateTime startInclusive, ZonedDateTime endInclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
+                                                                       endInclusive, true, true));
   }
 
   /**
@@ -708,7 +710,8 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(ZonedDateTime startExclusive, ZonedDateTime endExclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false));
+    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
+                                                                       endExclusive, false, false));
   }
 
   /**
@@ -783,13 +786,13 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
   @CheckReturnValue
   public SELF usingDefaultComparator() {
     SELF self = super.usingDefaultComparator();
-    self.comparables = buildDefaultComparables();
+    self.comparisonStrategy = buildDefaultComparisonStrategy();
     return self;
   }
 
-  private Comparables buildDefaultComparables() {
+  private ComparisonStrategy buildDefaultComparisonStrategy() {
     ChronoZonedDateTimeByInstantComparator defaultComparator = ChronoZonedDateTimeByInstantComparator.getInstance();
-    return new Comparables(new ComparatorBasedComparisonStrategy(defaultComparator, defaultComparator.description()));
+    return new ComparatorBasedComparisonStrategy(defaultComparator, defaultComparator.description());
   }
 
   private ZonedDateTime[] convertToDateTimeArray(String... dateTimesAsString) {
@@ -905,7 +908,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   protected AbstractZonedDateTimeAssert(ZonedDateTime actual, Class<?> selfType) {
     super(actual, selfType);
-    comparables = buildDefaultComparables();
+    comparisonStrategy = buildDefaultComparisonStrategy();
   }
 
 }
