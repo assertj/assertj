@@ -30,29 +30,23 @@ import org.assertj.core.internal.Objects;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * Template to write tests for {@link AbstractAssert} implementations.
- *
- * <p>
- * These classes are simple wrapper types, that delegate the real work to internal objects. For each method, we only need to test
- * that:
- * <ul>
- * <li>invoking the method properly delegates to the relevant internal objects;</li>
- * <li>the method returns {@code this} (for assertion chaining).</li>
- * </ul>
- * This template factors most of the code to make the actual tests quick to write.
- * </p>
- * <p>
- * For each assertion class (e.g {@link DoubleAssert}), the template is specialized by a "base" class in the same package (
- * {@link DoubleAssertBaseTest}). To avoid cluttering the main package with hundreds of classes, the concrete tests reside in
- * a subpackage ({@link org.assertj.core.api.double_}). The base class also serves as a proxy to the package-private fields
- * of the assertion that need to be verified in the tests.
- * </p>
- *
- * @param <S> the "self" type of the assertion under test.
- * @param <A> the type of the "actual" value.
- * @author Olivier Michallat
- */
+/// Template to write tests for [AbstractAssert] implementations.
+///
+/// These classes are simple wrapper types, that delegate the real work to internal objects. For each method, we only need to test
+/// that:
+/// - invoking the method properly delegates to the relevant internal objects;
+/// - the method returns `this` (for assertion chaining).
+///
+/// This template factors most of the code to make the actual tests quick to write.
+///
+/// For each assertion class (e.g [StringAssert]), the template is specialized by a "base" class in the same package
+/// ([StringAssertBaseTest]). To avoid cluttering the main package with hundreds of classes, the concrete tests reside in
+/// a subpackage ([org.assertj.core.api.string_]). The base class also serves as a proxy to the package-private fields
+/// of the assertion that need to be verified in the tests.
+///
+/// @param <S> the "self" type of the assertion under test.
+/// @param <A> the type of the "actual" value.
+/// @author Olivier Michallat
 public abstract class BaseTestTemplate<S extends AbstractAssert<S, A>, A> {
   protected S assertions;
   protected Objects objects;

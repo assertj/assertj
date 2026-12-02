@@ -27,7 +27,8 @@ import java.util.OptionalDouble;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Doubles;
+import org.assertj.core.internal.NumberType;
+import org.assertj.core.internal.Numbers;
 
 /**
  * Assertions for {@link java.util.OptionalDouble}.
@@ -41,8 +42,7 @@ import org.assertj.core.internal.Doubles;
 public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptionalDoubleAssert<SELF>>
     extends AbstractAssertWithComparator<SELF, OptionalDouble> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Doubles doubles = Doubles.instance();
+  private final Numbers<Double> numbers = new Numbers<>(NumberType.DOUBLE);
 
   /**
    * Creates a new {@link OptionalDouble} assertion.
@@ -184,9 +184,9 @@ public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptional
     return executeAssertion(() -> {
       isNotNull();
       if (!actual.isPresent()) throwAssertionError(shouldHaveValueCloseToOffset(expectedValue));
-      // Reuses doubles functionality, catches potential assertion error and throw correct one
+      // Reuses numbers functionality, catches potential assertion error and throw correct one
       try {
-        doubles.assertIsCloseTo(info, actual.getAsDouble(), expectedValue, offset);
+        numbers.assertIsCloseTo(info, actual.getAsDouble(), expectedValue, offset);
       } catch (AssertionError assertionError) {
         throwAssertionError(shouldHaveValueCloseToOffset(actual, expectedValue, offset,
                                                          abs(expectedValue - actual.getAsDouble())));
@@ -222,7 +222,7 @@ public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptional
       isNotNull();
       if (!actual.isPresent()) throwAssertionError(shouldHaveValueCloseToPercentage(expectedValue));
       try {
-        doubles.assertIsCloseToPercentage(info, actual.getAsDouble(), expectedValue, percentage);
+        numbers.assertIsCloseToPercentage(info, actual.getAsDouble(), expectedValue, percentage);
       } catch (AssertionError assertionError) {
         throwAssertionError(shouldHaveValueCloseToPercentage(actual, expectedValue, percentage));
       }

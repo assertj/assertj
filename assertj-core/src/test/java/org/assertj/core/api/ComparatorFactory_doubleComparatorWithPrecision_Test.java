@@ -90,7 +90,15 @@ class ComparatorFactory_doubleComparatorWithPrecision_Test {
                      arguments(NEGATIVE_INFINITY, NEGATIVE_INFINITY),
                      arguments(NaN, POSITIVE_INFINITY),
                      arguments(NaN, NEGATIVE_INFINITY),
-                     arguments(NaN, NaN));
+                     arguments(NaN, NaN),
+                     arguments(NaN, 1d),
+                     arguments(-1d, NaN),
+                     arguments(POSITIVE_INFINITY, 0d),
+                     arguments(0d, POSITIVE_INFINITY),
+                     arguments(NEGATIVE_INFINITY, -1d),
+                     arguments(1d, NEGATIVE_INFINITY),
+                     arguments(POSITIVE_INFINITY, Double.MAX_VALUE),
+                     arguments(-Double.MAX_VALUE, NEGATIVE_INFINITY));
   }
 
   @ParameterizedTest
@@ -106,4 +114,14 @@ class ComparatorFactory_doubleComparatorWithPrecision_Test {
     return Stream.of(NaN, POSITIVE_INFINITY, NEGATIVE_INFINITY);
   }
 
+  @ParameterizedTest
+  @CsvSource({ "-1.0", "0.0", "1.0" })
+  void should_not_fail_for_finite_precision(Double precision) {
+    // GIVEN
+    Comparator<Double> comparator = INSTANCE.doubleComparatorWithPrecision(precision);
+    // WHEN
+    int comparisonValue = comparator.compare(1d, 1d);
+    // THEN
+    then(comparisonValue).isZero();
+  }
 }
