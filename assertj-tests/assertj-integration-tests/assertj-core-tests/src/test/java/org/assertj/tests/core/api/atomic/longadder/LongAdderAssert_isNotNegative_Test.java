@@ -24,7 +24,6 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.LongAdder;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /// @author Grzegorz Piwowarek
@@ -40,7 +39,6 @@ class LongAdderAssert_isNotNegative_Test {
     assertThat(longAdder(0)).isNotNegative();
   }
 
-  @Disabled("The LongAdder actual is dereferenced before the null check, isNotNegative throws a NullPointerException")
   @Test
   void should_fail_if_actual_is_null() {
     // GIVEN

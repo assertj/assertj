@@ -28,7 +28,6 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import java.util.concurrent.atomic.LongAdder;
 
 import org.assertj.core.data.Percentage;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -61,7 +60,6 @@ class LongAdderAssert_isCloseTo_with_Long_and_Percentage_Test {
     assertThat(longAdder(actual)).isCloseTo(other, withPercentage(percentage));
   }
 
-  @Disabled("The LongAdder actual is dereferenced before the null check, isCloseTo throws a NullPointerException")
   @Test
   void should_fail_if_actual_is_null() {
     // GIVEN

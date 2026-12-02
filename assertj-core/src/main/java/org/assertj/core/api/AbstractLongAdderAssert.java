@@ -130,97 +130,101 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
 
   @Override
   public SELF isZero() {
-    return executeAssertion(() -> numbers.assertIsZero(info, actual.longValue()));
+    return executeAssertion(() -> numbers.assertIsZero(info, actualValue()));
   }
 
   @Override
   public SELF isNotZero() {
-    return executeAssertion(() -> numbers.assertIsNotZero(info, actual.longValue()));
+    return executeAssertion(() -> numbers.assertIsNotZero(info, actualValue()));
   }
 
   @Override
   public SELF isOne() {
-    return executeAssertion(() -> numbers.assertIsOne(info, actual.longValue()));
+    return executeAssertion(() -> numbers.assertIsOne(info, actualValue()));
   }
 
   @Override
   public SELF isPositive() {
-    return executeAssertion(() -> numbers.assertIsPositive(info, actual.longValue()));
+    return executeAssertion(() -> numbers.assertIsPositive(info, actualValue()));
   }
 
   @Override
   public SELF isNegative() {
-    return executeAssertion(() -> numbers.assertIsNegative(info, actual.longValue()));
+    return executeAssertion(() -> numbers.assertIsNegative(info, actualValue()));
   }
 
   @Override
   public SELF isNotNegative() {
-    return executeAssertion(() -> numbers.assertIsNotNegative(info, actual.longValue()));
+    return executeAssertion(() -> numbers.assertIsNotNegative(info, actualValue()));
   }
 
   @Override
   public SELF isNotPositive() {
-    return executeAssertion(() -> numbers.assertIsNotPositive(info, actual.longValue()));
+    return executeAssertion(() -> numbers.assertIsNotPositive(info, actualValue()));
   }
 
   @Override
   public SELF isEqualByComparingTo(Long other) {
-    return executeAssertion(() -> numbers.assertEqualByComparison(info, actual.longValue(), other));
+    return executeAssertion(() -> numbers.assertEqualByComparison(info, actualValue(), other));
   }
 
   @Override
   public SELF isNotEqualByComparingTo(Long other) {
-    return executeAssertion(() -> numbers.assertNotEqualByComparison(info, actual.longValue(), other));
+    return executeAssertion(() -> numbers.assertNotEqualByComparison(info, actualValue(), other));
   }
 
   @Override
   public SELF isLessThan(Long other) {
-    return executeAssertion(() -> numbers.assertLessThan(info, actual.longValue(), other));
+    return executeAssertion(() -> numbers.assertLessThan(info, actualValue(), other));
   }
 
   @Override
   public SELF isLessThanOrEqualTo(Long other) {
-    return executeAssertion(() -> numbers.assertLessThanOrEqualTo(info, actual.longValue(), other));
+    return executeAssertion(() -> numbers.assertLessThanOrEqualTo(info, actualValue(), other));
   }
 
   @Override
   public SELF isGreaterThan(Long other) {
-    return executeAssertion(() -> numbers.assertGreaterThan(info, actual.longValue(), other));
+    return executeAssertion(() -> numbers.assertGreaterThan(info, actualValue(), other));
   }
 
   @Override
   public SELF isGreaterThanOrEqualTo(Long other) {
-    return executeAssertion(() -> numbers.assertGreaterThanOrEqualTo(info, actual.longValue(), other));
+    return executeAssertion(() -> numbers.assertGreaterThanOrEqualTo(info, actualValue(), other));
   }
 
   @Override
   public SELF isBetween(Long start, Long end) {
-    return executeAssertion(() -> numbers.assertIsBetween(info, actual.longValue(), start, end));
+    return executeAssertion(() -> numbers.assertIsBetween(info, actualValue(), start, end));
   }
 
   @Override
   public SELF isStrictlyBetween(Long start, Long end) {
-    return executeAssertion(() -> numbers.assertIsStrictlyBetween(info, actual.longValue(), start, end));
+    return executeAssertion(() -> numbers.assertIsStrictlyBetween(info, actualValue(), start, end));
   }
 
   @Override
   public SELF isCloseTo(Long expected, Offset<Long> offset) {
-    return executeAssertion(() -> numbers.assertIsCloseTo(info, actual.longValue(), expected, offset));
+    return executeAssertion(() -> numbers.assertIsCloseTo(info, actualValue(), expected, offset));
   }
 
   @Override
   public SELF isNotCloseTo(Long expected, Offset<Long> offset) {
-    return executeAssertion(() -> numbers.assertIsNotCloseTo(info, actual.longValue(), expected, offset));
+    return executeAssertion(() -> numbers.assertIsNotCloseTo(info, actualValue(), expected, offset));
   }
 
   @Override
   public SELF isCloseTo(Long expected, Percentage percentage) {
-    return executeAssertion(() -> numbers.assertIsCloseToPercentage(info, actual.longValue(), expected, percentage));
+    return executeAssertion(() -> numbers.assertIsCloseToPercentage(info, actualValue(), expected, percentage));
   }
 
   @Override
   public SELF isNotCloseTo(Long expected, Percentage percentage) {
-    return executeAssertion(() -> numbers.assertIsNotCloseToPercentage(info, actual.longValue(), expected, percentage));
+    return executeAssertion(() -> numbers.assertIsNotCloseToPercentage(info, actualValue(), expected, percentage));
   }
 
+  private long actualValue() {
+    isNotNull();
+    return actual.longValue();
+  }
 }

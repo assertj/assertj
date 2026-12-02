@@ -25,7 +25,6 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.LongAdder;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /// @author Grzegorz Piwowarek
@@ -46,7 +45,6 @@ class LongAdderAssert_isBetween_Longs_Test {
     assertThat(longAdder(8)).isBetween(6L, 8L);
   }
 
-  @Disabled("The LongAdder actual is dereferenced before the null check, isBetween throws a NullPointerException")
   @Test
   void should_fail_if_actual_is_null() {
     // GIVEN

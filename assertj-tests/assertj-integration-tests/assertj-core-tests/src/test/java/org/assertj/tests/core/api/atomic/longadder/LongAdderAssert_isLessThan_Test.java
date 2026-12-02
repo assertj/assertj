@@ -24,7 +24,6 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.LongAdder;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class LongAdderAssert_isLessThan_Test {
@@ -34,7 +33,6 @@ class LongAdderAssert_isLessThan_Test {
     assertThat(longAdder(6)).isLessThan(7L);
   }
 
-  @Disabled("The LongAdder actual is dereferenced before the null check, isLessThan throws a NullPointerException")
   @Test
   void should_fail_if_actual_is_null() {
     // GIVEN
