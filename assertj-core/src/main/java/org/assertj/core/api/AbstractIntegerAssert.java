@@ -15,13 +15,17 @@
  */
 package org.assertj.core.api;
 
+import static org.assertj.core.error.ShouldBeEven.shouldBeEven;
+import static org.assertj.core.error.ShouldBeOdd.shouldBeOdd;
+
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
-import org.assertj.core.internal.Integers;
+import org.assertj.core.internal.NumberType;
+import org.assertj.core.internal.Numbers;
 
 /**
  * Base class for all implementations of assertions for {@link Integer}s.
@@ -43,8 +47,7 @@ import org.assertj.core.internal.Integers;
 public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<SELF>> extends
     AbstractComparableAssert<SELF, Integer> implements NumberAssert<SELF, Integer> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Integers integers = Integers.instance();
+  private Numbers<Integer> numbers = new Numbers<>(NumberType.INTEGER);
 
   /**
    * Creates a new {@link Integer} assertion.
@@ -74,7 +77,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    * @throws AssertionError if the actual value is not equal to the given one.
    */
   public SELF isEqualTo(int expected) {
-    return executeAssertion(() -> integers.assertEqual(info, actual, expected));
+    return executeAssertion(() -> numbers.assertEqual(info, actual, expected));
   }
 
   /**
@@ -99,9 +102,9 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
   public SELF isEqualTo(long expected) {
     return executeAssertion(() -> {
       if (canBeCastToInt(expected)) {
-        integers.assertEqual(info, actual, (int) expected);
+        numbers.assertEqual(info, actual, (int) expected);
       } else {
-        integers.assertEqual(info, actual, expected);
+        numbers.assertEqual(info, actual, expected);
       }
     });
   }
@@ -127,49 +130,49 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    * @throws AssertionError if the actual value is equal to the given one.
    */
   public SELF isNotEqualTo(int other) {
-    return executeAssertion(() -> integers.assertNotEqual(info, actual, other));
+    return executeAssertion(() -> numbers.assertNotEqual(info, actual, other));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isZero() {
-    return executeAssertion(() -> integers.assertIsZero(info, actual));
+    return executeAssertion(() -> numbers.assertIsZero(info, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotZero() {
-    return executeAssertion(() -> integers.assertIsNotZero(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotZero(info, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isOne() {
-    return executeAssertion(() -> integers.assertIsOne(info, actual));
+    return executeAssertion(() -> numbers.assertIsOne(info, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isPositive() {
-    return executeAssertion(() -> integers.assertIsPositive(info, actual));
+    return executeAssertion(() -> numbers.assertIsPositive(info, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNegative() {
-    return executeAssertion(() -> integers.assertIsNegative(info, actual));
+    return executeAssertion(() -> numbers.assertIsNegative(info, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotNegative() {
-    return executeAssertion(() -> integers.assertIsNotNegative(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotNegative(info, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotPositive() {
-    return executeAssertion(() -> integers.assertIsNotPositive(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotPositive(info, actual));
   }
 
   /**
@@ -190,7 +193,10 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    * @since 3.17.0
    */
   public SELF isEven() {
-    return executeAssertion(() -> integers.assertIsEven(info, actual));
+    return executeAssertion(() -> {
+      isNotNull();
+      if (!NumberType.INTEGER.isEven(actual)) throwAssertionError(shouldBeEven(actual));
+    });
   }
 
   /**
@@ -211,7 +217,10 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    * @since 3.17.0
    */
   public SELF isOdd() {
-    return executeAssertion(() -> integers.assertIsOdd(info, actual));
+    return executeAssertion(() -> {
+      isNotNull();
+      if (NumberType.INTEGER.isEven(actual)) throwAssertionError(shouldBeOdd(actual));
+    });
   }
 
   /**
@@ -232,7 +241,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    * @throws AssertionError if the actual value is equal to or greater than the given one.
    */
   public SELF isLessThan(int other) {
-    return executeAssertion(() -> integers.assertLessThan(info, actual, other));
+    return executeAssertion(() -> numbers.assertLessThan(info, actual, other));
   }
 
   /**
@@ -254,7 +263,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    * @throws AssertionError if the actual value is greater than the given one.
    */
   public SELF isLessThanOrEqualTo(int other) {
-    return executeAssertion(() -> integers.assertLessThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> numbers.assertLessThanOrEqualTo(info, actual, other));
   }
 
   /**
@@ -275,7 +284,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    * @throws AssertionError if the actual value is equal to or less than the given one.
    */
   public SELF isGreaterThan(int other) {
-    return executeAssertion(() -> integers.assertGreaterThan(info, actual, other));
+    return executeAssertion(() -> numbers.assertGreaterThan(info, actual, other));
   }
 
   /**
@@ -296,7 +305,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    * @throws AssertionError if the actual value is less than the given one.
    */
   public SELF isGreaterThanOrEqualTo(int other) {
-    return executeAssertion(() -> integers.assertGreaterThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> numbers.assertGreaterThanOrEqualTo(info, actual, other));
   }
 
   /**
@@ -314,7 +323,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    */
   @Override
   public SELF isBetween(Integer start, Integer end) {
-    return executeAssertion(() -> integers.assertIsBetween(info, actual, start, end));
+    return executeAssertion(() -> numbers.assertIsBetween(info, actual, start, end));
   }
 
   /**
@@ -332,7 +341,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    */
   @Override
   public SELF isStrictlyBetween(Integer start, Integer end) {
-    return executeAssertion(() -> integers.assertIsStrictlyBetween(info, actual, start, end));
+    return executeAssertion(() -> numbers.assertIsStrictlyBetween(info, actual, start, end));
   }
 
   /**
@@ -369,7 +378,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    * @throws AssertionError if the actual value is not close enough to the given one.
    */
   public SELF isCloseTo(int expected, Offset<Integer> offset) {
-    return executeAssertion(() -> integers.assertIsCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> numbers.assertIsCloseTo(info, actual, expected, offset));
   }
 
   /**
@@ -404,7 +413,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    * @since 2.6.0 / 3.6.0
    */
   public SELF isNotCloseTo(int expected, Offset<Integer> offset) {
-    return executeAssertion(() -> integers.assertIsNotCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> numbers.assertIsNotCloseTo(info, actual, expected, offset));
   }
 
   /**
@@ -442,7 +451,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    */
   @Override
   public SELF isCloseTo(Integer expected, Offset<Integer> offset) {
-    return executeAssertion(() -> integers.assertIsCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> numbers.assertIsCloseTo(info, actual, expected, offset));
   }
 
   /**
@@ -478,7 +487,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    */
   @Override
   public SELF isNotCloseTo(Integer expected, Offset<Integer> offset) {
-    return executeAssertion(() -> integers.assertIsNotCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> numbers.assertIsNotCloseTo(info, actual, expected, offset));
   }
 
   /**
@@ -504,7 +513,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    */
   @Override
   public SELF isCloseTo(Integer expected, Percentage percentage) {
-    return executeAssertion(() -> integers.assertIsCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> numbers.assertIsCloseToPercentage(info, actual, expected, percentage));
   }
 
   /**
@@ -529,7 +538,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    */
   @Override
   public SELF isNotCloseTo(Integer expected, Percentage percentage) {
-    return executeAssertion(() -> integers.assertIsNotCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> numbers.assertIsNotCloseToPercentage(info, actual, expected, percentage));
   }
 
   /**
@@ -554,7 +563,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    * @throws AssertionError if the actual value is not close enough to the given one.
    */
   public SELF isCloseTo(int expected, Percentage percentage) {
-    return executeAssertion(() -> integers.assertIsCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> numbers.assertIsCloseToPercentage(info, actual, expected, percentage));
   }
 
   /**
@@ -578,7 +587,7 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    * @since 2.6.0 / 3.6.0
    */
   public SELF isNotCloseTo(int expected, Percentage percentage) {
-    return executeAssertion(() -> integers.assertIsNotCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> numbers.assertIsNotCloseToPercentage(info, actual, expected, percentage));
   }
 
   @Override
@@ -590,14 +599,15 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super Integer> customComparator, String customComparatorDescription) {
-    integers = new Integers(new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription));
+    numbers = new Numbers<>(NumberType.INTEGER, new ComparatorBasedComparisonStrategy(customComparator,
+                                                                                      customComparatorDescription));
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    integers = Integers.instance();
+    numbers = new Numbers<>(NumberType.INTEGER);
     return super.usingDefaultComparator();
   }
 }
