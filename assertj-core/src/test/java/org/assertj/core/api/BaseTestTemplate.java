@@ -43,9 +43,9 @@ import org.junit.jupiter.api.Test;
  * This template factors most of the code to make the actual tests quick to write.
  * </p>
  * <p>
- * For each assertion class (e.g {@link BigDecimalAssert}), the template is specialized by a "base" class in the same package (
- * {@link BigDecimalAssertBaseTest}). To avoid cluttering the main package with hundreds of classes, the concrete tests reside in
- * a subpackage ({@link org.assertj.core.api.bigdecimal}). The base class also serves as a proxy to the package-private fields
+ * For each assertion class (e.g {@link DoubleAssert}), the template is specialized by a "base" class in the same package (
+ * {@link DoubleAssertBaseTest}). To avoid cluttering the main package with hundreds of classes, the concrete tests reside in
+ * a subpackage ({@link org.assertj.core.api.double_}). The base class also serves as a proxy to the package-private fields
  * of the assertion that need to be verified in the tests.
  * </p>
  *

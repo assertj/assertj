@@ -15,6 +15,8 @@
  */
 package org.assertj.core.api;
 
+import static org.assertj.core.error.ShouldHaveScale.shouldHaveScale;
+
 import java.math.BigDecimal;
 import java.util.Comparator;
 
@@ -22,7 +24,8 @@ import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
-import org.assertj.core.internal.BigDecimals;
+import org.assertj.core.internal.NumberType;
+import org.assertj.core.internal.Numbers;
 
 /**
  * Base class for all implementations of assertions for {@link BigDecimal}s.
@@ -42,8 +45,7 @@ import org.assertj.core.internal.BigDecimals;
 public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAssert<SELF>> extends
     AbstractComparableAssert<SELF, BigDecimal> implements NumberAssert<SELF, BigDecimal> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  BigDecimals bigDecimals = BigDecimals.instance();
+  private Numbers<BigDecimal> numbers = new Numbers<>(NumberType.BIG_DECIMAL);
 
   /**
    * Creates a new {@link BigDecimal} assertion.
@@ -68,7 +70,7 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    */
   @Override
   public SELF isZero() {
-    return executeAssertion(() -> bigDecimals.assertIsZero(info, actual));
+    return executeAssertion(() -> numbers.assertIsZero(info, actual));
   }
 
   /**
@@ -84,7 +86,7 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    */
   @Override
   public SELF isNotZero() {
-    return executeAssertion(() -> bigDecimals.assertIsNotZero(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotZero(info, actual));
   }
 
   /**
@@ -100,7 +102,7 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    */
   @Override
   public SELF isOne() {
-    return executeAssertion(() -> bigDecimals.assertIsOne(info, actual));
+    return executeAssertion(() -> numbers.assertIsOne(info, actual));
   }
 
   /**
@@ -116,7 +118,7 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    */
   @Override
   public SELF isPositive() {
-    return executeAssertion(() -> bigDecimals.assertIsPositive(info, actual));
+    return executeAssertion(() -> numbers.assertIsPositive(info, actual));
   }
 
   /**
@@ -132,7 +134,7 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    */
   @Override
   public SELF isNegative() {
-    return executeAssertion(() -> bigDecimals.assertIsNegative(info, actual));
+    return executeAssertion(() -> numbers.assertIsNegative(info, actual));
   }
 
   /**
@@ -148,7 +150,7 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    */
   @Override
   public SELF isNotPositive() {
-    return executeAssertion(() -> bigDecimals.assertIsNotPositive(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotPositive(info, actual));
   }
 
   /**
@@ -164,7 +166,7 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    */
   @Override
   public SELF isNotNegative() {
-    return executeAssertion(() -> bigDecimals.assertIsNotNegative(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotNegative(info, actual));
   }
 
   /**
@@ -187,7 +189,7 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    */
   @Override
   public SELF isBetween(BigDecimal start, BigDecimal end) {
-    return executeAssertion(() -> bigDecimals.assertIsBetween(info, actual, start, end));
+    return executeAssertion(() -> numbers.assertIsBetween(info, actual, start, end));
   }
 
   /**
@@ -205,7 +207,7 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    */
   @Override
   public SELF isStrictlyBetween(BigDecimal start, BigDecimal end) {
-    return executeAssertion(() -> bigDecimals.assertIsStrictlyBetween(info, actual, start, end));
+    return executeAssertion(() -> numbers.assertIsStrictlyBetween(info, actual, start, end));
   }
 
   /**
@@ -300,7 +302,10 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    * @return {@code this} assertion object.
    */
   public SELF hasScaleOf(int expectedScale) {
-    return executeAssertion(() -> bigDecimals.assertHasScale(info, actual, expectedScale));
+    return executeAssertion(() -> {
+      isNotNull();
+      if (actual.scale() != expectedScale) throwAssertionError(shouldHaveScale(actual, expectedScale));
+    });
   }
 
   @Override
@@ -312,14 +317,15 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super BigDecimal> customComparator, String customComparatorDescription) {
-    this.bigDecimals = new BigDecimals(new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription));
+    this.numbers = new Numbers<>(NumberType.BIG_DECIMAL, new ComparatorBasedComparisonStrategy(customComparator,
+                                                                                               customComparatorDescription));
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    this.bigDecimals = BigDecimals.instance();
+    this.numbers = new Numbers<>(NumberType.BIG_DECIMAL);
     return super.usingDefaultComparator();
   }
 
@@ -360,7 +366,7 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    */
   @Override
   public SELF isCloseTo(final BigDecimal expected, final Offset<BigDecimal> offset) {
-    return executeAssertion(() -> bigDecimals.assertIsCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> numbers.assertIsCloseTo(info, actual, expected, offset));
   }
 
   /**
@@ -401,7 +407,7 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    */
   @Override
   public SELF isNotCloseTo(final BigDecimal expected, final Offset<BigDecimal> offset) {
-    return executeAssertion(() -> bigDecimals.assertIsNotCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> numbers.assertIsNotCloseTo(info, actual, expected, offset));
   }
 
   /**
@@ -427,7 +433,7 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    */
   @Override
   public SELF isCloseTo(BigDecimal expected, Percentage percentage) {
-    return executeAssertion(() -> bigDecimals.assertIsCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> numbers.assertIsCloseToPercentage(info, actual, expected, percentage));
   }
 
   /**
@@ -455,7 +461,7 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
    */
   @Override
   public SELF isNotCloseTo(BigDecimal expected, Percentage percentage) {
-    return executeAssertion(() -> bigDecimals.assertIsNotCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> numbers.assertIsNotCloseToPercentage(info, actual, expected, percentage));
   }
 
   /**
