@@ -146,6 +146,14 @@ class FloatAssert_isNotCloseToPercentage_primitive_float_Test {
   }
 
   @Test
+  void should_fail_if_decimal_difference_is_equal_to_given_percentage() {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(1.1f).isNotCloseTo(1.0f, withPercentage(10)));
+    // THEN
+    then(assertionError).hasMessage(shouldNotBeEqualWithinPercentage(1.1f, 1.0f, withPercentage(10), 0.1f).create());
+  }
+
+  @Test
   void should_fail_if_actual_is_too_close_to_expected_value() {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(ONE).isNotCloseTo(TEN, withPercentage(ONE_HUNDRED)));

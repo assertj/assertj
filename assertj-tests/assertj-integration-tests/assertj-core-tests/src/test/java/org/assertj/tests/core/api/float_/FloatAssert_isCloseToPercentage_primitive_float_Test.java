@@ -69,6 +69,11 @@ class FloatAssert_isCloseToPercentage_primitive_float_Test {
   }
 
   @Test
+  void should_pass_if_decimal_difference_is_equal_to_given_percentage() {
+    assertThat(1.1f).isCloseTo(1.0f, withPercentage(10));
+  }
+
+  @Test
   void should_pass_if_difference_is_equal_to_given_percentage_of_the_smallest_floats() {
     assertThat(Float.MIN_VALUE).isCloseTo(TWO_MIN_VALUE, withPercentage(50));
   }

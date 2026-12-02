@@ -26,7 +26,6 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.data.Percentage;
 import org.assertj.tests.core.testkit.AbsValueComparator;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -144,7 +143,6 @@ class DoubleAssert_isCloseToPercentage_double_Test {
     then(assertionError).hasMessage(shouldBeEqualWithinPercentage(ONE, TEN, withPercentage(10), TEN - ONE).create());
   }
 
-  @Disabled("the acceptable difference, 49% of 2 * Double.MIN_VALUE, is rounded up to Double.MIN_VALUE, so the assertion passes although the difference is 50%")
   @Test
   void should_fail_if_difference_is_greater_than_given_percentage_of_the_smallest_doubles() {
     // WHEN

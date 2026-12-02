@@ -269,12 +269,10 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
     checkNumberIsNotNull(other);
 
     if (areEqual(actual, other)) return;
-    if (isFloatingPoint(other)) {
+    if (isNanOrInfinite(actual) || isNanOrInfinite(other)) {
       double acceptableDiff = abs(percentage.value * other.doubleValue() / 100d);
       double actualDiff = absDiff(actual, other).doubleValue();
-      if (overflows(actual, other, actualDiff, acceptableDiff)) {
-        if (exactAbsDiff(actual, other).compareTo(exactAcceptableDiff(other, percentage)) <= 0) return;
-      } else if (actualDiff <= acceptableDiff && !Double.isNaN(actualDiff) && !Double.isInfinite(actualDiff)) return;
+      if (actualDiff <= acceptableDiff && !Double.isNaN(actualDiff) && !Double.isInfinite(actualDiff)) return;
     } else if (exactAbsDiff(actual, other).compareTo(exactAcceptableDiff(other, percentage)) <= 0) {
       return;
     }
@@ -298,12 +296,9 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
 
     boolean areEqual = areEqual(actual, other);
     if (!areEqual) {
-      if (isFloatingPoint(other)) {
+      if (isNanOrInfinite(actual) || isNanOrInfinite(other)) {
         double diff = abs(percentage.value * other.doubleValue() / 100d);
-        double actualDiff = absDiff(actual, other).doubleValue();
-        if (overflows(actual, other, actualDiff, diff)) {
-          if (exactAbsDiff(actual, other).compareTo(exactAcceptableDiff(other, percentage)) > 0) return;
-        } else if (Double.isInfinite(diff) || !(actualDiff <= diff)) return;
+        if (Double.isInfinite(diff) || !(absDiff(actual, other).doubleValue() <= diff)) return;
       } else if (exactAbsDiff(actual, other).compareTo(exactAcceptableDiff(other, percentage)) > 0) {
         return;
       }
@@ -316,11 +311,10 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
     return number instanceof Float || number instanceof Double;
   }
 
-  // true if both values are finite but the double computation of their difference or of the acceptable difference
-  // overflows to infinity, e.g. for -MAX_VALUE and MAX_VALUE
-  private static boolean overflows(Number actual, Number other, double actualDiff, double acceptableDiff) {
-    return Double.isFinite(actual.doubleValue()) && Double.isFinite(other.doubleValue())
-           && (Double.isInfinite(actualDiff) || Double.isInfinite(acceptableDiff));
+  // percentage checks are computed exactly with BigDecimal (decimal representation for float and double, as absDiff
+  // does) to avoid double rounding and overflow, except for NaN and infinities which BigDecimal can't represent
+  private static boolean isNanOrInfinite(Number number) {
+    return isFloatingPoint(number) && !Double.isFinite(number.doubleValue());
   }
 
   private static BigDecimal exactAbsDiff(Number actual, Number other) {
@@ -331,10 +325,20 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
     return BigDecimal.valueOf(percentage.value).multiply(toBigDecimal(other)).movePointLeft(2).abs();
   }
 
+  private static boolean isSubnormal(Number number) {
+    double absValue = Math.abs(number.doubleValue());
+    double minNormal = number instanceof Float ? Float.MIN_NORMAL : Double.MIN_NORMAL;
+    return absValue != 0 && absValue < minNormal;
+  }
+
   private static BigDecimal toBigDecimal(Number number) {
     if (number instanceof BigDecimal bigDecimal) return bigDecimal;
     if (number instanceof BigInteger bigInteger) return new BigDecimal(bigInteger);
-    if (isFloatingPoint(number)) return new BigDecimal(number.toString());
+    if (isFloatingPoint(number)) {
+      // the shortest decimal representation of a subnormal value keeps very few significant digits (Double.MIN_VALUE
+      // is 4.9E-324 and 2 * Double.MIN_VALUE is 9.9E-324), so use its exact binary value instead
+      return isSubnormal(number) ? new BigDecimal(number.doubleValue()) : new BigDecimal(number.toString());
+    }
     return BigDecimal.valueOf(number.longValue());
   }
 
