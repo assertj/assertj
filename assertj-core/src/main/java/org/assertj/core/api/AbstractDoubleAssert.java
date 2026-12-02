@@ -674,6 +674,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
   public SELF isLessThanOrEqualTo(double other) {
     return executeAssertion(() -> {
       if (noCustomComparatorSet()) {
+        isNotNull();
         // use primitive comparison since the parameter is a primitive.
         if (actual <= other) return;
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeLessOrEqual(actual, other));
@@ -756,6 +757,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
   public SELF isGreaterThanOrEqualTo(double other) {
     return executeAssertion(() -> {
       if (noCustomComparatorSet()) {
+        isNotNull();
         // use primitive comparison since the parameter is a primitive.
         if (actual >= other) return;
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeGreaterOrEqual(actual, other));
