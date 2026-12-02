@@ -46,6 +46,11 @@ class IntegerAssert_isNotCloseToPercentage_int_Test {
   }
 
   @Test
+  void should_pass_if_difference_overflows_the_integer_range() {
+    assertThat(Integer.MIN_VALUE).isNotCloseTo(Integer.MAX_VALUE, withPercentage(1));
+  }
+
+  @Test
   void should_fail_if_actual_is_null() {
     // GIVEN
     Integer actual = null;

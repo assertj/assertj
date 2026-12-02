@@ -46,6 +46,11 @@ class LongAssert_isNotCloseToPercentage_primitive_long_Test {
   }
 
   @Test
+  void should_pass_if_difference_overflows_the_long_range() {
+    assertThat(Long.MIN_VALUE).isNotCloseTo(Long.MAX_VALUE, withPercentage(1));
+  }
+
+  @Test
   void should_fail_if_actual_is_null() {
     // GIVEN
     Long actual = null;

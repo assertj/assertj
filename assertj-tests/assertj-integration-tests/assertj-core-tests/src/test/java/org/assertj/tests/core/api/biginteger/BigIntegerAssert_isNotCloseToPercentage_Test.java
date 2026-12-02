@@ -30,7 +30,6 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import java.math.BigInteger;
 
 import org.assertj.core.data.Percentage;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -115,7 +114,6 @@ class BigIntegerAssert_isNotCloseToPercentage_Test {
                                                                      TEN.subtract(ONE)).create());
   }
 
-  @Disabled("no AssertionError is thrown: the percentage check converts the values to double, which overflows to Infinity")
   @Test
   void should_fail_if_actual_is_close_enough_to_expected_value_beyond_the_double_range() {
     // GIVEN

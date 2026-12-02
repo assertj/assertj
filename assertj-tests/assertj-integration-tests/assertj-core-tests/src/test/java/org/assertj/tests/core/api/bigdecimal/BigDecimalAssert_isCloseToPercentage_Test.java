@@ -30,7 +30,6 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import java.math.BigDecimal;
 
 import org.assertj.core.data.Percentage;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -65,7 +64,6 @@ class BigDecimalAssert_isCloseToPercentage_Test {
     assertThat(actual).isCloseTo(other, withPercentage(percentage));
   }
 
-  @Disabled("fails with an AssertionError reporting a NaN% difference: the percentage check converts the values to double, which overflows to Infinity")
   @Test
   void should_pass_if_difference_is_less_than_given_percentage_for_values_beyond_the_double_range() {
     // GIVEN
@@ -75,7 +73,6 @@ class BigDecimalAssert_isCloseToPercentage_Test {
     then(actual).isCloseTo(other, withPercentage(100));
   }
 
-  @Disabled("no AssertionError is thrown: the percentage check converts the values to double, which underflows to zero")
   @Test
   void should_fail_if_actual_is_not_close_enough_to_expected_value_below_the_double_range() {
     // GIVEN

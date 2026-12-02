@@ -24,6 +24,9 @@ import static org.assertj.core.internal.CommonValidations.checkNumberIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkOffsetIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkPercentageIsNotNull;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
+
 import org.assertj.core.api.AssertionInfo;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.Offset;
@@ -267,11 +270,15 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
     checkNumberIsNotNull(other);
 
     if (areEqual(actual, other)) return;
-    double acceptableDiff = abs(percentage.value * other.doubleValue() / 100d);
-    double actualDiff = absDiff(actual, other).doubleValue();
-    if (actualDiff > acceptableDiff || Double.isNaN(actualDiff) || Double.isInfinite(actualDiff))
-      throw assertionErrorCreator.assertionError(info, shouldBeEqualWithinPercentage(actual, other, percentage,
-                                                                                     absDiff(actual, other)));
+    if (isFloatingPoint(other)) {
+      double acceptableDiff = abs(percentage.value * other.doubleValue() / 100d);
+      double actualDiff = absDiff(actual, other).doubleValue();
+      if (actualDiff <= acceptableDiff && !Double.isNaN(actualDiff) && !Double.isInfinite(actualDiff)) return;
+    } else if (exactAbsDiff(actual, other).compareTo(exactAcceptableDiff(other, percentage)) <= 0) {
+      return;
+    }
+    throw assertionErrorCreator.assertionError(info, shouldBeEqualWithinPercentage(actual, other, percentage,
+                                                                                   absDiff(actual, other)));
   }
 
   /**
@@ -288,12 +295,35 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
     checkPercentageIsNotNull(percentage);
     checkNumberIsNotNull(other);
 
-    double diff = abs(percentage.value * other.doubleValue() / 100d);
     boolean areEqual = areEqual(actual, other);
-    if (!areEqual && Double.isInfinite(diff)) return;
-    if (absDiff(actual, other).doubleValue() <= diff || areEqual)
-      throw assertionErrorCreator.assertionError(info, shouldNotBeEqualWithinPercentage(actual, other, percentage,
-                                                                                        absDiff(actual, other)));
+    if (!areEqual) {
+      if (isFloatingPoint(other)) {
+        double diff = abs(percentage.value * other.doubleValue() / 100d);
+        if (Double.isInfinite(diff) || !(absDiff(actual, other).doubleValue() <= diff)) return;
+      } else if (exactAbsDiff(actual, other).compareTo(exactAcceptableDiff(other, percentage)) > 0) {
+        return;
+      }
+    }
+    throw assertionErrorCreator.assertionError(info, shouldNotBeEqualWithinPercentage(actual, other, percentage,
+                                                                                      absDiff(actual, other)));
+  }
+
+  private static boolean isFloatingPoint(Number number) {
+    return number instanceof Float || number instanceof Double;
+  }
+
+  private static BigDecimal exactAbsDiff(Number actual, Number other) {
+    return toBigDecimal(actual).subtract(toBigDecimal(other)).abs();
+  }
+
+  private static BigDecimal exactAcceptableDiff(Number other, Percentage percentage) {
+    return BigDecimal.valueOf(percentage.value).multiply(toBigDecimal(other)).movePointLeft(2).abs();
+  }
+
+  private static BigDecimal toBigDecimal(Number number) {
+    if (number instanceof BigDecimal bigDecimal) return bigDecimal;
+    if (number instanceof BigInteger bigInteger) return new BigDecimal(bigInteger);
+    return BigDecimal.valueOf(number.longValue());
   }
 
   /**
