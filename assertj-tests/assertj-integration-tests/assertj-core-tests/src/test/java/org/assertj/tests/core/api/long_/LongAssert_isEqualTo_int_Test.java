@@ -16,6 +16,9 @@
 package org.assertj.tests.core.api.long_;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
@@ -23,8 +26,17 @@ class LongAssert_isEqualTo_int_Test {
 
   @Test
   void should_pass_when_expected_int_equals_actual_long() {
-    // WHEN/THEN
     assertThat(123L).isEqualTo(123);
+  }
+
+  @Test
+  void should_fail_if_actual_is_null() {
+    // GIVEN
+    Long actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isEqualTo(123));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
 }

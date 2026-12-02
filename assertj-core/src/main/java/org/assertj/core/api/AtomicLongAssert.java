@@ -26,7 +26,8 @@ import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.internal.Comparables;
-import org.assertj.core.internal.Longs;
+import org.assertj.core.internal.NumberType;
+import org.assertj.core.internal.Numbers;
 
 /**
  * Assertions for {@link AtomicLong} values.
@@ -36,8 +37,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   Comparables comparables = new Comparables();
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Longs longs = Longs.instance();
+  private Numbers<Long> numbers = new Numbers<>(NumberType.LONG);
 
   /**
    * Creates a new atomic long assertion.
@@ -74,7 +74,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueBetween(long startInclusive, long endInclusive) {
     return executeAssertion(() -> {
       isNotNull();
-      longs.assertIsBetween(info, actual.get(), startInclusive, endInclusive);
+      numbers.assertIsBetween(info, actual.get(), startInclusive, endInclusive);
     });
   }
 
@@ -100,7 +100,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueLessThan(long other) {
     return executeAssertion(() -> {
       isNotNull();
-      longs.assertLessThan(info, actual.get(), other);
+      numbers.assertLessThan(info, actual.get(), other);
     });
   }
 
@@ -126,7 +126,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueLessThanOrEqualTo(long other) {
     return executeAssertion(() -> {
       isNotNull();
-      longs.assertLessThanOrEqualTo(info, actual.get(), other);
+      numbers.assertLessThanOrEqualTo(info, actual.get(), other);
     });
   }
 
@@ -152,7 +152,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueGreaterThan(long other) {
     return executeAssertion(() -> {
       isNotNull();
-      longs.assertGreaterThan(info, actual.get(), other);
+      numbers.assertGreaterThan(info, actual.get(), other);
     });
   }
 
@@ -178,7 +178,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueGreaterThanOrEqualTo(long other) {
     return executeAssertion(() -> {
       isNotNull();
-      longs.assertGreaterThanOrEqualTo(info, actual.get(), other);
+      numbers.assertGreaterThanOrEqualTo(info, actual.get(), other);
     });
   }
 
@@ -202,7 +202,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasPositiveValue() {
     return executeAssertion(() -> {
       isNotNull();
-      longs.assertIsPositive(info, actual.get());
+      numbers.assertIsPositive(info, actual.get());
     });
   }
 
@@ -226,7 +226,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasNonPositiveValue() {
     return executeAssertion(() -> {
       isNotNull();
-      longs.assertIsNotPositive(info, actual.get());
+      numbers.assertIsNotPositive(info, actual.get());
     });
   }
 
@@ -250,7 +250,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasNegativeValue() {
     return executeAssertion(() -> {
       isNotNull();
-      longs.assertIsNegative(info, actual.get());
+      numbers.assertIsNegative(info, actual.get());
     });
   }
 
@@ -274,7 +274,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasNonNegativeValue() {
     return executeAssertion(() -> {
       isNotNull();
-      longs.assertIsNotNegative(info, actual.get());
+      numbers.assertIsNotNegative(info, actual.get());
     });
   }
 
@@ -303,7 +303,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueCloseTo(long expected, Percentage percentage) {
     return executeAssertion(() -> {
       isNotNull();
-      longs.assertIsCloseToPercentage(info, actual.get(), expected, percentage);
+      numbers.assertIsCloseToPercentage(info, actual.get(), expected, percentage);
     });
   }
 
@@ -344,7 +344,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueCloseTo(long expected, Offset<Long> offset) {
     return executeAssertion(() -> {
       isNotNull();
-      longs.assertIsCloseTo(info, actual.get(), expected, offset);
+      numbers.assertIsCloseTo(info, actual.get(), expected, offset);
     });
   }
 
@@ -411,14 +411,15 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   @Override
   @CheckReturnValue
   public AtomicLongAssert usingComparator(Comparator<? super AtomicLong> customComparator, String customComparatorDescription) {
-    longs = new Longs(new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription));
+    numbers = new Numbers<>(NumberType.LONG, new ComparatorBasedComparisonStrategy(customComparator,
+                                                                                   customComparatorDescription));
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public AtomicLongAssert usingDefaultComparator() {
-    longs = Longs.instance();
+    numbers = new Numbers<>(NumberType.LONG);
     return super.usingDefaultComparator();
   }
 
