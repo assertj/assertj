@@ -49,11 +49,6 @@ class CustomConfiguration extends Configuration {
   }
 
   @Override
-  public boolean lenientDateParsingEnabled() {
-    return true;
-  }
-
-  @Override
   public List<DateFormat> additionalDateFormats() {
     return list(DATE_FORMAT1, DATE_FORMAT2);
   }

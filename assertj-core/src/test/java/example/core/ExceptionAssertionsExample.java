@@ -60,7 +60,6 @@ class ExceptionAssertionsExample {
                          .hasMessageStartingWith("%s a", "wrong")
                          // check content
                          .hasMessageContaining("wrong amount")
-                         .hasMessageContaining("wrong %s", "amount")
                          .hasMessageContainingAll("wrong", "amount")
                          // check end
                          .hasMessageEndingWith("123")

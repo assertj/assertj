@@ -5,7 +5,7 @@ This guide is for the AssertJ Guava module.
 [[java-versions]]
 == Supported Java versions
 
-AssertJ Guava requires Java 8 or higher.
+AssertJ Guava requires Java 17 or higher.
 
 [[get-assertj-guava]]
 == Get AssertJ Guava

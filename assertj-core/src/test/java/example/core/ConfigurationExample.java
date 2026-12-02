@@ -41,7 +41,6 @@ class ConfigurationExample {
     Assertions.setAllowComparingPrivateFields(true);
     Assertions.setAllowExtractingPrivateFields(false);
     Assertions.setExtractBareNamePropertyMethods(false);
-    Assertions.setLenientDateParsing(true);
     Assertions.setMaxElementsForPrinting(100);
     Assertions.setMaxLengthForSingleLineDescription(250);
     Assertions.setRemoveAssertJRelatedElementsFromStackTrace(true);
@@ -78,7 +77,6 @@ class ConfigurationExample {
     configuration.setBareNamePropertyExtraction(false);
     configuration.setComparingPrivateFields(false);
     configuration.setExtractingPrivateFields(false);
-    configuration.setLenientDateParsing(true);
     configuration.setMaxElementsForPrinting(1001);
     configuration.setMaxLengthForSingleLineDescription(81);
     configuration.setRemoveAssertJRelatedElementsFromStackTrace(false);

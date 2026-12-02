@@ -38,10 +38,6 @@ Globally sets whether the AssertJ `extracting` capability should be allowed to e
 
 Globally sets whether the AssertJ `extracting` capability considers bare-named property methods like String name(). Defaults to true.
 
-=== LenientDateParsing
-
-Specify whether or not date/time parsing is to be lenient for AssertJ default date formats. With lenient parsing, the parser may use heuristics to interpret inputs that do not precisely match this object's format. With strict parsing, inputs must match this object's format.
-
 === Custom DateFormat
 
 In addition to the default date formats, you can register some custom ones that AssertJ will use in date assertions (see also `Assertions.registerCustomDateFormat`).
@@ -120,7 +116,6 @@ Applying configuration org.assertj.core.configuration.Configuration
 - comparingPrivateFieldsEnabled ................... = false
 - extractingPrivateFieldsEnabled .................. = false
 - bareNamePropertyExtractionEnabled ............... = false
-- lenientDateParsingEnabled ....................... = true
 - additional date formats ......................... = []
 - maxLengthForSingleLineDescription ............... = 81
 - maxElementsForPrinting .......................... = 1001
@@ -128,7 +123,7 @@ Applying configuration org.assertj.core.configuration.Configuration
 - printAssertionsDescription ...................... = false
 - descriptionConsumer ............................. = null
 - removeAssertJRelatedElementsFromStackTraceEnabled = false
-- preferredAssumptionException .................... = AUTO_DETECT(try in order org.testng.SkipException, org.junit.AssumptionViolatedException and org.opentest4j.TestAbortedException)
+- preferredAssumptionException .................... = AUTO_DETECT(try in order org.testng.SkipException and org.opentest4j.TestAbortedException)
 ----
 
 
@@ -167,7 +162,6 @@ Applying configuration example.core.CustomConfiguration
 - comparingPrivateFieldsEnabled ................... = false
 - extractingPrivateFieldsEnabled .................. = true
 - bareNamePropertyExtractionEnabled ............... = false
-- lenientDateParsingEnabled ....................... = true
 - additional date formats ......................... = [yyyy_MM_dd, yyyy|MM|dd]
 - maxLengthForSingleLineDescription ............... = 150
 - maxElementsForPrinting .......................... = 2000
@@ -175,5 +169,5 @@ Applying configuration example.core.CustomConfiguration
 - printAssertionsDescription ...................... = false
 - descriptionConsumer ............................. = null
 - removeAssertJRelatedElementsFromStackTraceEnabled = true
-- preferredAssumptionException .................... = AUTO_DETECT(try in order org.testng.SkipException, org.junit.AssumptionViolatedException and org.opentest4j.TestAbortedException)
+- preferredAssumptionException .................... = AUTO_DETECT(try in order org.testng.SkipException and org.opentest4j.TestAbortedException)
 ----

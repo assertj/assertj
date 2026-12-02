@@ -5,7 +5,7 @@ This guide is for the AssertJ Core module.
 [[java-versions]]
 == Supported Java Versions
 
-AssertJ Core requires Java 8 or higher.
+AssertJ Core requires Java 17 or higher.
 
 [[kotlin]]
 === Kotlin Support

@@ -7,7 +7,6 @@ TIP: This is especially useful for long tests like end to end tests as we can fi
 Since soft assertions don't fail at the first error, you need to tell AssertJ when to report the captured assertion errors, there are different ways of doing so:
 
 * Calling `assertAll()` (basic approach)
-* Using a xref:assertions-guide/soft-assertions.adoc#junit4-soft-assertions[JUnit 4 rule] that takes care of calling `assertAll()` after each tests
 * Using the provided xref:assertions-guide/soft-assertions.adoc#junit5-soft-assertions[JUnit 5 extension] which injects a `SoftAssertions` or a `BDDSoftAssertions` parameter and calls `assertAll()` after each tests
 * Using a xref:assertions-guide/soft-assertions.adoc#closeable-soft-assertions[`AutoCloseableSoftAssertions`]
 * Using xref:assertions-guide/soft-assertions.adoc#assertSoftly-assertions[`assertSoftly` static method]
@@ -61,25 +60,7 @@ include::example$java/example/core/BDDSoftAssertionsExample.java[tags=basic-bdd-
 There are BDD soft assertions versions for the different soft assertions approaches:
 
 * `AutoCloseableBDDSoftAssertions`
-* Using `JUnitBDDSoftAssertions` that takes care of calling `assertAll()` after each tests
 * Using a JUnit 5 extension that takes care of calling `assertAll()` after each tests
-
-[[junit4-soft-assertions]]
-== JUnit 4 Soft assertions rule
-
-The JUnit rule provided by AssertJ takes care of calling `assertAll()` at the end of each tests.
-
-Example:
-[source,java]
-----
-include::example$java/example/core/JUnit4SoftAssertionsExample.java[tags=junit4-soft-assertions]
-----
-
-In a similar way you can use `JUnitBDDSoftAssertions`  where `assertThat` is replaced by `then`:
-[source,java]
-----
-include::example$java/example/core/JUnit4BDDSoftAssertionsExample.java[tags=junit4-bdd-soft-assertions]
-----
 
 [[junit5-soft-assertions]]
 == JUnit 5 soft assertions extension
@@ -91,8 +72,6 @@ include::example$java/example/core/JUnit4BDDSoftAssertionsExample.java[tags=juni
 * supports xref:assertions-guide/soft-assertions.adoc#junit5-soft-assertions-parameter-injection[injecting a `SoftAssertionsProvider` parameter] in each test methods
 
 `SoftAssertionsProvider` is the interface that any concrete soft assertions class must implement, AssertJ provides two of them: `SoftAssertions` and `BDDSoftAssertions`, but custom implementations are also supported as long as they have a default constructor. See the end of xref:assertions-guide/soft-assertions.adoc#soft-assertions-combining[combining soft assertions entry points] section for an example.
-
-IMPORTANT: `JUnitJupiterSoftAssertions`, `JUnitJupiterBDDSoftAssertions` and `SoftlyExtension` are now deprecated in favor of `SoftAssertionsExtension`.
 
 [[junit5-soft-assertions-field-injection]]
 === SoftAssertionsProvider field injection
@@ -214,23 +193,6 @@ The last step is to use `FantasySoftAssertions`:
 ----
 include::example$java/example/core/CustomSoftAssertionsExample.java[tags=fantasy_soft_assertions,indent=0]
 ----
-
-[.underline]#Optional step: create a custom JUnit 4 `Rule`# +
-
-Because our custom assertions are defined in an interface, we can also combine them with AssertJ's
-JUnit 4 rule so that we can use our custom assertions as a test rule for use in JUnit 4:
-[source,java]
-----
-include::example$java/example/core/JUnitFantasySoftAssertions.java[tags=user_guide,indent=0]
-----
-Then in our test class we use it per normal:
-[source,java]
-----
-include::example$java/example/core/JUnit4_StandardAndCustomSoftAssertionsExamples.java[tags=user_guide,indent=0]
-----
-
-The rule will automatically take care of calling `assertAll()` at the end of every test.
-
 
 [[junit5-parameter-soft-assertions-custom-injection]]
 [.underline]#Optional step: use `SoftAssertionsExtension`# +

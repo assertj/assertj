@@ -5,8 +5,8 @@
 
 All the available assertions are described in:
 
-* iterables: {assertj-core-javadoc}/org/assertj/core/api/AbstractIterableAssert.html#method-summary
-* arrays: {assertj-core-javadoc}/org/assertj/core/api/AbstractObjectArrayAssert.html#method-summary
+* iterables: {assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/AbstractIterableAssert.html#method-summary
+* arrays: {assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/AbstractObjectArrayAssert.html#method-summary
 
 The next sections focus on some features worth knowing to get the best of AssertJ, notably:
 
@@ -26,28 +26,28 @@ There are different flavors of `contains` assertion, here's a table to help choo
 |===
 |Assertion |Description
 
-|{assertj-core-javadoc}/org/assertj/core/api/AbstractIterableAssert.html#contains(ELEMENT&#46;&#46;&#46;)[`contains`]
+|{assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/AbstractIterableAssert.html#contains(ELEMENT&#46;&#46;&#46;)[`contains`]
 |Verifies that the actual iterable/array contains the given values in any order
 
-|{assertj-core-javadoc}/org/assertj/core/api/AbstractIterableAssert.html#containsOnly(ELEMENT&#46;&#46;&#46;)[`containsOnly`]
+|{assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/AbstractIterableAssert.html#containsOnly(ELEMENT&#46;&#46;&#46;)[`containsOnly`]
 |Verifies that the actual group contains only the given values and nothing else in any order and ignoring duplicates (i.e. once a value is found, its duplicates are also considered found)
 
-|{assertj-core-javadoc}/org/assertj/core/api/AbstractIterableAssert.html#containsExactly(ELEMENT&#46;&#46;&#46;)[`containsExactly`]
+|{assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/AbstractIterableAssert.html#containsExactly(ELEMENT&#46;&#46;&#46;)[`containsExactly`]
 |Verifies that the actual iterable/array contains exactly the given values and nothing else **in order**
 
-|{assertj-core-javadoc}/org/assertj/core/api/AbstractIterableAssert.html#containsExactlyInAnyOrder(ELEMENT&#46;&#46;&#46;)[`containsExactlyInAnyOrder`]
+|{assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/AbstractIterableAssert.html#containsExactlyInAnyOrder(ELEMENT&#46;&#46;&#46;)[`containsExactlyInAnyOrder`]
 |Verifies that the actual iterable/array contains exactly the given values and nothing else **in any order**
 
-|{assertj-core-javadoc}/org/assertj/core/api/AbstractIterableAssert.html#containsSequence(ELEMENT&#46;&#46;&#46;)[`containsSequence`]
+|{assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/AbstractIterableAssert.html#containsSequence(ELEMENT&#46;&#46;&#46;)[`containsSequence`]
 |Verifies that the actual group contains the given sequence in the correct order and **without extra values between the sequence values**
 
-|{assertj-core-javadoc}/org/assertj/core/api/AbstractIterableAssert.html#containsSubsequence(ELEMENT&#46;&#46;&#46;)[`containsSubsequence`]
+|{assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/AbstractIterableAssert.html#containsSubsequence(ELEMENT&#46;&#46;&#46;)[`containsSubsequence`]
 |Verifies that the actual group contains the given subsequence in the correct order **possibly with other values between them**
 
-|{assertj-core-javadoc}/org/assertj/core/api/AbstractIterableAssert.html#containsOnlyOnce(ELEMENT&#46;&#46;&#46;)[`containsOnlyOnce`]
+|{assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/AbstractIterableAssert.html#containsOnlyOnce(ELEMENT&#46;&#46;&#46;)[`containsOnlyOnce`]
 |Verifies that the actual iterable/array contains the given values only once
 
-|{assertj-core-javadoc}/org/assertj/core/api/AbstractIterableAssert.html#containsAnyOf(ELEMENT&#46;&#46;&#46;)[`containsAnyOf`]
+|{assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/AbstractIterableAssert.html#containsAnyOf(ELEMENT&#46;&#46;&#46;)[`containsAnyOf`]
 |Verifies that the actual iterable/array contains at least one of the given values (like an `or` operator on the given values)
 
 |===
@@ -240,7 +240,7 @@ include::example$java/example/core/GroupAssertionsExample.java[tags=extracting_s
 
 === Extracting multiple values
 
-You can extract several values from the elements under test and check them using {assertj-core-javadoc}/org/assertj/core/api/Assertions.html#tuple(java.lang.Object&#46;&#46;&#46;)[tuples].
+You can extract several values from the elements under test and check them using {assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/Assertions.html#tuple(java.lang.Object&#46;&#46;&#46;)[tuples].
 
 As an example, let's check the name, age and race's name of each TolkienCharacter element:
 

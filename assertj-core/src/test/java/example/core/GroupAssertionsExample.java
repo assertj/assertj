@@ -44,7 +44,6 @@ import java.util.List;
 // tag::condition_import[]
 import org.assertj.core.api.Condition;
 // end::condition_import[]
-import org.assertj.core.api.StringAssert;
 import org.junit.jupiter.api.Test;
 
 import example.data.TolkienCharacter;
@@ -123,11 +122,6 @@ class GroupAssertionsExample {
     assertThat(hobbitsName).last(as(STRING))
                            .startsWith("pip")
                            .endsWith("pin");
-
-    // alternative for strongly typed assertions
-    assertThat(hobbitsName, StringAssert.class).first()
-                                               .startsWith("fro")
-                                               .endsWith("do");
     // end::navigation[]
   }
 
@@ -144,10 +138,6 @@ class GroupAssertionsExample {
     // org.assertj.core.api.InstanceOfAssertFactories.STRING), as() is just synthetic sugar for readability
     assertThat(babySimpsons).singleElement(as(STRING))
                             .endsWith("gie");
-
-    // alternative for strongly typed assertions
-    assertThat(babySimpsons, StringAssert.class).singleElement()
-                                                .startsWith("Mag");
     // end::single_element[]
   }
 
