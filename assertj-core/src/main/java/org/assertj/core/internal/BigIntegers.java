@@ -15,9 +15,6 @@
  */
 package org.assertj.core.internal;
 
-import static java.math.BigInteger.ONE;
-import static java.math.BigInteger.ZERO;
-
 import java.math.BigInteger;
 
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
@@ -41,7 +38,7 @@ public class BigIntegers extends Numbers<BigInteger> {
 
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   BigIntegers() {
-    super();
+    super(NumberType.BIG_INTEGER);
   }
 
   /**
@@ -50,26 +47,7 @@ public class BigIntegers extends Numbers<BigInteger> {
    * @param comparisonStrategy the comparison strategy to use
    */
   public BigIntegers(ComparisonStrategy comparisonStrategy) {
-    super(comparisonStrategy);
+    super(NumberType.BIG_INTEGER, comparisonStrategy);
   }
 
-  @Override
-  protected BigInteger zero() {
-    return ZERO;
-  }
-
-  @Override
-  protected BigInteger one() {
-    return ONE;
-  }
-
-  @Override
-  protected BigInteger absDiff(BigInteger actual, BigInteger other) {
-    return actual.subtract(other).abs();
-  }
-
-  @Override
-  protected boolean isGreaterThan(BigInteger value, BigInteger other) {
-    return value.subtract(other).compareTo(zero()) > 0;
-  }
 }

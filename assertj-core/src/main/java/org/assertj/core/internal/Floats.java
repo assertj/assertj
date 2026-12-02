@@ -15,8 +15,6 @@
  */
 package org.assertj.core.internal;
 
-import static java.lang.Math.abs;
-
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
@@ -44,7 +42,7 @@ public class Floats extends RealNumbers<Float> {
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /** Creates float assertions using the standard comparison strategy. */
   Floats() {
-    super();
+    super(NumberType.FLOAT, Float.NaN);
   }
 
   /**
@@ -53,53 +51,7 @@ public class Floats extends RealNumbers<Float> {
    * @param comparisonStrategy the comparison strategy
    */
   public Floats(ComparisonStrategy comparisonStrategy) {
-    super(comparisonStrategy);
+    super(NumberType.FLOAT, Float.NaN, comparisonStrategy);
   }
 
-  @Override
-  protected Float zero() {
-    return 0.0f;
-  }
-
-  @Override
-  protected Float one() {
-    return 1.0f;
-  }
-
-  @Override
-  protected Float NaN() {
-    return Float.NaN;
-  }
-
-  @Override
-  protected Float absDiff(Float actual, Float other) {
-    return isNanOrInfinite(actual) || isNanOrInfinite(other)
-        ? abs(actual - other)
-        : abs(absBigDecimalDiff(actual, other).floatValue());
-  }
-
-  @Override
-  protected boolean isFinite(Float value) {
-    return Float.isFinite(value);
-  }
-
-  @Override
-  protected boolean isNotFinite(Float value) {
-    return !Float.isFinite(value);
-  }
-
-  @Override
-  protected boolean isInfinite(Float value) {
-    return Float.isInfinite(value);
-  }
-
-  @Override
-  protected boolean isNotInfinite(Float value) {
-    return !Float.isInfinite(value);
-  }
-
-  @Override
-  protected boolean isNaN(Float value) {
-    return Float.isNaN(value);
-  }
 }

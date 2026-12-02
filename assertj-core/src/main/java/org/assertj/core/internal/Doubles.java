@@ -15,8 +15,6 @@
  */
 package org.assertj.core.internal;
 
-import static java.lang.Math.abs;
-
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
@@ -42,7 +40,7 @@ public class Doubles extends RealNumbers<Double> {
 
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   Doubles() {
-    super();
+    super(NumberType.DOUBLE, Double.NaN);
   }
 
   /**
@@ -51,53 +49,7 @@ public class Doubles extends RealNumbers<Double> {
    * @param comparisonStrategy the comparison strategy to use
    */
   public Doubles(ComparisonStrategy comparisonStrategy) {
-    super(comparisonStrategy);
+    super(NumberType.DOUBLE, Double.NaN, comparisonStrategy);
   }
 
-  @Override
-  protected Double zero() {
-    return 0.0d;
-  }
-
-  @Override
-  protected Double one() {
-    return 1.0d;
-  }
-
-  @Override
-  protected Double NaN() {
-    return Double.NaN;
-  }
-
-  @Override
-  protected Double absDiff(Double actual, Double other) {
-    return isNanOrInfinite(actual) || isNanOrInfinite(other)
-        ? abs(actual - other)
-        : abs(absBigDecimalDiff(actual, other).doubleValue());
-  }
-
-  @Override
-  protected boolean isFinite(Double value) {
-    return Double.isFinite(value);
-  }
-
-  @Override
-  protected boolean isNotFinite(Double value) {
-    return !Double.isFinite(value);
-  }
-
-  @Override
-  protected boolean isInfinite(Double value) {
-    return Double.isInfinite(value);
-  }
-
-  @Override
-  protected boolean isNotInfinite(Double value) {
-    return !Double.isInfinite(value);
-  }
-
-  @Override
-  protected boolean isNaN(Double value) {
-    return Double.isNaN(value);
-  }
 }

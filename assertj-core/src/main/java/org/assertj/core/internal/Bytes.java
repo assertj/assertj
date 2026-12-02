@@ -40,7 +40,7 @@ public class Bytes extends Numbers<Byte> implements WholeNumbers<Byte> {
 
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   Bytes() {
-    super();
+    super(NumberType.BYTE);
   }
 
   /**
@@ -49,31 +49,7 @@ public class Bytes extends Numbers<Byte> implements WholeNumbers<Byte> {
    * @param comparisonStrategy the comparison strategy to use
    */
   public Bytes(ComparisonStrategy comparisonStrategy) {
-    super(comparisonStrategy);
+    super(NumberType.BYTE, comparisonStrategy);
   }
 
-  @Override
-  protected Byte zero() {
-    return 0;
-  }
-
-  @Override
-  protected Byte one() {
-    return 1;
-  }
-
-  @Override
-  protected Byte absDiff(Byte actual, Byte other) {
-    return (byte) Math.abs(actual - other); // TODO check corner case when diff > max byte
-  }
-
-  @Override
-  protected boolean isGreaterThan(Byte value, Byte other) {
-    return value > other;
-  }
-
-  @Override
-  public boolean isEven(Byte number) {
-    return (number & one()) == zero();
-  }
 }

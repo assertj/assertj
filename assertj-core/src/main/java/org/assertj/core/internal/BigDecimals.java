@@ -15,8 +15,6 @@
  */
 package org.assertj.core.internal;
 
-import static java.math.BigDecimal.ONE;
-import static java.math.BigDecimal.ZERO;
 import static org.assertj.core.error.ShouldHaveScale.shouldHaveScale;
 
 import java.math.BigDecimal;
@@ -47,7 +45,7 @@ public class BigDecimals extends Numbers<BigDecimal> {
 
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   BigDecimals() {
-    super();
+    super(NumberType.BIG_DECIMAL);
   }
 
   /**
@@ -56,35 +54,7 @@ public class BigDecimals extends Numbers<BigDecimal> {
    * @param comparisonStrategy the comparison strategy to use
    */
   public BigDecimals(ComparisonStrategy comparisonStrategy) {
-    super(comparisonStrategy);
-  }
-
-  @Override
-  protected BigDecimal zero() {
-    return ZERO;
-  }
-
-  @Override
-  protected BigDecimal one() {
-    return ONE;
-  }
-
-  @Override
-  protected BigDecimal absDiff(BigDecimal actual, BigDecimal other) {
-    return actual.subtract(other).abs();
-  }
-
-  @Override
-  protected boolean isGreaterThan(BigDecimal value, BigDecimal other) {
-    return value.subtract(other).compareTo(ZERO) > 0;
-  }
-
-  @Override
-  protected boolean areEqual(BigDecimal value1, BigDecimal value2) {
-    if (value1 == null) return value2 == null;
-    // we know value1 is not null
-    if (value2 == null) return false;
-    return value1.compareTo(value2) == 0;
+    super(NumberType.BIG_DECIMAL, comparisonStrategy);
   }
 
   /**

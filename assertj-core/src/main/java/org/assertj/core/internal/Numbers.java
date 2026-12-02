@@ -24,8 +24,6 @@ import static org.assertj.core.internal.CommonValidations.checkNumberIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkOffsetIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkPercentageIsNotNull;
 
-import java.util.Objects;
-
 import org.assertj.core.api.AssertionInfo;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.Offset;
@@ -39,20 +37,32 @@ import org.assertj.core.data.Percentage;
  * @author Joel Costigliola
  * @author Nicolas François
  */
-public abstract class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Comparables {
+public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Comparables {
 
-  /** Creates number assertions using the standard comparison strategy. */
-  public Numbers() {
+  private final NumberType<NUMBER> numberType;
+
+  /// Creates number assertions for the given number type using the standard comparison strategy.
+  ///
+  /// @param numberType the number type
+  public Numbers(NumberType<NUMBER> numberType) {
     super();
+    this.numberType = numberType;
   }
 
-  /**
-   * Creates number assertions using the given comparison strategy.
-   *
-   * @param comparisonStrategy the comparison strategy
-   */
-  public Numbers(ComparisonStrategy comparisonStrategy) {
+  /// Creates number assertions for the given number type using the given comparison strategy.
+  ///
+  /// @param numberType the number type
+  /// @param comparisonStrategy the comparison strategy
+  public Numbers(NumberType<NUMBER> numberType, ComparisonStrategy comparisonStrategy) {
     super(comparisonStrategy);
+    this.numberType = numberType;
+  }
+
+  /// Returns the number type these assertions operate on.
+  ///
+  /// @return the number type
+  public NumberType<NUMBER> numberType() {
+    return numberType;
   }
 
   /**
@@ -60,14 +70,18 @@ public abstract class Numbers<NUMBER extends Number & Comparable<NUMBER>> extend
    *
    * @return zero
    */
-  protected abstract NUMBER zero();
+  protected NUMBER zero() {
+    return numberType.zero();
+  }
 
   /**
    * Returns one in the supported number type.
    *
    * @return one
    */
-  protected abstract NUMBER one();
+  protected NUMBER one() {
+    return numberType.one();
+  }
 
   /**
    * Asserts that the actual value is equal to zero.<br>
@@ -289,7 +303,9 @@ public abstract class Numbers<NUMBER extends Number & Comparable<NUMBER>> extend
    * @param other the second value
    * @return the absolute difference
    */
-  protected abstract NUMBER absDiff(final NUMBER actual, final NUMBER other);
+  protected NUMBER absDiff(final NUMBER actual, final NUMBER other) {
+    return numberType.absDiff(actual, other);
+  }
 
   /**
    * Checks whether the first value is greater than the second.
@@ -298,7 +314,9 @@ public abstract class Numbers<NUMBER extends Number & Comparable<NUMBER>> extend
    * @param other the second value
    * @return whether the first value is greater
    */
-  protected abstract boolean isGreaterThan(final NUMBER value, final NUMBER other);
+  protected boolean isGreaterThan(final NUMBER value, final NUMBER other) {
+    return numberType.isGreaterThan(value, other);
+  }
 
   /**
    * Checks whether one number is greater than or equal to another.
@@ -319,7 +337,7 @@ public abstract class Numbers<NUMBER extends Number & Comparable<NUMBER>> extend
    * @return whether the values are equal
    */
   protected boolean areEqual(final NUMBER value, final NUMBER other) {
-    return Objects.equals(value, other);
+    return numberType.areEqual(value, other);
   }
 
 }

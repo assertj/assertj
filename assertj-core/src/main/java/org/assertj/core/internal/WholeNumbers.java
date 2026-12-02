@@ -26,15 +26,20 @@ import org.assertj.core.error.AssertionErrorCreator;
  *
  * @param <NUMBER> the number type
  */
-public interface WholeNumbers<NUMBER extends Number> {
+public interface WholeNumbers<NUMBER extends Number & Comparable<NUMBER>> {
 
-  /**
-   * Checks whether the given number is even.
-   *
-   * @param number the number to check
-   * @return whether the number is even
-   */
-  boolean isEven(NUMBER number);
+  /// Returns the number type these assertions operate on.
+  ///
+  /// @return the number type
+  NumberType<NUMBER> numberType();
+
+  /// Checks whether the given number is even.
+  ///
+  /// @param number the number to check
+  /// @return whether the number is even
+  default boolean isEven(NUMBER number) {
+    return numberType().isEven(number);
+  }
 
   /**
    * Checks whether the given number is odd.

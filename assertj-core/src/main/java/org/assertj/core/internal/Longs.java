@@ -40,7 +40,7 @@ public class Longs extends Numbers<Long> implements WholeNumbers<Long> {
 
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   Longs() {
-    super();
+    super(NumberType.LONG);
   }
 
   /**
@@ -49,31 +49,7 @@ public class Longs extends Numbers<Long> implements WholeNumbers<Long> {
    * @param comparisonStrategy the comparison strategy
    */
   public Longs(ComparisonStrategy comparisonStrategy) {
-    super(comparisonStrategy);
+    super(NumberType.LONG, comparisonStrategy);
   }
 
-  @Override
-  protected Long zero() {
-    return 0L;
-  }
-
-  @Override
-  protected Long one() {
-    return 1L;
-  }
-
-  @Override
-  protected Long absDiff(Long actual, Long other) {
-    return Math.abs(actual - other);
-  }
-
-  @Override
-  protected boolean isGreaterThan(Long value, Long other) {
-    return value > other;
-  }
-
-  @Override
-  public boolean isEven(Long number) {
-    return (number & one()) == zero();
-  }
 }

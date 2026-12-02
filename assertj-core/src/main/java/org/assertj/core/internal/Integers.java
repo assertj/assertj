@@ -41,7 +41,7 @@ public class Integers extends Numbers<Integer> implements WholeNumbers<Integer> 
 
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   Integers() {
-    super();
+    super(NumberType.INTEGER);
   }
 
   /**
@@ -50,31 +50,7 @@ public class Integers extends Numbers<Integer> implements WholeNumbers<Integer> 
    * @param comparisonStrategy the comparison strategy
    */
   public Integers(ComparisonStrategy comparisonStrategy) {
-    super(comparisonStrategy);
+    super(NumberType.INTEGER, comparisonStrategy);
   }
 
-  @Override
-  protected Integer zero() {
-    return 0;
-  }
-
-  @Override
-  protected Integer one() {
-    return 1;
-  }
-
-  @Override
-  protected Integer absDiff(Integer actual, Integer other) {
-    return Math.abs(actual - other);
-  }
-
-  @Override
-  protected boolean isGreaterThan(Integer value, Integer other) {
-    return value > other;
-  }
-
-  @Override
-  public boolean isEven(Integer number) {
-    return (number & one()) == zero();
-  }
 }

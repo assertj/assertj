@@ -15,8 +15,6 @@
  */
 package org.assertj.core.internal;
 
-import static java.lang.Math.abs;
-
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
@@ -47,31 +45,7 @@ public class Shorts extends Numbers<Short> implements WholeNumbers<Short> {
    * @param comparisonStrategy the comparison strategy
    */
   public Shorts(ComparisonStrategy comparisonStrategy) {
-    super(comparisonStrategy);
+    super(NumberType.SHORT, comparisonStrategy);
   }
 
-  @Override
-  protected Short zero() {
-    return 0;
-  }
-
-  @Override
-  protected Short one() {
-    return 1;
-  }
-
-  @Override
-  protected Short absDiff(Short actual, Short other) {
-    return (short) abs(other - actual);
-  }
-
-  @Override
-  protected boolean isGreaterThan(Short value, Short other) {
-    return value > other;
-  }
-
-  @Override
-  public boolean isEven(Short number) {
-    return (number & one()) == zero();
-  }
 }

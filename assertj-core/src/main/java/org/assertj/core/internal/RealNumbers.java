@@ -33,18 +33,25 @@ import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
  */
 public abstract class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> extends Numbers<NUMBER> {
 
-  /** Creates real number assertions using the standard comparison strategy. */
-  protected RealNumbers() {
-    super();
+  private final NUMBER nan;
+
+  /// Creates real number assertions for the given number type using the standard comparison strategy.
+  ///
+  /// @param numberType the number type
+  /// @param nan the not-a-number value of the number type
+  protected RealNumbers(NumberType<NUMBER> numberType, NUMBER nan) {
+    super(numberType);
+    this.nan = nan;
   }
 
-  /**
-   * Creates real number assertions using the given comparison strategy.
-   *
-   * @param comparisonStrategy the comparison strategy
-   */
-  protected RealNumbers(ComparisonStrategy comparisonStrategy) {
-    super(comparisonStrategy);
+  /// Creates real number assertions for the given number type using the given comparison strategy.
+  ///
+  /// @param numberType the number type
+  /// @param nan the not-a-number value of the number type
+  /// @param comparisonStrategy the comparison strategy
+  protected RealNumbers(NumberType<NUMBER> numberType, NUMBER nan, ComparisonStrategy comparisonStrategy) {
+    super(numberType, comparisonStrategy);
+    this.nan = nan;
   }
 
   /**
@@ -67,9 +74,7 @@ public abstract class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> ex
    * @return the absolute difference
    */
   protected BigDecimal absBigDecimalDiff(NUMBER number1, NUMBER number2) {
-    BigDecimal number1AsbigDecimal = new BigDecimal(String.valueOf(number1));
-    BigDecimal number2AsbigDecimal = new BigDecimal(String.valueOf(number2));
-    return number1AsbigDecimal.subtract(number2AsbigDecimal).abs();
+    return NumberType.absBigDecimalDiff(number1, number2);
   }
 
   /**
@@ -77,7 +82,9 @@ public abstract class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> ex
    *
    * @return the not-a-number value
    */
-  protected abstract NUMBER NaN();
+  protected NUMBER NaN() {
+    return nan;
+  }
 
   /**
    * Verifies that the actual value is not equal to {@code NaN}.
@@ -87,11 +94,6 @@ public abstract class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> ex
    */
   public void assertIsNotNaN(AssertionInfo info, NUMBER actual) {
     assertNotEqualByComparison(info, actual, NaN());
-  }
-
-  @Override
-  protected boolean isGreaterThan(NUMBER value, NUMBER other) {
-    return value.compareTo(other) > 0;
   }
 
   /**
@@ -112,7 +114,9 @@ public abstract class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> ex
    * @param value the value to check
    * @return whether the value is finite
    */
-  protected abstract boolean isFinite(NUMBER value);
+  protected boolean isFinite(NUMBER value) {
+    return Double.isFinite(value.doubleValue());
+  }
 
   /**
    * Verifies that the number is not finite.
@@ -132,7 +136,9 @@ public abstract class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> ex
    * @param value the value to check
    * @return whether the value is not finite
    */
-  protected abstract boolean isNotFinite(NUMBER value);
+  protected boolean isNotFinite(NUMBER value) {
+    return !isFinite(value);
+  }
 
   /**
    * Verifies that the number is infinite.
@@ -152,7 +158,9 @@ public abstract class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> ex
    * @param value the value to check
    * @return whether the value is infinite
    */
-  protected abstract boolean isInfinite(NUMBER value);
+  protected boolean isInfinite(NUMBER value) {
+    return Double.isInfinite(value.doubleValue());
+  }
 
   /**
    * Verifies that the number is not infinite.
@@ -173,7 +181,7 @@ public abstract class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> ex
    * @return true is if the given value is Nan or Infinite, false otherwise.
    */
   public boolean isNanOrInfinite(NUMBER value) {
-    return isNaN(value) || isInfinite(value);
+    return NumberType.isNanOrInfinite(value);
   }
 
   /**
@@ -182,7 +190,9 @@ public abstract class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> ex
    * @param value the value to check
    * @return whether the value is not a number
    */
-  protected abstract boolean isNaN(NUMBER value);
+  protected boolean isNaN(NUMBER value) {
+    return Double.isNaN(value.doubleValue());
+  }
 
   /**
    * Checks whether the value is not infinite.
@@ -190,5 +200,7 @@ public abstract class RealNumbers<NUMBER extends Number & Comparable<NUMBER>> ex
    * @param value the value to check
    * @return whether the value is not infinite
    */
-  protected abstract boolean isNotInfinite(NUMBER value);
+  protected boolean isNotInfinite(NUMBER value) {
+    return !isInfinite(value);
+  }
 }
