@@ -72,6 +72,10 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
     return executeAssertion(() -> {
       Objects.instance().assertNotNull(info, actual);
       assertYearMonthParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        ComparableAssertions.assertIsBefore(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (!actual.isBefore(other)) throwAssertionError(shouldBeBefore(actual, other));
     });
   }
@@ -117,6 +121,10 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
     return executeAssertion(() -> {
       Objects.instance().assertNotNull(info, actual);
       assertYearMonthParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        ComparableAssertions.assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (actual.isAfter(other)) {
         throwAssertionError(shouldBeBeforeOrEqualTo(actual, other));
       }
@@ -165,6 +173,10 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
     return executeAssertion(() -> {
       Objects.instance().assertNotNull(info, actual);
       assertYearMonthParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        ComparableAssertions.assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (actual.isBefore(other)) throwAssertionError(shouldBeAfterOrEqualTo(actual, other));
     });
   }
@@ -210,6 +222,10 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
     return executeAssertion(() -> {
       Objects.instance().assertNotNull(info, actual);
       assertYearMonthParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        ComparableAssertions.assertIsAfter(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (!actual.isAfter(other)) throwAssertionError(shouldBeAfter(actual, other));
     });
   }

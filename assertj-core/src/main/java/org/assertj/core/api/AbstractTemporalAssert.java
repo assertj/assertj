@@ -141,4 +141,11 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
     this.comparisonStrategy = StandardComparisonStrategy.instance();
     return super.usingDefaultComparator();
   }
+
+  /// Returns whether a custom comparator was set with [#usingComparator(java.util.Comparator)].
+  ///
+  /// @return whether a custom comparator is used to compare temporal values
+  boolean hasCustomComparator() {
+    return comparisonStrategy instanceof ComparatorBasedComparisonStrategy;
+  }
 }

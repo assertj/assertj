@@ -66,6 +66,10 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     return executeAssertion(() -> {
       isNotNull();
       assertInstantParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        ComparableAssertions.assertIsBefore(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (!actual.isBefore(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeBefore(actual, other));
       }
@@ -114,6 +118,10 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     return executeAssertion(() -> {
       isNotNull();
       assertInstantParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        ComparableAssertions.assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (actual.isAfter(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeBeforeOrEqualTo(actual, other));
       }
@@ -163,6 +171,10 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     return executeAssertion(() -> {
       isNotNull();
       assertInstantParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        ComparableAssertions.assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (actual.isBefore(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeAfterOrEqualTo(actual, other));
       }
@@ -211,6 +223,10 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     return executeAssertion(() -> {
       isNotNull();
       assertInstantParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        ComparableAssertions.assertIsAfter(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (!actual.isAfter(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeAfter(actual, other));
       }
