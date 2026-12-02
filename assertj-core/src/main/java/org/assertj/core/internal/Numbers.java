@@ -246,11 +246,10 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
 
     NUMBER diff = absDiff(actual, expected);
 
-    // with strict offset and actual == other => too close !
-    if (offset.strict && isGreaterThanOrEqualTo(diff, offset.value)) return;
-    // with non strict offset and actual == other => too close !
-    if (!offset.strict && !areEqual(actual, expected)) {
-      if (isGreaterThan(diff, offset.value)) return;
+    // equal values are always too close, as for assertIsCloseTo (this matters for NaN and infinities whose diff is NaN)
+    if (!areEqual(actual, expected)) {
+      if (offset.strict && isGreaterThanOrEqualTo(diff, offset.value)) return;
+      if (!offset.strict && isGreaterThan(diff, offset.value)) return;
     }
     throw assertionErrorCreator.assertionError(info, shouldNotBeEqual(actual, expected, offset, diff));
   }
@@ -273,7 +272,9 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
     if (isFloatingPoint(other)) {
       double acceptableDiff = abs(percentage.value * other.doubleValue() / 100d);
       double actualDiff = absDiff(actual, other).doubleValue();
-      if (actualDiff <= acceptableDiff && !Double.isNaN(actualDiff) && !Double.isInfinite(actualDiff)) return;
+      if (overflows(actual, other, actualDiff, acceptableDiff)) {
+        if (exactAbsDiff(actual, other).compareTo(exactAcceptableDiff(other, percentage)) <= 0) return;
+      } else if (actualDiff <= acceptableDiff && !Double.isNaN(actualDiff) && !Double.isInfinite(actualDiff)) return;
     } else if (exactAbsDiff(actual, other).compareTo(exactAcceptableDiff(other, percentage)) <= 0) {
       return;
     }
@@ -299,7 +300,10 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
     if (!areEqual) {
       if (isFloatingPoint(other)) {
         double diff = abs(percentage.value * other.doubleValue() / 100d);
-        if (Double.isInfinite(diff) || !(absDiff(actual, other).doubleValue() <= diff)) return;
+        double actualDiff = absDiff(actual, other).doubleValue();
+        if (overflows(actual, other, actualDiff, diff)) {
+          if (exactAbsDiff(actual, other).compareTo(exactAcceptableDiff(other, percentage)) > 0) return;
+        } else if (Double.isInfinite(diff) || !(actualDiff <= diff)) return;
       } else if (exactAbsDiff(actual, other).compareTo(exactAcceptableDiff(other, percentage)) > 0) {
         return;
       }
@@ -310,6 +314,13 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
 
   private static boolean isFloatingPoint(Number number) {
     return number instanceof Float || number instanceof Double;
+  }
+
+  // true if both values are finite but the double computation of their difference or of the acceptable difference
+  // overflows to infinity, e.g. for -MAX_VALUE and MAX_VALUE
+  private static boolean overflows(Number actual, Number other, double actualDiff, double acceptableDiff) {
+    return Double.isFinite(actual.doubleValue()) && Double.isFinite(other.doubleValue())
+           && (Double.isInfinite(actualDiff) || Double.isInfinite(acceptableDiff));
   }
 
   private static BigDecimal exactAbsDiff(Number actual, Number other) {
@@ -323,6 +334,7 @@ public class Numbers<NUMBER extends Number & Comparable<NUMBER>> extends Compara
   private static BigDecimal toBigDecimal(Number number) {
     if (number instanceof BigDecimal bigDecimal) return bigDecimal;
     if (number instanceof BigInteger bigInteger) return new BigDecimal(bigInteger);
+    if (isFloatingPoint(number)) return new BigDecimal(number.toString());
     return BigDecimal.valueOf(number.longValue());
   }
 

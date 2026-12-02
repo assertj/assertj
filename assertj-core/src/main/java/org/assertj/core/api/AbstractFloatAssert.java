@@ -208,6 +208,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
   public SELF isEqualTo(float expected) {
     return executeAssertion(() -> {
       if (noCustomComparatorSet()) {
+        isNotNull();
         // use primitive comparison since the parameter is a primitive.
         if (expected == actual) return;
         // at this point we know that the assertion failed, if actual and expected are Float.NaN first we want
@@ -612,6 +613,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
   public SELF isNotEqualTo(float other) {
     return executeAssertion(() -> {
       if (noCustomComparatorSet()) {
+        isNotNull();
         // use primitive comparison since the parameter is a primitive.
         if (other != actual.doubleValue()) return;
         throw AssertionErrorCreator.instance().assertionError(info, shouldNotBeEqual(actual, other));
@@ -698,6 +700,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
   public SELF isLessThanOrEqualTo(float other) {
     return executeAssertion(() -> {
       if (noCustomComparatorSet()) {
+        isNotNull();
         // use primitive comparison since the parameter is a primitive.
         if (actual <= other) return;
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeLessOrEqual(actual, other));
@@ -779,6 +782,7 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
   public SELF isGreaterThanOrEqualTo(float other) {
     return executeAssertion(() -> {
       if (noCustomComparatorSet()) {
+        isNotNull();
         // use primitive comparison since the parameter is a primitive.
         if (actual >= other) return;
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeGreaterOrEqual(actual, other));

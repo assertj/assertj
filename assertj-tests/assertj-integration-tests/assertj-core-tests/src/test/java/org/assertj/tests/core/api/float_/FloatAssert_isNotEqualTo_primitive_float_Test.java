@@ -24,7 +24,6 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.tests.core.testkit.AbsValueComparator;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -58,7 +57,6 @@ class FloatAssert_isNotEqualTo_primitive_float_Test {
     assertThat(1.0f).usingComparator(alwaysDifferent()).isNotEqualTo(1.0f);
   }
 
-  @Disabled("a null actual fails with a NullPointerException instead of an 'actual is null' AssertionError")
   @Test
   void should_fail_if_actual_is_null() {
     // GIVEN

@@ -26,7 +26,6 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.data.Offset;
 import org.assertj.tests.core.testkit.AbsValueComparator;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -214,7 +213,6 @@ class FloatAssert_isNotCloseTo_primitive_float_Test {
     then(assertionError).hasMessage(shouldNotBeEqual(NEGATIVE_INFINITY, NEGATIVE_INFINITY, within(ONE), NaN).create());
   }
 
-  @Disabled("isNotCloseTo passes for NaN and NaN with a strict offset while isCloseTo also passes for them")
   @Test
   void should_fail_if_actual_and_expected_are_NaN_with_strict_offset() {
     // WHEN
@@ -223,7 +221,6 @@ class FloatAssert_isNotCloseTo_primitive_float_Test {
     then(assertionError).hasMessage(shouldNotBeEqual(NaN, NaN, byLessThan(ONE), NaN).create());
   }
 
-  @Disabled("isNotCloseTo passes for two POSITIVE_INFINITY with a strict offset while isCloseTo also passes for them")
   @Test
   void should_fail_if_actual_and_expected_are_POSITIVE_INFINITY_with_strict_offset() {
     // WHEN
@@ -233,7 +230,6 @@ class FloatAssert_isNotCloseTo_primitive_float_Test {
     then(assertionError).hasMessage(shouldNotBeEqual(POSITIVE_INFINITY, POSITIVE_INFINITY, byLessThan(ONE), NaN).create());
   }
 
-  @Disabled("isNotCloseTo passes for two NEGATIVE_INFINITY with a strict offset while isCloseTo also passes for them")
   @Test
   void should_fail_if_actual_and_expected_are_NEGATIVE_INFINITY_with_strict_offset() {
     // WHEN

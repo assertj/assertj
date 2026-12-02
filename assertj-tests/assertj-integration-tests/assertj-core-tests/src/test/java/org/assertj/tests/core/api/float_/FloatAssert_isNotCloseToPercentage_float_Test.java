@@ -26,7 +26,6 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.data.Percentage;
 import org.assertj.tests.core.testkit.AbsValueComparator;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -201,7 +200,6 @@ class FloatAssert_isNotCloseToPercentage_float_Test {
                                                                      NaN).create());
   }
 
-  @Disabled("the difference between -Float.MAX_VALUE and Float.MAX_VALUE overflows to Infinity, so the assertion passes although the difference is exactly 200%")
   @Test
   void should_fail_if_difference_is_equal_to_given_percentage_and_overflows_the_float_range() {
     // WHEN
