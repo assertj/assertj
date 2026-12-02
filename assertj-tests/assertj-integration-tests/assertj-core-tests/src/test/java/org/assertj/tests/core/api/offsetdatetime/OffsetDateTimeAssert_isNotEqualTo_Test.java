@@ -30,7 +30,6 @@ import java.time.format.DateTimeParseException;
 import java.util.Comparator;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /// @author Joel Costigliola
@@ -69,7 +68,6 @@ class OffsetDateTimeAssert_isNotEqualTo_Test {
     assertThat(REFERENCE).usingComparator(BY_DAY).isNotEqualTo(REFERENCE.plusDays(1));
   }
 
-  @Disabled("isNotEqualTo(Object) should pass but throws a ClassCastException when the given object is not an OffsetDateTime")
   @Test
   void should_pass_if_other_is_not_an_OffsetDateTime() {
     // GIVEN

@@ -15,6 +15,7 @@
  */
 package org.assertj.core.api;
 
+import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
 import static org.assertj.core.util.Preconditions.checkArgument;
@@ -355,8 +356,12 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return executeAssertion(() -> {
       if (actual == null || expected == null) {
         super.isEqualTo(expected);
-      } else {
+      } else if (expected instanceof ChronoZonedDateTime<?>) {
         ComparableAssertions.assertEqual(info, comparisonStrategy, actual, expected);
+      } else {
+        // the comparator can't compare a value of another type, which can't be equal to actual
+        throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, expected, comparisonStrategy,
+                                                                                  info.representation()));
       }
     });
   }
@@ -424,9 +429,10 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return executeAssertion(() -> {
       if (actual == null || expected == null) {
         super.isNotEqualTo(expected);
-      } else {
+      } else if (expected instanceof ChronoZonedDateTime<?>) {
         ComparableAssertions.assertNotEqual(info, comparisonStrategy, actual, expected);
       }
+      // otherwise expected has another type, the comparator can't compare it and it can't be equal to actual
     });
   }
 

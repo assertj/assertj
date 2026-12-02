@@ -18,6 +18,7 @@ package org.assertj.core.api;
 import static java.time.Clock.systemUTC;
 import static java.time.OffsetDateTime.now;
 import static org.assertj.core.error.ShouldBeAtSameInstant.shouldBeAtSameInstant;
+import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldBeEqualIgnoringTimezone.shouldBeEqualIgnoringTimezone;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
@@ -377,8 +378,12 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return executeAssertion(() -> {
       if (actual == null || other == null) {
         super.isEqualTo(other);
-      } else {
+      } else if (other instanceof OffsetDateTime) {
         ComparableAssertions.assertEqual(info, comparisonStrategy, actual, other);
+      } else {
+        // the comparator can't compare a value of another type, which can't be equal to actual
+        throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, other, comparisonStrategy,
+                                                                                  info.representation()));
       }
     });
   }
@@ -502,9 +507,10 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return executeAssertion(() -> {
       if (actual == null || other == null) {
         super.isNotEqualTo(other);
-      } else {
+      } else if (other instanceof OffsetDateTime) {
         ComparableAssertions.assertNotEqual(info, comparisonStrategy, actual, other);
       }
+      // otherwise other has another type, the comparator can't compare it and it can't be equal to actual
     });
   }
 

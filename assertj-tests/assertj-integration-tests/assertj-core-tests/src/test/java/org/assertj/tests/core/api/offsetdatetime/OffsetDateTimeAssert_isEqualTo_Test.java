@@ -32,7 +32,6 @@ import java.time.temporal.Temporal;
 import java.util.Comparator;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /// @author Joel Costigliola
@@ -136,7 +135,6 @@ class OffsetDateTimeAssert_isEqualTo_Test {
     then(assertionError).hasMessage(shouldBeEqualMessage(someInfo(), REFERENCE, other, BY_DAY_STRATEGY));
   }
 
-  @Disabled("isEqualTo(Object) should fail with an AssertionError but throws a ClassCastException when the given object is not an OffsetDateTime")
   @Test
   void should_fail_if_other_is_not_an_OffsetDateTime() {
     // GIVEN
