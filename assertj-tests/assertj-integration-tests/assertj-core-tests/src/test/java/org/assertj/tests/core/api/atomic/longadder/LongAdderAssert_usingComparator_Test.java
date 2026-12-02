@@ -18,6 +18,7 @@ package org.assertj.tests.core.api.atomic.longadder;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeGreater.shouldBeGreater;
+import static org.assertj.core.error.ShouldNotContainValue.shouldNotContainValue;
 import static org.assertj.tests.core.testkit.LongAdders.longAdder;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
@@ -26,20 +27,20 @@ import java.util.concurrent.atomic.LongAdder;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.tests.core.testkit.AbsValueComparator;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class LongAdderAssert_usingComparator_Test {
 
   private static final AbsValueComparator<LongAdder> ABS_VALUE_COMPARATOR = new AbsValueComparator<>();
   private static final Comparator<LongAdder> BY_SUM = Comparator.comparingLong(LongAdder::sum);
+  private static final Comparator<LongAdder> REVERSE_BY_SUM = BY_SUM.reversed();
+  private static final Comparator<LongAdder> BY_ABS_VALUE = Comparator.comparingLong((LongAdder longAdder) -> Math.abs(longAdder.sum()));
 
   @Test
   void should_use_given_comparator_for_object_equality_assertions() {
     assertThat(longAdder(8)).usingComparator(BY_SUM).isEqualTo(longAdder(8));
   }
 
-  // AbsValueComparator only relies on Number, so it also works on the long values compared by the number assertions
   @Test
   void should_use_given_number_comparator_for_value_comparison_assertions() {
     assertThat(longAdder(-8)).usingComparator(ABS_VALUE_COMPARATOR).isGreaterThan(6L);
@@ -56,16 +57,46 @@ class LongAdderAssert_usingComparator_Test {
                                                                                                    "absolute value comparator")).create());
   }
 
-  @Disabled("The LongAdder comparator is applied to the Long value, isGreaterThan throws a ClassCastException")
   @Test
   void should_use_given_long_adder_comparator_for_value_comparison_assertions() {
-    assertThat(longAdder(8)).usingComparator(BY_SUM).isGreaterThan(6L);
+    assertThat(longAdder(4)).usingComparator(REVERSE_BY_SUM).isGreaterThan(6L);
   }
 
-  @Disabled("The LongAdder comparator is applied to the Long value, hasValue throws a ClassCastException")
   @Test
-  void should_use_given_long_adder_comparator_for_value_equality_assertions() {
-    assertThat(longAdder(8)).usingComparator(BY_SUM).hasValue(8);
+  void should_fail_value_comparison_assertions_according_to_given_long_adder_comparator() {
+    // GIVEN
+    LongAdder actual = longAdder(8);
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).usingComparator(REVERSE_BY_SUM, "reverse order")
+                                                                      .isGreaterThan(2L));
+    // THEN
+    then(assertionError).hasMessage(shouldBeGreater(8L, 2L, new ComparatorBasedComparisonStrategy(REVERSE_BY_SUM,
+                                                                                                  "reverse order")).create());
+  }
+
+  @Test
+  void should_use_given_comparator_representation_in_error_message_when_it_has_no_description() {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(longAdder(-6)).usingComparator(ABS_VALUE_COMPARATOR)
+                                                                             .isGreaterThan(6L));
+    // THEN
+    then(assertionError).hasMessage(shouldBeGreater(-6L, 6L,
+                                                    new ComparatorBasedComparisonStrategy(ABS_VALUE_COMPARATOR)).create());
+  }
+
+  @Test
+  void should_use_given_long_adder_comparator_for_has_value() {
+    assertThat(longAdder(-8)).usingComparator(BY_ABS_VALUE).hasValue(8L);
+  }
+
+  @Test
+  void should_use_given_long_adder_comparator_for_does_not_have_value() {
+    // GIVEN
+    LongAdder actual = longAdder(-8);
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).usingComparator(BY_ABS_VALUE).doesNotHaveValue(8L));
+    // THEN
+    then(assertionError).hasMessage(shouldNotContainValue(actual, 8L).create());
   }
 
 }

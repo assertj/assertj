@@ -23,6 +23,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.internal.Comparables;
@@ -37,6 +39,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   Comparables comparables = new Comparables();
 
+  private ComparisonStrategy valueComparisonStrategy = StandardComparisonStrategy.instance();
   private Numbers<Integer> numbers = new Numbers<>(NumberType.INTEGER);
 
   /**
@@ -369,7 +372,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
     return executeAssertion(() -> {
       isNotNull();
       int actualValue = actual.get();
-      if (!objects.getComparisonStrategy().areEqual(actualValue, expectedValue)) {
+      if (!valueComparisonStrategy.areEqual(actualValue, expectedValue)) {
         throwAssertionError(shouldHaveValue(actual, expectedValue));
       }
     });
@@ -396,7 +399,7 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
     return executeAssertion(() -> {
       isNotNull();
       int actualValue = actual.get();
-      if (objects.getComparisonStrategy().areEqual(actualValue, expectedValue)) {
+      if (valueComparisonStrategy.areEqual(actualValue, expectedValue)) {
         throwAssertionError(shouldNotContainValue(actual, expectedValue));
       }
     });
@@ -412,14 +415,17 @@ public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicInte
   @CheckReturnValue
   public AtomicIntegerAssert usingComparator(Comparator<? super AtomicInteger> customComparator,
                                              String customComparatorDescription) {
-    numbers = new Numbers<>(NumberType.INTEGER, new ComparatorBasedComparisonStrategy(customComparator,
-                                                                                      customComparatorDescription));
+    valueComparisonStrategy = new ComparatorBasedComparisonStrategy(new ValueHolderComparator<Integer, AtomicInteger>(customComparator,
+                                                                                                                      AtomicInteger::new),
+                                                                    customComparatorDescription);
+    numbers = new Numbers<>(NumberType.INTEGER, valueComparisonStrategy);
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public AtomicIntegerAssert usingDefaultComparator() {
+    valueComparisonStrategy = StandardComparisonStrategy.instance();
     numbers = new Numbers<>(NumberType.INTEGER);
     return super.usingDefaultComparator();
   }

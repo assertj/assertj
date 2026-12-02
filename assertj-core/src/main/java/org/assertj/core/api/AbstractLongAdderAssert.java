@@ -23,6 +23,8 @@ import java.util.concurrent.atomic.LongAdder;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.internal.NumberType;
@@ -42,6 +44,7 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
     extends AbstractAssertWithComparator<SELF, LongAdder>
     implements NumberAssert<SELF, Long>, ComparableAssert<SELF, Long> {
 
+  private ComparisonStrategy valueComparisonStrategy = StandardComparisonStrategy.instance();
   private Numbers<Long> numbers = new Numbers<>(NumberType.LONG);
 
   /**
@@ -74,7 +77,7 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
     return executeAssertion(() -> {
       isNotNull();
       long actualValue = actual.sum();
-      if (!objects.getComparisonStrategy().areEqual(actualValue, expected)) {
+      if (!valueComparisonStrategy.areEqual(actualValue, expected)) {
         throwAssertionError(shouldHaveValue(actual, expected));
       }
     });
@@ -101,7 +104,7 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
     return executeAssertion(() -> {
       isNotNull();
       long actualValue = actual.sum();
-      if (objects.getComparisonStrategy().areEqual(actualValue, unexpected)) {
+      if (valueComparisonStrategy.areEqual(actualValue, unexpected)) {
         throwAssertionError(shouldNotContainValue(actual, unexpected));
       }
     });
@@ -116,14 +119,17 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super LongAdder> customComparator, String customComparatorDescription) {
-    numbers = new Numbers<>(NumberType.LONG, new ComparatorBasedComparisonStrategy(customComparator,
-                                                                                   customComparatorDescription));
+    valueComparisonStrategy = new ComparatorBasedComparisonStrategy(new ValueHolderComparator<Long, LongAdder>(customComparator,
+                                                                                                               AbstractLongAdderAssert::toLongAdder),
+                                                                    customComparatorDescription);
+    numbers = new Numbers<>(NumberType.LONG, valueComparisonStrategy);
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
+    valueComparisonStrategy = StandardComparisonStrategy.instance();
     numbers = new Numbers<>(NumberType.LONG);
     return super.usingDefaultComparator();
   }
@@ -226,5 +232,11 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
   private long actualValue() {
     isNotNull();
     return actual.longValue();
+  }
+
+  private static LongAdder toLongAdder(Long value) {
+    LongAdder longAdder = new LongAdder();
+    longAdder.add(value);
+    return longAdder;
   }
 }

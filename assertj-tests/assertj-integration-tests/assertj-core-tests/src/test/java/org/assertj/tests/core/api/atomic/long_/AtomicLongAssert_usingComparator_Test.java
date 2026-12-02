@@ -18,6 +18,7 @@ package org.assertj.tests.core.api.atomic.long_;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeGreater.shouldBeGreater;
+import static org.assertj.core.error.ShouldNotContainValue.shouldNotContainValue;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.Comparator;
@@ -25,20 +26,20 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.tests.core.testkit.AbsValueComparator;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class AtomicLongAssert_usingComparator_Test {
 
   private static final AbsValueComparator<AtomicLong> ABS_VALUE_COMPARATOR = new AbsValueComparator<>();
   private static final Comparator<AtomicLong> BY_VALUE = Comparator.comparingLong(AtomicLong::get);
+  private static final Comparator<AtomicLong> REVERSE_BY_VALUE = BY_VALUE.reversed();
+  private static final Comparator<AtomicLong> BY_ABS_VALUE = Comparator.comparingLong((AtomicLong atomicLong) -> Math.abs(atomicLong.get()));
 
   @Test
   void should_use_given_comparator_for_object_equality_assertions() {
     assertThat(new AtomicLong(8L)).usingComparator(BY_VALUE).isEqualTo(new AtomicLong(8L));
   }
 
-  // AbsValueComparator only relies on Number, so it also works on the long values compared by the hasValueXxx assertions
   @Test
   void should_use_given_number_comparator_for_value_comparison_assertions() {
     assertThat(new AtomicLong(-8L)).usingComparator(ABS_VALUE_COMPARATOR).hasValueGreaterThan(6L);
@@ -55,16 +56,46 @@ class AtomicLongAssert_usingComparator_Test {
                                                                                                    "absolute value comparator")).create());
   }
 
-  @Disabled("The AtomicLong comparator is applied to the Long value, hasValueGreaterThan throws a ClassCastException")
   @Test
   void should_use_given_atomic_long_comparator_for_value_comparison_assertions() {
-    assertThat(new AtomicLong(8L)).usingComparator(BY_VALUE).hasValueGreaterThan(6L);
+    assertThat(new AtomicLong(4L)).usingComparator(REVERSE_BY_VALUE).hasValueGreaterThan(6L);
   }
 
-  @Disabled("The AtomicLong comparator is applied to the Long value, hasValue throws a ClassCastException")
   @Test
-  void should_use_given_atomic_long_comparator_for_value_equality_assertions() {
-    assertThat(new AtomicLong(8L)).usingComparator(BY_VALUE).hasValue(8L);
+  void should_fail_value_comparison_assertions_according_to_given_atomic_long_comparator() {
+    // GIVEN
+    AtomicLong actual = new AtomicLong(8L);
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).usingComparator(REVERSE_BY_VALUE, "reverse order")
+                                                                      .hasValueGreaterThan(2L));
+    // THEN
+    then(assertionError).hasMessage(shouldBeGreater(8L, 2L, new ComparatorBasedComparisonStrategy(REVERSE_BY_VALUE,
+                                                                                                  "reverse order")).create());
+  }
+
+  @Test
+  void should_use_given_comparator_representation_in_error_message_when_it_has_no_description() {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(new AtomicLong(-6L)).usingComparator(ABS_VALUE_COMPARATOR)
+                                                                                   .hasValueGreaterThan(6L));
+    // THEN
+    then(assertionError).hasMessage(shouldBeGreater(-6L, 6L,
+                                                    new ComparatorBasedComparisonStrategy(ABS_VALUE_COMPARATOR)).create());
+  }
+
+  @Test
+  void should_use_given_atomic_long_comparator_for_has_value() {
+    assertThat(new AtomicLong(-8L)).usingComparator(BY_ABS_VALUE).hasValue(8L);
+  }
+
+  @Test
+  void should_use_given_atomic_long_comparator_for_does_not_have_value() {
+    // GIVEN
+    AtomicLong actual = new AtomicLong(-8L);
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).usingComparator(BY_ABS_VALUE).doesNotHaveValue(8L));
+    // THEN
+    then(assertionError).hasMessage(shouldNotContainValue(actual, 8L).create());
   }
 
 }

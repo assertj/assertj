@@ -23,6 +23,8 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.internal.Comparables;
@@ -37,6 +39,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   Comparables comparables = new Comparables();
 
+  private ComparisonStrategy valueComparisonStrategy = StandardComparisonStrategy.instance();
   private Numbers<Long> numbers = new Numbers<>(NumberType.LONG);
 
   /**
@@ -369,7 +372,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
     return executeAssertion(() -> {
       isNotNull();
       long actualValue = actual.get();
-      if (!objects.getComparisonStrategy().areEqual(actualValue, expectedValue)) {
+      if (!valueComparisonStrategy.areEqual(actualValue, expectedValue)) {
         throwAssertionError(shouldHaveValue(actual, expectedValue));
       }
     });
@@ -396,7 +399,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
     return executeAssertion(() -> {
       isNotNull();
       long actualValue = actual.get();
-      if (objects.getComparisonStrategy().areEqual(actualValue, expectedValue)) {
+      if (valueComparisonStrategy.areEqual(actualValue, expectedValue)) {
         throwAssertionError(shouldNotContainValue(actual, expectedValue));
       }
     });
@@ -411,14 +414,17 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   @Override
   @CheckReturnValue
   public AtomicLongAssert usingComparator(Comparator<? super AtomicLong> customComparator, String customComparatorDescription) {
-    numbers = new Numbers<>(NumberType.LONG, new ComparatorBasedComparisonStrategy(customComparator,
-                                                                                   customComparatorDescription));
+    valueComparisonStrategy = new ComparatorBasedComparisonStrategy(new ValueHolderComparator<Long, AtomicLong>(customComparator,
+                                                                                                                AtomicLong::new),
+                                                                    customComparatorDescription);
+    numbers = new Numbers<>(NumberType.LONG, valueComparisonStrategy);
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public AtomicLongAssert usingDefaultComparator() {
+    valueComparisonStrategy = StandardComparisonStrategy.instance();
     numbers = new Numbers<>(NumberType.LONG);
     return super.usingDefaultComparator();
   }
