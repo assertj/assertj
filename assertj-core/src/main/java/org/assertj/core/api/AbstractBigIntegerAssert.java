@@ -22,7 +22,8 @@ import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
-import org.assertj.core.internal.BigIntegers;
+import org.assertj.core.internal.NumberType;
+import org.assertj.core.internal.Numbers;
 
 /**
  * Base class for all implementations of assertions for {@link BigInteger}s.
@@ -33,8 +34,7 @@ import org.assertj.core.internal.BigIntegers;
 public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF>> extends
     AbstractComparableAssert<SELF, BigInteger> implements NumberAssert<SELF, BigInteger> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  BigIntegers bigIntegers = BigIntegers.instance();
+  private Numbers<BigInteger> numbers = new Numbers<>(NumberType.BIG_INTEGER);
 
   /**
    * Creates a new {@link BigInteger} assertion.
@@ -61,7 +61,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isZero() {
-    return executeAssertion(() -> bigIntegers.assertIsZero(info, actual));
+    return executeAssertion(() -> numbers.assertIsZero(info, actual));
   }
 
   /**
@@ -79,7 +79,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isNotZero() {
-    return executeAssertion(() -> bigIntegers.assertIsNotZero(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotZero(info, actual));
   }
 
   /**
@@ -97,7 +97,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isOne() {
-    return executeAssertion(() -> bigIntegers.assertIsOne(info, actual));
+    return executeAssertion(() -> numbers.assertIsOne(info, actual));
   }
 
   /**
@@ -115,7 +115,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isPositive() {
-    return executeAssertion(() -> bigIntegers.assertIsPositive(info, actual));
+    return executeAssertion(() -> numbers.assertIsPositive(info, actual));
   }
 
   /**
@@ -133,7 +133,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isNegative() {
-    return executeAssertion(() -> bigIntegers.assertIsNegative(info, actual));
+    return executeAssertion(() -> numbers.assertIsNegative(info, actual));
   }
 
   /**
@@ -151,7 +151,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isNotNegative() {
-    return executeAssertion(() -> bigIntegers.assertIsNotNegative(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotNegative(info, actual));
   }
 
   /**
@@ -169,7 +169,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isNotPositive() {
-    return executeAssertion(() -> bigIntegers.assertIsNotPositive(info, actual));
+    return executeAssertion(() -> numbers.assertIsNotPositive(info, actual));
   }
 
   /**
@@ -212,7 +212,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isCloseTo(BigInteger expected, Offset<BigInteger> offset) {
-    return executeAssertion(() -> bigIntegers.assertIsCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> numbers.assertIsCloseTo(info, actual, expected, offset));
   }
 
   /**
@@ -257,7 +257,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isNotCloseTo(BigInteger expected, Offset<BigInteger> offset) {
-    return executeAssertion(() -> bigIntegers.assertIsNotCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> numbers.assertIsNotCloseTo(info, actual, expected, offset));
   }
 
   /**
@@ -286,7 +286,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isCloseTo(BigInteger expected, Percentage percentage) {
-    return executeAssertion(() -> bigIntegers.assertIsCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> numbers.assertIsCloseToPercentage(info, actual, expected, percentage));
   }
 
   /**
@@ -317,7 +317,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isNotCloseTo(BigInteger expected, Percentage percentage) {
-    return executeAssertion(() -> bigIntegers.assertIsNotCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> numbers.assertIsNotCloseToPercentage(info, actual, expected, percentage));
   }
 
   /**
@@ -337,7 +337,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isBetween(BigInteger start, BigInteger end) {
-    return executeAssertion(() -> bigIntegers.assertIsBetween(info, actual, start, end));
+    return executeAssertion(() -> numbers.assertIsBetween(info, actual, start, end));
   }
 
   /**
@@ -357,7 +357,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isStrictlyBetween(BigInteger start, BigInteger end) {
-    return executeAssertion(() -> bigIntegers.assertIsStrictlyBetween(info, actual, start, end));
+    return executeAssertion(() -> numbers.assertIsStrictlyBetween(info, actual, start, end));
   }
 
   /**
@@ -445,14 +445,15 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super BigInteger> customComparator, String customComparatorDescription) {
-    this.bigIntegers = new BigIntegers(new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription));
+    this.numbers = new Numbers<>(NumberType.BIG_INTEGER, new ComparatorBasedComparisonStrategy(customComparator,
+                                                                                               customComparatorDescription));
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    this.bigIntegers = BigIntegers.instance();
+    this.numbers = new Numbers<>(NumberType.BIG_INTEGER);
     return super.usingDefaultComparator();
   }
 
