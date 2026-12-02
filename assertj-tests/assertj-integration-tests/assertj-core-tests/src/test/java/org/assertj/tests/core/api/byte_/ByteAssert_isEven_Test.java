@@ -18,9 +18,11 @@ package org.assertj.tests.core.api.byte_;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeEven.shouldBeEven;
+import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.tests.core.testkit.AbsValueComparator;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -57,6 +59,16 @@ class ByteAssert_isEven_Test {
     var assertionError = expectAssertionError(() -> assertThat(actual).usingComparator(ABS_VALUE_COMPARATOR).isEven());
     // THEN
     then(assertionError).hasMessage(shouldBeEven(actual).create());
+  }
+
+  @Test
+  void should_fail_if_actual_is_null() {
+    // GIVEN
+    Byte actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isEven());
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
 }

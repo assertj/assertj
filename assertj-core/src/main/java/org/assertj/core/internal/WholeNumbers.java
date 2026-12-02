@@ -59,6 +59,7 @@ public interface WholeNumbers<NUMBER extends Number & Comparable<NUMBER>> {
    * @throws AssertionError if the actual value is {@code null}.
    */
   default void assertIsOdd(AssertionInfo info, NUMBER actual) {
+    Objects.instance().assertNotNull(info, actual);
     if (!isOdd(actual)) throw AssertionErrorCreator.instance().assertionError(info, shouldBeOdd(actual));
   }
 
@@ -70,6 +71,7 @@ public interface WholeNumbers<NUMBER extends Number & Comparable<NUMBER>> {
    * @throws AssertionError if the actual value is {@code null}.
    */
   default void assertIsEven(AssertionInfo info, NUMBER actual) {
+    Objects.instance().assertNotNull(info, actual);
     if (!isEven(actual)) throw AssertionErrorCreator.instance().assertionError(info, shouldBeEven(actual));
   }
 }

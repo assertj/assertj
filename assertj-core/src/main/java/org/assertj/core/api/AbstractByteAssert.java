@@ -201,6 +201,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   public SELF isEven() {
     return executeAssertion(() -> {
+      isNotNull();
       if (!NumberType.BYTE.isEven(actual)) throwAssertionError(shouldBeEven(actual));
     });
   }
@@ -224,6 +225,7 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   public SELF isOdd() {
     return executeAssertion(() -> {
+      isNotNull();
       if (NumberType.BYTE.isEven(actual)) throwAssertionError(shouldBeOdd(actual));
     });
   }
