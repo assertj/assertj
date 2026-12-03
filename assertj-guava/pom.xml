@@ -142,7 +142,7 @@
         <!-- provides parsedVersion.* for the versioned AssertJ Core Javadoc URLs below -->
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>build-helper-maven-plugin</artifactId>
-        <version>3.6.1</version>
+        <version>3.9.0</version>
         <executions>
           <execution>
             <id>parse-version</id>
