@@ -1,4 +1,5 @@
 = Release Notes
+:noindex:
 
 NOTE: AssertJ Core would not exist without its contributors, you can find them all {assertj-core-github}/graphs/contributors[directly on GitHub].
 
