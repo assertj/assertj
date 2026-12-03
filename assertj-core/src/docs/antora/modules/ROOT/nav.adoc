@@ -16,6 +16,6 @@
 * xref:extension.adoc[]
 * xref:migration.adoc[]
 * xref:samples.adoc[]
-* xref:release-notes.adoc[]
+* {assertj-core-github}/releases[Release Notes]
 * xref:dependency-metadata.adoc[]
 * {assertj-core-javadoc}/index.html[Javadoc]
