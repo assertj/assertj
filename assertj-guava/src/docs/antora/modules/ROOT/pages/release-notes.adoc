@@ -1,4 +1,5 @@
 = Release Notes
+:noindex:
 
 NOTE: AssertJ Guava main documentation is still in https://joel-costigliola.github.io/assertj/assertj-guava.html until it is moved to this website.
 
