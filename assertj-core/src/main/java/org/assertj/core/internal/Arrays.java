@@ -283,6 +283,15 @@ public class Arrays {
     assertIsArray(info, actual);
     assertIsArray(info, values);
 
+    // fast path: O(n) when passing, the diff below is quadratic
+    int length = sizeOf(actual);
+    if (length == sizeOf(values)) {
+      int i = 0;
+      while (i < length && areEqual(Array.get(actual, i), Array.get(values, i)))
+        i++;
+      if (i == length) return;
+    }
+
     List<Object> actualAsList = asList(actual);
     IterableDiff<?> diff = diff(actualAsList, asList(values), comparisonStrategy);
     if (!diff.differencesFound()) {

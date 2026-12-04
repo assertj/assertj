@@ -29,6 +29,9 @@ import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.core.util.Lists.newArrayList;
 import static org.mockito.Mockito.verify;
 
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
+
 import org.assertj.core.api.AssertionInfo;
 import org.assertj.core.internal.Iterables;
 import org.assertj.core.internal.ObjectArraysBaseTest;
@@ -41,6 +44,21 @@ import org.junit.jupiter.api.Test;
  * @author Joel Costigliola
  */
 class ObjectArrays_assertContainsExactly_Test extends ObjectArraysBaseTest {
+
+  @Test
+  void should_pass_in_linear_time_if_actual_contains_exactly_given_values() {
+    // GIVEN
+    AtomicInteger comparisons = new AtomicInteger();
+    int size = 1_000;
+    Integer[] actual = IntStream.range(0, size).boxed().toArray(Integer[]::new);
+    // WHEN
+    assertThat(actual).usingElementComparator((a, b) -> {
+      comparisons.incrementAndGet();
+      return a.compareTo(b);
+    }).containsExactly(actual.clone());
+    // THEN
+    assertThat(comparisons).hasValue(size);
+  }
 
   @Test
   void should_pass_if_actual_contains_exactly_given_values() {

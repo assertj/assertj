@@ -18,6 +18,7 @@ package org.assertj.core.internal.iterables;
 import static java.util.Collections.emptyList;
 import static java.util.Comparator.reverseOrder;
 import static java.util.stream.Collectors.toList;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.configuration.Configuration.MAX_INDICES_FOR_PRINTING;
@@ -34,6 +35,7 @@ import static org.assertj.core.util.Lists.list;
 import static org.mockito.Mockito.verify;
 
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 
 import org.assertj.core.api.AssertionInfo;
@@ -48,6 +50,21 @@ import org.junit.jupiter.api.Test;
  * @author Joel Costigliola
  */
 class Iterables_assertContainsExactly_Test extends IterablesBaseTest {
+
+  @Test
+  void should_pass_in_linear_time_if_actual_contains_exactly_given_values() {
+    // GIVEN
+    AtomicInteger comparisons = new AtomicInteger();
+    int size = 1_000;
+    List<Integer> actual = IntStream.range(0, size).boxed().collect(toList());
+    // WHEN
+    assertThat(actual).usingElementComparator((a, b) -> {
+      comparisons.incrementAndGet();
+      return a.compareTo(b);
+    }).containsExactly(actual.toArray(new Integer[0]));
+    // THEN
+    then(comparisons).hasValue(size);
+  }
 
   @Test
   void should_pass_if_actual_contains_exactly_given_values() {
