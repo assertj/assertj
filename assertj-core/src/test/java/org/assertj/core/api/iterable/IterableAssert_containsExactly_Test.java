@@ -15,11 +15,19 @@
  */
 package org.assertj.core.api.iterable;
 
+import static java.util.stream.Collectors.toList;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.mockito.Mockito.verify;
+
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
 
 import org.assertj.core.api.AbstractIterableAssert;
 import org.assertj.core.api.ConcreteIterableAssert;
 import org.assertj.core.api.IterableAssertBaseTest;
+import org.junit.jupiter.api.Test;
 
 /**
  * Tests for <code>{@link AbstractIterableAssert#containsExactly(Object...)}</code>.
@@ -38,4 +46,20 @@ class IterableAssert_containsExactly_Test extends IterableAssertBaseTest {
     Object[] values = { "Yoda", "Luke" };
     verify(iterables).assertContainsExactly(getInfo(assertions), getActual(assertions), values);
   }
+
+  @Test
+  void should_pass_in_linear_time_if_actual_contains_exactly_given_values() {
+    // GIVEN
+    AtomicInteger comparisons = new AtomicInteger();
+    int size = 1_000;
+    List<Integer> actual = IntStream.range(0, size).boxed().collect(toList());
+    // WHEN
+    assertThat(actual).usingElementComparator((a, b) -> {
+      comparisons.incrementAndGet();
+      return a.compareTo(b);
+    }).containsExactly(actual.toArray(new Integer[0]));
+    // THEN
+    then(comparisons).hasValue(size);
+  }
+
 }

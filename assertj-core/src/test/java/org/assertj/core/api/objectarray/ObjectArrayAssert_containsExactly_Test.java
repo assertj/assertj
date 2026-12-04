@@ -15,10 +15,16 @@
  */
 package org.assertj.core.api.objectarray;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.mockito.Mockito.verify;
+
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
 
 import org.assertj.core.api.ObjectArrayAssert;
 import org.assertj.core.api.ObjectArrayAssertBaseTest;
+import org.junit.jupiter.api.Test;
 
 /**
  * Tests for <code>{@link ObjectArrayAssert#containsExactly(Object...)}</code>.
@@ -36,4 +42,20 @@ class ObjectArrayAssert_containsExactly_Test extends ObjectArrayAssertBaseTest {
   protected void verify_internal_effects() {
     verify(arrays).assertContainsExactly(getInfo(assertions), getActual(assertions), new String[] { "Yoda", "Luke" });
   }
+
+  @Test
+  void should_pass_in_linear_time_if_actual_contains_exactly_given_values() {
+    // GIVEN
+    AtomicInteger comparisons = new AtomicInteger();
+    int size = 1_000;
+    Integer[] actual = IntStream.range(0, size).boxed().toArray(Integer[]::new);
+    // WHEN
+    assertThat(actual).usingElementComparator((a, b) -> {
+      comparisons.incrementAndGet();
+      return a.compareTo(b);
+    }).containsExactly(actual.clone());
+    // THEN
+    then(comparisons).hasValue(size);
+  }
+
 }

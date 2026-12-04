@@ -283,6 +283,9 @@ public class Arrays {
     assertIsArray(info, actual);
     assertIsArray(info, values);
 
+    // fast path: O(n) when passing, the diff below is quadratic
+    if (haveSameElementsInSameOrder(actual, values)) return;
+
     List<Object> actualAsList = asList(actual);
     IterableDiff<?> diff = diff(actualAsList, asList(values), comparisonStrategy);
     if (!diff.differencesFound()) {
@@ -299,6 +302,17 @@ public class Arrays {
     }
     throw failures.failure(info, shouldContainExactly(actual, asList(values), diff.missing, diff.unexpected, comparisonStrategy),
                            asList(actual), asList(values));
+  }
+
+  private boolean haveSameElementsInSameOrder(Object actual, Object values) {
+    int length = sizeOf(actual);
+    if (length == sizeOf(values)) {
+      int i = 0;
+      while (i < length && areEqual(Array.get(actual, i), Array.get(values, i)))
+        i++;
+      if (i == length) return true;
+    }
+    return false;
   }
 
   void assertContainsExactlyInAnyOrder(AssertionInfo info, Failures failures, Object actual, Object values) {
