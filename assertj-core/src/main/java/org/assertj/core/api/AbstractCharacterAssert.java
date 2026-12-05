@@ -39,7 +39,7 @@ import org.assertj.core.internal.Comparables;
  * @author Mikhail Mazursky
  */
 public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAssert<SELF>> extends
-    AbstractComparableAssert<SELF, Character> {
+    AbstractComparableAssert<SELF, Character, Character> {
 
   private Comparables comparables = new Comparables();
 
