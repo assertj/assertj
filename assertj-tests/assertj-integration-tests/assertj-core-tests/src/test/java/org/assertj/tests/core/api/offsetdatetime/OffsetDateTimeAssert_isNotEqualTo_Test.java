@@ -137,6 +137,19 @@ class OffsetDateTimeAssert_isNotEqualTo_Test {
   }
 
   @Test
+  void should_rethrow_a_ClassCastException_thrown_by_the_custom_comparator_for_a_OffsetDateTime() {
+    // GIVEN
+    Comparator<OffsetDateTime> buggyComparator = (dateTime1, dateTime2) -> {
+      throw new ClassCastException("comparator bug");
+    };
+    // WHEN
+    Throwable thrown = catchThrowable(() -> assertThat(REFERENCE).usingComparator(buggyComparator).isNotEqualTo(AFTER));
+    // THEN
+    then(thrown).isInstanceOf(ClassCastException.class)
+                .hasMessage("comparator bug");
+  }
+
+  @Test
   void should_throw_a_DateTimeParseException_if_string_parameter_cannot_be_parsed() {
     // WHEN
     Throwable thrown = catchThrowable(() -> assertThat(REFERENCE).isNotEqualTo("not an OffsetDateTime"));

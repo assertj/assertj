@@ -142,10 +142,35 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
     return super.usingDefaultComparator();
   }
 
-  /// Returns whether a custom comparator was set with [#usingComparator(java.util.Comparator)].
+  /// Returns whether temporal values are compared with a comparator rather than with their natural order.
   ///
-  /// @return whether a custom comparator is used to compare temporal values
+  /// For assertions whose default comparison is the natural order (e.g. [java.time.LocalDate] or [java.time.Instant]),
+  /// this tells whether a custom comparator was set with [#usingComparator(Comparator)].
+  /// It is always `true` for [java.time.LocalDateTime], [java.time.ZonedDateTime] and [java.time.OffsetDateTime]
+  /// assertions, as their default comparison already uses a time-line order comparator.
+  ///
+  /// @return whether a comparator is used to compare temporal values
   boolean hasCustomComparator() {
     return comparisonStrategy instanceof ComparatorBasedComparisonStrategy;
+  }
+
+  /// Returns whether the actual value is equal to the given one according to the comparison strategy in use.
+  ///
+  /// The given value is passed to the comparator whatever its type, as a comparator written for a broader type (e.g.
+  /// [java.time.chrono.ChronoLocalDateTime#timeLineOrder()]) can compare values of other types or chronologies.
+  /// A comparator throwing [ClassCastException] for a value of another type than the actual one can't compare it, the
+  /// given value is then considered not equal. A [ClassCastException] thrown for a value of the actual type comes from
+  /// the comparator itself and is rethrown so that it is not mistaken for a difference.
+  ///
+  /// @param other the value to compare the actual value to, not `null`
+  /// @return whether the actual value is equal to the given one according to the comparison strategy in use
+  /// @throws ClassCastException if the comparator throws it while comparing values of the actual type
+  boolean isEqualAccordingToComparisonStrategy(Object other) {
+    try {
+      return comparisonStrategy.areEqual(actual, other);
+    } catch (ClassCastException e) {
+      if (actual.getClass().isInstance(other)) throw e;
+      return false;
+    }
   }
 }

@@ -80,6 +80,28 @@ class ZonedDateTimeAssert_isNotEqualTo_Test {
   }
 
   @Test
+  void should_pass_if_other_in_another_chronology_cannot_be_compared_by_custom_comparator() {
+    // GIVEN
+    Object other = JapaneseChronology.INSTANCE.zonedDateTime(REFERENCE);
+    // WHEN/THEN
+    then(REFERENCE).usingComparator(BY_DAY).isNotEqualTo(other);
+  }
+
+  @Test
+  void should_fail_if_other_in_another_chronology_is_equal_according_to_custom_comparator_comparing_any_chronology() {
+    // GIVEN
+    Object other = JapaneseChronology.INSTANCE.zonedDateTime(REFERENCE);
+    Comparator<ChronoZonedDateTime<?>> timeLineOrder = ChronoZonedDateTime.timeLineOrder();
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(REFERENCE).usingComparator(timeLineOrder, "time-line order")
+                                                                         .isNotEqualTo(other));
+    // THEN
+    then(assertionError).hasMessage(shouldNotBeEqual(REFERENCE, other,
+                                                     new ComparatorBasedComparisonStrategy(timeLineOrder,
+                                                                                           "time-line order")).create());
+  }
+
+  @Test
   void should_fail_if_actual_is_equal_to_other() {
     // GIVEN
     ZonedDateTime other = ZonedDateTime.parse(REFERENCE.toString());
@@ -147,6 +169,19 @@ class ZonedDateTimeAssert_isNotEqualTo_Test {
     var exception = catchIllegalArgumentException(() -> assertThat(REFERENCE).isNotEqualTo(other));
     // THEN
     then(exception).hasMessage("The String representing the ZonedDateTime to compare actual with should not be null");
+  }
+
+  @Test
+  void should_rethrow_a_ClassCastException_thrown_by_the_custom_comparator_for_a_ZonedDateTime() {
+    // GIVEN
+    Comparator<ZonedDateTime> buggyComparator = (dateTime1, dateTime2) -> {
+      throw new ClassCastException("comparator bug");
+    };
+    // WHEN
+    Throwable thrown = catchThrowable(() -> assertThat(REFERENCE).usingComparator(buggyComparator).isNotEqualTo(AFTER));
+    // THEN
+    then(thrown).isInstanceOf(ClassCastException.class)
+                .hasMessage("comparator bug");
   }
 
   @Test

@@ -22,14 +22,13 @@ import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldBeEqualIgnoringTimezone.shouldBeEqualIgnoringTimezone;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
-import static org.assertj.core.internal.ComparableAssertions.assertEqual;
+import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
 import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
 import static org.assertj.core.internal.ComparableAssertions.assertIsBeforeOrEqualTo;
 import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
 import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
-import static org.assertj.core.internal.ComparableAssertions.assertNotEqual;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.OffsetDateTime;
@@ -385,10 +384,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return executeAssertion(() -> {
       if (actual == null || other == null) {
         super.isEqualTo(other);
-      } else if (other instanceof OffsetDateTime) {
-        assertEqual(info, comparisonStrategy, actual, other);
-      } else {
-        // the comparator can't compare a value of another type, which can't be equal to actual
+      } else if (!isEqualAccordingToComparisonStrategy(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, other, comparisonStrategy,
                                                                                   info.representation()));
       }
@@ -514,10 +510,9 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return executeAssertion(() -> {
       if (actual == null || other == null) {
         super.isNotEqualTo(other);
-      } else if (other instanceof OffsetDateTime) {
-        assertNotEqual(info, comparisonStrategy, actual, other);
+      } else if (isEqualAccordingToComparisonStrategy(other)) {
+        throw AssertionErrorCreator.instance().assertionError(info, shouldNotBeEqual(actual, other, comparisonStrategy));
       }
-      // otherwise other has another type, the comparator can't compare it and it can't be equal to actual
     });
   }
 

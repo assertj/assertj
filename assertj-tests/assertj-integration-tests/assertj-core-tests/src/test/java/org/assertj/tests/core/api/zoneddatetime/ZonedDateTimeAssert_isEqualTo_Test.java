@@ -90,6 +90,14 @@ class ZonedDateTimeAssert_isEqualTo_Test {
   }
 
   @Test
+  void should_pass_if_other_in_another_chronology_is_equal_according_to_custom_comparator_comparing_any_chronology() {
+    // GIVEN
+    Object other = JapaneseChronology.INSTANCE.zonedDateTime(REFERENCE);
+    // WHEN/THEN
+    then(REFERENCE).usingComparator(ChronoZonedDateTime.timeLineOrder()).isEqualTo(other);
+  }
+
+  @Test
   void should_pass_if_actual_is_at_the_same_instant_as_other_in_another_time_zone() {
     // GIVEN
     ZonedDateTime actual = REFERENCE.withZoneSameInstant(ZoneId.of("Asia/Tokyo"));
@@ -166,6 +174,17 @@ class ZonedDateTimeAssert_isEqualTo_Test {
     var assertionError = expectAssertionError(() -> assertThat(REFERENCE).isEqualTo(other));
     // THEN
     then(assertionError).hasMessage(shouldBeEqualMessage(someInfo(), REFERENCE, other, DEFAULT_COMPARISON_STRATEGY));
+  }
+
+  @Test
+  void should_fail_if_other_in_another_chronology_cannot_be_compared_by_custom_comparator() {
+    // GIVEN
+    Object other = JapaneseChronology.INSTANCE.zonedDateTime(REFERENCE);
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(REFERENCE).usingComparator(BY_DAY, BY_DAY_DESCRIPTION)
+                                                                         .isEqualTo(other));
+    // THEN
+    then(assertionError).hasMessage(shouldBeEqualMessage(someInfo(), REFERENCE, other, BY_DAY_STRATEGY));
   }
 
   @Test

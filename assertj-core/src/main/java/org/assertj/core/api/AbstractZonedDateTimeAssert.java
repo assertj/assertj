@@ -18,14 +18,13 @@ package org.assertj.core.api;
 import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
-import static org.assertj.core.internal.ComparableAssertions.assertEqual;
+import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
 import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
 import static org.assertj.core.internal.ComparableAssertions.assertIsBeforeOrEqualTo;
 import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
 import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
-import static org.assertj.core.internal.ComparableAssertions.assertNotEqual;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.ZonedDateTime;
@@ -363,10 +362,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return executeAssertion(() -> {
       if (actual == null || expected == null) {
         super.isEqualTo(expected);
-      } else if (expected instanceof ChronoZonedDateTime<?>) {
-        assertEqual(info, comparisonStrategy, actual, expected);
-      } else {
-        // the comparator can't compare a value of another type, which can't be equal to actual
+      } else if (!isEqualAccordingToComparisonStrategy(expected)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, expected, comparisonStrategy,
                                                                                   info.representation()));
       }
@@ -436,10 +432,9 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return executeAssertion(() -> {
       if (actual == null || expected == null) {
         super.isNotEqualTo(expected);
-      } else if (expected instanceof ChronoZonedDateTime<?>) {
-        assertNotEqual(info, comparisonStrategy, actual, expected);
+      } else if (isEqualAccordingToComparisonStrategy(expected)) {
+        throw AssertionErrorCreator.instance().assertionError(info, shouldNotBeEqual(actual, expected, comparisonStrategy));
       }
-      // otherwise expected has another type, the comparator can't compare it and it can't be equal to actual
     });
   }
 
