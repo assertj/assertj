@@ -30,6 +30,7 @@ import static org.assertj.tests.core.testkit.SinglyIterableFactory.createSinglyI
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
@@ -194,6 +195,21 @@ class IterableAssert_containsExactly_Test {
     int maxIndex = MAX_INDICES_FOR_PRINTING - 1;
     then(assertionError).hasMessageContaining("element at index " + maxIndex + ":")
                         .hasMessageNotContaining("element at index " + (maxIndex + 1) + ":");
+  }
+
+  @Test
+  void should_pass_in_linear_time_if_actual_contains_exactly_given_values() {
+    // GIVEN
+    AtomicInteger comparisons = new AtomicInteger();
+    int size = 1_000;
+    List<Integer> actual = IntStream.range(0, size).boxed().toList();
+    // WHEN
+    assertThat(actual).usingElementComparator((a, b) -> {
+      comparisons.incrementAndGet();
+      return a.compareTo(b);
+    }).containsExactly(actual.toArray(new Integer[0]));
+    // THEN
+    then(comparisons).hasValue(size);
   }
 
 }

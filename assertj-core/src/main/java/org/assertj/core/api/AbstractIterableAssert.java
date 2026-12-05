@@ -4323,8 +4323,18 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     isNotNull();
     // use actualAsList instead of actual in case actual is a singly-passable iterable
     List<Object> actualAsList = newArrayList(actual);
+    // fast path: O(n) when passing, the diff below is quadratic
+    if (haveSameElementsInSameOrder(values, actualAsList)) return;
     assertEquivalency(values, actualAsList);
     assertElementOrder(values, actualAsList);
+  }
+
+  private boolean haveSameElementsInSameOrder(Object[] values, List<Object> actualAsList) {
+    if (actualAsList.size() != values.length) return false;
+    for (int i = 0; i < values.length; i++) {
+      if (!areEqual(actualAsList.get(i), values[i])) return false;
+    }
+    return true;
   }
 
   private void assertEquivalency(Object[] values, List<Object> actualAsList) {
