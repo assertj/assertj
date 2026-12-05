@@ -15,13 +15,26 @@
  */
 package org.assertj.core.api;
 
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
+import static org.assertj.core.internal.NumberAssertions.assertIsCloseTo;
+import static org.assertj.core.internal.NumberAssertions.assertIsCloseToPercentage;
+import static org.assertj.core.internal.NumberAssertions.assertIsNegative;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotCloseTo;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotCloseToPercentage;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotNegative;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotPositive;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotZero;
+import static org.assertj.core.internal.NumberAssertions.assertIsOne;
+import static org.assertj.core.internal.NumberAssertions.assertIsPositive;
+import static org.assertj.core.internal.NumberAssertions.assertIsZero;
+
 import java.math.BigInteger;
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
-import org.assertj.core.internal.NumberAssertions;
 import org.assertj.core.internal.NumberType;
 
 /**
@@ -58,7 +71,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isZero() {
-    return executeAssertion(() -> NumberAssertions.assertIsZero(info, NumberType.BIG_INTEGER, actual));
+    return executeAssertion(() -> assertIsZero(info, NumberType.BIG_INTEGER, actual));
   }
 
   /**
@@ -76,7 +89,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isNotZero() {
-    return executeAssertion(() -> NumberAssertions.assertIsNotZero(info, NumberType.BIG_INTEGER, actual));
+    return executeAssertion(() -> assertIsNotZero(info, NumberType.BIG_INTEGER, actual));
   }
 
   /**
@@ -94,7 +107,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isOne() {
-    return executeAssertion(() -> NumberAssertions.assertIsOne(info, NumberType.BIG_INTEGER, actual));
+    return executeAssertion(() -> assertIsOne(info, NumberType.BIG_INTEGER, actual));
   }
 
   /**
@@ -112,7 +125,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isPositive() {
-    return executeAssertion(() -> NumberAssertions.assertIsPositive(info, comparisonStrategy, NumberType.BIG_INTEGER, actual));
+    return executeAssertion(() -> assertIsPositive(info, comparisonStrategy, NumberType.BIG_INTEGER, actual));
   }
 
   /**
@@ -130,7 +143,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isNegative() {
-    return executeAssertion(() -> NumberAssertions.assertIsNegative(info, comparisonStrategy, NumberType.BIG_INTEGER, actual));
+    return executeAssertion(() -> assertIsNegative(info, comparisonStrategy, NumberType.BIG_INTEGER, actual));
   }
 
   /**
@@ -148,7 +161,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isNotNegative() {
-    return executeAssertion(() -> NumberAssertions.assertIsNotNegative(info, comparisonStrategy, NumberType.BIG_INTEGER, actual));
+    return executeAssertion(() -> assertIsNotNegative(info, comparisonStrategy, NumberType.BIG_INTEGER, actual));
   }
 
   /**
@@ -166,7 +179,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isNotPositive() {
-    return executeAssertion(() -> NumberAssertions.assertIsNotPositive(info, comparisonStrategy, NumberType.BIG_INTEGER, actual));
+    return executeAssertion(() -> assertIsNotPositive(info, comparisonStrategy, NumberType.BIG_INTEGER, actual));
   }
 
   /**
@@ -209,7 +222,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isCloseTo(BigInteger expected, Offset<BigInteger> offset) {
-    return executeAssertion(() -> NumberAssertions.assertIsCloseTo(info, NumberType.BIG_INTEGER, actual, expected, offset));
+    return executeAssertion(() -> assertIsCloseTo(info, NumberType.BIG_INTEGER, actual, expected, offset));
   }
 
   /**
@@ -254,7 +267,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isNotCloseTo(BigInteger expected, Offset<BigInteger> offset) {
-    return executeAssertion(() -> NumberAssertions.assertIsNotCloseTo(info, NumberType.BIG_INTEGER, actual, expected, offset));
+    return executeAssertion(() -> assertIsNotCloseTo(info, NumberType.BIG_INTEGER, actual, expected, offset));
   }
 
   /**
@@ -283,8 +296,8 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isCloseTo(BigInteger expected, Percentage percentage) {
-    return executeAssertion(() -> NumberAssertions.assertIsCloseToPercentage(info, NumberType.BIG_INTEGER, actual, expected,
-                                                                             percentage));
+    return executeAssertion(() -> assertIsCloseToPercentage(info, NumberType.BIG_INTEGER, actual, expected,
+                                                            percentage));
   }
 
   /**
@@ -315,8 +328,8 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isNotCloseTo(BigInteger expected, Percentage percentage) {
-    return executeAssertion(() -> NumberAssertions.assertIsNotCloseToPercentage(info, NumberType.BIG_INTEGER, actual, expected,
-                                                                                percentage));
+    return executeAssertion(() -> assertIsNotCloseToPercentage(info, NumberType.BIG_INTEGER, actual, expected,
+                                                               percentage));
   }
 
   /**
@@ -336,7 +349,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isBetween(BigInteger start, BigInteger end) {
-    return executeAssertion(() -> NumberAssertions.assertIsBetween(info, comparisonStrategy, actual, start, end));
+    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, start, end));
   }
 
   /**
@@ -356,7 +369,7 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
    */
   @Override
   public SELF isStrictlyBetween(BigInteger start, BigInteger end) {
-    return executeAssertion(() -> NumberAssertions.assertIsStrictlyBetween(info, comparisonStrategy, actual, start, end));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, start, end));
   }
 
   /**

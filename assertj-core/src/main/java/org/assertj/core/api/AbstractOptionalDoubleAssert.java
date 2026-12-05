@@ -21,13 +21,14 @@ import static org.assertj.core.error.OptionalDoubleShouldHaveValueCloseToPercent
 import static org.assertj.core.error.OptionalShouldBeEmpty.shouldBeEmpty;
 import static org.assertj.core.error.OptionalShouldBePresent.shouldBePresent;
 import static org.assertj.core.error.OptionalShouldContain.shouldContain;
+import static org.assertj.core.internal.NumberAssertions.assertIsCloseTo;
+import static org.assertj.core.internal.NumberAssertions.assertIsCloseToPercentage;
 
 import java.util.OptionalDouble;
 
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.NumberAssertions;
 import org.assertj.core.internal.NumberType;
 
 /**
@@ -184,7 +185,7 @@ public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptional
       if (!actual.isPresent()) throwAssertionError(shouldHaveValueCloseToOffset(expectedValue));
       // Reuses numbers functionality, catches potential assertion error and throw correct one
       try {
-        NumberAssertions.assertIsCloseTo(info, NumberType.DOUBLE, actual.getAsDouble(), expectedValue, offset);
+        assertIsCloseTo(info, NumberType.DOUBLE, actual.getAsDouble(), expectedValue, offset);
       } catch (AssertionError assertionError) {
         throwAssertionError(shouldHaveValueCloseToOffset(actual, expectedValue, offset,
                                                          abs(expectedValue - actual.getAsDouble())));
@@ -220,7 +221,7 @@ public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptional
       isNotNull();
       if (!actual.isPresent()) throwAssertionError(shouldHaveValueCloseToPercentage(expectedValue));
       try {
-        NumberAssertions.assertIsCloseToPercentage(info, NumberType.DOUBLE, actual.getAsDouble(), expectedValue, percentage);
+        assertIsCloseToPercentage(info, NumberType.DOUBLE, actual.getAsDouble(), expectedValue, percentage);
       } catch (AssertionError assertionError) {
         throwAssertionError(shouldHaveValueCloseToPercentage(actual, expectedValue, percentage));
       }

@@ -17,6 +17,25 @@ package org.assertj.core.api;
 
 import static org.assertj.core.error.ShouldHaveValue.shouldHaveValue;
 import static org.assertj.core.error.ShouldNotContainValue.shouldNotContainValue;
+import static org.assertj.core.internal.ComparableAssertions.assertEqualByComparison;
+import static org.assertj.core.internal.ComparableAssertions.assertGreaterThan;
+import static org.assertj.core.internal.ComparableAssertions.assertGreaterThanOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertLessThan;
+import static org.assertj.core.internal.ComparableAssertions.assertLessThanOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertNotEqualByComparison;
+import static org.assertj.core.internal.NumberAssertions.assertIsCloseTo;
+import static org.assertj.core.internal.NumberAssertions.assertIsCloseToPercentage;
+import static org.assertj.core.internal.NumberAssertions.assertIsNegative;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotCloseTo;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotCloseToPercentage;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotNegative;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotPositive;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotZero;
+import static org.assertj.core.internal.NumberAssertions.assertIsOne;
+import static org.assertj.core.internal.NumberAssertions.assertIsPositive;
+import static org.assertj.core.internal.NumberAssertions.assertIsZero;
 
 import java.util.Comparator;
 import java.util.concurrent.atomic.LongAdder;
@@ -27,8 +46,6 @@ import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
-import org.assertj.core.internal.ComparableAssertions;
-import org.assertj.core.internal.NumberAssertions;
 import org.assertj.core.internal.NumberType;
 
 /**
@@ -134,106 +151,106 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
 
   @Override
   public SELF isZero() {
-    return executeAssertion(() -> NumberAssertions.assertIsZero(info, NumberType.LONG, actualValue()));
+    return executeAssertion(() -> assertIsZero(info, NumberType.LONG, actualValue()));
   }
 
   @Override
   public SELF isNotZero() {
-    return executeAssertion(() -> NumberAssertions.assertIsNotZero(info, NumberType.LONG, actualValue()));
+    return executeAssertion(() -> assertIsNotZero(info, NumberType.LONG, actualValue()));
   }
 
   @Override
   public SELF isOne() {
-    return executeAssertion(() -> NumberAssertions.assertIsOne(info, NumberType.LONG, actualValue()));
+    return executeAssertion(() -> assertIsOne(info, NumberType.LONG, actualValue()));
   }
 
   @Override
   public SELF isPositive() {
-    return executeAssertion(() -> NumberAssertions.assertIsPositive(info, valueComparisonStrategy, NumberType.LONG,
-                                                                    actualValue()));
+    return executeAssertion(() -> assertIsPositive(info, valueComparisonStrategy, NumberType.LONG,
+                                                   actualValue()));
   }
 
   @Override
   public SELF isNegative() {
-    return executeAssertion(() -> NumberAssertions.assertIsNegative(info, valueComparisonStrategy, NumberType.LONG,
-                                                                    actualValue()));
+    return executeAssertion(() -> assertIsNegative(info, valueComparisonStrategy, NumberType.LONG,
+                                                   actualValue()));
   }
 
   @Override
   public SELF isNotNegative() {
-    return executeAssertion(() -> NumberAssertions.assertIsNotNegative(info, valueComparisonStrategy, NumberType.LONG,
-                                                                       actualValue()));
+    return executeAssertion(() -> assertIsNotNegative(info, valueComparisonStrategy, NumberType.LONG,
+                                                      actualValue()));
   }
 
   @Override
   public SELF isNotPositive() {
-    return executeAssertion(() -> NumberAssertions.assertIsNotPositive(info, valueComparisonStrategy, NumberType.LONG,
-                                                                       actualValue()));
+    return executeAssertion(() -> assertIsNotPositive(info, valueComparisonStrategy, NumberType.LONG,
+                                                      actualValue()));
   }
 
   @Override
   public SELF isEqualByComparingTo(Long other) {
-    return executeAssertion(() -> ComparableAssertions.assertEqualByComparison(info, actualValue(), other));
+    return executeAssertion(() -> assertEqualByComparison(info, actualValue(), other));
   }
 
   @Override
   public SELF isNotEqualByComparingTo(Long other) {
-    return executeAssertion(() -> ComparableAssertions.assertNotEqualByComparison(info, actualValue(), other));
+    return executeAssertion(() -> assertNotEqualByComparison(info, actualValue(), other));
   }
 
   @Override
   public SELF isLessThan(Long other) {
-    return executeAssertion(() -> ComparableAssertions.assertLessThan(info, valueComparisonStrategy, actualValue(), other));
+    return executeAssertion(() -> assertLessThan(info, valueComparisonStrategy, actualValue(), other));
   }
 
   @Override
   public SELF isLessThanOrEqualTo(Long other) {
-    return executeAssertion(() -> ComparableAssertions.assertLessThanOrEqualTo(info, valueComparisonStrategy, actualValue(),
-                                                                               other));
+    return executeAssertion(() -> assertLessThanOrEqualTo(info, valueComparisonStrategy, actualValue(),
+                                                          other));
   }
 
   @Override
   public SELF isGreaterThan(Long other) {
-    return executeAssertion(() -> ComparableAssertions.assertGreaterThan(info, valueComparisonStrategy, actualValue(), other));
+    return executeAssertion(() -> assertGreaterThan(info, valueComparisonStrategy, actualValue(), other));
   }
 
   @Override
   public SELF isGreaterThanOrEqualTo(Long other) {
-    return executeAssertion(() -> ComparableAssertions.assertGreaterThanOrEqualTo(info, valueComparisonStrategy, actualValue(),
-                                                                                  other));
+    return executeAssertion(() -> assertGreaterThanOrEqualTo(info, valueComparisonStrategy, actualValue(),
+                                                             other));
   }
 
   @Override
   public SELF isBetween(Long start, Long end) {
-    return executeAssertion(() -> NumberAssertions.assertIsBetween(info, valueComparisonStrategy, actualValue(), start, end));
+    return executeAssertion(() -> assertIsBetween(info, valueComparisonStrategy, actualValue(), start, end));
   }
 
   @Override
   public SELF isStrictlyBetween(Long start, Long end) {
-    return executeAssertion(() -> NumberAssertions.assertIsStrictlyBetween(info, valueComparisonStrategy, actualValue(), start,
-                                                                           end));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, valueComparisonStrategy, actualValue(), start,
+                                                          end));
   }
 
   @Override
   public SELF isCloseTo(Long expected, Offset<Long> offset) {
-    return executeAssertion(() -> NumberAssertions.assertIsCloseTo(info, NumberType.LONG, actualValue(), expected, offset));
+    return executeAssertion(() -> assertIsCloseTo(info, NumberType.LONG, actualValue(), expected, offset));
   }
 
   @Override
   public SELF isNotCloseTo(Long expected, Offset<Long> offset) {
-    return executeAssertion(() -> NumberAssertions.assertIsNotCloseTo(info, NumberType.LONG, actualValue(), expected, offset));
+    return executeAssertion(() -> assertIsNotCloseTo(info, NumberType.LONG, actualValue(), expected, offset));
   }
 
   @Override
   public SELF isCloseTo(Long expected, Percentage percentage) {
-    return executeAssertion(() -> NumberAssertions.assertIsCloseToPercentage(info, NumberType.LONG, actualValue(), expected,
-                                                                             percentage));
+    return executeAssertion(() -> assertIsCloseToPercentage(info, NumberType.LONG, actualValue(), expected,
+                                                            percentage));
   }
 
   @Override
   public SELF isNotCloseTo(Long expected, Percentage percentage) {
-    return executeAssertion(() -> NumberAssertions.assertIsNotCloseToPercentage(info, NumberType.LONG, actualValue(), expected,
-                                                                                percentage));
+    return executeAssertion(() -> assertIsNotCloseToPercentage(info, NumberType.LONG, actualValue(), expected,
+                                                               percentage));
   }
 
   private long actualValue() {

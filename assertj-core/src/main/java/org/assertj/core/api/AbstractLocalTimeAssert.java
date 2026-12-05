@@ -21,6 +21,12 @@ import static org.assertj.core.error.ShouldBeBefore.shouldBeBefore;
 import static org.assertj.core.error.ShouldBeBeforeOrEqualTo.shouldBeBeforeOrEqualTo;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
 import static org.assertj.core.error.ShouldHaveSameHourAs.shouldHaveSameHourAs;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBeforeOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.LocalTime;
@@ -29,7 +35,6 @@ import java.util.Arrays;
 
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.Objects;
 
 /**
@@ -70,7 +75,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
       Objects.instance().assertNotNull(info, actual);
       assertLocalTimeParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsBefore(info, comparisonStrategy, actual, other);
+        assertIsBefore(info, comparisonStrategy, actual, other);
         return;
       }
       if (!actual.isBefore(other)) {
@@ -119,7 +124,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
       Objects.instance().assertNotNull(info, actual);
       assertLocalTimeParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
+        assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
         return;
       }
       if (actual.isAfter(other)) {
@@ -169,7 +174,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
       Objects.instance().assertNotNull(info, actual);
       assertLocalTimeParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
+        assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
         return;
       }
       if (actual.isBefore(other)) {
@@ -218,7 +223,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
       Objects.instance().assertNotNull(info, actual);
       assertLocalTimeParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsAfter(info, comparisonStrategy, actual, other);
+        assertIsAfter(info, comparisonStrategy, actual, other);
         return;
       }
       if (!actual.isAfter(other)) {
@@ -434,8 +439,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
    * @since 3.7.1
    */
   public SELF isBetween(LocalTime startInclusive, LocalTime endInclusive) {
-    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
-                                                                       endInclusive, true, true));
+    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
   /**
@@ -497,8 +501,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(LocalTime startExclusive, LocalTime endExclusive) {
-    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
-                                                                       endExclusive, false, false));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
   /**

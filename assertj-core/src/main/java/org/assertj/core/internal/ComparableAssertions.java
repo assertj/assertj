@@ -222,37 +222,40 @@ public final class ComparableAssertions {
     assertGreaterThanOrEqualTo(info, comparisonStrategy, actual, other, ShouldBeAfterOrEqualTo::shouldBeAfterOrEqualTo);
   }
 
-  /// Asserts that the actual value is between start and end according to the given comparison strategy, inclusive or
-  /// not.
+  /// Asserts that the actual value is in [start, end] range (start included, end included) according to the given
+  /// comparison strategy.
   ///
   /// @param <T> used to guarantee that two objects of the same type are being compared against each other.
   /// @param info contains information about the assertion.
   /// @param comparisonStrategy the comparison strategy used to compare the values.
   /// @param actual the actual value.
-  /// @param start the start value.
-  /// @param end the end value.
-  /// @param inclusiveStart whether to include the start value in the range.
-  /// @param inclusiveEnd whether to include the end value in the range.
+  /// @param start the range start value.
+  /// @param end the range end value.
   /// @throws AssertionError if the actual value is `null`.
   /// @throws NullPointerException if start or end is `null`.
-  /// @throws IllegalArgumentException if the end value is less than the start value (or equal for a strict range).
-  /// @throws AssertionError if the actual value is not in the range.
+  /// @throws IllegalArgumentException if the end value is less than the start value.
+  /// @throws AssertionError if the actual value is not in [start, end] range.
   public static <T> void assertIsBetween(AssertionInfo info, ComparisonStrategy comparisonStrategy,
-                                         Comparable<? super T> actual, T start, T end, boolean inclusiveStart,
-                                         boolean inclusiveEnd) {
-    assertNotNull(info, actual);
-    requireNonNull(start, "The start range to compare actual with should not be null");
-    requireNonNull(end, "The end range to compare actual with should not be null");
-    checkBoundsValidity(comparisonStrategy, start, end, inclusiveStart, inclusiveEnd);
-    boolean checkLowerBoundaryRange = inclusiveStart
-        ? !comparisonStrategy.isGreaterThan(start, actual)
-        : comparisonStrategy.isLessThan(start, actual);
-    boolean checkUpperBoundaryRange = inclusiveEnd
-        ? !comparisonStrategy.isGreaterThan(actual, end)
-        : comparisonStrategy.isLessThan(actual, end);
-    if (checkLowerBoundaryRange && checkUpperBoundaryRange) return;
-    throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldBeBetween(actual, start, end, inclusiveStart, inclusiveEnd,
-                                                                       comparisonStrategy));
+                                         Comparable<? super T> actual, T start, T end) {
+    assertIsInRange(info, comparisonStrategy, actual, start, end, true);
+  }
+
+  /// Asserts that the actual value is in ]start, end[ range (start excluded, end excluded) according to the given
+  /// comparison strategy.
+  ///
+  /// @param <T> used to guarantee that two objects of the same type are being compared against each other.
+  /// @param info contains information about the assertion.
+  /// @param comparisonStrategy the comparison strategy used to compare the values.
+  /// @param actual the actual value.
+  /// @param start the range start value (exclusive).
+  /// @param end the range end value (exclusive).
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start or end is `null`.
+  /// @throws IllegalArgumentException if the end value is less than or equal to the start value.
+  /// @throws AssertionError if the actual value is not in ]start, end[ range.
+  public static <T> void assertIsStrictlyBetween(AssertionInfo info, ComparisonStrategy comparisonStrategy,
+                                                 Comparable<? super T> actual, T start, T end) {
+    assertIsInRange(info, comparisonStrategy, actual, start, end, false);
   }
 
   /// Asserts that the given value is not `null`.
@@ -296,14 +299,31 @@ public final class ComparableAssertions {
     throw ASSERTION_ERROR_CREATOR.assertionError(info, errorMessageFactory.apply(actual, other, comparisonStrategy));
   }
 
-  private static <T> void checkBoundsValidity(ComparisonStrategy comparisonStrategy, T start, T end,
-                                              boolean inclusiveStart, boolean inclusiveEnd) {
+  private static <T> void assertIsInRange(AssertionInfo info, ComparisonStrategy comparisonStrategy,
+                                          Comparable<? super T> actual, T start, T end, boolean inclusive) {
+    assertNotNull(info, actual);
+    requireNonNull(start, "The start range to compare actual with should not be null");
+    requireNonNull(end, "The end range to compare actual with should not be null");
+    checkBoundsValidity(comparisonStrategy, start, end, inclusive);
+    boolean checkLowerBoundaryRange = inclusive
+        ? !comparisonStrategy.isGreaterThan(start, actual)
+        : comparisonStrategy.isLessThan(start, actual);
+    boolean checkUpperBoundaryRange = inclusive
+        ? !comparisonStrategy.isGreaterThan(actual, end)
+        : comparisonStrategy.isLessThan(actual, end);
+    if (checkLowerBoundaryRange && checkUpperBoundaryRange) return;
+    throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldBeBetween(actual, start, end, inclusive, inclusive,
+                                                                       comparisonStrategy));
+  }
+
+  private static <T> void checkBoundsValidity(ComparisonStrategy comparisonStrategy, T start, T end, boolean inclusive) {
     // don't use isLessThanOrEqualTo or isGreaterThanOrEqualTo to avoid equal comparison which makes BigDecimal
     // to fail when start = end with different precision, ex: [10.0, 10.00].
-    boolean inclusiveBoundsCheck = inclusiveEnd && inclusiveStart && !comparisonStrategy.isGreaterThan(start, end);
-    boolean strictBoundsCheck = !inclusiveEnd && !inclusiveStart && comparisonStrategy.isLessThan(start, end);
-    checkArgument(inclusiveBoundsCheck || strictBoundsCheck, () -> {
-      String operator = inclusiveEnd && inclusiveStart ? "less than" : "less than or equal to";
+    boolean validBounds = inclusive
+        ? !comparisonStrategy.isGreaterThan(start, end)
+        : comparisonStrategy.isLessThan(start, end);
+    checkArgument(validBounds, () -> {
+      String operator = inclusive ? "less than" : "less than or equal to";
       return "The end value <%s> must not be %s the start value <%s>%s!".formatted(end, operator, start,
                                                                                    comparisonStrategy.isStandard() ? ""
                                                                                        : " (using " + comparisonStrategy

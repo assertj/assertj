@@ -24,6 +24,12 @@ import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveMonth;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBeforeOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.Month;
@@ -32,7 +38,6 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Arrays;
 
-import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.Objects;
 
 /**
@@ -73,7 +78,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
       Objects.instance().assertNotNull(info, actual);
       assertYearMonthParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsBefore(info, comparisonStrategy, actual, other);
+        assertIsBefore(info, comparisonStrategy, actual, other);
         return;
       }
       if (!actual.isBefore(other)) throwAssertionError(shouldBeBefore(actual, other));
@@ -122,7 +127,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
       Objects.instance().assertNotNull(info, actual);
       assertYearMonthParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
+        assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
         return;
       }
       if (actual.isAfter(other)) {
@@ -174,7 +179,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
       Objects.instance().assertNotNull(info, actual);
       assertYearMonthParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
+        assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
         return;
       }
       if (actual.isBefore(other)) throwAssertionError(shouldBeAfterOrEqualTo(actual, other));
@@ -223,7 +228,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
       Objects.instance().assertNotNull(info, actual);
       assertYearMonthParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsAfter(info, comparisonStrategy, actual, other);
+        assertIsAfter(info, comparisonStrategy, actual, other);
         return;
       }
       if (!actual.isAfter(other)) throwAssertionError(shouldBeAfter(actual, other));
@@ -429,8 +434,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    * @throws AssertionError if the actual value is not in [start, end] period.
    */
   public SELF isBetween(YearMonth startInclusive, YearMonth endInclusive) {
-    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
-                                                                       endInclusive, true, true));
+    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
   /**
@@ -490,8 +494,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    * @throws AssertionError if the actual value is not in ]start, end[ period.
    */
   public SELF isStrictlyBetween(YearMonth startExclusive, YearMonth endExclusive) {
-    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
-                                                                       endExclusive, false, false));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
   /**

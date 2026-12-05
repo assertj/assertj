@@ -21,6 +21,12 @@ import static org.assertj.core.error.ShouldBeBefore.shouldBeBefore;
 import static org.assertj.core.error.ShouldBeBeforeOrEqualTo.shouldBeBeforeOrEqualTo;
 import static org.assertj.core.error.ShouldBeEqualIgnoringTimezone.shouldBeEqualIgnoringTimezone;
 import static org.assertj.core.error.ShouldHaveSameHourAs.shouldHaveSameHourAs;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBeforeOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.OffsetTime;
@@ -29,7 +35,6 @@ import java.time.temporal.TemporalUnit;
 
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.Objects;
 
 /**
@@ -72,7 +77,7 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
       Objects.instance().assertNotNull(info, actual);
       assertOffsetTimeParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsBefore(info, comparisonStrategy, actual, other);
+        assertIsBefore(info, comparisonStrategy, actual, other);
         return;
       }
       if (!actual.isBefore(other)) {
@@ -123,7 +128,7 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
       Objects.instance().assertNotNull(info, actual);
       assertOffsetTimeParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
+        assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
         return;
       }
       if (actual.isAfter(other)) {
@@ -174,7 +179,7 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
       Objects.instance().assertNotNull(info, actual);
       assertOffsetTimeParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
+        assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
         return;
       }
       if (actual.isBefore(other)) {
@@ -225,7 +230,7 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
       Objects.instance().assertNotNull(info, actual);
       assertOffsetTimeParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsAfter(info, comparisonStrategy, actual, other);
+        assertIsAfter(info, comparisonStrategy, actual, other);
         return;
       }
       if (!actual.isAfter(other)) {
@@ -481,8 +486,7 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
    * @since 3.7.1
    */
   public SELF isBetween(OffsetTime startInclusive, OffsetTime endInclusive) {
-    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
-                                                                       endInclusive, true, true));
+    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
   /**
@@ -544,8 +548,7 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(OffsetTime startExclusive, OffsetTime endExclusive) {
-    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
-                                                                       endExclusive, false, false));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
   /**

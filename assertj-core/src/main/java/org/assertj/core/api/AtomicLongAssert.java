@@ -17,6 +17,17 @@ package org.assertj.core.api;
 
 import static org.assertj.core.error.ShouldHaveValue.shouldHaveValue;
 import static org.assertj.core.error.ShouldNotContainValue.shouldNotContainValue;
+import static org.assertj.core.internal.ComparableAssertions.assertGreaterThan;
+import static org.assertj.core.internal.ComparableAssertions.assertGreaterThanOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertLessThan;
+import static org.assertj.core.internal.ComparableAssertions.assertLessThanOrEqualTo;
+import static org.assertj.core.internal.NumberAssertions.assertIsCloseTo;
+import static org.assertj.core.internal.NumberAssertions.assertIsCloseToPercentage;
+import static org.assertj.core.internal.NumberAssertions.assertIsNegative;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotNegative;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotPositive;
+import static org.assertj.core.internal.NumberAssertions.assertIsPositive;
 
 import java.util.Comparator;
 import java.util.concurrent.atomic.AtomicLong;
@@ -27,8 +38,6 @@ import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
-import org.assertj.core.internal.ComparableAssertions;
-import org.assertj.core.internal.NumberAssertions;
 import org.assertj.core.internal.NumberType;
 
 /**
@@ -73,7 +82,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueBetween(long startInclusive, long endInclusive) {
     return executeAssertion(() -> {
       isNotNull();
-      NumberAssertions.assertIsBetween(info, valueComparisonStrategy, actual.get(), startInclusive, endInclusive);
+      assertIsBetween(info, valueComparisonStrategy, actual.get(), startInclusive, endInclusive);
     });
   }
 
@@ -99,7 +108,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueLessThan(long other) {
     return executeAssertion(() -> {
       isNotNull();
-      ComparableAssertions.assertLessThan(info, valueComparisonStrategy, actual.get(), other);
+      assertLessThan(info, valueComparisonStrategy, actual.get(), other);
     });
   }
 
@@ -125,7 +134,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueLessThanOrEqualTo(long other) {
     return executeAssertion(() -> {
       isNotNull();
-      ComparableAssertions.assertLessThanOrEqualTo(info, valueComparisonStrategy, actual.get(), other);
+      assertLessThanOrEqualTo(info, valueComparisonStrategy, actual.get(), other);
     });
   }
 
@@ -151,7 +160,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueGreaterThan(long other) {
     return executeAssertion(() -> {
       isNotNull();
-      ComparableAssertions.assertGreaterThan(info, valueComparisonStrategy, actual.get(), other);
+      assertGreaterThan(info, valueComparisonStrategy, actual.get(), other);
     });
   }
 
@@ -177,7 +186,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueGreaterThanOrEqualTo(long other) {
     return executeAssertion(() -> {
       isNotNull();
-      ComparableAssertions.assertGreaterThanOrEqualTo(info, valueComparisonStrategy, actual.get(), other);
+      assertGreaterThanOrEqualTo(info, valueComparisonStrategy, actual.get(), other);
     });
   }
 
@@ -201,7 +210,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasPositiveValue() {
     return executeAssertion(() -> {
       isNotNull();
-      NumberAssertions.assertIsPositive(info, valueComparisonStrategy, NumberType.LONG, actual.get());
+      assertIsPositive(info, valueComparisonStrategy, NumberType.LONG, actual.get());
     });
   }
 
@@ -225,7 +234,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasNonPositiveValue() {
     return executeAssertion(() -> {
       isNotNull();
-      NumberAssertions.assertIsNotPositive(info, valueComparisonStrategy, NumberType.LONG, actual.get());
+      assertIsNotPositive(info, valueComparisonStrategy, NumberType.LONG, actual.get());
     });
   }
 
@@ -249,7 +258,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasNegativeValue() {
     return executeAssertion(() -> {
       isNotNull();
-      NumberAssertions.assertIsNegative(info, valueComparisonStrategy, NumberType.LONG, actual.get());
+      assertIsNegative(info, valueComparisonStrategy, NumberType.LONG, actual.get());
     });
   }
 
@@ -273,7 +282,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasNonNegativeValue() {
     return executeAssertion(() -> {
       isNotNull();
-      NumberAssertions.assertIsNotNegative(info, valueComparisonStrategy, NumberType.LONG, actual.get());
+      assertIsNotNegative(info, valueComparisonStrategy, NumberType.LONG, actual.get());
     });
   }
 
@@ -302,7 +311,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueCloseTo(long expected, Percentage percentage) {
     return executeAssertion(() -> {
       isNotNull();
-      NumberAssertions.assertIsCloseToPercentage(info, NumberType.LONG, actual.get(), expected, percentage);
+      assertIsCloseToPercentage(info, NumberType.LONG, actual.get(), expected, percentage);
     });
   }
 
@@ -343,7 +352,7 @@ public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAss
   public AtomicLongAssert hasValueCloseTo(long expected, Offset<Long> offset) {
     return executeAssertion(() -> {
       isNotNull();
-      NumberAssertions.assertIsCloseTo(info, NumberType.LONG, actual.get(), expected, offset);
+      assertIsCloseTo(info, NumberType.LONG, actual.get(), expected, offset);
     });
   }
 

@@ -159,42 +159,6 @@ public final class NumberAssertions {
     ComparableAssertions.assertLessThanOrEqualTo(info, comparisonStrategy, actual, numberType.zero());
   }
 
-  /// Asserts that the actual value is in [start, end] range (start included, end included) according to the given
-  /// comparison strategy.
-  ///
-  /// @param <N> the number type
-  /// @param info contains information about the assertion.
-  /// @param comparisonStrategy the comparison strategy used to compare the values.
-  /// @param actual the actual value.
-  /// @param start the range start value.
-  /// @param end the range end value.
-  /// @throws AssertionError if the actual value is `null`.
-  /// @throws NullPointerException if start or end value is `null`.
-  /// @throws AssertionError if the actual value is not in [start, end] range.
-  public static <N extends Number & Comparable<N>> void assertIsBetween(AssertionInfo info,
-                                                                        ComparisonStrategy comparisonStrategy,
-                                                                        N actual, N start, N end) {
-    ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, start, end, true, true);
-  }
-
-  /// Asserts that the actual value is in ]start, end[ range (start excluded, end excluded) according to the given
-  /// comparison strategy.
-  ///
-  /// @param <N> the number type
-  /// @param info contains information about the assertion.
-  /// @param comparisonStrategy the comparison strategy used to compare the values.
-  /// @param actual the actual value.
-  /// @param start the range start value (exclusive).
-  /// @param end the range end value (exclusive).
-  /// @throws AssertionError if the actual value is `null`.
-  /// @throws NullPointerException if start or end value is `null`.
-  /// @throws AssertionError if the actual value is not in ]start, end[ range.
-  public static <N extends Number & Comparable<N>> void assertIsStrictlyBetween(AssertionInfo info,
-                                                                                ComparisonStrategy comparisonStrategy,
-                                                                                N actual, N start, N end) {
-    ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, start, end, false, false);
-  }
-
   /// Asserts that the actual value is close to the expected one by less than the given offset.
   ///
   /// It does not rely on the custom comparison strategy (if one is set) because using an offset is already a specific

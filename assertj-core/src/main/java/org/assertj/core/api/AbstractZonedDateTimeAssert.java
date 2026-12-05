@@ -18,6 +18,14 @@ package org.assertj.core.api;
 import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
+import static org.assertj.core.internal.ComparableAssertions.assertEqual;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBeforeOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertNotEqual;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.ZonedDateTime;
@@ -33,7 +41,6 @@ import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.ChronoZonedDateTimeByInstantComparator;
-import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.Objects;
 
 /**
@@ -87,7 +94,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isBefore(ZonedDateTime other) {
     assertDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> ComparableAssertions.assertIsBefore(info, comparisonStrategy, actual, other));
+    return executeAssertion(() -> assertIsBefore(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -154,7 +161,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isBeforeOrEqualTo(ZonedDateTime other) {
     assertDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> ComparableAssertions.assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other));
+    return executeAssertion(() -> assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -220,7 +227,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isAfterOrEqualTo(ZonedDateTime other) {
     assertDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> ComparableAssertions.assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other));
+    return executeAssertion(() -> assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -287,7 +294,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isAfter(ZonedDateTime other) {
     assertDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> ComparableAssertions.assertIsAfter(info, comparisonStrategy, actual, other));
+    return executeAssertion(() -> assertIsAfter(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -357,7 +364,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
       if (actual == null || expected == null) {
         super.isEqualTo(expected);
       } else if (expected instanceof ChronoZonedDateTime<?>) {
-        ComparableAssertions.assertEqual(info, comparisonStrategy, actual, expected);
+        assertEqual(info, comparisonStrategy, actual, expected);
       } else {
         // the comparator can't compare a value of another type, which can't be equal to actual
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, expected, comparisonStrategy,
@@ -430,7 +437,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
       if (actual == null || expected == null) {
         super.isNotEqualTo(expected);
       } else if (expected instanceof ChronoZonedDateTime<?>) {
-        ComparableAssertions.assertNotEqual(info, comparisonStrategy, actual, expected);
+        assertNotEqual(info, comparisonStrategy, actual, expected);
       }
       // otherwise expected has another type, the comparator can't compare it and it can't be equal to actual
     });
@@ -635,8 +642,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    * @since 3.7.1
    */
   public SELF isBetween(ZonedDateTime startInclusive, ZonedDateTime endInclusive) {
-    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
-                                                                       endInclusive, true, true));
+    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
   /**
@@ -716,8 +722,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(ZonedDateTime startExclusive, ZonedDateTime endExclusive) {
-    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
-                                                                       endExclusive, false, false));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
   /**

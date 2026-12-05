@@ -24,6 +24,12 @@ import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
 import static org.assertj.core.error.ShouldBeToday.shouldBeToday;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveMonth;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBeforeOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.LocalDate;
@@ -32,7 +38,6 @@ import java.time.format.DateTimeParseException;
 import java.util.Arrays;
 
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.Objects;
 
 /**
@@ -73,7 +78,7 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
       Objects.instance().assertNotNull(info, actual);
       assertLocalDateParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsBefore(info, comparisonStrategy, actual, other);
+        assertIsBefore(info, comparisonStrategy, actual, other);
         return;
       }
       if (!actual.isBefore(other)) throw AssertionErrorCreator.instance().assertionError(info, shouldBeBefore(actual, other));
@@ -120,7 +125,7 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
       Objects.instance().assertNotNull(info, actual);
       assertLocalDateParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
+        assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
         return;
       }
       if (actual.isAfter(other)) {
@@ -170,7 +175,7 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
       Objects.instance().assertNotNull(info, actual);
       assertLocalDateParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
+        assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
         return;
       }
       if (actual.isBefore(other)) {
@@ -219,7 +224,7 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
       Objects.instance().assertNotNull(info, actual);
       assertLocalDateParameterIsNotNull(other);
       if (hasCustomComparator()) {
-        ComparableAssertions.assertIsAfter(info, comparisonStrategy, actual, other);
+        assertIsAfter(info, comparisonStrategy, actual, other);
         return;
       }
       if (!actual.isAfter(other)) {
@@ -428,8 +433,7 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
    * @since 3.7.1
    */
   public SELF isBetween(LocalDate startInclusive, LocalDate endInclusive) {
-    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
-                                                                       endInclusive, true, true));
+    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
   /**
@@ -491,8 +495,7 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(LocalDate startExclusive, LocalDate endExclusive) {
-    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
-                                                                       endExclusive, false, false));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
   /**

@@ -22,6 +22,14 @@ import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveMonth;
+import static org.assertj.core.internal.ComparableAssertions.assertEqual;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBeforeOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertNotEqual;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.LocalDateTime;
@@ -39,7 +47,6 @@ import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.data.TemporalUnitOffset;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.ChronoLocalDateTimeComparator;
-import org.assertj.core.internal.ComparableAssertions;
 import org.assertj.core.internal.Objects;
 
 /**
@@ -84,7 +91,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF isBefore(LocalDateTime other) {
     assertLocalDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> ComparableAssertions.assertIsBefore(info, comparisonStrategy, actual, other));
+    return executeAssertion(() -> assertIsBefore(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -129,7 +136,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF isBeforeOrEqualTo(LocalDateTime other) {
     assertLocalDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> ComparableAssertions.assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other));
+    return executeAssertion(() -> assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -175,7 +182,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF isAfterOrEqualTo(LocalDateTime other) {
     assertLocalDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> ComparableAssertions.assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other));
+    return executeAssertion(() -> assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -220,7 +227,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF isAfter(LocalDateTime other) {
     assertLocalDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> ComparableAssertions.assertIsAfter(info, comparisonStrategy, actual, other));
+    return executeAssertion(() -> assertIsAfter(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -268,7 +275,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
       if (actual == null || other == null) {
         super.isEqualTo(other);
       } else if (other instanceof ChronoLocalDateTime<?>) {
-        ComparableAssertions.assertEqual(info, comparisonStrategy, actual, other);
+        assertEqual(info, comparisonStrategy, actual, other);
       } else {
         // the comparator can't compare a value of another type, which can't be equal to actual
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, other, comparisonStrategy,
@@ -322,7 +329,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
       if (actual == null || other == null) {
         super.isNotEqualTo(other);
       } else if (other instanceof ChronoLocalDateTime<?>) {
-        ComparableAssertions.assertNotEqual(info, comparisonStrategy, actual, other);
+        assertNotEqual(info, comparisonStrategy, actual, other);
       }
       // otherwise other has another type, the comparator can't compare it and it can't be equal to actual
     });
@@ -540,8 +547,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    * @since 3.7.1
    */
   public SELF isBetween(LocalDateTime startInclusive, LocalDateTime endInclusive) {
-    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startInclusive,
-                                                                       endInclusive, true, true));
+    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
   /**
@@ -604,8 +610,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(LocalDateTime startExclusive, LocalDateTime endExclusive) {
-    return executeAssertion(() -> ComparableAssertions.assertIsBetween(info, comparisonStrategy, actual, startExclusive,
-                                                                       endExclusive, false, false));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
   /**
