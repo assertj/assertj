@@ -16,7 +16,9 @@
 package org.assertj.core.api;
 
 import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
+import static org.assertj.core.error.ShouldBeGreater.shouldBeGreater;
 import static org.assertj.core.error.ShouldBeGreaterOrEqual.shouldBeGreaterOrEqual;
+import static org.assertj.core.error.ShouldBeLess.shouldBeLess;
 import static org.assertj.core.error.ShouldBeLessOrEqual.shouldBeLessOrEqual;
 import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
 import static org.assertj.core.internal.ComparableAssertions.assertEqual;
@@ -40,10 +42,8 @@ import static org.assertj.core.internal.NumberAssertions.assertIsNotInfinite;
 import static org.assertj.core.internal.NumberAssertions.assertIsNotNaN;
 import static org.assertj.core.internal.NumberAssertions.assertIsNotNegative;
 import static org.assertj.core.internal.NumberAssertions.assertIsNotPositive;
-import static org.assertj.core.internal.NumberAssertions.assertIsNotZero;
 import static org.assertj.core.internal.NumberAssertions.assertIsOne;
 import static org.assertj.core.internal.NumberAssertions.assertIsPositive;
-import static org.assertj.core.internal.NumberAssertions.assertIsZero;
 
 import java.util.Comparator;
 
@@ -72,10 +72,6 @@ import org.assertj.core.internal.NumberType;
 public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>> extends AbstractComparableAssert<SELF, Float>
     implements FloatingPointNumberAssert<SELF, Float> {
 
-  private static final Float NEGATIVE_ZERO = -0.0f;
-
-  private final boolean isPrimitive;
-
   /**
    * Creates a new assertion for a boxed {@link Float}.
    *
@@ -84,7 +80,6 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   protected AbstractFloatAssert(Float actual, Class<?> selfType) {
     super(actual, selfType);
-    this.isPrimitive = false;
   }
 
   /**
@@ -95,7 +90,6 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
    */
   public AbstractFloatAssert(float actual, Class<?> selfType) {
     super(actual, selfType);
-    this.isPrimitive = true;
   }
 
   /** {@inheritDoc} */
@@ -110,67 +104,63 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
     return executeAssertion(() -> assertIsNotNaN(info, NumberType.FLOAT, actual));
   }
 
-  /**
-   * Verifies that the actual value is equal to zero.
-   * <p>
-   * Although {@code 0.0f == -0.0f} (primitives), {@code Float(-0.0f)} is not zero as {@code Float.floatToIntBits(0.0f) == Float.floatToIntBits(-0.0f)} is false.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(0.0f).isZero();
-   * assertThat(-0.0f).isZero();
-   *
-   * // assertions will fail
-   * assertThat(new Float(-0.0f)).isZero();
-   * assertThat(3.142f).isZero();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not equal to zero.
-   */
+  /// Verifies that the actual value is equal to zero.
+  ///
+  /// The value is compared with `==` so, as for primitives, `-0.0f` is zero whether the actual value is a primitive or a
+  /// boxed `Float`.
+  /// This assertion does not use the comparator set with [usingComparator][#usingComparator(Comparator)].
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat(0.0f).isZero();
+  /// assertThat(-0.0f).isZero();
+  /// assertThat(Float.valueOf(-0.0f)).isZero();
+  ///
+  /// // assertions fail:
+  /// assertThat(3.142f).isZero();
+  /// assertThat(Float.NaN).isZero();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not equal to zero.
   @Override
   public SELF isZero() {
     return executeAssertion(() -> {
-      if (isPrimitive) assertIsPrimitiveZero();
-      else assertIsZero(info, NumberType.FLOAT, actual);
+      isNotNull();
+      if (actual == 0.0f) return;
+      throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, 0.0f, info.representation()));
     });
   }
 
-  private void assertIsPrimitiveZero() {
-    if (actual == 0.0f) return;
-    throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, 0.0f, info.representation()));
-  }
-
-  private void assertIsPrimitiveNonZero() {
-    if (actual != 0.0f) return;
-    throw AssertionErrorCreator.instance().assertionError(info, shouldNotBeEqual(actual, 0.0f));
-  }
-
-  /**
-   * Verifies that the actual value is not equal to zero.
-   * <p>
-   * Although {@code 0.0f == -0.0f} (primitives), {@code Float(-0.0f)} is not zero as {@code Float.floatToIntBits(0.0f) == Float.floatToIntBits(-0.0f)} is false.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(3.142f).isNotZero();
-   * assertThat(new Float(-0.0f)).isNotZero();
-   *
-   * // assertions will fail
-   * assertThat(0.0f).isNotZero();
-   * assertThat(new Float(0.0f)).isNotZero();
-   * assertThat(-0.0f).isNotZero();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is equal to zero.
-   */
+  /// Verifies that the actual value is not equal to zero.
+  ///
+  /// The value is compared with `==` so, as for primitives, `-0.0f` is zero whether the actual value is a primitive or a
+  /// boxed `Float`.
+  /// This assertion does not use the comparator set with [usingComparator][#usingComparator(Comparator)].
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat(3.142f).isNotZero();
+  /// assertThat(Float.NaN).isNotZero();
+  ///
+  /// // assertions fail:
+  /// assertThat(0.0f).isNotZero();
+  /// assertThat(-0.0f).isNotZero();
+  /// assertThat(Float.valueOf(-0.0f)).isNotZero();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to zero.
   @Override
   public SELF isNotZero() {
     return executeAssertion(() -> {
-      if (isPrimitive) assertIsPrimitiveNonZero();
-      else if (NEGATIVE_ZERO.equals(actual)) return;
-      else assertIsNotZero(info, NumberType.FLOAT, actual);
+      isNotNull();
+      if (actual != 0.0f) return;
+      throw AssertionErrorCreator.instance().assertionError(info, shouldNotBeEqual(actual, 0.0f));
     });
   }
 
@@ -180,28 +170,128 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
     return executeAssertion(() -> assertIsOne(info, NumberType.FLOAT, actual));
   }
 
-  /** {@inheritDoc} */
+  /// Verifies that the actual value is positive.
+  ///
+  /// Unless a specific comparator has been set (with [usingComparator][#usingComparator(Comparator)]) this assertion
+  /// uses `>` semantics: `-0.0f` and `0.0f` are zero hence not positive, and `NaN` is not positive.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(1f).isPositive();
+  ///
+  /// // assertions fail:
+  /// assertThat(0.0f).isPositive();
+  /// assertThat(-1f).isPositive();
+  /// assertThat(Float.NaN).isPositive();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not positive.
   @Override
   public SELF isPositive() {
-    return executeAssertion(() -> assertIsPositive(info, comparisonStrategy, NumberType.FLOAT, actual));
+    return executeAssertion(() -> {
+      if (noCustomComparatorSet()) {
+        isNotNull();
+        if (actual > 0.0f) return;
+        throw AssertionErrorCreator.instance().assertionError(info, shouldBeGreater(actual, 0.0f));
+      }
+      assertIsPositive(info, comparisonStrategy, NumberType.FLOAT, actual);
+    });
   }
 
-  /** {@inheritDoc} */
+  /// Verifies that the actual value is negative.
+  ///
+  /// Unless a specific comparator has been set (with [usingComparator][#usingComparator(Comparator)]) this assertion
+  /// uses `<` semantics: `-0.0f` and `0.0f` are zero hence not negative, and `NaN` is not negative.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(-1f).isNegative();
+  ///
+  /// // assertions fail:
+  /// assertThat(-0.0f).isNegative();
+  /// assertThat(1f).isNegative();
+  /// assertThat(Float.NaN).isNegative();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not negative.
   @Override
   public SELF isNegative() {
-    return executeAssertion(() -> assertIsNegative(info, comparisonStrategy, NumberType.FLOAT, actual));
+    return executeAssertion(() -> {
+      if (noCustomComparatorSet()) {
+        isNotNull();
+        if (actual < 0.0f) return;
+        throw AssertionErrorCreator.instance().assertionError(info, shouldBeLess(actual, 0.0f));
+      }
+      assertIsNegative(info, comparisonStrategy, NumberType.FLOAT, actual);
+    });
   }
 
-  /** {@inheritDoc} */
+  /// Verifies that the actual value is not negative, i.e. it is zero or positive.
+  ///
+  /// Unless a specific comparator has been set (with [usingComparator][#usingComparator(Comparator)]) this assertion
+  /// uses `>=` semantics: `-0.0f` and `0.0f` are zero hence not negative, and `NaN` fails as it is neither zero nor positive.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat(1f).isNotNegative();
+  /// assertThat(-0.0f).isNotNegative();
+  ///
+  /// // assertions fail:
+  /// assertThat(-1f).isNotNegative();
+  /// assertThat(Float.NaN).isNotNegative();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is negative or `NaN`.
   @Override
   public SELF isNotNegative() {
-    return executeAssertion(() -> assertIsNotNegative(info, comparisonStrategy, NumberType.FLOAT, actual));
+    return executeAssertion(() -> {
+      if (noCustomComparatorSet()) {
+        isNotNull();
+        if (actual >= 0.0f) return;
+        throw AssertionErrorCreator.instance().assertionError(info, shouldBeGreaterOrEqual(actual, 0.0f));
+      }
+      assertIsNotNegative(info, comparisonStrategy, NumberType.FLOAT, actual);
+    });
   }
 
-  /** {@inheritDoc} */
+  /// Verifies that the actual value is not positive, i.e. it is zero or negative.
+  ///
+  /// Unless a specific comparator has been set (with [usingComparator][#usingComparator(Comparator)]) this assertion
+  /// uses `<=` semantics: `-0.0f` and `0.0f` are zero hence not positive, and `NaN` fails as it is neither zero nor negative.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat(-1f).isNotPositive();
+  /// assertThat(0.0f).isNotPositive();
+  ///
+  /// // assertions fail:
+  /// assertThat(1f).isNotPositive();
+  /// assertThat(Float.NaN).isNotPositive();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is positive or `NaN`.
   @Override
   public SELF isNotPositive() {
-    return executeAssertion(() -> assertIsNotPositive(info, comparisonStrategy, NumberType.FLOAT, actual));
+    return executeAssertion(() -> {
+      if (noCustomComparatorSet()) {
+        isNotNull();
+        if (actual <= 0.0f) return;
+        throw AssertionErrorCreator.instance().assertionError(info, shouldBeLessOrEqual(actual, 0.0f));
+      }
+      assertIsNotPositive(info, comparisonStrategy, NumberType.FLOAT, actual);
+    });
   }
 
   /**
@@ -678,25 +768,41 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
     return super.isNotEqualTo(other);
   }
 
-  /**
-   * Verifies that the actual value is less than the given one.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(1.0f).isLessThan(2.0f);
-   * assertThat(1.0f).isLessThan(1.01f);
-   *
-   * // assertions will fail:
-   * assertThat(2.0f).isLessThan(1.0f);
-   * assertThat(1.0f).isLessThan(1.0f);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is equal to or greater than the given one.
-   */
+  /// Verifies that the actual value is less than the given one.
+  ///
+  /// Unless a specific comparator has been set (with [usingComparator][#usingComparator(Comparator)]) this assertion
+  /// uses `<` semantics where notably `0.0 == -0.0` and any comparison with `NaN` fails.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(1.0f).isLessThan(2.0f);
+  ///
+  /// // assertions fail:
+  /// assertThat(2.0f).isLessThan(1.0f);
+  /// assertThat(1.0f).isLessThan(1.0f);
+  /// // 0.0 == -0.0
+  /// assertThat(-0.0f).isLessThan(0.0f);
+  /// assertThat(Float.NaN).isLessThan(1.0f);
+  /// ```
+  ///
+  /// Note that this assertion behaves differently from the `isLessThan(Float)` overload which uses
+  /// [Float#compareTo(Float)] semantics where `-0.0` is less than `0.0` and `NaN` is greater than any other value.
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to or greater than the given one.
   public SELF isLessThan(float other) {
-    return executeAssertion(() -> assertLessThan(info, comparisonStrategy, actual, other));
+    return executeAssertion(() -> {
+      if (noCustomComparatorSet()) {
+        isNotNull();
+        // use primitive comparison since the parameter is a primitive.
+        if (actual < other) return;
+        throw AssertionErrorCreator.instance().assertionError(info, shouldBeLess(actual, other));
+      }
+      assertLessThan(info, comparisonStrategy, actual, other);
+    });
   }
 
   /**
@@ -735,52 +841,69 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
     });
   }
 
-  /**
-   * Verifies that the actual value is less than or equal to the given one using {@link Float#compareTo(Float)} semantics where notably {@code -0.0} is <b>strictly</b> less than {@code 0.0}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(-1.0f).isLessThanOrEqualTo(Float.valueOf(1.0f));
-   * assertThat(1.0f).isLessThanOrEqualTo(Float.valueOf(1.0f));
-   * assertThat(-0.0f).isLessThanOrEqualTo(Float.valueOf(0.0f));
-   *
-   * // assertions will fail:
-   * assertThat(2.0f).isLessThanOrEqualTo(Float.valueOf(1.0f));
-   * // 0.0f is not considered equal to -0.0f
-   * assertThat(0.0f).isLessThanOrEqualTo(Float.valueOf(-0.0f));</code></pre>
-   * <p>
-   * Note that this assertion behaves differently from {@link #isLessThanOrEqualTo(float)} which uses {@link Float#compareTo(Float)} semantics.
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is greater than the given one.
-   */
+  /// Verifies that the actual value is less than or equal to the given one using [Float#compareTo(Float)] semantics where
+  /// notably `-0.0f` is **strictly** less than `0.0f`.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(-1.0f).isLessThanOrEqualTo(Float.valueOf(1.0f));
+  /// assertThat(1.0f).isLessThanOrEqualTo(Float.valueOf(1.0f));
+  /// assertThat(-0.0f).isLessThanOrEqualTo(Float.valueOf(0.0f));
+  ///
+  /// // assertions will fail:
+  /// assertThat(2.0f).isLessThanOrEqualTo(Float.valueOf(1.0f));
+  /// // 0.0f is not considered equal to -0.0f
+  /// assertThat(0.0f).isLessThanOrEqualTo(Float.valueOf(-0.0f));
+  /// ```
+  ///
+  /// Note that this assertion behaves differently from [#isLessThanOrEqualTo(float)] which uses `<=` semantics.
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is greater than the given one.
   @Override
   public SELF isLessThanOrEqualTo(Float other) {
     // overridden for javadoc
     return super.isLessThanOrEqualTo(other);
   }
 
-  /**
-   * Verifies that the actual value is greater than the given one.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(2.0f).isGreaterThan(1.0f);
-   * assertThat(2.0f).isGreaterThan(1.99f);
-   *
-   * // assertions will fail:
-   * assertThat(1.0f).isGreaterThan(1.0f);
-   * assertThat(1.0f).isGreaterThan(2.0f);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is equal to or less than the given one.
-   */
+  /// Verifies that the actual value is greater than the given one.
+  ///
+  /// Unless a specific comparator has been set (with [usingComparator][#usingComparator(Comparator)]) this assertion
+  /// uses `>` semantics where notably `0.0 == -0.0` and any comparison with `NaN` fails.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(2.0f).isGreaterThan(1.0f);
+  ///
+  /// // assertions fail:
+  /// assertThat(1.0f).isGreaterThan(1.0f);
+  /// assertThat(1.0f).isGreaterThan(2.0f);
+  /// // 0.0 == -0.0
+  /// assertThat(0.0f).isGreaterThan(-0.0f);
+  /// assertThat(Float.NaN).isGreaterThan(1.0f);
+  /// ```
+  ///
+  /// Note that this assertion behaves differently from the `isGreaterThan(Float)` overload which uses
+  /// [Float#compareTo(Float)] semantics where `-0.0` is less than `0.0` and `NaN` is greater than any other value.
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to or less than the given one.
   public SELF isGreaterThan(float other) {
-    return executeAssertion(() -> assertGreaterThan(info, comparisonStrategy, actual, other));
+    return executeAssertion(() -> {
+      if (noCustomComparatorSet()) {
+        isNotNull();
+        // use primitive comparison since the parameter is a primitive.
+        if (actual > other) return;
+        throw AssertionErrorCreator.instance().assertionError(info, shouldBeGreater(actual, other));
+      }
+      assertGreaterThan(info, comparisonStrategy, actual, other);
+    });
   }
 
   /**

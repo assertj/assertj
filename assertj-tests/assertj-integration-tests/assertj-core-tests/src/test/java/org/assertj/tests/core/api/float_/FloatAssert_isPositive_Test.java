@@ -23,7 +23,6 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.tests.core.testkit.AbsValueComparator;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -70,7 +69,6 @@ class FloatAssert_isPositive_Test {
     then(assertionError).hasMessage(shouldBeGreater(actual, 0.0f).create());
   }
 
-  @Disabled("NaN is not greater than zero but isPositive passes: Float.compareTo orders NaN above every other value")
   @Test
   void should_fail_if_actual_is_NaN() {
     // WHEN

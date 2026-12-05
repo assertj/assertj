@@ -37,7 +37,6 @@ class FloatAssert_isLessThan_float_Test {
   @ParameterizedTest
   @CsvSource({
       "6.0f, 8.0f",
-      "-0.0f, 0.0f",
       "3.4028235E38, Infinity",
       "-Infinity, -3.4028235E38",
       "0.0f, 1.4E-45"
@@ -77,7 +76,11 @@ class FloatAssert_isLessThan_float_Test {
       "8.0f, 6.0f",
       "0.0f, -0.0f",
       "Infinity, Infinity",
-      "Infinity, 3.4028235E38"
+      "Infinity, 3.4028235E38",
+      "-0.0f, 0.0f",
+      "NaN, 1.0f",
+      "1.0f, NaN",
+      "NaN, NaN"
   })
   void should_fail_if_actual_is_greater_than_or_equal_to_other(float actual, float other) {
     // WHEN

@@ -37,7 +37,6 @@ class DoubleAssert_isGreaterThan_double_Test {
   @ParameterizedTest
   @CsvSource({
       "8.0, 6.0",
-      "0.0, -0.0",
       "Infinity, 1.7976931348623157E308",
       "-1.7976931348623157E308, -Infinity",
       "4.9E-324, 0.0"
@@ -78,7 +77,11 @@ class DoubleAssert_isGreaterThan_double_Test {
       "6.0, 8.0",
       "-0.0, 0.0",
       "Infinity, Infinity",
-      "1.7976931348623157E308, Infinity"
+      "1.7976931348623157E308, Infinity",
+      "0.0, -0.0",
+      "NaN, 1.0",
+      "1.0, NaN",
+      "NaN, NaN"
   })
   void should_fail_if_actual_is_less_than_or_equal_to_other(double actual, double other) {
     // WHEN

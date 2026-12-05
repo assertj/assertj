@@ -46,11 +46,6 @@ class FloatAssert_isNotZero_Test {
   }
 
   @Test
-  void should_pass_if_boxed_actual_is_negative_zero() {
-    assertThat(Float.valueOf(-0.0f)).isNotZero();
-  }
-
-  @Test
   void should_pass_if_actual_is_not_zero_whatever_custom_comparison_strategy_is() {
     assertThat(Float.valueOf(2.0f)).usingComparator(ABS_VALUE_COMPARATOR).isNotZero();
   }
@@ -77,6 +72,14 @@ class FloatAssert_isNotZero_Test {
   void should_fail_if_primitive_actual_is_negative_zero() {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(-0.0f).isNotZero());
+    // THEN
+    then(assertionError).hasMessage(shouldNotBeEqual(-0.0f, 0.0f).create());
+  }
+
+  @Test
+  void should_fail_if_boxed_actual_is_negative_zero() {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(Float.valueOf(-0.0f)).isNotZero());
     // THEN
     then(assertionError).hasMessage(shouldNotBeEqual(-0.0f, 0.0f).create());
   }

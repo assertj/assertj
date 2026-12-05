@@ -85,11 +85,8 @@ class FloatAssert_isZero_Test {
   }
 
   @Test
-  void should_fail_if_boxed_actual_is_negative_zero() {
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(Float.valueOf(-0.0f)).isZero());
-    // THEN
-    then(assertionError).hasMessage(shouldBeEqualMessage("-0.0f", "0.0f"));
+  void should_pass_if_boxed_actual_is_negative_zero() {
+    assertThat(Float.valueOf(-0.0f)).isZero();
   }
 
   @Test

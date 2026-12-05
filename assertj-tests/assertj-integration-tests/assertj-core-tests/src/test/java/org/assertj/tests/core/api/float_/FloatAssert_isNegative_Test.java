@@ -23,7 +23,6 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.tests.core.testkit.AbsValueComparator;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -39,11 +38,6 @@ class FloatAssert_isNegative_Test {
   @ValueSource(floats = { -6.0f, -Float.MIN_VALUE, -Float.MAX_VALUE, Float.NEGATIVE_INFINITY })
   void should_pass_if_actual_is_negative(float actual) {
     assertThat(actual).isNegative();
-  }
-
-  @Test
-  void should_pass_if_boxed_actual_is_negative_zero() {
-    assertThat(Float.valueOf(-0.0f)).isNegative();
   }
 
   @Test
@@ -65,13 +59,22 @@ class FloatAssert_isNegative_Test {
     then(assertionError).hasMessage(shouldBeLess(actual, 0.0f).create());
   }
 
-  @Disabled("primitive -0.0f is zero for isZero/isNotZero (-0.0f == 0.0f) but isNegative passes as it compares with Float.compareTo")
   @Test
   void should_fail_if_primitive_actual_is_negative_zero() {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(-0.0f).isNegative());
     // THEN
     then(assertionError).hasMessage(shouldBeLess(-0.0f, 0.0f).create());
+  }
+
+  @Test
+  void should_fail_if_boxed_actual_is_negative_zero() {
+    // GIVEN
+    Float actual = -0.0f;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isNegative());
+    // THEN
+    then(assertionError).hasMessage(shouldBeLess(actual, 0.0f).create());
   }
 
   @Test

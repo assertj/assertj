@@ -22,7 +22,6 @@ import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.tests.core.testkit.AbsValueComparator;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -33,9 +32,14 @@ class FloatAssert_isNotNegative_Test {
   private static final AbsValueComparator<Float> ABS_VALUE_COMPARATOR = new AbsValueComparator<>();
 
   @ParameterizedTest
-  @ValueSource(floats = { 6.0f, 0.0f, Float.MIN_VALUE, Float.MAX_VALUE, Float.POSITIVE_INFINITY })
+  @ValueSource(floats = { 6.0f, 0.0f, -0.0f, Float.MIN_VALUE, Float.MAX_VALUE, Float.POSITIVE_INFINITY })
   void should_pass_if_actual_is_not_negative(float actual) {
     assertThat(actual).isNotNegative();
+  }
+
+  @Test
+  void should_pass_if_boxed_actual_is_negative_zero() {
+    assertThat(Float.valueOf(-0.0f)).isNotNegative();
   }
 
   @Test
@@ -67,17 +71,6 @@ class FloatAssert_isNotNegative_Test {
     then(assertionError).hasMessage(shouldBeGreaterOrEqual(actual, 0.0f).create());
   }
 
-  @Test
-  void should_fail_if_boxed_actual_is_negative_zero() {
-    // GIVEN
-    Float actual = -0.0f;
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).isNotNegative());
-    // THEN
-    then(assertionError).hasMessage(shouldBeGreaterOrEqual(actual, 0.0f).create());
-  }
-
-  @Disabled("NaN is not greater than or equal to zero but isNotNegative passes: Float.compareTo orders NaN above every other value")
   @Test
   void should_fail_if_actual_is_NaN() {
     // WHEN
