@@ -91,4 +91,18 @@ class OptionalDoubleAssert_hasValueCloseToOffset_Test {
                                                                                     double offset) {
     assertThat(OptionalDouble.of(optionalValue)).hasValueCloseTo(expected, within(offset));
   }
+
+  @Test
+  void should_report_the_exact_difference_when_failing() {
+    // GIVEN
+    OptionalDouble actual = OptionalDouble.of(0.1 + 0.2); // 0.30000000000000004
+    double expectedValue = 0.3;
+    Offset<Double> offset = within(3e-17);
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual).hasValueCloseTo(expectedValue, offset));
+    // THEN
+    // the exact difference is 4.0E-17 whereas 0.30000000000000004 - 0.3 is 5.551115123125783E-17
+    then(error).hasMessage(shouldHaveValueCloseToOffset(actual, expectedValue, offset, 4.0E-17).create());
+  }
+
 }

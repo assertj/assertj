@@ -117,4 +117,10 @@ class ShortAssert_isNotCloseTo_Short_Test {
     then(assertionError).hasMessage(shouldNotBeEqual(actual, other, within(offset), (short) abs(actual - other)).create());
   }
 
+  @Test
+  void should_pass_if_difference_overflows_short() {
+    assertThat(Short.MAX_VALUE).isNotCloseTo(Short.MIN_VALUE, within((short) 1));
+    assertThat(Short.MAX_VALUE).isNotCloseTo(Short.MIN_VALUE, byLessThan((short) 1));
+  }
+
 }

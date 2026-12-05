@@ -124,4 +124,16 @@ class ShortAssert_isCloseTo_Short_Test {
                                                   (short) abs(actual - expected)).create());
   }
 
+  @Test
+  void should_fail_if_difference_overflows_short() {
+    // GIVEN
+    Short actual = Short.MAX_VALUE;
+    Short expected = Short.MIN_VALUE;
+    Short offset = (short) 1;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isCloseTo(expected, within(offset)));
+    // THEN
+    then(assertionError).hasMessage(shouldBeEqual(actual, expected, within(offset), 65535).create());
+  }
+
 }

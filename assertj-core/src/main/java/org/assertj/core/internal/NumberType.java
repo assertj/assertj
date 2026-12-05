@@ -16,16 +16,18 @@
 package org.assertj.core.internal;
 
 import static java.lang.Math.abs;
+import static java.lang.Math.absExact;
+import static java.lang.Math.subtractExact;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Objects;
+import java.util.function.BiFunction;
 import java.util.function.BiPredicate;
-import java.util.function.BinaryOperator;
 import java.util.function.Predicate;
 
 /// Supplies the type-specific operations that number assertions need: zero, one, the absolute difference between two
-/// values, ordering, equality and, for whole numbers, parity.
+/// values, equality and, for whole numbers, parity.
 ///
 /// There is one constant per supported number type.
 ///
@@ -34,36 +36,31 @@ public final class NumberType<N extends Number & Comparable<N>> {
 
   /// [Byte] operations.
   public static final NumberType<Byte> BYTE = new NumberType<>((byte) 0, (byte) 1,
-                                                               (actual, other) -> (byte) abs(actual - other),
-                                                               (value, other) -> value > other,
+                                                               NumberType::absDiff,
                                                                Objects::equals,
                                                                number -> (number & 1) == 0);
 
   /// [Short] operations.
   public static final NumberType<Short> SHORT = new NumberType<>((short) 0, (short) 1,
-                                                                 (actual, other) -> (short) abs(other - actual),
-                                                                 (value, other) -> value > other,
+                                                                 NumberType::absDiff,
                                                                  Objects::equals,
                                                                  number -> (number & 1) == 0);
 
   /// [Integer] operations.
   public static final NumberType<Integer> INTEGER = new NumberType<>(0, 1,
-                                                                     (actual, other) -> abs(actual - other),
-                                                                     (value, other) -> value > other,
+                                                                     NumberType::absDiff,
                                                                      Objects::equals,
                                                                      number -> (number & 1) == 0);
 
   /// [Long] operations.
   public static final NumberType<Long> LONG = new NumberType<>(0L, 1L,
-                                                               (actual, other) -> abs(actual - other),
-                                                               (value, other) -> value > other,
+                                                               NumberType::absDiff,
                                                                Objects::equals,
                                                                number -> (number & 1L) == 0L);
 
   /// [BigInteger] operations.
   public static final NumberType<BigInteger> BIG_INTEGER = new NumberType<>(BigInteger.ZERO, BigInteger.ONE,
                                                                             (actual, other) -> actual.subtract(other).abs(),
-                                                                            (value, other) -> value.compareTo(other) > 0,
                                                                             Objects::equals,
                                                                             null);
 
@@ -72,43 +69,38 @@ public final class NumberType<N extends Number & Comparable<N>> {
   /// Equality is based on [BigDecimal#compareTo(BigDecimal)], so `1.0` equals `1.00`.
   public static final NumberType<BigDecimal> BIG_DECIMAL = new NumberType<>(BigDecimal.ZERO, BigDecimal.ONE,
                                                                             (actual, other) -> actual.subtract(other).abs(),
-                                                                            (value, other) -> value.compareTo(other) > 0,
                                                                             NumberType::areEqualByComparison,
                                                                             null);
 
   /// [Float] operations.
   public static final NumberType<Float> FLOAT = new NumberType<>(0.0f, 1.0f,
                                                                  NumberType::absDiff,
-                                                                 (value, other) -> value.compareTo(other) > 0,
                                                                  Objects::equals,
                                                                  null, Float.NaN);
 
   /// [Double] operations.
   public static final NumberType<Double> DOUBLE = new NumberType<>(0.0d, 1.0d,
                                                                    NumberType::absDiff,
-                                                                   (value, other) -> value.compareTo(other) > 0,
                                                                    Objects::equals,
                                                                    null, Double.NaN);
 
   private final N zero;
   private final N one;
-  private final BinaryOperator<N> absDiff;
-  private final BiPredicate<N, N> isGreaterThan;
+  private final BiFunction<N, N, Number> absDiff;
   private final BiPredicate<N, N> areEqual;
   private final Predicate<N> isEven;
   private final N nan;
 
-  private NumberType(N zero, N one, BinaryOperator<N> absDiff, BiPredicate<N, N> isGreaterThan,
-                     BiPredicate<N, N> areEqual, Predicate<N> isEven) {
-    this(zero, one, absDiff, isGreaterThan, areEqual, isEven, null);
+  private NumberType(N zero, N one, BiFunction<N, N, Number> absDiff, BiPredicate<N, N> areEqual,
+                     Predicate<N> isEven) {
+    this(zero, one, absDiff, areEqual, isEven, null);
   }
 
-  private NumberType(N zero, N one, BinaryOperator<N> absDiff, BiPredicate<N, N> isGreaterThan,
-                     BiPredicate<N, N> areEqual, Predicate<N> isEven, N nan) {
+  private NumberType(N zero, N one, BiFunction<N, N, Number> absDiff, BiPredicate<N, N> areEqual,
+                     Predicate<N> isEven, N nan) {
     this.zero = zero;
     this.one = one;
     this.absDiff = absDiff;
-    this.isGreaterThan = isGreaterThan;
     this.areEqual = areEqual;
     this.isEven = isEven;
     this.nan = nan;
@@ -137,20 +129,15 @@ public final class NumberType<N extends Number & Comparable<N>> {
 
   /// Returns the absolute difference between two values.
   ///
+  /// The difference of two whole numbers can be too large for their type (e.g. `Integer.MAX_VALUE - Integer.MIN_VALUE`):
+  /// it is then returned in a wider type ([Integer] for [Byte] and [Short], [Long] for [Integer] and [BigInteger] for
+  /// [Long]) instead of overflowing.
+  ///
   /// @param actual the first value
   /// @param other the second value
-  /// @return the absolute difference
-  public N absDiff(N actual, N other) {
+  /// @return the absolute difference, in this number type if it fits, in a wider type otherwise
+  public Number absDiff(N actual, N other) {
     return absDiff.apply(actual, other);
-  }
-
-  /// Checks whether the first value is greater than the second.
-  ///
-  /// @param value the first value
-  /// @param other the second value
-  /// @return whether the first value is greater
-  public boolean isGreaterThan(N value, N other) {
-    return isGreaterThan.test(value, other);
   }
 
   /// Checks whether two values are equal.
@@ -172,36 +159,84 @@ public final class NumberType<N extends Number & Comparable<N>> {
     return isEven.test(number);
   }
 
-  /// Returns whether the given value is `NaN` or infinite.
+  /// Returns whether the given number is a [Float] or a [Double].
   ///
-  /// @param value the value to check
-  /// @return whether the value is `NaN` or infinite
-  static boolean isNanOrInfinite(Number value) {
-    double doubleValue = value.doubleValue();
-    return Double.isNaN(doubleValue) || Double.isInfinite(doubleValue);
+  /// @param number the number to check
+  /// @return whether the number is a floating point number
+  static boolean isFloatingPoint(Number number) {
+    return number instanceof Float || number instanceof Double;
   }
 
-  /// Returns the absolute difference between two numbers, computed with [BigDecimal] to avoid floating point errors.
+  /// Returns whether the given number is a `NaN` or infinite [Float] or [Double].
   ///
-  /// @param number1 the first number
-  /// @param number2 the second number
-  /// @return the absolute difference
-  static BigDecimal absBigDecimalDiff(Number number1, Number number2) {
-    BigDecimal number1AsBigDecimal = new BigDecimal(String.valueOf(number1));
-    BigDecimal number2AsBigDecimal = new BigDecimal(String.valueOf(number2));
-    return number1AsBigDecimal.subtract(number2AsBigDecimal).abs();
+  /// @param number the number to check
+  /// @return whether the number is a `NaN` or infinite floating point number
+  static boolean isNanOrInfinite(Number number) {
+    return isFloatingPoint(number) && !Double.isFinite(number.doubleValue());
+  }
+
+  /// Converts the given number to a [BigDecimal] without losing precision.
+  ///
+  /// [Float] and [Double] values are converted from their decimal representation (`0.1` is `0.1`, not its binary
+  /// approximation), except subnormal values which are converted from their exact binary value.
+  ///
+  /// @param number the number to convert, not `NaN` nor infinite
+  /// @return the number as a `BigDecimal`
+  static BigDecimal toBigDecimal(Number number) {
+    if (number instanceof BigDecimal bigDecimal) return bigDecimal;
+    if (number instanceof BigInteger bigInteger) return new BigDecimal(bigInteger);
+    if (isFloatingPoint(number)) {
+      // the shortest decimal representation of a subnormal value keeps very few significant digits (Double.MIN_VALUE
+      // is 4.9E-324 and 2 * Double.MIN_VALUE is 9.9E-324), so use its exact binary value instead
+      return isSubnormal(number) ? new BigDecimal(number.doubleValue()) : new BigDecimal(number.toString());
+    }
+    return BigDecimal.valueOf(number.longValue());
+  }
+
+  private static boolean isSubnormal(Number number) {
+    double absValue = Math.abs(number.doubleValue());
+    double minNormal = number instanceof Float ? Float.MIN_NORMAL : Double.MIN_NORMAL;
+    return absValue != 0 && absValue < minNormal;
+  }
+
+  // whole number differences are computed in a wider type to avoid overflow and only narrowed back when they fit
+
+  private static Number absDiff(Byte actual, Byte other) {
+    int diff = abs(actual - other);
+    if (diff <= Byte.MAX_VALUE) return (byte) diff;
+    return diff;
+  }
+
+  private static Number absDiff(Short actual, Short other) {
+    int diff = abs(actual - other);
+    if (diff <= Short.MAX_VALUE) return (short) diff;
+    return diff;
+  }
+
+  private static Number absDiff(Integer actual, Integer other) {
+    long diff = abs((long) actual - other);
+    if (diff <= Integer.MAX_VALUE) return (int) diff;
+    return diff;
+  }
+
+  private static Number absDiff(Long actual, Long other) {
+    try {
+      return absExact(subtractExact(actual, other));
+    } catch (ArithmeticException overflow) {
+      return BigInteger.valueOf(actual).subtract(BigInteger.valueOf(other)).abs();
+    }
   }
 
   private static Float absDiff(Float actual, Float other) {
     return isNanOrInfinite(actual) || isNanOrInfinite(other)
         ? abs(actual - other)
-        : abs(absBigDecimalDiff(actual, other).floatValue());
+        : toBigDecimal(actual).subtract(toBigDecimal(other)).abs().floatValue();
   }
 
   private static Double absDiff(Double actual, Double other) {
     return isNanOrInfinite(actual) || isNanOrInfinite(other)
         ? abs(actual - other)
-        : abs(absBigDecimalDiff(actual, other).doubleValue());
+        : toBigDecimal(actual).subtract(toBigDecimal(other)).abs().doubleValue();
   }
 
   private static boolean areEqualByComparison(BigDecimal value, BigDecimal other) {

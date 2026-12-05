@@ -128,4 +128,28 @@ class IntegerAssert_isCloseTo_integer_Test {
                                                   abs(actual - expected)).create());
   }
 
+  @Test
+  void should_fail_if_difference_overflows_int() {
+    // GIVEN
+    Integer actual = Integer.MAX_VALUE;
+    Integer expected = Integer.MIN_VALUE;
+    Integer offset = 1;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isCloseTo(expected, within(offset)));
+    // THEN
+    then(assertionError).hasMessage(shouldBeEqual(actual, expected, within(offset), 4294967295L).create());
+  }
+
+  @Test
+  void should_fail_if_difference_with_min_value_overflows_int() {
+    // GIVEN
+    Integer actual = 0;
+    Integer expected = Integer.MIN_VALUE;
+    Integer offset = 0;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isCloseTo(expected, within(offset)));
+    // THEN
+    then(assertionError).hasMessage(shouldBeEqual(actual, expected, within(offset), 2147483648L).create());
+  }
+
 }

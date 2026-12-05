@@ -249,4 +249,23 @@ class DoubleAssert_isNotCloseTo_primitive_double_Test {
     then(assertionError).hasMessage(shouldNotBeEqual(NEGATIVE_INFINITY, NEGATIVE_INFINITY, byLessThan(ONE), NaN).create());
   }
 
+  // the exact difference 12345.67890111111021098765434 rounds down to 12345.67890111111 as a double
+  @Test
+  void should_pass_if_exact_difference_is_greater_than_given_offset_even_if_it_rounds_to_it() {
+    assertThat(12345.678901234567).isNotCloseTo(1.2345678901234566E-7, within(12345.67890111111));
+  }
+
+  // the exact difference 0.99999999999999999 rounds to 1.0 as a double
+  @Test
+  void should_fail_if_exact_difference_is_less_than_given_strict_offset_even_if_it_rounds_to_it() {
+    // GIVEN
+    double actual = 1.0;
+    double expected = 1.0E-17;
+    Offset<Double> offset = byLessThan(1.0);
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isNotCloseTo(expected, offset));
+    // THEN
+    then(assertionError).hasMessage(shouldNotBeEqual(actual, expected, offset, 1.0).create());
+  }
+
 }

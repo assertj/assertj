@@ -35,7 +35,7 @@ public class ShouldBeEqualWithinOffset extends BasicErrorMessageFactory {
    * @return the created {@code ErrorMessageFactory}.
    */
   public static <T extends Number> ErrorMessageFactory shouldBeEqual(T actual, T expected, Offset<T> offset,
-                                                                     T difference) {
+                                                                     Number difference) {
     return new ShouldBeEqualWithinOffset(actual, expected, offset, difference);
   }
 

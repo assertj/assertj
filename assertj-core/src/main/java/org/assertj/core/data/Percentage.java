@@ -27,15 +27,14 @@ public final class Percentage {
   /** The percentage value. */
   public final double value;
 
-  /**
-   * Creates a new {@link org.assertj.core.data.Percentage}.
-   *
-   * @param value the value of the percentage.
-   * @return the created {@code Percentage}.
-   * @throws NullPointerException if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   */
+  /// Creates a new [Percentage].
+  ///
+  /// @param value the value of the percentage.
+  /// @return the created `Percentage`.
+  /// @throws IllegalArgumentException if the given value is infinite or `NaN`.
+  /// @throws IllegalArgumentException if the given value is negative.
   public static Percentage withPercentage(double value) {
+    checkArgument(Double.isFinite(value), "The percentage value <%s> should be finite", value);
     checkArgument(value >= 0, "The percentage value <%s> should be greater than or equal to zero", value);
     return new Percentage(value);
   }

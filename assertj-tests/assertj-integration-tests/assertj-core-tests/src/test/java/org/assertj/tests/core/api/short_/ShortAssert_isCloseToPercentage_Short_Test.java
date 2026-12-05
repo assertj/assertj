@@ -106,4 +106,16 @@ class ShortAssert_isCloseToPercentage_Short_Test {
     then(assertionError).hasMessage(shouldBeEqualWithinPercentage(ONE, TEN, withPercentage(10), (short) 9).create());
   }
 
+  @Test
+  void should_fail_if_difference_overflows_short() {
+    // GIVEN
+    Short actual = Short.MAX_VALUE;
+    Short expected = Short.MIN_VALUE;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isCloseTo(expected, withPercentage(10)));
+    // THEN
+    then(assertionError).hasMessage(shouldBeEqualWithinPercentage(actual, expected, withPercentage(10),
+                                                                  65535).create());
+  }
+
 }

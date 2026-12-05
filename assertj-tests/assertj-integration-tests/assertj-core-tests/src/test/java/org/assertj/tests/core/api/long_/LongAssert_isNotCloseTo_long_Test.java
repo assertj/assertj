@@ -117,4 +117,10 @@ class LongAssert_isNotCloseTo_long_Test {
     then(assertionError).hasMessage(shouldNotBeEqual(actual, other, within(offset), abs(actual - other)).create());
   }
 
+  @Test
+  void should_pass_if_difference_overflows_long() {
+    assertThat(Long.MAX_VALUE).isNotCloseTo(Long.MIN_VALUE, within(1L));
+    assertThat(Long.MAX_VALUE).isNotCloseTo(Long.MIN_VALUE, byLessThan(1L));
+  }
+
 }

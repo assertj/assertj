@@ -106,4 +106,16 @@ class ByteAssert_isCloseToPercentage_byte_Test {
     then(assertionError).hasMessage(shouldBeEqualWithinPercentage(ONE, TEN, withPercentage(10), (byte) 9).create());
   }
 
+  @Test
+  void should_fail_if_difference_overflows_byte() {
+    // GIVEN
+    Byte actual = Byte.MAX_VALUE;
+    Byte expected = Byte.MIN_VALUE;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isCloseTo(expected, withPercentage(10)));
+    // THEN
+    then(assertionError).hasMessage(shouldBeEqualWithinPercentage(actual, expected, withPercentage(10),
+                                                                  255).create());
+  }
+
 }

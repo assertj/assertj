@@ -28,9 +28,10 @@ import static org.assertj.core.internal.CommonValidations.checkNumberIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkOffsetIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkPercentageIsNotNull;
 import static org.assertj.core.internal.ComparableAssertions.assertNotNull;
+import static org.assertj.core.internal.NumberType.isNanOrInfinite;
+import static org.assertj.core.internal.NumberType.toBigDecimal;
 
 import java.math.BigDecimal;
-import java.math.BigInteger;
 
 import org.assertj.core.api.AssertionInfo;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
@@ -40,8 +41,8 @@ import org.assertj.core.error.AssertionErrorCreator;
 
 /// Reusable assertions for numbers.
 ///
-/// The methods are static and stateless. Type-specific operations (zero, one, absolute difference, ordering,
-/// equality, NaN) come from the given [NumberType]. Only the assertions comparing values according to the
+/// The methods are static and stateless. Type-specific operations (zero, one, absolute difference, equality,
+/// NaN) come from the given [NumberType]. Only the assertions comparing values according to the
 /// assertion's comparison strategy take a [ComparisonStrategy]; zero, one, NaN and closeness checks always use the
 /// number type's own arithmetic.
 ///
@@ -180,9 +181,8 @@ public final class NumberAssertions {
     checkNumberIsNotNull(expected);
 
     if (numberType.areEqual(actual, expected)) return; // handles correctly NaN comparison
-    N diff = numberType.absDiff(actual, expected);
-    if (!offset.strict && numberType.isGreaterThan(diff, offset.value)
-        || offset.strict && isGreaterThanOrEqualTo(numberType, diff, offset.value))
+    Number diff = numberType.absDiff(actual, expected);
+    if (isBeyondOffset(actual, expected, diff, offset))
       throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldBeEqual(actual, expected, offset, diff));
   }
 
@@ -203,12 +203,9 @@ public final class NumberAssertions {
     checkOffsetIsNotNull(offset);
     checkNumberIsNotNull(expected);
 
-    N diff = numberType.absDiff(actual, expected);
+    Number diff = numberType.absDiff(actual, expected);
     // equal values are always too close, as for assertIsCloseTo (this matters for NaN and infinities whose diff is NaN)
-    if (!numberType.areEqual(actual, expected)) {
-      if (offset.strict && isGreaterThanOrEqualTo(numberType, diff, offset.value)) return;
-      if (!offset.strict && numberType.isGreaterThan(diff, offset.value)) return;
-    }
+    if (!numberType.areEqual(actual, expected) && isBeyondOffset(actual, expected, diff, offset)) return;
     throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldNotBeEqual(actual, expected, offset, diff));
   }
 
@@ -351,44 +348,30 @@ public final class NumberAssertions {
     throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldNotBeInfinite(actual));
   }
 
-  private static <N extends Number & Comparable<N>> boolean isGreaterThanOrEqualTo(NumberType<N> numberType, N value,
-                                                                                   N other) {
-    return numberType.areEqual(value, other) || numberType.isGreaterThan(value, other);
+  // a difference equal to the offset is beyond a strict offset only
+  private static boolean isBeyondOffset(Number actual, Number expected, Number diff, Offset<? extends Number> offset) {
+    int comparison = compareDiffToOffset(actual, expected, diff, offset.value);
+    return offset.strict ? comparison >= 0 : comparison > 0;
   }
 
-  private static boolean isFloatingPoint(Number number) {
-    return number instanceof Float || number instanceof Double;
+  // The difference is compared exactly with BigDecimal (decimal representation for float and double, as for percentage
+  // checks) since the absDiff value may have been rounded to the number type, except when NaN or infinities are
+  // involved as BigDecimal can't represent them: Double.compare then orders the difference as Double.compareTo does.
+  private static int compareDiffToOffset(Number actual, Number expected, Number diff, Number offset) {
+    if (isNanOrInfinite(actual) || isNanOrInfinite(expected)) return Double.compare(diff.doubleValue(), offset.doubleValue());
+    // the exact difference of finite values is finite, hence less than an infinite offset (an offset can't be NaN)
+    if (isNanOrInfinite(offset)) return -1;
+    return exactAbsDiff(actual, expected).compareTo(toBigDecimal(offset));
   }
 
   // percentage checks are computed exactly with BigDecimal (decimal representation for float and double, as absDiff
   // does) to avoid double rounding and overflow, except for NaN and infinities which BigDecimal can't represent
-  private static boolean isNanOrInfinite(Number number) {
-    return isFloatingPoint(number) && !Double.isFinite(number.doubleValue());
-  }
-
   private static BigDecimal exactAbsDiff(Number actual, Number other) {
     return toBigDecimal(actual).subtract(toBigDecimal(other)).abs();
   }
 
   private static BigDecimal exactAcceptableDiff(Number other, Percentage percentage) {
     return BigDecimal.valueOf(percentage.value).multiply(toBigDecimal(other)).movePointLeft(2).abs();
-  }
-
-  private static boolean isSubnormal(Number number) {
-    double absValue = Math.abs(number.doubleValue());
-    double minNormal = number instanceof Float ? Float.MIN_NORMAL : Double.MIN_NORMAL;
-    return absValue != 0 && absValue < minNormal;
-  }
-
-  private static BigDecimal toBigDecimal(Number number) {
-    if (number instanceof BigDecimal bigDecimal) return bigDecimal;
-    if (number instanceof BigInteger bigInteger) return new BigDecimal(bigInteger);
-    if (isFloatingPoint(number)) {
-      // the shortest decimal representation of a subnormal value keeps very few significant digits (Double.MIN_VALUE
-      // is 4.9E-324 and 2 * Double.MIN_VALUE is 9.9E-324), so use its exact binary value instead
-      return isSubnormal(number) ? new BigDecimal(number.doubleValue()) : new BigDecimal(number.toString());
-    }
-    return BigDecimal.valueOf(number.longValue());
   }
 
 }

@@ -117,4 +117,10 @@ class IntegerAssert_isNotCloseTo_integer_Test {
     then(assertionError).hasMessage(shouldNotBeEqual(actual, other, within(offset), abs(actual - other)).create());
   }
 
+  @Test
+  void should_pass_if_difference_overflows_int() {
+    assertThat(Integer.MAX_VALUE).isNotCloseTo(Integer.MIN_VALUE, within(1));
+    assertThat(Integer.MAX_VALUE).isNotCloseTo(Integer.MIN_VALUE, byLessThan(1));
+  }
+
 }

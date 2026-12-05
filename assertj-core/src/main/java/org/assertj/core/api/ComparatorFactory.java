@@ -41,11 +41,11 @@ public class ComparatorFactory {
 
       @Override
       public int compare(Double double1, Double double2) {
-        if (isNanOrInfinite(precision)) {
+        if (!Double.isFinite(precision)) {
           throw new IllegalArgumentException("Precision should not be Nan or Infinity!");
         }
         // handle NAN or Infinity cases with Java Float behavior (and not BigDecimal that are used afterwards)
-        if (isNanOrInfinite(double1) || isNanOrInfinite(double2)) {
+        if (!Double.isFinite(double1) || !Double.isFinite(double2)) {
           return Double.compare(double1, double2);
         }
         // if floats are close enough they are considered equal, otherwise we compare as BigDecimal which does exact computation.
@@ -71,11 +71,11 @@ public class ComparatorFactory {
 
       @Override
       public int compare(Float float1, Float float2) {
-        if (isNanOrInfinite(precision)) {
+        if (!Float.isFinite(precision)) {
           throw new IllegalArgumentException("Precision should not be Nan or Infinity!");
         }
         // handle NAN or Infinity cases with Java Float behavior (and not BigDecimal that are used afterwards)
-        if (isNanOrInfinite(float1) || isNanOrInfinite(float2)) {
+        if (!Float.isFinite(float1) || !Float.isFinite(float2)) {
           return Float.compare(float1, float2);
         }
         // if floats are close enough they are considered equal, otherwise we compare as BigDecimal which does exact computation.
@@ -117,11 +117,4 @@ public class ComparatorFactory {
     return absDifference.compareTo(precisionAsBigDecimal) <= 0;
   }
 
-  private static boolean isNanOrInfinite(float value) {
-    return Float.isNaN(value) || Float.isInfinite(value);
-  }
-
-  private static boolean isNanOrInfinite(double value) {
-    return Double.isNaN(value) || Double.isInfinite(value);
-  }
 }

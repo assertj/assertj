@@ -15,7 +15,6 @@
  */
 package org.assertj.core.api;
 
-import static java.lang.Math.abs;
 import static org.assertj.core.error.OptionalDoubleShouldHaveValueCloseToOffset.shouldHaveValueCloseToOffset;
 import static org.assertj.core.error.OptionalDoubleShouldHaveValueCloseToPercentage.shouldHaveValueCloseToPercentage;
 import static org.assertj.core.error.OptionalShouldBeEmpty.shouldBeEmpty;
@@ -187,8 +186,9 @@ public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptional
       try {
         assertIsCloseTo(info, NumberType.DOUBLE, actual.getAsDouble(), expectedValue, offset);
       } catch (AssertionError assertionError) {
-        throwAssertionError(shouldHaveValueCloseToOffset(actual, expectedValue, offset,
-                                                         abs(expectedValue - actual.getAsDouble())));
+        // report the difference computed as the check did
+        double difference = NumberType.DOUBLE.absDiff(actual.getAsDouble(), expectedValue).doubleValue();
+        throwAssertionError(shouldHaveValueCloseToOffset(actual, expectedValue, offset, difference));
       }
     });
   }

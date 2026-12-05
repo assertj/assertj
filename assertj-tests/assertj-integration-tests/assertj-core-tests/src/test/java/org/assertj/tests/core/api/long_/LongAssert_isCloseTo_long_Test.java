@@ -25,6 +25,8 @@ import static org.assertj.core.error.ShouldBeEqualWithinOffset.shouldBeEqual;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
+import java.math.BigInteger;
+
 import org.assertj.core.data.Offset;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -126,6 +128,19 @@ class LongAssert_isCloseTo_long_Test {
     // THEN
     then(assertionError).hasMessage(shouldBeEqual(actual, expected, byLessThan(offset),
                                                   abs(actual - expected)).create());
+  }
+
+  @Test
+  void should_fail_if_difference_overflows_long() {
+    // GIVEN
+    Long actual = Long.MAX_VALUE;
+    Long expected = Long.MIN_VALUE;
+    Long offset = 1L;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isCloseTo(expected, within(offset)));
+    // THEN
+    then(assertionError).hasMessage(shouldBeEqual(actual, expected, within(offset),
+                                                  new BigInteger("18446744073709551615")).create());
   }
 
 }

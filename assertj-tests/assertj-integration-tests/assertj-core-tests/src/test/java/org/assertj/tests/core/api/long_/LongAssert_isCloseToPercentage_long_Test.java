@@ -24,6 +24,8 @@ import static org.assertj.core.error.ShouldBeEqualWithinPercentage.shouldBeEqual
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
+import java.math.BigInteger;
+
 import org.assertj.core.data.Percentage;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -104,6 +106,18 @@ class LongAssert_isCloseToPercentage_long_Test {
     var assertionError = expectAssertionError(() -> assertThat(ONE).isCloseTo(TEN, withPercentage(TEN)));
     // THEN
     then(assertionError).hasMessage(shouldBeEqualWithinPercentage(ONE, TEN, withPercentage(10L), 9L).create());
+  }
+
+  @Test
+  void should_fail_if_difference_overflows_long() {
+    // GIVEN
+    Long actual = Long.MAX_VALUE;
+    Long expected = Long.MIN_VALUE;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isCloseTo(expected, withPercentage(10)));
+    // THEN
+    then(assertionError).hasMessage(shouldBeEqualWithinPercentage(actual, expected, withPercentage(10),
+                                                                  new BigInteger("18446744073709551615")).create());
   }
 
 }

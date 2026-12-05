@@ -117,4 +117,10 @@ class ByteAssert_isNotCloseTo_byte_Test {
     then(assertionError).hasMessage(shouldNotBeEqual(actual, other, within(offset), (byte) abs(actual - other)).create());
   }
 
+  @Test
+  void should_pass_if_difference_overflows_byte() {
+    assertThat(Byte.MAX_VALUE).isNotCloseTo(Byte.MIN_VALUE, within((byte) 1));
+    assertThat(Byte.MAX_VALUE).isNotCloseTo(Byte.MIN_VALUE, byLessThan((byte) 1));
+  }
+
 }

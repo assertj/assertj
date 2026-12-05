@@ -33,7 +33,8 @@ public class ShouldNotBeEqualWithinOffset extends BasicErrorMessageFactory {
    * @param difference the effective difference between actual and expected.
    * @return the created {@code ErrorMessageFactory}.
    */
-  public static <T extends Number> ErrorMessageFactory shouldNotBeEqual(T actual, T expected, Offset<T> offset, T difference) {
+  public static <T extends Number> ErrorMessageFactory shouldNotBeEqual(T actual, T expected, Offset<T> offset,
+                                                                        Number difference) {
     return new ShouldNotBeEqualWithinOffset(actual, expected, offset, difference);
   }
 

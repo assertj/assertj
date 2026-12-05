@@ -122,4 +122,16 @@ class ByteAssert_isCloseTo_byte_Test {
                                                   (byte) abs(actual - expected)).create());
   }
 
+  @Test
+  void should_fail_if_difference_overflows_byte() {
+    // GIVEN
+    Byte actual = Byte.MAX_VALUE;
+    Byte expected = Byte.MIN_VALUE;
+    Byte offset = (byte) 1;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isCloseTo(expected, within(offset)));
+    // THEN
+    then(assertionError).hasMessage(shouldBeEqual(actual, expected, within(offset), 255).create());
+  }
+
 }
