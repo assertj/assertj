@@ -23,6 +23,7 @@ import static org.assertj.core.error.ShouldBeBeforeOrEqualTo.shouldBeBeforeOrEqu
 import static org.assertj.core.error.ShouldBeBetween.shouldBeBetween;
 import static org.assertj.core.error.ShouldBeEqualIgnoringTimezone.shouldBeEqualIgnoringTimezone;
 import static org.assertj.core.error.ShouldHaveSameHourAs.shouldHaveSameHourAs;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
 import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
@@ -37,7 +38,6 @@ import java.time.temporal.TemporalUnit;
 
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Objects;
 
 /**
  * Assertions for {@link java.time.OffsetTime} type from new Date &amp; Time API introduced in Java 8.
@@ -76,7 +76,7 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
    */
   public SELF isBefore(OffsetTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertOffsetTimeParameterIsNotNull(other);
       if (hasCustomComparator()) {
         assertIsBefore(info, comparisonStrategy, actual, other);
@@ -127,7 +127,7 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
    */
   public SELF isBeforeOrEqualTo(OffsetTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertOffsetTimeParameterIsNotNull(other);
       if (hasCustomComparator()) {
         assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
@@ -178,7 +178,7 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
    */
   public SELF isAfterOrEqualTo(OffsetTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertOffsetTimeParameterIsNotNull(other);
       if (hasCustomComparator()) {
         assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
@@ -229,7 +229,7 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
    */
   public SELF isAfter(OffsetTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertOffsetTimeParameterIsNotNull(other);
       if (hasCustomComparator()) {
         assertIsAfter(info, comparisonStrategy, actual, other);
@@ -415,7 +415,7 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
    */
   public SELF isEqualToIgnoringTimezone(OffsetTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertOffsetTimeParameterIsNotNull(other);
       if (!areEqualIgnoringTimezone(actual, other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqualIgnoringTimezone(actual, other));
@@ -453,7 +453,7 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
    */
   public SELF hasSameHourAs(OffsetTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertOffsetTimeParameterIsNotNull(other);
       if (!haveSameHourField(actual, other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveSameHourAs(actual, other));
@@ -576,7 +576,7 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
   // compares on the time-line like OffsetTime.isBefore/isAfter, unlike OffsetTime.compareTo which also compares the
   // local time of values representing the same instant
   private void assertIsInTimeLineRange(OffsetTime start, OffsetTime end, boolean inclusive) {
-    Objects.instance().assertNotNull(info, actual);
+    assertNotNull(info, actual);
     requireNonNull(start, "The start range to compare actual with should not be null");
     requireNonNull(end, "The end range to compare actual with should not be null");
     boolean validBounds = inclusive ? !start.isAfter(end) : start.isBefore(end);

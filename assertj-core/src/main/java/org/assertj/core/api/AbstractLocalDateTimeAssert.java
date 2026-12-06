@@ -23,6 +23,7 @@ import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveMonth;
 import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
 import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
@@ -46,7 +47,6 @@ import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.data.TemporalUnitOffset;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.ChronoLocalDateTimeComparator;
-import org.assertj.core.internal.Objects;
 
 /**
  * Assertions for {@link LocalDateTime} type from new Date &amp; Time API introduced in Java 8.
@@ -486,7 +486,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF isInThePast() {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.isBefore(LocalDateTime.now()))
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeInThePast(actual));
     });
@@ -506,7 +506,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF isInTheFuture() {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.isAfter(LocalDateTime.now()))
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeInTheFuture(actual));
     });
@@ -656,7 +656,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF hasYear(int year) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (actual.getYear() != year) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveDateField(actual, "year", year));
       }
@@ -683,7 +683,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
   public SELF hasMonth(Month month) {
     checkArgument(month != null, "The given Month should not be null");
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.getMonth().equals(month)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveMonth(actual, month));
       }
@@ -708,7 +708,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF hasMonthValue(int monthVal) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (actual.getMonthValue() != monthVal) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveDateField(actual, "month", monthVal));
       }
@@ -733,7 +733,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF hasDayOfMonth(int dayOfMonth) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (actual.getDayOfMonth() != dayOfMonth) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveDateField(actual, "day of month", dayOfMonth));
       }
@@ -758,7 +758,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF hasHour(int hour) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (actual.getHour() != hour) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveDateField(actual, "hour", hour));
       }
@@ -783,7 +783,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF hasMinute(int minute) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (actual.getMinute() != minute) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveDateField(actual, "minute", minute));
       }
@@ -808,7 +808,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF hasSecond(int second) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (actual.getSecond() != second) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveDateField(actual, "second", second));
       }
@@ -833,7 +833,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF hasNano(int nano) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (actual.getNano() != nano) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveDateField(actual, "nanosecond", nano));
       }

@@ -18,6 +18,7 @@ package org.assertj.core.api.throwable;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.BDDAssertions.thenExceptionOfType;
+import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
 import static org.assertj.core.testkit.ThrowingCallableFactory.codeThrowing;
 import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 
@@ -62,5 +63,15 @@ class ExpectThrowableAssert_isThrownBy_Test {
     var assertionError = expectAssertionError(() -> assertThatExceptionOfType(NoSuchElementException.class).isThrownBy(() -> {}));
     // THEN
     then(assertionError).hasMessage("%nExpecting code to throw a java.util.NoSuchElementException, but no throwable was thrown.".formatted());
+  }
+
+  @Test
+  void should_fail_if_thrown_exception_is_not_of_the_expected_type() {
+    // GIVEN
+    IllegalStateException exception = new IllegalStateException("boom!");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThatExceptionOfType(NoSuchElementException.class).isThrownBy(codeThrowing(exception)));
+    // THEN
+    then(assertionError).hasMessage(shouldBeInstance(exception, NoSuchElementException.class).create());
   }
 }

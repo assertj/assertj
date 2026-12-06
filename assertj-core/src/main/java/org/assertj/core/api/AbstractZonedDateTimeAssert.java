@@ -19,6 +19,7 @@ import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
 import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
 import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
@@ -40,7 +41,6 @@ import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.ChronoZonedDateTimeByInstantComparator;
-import org.assertj.core.internal.Objects;
 
 /**
  * Base class for assertions on {@link ZonedDateTime} values.
@@ -571,7 +571,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isInThePast() {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.isBefore(ZonedDateTime.now(actual.getZone())))
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeInThePast(actual));
     });
@@ -592,7 +592,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isInTheFuture() {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.isAfter(ZonedDateTime.now(actual.getZone())))
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeInTheFuture(actual));
     });

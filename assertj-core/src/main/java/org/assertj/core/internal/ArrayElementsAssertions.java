@@ -69,6 +69,7 @@ import static org.assertj.core.error.ShouldStartWith.shouldStartWith;
 import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsEmpty;
 import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsNull;
 import static org.assertj.core.internal.CommonErrors.iterableToLookForIsNull;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.CommonValidations.checkConditionIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkIndexValueIsValid;
 import static org.assertj.core.internal.CommonValidations.checkIterableIsNotNull;
@@ -963,10 +964,6 @@ public final class ArrayElementsAssertions {
     return assertionErrorCreator.assertionError(info, shouldEndWith(array, sequence, comparisonStrategy));
   }
 
-  static void assertNotNull(AssertionInfo info, Object array) {
-    Objects.instance().assertNotNull(info, array);
-  }
-
   private static void failIfEmptySinceActualIsNotEmpty(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
                                                        Object actual,
                                                        Object values) {
@@ -983,7 +980,7 @@ public final class ArrayElementsAssertions {
 
   public static void assertHasAtLeastOneElementOfType(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
                                                       Object[] actual, Class<?> type) {
-    Objects.instance().assertNotNull(info, actual);
+    assertNotNull(info, actual);
     for (Object element : actual) {
       if (type.isInstance(element)) return;
     }
@@ -992,7 +989,7 @@ public final class ArrayElementsAssertions {
 
   public static void assertHasOnlyElementsOfType(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
                                                  Object[] actual, Class<?> type) {
-    Objects.instance().assertNotNull(info, actual);
+    assertNotNull(info, actual);
     for (Object element : actual) {
       if (!type.isInstance(element)) {
         throw assertionErrorCreator.assertionError(info, shouldHaveOnlyElementsOfType(actual, type,
@@ -1004,7 +1001,7 @@ public final class ArrayElementsAssertions {
 
   public static void assertHasExactlyElementsOfTypes(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
                                                      Object[] actual, Class<?>... expectedTypes) {
-    Objects.instance().assertNotNull(info, actual);
+    assertNotNull(info, actual);
     List<Class<?>> actualTypeList = Stream.of(actual).map(Object::getClass).collect(toList());
     IterableDiff<Class<?>> typesDiff = diff(actualTypeList, list(expectedTypes));
     if (typesDiff.differencesFound()) {
@@ -1021,7 +1018,7 @@ public final class ArrayElementsAssertions {
 
   public static void assertDoesNotHaveAnyElementsOfTypes(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
                                                          Object[] actual, Class<?>... unexpectedTypes) {
-    Objects.instance().assertNotNull(info, actual);
+    assertNotNull(info, actual);
     Map<Class<?>, List<Object>> nonMatchingElementsByType = new LinkedHashMap<>();
     for (Object element : actual) {
       for (Class<?> type : unexpectedTypes) {

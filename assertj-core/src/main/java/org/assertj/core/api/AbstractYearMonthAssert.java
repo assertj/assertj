@@ -24,6 +24,7 @@ import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveMonth;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
 import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
@@ -37,8 +38,6 @@ import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Arrays;
-
-import org.assertj.core.internal.Objects;
 
 /**
  * Base class for all implementations of assertions for {@link YearMonth} type
@@ -75,7 +74,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    */
   public SELF isBefore(YearMonth other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertYearMonthParameterIsNotNull(other);
       if (hasCustomComparator()) {
         assertIsBefore(info, comparisonStrategy, actual, other);
@@ -124,7 +123,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    */
   public SELF isBeforeOrEqualTo(YearMonth other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertYearMonthParameterIsNotNull(other);
       if (hasCustomComparator()) {
         assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
@@ -176,7 +175,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    */
   public SELF isAfterOrEqualTo(YearMonth other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertYearMonthParameterIsNotNull(other);
       if (hasCustomComparator()) {
         assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
@@ -225,7 +224,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    */
   public SELF isAfter(YearMonth other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertYearMonthParameterIsNotNull(other);
       if (hasCustomComparator()) {
         assertIsAfter(info, comparisonStrategy, actual, other);
@@ -365,7 +364,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    */
   public SELF isInThePast() {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.isBefore(YearMonth.now())) throwAssertionError(shouldBeInThePast(actual));
     });
   }
@@ -386,7 +385,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    */
   public SELF isCurrentYearMonth() {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.equals(YearMonth.now())) throwAssertionError(shouldBeCurrentYearMonth(actual));
     });
   }
@@ -404,7 +403,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    */
   public SELF isInTheFuture() {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.isAfter(YearMonth.now())) throwAssertionError(shouldBeInTheFuture(actual));
     });
   }
@@ -546,7 +545,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    */
   public SELF hasYear(int year) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (actual.getYear() != year) throwAssertionError(shouldHaveDateField(actual, "year", year));
     });
   }
@@ -568,7 +567,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    */
   public SELF hasMonth(Month month) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.getMonth().equals(month)) throwAssertionError(shouldHaveMonth(actual, month));
     });
   }
@@ -590,7 +589,7 @@ public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAsse
    */
   public SELF hasMonthValue(int month) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (actual.getMonthValue() != month) throwAssertionError(shouldHaveDateField(actual, "month", month));
     });
   }

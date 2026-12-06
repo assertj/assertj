@@ -17,6 +17,7 @@ package org.assertj.core.api;
 
 import static java.util.Objects.requireNonNull;
 import static org.assertj.core.error.ShouldBeCloseTo.shouldBeCloseTo;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 
 import java.time.temporal.Temporal;
 import java.time.temporal.TemporalUnit;
@@ -28,7 +29,6 @@ import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Objects;
 
 /**
  * Base class for all implementations of assertions for {@link Temporal}s.
@@ -79,7 +79,7 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
    */
   public SELF isCloseTo(TEMPORAL other, TemporalOffset<? super TEMPORAL> offset) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       requireNonNull(other, "The temporal object to compare actual with should not be null");
       requireNonNull(offset, "The offset should not be null");
       if (offset.isBeyondOffset(actual, other)) {

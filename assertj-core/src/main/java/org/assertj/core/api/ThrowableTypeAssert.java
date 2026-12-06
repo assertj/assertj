@@ -16,6 +16,7 @@
 package org.assertj.core.api;
 
 import static java.util.Objects.requireNonNull;
+import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
 import static org.assertj.core.util.Throwables.catchThrowable;
 
 import org.assertj.core.annotation.CheckReturnValue;
@@ -23,7 +24,6 @@ import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.assertj.core.description.Description;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.error.BasicErrorMessageFactory;
-import org.assertj.core.internal.Objects;
 
 /**
  * Assertion class checking {@link Throwable} type.
@@ -79,7 +79,8 @@ public class ThrowableTypeAssert<T extends Throwable> implements Descriptable<Th
     }
     var info = new WritableAssertionInfo();
     info.description(description);
-    Objects.instance().assertIsInstanceOf(info, throwable, expectedThrowableType);
+    if (!expectedThrowableType.isInstance(throwable))
+      throw AssertionErrorCreator.instance().assertionError(info, shouldBeInstance(throwable, expectedThrowableType));
     return throwable;
   }
 

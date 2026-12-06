@@ -23,6 +23,7 @@ import static org.assertj.core.error.ShouldBeEqualIgnoringTimezone.shouldBeEqual
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
 import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
 import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
@@ -42,7 +43,6 @@ import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.data.TemporalUnitOffset;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Objects;
 import org.assertj.core.internal.OffsetDateTimeByInstantComparator;
 
 /**
@@ -625,7 +625,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isEqualToIgnoringTimezone(OffsetDateTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertOffsetDateTimeParameterIsNotNull(other);
       if (!areEqualIgnoringTimezone(actual, other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqualIgnoringTimezone(actual, other));
@@ -648,7 +648,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isInThePast() {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.isBefore(OffsetDateTime.now(actual.getOffset())))
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeInThePast(actual));
     });
@@ -669,7 +669,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isInTheFuture() {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.isAfter(OffsetDateTime.now(actual.getOffset())))
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeInTheFuture(actual));
     });
@@ -877,7 +877,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isAtSameInstantAs(OffsetDateTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertOffsetDateTimeParameterIsNotNull(other);
       if (!actual.toInstant().equals(other.toInstant()))
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeAtSameInstant(actual, other));

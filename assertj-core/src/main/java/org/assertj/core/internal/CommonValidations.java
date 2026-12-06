@@ -25,6 +25,7 @@ import static org.assertj.core.error.ShouldHaveSizeGreaterThan.shouldHaveSizeGre
 import static org.assertj.core.error.ShouldHaveSizeGreaterThanOrEqualTo.shouldHaveSizeGreaterThanOrEqualTo;
 import static org.assertj.core.error.ShouldHaveSizeLessThan.shouldHaveSizeLessThan;
 import static org.assertj.core.error.ShouldHaveSizeLessThanOrEqualTo.shouldHaveSizeLessThanOrEqualTo;
+import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsEmpty;
 import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsNull;
 import static org.assertj.core.internal.CommonErrors.iterableOfValuesToLookForIsEmpty;
@@ -56,6 +57,15 @@ public final class CommonValidations {
   private static final AssertionErrorCreator ASSERTION_ERROR_CREATOR = AssertionErrorCreator.instance();
 
   private CommonValidations() {}
+
+  /// Verifies that the actual value is not `null`.
+  ///
+  /// @param info contains information about the assertion
+  /// @param actual the actual value
+  /// @throws AssertionError if the actual value is `null`
+  public static void assertNotNull(AssertionInfo info, Object actual) {
+    if (actual == null) throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldNotBeNull());
+  }
 
   /// Verifies that the given index is not `null` and that its value is not greater than the given maximum.
   ///

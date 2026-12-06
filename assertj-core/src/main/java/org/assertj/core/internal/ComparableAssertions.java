@@ -19,6 +19,7 @@ import static java.util.Objects.requireNonNull;
 import static org.assertj.core.error.ShouldBeBetween.shouldBeBetween;
 import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import org.assertj.core.api.AssertionInfo;
@@ -256,15 +257,6 @@ public final class ComparableAssertions {
   public static <T> void assertIsStrictlyBetween(AssertionInfo info, ComparisonStrategy comparisonStrategy,
                                                  Comparable<? super T> actual, T start, T end) {
     assertIsInRange(info, comparisonStrategy, actual, start, end, false);
-  }
-
-  /// Asserts that the given value is not `null`.
-  ///
-  /// @param info contains information about the assertion.
-  /// @param actual the actual value.
-  /// @throws AssertionError if the actual value is `null`.
-  public static void assertNotNull(AssertionInfo info, Object actual) {
-    Objects.instance().assertNotNull(info, actual);
   }
 
   private static <T> void assertLessThan(AssertionInfo info, ComparisonStrategy comparisonStrategy,

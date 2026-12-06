@@ -24,10 +24,10 @@ import static org.assertj.core.error.ShouldNotBeEqualWithinOffset.shouldNotBeEqu
 import static org.assertj.core.error.ShouldNotBeEqualWithinPercentage.shouldNotBeEqualWithinPercentage;
 import static org.assertj.core.error.ShouldNotBeFinite.shouldNotBeFinite;
 import static org.assertj.core.error.ShouldNotBeInfinite.shouldNotBeInfinite;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.CommonValidations.checkNumberIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkOffsetIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkPercentageIsNotNull;
-import static org.assertj.core.internal.ComparableAssertions.assertNotNull;
 import static org.assertj.core.internal.NumberType.isNanOrInfinite;
 import static org.assertj.core.internal.NumberType.toBigDecimal;
 

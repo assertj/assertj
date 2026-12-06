@@ -31,6 +31,7 @@ import static org.assertj.core.error.ShouldSatisfy.shouldSatisfyExactlyInAnyOrde
 import static org.assertj.core.error.ShouldSatisfyOnlyOnce.shouldSatisfyOnlyOnce;
 import static org.assertj.core.error.ZippedElementsShouldSatisfy.zippedElementsShouldSatisfy;
 import static org.assertj.core.internal.ArrayElementsAssertions.assertIsArray;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.CommonValidations.checkPredicateIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkSizes;
 import static org.assertj.core.internal.CommonValidations.hasSameSizeAsCheck;
@@ -316,10 +317,6 @@ public final class IterableElementsAssertions {
   }
 
   // private section
-
-  private static void assertNotNull(AssertionInfo info, Iterable<?> actual) {
-    Objects.instance().assertNotNull(info, actual);
-  }
 
   private static void assertNotEmpty(AssertionInfo info, Iterable<?> actual) {
     assertNotNull(info, actual);
