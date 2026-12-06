@@ -15,6 +15,9 @@
  */
 package org.assertj.core.api;
 
+import static java.util.Objects.requireNonNull;
+import static org.assertj.core.error.ShouldHaveSameClass.shouldHaveSameClass;
+import static org.assertj.core.error.ShouldNotHaveSameClass.shouldNotHaveSameClass;
 import static org.assertj.core.error.ShouldStartWith.shouldStartWith;
 import static org.assertj.core.internal.CommonValidations.checkIsNotNull;
 import static org.assertj.core.util.Lists.newArrayList;
@@ -255,6 +258,35 @@ public class ListAssert<ELEMENT> extends
         super.isNotExactlyInstanceOf(type);
       }
     });
+  }
+
+  @Override
+  public ListAssert<ELEMENT> hasSameClassAs(Object other) {
+    return executeAssertion(() -> {
+      if (actual instanceof ListFromStream) {
+        var stream = asListFromStream().stream;
+        if (!streamHasSameClassAs(stream, other)) throw assertionError(shouldHaveSameClass(stream, other));
+      } else {
+        super.hasSameClassAs(other);
+      }
+    });
+  }
+
+  @Override
+  public ListAssert<ELEMENT> doesNotHaveSameClassAs(Object other) {
+    return executeAssertion(() -> {
+      if (actual instanceof ListFromStream) {
+        var stream = asListFromStream().stream;
+        if (streamHasSameClassAs(stream, other)) throw assertionError(shouldNotHaveSameClass(stream, other));
+      } else {
+        super.doesNotHaveSameClassAs(other);
+      }
+    });
+  }
+
+  private static boolean streamHasSameClassAs(BaseStream<?, ?> stream, Object other) {
+    requireNonNull(other, "The given object should not be null");
+    return stream.getClass().equals(other.getClass());
   }
 
   @Override
