@@ -15,11 +15,11 @@
  */
 package org.assertj.core.internal;
 
-import static org.assertj.core.internal.Objects.getDeclaredFieldsIncludingInherited;
-import static org.assertj.core.internal.Objects.propertyOrFieldValuesAreEqual;
+import static java.util.Objects.deepEquals;
 import static org.assertj.core.internal.TypeComparators.defaultTypeComparators;
 import static org.assertj.core.util.Sets.newHashSet;
 import static org.assertj.core.util.Strings.join;
+import static org.assertj.core.util.introspection.ClassUtils.getDeclaredFieldsIncludingInherited;
 import static org.assertj.core.util.introspection.PropertyOrFieldSupport.COMPARISON;
 
 import java.lang.reflect.Array;
@@ -421,6 +421,23 @@ public class DeepDifference {
       stack.addFirst(basicDualKey);
     }
     return stack;
+  }
+
+  @SuppressWarnings({ "unchecked", "rawtypes" })
+  private static boolean propertyOrFieldValuesAreEqual(Object actualFieldValue, Object otherFieldValue, String fieldName,
+                                                       Map<String, Comparator<?>> comparatorByPropertyOrField,
+                                                       TypeComparators comparatorByType) {
+    // no need to look into comparators if objects are the same
+    if (actualFieldValue == otherFieldValue) return true;
+    // check field comparators as they take precedence over type comparators
+    Comparator fieldComparator = comparatorByPropertyOrField.get(fieldName);
+    if (fieldComparator != null) return fieldComparator.compare(actualFieldValue, otherFieldValue) == 0;
+    // check if a type comparators exist for the field type
+    Class fieldType = actualFieldValue != null ? actualFieldValue.getClass() : otherFieldValue.getClass();
+    Comparator typeComparator = comparatorByType.getComparatorForType(fieldType);
+    if (typeComparator != null) return typeComparator.compare(actualFieldValue, otherFieldValue) == 0;
+    // default comparison using equals
+    return deepEquals(actualFieldValue, otherFieldValue);
   }
 
   private static Set<String> getFieldsNames(Collection<Field> fields) {

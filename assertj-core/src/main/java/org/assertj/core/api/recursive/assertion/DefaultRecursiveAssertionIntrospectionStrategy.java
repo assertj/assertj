@@ -17,7 +17,7 @@ package org.assertj.core.api.recursive.assertion;
 
 import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toList;
-import static org.assertj.core.internal.Objects.getDeclaredFieldsIncludingInherited;
+import static org.assertj.core.util.introspection.ClassUtils.getDeclaredFieldsIncludingInherited;
 import static org.assertj.core.util.introspection.PropertyOrFieldSupport.EXTRACTION;
 
 import java.lang.reflect.Field;

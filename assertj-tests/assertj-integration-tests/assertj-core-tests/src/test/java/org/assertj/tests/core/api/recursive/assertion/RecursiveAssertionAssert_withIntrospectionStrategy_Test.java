@@ -19,8 +19,8 @@ import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.thenNoException;
-import static org.assertj.core.internal.Objects.getDeclaredFieldsIncludingInherited;
 import static org.assertj.core.util.Arrays.array;
+import static org.assertj.core.util.introspection.ClassUtils.getDeclaredFieldsIncludingInherited;
 import static org.assertj.core.util.introspection.PropertyOrFieldSupport.EXTRACTION;
 
 import java.lang.reflect.Field;

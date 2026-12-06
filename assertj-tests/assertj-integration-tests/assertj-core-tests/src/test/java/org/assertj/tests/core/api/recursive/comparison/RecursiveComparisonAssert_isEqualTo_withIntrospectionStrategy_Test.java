@@ -32,7 +32,6 @@ import org.assertj.core.api.recursive.comparison.ComparingNormalizedFields;
 import org.assertj.core.api.recursive.comparison.ComparingSnakeOrCamelCaseFields;
 import org.assertj.core.api.recursive.comparison.ComparisonDifference;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonIntrospectionStrategy;
-import org.assertj.core.internal.Objects;
 import org.assertj.tests.core.api.recursive.data.Person;
 import org.junit.jupiter.api.Test;
 
@@ -98,7 +97,7 @@ class RecursiveComparisonAssert_isEqualTo_withIntrospectionStrategy_Test extends
     @Override
     public Set<String> getChildrenNodeNamesOf(Object node) {
       if (node == null) return new HashSet<>();
-      Set<String> fieldsNames = Objects.getFieldsNames(node.getClass());
+      Set<String> fieldsNames = getFieldsNames(node.getClass());
       return fieldsNames.stream().filter(name -> name.toLowerCase().contains("o")).collect(toSet());
     }
 

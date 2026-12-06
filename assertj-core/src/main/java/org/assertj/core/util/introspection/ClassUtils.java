@@ -15,8 +15,14 @@
  */
 package org.assertj.core.util.introspection;
 
+import static java.util.Arrays.stream;
+import static java.util.Objects.requireNonNull;
+import static java.util.stream.Collectors.toCollection;
+import static java.util.stream.Collectors.toSet;
 import static org.assertj.core.util.Lists.list;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -25,6 +31,7 @@ import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
 import java.util.OptionalLong;
+import java.util.Set;
 
 /**
  * Utility methods for working with classes.
@@ -170,5 +177,42 @@ public class ClassUtils {
       return type1.getSimpleName().equals(type2.getSimpleName()) && !type1.getPackageName().equals(type2.getPackageName());
     }
     return false;
+  }
+
+  /// Returns the non-static, non-synthetic fields declared by the given class and its superclasses, stopping at the first
+  /// superclass in the `java.lang` package (see [#isInJavaLangPackage(Class)]).
+  ///
+  /// The fields of the given class come first, followed by the fields of each superclass going up the hierarchy.
+  ///
+  /// @param clazz the class to inspect
+  /// @return the declared and inherited fields
+  /// @throws NullPointerException if the given class is `null`
+  public static Set<Field> getDeclaredFieldsIncludingInherited(Class<?> clazz) {
+    requireNonNull(clazz, "expecting Class parameter not to be null");
+    Set<Field> declaredFields = getDeclaredFieldsIgnoringSyntheticAndStatic(clazz);
+    // get fields declared in superClass
+    Class<?> superClass = clazz.getSuperclass();
+    while (!isInJavaLangPackage(superClass)) {
+      declaredFields.addAll(getDeclaredFieldsIgnoringSyntheticAndStatic(superClass));
+      superClass = superClass.getSuperclass();
+    }
+    return declaredFields;
+  }
+
+  /// Returns the names of the fields returned by [#getDeclaredFieldsIncludingInherited(Class)].
+  ///
+  /// @param clazz the class to inspect
+  /// @return the field names
+  /// @throws NullPointerException if the given class is `null`
+  public static Set<String> getFieldsNames(Class<?> clazz) {
+    return getDeclaredFieldsIncludingInherited(clazz).stream()
+                                                     .map(Field::getName)
+                                                     .collect(toSet());
+  }
+
+  private static Set<Field> getDeclaredFieldsIgnoringSyntheticAndStatic(Class<?> clazz) {
+    Field[] declaredFields = clazz.getDeclaredFields();
+    return stream(declaredFields).filter(field -> !(field.isSynthetic() || Modifier.isStatic(field.getModifiers())))
+                                 .collect(toCollection(LinkedHashSet::new));
   }
 }

@@ -20,9 +20,7 @@ import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static java.util.Objects.deepEquals;
 import static java.util.Objects.requireNonNull;
-import static java.util.stream.Collectors.toCollection;
 import static java.util.stream.Collectors.toList;
-import static java.util.stream.Collectors.toSet;
 import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldBeExactlyInstanceOf.shouldBeExactlyInstance;
 import static org.assertj.core.error.ShouldBeIn.shouldBeIn;
@@ -55,15 +53,12 @@ import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Lists.newArrayList;
 import static org.assertj.core.util.Preconditions.checkArgument;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
-import static org.assertj.core.util.introspection.ClassUtils.isInJavaLangPackage;
+import static org.assertj.core.util.introspection.ClassUtils.getDeclaredFieldsIncludingInherited;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
 import java.util.Comparator;
-import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 import org.assertj.core.api.AssertionInfo;
@@ -501,23 +496,6 @@ public class Objects {
     return false;
   }
 
-  @SuppressWarnings({ "unchecked", "rawtypes" })
-  static boolean propertyOrFieldValuesAreEqual(Object actualFieldValue, Object otherFieldValue, String fieldName,
-                                               Map<String, Comparator<?>> comparatorByPropertyOrField,
-                                               TypeComparators comparatorByType) {
-    // no need to look into comparators if objects are the same
-    if (actualFieldValue == otherFieldValue) return true;
-    // check field comparators as they take precedence over type comparators
-    Comparator fieldComparator = comparatorByPropertyOrField.get(fieldName);
-    if (fieldComparator != null) return fieldComparator.compare(actualFieldValue, otherFieldValue) == 0;
-    // check if a type comparators exist for the field type
-    Class fieldType = actualFieldValue != null ? actualFieldValue.getClass() : otherFieldValue.getClass();
-    Comparator typeComparator = comparatorByType.getComparatorForType(fieldType);
-    if (typeComparator != null) return typeComparator.compare(actualFieldValue, otherFieldValue) == 0;
-    // default comparison using equals
-    return deepEquals(actualFieldValue, otherFieldValue);
-  }
-
   private <A> boolean canReadFieldValue(Field field, A actual) {
     return fieldSupport.isAllowedToRead(field) || propertySupport.publicGetterExistsFor(field.getName(), actual);
   }
@@ -588,42 +566,6 @@ public class Objects {
 
   private <A> Object getPropertyOrFieldValue(A a, String fieldName) {
     return PropertyOrFieldSupport.COMPARISON.getValueOf(fieldName, a);
-  }
-
-  /**
-   * Returns non-static, non-synthetic fields declared by a class and its ancestors.
-   *
-   * @param clazz the class to inspect
-   * @return the declared and inherited fields
-   */
-  public static Set<Field> getDeclaredFieldsIncludingInherited(Class<?> clazz) {
-    requireNonNull(clazz, "expecting Class parameter not to be null");
-    Set<Field> declaredFields = getDeclaredFieldsIgnoringSyntheticAndStatic(clazz);
-    // get fields declared in superClass
-    Class<?> superClass = clazz.getSuperclass();
-    while (!isInJavaLangPackage(superClass)) {
-      declaredFields.addAll(getDeclaredFieldsIgnoringSyntheticAndStatic(superClass));
-      superClass = superClass.getSuperclass();
-    }
-    return declaredFields;
-  }
-
-  /**
-   * Returns names of non-static, non-synthetic fields.
-   *
-   * @param clazz the class to inspect
-   * @return the field names
-   */
-  public static Set<String> getFieldsNames(Class<?> clazz) {
-    return getDeclaredFieldsIncludingInherited(clazz).stream()
-                                                     .map(Field::getName)
-                                                     .collect(toSet());
-  }
-
-  private static Set<Field> getDeclaredFieldsIgnoringSyntheticAndStatic(Class<?> clazz) {
-    Field[] declaredFields = clazz.getDeclaredFields();
-    return stream(declaredFields).filter(field -> !(field.isSynthetic() || Modifier.isStatic(field.getModifiers())))
-                                 .collect(toCollection(LinkedHashSet::new));
   }
 
   /**
