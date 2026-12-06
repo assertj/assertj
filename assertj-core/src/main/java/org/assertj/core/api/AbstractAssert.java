@@ -21,15 +21,22 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.description.Description.mostRelevantDescription;
 import static org.assertj.core.error.ShouldBe.shouldBe;
 import static org.assertj.core.error.ShouldHave.shouldHave;
+import static org.assertj.core.error.ShouldHaveSameClass.shouldHaveSameClass;
+import static org.assertj.core.error.ShouldHaveSameHashCode.shouldHaveSameHashCode;
+import static org.assertj.core.error.ShouldHaveToString.shouldHaveToString;
 import static org.assertj.core.error.ShouldMatch.shouldMatch;
 import static org.assertj.core.error.ShouldNotBe.shouldNotBe;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.error.ShouldNotHave.shouldNotHave;
+import static org.assertj.core.error.ShouldNotHaveSameClass.shouldNotHaveSameClass;
+import static org.assertj.core.error.ShouldNotHaveSameHashCode.shouldNotHaveSameHashCode;
+import static org.assertj.core.error.ShouldNotHaveToString.shouldNotHaveToString;
 import static org.assertj.core.error.ShouldNotMatch.shouldNotMatch;
 import static org.assertj.core.error.ShouldSatisfy.shouldSatisfy;
 import static org.assertj.core.error.ShouldSatisfy.shouldSatisfyAll;
 import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.extractor.Extractors.extractedDescriptionOf;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.CommonValidations.checkConditionIsNotNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Preconditions.checkArgument;
@@ -721,7 +728,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF hasSameClassAs(Object other) {
-    return executeAssertion(() -> objects.assertHasSameClassAs(info, actual, other));
+    return executeAssertion(() -> {
+      if (!actualHasSameClassAs(other)) throw assertionError(shouldHaveSameClass(actual, other));
+    });
   }
 
   /**
@@ -729,7 +738,12 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF hasToString(String expectedToString) {
-    return executeAssertion(() -> objects.assertHasToString(info, actual, expectedToString));
+    return executeAssertion(() -> {
+      assertNotNull(info, actual);
+      String actualToString = actual.toString();
+      if (!actualToString.equals(expectedToString))
+        throw assertionError(shouldHaveToString(actualToString, expectedToString), actualToString, expectedToString);
+    });
   }
 
   /**
@@ -746,7 +760,10 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF doesNotHaveToString(String otherToString) {
-    return executeAssertion(() -> objects.assertDoesNotHaveToString(info, actual, otherToString));
+    return executeAssertion(() -> {
+      assertNotNull(info, actual);
+      if (actual.toString().equals(otherToString)) throw assertionError(shouldNotHaveToString(otherToString));
+    });
   }
 
   /**
@@ -763,7 +780,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF doesNotHaveSameClassAs(Object other) {
-    return executeAssertion(() -> objects.assertDoesNotHaveSameClassAs(info, actual, other));
+    return executeAssertion(() -> {
+      if (actualHasSameClassAs(other)) throw assertionError(shouldNotHaveSameClass(actual, other));
+    });
   }
 
   /**
@@ -1274,7 +1293,11 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF hasSameHashCodeAs(Object other) {
-    return executeAssertion(() -> objects.assertHasSameHashCodeAs(info, actual, other));
+    return executeAssertion(() -> {
+      assertNotNull(info, actual);
+      requireNonNull(other, "The object used to compare actual's hash code with should not be null");
+      if (actual.hashCode() != other.hashCode()) throw assertionError(shouldHaveSameHashCode(actual, other));
+    });
   }
 
   /**
@@ -1282,7 +1305,11 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF doesNotHaveSameHashCodeAs(Object other) {
-    return executeAssertion(() -> objects.assertDoesNotHaveSameHashCodeAs(info, actual, other));
+    return executeAssertion(() -> {
+      assertNotNull(info, actual);
+      requireNonNull(other, "The object used to compare actual's hash code with should not be null");
+      if (actual.hashCode() == other.hashCode()) throw assertionError(shouldNotHaveSameHashCode(actual, other));
+    });
   }
 
   /**
@@ -1466,6 +1493,12 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   <T> void assertIs(T value, Condition<? super T> condition) {
     checkConditionIsNotNull(condition);
     if (!condition.matches(value)) throw assertionError(shouldBe(value, condition));
+  }
+
+  private boolean actualHasSameClassAs(Object other) {
+    assertNotNull(info, actual);
+    requireNonNull(other, "The given object should not be null");
+    return actual.getClass().equals(other.getClass());
   }
 
   private void assertIsNot(Condition<? super ACTUAL> condition) {

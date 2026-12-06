@@ -34,9 +34,6 @@ import static org.assertj.core.error.ShouldHaveFields.shouldHaveDeclaredFields;
 import static org.assertj.core.error.ShouldHaveNoNullFields.shouldHaveNoNullFieldsExcept;
 import static org.assertj.core.error.ShouldHavePropertyOrField.shouldHavePropertyOrField;
 import static org.assertj.core.error.ShouldHavePropertyOrFieldWithValue.shouldHavePropertyOrFieldWithValue;
-import static org.assertj.core.error.ShouldHaveSameClass.shouldHaveSameClass;
-import static org.assertj.core.error.ShouldHaveSameHashCode.shouldHaveSameHashCode;
-import static org.assertj.core.error.ShouldHaveToString.shouldHaveToString;
 import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
 import static org.assertj.core.error.ShouldNotBeExactlyInstanceOf.shouldNotBeExactlyInstance;
 import static org.assertj.core.error.ShouldNotBeIn.shouldNotBeIn;
@@ -45,9 +42,6 @@ import static org.assertj.core.error.ShouldNotBeInstanceOfAny.shouldNotBeInstanc
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.error.ShouldNotBeOfClassIn.shouldNotBeOfClassIn;
 import static org.assertj.core.error.ShouldNotBeSame.shouldNotBeSame;
-import static org.assertj.core.error.ShouldNotHaveSameClass.shouldNotHaveSameClass;
-import static org.assertj.core.error.ShouldNotHaveSameHashCode.shouldNotHaveSameHashCode;
-import static org.assertj.core.error.ShouldNotHaveToString.shouldNotHaveToString;
 import static org.assertj.core.internal.CommonValidations.checkTypeIsNotNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Lists.newArrayList;
@@ -213,38 +207,6 @@ public class Objects {
   }
 
   /**
-   * Verifies that two objects have the same class.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param other the comparison object
-   */
-  public void assertHasSameClassAs(AssertionInfo info, Object actual, Object other) {
-    if (!haveSameClass(actual, other, info))
-      throw assertionErrorCreator.assertionError(info, shouldHaveSameClass(actual, other));
-  }
-
-  private boolean haveSameClass(Object actual, Object other, AssertionInfo info) {
-    assertNotNull(info, actual);
-    requireNonNull(other, "The given object should not be null");
-    Class<?> actualClass = actual.getClass();
-    Class<?> otherClass = other.getClass();
-    return actualClass.equals(otherClass);
-  }
-
-  /**
-   * Verifies that two objects have different classes.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param other the comparison object
-   */
-  public void assertDoesNotHaveSameClassAs(AssertionInfo info, Object actual, Object other) {
-    if (haveSameClass(actual, other, info))
-      throw assertionErrorCreator.assertionError(info, shouldNotHaveSameClass(actual, other));
-  }
-
-  /**
    * Verifies that the object has exactly the given type.
    *
    * @param info assertion information
@@ -391,35 +353,6 @@ public class Objects {
    */
   public void assertNotSame(AssertionInfo info, Object actual, Object other) {
     if (actual == other) throw assertionErrorCreator.assertionError(info, shouldNotBeSame(actual));
-  }
-
-  /**
-   * Verifies the object's string representation.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param expectedToString the expected representation
-   */
-  public void assertHasToString(AssertionInfo info, Object actual, String expectedToString) {
-    assertNotNull(info, actual);
-    String actualString = actual.toString();
-    if (!actualString.equals(expectedToString))
-      throw assertionErrorCreator.assertionError(info, shouldHaveToString(actualString, expectedToString), actualString,
-                                                 expectedToString);
-  }
-
-  /**
-   * Verifies that the object has a different string representation.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param otherToString the prohibited representation
-   */
-  public void assertDoesNotHaveToString(AssertionInfo info, Object actual, String otherToString) {
-    assertNotNull(info, actual);
-    String actualToString = actual.toString();
-    if (actualToString.equals(otherToString))
-      throw assertionErrorCreator.assertionError(info, shouldNotHaveToString(otherToString));
   }
 
   /**
@@ -633,36 +566,6 @@ public class Objects {
 
   private <A> Object extractPropertyOrField(A actual, String name) {
     return PropertyOrFieldSupport.EXTRACTION.getValueOf(name, actual);
-  }
-
-  /**
-   * Verifies that two objects have the same hash code.
-   *
-   * @param <A> the actual object type
-   * @param info assertion information
-   * @param actual the actual object
-   * @param other the comparison object
-   */
-  public <A> void assertHasSameHashCodeAs(AssertionInfo info, A actual, Object other) {
-    assertNotNull(info, actual);
-    requireNonNull(other, "The object used to compare actual's hash code with should not be null");
-    if (actual.hashCode() != other.hashCode())
-      throw assertionErrorCreator.assertionError(info, shouldHaveSameHashCode(actual, other));
-  }
-
-  /**
-   * Verifies that two objects have different hash codes.
-   *
-   * @param <A> the actual object type
-   * @param info assertion information
-   * @param actual the actual object
-   * @param other the comparison object
-   */
-  public <A> void assertDoesNotHaveSameHashCodeAs(AssertionInfo info, A actual, Object other) {
-    assertNotNull(info, actual);
-    requireNonNull(other, "The object used to compare actual's hash code with should not be null");
-    if (actual.hashCode() == other.hashCode())
-      throw assertionErrorCreator.assertionError(info, shouldNotHaveSameHashCode(actual, other));
   }
 
   private void throwAsRuntime(Throwable ex) {
