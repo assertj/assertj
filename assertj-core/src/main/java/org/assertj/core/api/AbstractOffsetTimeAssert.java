@@ -15,10 +15,12 @@
  */
 package org.assertj.core.api;
 
+import static java.util.Objects.requireNonNull;
 import static org.assertj.core.error.ShouldBeAfter.shouldBeAfter;
 import static org.assertj.core.error.ShouldBeAfterOrEqualTo.shouldBeAfterOrEqualTo;
 import static org.assertj.core.error.ShouldBeBefore.shouldBeBefore;
 import static org.assertj.core.error.ShouldBeBeforeOrEqualTo.shouldBeBeforeOrEqualTo;
+import static org.assertj.core.error.ShouldBeBetween.shouldBeBetween;
 import static org.assertj.core.error.ShouldBeEqualIgnoringTimezone.shouldBeEqualIgnoringTimezone;
 import static org.assertj.core.error.ShouldHaveSameHourAs.shouldHaveSameHourAs;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
@@ -459,34 +461,44 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
     });
   }
 
-  /**
-   * Verifies that the actual {@link OffsetTime} is in the [start, end] period (start and end included).
-   * <p>
-   * Example:
-   * <pre><code class='java'> OffsetTime offsetTime = OffsetTime.now();
-   *
-   * // assertions succeed:
-   * assertThat(offsetTime).isBetween(offsetTime.minusSeconds(1), offsetTime.plusSeconds(1))
-   *                       .isBetween(offsetTime, offsetTime.plusSeconds(1))
-   *                       .isBetween(offsetTime.minusSeconds(1), offsetTime)
-   *                       .isBetween(offsetTime, offsetTime);
-   *
-   * // assertions fail:
-   * assertThat(offsetTime).isBetween(offsetTime.minusSeconds(10), offsetTime.minusSeconds(1));
-   * assertThat(offsetTime).isBetween(offsetTime.plusSeconds(1), offsetTime.plusSeconds(10));</code></pre>
-   *
-   * @param startInclusive the start value (inclusive), expected not to be null.
-   * @param endInclusive the end value (inclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws AssertionError if the actual value is not in [start, end] period.
-   *
-   * @since 3.7.1
-   */
+  /// Verifies that the actual [OffsetTime] is in the [start, end] period (start and end included).
+  ///
+  /// Unless a custom comparator has been set with [#usingComparator(java.util.Comparator)], values are compared on the
+  /// time-line (as [OffsetTime#isBefore(OffsetTime)] and [OffsetTime#isAfter(OffsetTime)] do), so values with different
+  /// offsets representing the same instant are considered equal, consistently with [#isBeforeOrEqualTo(OffsetTime)] and
+  /// [#isAfterOrEqualTo(OffsetTime)].
+  ///
+  /// Example:
+  /// ```java
+  /// OffsetTime offsetTime = OffsetTime.now();
+  ///
+  /// // assertions succeed:
+  /// assertThat(offsetTime).isBetween(offsetTime.minusSeconds(1), offsetTime.plusSeconds(1))
+  ///                       .isBetween(offsetTime, offsetTime.plusSeconds(1))
+  ///                       .isBetween(offsetTime.minusSeconds(1), offsetTime)
+  ///                       .isBetween(offsetTime, offsetTime);
+  /// // same instant as the end: 10:00+01:00 is 09:00Z
+  /// assertThat(OffsetTime.parse("10:00+01:00")).isBetween(OffsetTime.parse("08:00Z"), OffsetTime.parse("09:00Z"));
+  ///
+  /// // assertions fail:
+  /// assertThat(offsetTime).isBetween(offsetTime.minusSeconds(10), offsetTime.minusSeconds(1));
+  /// assertThat(offsetTime).isBetween(offsetTime.plusSeconds(1), offsetTime.plusSeconds(10));
+  /// ```
+  ///
+  /// @param startInclusive the start value (inclusive), expected not to be null.
+  /// @param endInclusive the end value (inclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws IllegalArgumentException if the end value is before the start value.
+  /// @throws AssertionError if the actual value is not in [start, end] period.
+  /// @since 3.7.1
   public SELF isBetween(OffsetTime startInclusive, OffsetTime endInclusive) {
-    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
+    return executeAssertion(() -> {
+      if (hasCustomComparator()) assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive);
+      else assertIsInTimeLineRange(startInclusive, endInclusive, true);
+    });
   }
 
   /**
@@ -522,33 +534,60 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
     return isBetween(parse(startInclusive), parse(endInclusive));
   }
 
-  /**
-   * Verifies that the actual {@link OffsetTime} is in the ]start, end[ period (start and end excluded).
-   * <p>
-   * Example:
-   * <pre><code class='java'> OffsetTime offsetTime = OffsetTime.now();
-   *
-   * // assertion succeeds:
-   * assertThat(offsetTime).isStrictlyBetween(offsetTime.minusSeconds(1), offsetTime.plusSeconds(1));
-   *
-   * // assertions fail:
-   * assertThat(offsetTime).isStrictlyBetween(offsetTime.minusSeconds(10), offsetTime.minusSeconds(1));
-   * assertThat(offsetTime).isStrictlyBetween(offsetTime.plusSeconds(1), offsetTime.plusSeconds(10));
-   * assertThat(offsetTime).isStrictlyBetween(offsetTime, offsetTime.plusSeconds(1));
-   * assertThat(offsetTime).isStrictlyBetween(offsetTime.minusSeconds(1), offsetTime);</code></pre>
-   *
-   * @param startExclusive the start value (exclusive), expected not to be null.
-   * @param endExclusive the end value (exclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws AssertionError if the actual value is not in ]start, end[ period.
-   *
-   * @since 3.7.1
-   */
+  /// Verifies that the actual [OffsetTime] is in the ]start, end[ period (start and end excluded).
+  ///
+  /// Unless a custom comparator has been set with [#usingComparator(java.util.Comparator)], values are compared on the
+  /// time-line (as [OffsetTime#isBefore(OffsetTime)] and [OffsetTime#isAfter(OffsetTime)] do), so values with different
+  /// offsets representing the same instant are considered equal, consistently with [#isBefore(OffsetTime)] and
+  /// [#isAfter(OffsetTime)].
+  ///
+  /// Example:
+  /// ```java
+  /// OffsetTime offsetTime = OffsetTime.now();
+  ///
+  /// // assertion succeeds:
+  /// assertThat(offsetTime).isStrictlyBetween(offsetTime.minusSeconds(1), offsetTime.plusSeconds(1));
+  ///
+  /// // assertions fail:
+  /// assertThat(offsetTime).isStrictlyBetween(offsetTime.minusSeconds(10), offsetTime.minusSeconds(1));
+  /// assertThat(offsetTime).isStrictlyBetween(offsetTime.plusSeconds(1), offsetTime.plusSeconds(10));
+  /// assertThat(offsetTime).isStrictlyBetween(offsetTime, offsetTime.plusSeconds(1));
+  /// assertThat(offsetTime).isStrictlyBetween(offsetTime.minusSeconds(1), offsetTime);
+  /// // same instant as the end: 10:00+01:00 is 09:00Z
+  /// assertThat(OffsetTime.parse("10:00+01:00")).isStrictlyBetween(OffsetTime.parse("08:00Z"), OffsetTime.parse("09:00Z"));
+  /// ```
+  ///
+  /// @param startExclusive the start value (exclusive), expected not to be null.
+  /// @param endExclusive the end value (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws IllegalArgumentException if the end value is not after the start value.
+  /// @throws AssertionError if the actual value is not in ]start, end[ period.
+  /// @since 3.7.1
   public SELF isStrictlyBetween(OffsetTime startExclusive, OffsetTime endExclusive) {
-    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
+    return executeAssertion(() -> {
+      if (hasCustomComparator()) assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive);
+      else assertIsInTimeLineRange(startExclusive, endExclusive, false);
+    });
+  }
+
+  // compares on the time-line like OffsetTime.isBefore/isAfter, unlike OffsetTime.compareTo which also compares the
+  // local time of values representing the same instant
+  private void assertIsInTimeLineRange(OffsetTime start, OffsetTime end, boolean inclusive) {
+    Objects.instance().assertNotNull(info, actual);
+    requireNonNull(start, "The start range to compare actual with should not be null");
+    requireNonNull(end, "The end range to compare actual with should not be null");
+    boolean validBounds = inclusive ? !start.isAfter(end) : start.isBefore(end);
+    checkArgument(validBounds, "The end value <%s> must not be %s the start value <%s>!", end,
+                  inclusive ? "less than" : "less than or equal to", start);
+    boolean inRange = inclusive
+        ? !actual.isBefore(start) && !actual.isAfter(end)
+        : actual.isAfter(start) && actual.isBefore(end);
+    if (!inRange) {
+      throw AssertionErrorCreator.instance().assertionError(info, shouldBeBetween(actual, start, end, inclusive, inclusive));
+    }
   }
 
   /**

@@ -17,6 +17,7 @@ package org.assertj.tests.core.api.offsettime;
 
 import static java.util.Comparator.reverseOrder;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchIllegalArgumentException;
 import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeBetween.shouldBeBetween;
@@ -118,6 +119,36 @@ class OffsetTimeAssert_isStrictlyBetween_Test {
                                                                             .isStrictlyBetween(END, START));
     // THEN
     then(assertionError).hasMessage(shouldBeBetween(BEFORE_START, END, START, false, false, REVERSE_ORDER_STRATEGY).create());
+  }
+
+  @Test
+  void should_fail_if_actual_is_the_same_instant_as_start_in_another_offset() {
+    // GIVEN
+    OffsetTime actual = OffsetTime.parse("13:00+02:00");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isStrictlyBetween(START, END));
+    // THEN
+    then(assertionError).hasMessage(shouldBeBetween(actual, START, END, false, false).create());
+  }
+
+  @Test
+  void should_fail_if_actual_is_the_same_instant_as_end_in_another_offset() {
+    // GIVEN
+    OffsetTime actual = OffsetTime.parse("13:00Z");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isStrictlyBetween(START, END));
+    // THEN
+    then(assertionError).hasMessage(shouldBeBetween(actual, START, END, false, false).create());
+  }
+
+  @Test
+  void should_fail_if_start_and_end_are_the_same_instant_in_different_offsets() {
+    // GIVEN
+    OffsetTime end = OffsetTime.parse("13:00+02:00");
+    // WHEN
+    var exception = catchIllegalArgumentException(() -> assertThat(MIDDLE).isStrictlyBetween(START, end));
+    // THEN
+    then(exception).hasMessage("The end value <%s> must not be less than or equal to the start value <%s>!", end, START);
   }
 
 }
