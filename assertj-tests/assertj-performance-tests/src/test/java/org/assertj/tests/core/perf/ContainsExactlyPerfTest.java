@@ -16,7 +16,7 @@
 package org.assertj.tests.core.perf;
 
 import static java.util.stream.Collectors.toList;
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,28 +25,32 @@ import java.util.stream.LongStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
-/**
- * Ensures a passing {@code containsExactly} is O(N) rather than O(N^2). With 1 million elements, the quadratic version
- * takes minutes while the linear one takes milliseconds, so the 5 seconds limit clearly tells them apart on any test agent.
- *
- * @see <a href="https://github.com/assertj/assertj/issues/4518">assertj/assertj#4518</a>
- */
+/// Ensures a passing `containsExactly` is O(N) rather than O(N^2). With 1 million elements, the quadratic version
+/// takes minutes while the linear one takes milliseconds, so the 5 seconds limit clearly tells them apart on any test agent.
+///
+/// See [assertj/assertj#4518](https://github.com/assertj/assertj/issues/4518).
 class ContainsExactlyPerfTest {
 
   private static final int SIZE = 1_000_000;
 
   @Test
   @Timeout(value = 5)
-  void test_containsExactly_1mElements_in_long_array() {
+  void should_pass_quickly_for_a_long_array_with_1_million_elements() {
+    // GIVEN
     long[] actual = LongStream.range(0, SIZE).toArray();
-    assertThat(actual).containsExactly(actual.clone());
+    long[] values = actual.clone();
+    // WHEN/THEN
+    then(actual).containsExactly(values);
   }
 
   @Test
   @Timeout(value = 5)
-  void test_containsExactlyElementsOf_1mElements_in_list() {
+  void should_pass_quickly_for_a_list_with_1_million_elements() {
+    // GIVEN
     List<Long> actual = LongStream.range(0, SIZE).boxed().collect(toList());
-    assertThat(actual).containsExactlyElementsOf(new ArrayList<>(actual));
+    List<Long> values = new ArrayList<>(actual);
+    // WHEN/THEN
+    then(actual).containsExactlyElementsOf(values);
   }
 
 }
