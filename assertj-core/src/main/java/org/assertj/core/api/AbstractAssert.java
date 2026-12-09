@@ -741,7 +741,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return executeAssertion(() -> {
       assertNotNull(info, actual);
       String actualToString = actual.toString();
-      if (!actualToString.equals(expectedToString))
+      if (!java.util.Objects.equals(actualToString, expectedToString))
         throw assertionError(shouldHaveToString(actualToString, expectedToString), actualToString, expectedToString);
     });
   }
@@ -762,7 +762,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   public SELF doesNotHaveToString(String otherToString) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
-      if (actual.toString().equals(otherToString)) throw assertionError(shouldNotHaveToString(otherToString));
+      if (java.util.Objects.equals(actual.toString(), otherToString)) throw assertionError(shouldNotHaveToString(otherToString));
     });
   }
 

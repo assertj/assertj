@@ -42,4 +42,20 @@ class ShouldHaveToString_create_Test {
                                         "  \"Yoda the Jedi\""));
   }
 
+  @Test
+  void should_create_error_message_when_actual_toString_is_null() {
+    // GIVEN
+    Object actual = null;
+    String expectedToString = "Luke the Jedi";
+    // WHEN
+    String errorMessage = shouldHaveToString(actual, expectedToString).create(new TestDescription("TEST"),
+                                                                              STANDARD_REPRESENTATION);
+    // THEN
+    then(errorMessage).isEqualTo(format("[TEST] %n" +
+                                        "Expecting actual's toString() to return:%n" +
+                                        "  \"Luke the Jedi\"%n" +
+                                        "but was:%n" +
+                                        "  null"));
+  }
+
 }

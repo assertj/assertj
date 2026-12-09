@@ -28,6 +28,13 @@ class AbstractAssert_doesNotHaveToString_Test {
 
   private static final Person ACTUAL = new Person("Yoda");
 
+  private static final Object NULL_TO_STRING = new Object() {
+    @Override
+    public String toString() {
+      return null;
+    }
+  };
+
   @Test
   void should_pass_if_actual_toString_is_not_the_other_String() {
     assertThat(ACTUAL).doesNotHaveToString("Person[name='Luke']");
@@ -54,6 +61,21 @@ class AbstractAssert_doesNotHaveToString_Test {
     String otherToString = "Person[name='Yoda']";
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(ACTUAL).doesNotHaveToString(otherToString));
+    // THEN
+    then(assertionError).hasMessage(shouldNotHaveToString(otherToString).create());
+  }
+
+  @Test
+  void should_pass_if_actual_toString_is_null_and_other_String_is_not() {
+    assertThat(NULL_TO_STRING).doesNotHaveToString("foo");
+  }
+
+  @Test
+  void should_fail_if_actual_toString_is_null_and_other_String_is_null() {
+    // GIVEN
+    String otherToString = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(NULL_TO_STRING).doesNotHaveToString(otherToString));
     // THEN
     then(assertionError).hasMessage(shouldNotHaveToString(otherToString).create());
   }

@@ -29,6 +29,13 @@ class AbstractAssert_hasToString_Test {
 
   private static final Person ACTUAL = new Person("Yoda");
 
+  private static final Object NULL_TO_STRING = new Object() {
+    @Override
+    public String toString() {
+      return null;
+    }
+  };
+
   @Test
   void should_pass_if_actual_toString_is_the_expected_String() {
     assertThat(ACTUAL).hasToString("Person[name='Yoda']");
@@ -66,6 +73,25 @@ class AbstractAssert_hasToString_Test {
     var assertionError = expectAssertionError(() -> assertThat(ACTUAL).hasToString(expectedToString));
     // THEN
     then(assertionError).hasMessage(shouldHaveToString("Person[name='Yoda']", expectedToString).create());
+  }
+
+  @Test
+  void should_pass_if_actual_toString_is_null_and_expected_String_is_null() {
+    assertThat(NULL_TO_STRING).hasToString(null);
+  }
+
+  @Test
+  void should_fail_if_actual_toString_is_null_and_expected_String_is_not() {
+    // GIVEN
+    String expectedToString = "foo";
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(NULL_TO_STRING).hasToString(expectedToString));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveToString(null, expectedToString).create())
+                        .isInstanceOfSatisfying(AssertionFailedError.class, error -> {
+                          then(error.getActual().getValue()).isNull();
+                          then(error.getExpected().getValue()).isEqualTo(expectedToString);
+                        });
   }
 
 }
