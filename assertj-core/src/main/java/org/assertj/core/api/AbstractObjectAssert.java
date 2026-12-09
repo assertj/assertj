@@ -34,6 +34,7 @@ import java.util.stream.Stream;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionConfiguration;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
 import org.assertj.core.description.Description;
@@ -747,14 +748,15 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     });
   }
 
+  // the comparator set with usingComparator is meant for actual, not for the values returned by a function
   private ComparisonStrategy comparisonStrategyFor(Object value) {
-    if (value == null) return getComparisonStrategy();
+    if (value == null) return StandardComparisonStrategy.instance();
     Class<?> type = value.getClass();
     TypeComparators comparatorsByType = getComparatorsByType();
     if (comparatorsByType.hasComparatorForType(type)) {
       return new ComparatorBasedComparisonStrategy(comparatorsByType.getComparatorForType(type));
     }
-    return getComparisonStrategy();
+    return StandardComparisonStrategy.instance();
   }
 
   /**

@@ -16,12 +16,14 @@
 package org.assertj.tests.core.api.object;
 
 import static java.lang.String.CASE_INSENSITIVE_ORDER;
+import static java.util.Comparator.comparing;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.Assertions.from;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
@@ -78,6 +80,24 @@ class ObjectAssert_doesNotReturn_Test {
     // THEN
     then(assertionError).hasMessage(shouldNotBeEqual("Yoda", "YODA",
                                                      new ComparatorBasedComparisonStrategy(CASE_INSENSITIVE_ORDER)).create());
+  }
+
+  @Test
+  void should_not_use_actual_comparator_to_compare_returned_value() {
+    // GIVEN
+    Jedi actual = new Jedi("Yoda", "Green");
+    // WHEN/THEN
+    then(actual).usingComparator(comparing(Jedi::getName))
+                .doesNotReturn("Luke", from(Jedi::getName));
+  }
+
+  @Test
+  void should_pass_if_returned_value_differs_even_if_actual_comparator_considers_all_values_equal() {
+    // GIVEN
+    Jedi actual = new Jedi("Yoda", "Green");
+    // WHEN/THEN
+    then(actual).usingComparator(ALWAYS_EQUALS)
+                .doesNotReturn("Luke", from(Jedi::getName));
   }
 
 }
