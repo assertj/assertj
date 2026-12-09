@@ -4,5 +4,14 @@
     "@antora/collector-extension": "1.0.3",
     "@springio/antora-extensions": "1.14.13",
     "antora": "3.2.3"
+  },
+  "overrides": {
+    "@antora/collector-extension": {
+      "js-yaml": "^4.3.3"
+    },
+    "decompress": "npm:@xhmikosr/decompress@^11.1.4",
+    "readdir-glob": {
+      "minimatch": "^11.0.12"
+    }
   }
 }
