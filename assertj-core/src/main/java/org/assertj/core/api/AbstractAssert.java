@@ -20,13 +20,21 @@ import static java.util.Objects.requireNonNull;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.description.Description.mostRelevantDescription;
 import static org.assertj.core.error.ShouldBe.shouldBe;
+import static org.assertj.core.error.ShouldBeExactlyInstanceOf.shouldBeExactlyInstance;
+import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
+import static org.assertj.core.error.ShouldBeInstanceOfAny.shouldBeInstanceOfAny;
+import static org.assertj.core.error.ShouldBeOfClassIn.shouldBeOfClassIn;
 import static org.assertj.core.error.ShouldHave.shouldHave;
 import static org.assertj.core.error.ShouldHaveSameClass.shouldHaveSameClass;
 import static org.assertj.core.error.ShouldHaveSameHashCode.shouldHaveSameHashCode;
 import static org.assertj.core.error.ShouldHaveToString.shouldHaveToString;
 import static org.assertj.core.error.ShouldMatch.shouldMatch;
 import static org.assertj.core.error.ShouldNotBe.shouldNotBe;
+import static org.assertj.core.error.ShouldNotBeExactlyInstanceOf.shouldNotBeExactlyInstance;
+import static org.assertj.core.error.ShouldNotBeInstance.shouldNotBeInstance;
+import static org.assertj.core.error.ShouldNotBeInstanceOfAny.shouldNotBeInstanceOfAny;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
+import static org.assertj.core.error.ShouldNotBeOfClassIn.shouldNotBeOfClassIn;
 import static org.assertj.core.error.ShouldNotHave.shouldNotHave;
 import static org.assertj.core.error.ShouldNotHaveSameClass.shouldNotHaveSameClass;
 import static org.assertj.core.error.ShouldNotHaveSameHashCode.shouldNotHaveSameHashCode;
@@ -38,6 +46,7 @@ import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.extractor.Extractors.extractedDescriptionOf;
 import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.CommonValidations.checkConditionIsNotNull;
+import static org.assertj.core.internal.CommonValidations.checkTypeIsNotNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Preconditions.checkArgument;
 import static org.assertj.core.util.Strings.formatIfArgs;
@@ -683,7 +692,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isInstanceOf(Class<?> type) {
-    return executeAssertion(() -> objects.assertIsInstanceOf(info, actual, type));
+    return executeAssertion(() -> assertIsInstanceOf(actual, type));
   }
 
   /**
@@ -693,7 +702,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   @Override
   public <T> SELF isInstanceOfSatisfying(Class<T> type, Consumer<T> requirements) {
     return executeAssertion(() -> {
-      objects.assertIsInstanceOf(info, actual, type);
+      assertIsInstanceOf(actual, type);
       requireNonNull(requirements, "The Consumer<T> expressing the assertions requirements must not be null");
       requirements.accept((T) actual);
     });
@@ -704,7 +713,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isInstanceOfAny(Class<?>... types) {
-    return executeAssertion(() -> objects.assertIsInstanceOfAny(info, actual, types));
+    return executeAssertion(() -> assertIsInstanceOfAny(actual, types));
   }
 
   /**
@@ -712,7 +721,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotInstanceOf(Class<?> type) {
-    return executeAssertion(() -> objects.assertIsNotInstanceOf(info, actual, type));
+    return executeAssertion(() -> assertIsNotInstanceOf(actual, type));
   }
 
   /**
@@ -720,7 +729,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotInstanceOfAny(Class<?>... types) {
-    return executeAssertion(() -> objects.assertIsNotInstanceOfAny(info, actual, types));
+    return executeAssertion(() -> assertIsNotInstanceOfAny(actual, types));
   }
 
   /**
@@ -790,7 +799,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isExactlyInstanceOf(Class<?> type) {
-    return executeAssertion(() -> objects.assertIsExactlyInstanceOf(info, actual, type));
+    return executeAssertion(() -> assertIsExactlyInstanceOf(actual, type));
   }
 
   /**
@@ -798,7 +807,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotExactlyInstanceOf(Class<?> type) {
-    return executeAssertion(() -> objects.assertIsNotExactlyInstanceOf(info, actual, type));
+    return executeAssertion(() -> assertIsNotExactlyInstanceOf(actual, type));
   }
 
   /**
@@ -806,7 +815,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isOfAnyClassIn(Class<?>... types) {
-    return executeAssertion(() -> objects.assertIsOfAnyClassIn(info, actual, types));
+    return executeAssertion(() -> assertIsOfAnyClassIn(actual, types));
   }
 
   /**
@@ -814,7 +823,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotOfAnyClassIn(Class<?>... types) {
-    return executeAssertion(() -> objects.assertIsNotOfAnyClassIn(info, actual, types));
+    return executeAssertion(() -> assertIsNotOfAnyClassIn(actual, types));
   }
 
   /**
@@ -1493,6 +1502,64 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   <T> void assertIs(T value, Condition<? super T> condition) {
     checkConditionIsNotNull(condition);
     if (!condition.matches(value)) throw assertionError(shouldBe(value, condition));
+  }
+
+  // The type assertion helpers take the value to check so that ListAssert can check the stream under test instead of actual
+
+  void assertIsInstanceOf(Object value, Class<?> type) {
+    assertNotNull(info, value);
+    checkTypeIsNotNull(type);
+    if (!type.isInstance(value)) throw assertionError(shouldBeInstance(value, type));
+  }
+
+  void assertIsInstanceOfAny(Object value, Class<?>[] types) {
+    if (!isInstanceOfAny(value, types)) throw assertionError(shouldBeInstanceOfAny(value, types));
+  }
+
+  void assertIsNotInstanceOf(Object value, Class<?> type) {
+    checkTypeIsNotNull(type);
+    if (type.isInstance(value)) throw assertionError(shouldNotBeInstance(value, type));
+  }
+
+  void assertIsNotInstanceOfAny(Object value, Class<?>[] types) {
+    if (value != null && isInstanceOfAny(value, types)) throw assertionError(shouldNotBeInstanceOfAny(value, types));
+  }
+
+  private boolean isInstanceOfAny(Object value, Class<?>[] types) {
+    requireNonNull(types, "The given array of types should not be null");
+    checkArgument(types.length > 0, "The given array of types should not be empty");
+    assertNotNull(info, value);
+    for (Class<?> type : types) {
+      requireNonNull(type, () -> "The given array of types:<%s> should not have null elements".formatted(info.representation()
+                                                                                                             .toStringOf(types)));
+      if (type.isInstance(value)) return true;
+    }
+    return false;
+  }
+
+  void assertIsExactlyInstanceOf(Object value, Class<?> type) {
+    assertNotNull(info, value);
+    checkTypeIsNotNull(type);
+    if (!type.equals(value.getClass())) throw assertionError(shouldBeExactlyInstance(value, type));
+  }
+
+  void assertIsNotExactlyInstanceOf(Object value, Class<?> type) {
+    checkTypeIsNotNull(type);
+    if (value != null && type.equals(value.getClass())) throw assertionError(shouldNotBeExactlyInstance(value, type));
+  }
+
+  void assertIsOfAnyClassIn(Object value, Class<?>[] types) {
+    if (!isOfAnyClassIn(value, types)) throw assertionError(shouldBeOfClassIn(value, types));
+  }
+
+  void assertIsNotOfAnyClassIn(Object value, Class<?>[] types) {
+    if (isOfAnyClassIn(value, types)) throw assertionError(shouldNotBeOfClassIn(value, types));
+  }
+
+  private boolean isOfAnyClassIn(Object value, Class<?>[] types) {
+    assertNotNull(info, value);
+    requireNonNull(types, "The given types should not be null");
+    return stream(types).anyMatch(value.getClass()::equals);
   }
 
   private boolean actualHasSameClassAs(Object other) {

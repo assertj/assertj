@@ -22,11 +22,7 @@ import static java.util.Objects.deepEquals;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
-import static org.assertj.core.error.ShouldBeExactlyInstanceOf.shouldBeExactlyInstance;
 import static org.assertj.core.error.ShouldBeIn.shouldBeIn;
-import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
-import static org.assertj.core.error.ShouldBeInstanceOfAny.shouldBeInstanceOfAny;
-import static org.assertj.core.error.ShouldBeOfClassIn.shouldBeOfClassIn;
 import static org.assertj.core.error.ShouldBeSame.shouldBeSame;
 import static org.assertj.core.error.ShouldContainOnly.shouldContainOnly;
 import static org.assertj.core.error.ShouldHaveAllNullFields.shouldHaveAllNullFields;
@@ -35,14 +31,9 @@ import static org.assertj.core.error.ShouldHaveNoNullFields.shouldHaveNoNullFiel
 import static org.assertj.core.error.ShouldHavePropertyOrField.shouldHavePropertyOrField;
 import static org.assertj.core.error.ShouldHavePropertyOrFieldWithValue.shouldHavePropertyOrFieldWithValue;
 import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
-import static org.assertj.core.error.ShouldNotBeExactlyInstanceOf.shouldNotBeExactlyInstance;
 import static org.assertj.core.error.ShouldNotBeIn.shouldNotBeIn;
-import static org.assertj.core.error.ShouldNotBeInstance.shouldNotBeInstance;
-import static org.assertj.core.error.ShouldNotBeInstanceOfAny.shouldNotBeInstanceOfAny;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.error.ShouldNotBeOfClassIn.shouldNotBeOfClassIn;
 import static org.assertj.core.error.ShouldNotBeSame.shouldNotBeSame;
-import static org.assertj.core.internal.CommonValidations.checkTypeIsNotNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Lists.newArrayList;
 import static org.assertj.core.util.Preconditions.checkArgument;
@@ -137,139 +128,6 @@ public class Objects {
    */
   public AssertionErrorCreator getAssertionErrorCreator() {
     return assertionErrorCreator;
-  }
-
-  /**
-   * Verifies that the object is an instance of the given type.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param type the expected type
-   */
-  public void assertIsInstanceOf(AssertionInfo info, Object actual, Class<?> type) {
-    if (!isInstanceOfClass(actual, type, info))
-      throw assertionErrorCreator.assertionError(info, shouldBeInstance(actual, type));
-  }
-
-  /**
-   * Verifies that the object is an instance of any given type.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param types the expected types
-   */
-  public void assertIsInstanceOfAny(AssertionInfo info, Object actual, Class<?>[] types) {
-    if (objectIsInstanceOfOneOfGivenClasses(actual, types, info)) return;
-    throw assertionErrorCreator.assertionError(info, shouldBeInstanceOfAny(actual, types));
-  }
-
-  private boolean objectIsInstanceOfOneOfGivenClasses(Object actual, Class<?>[] types, AssertionInfo info) {
-    checkIsNotNullAndIsNotEmpty(types);
-    assertNotNull(info, actual);
-    for (Class<?> type : types) {
-      String format = "The given array of types:<%s> should not have null elements";
-      requireNonNull(type, format.formatted(info.representation().toStringOf(types)));
-      if (type.isInstance(actual)) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  /**
-   * Verifies that the object is not an instance of the given type.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param type the prohibited type
-   */
-  public void assertIsNotInstanceOf(AssertionInfo info, Object actual, Class<?> type) {
-    checkTypeIsNotNull(type);
-    if (type.isInstance(actual)) throw assertionErrorCreator.assertionError(info, shouldNotBeInstance(actual, type));
-  }
-
-  private boolean isInstanceOfClass(Object actual, Class<?> type, AssertionInfo info) {
-    assertNotNull(info, actual);
-    checkTypeIsNotNull(type);
-    return type.isInstance(actual);
-  }
-
-  /**
-   * Verifies that the object is not an instance of any given type.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param types the prohibited types
-   */
-  public void assertIsNotInstanceOfAny(AssertionInfo info, Object actual, Class<?>[] types) {
-    if (actual == null || !objectIsInstanceOfOneOfGivenClasses(actual, types, info)) return;
-    throw assertionErrorCreator.assertionError(info, shouldNotBeInstanceOfAny(actual, types));
-  }
-
-  /**
-   * Verifies that the object has exactly the given type.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param type the expected type
-   */
-  public void assertIsExactlyInstanceOf(AssertionInfo info, Object actual, Class<?> type) {
-    if (!actualIsExactlyInstanceOfType(actual, type, info))
-      throw assertionErrorCreator.assertionError(info, shouldBeExactlyInstance(actual, type));
-  }
-
-  private boolean actualIsExactlyInstanceOfType(Object actual, Class<?> expectedType, AssertionInfo info) {
-    assertNotNull(info, actual);
-    checkTypeIsNotNull(expectedType);
-    return expectedType.equals(actual.getClass());
-  }
-
-  /**
-   * Verifies that the object does not have exactly the given type.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param type the prohibited exact type
-   */
-  public void assertIsNotExactlyInstanceOf(AssertionInfo info, Object actual, Class<?> type) {
-    checkTypeIsNotNull(type);
-    if (actual != null && type.equals(actual.getClass()))
-      throw assertionErrorCreator.assertionError(info, shouldNotBeExactlyInstance(actual, type));
-  }
-
-  /**
-   * Verifies that the object's class is one of the given classes.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param types the expected classes
-   */
-  public void assertIsOfAnyClassIn(AssertionInfo info, Object actual, Class<?>[] types) {
-    boolean itemInArray = isOfOneOfGivenTypes(actual, types, info);
-    if (!itemInArray) throw assertionErrorCreator.assertionError(info, shouldBeOfClassIn(actual, types));
-  }
-
-  private boolean isOfOneOfGivenTypes(Object actual, Class<?>[] types, AssertionInfo info) {
-    assertNotNull(info, actual);
-    requireNonNull(types, "The given types should not be null");
-    return isItemInArray(actual.getClass(), types);
-  }
-
-  /**
-   * Verifies that the object's class is none of the given classes.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param types the prohibited classes
-   */
-  public void assertIsNotOfAnyClassIn(AssertionInfo info, Object actual, Class<?>[] types) {
-    boolean itemInArray = isOfOneOfGivenTypes(actual, types, info);
-    if (itemInArray) throw assertionErrorCreator.assertionError(info, shouldNotBeOfClassIn(actual, types));
-  }
-
-  private void checkIsNotNullAndIsNotEmpty(Class<?>[] types) {
-    requireNonNull(types, "The given array of types should not be null");
-    checkArgument(types.length > 0, "The given array of types should not be empty");
   }
 
   /**
@@ -381,13 +239,6 @@ public class Objects {
 
   private void checkArrayIsNotNull(Object[] values) {
     requireNonNull(values, "The given array should not be null");
-  }
-
-  private boolean isItemInArray(Object item, Object[] arrayOfValues) {
-    for (Object value : arrayOfValues) {
-      if (areEqual(value, item)) return true;
-    }
-    return false;
   }
 
   /**

@@ -176,7 +176,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isInstanceOf(Class<?> type) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsInstanceOf(info, asListFromStream().stream, type);
+        assertIsInstanceOf(asListFromStream().stream, type);
       } else {
         super.isInstanceOf(type);
       }
@@ -187,7 +187,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isInstanceOfAny(Class<?>... types) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsInstanceOfAny(info, asListFromStream().stream, types);
+        assertIsInstanceOfAny(asListFromStream().stream, types);
       } else {
         super.isInstanceOfAny(types);
       }
@@ -198,7 +198,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isOfAnyClassIn(Class<?>... types) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsOfAnyClassIn(info, asListFromStream().stream, types);
+        assertIsOfAnyClassIn(asListFromStream().stream, types);
       } else {
         super.isOfAnyClassIn(types);
       }
@@ -209,7 +209,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isExactlyInstanceOf(Class<?> type) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsExactlyInstanceOf(info, asListFromStream().stream, type);
+        assertIsExactlyInstanceOf(asListFromStream().stream, type);
       } else {
         super.isExactlyInstanceOf(type);
       }
@@ -220,7 +220,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isNotInstanceOf(Class<?> type) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsNotInstanceOf(info, asListFromStream().stream, type);
+        assertIsNotInstanceOf(asListFromStream().stream, type);
       } else {
         super.isNotInstanceOf(type);
       }
@@ -231,7 +231,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isNotInstanceOfAny(Class<?>... types) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsNotInstanceOfAny(info, asListFromStream().stream, types);
+        assertIsNotInstanceOfAny(asListFromStream().stream, types);
       } else {
         super.isNotInstanceOfAny(types);
       }
@@ -242,7 +242,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isNotOfAnyClassIn(Class<?>... types) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsNotOfAnyClassIn(info, asListFromStream().stream, types);
+        assertIsNotOfAnyClassIn(asListFromStream().stream, types);
       } else {
         super.isNotOfAnyClassIn(types);
       }
@@ -253,7 +253,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isNotExactlyInstanceOf(Class<?> type) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsNotExactlyInstanceOf(info, asListFromStream().stream, type);
+        assertIsNotExactlyInstanceOf(asListFromStream().stream, type);
       } else {
         super.isNotExactlyInstanceOf(type);
       }

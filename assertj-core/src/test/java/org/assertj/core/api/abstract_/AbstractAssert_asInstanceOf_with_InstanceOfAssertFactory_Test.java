@@ -19,8 +19,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.InstanceOfAssertFactories.LONG;
+import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.AbstractAssertBaseTest;
@@ -43,7 +44,7 @@ class AbstractAssert_asInstanceOf_with_InstanceOfAssertFactory_Test extends Abst
 
   @Override
   protected void verify_internal_effects() {
-    verify(objects).assertIsInstanceOf(getInfo(assertions), getActual(assertions), Long.class);
+    // Verify disabled as the instance type check is covered by should_fail_if_actual_is_not_an_instance_of_the_factory_type.
   }
 
   @Override
@@ -86,6 +87,16 @@ class AbstractAssert_asInstanceOf_with_InstanceOfAssertFactory_Test extends Abst
     AbstractAssert<?, ?> result = assertThat(actual).asInstanceOf(LONG);
     // THEN
     then(result).isInstanceOf(AbstractLongAssert.class);
+  }
+
+  @Test
+  void should_fail_if_actual_is_not_an_instance_of_the_factory_type() {
+    // GIVEN
+    Object actual = "Yoda";
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).asInstanceOf(LONG));
+    // THEN
+    then(assertionError).hasMessage(shouldBeInstance(actual, Long.class).create());
   }
 
 }
