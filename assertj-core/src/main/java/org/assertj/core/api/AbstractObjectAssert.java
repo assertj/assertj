@@ -15,17 +15,35 @@
  */
 package org.assertj.core.api;
 
+import static java.lang.reflect.Modifier.isStatic;
+import static java.util.Arrays.stream;
+import static java.util.Objects.deepEquals;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.description.Description.mostRelevantDescription;
+import static org.assertj.core.error.ShouldContainOnly.shouldContainOnly;
+import static org.assertj.core.error.ShouldHaveAllNullFields.shouldHaveAllNullFields;
+import static org.assertj.core.error.ShouldHaveFields.shouldHaveDeclaredFields;
+import static org.assertj.core.error.ShouldHaveNoNullFields.shouldHaveNoNullFieldsExcept;
+import static org.assertj.core.error.ShouldHavePropertyOrField.shouldHavePropertyOrField;
+import static org.assertj.core.error.ShouldHavePropertyOrFieldWithValue.shouldHavePropertyOrFieldWithValue;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.extractor.Extractors.extractedDescriptionOf;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.TypeComparators.defaultTypeComparators;
+import static org.assertj.core.util.Lists.list;
+import static org.assertj.core.util.Lists.newArrayList;
+import static org.assertj.core.util.Preconditions.checkArgument;
+import static org.assertj.core.util.Sets.newLinkedHashSet;
+import static org.assertj.core.util.introspection.ClassUtils.getDeclaredFieldsIncludingInherited;
 
+import java.lang.reflect.Field;
 import java.util.Comparator;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
@@ -38,9 +56,14 @@ import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionConfiguration;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
 import org.assertj.core.description.Description;
+import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.error.GroupTypeDescription;
 import org.assertj.core.groups.Tuple;
 import org.assertj.core.internal.TypeComparators;
+import org.assertj.core.util.introspection.FieldSupport;
 import org.assertj.core.util.introspection.IntrospectionError;
+import org.assertj.core.util.introspection.PropertyOrFieldSupport;
+import org.assertj.core.util.introspection.PropertySupport;
 
 /**
  * Base class for all implementations of assertions for {@link Object}s.
@@ -59,6 +82,9 @@ import org.assertj.core.util.introspection.IntrospectionError;
 // suppression of deprecation works in Eclipse to hide warning for the deprecated classes in the imports
 public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SELF, ACTUAL>, ACTUAL>
     extends AbstractAssertWithComparator<SELF, ACTUAL> {
+
+  private static final GroupTypeDescription FIELDS_GROUP_DESCRIPTION = new GroupTypeDescription("non static/synthetic fields of",
+                                                                                                "fields");
 
   private Map<String, Comparator<?>> comparatorsByPropertyOrField = new TreeMap<>();
   private TypeComparators comparatorsByType;
@@ -110,7 +136,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    * @since 2.5.0 / 3.5.0
    */
   public SELF hasNoNullFieldsOrProperties() {
-    return executeAssertion(() -> objects.assertHasNoNullFieldsOrPropertiesExcept(info, actual));
+    return executeAssertion(() -> assertHasNoNullFieldsOrPropertiesExcept());
   }
 
   /**
@@ -138,7 +164,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    * @since 3.12.0
    */
   public SELF hasAllNullFieldsOrProperties() {
-    return executeAssertion(() -> objects.assertHasAllNullFieldsOrPropertiesExcept(info, actual));
+    return executeAssertion(() -> assertHasAllNullFieldsOrPropertiesExcept());
   }
 
   /**
@@ -168,7 +194,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    * @since 2.5.0 / 3.5.0
    */
   public SELF hasNoNullFieldsOrPropertiesExcept(String... propertiesOrFieldsToIgnore) {
-    return executeAssertion(() -> objects.assertHasNoNullFieldsOrPropertiesExcept(info, actual, propertiesOrFieldsToIgnore));
+    return executeAssertion(() -> assertHasNoNullFieldsOrPropertiesExcept(propertiesOrFieldsToIgnore));
   }
 
   /**
@@ -197,7 +223,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    * @since 3.12.0
    */
   public SELF hasAllNullFieldsOrPropertiesExcept(String... propertiesOrFieldsToIgnore) {
-    return executeAssertion(() -> objects.assertHasAllNullFieldsOrPropertiesExcept(info, actual, propertiesOrFieldsToIgnore));
+    return executeAssertion(() -> assertHasAllNullFieldsOrPropertiesExcept(propertiesOrFieldsToIgnore));
   }
 
   // lazy init TypeComparators
@@ -291,7 +317,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    * @throws AssertionError           if the actual object does not have the given field/property
    */
   public SELF hasFieldOrProperty(String name) {
-    return executeAssertion(() -> objects.assertHasFieldOrProperty(info, actual, name));
+    return executeAssertion(() -> assertHasFieldOrProperty(name));
   }
 
   /**
@@ -351,7 +377,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    * @see AbstractObjectAssert#hasFieldOrProperty(java.lang.String)
    */
   public SELF hasFieldOrPropertyWithValue(String name, Object value) {
-    return executeAssertion(() -> objects.assertHasFieldOrPropertyWithValue(info, actual, name, value));
+    return executeAssertion(() -> assertHasFieldOrPropertyWithValue(name, value));
   }
 
   /// Asserts that the actual object has only the specified fields and nothing else.
@@ -394,7 +420,101 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
   /// @throws AssertionError if the actual object does not have the expected fields (without extra ones)
   /// @since 3.19.0
   public SELF hasOnlyFields(String... expectedFieldNames) {
-    return executeAssertion(() -> objects.assertHasOnlyFields(info, actual, expectedFieldNames));
+    return executeAssertion(() -> assertHasOnlyFields(expectedFieldNames));
+  }
+
+  private void assertHasNoNullFieldsOrPropertiesExcept(String... propertiesOrFieldsToIgnore) {
+    assertNotNull(info, actual);
+    List<String> nullFieldNames = new LinkedList<>();
+    Set<String> ignoredFields = newLinkedHashSet(propertiesOrFieldsToIgnore);
+    for (Field field : getDeclaredFieldsIncludingInherited(actual.getClass())) {
+      String fieldName = field.getName();
+      if (ignoredFields.remove(fieldName)) continue;
+      // ignore private field if user has decided not to use them in comparison
+      if (!canReadFieldValue(field)) continue;
+      if (getPropertyOrFieldValue(fieldName) == null) nullFieldNames.add(fieldName);
+    }
+    if (!ignoredFields.isEmpty()) {
+      // report non-existent ignored fields with a dedicated description, keeping the user's one as a prefix
+      WritableAssertionInfo amendedInfo = new WritableAssertionInfo(info.representation());
+      String newDescription = info.description() == null ? "" : info.description().value() + " - ";
+      amendedInfo.description(newDescription + "ignored fields existence check");
+      if (info.overridingErrorMessage() != null) amendedInfo.overridingErrorMessage(info.overridingErrorMessage());
+      throw AssertionErrorCreator.instance().assertionError(amendedInfo,
+                                                            shouldHaveDeclaredFields(actual.getClass(),
+                                                                                     newLinkedHashSet(propertiesOrFieldsToIgnore),
+                                                                                     ignoredFields));
+    }
+    if (!nullFieldNames.isEmpty())
+      throw assertionError(shouldHaveNoNullFieldsExcept(actual, nullFieldNames, newArrayList(propertiesOrFieldsToIgnore)));
+  }
+
+  private void assertHasAllNullFieldsOrPropertiesExcept(String... propertiesOrFieldsToIgnore) {
+    assertNotNull(info, actual);
+    Set<String> ignoredFields = newLinkedHashSet(propertiesOrFieldsToIgnore);
+    List<String> nonNullFieldNames = getDeclaredFieldsIncludingInherited(actual.getClass()).stream()
+                                                                                           .filter(field -> !ignoredFields.contains(field.getName()))
+                                                                                           .filter(this::canReadFieldValue)
+                                                                                           .map(Field::getName)
+                                                                                           .filter(name -> getPropertyOrFieldValue(name) != null)
+                                                                                           .collect(toList());
+    if (!nonNullFieldNames.isEmpty())
+      throw assertionError(shouldHaveAllNullFields(actual, nonNullFieldNames, list(propertiesOrFieldsToIgnore)));
+  }
+
+  private boolean canReadFieldValue(Field field) {
+    return FieldSupport.comparison().isAllowedToRead(field)
+           || PropertySupport.instance().publicGetterExistsFor(field.getName(), actual);
+  }
+
+  private Object getPropertyOrFieldValue(String fieldName) {
+    return PropertyOrFieldSupport.COMPARISON.getValueOf(fieldName, actual);
+  }
+
+  private void assertHasFieldOrProperty(String name) {
+    assertNotNull(info, actual);
+    try {
+      extractPropertyOrField(name);
+    } catch (IntrospectionError error) {
+      // an exception thrown by a getter is a problem of actual, not a missing field or property
+      error.getterInvocationException().ifPresent(AbstractObjectAssert::throwAsRuntime);
+      throw assertionError(shouldHavePropertyOrField(actual, name));
+    }
+  }
+
+  private void assertHasFieldOrPropertyWithValue(String name, Object expectedValue) {
+    assertHasFieldOrProperty(name);
+    Object value = extractPropertyOrField(name);
+    if (!deepEquals(value, expectedValue))
+      throw assertionError(shouldHavePropertyOrFieldWithValue(actual, name, expectedValue, value));
+  }
+
+  private Object extractPropertyOrField(String name) {
+    return PropertyOrFieldSupport.EXTRACTION.getValueOf(name, actual);
+  }
+
+  private static void throwAsRuntime(Throwable throwable) {
+    if (throwable instanceof RuntimeException runtimeException) throw runtimeException;
+    throw new RuntimeException(throwable);
+  }
+
+  private void assertHasOnlyFields(String... names) {
+    assertNotNull(info, actual);
+    checkArgument(names != null, "Given fields/properties are null");
+    List<String> expectedFields = stream(names).sorted().toList();
+    List<String> actualFields = stream(actual.getClass().getDeclaredFields()).filter(field -> !isStatic(field.getModifiers()))
+                                                                             .filter(field -> !field.isSynthetic())
+                                                                             .filter(FieldSupport.extraction()::isAllowedToRead)
+                                                                             .map(Field::getName)
+                                                                             .sorted()
+                                                                             .toList();
+    if (!expectedFields.equals(actualFields)) {
+      List<String> fieldsNotFound = stream(names).filter(name -> !actualFields.contains(name)).collect(toList());
+      List<String> extraFields = actualFields.stream()
+                                             .filter(actualField -> !expectedFields.contains(actualField))
+                                             .collect(toList());
+      throw assertionError(shouldContainOnly(actual, names, fieldsNotFound, extraFields, FIELDS_GROUP_DESCRIPTION));
+    }
   }
 
   /**

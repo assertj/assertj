@@ -17,8 +17,10 @@ package org.assertj.tests.core.api.object;
 
 import static java.util.Collections.emptyList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchIllegalArgumentException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldContainOnly.shouldContainOnly;
+import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.List;
@@ -29,6 +31,7 @@ import org.assertj.tests.core.testkit.ResetGlobalConfigurationExtension;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
+/// @author Victor Wang
 @ExtendWith(ResetGlobalConfigurationExtension.class)
 class ObjectAssert_hasOnlyFields_Test {
 
@@ -61,12 +64,88 @@ class ObjectAssert_hasOnlyFields_Test {
                                                       emptyList(), FIELDS_GROUP_DESCRIPTION).create());
   }
 
+  @Test
+  void should_pass_if_actual_has_all_given_instance_level_fields_and_nothing_else() {
+    // GIVEN
+    StaticData actual = new StaticData();
+    // WHEN/THEN
+    then(actual).hasOnlyFields("field1", "field2"); // static fields ignored
+  }
+
+  @Test
+  void should_fail_if_some_fields_are_missing() {
+    // GIVEN
+    StaticData actual = new StaticData();
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasOnlyFields("field1", "field2", "field3"));
+    // THEN
+    then(assertionError).hasMessage(shouldContainOnly(actual, new String[] { "field1", "field2", "field3" }, List.of("field3"),
+                                                      emptyList(), FIELDS_GROUP_DESCRIPTION).create());
+  }
+
+  @Test
+  void should_fail_if_actual_has_extra_fields() {
+    // GIVEN
+    StaticData actual = new StaticData();
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasOnlyFields("field1"));
+    // THEN
+    then(assertionError).hasMessage(shouldContainOnly(actual, new String[] { "field1" }, emptyList(), List.of("field2"),
+                                                      FIELDS_GROUP_DESCRIPTION).create());
+  }
+
+  @Test
+  void should_fail_if_actual_has_missing_and_extra_fields() {
+    // GIVEN
+    StaticData actual = new StaticData();
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasOnlyFields("field1", "field3"));
+    // THEN
+    then(assertionError).hasMessage(shouldContainOnly(actual, new String[] { "field1", "field3" }, List.of("field3"),
+                                                      List.of("field2"), FIELDS_GROUP_DESCRIPTION).create());
+  }
+
+  @Test
+  void should_fail_if_actual_is_null() {
+    // GIVEN
+    StaticData actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasOnlyFields("field1"));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
+  }
+
+  @Test
+  void should_throw_error_if_given_field_names_are_null() {
+    // GIVEN
+    String[] names = null;
+    // WHEN
+    var exception = catchIllegalArgumentException(() -> assertThat(new StaticData()).hasOnlyFields(names));
+    // THEN
+    then(exception).hasMessage("Given fields/properties are null");
+  }
+
   @SuppressWarnings("unused")
   private static class Data {
     public String publicField;
     protected String protectedField;
     String packageField;
     private String privateField;
+  }
+
+  @SuppressWarnings("unused")
+  private static class StaticData {
+
+    public static Object publicStaticField;
+    private static Object privateStaticField;
+    private Object field1;
+    private Object field2;
+
+    @Override
+    public String toString() {
+      return "data";
+    }
+
   }
 
 }

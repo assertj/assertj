@@ -15,40 +15,12 @@
  */
 package org.assertj.core.internal;
 
-import static java.lang.reflect.Modifier.isStatic;
-import static java.util.Arrays.stream;
-import static java.util.Objects.deepEquals;
-import static java.util.stream.Collectors.toList;
-import static org.assertj.core.error.ShouldContainOnly.shouldContainOnly;
-import static org.assertj.core.error.ShouldHaveAllNullFields.shouldHaveAllNullFields;
-import static org.assertj.core.error.ShouldHaveFields.shouldHaveDeclaredFields;
-import static org.assertj.core.error.ShouldHaveNoNullFields.shouldHaveNoNullFieldsExcept;
-import static org.assertj.core.error.ShouldHavePropertyOrField.shouldHavePropertyOrField;
-import static org.assertj.core.error.ShouldHavePropertyOrFieldWithValue.shouldHavePropertyOrFieldWithValue;
-import static org.assertj.core.internal.CommonValidations.assertNotNull;
-import static org.assertj.core.util.Lists.list;
-import static org.assertj.core.util.Lists.newArrayList;
-import static org.assertj.core.util.Preconditions.checkArgument;
-import static org.assertj.core.util.Sets.newLinkedHashSet;
-import static org.assertj.core.util.introspection.ClassUtils.getDeclaredFieldsIncludingInherited;
-
-import java.lang.reflect.Field;
 import java.util.Comparator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Set;
 
-import org.assertj.core.api.AssertionInfo;
-import org.assertj.core.api.WritableAssertionInfo;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.error.GroupTypeDescription;
-import org.assertj.core.util.introspection.FieldSupport;
-import org.assertj.core.util.introspection.IntrospectionError;
-import org.assertj.core.util.introspection.PropertyOrFieldSupport;
-import org.assertj.core.util.introspection.PropertySupport;
 
 /**
  * Reusable assertions for {@code Object}s.
@@ -61,15 +33,10 @@ import org.assertj.core.util.introspection.PropertySupport;
 public class Objects {
 
   private static final Objects INSTANCE = new Objects();
-  private static final GroupTypeDescription FIELDS_GROUP_DESCRIPTION = new GroupTypeDescription("non static/synthetic fields of",
-                                                                                                "fields");
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  final PropertySupport propertySupport = PropertySupport.instance();
   private final ComparisonStrategy comparisonStrategy;
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
-  private final FieldSupport fieldSupport = FieldSupport.comparison();
 
   /**
    * Returns the shared object assertions instance.
@@ -122,150 +89,4 @@ public class Objects {
     return assertionErrorCreator;
   }
 
-  private <A> boolean canReadFieldValue(Field field, A actual) {
-    return fieldSupport.isAllowedToRead(field) || propertySupport.publicGetterExistsFor(field.getName(), actual);
-  }
-
-  /**
-   * Verifies that readable fields are non-null except those ignored.
-   *
-   * @param <A> the actual object type
-   * @param info assertion information
-   * @param actual the actual object
-   * @param propertiesOrFieldsToIgnore the fields or properties to ignore
-   */
-  public <A> void assertHasNoNullFieldsOrPropertiesExcept(AssertionInfo info, A actual,
-                                                          String... propertiesOrFieldsToIgnore) {
-    assertNotNull(info, actual);
-    Set<Field> declaredFieldsIncludingInherited = getDeclaredFieldsIncludingInherited(actual.getClass());
-    List<String> nullFieldNames = new LinkedList<>();
-    Set<String> ignoredFields = newLinkedHashSet(propertiesOrFieldsToIgnore);
-    for (Field field : declaredFieldsIncludingInherited) {
-      // ignore private field if user has decided not to use them in comparison
-      String fieldName = field.getName();
-      if (ignoredFields.remove(fieldName)) continue;
-      if (!canReadFieldValue(field, actual)) continue;
-      Object actualFieldValue = getPropertyOrFieldValue(actual, fieldName);
-      if (actualFieldValue == null) nullFieldNames.add(fieldName);
-    }
-    if (!ignoredFields.isEmpty()) {
-      WritableAssertionInfo amendedInfo = new WritableAssertionInfo(info.representation());
-      String newDescription = info.description() == null ? "" : info.description().value() + " - ";
-      amendedInfo.description(newDescription + "ignored fields existence check");
-      if (info.overridingErrorMessage() != null) {
-        amendedInfo.overridingErrorMessage(info.overridingErrorMessage());
-      }
-      throw assertionErrorCreator.assertionError(amendedInfo,
-                                                 shouldHaveDeclaredFields(actual.getClass(),
-                                                                          newLinkedHashSet(propertiesOrFieldsToIgnore),
-                                                                          ignoredFields));
-    }
-    if (!nullFieldNames.isEmpty())
-      throw assertionErrorCreator.assertionError(info, shouldHaveNoNullFieldsExcept(actual, nullFieldNames,
-                                                                                    newArrayList(propertiesOrFieldsToIgnore)));
-  }
-
-  /**
-   * Verifies that readable fields are null except those ignored.
-   *
-   * @param <A> the actual object type
-   * @param info assertion information
-   * @param actual the actual object
-   * @param propertiesOrFieldsToIgnore the fields or properties to ignore
-   */
-  public <A> void assertHasAllNullFieldsOrPropertiesExcept(AssertionInfo info, A actual,
-                                                           String... propertiesOrFieldsToIgnore) {
-    assertNotNull(info, actual);
-    Set<Field> declaredFields = getDeclaredFieldsIncludingInherited(actual.getClass());
-    Set<String> ignoredFields = newLinkedHashSet(propertiesOrFieldsToIgnore);
-    List<String> nonNullFieldNames = declaredFields.stream()
-                                                   .filter(field -> !ignoredFields.contains(field.getName()))
-                                                   .filter(field -> canReadFieldValue(field, actual))
-                                                   .map(Field::getName)
-                                                   .filter(name -> getPropertyOrFieldValue(actual, name) != null)
-                                                   .collect(toList());
-    if (!nonNullFieldNames.isEmpty()) {
-      throw assertionErrorCreator.assertionError(info, shouldHaveAllNullFields(actual, nonNullFieldNames,
-                                                                               list(propertiesOrFieldsToIgnore)));
-    }
-  }
-
-  private <A> Object getPropertyOrFieldValue(A a, String fieldName) {
-    return PropertyOrFieldSupport.COMPARISON.getValueOf(fieldName, a);
-  }
-
-  /**
-   * Verifies that the object has the named field or property.
-   *
-   * @param <A> the actual object type
-   * @param info assertion information
-   * @param actual the actual object
-   * @param name the field or property name
-   */
-  public <A> void assertHasFieldOrProperty(AssertionInfo info, A actual, String name) {
-    assertNotNull(info, actual);
-    try {
-      extractPropertyOrField(actual, name);
-    } catch (IntrospectionError error) {
-      error.getterInvocationException()
-           .ifPresent(this::throwAsRuntime);
-      throw assertionErrorCreator.assertionError(info, shouldHavePropertyOrField(actual, name));
-    }
-  }
-
-  /**
-   * Verifies the value of a named field or property.
-   *
-   * @param <A> the actual object type
-   * @param info assertion information
-   * @param actual the actual object
-   * @param name the field or property name
-   * @param expectedValue the expected value
-   */
-  public <A> void assertHasFieldOrPropertyWithValue(AssertionInfo info, A actual, String name, Object expectedValue) {
-    assertHasFieldOrProperty(info, actual, name);
-    Object value = extractPropertyOrField(actual, name);
-    if (!deepEquals(value, expectedValue))
-      throw assertionErrorCreator.assertionError(info, shouldHavePropertyOrFieldWithValue(actual, name, expectedValue, value));
-  }
-
-  /**
-   * Verifies that the object declares only the named fields.
-   *
-   * @param <A> the actual object type
-   * @param info assertion information
-   * @param actual the actual object
-   * @param names the expected field names
-   */
-  public <A> void assertHasOnlyFields(AssertionInfo info, A actual, String... names) {
-    assertNotNull(info, actual);
-    checkArgument(names != null, "Given fields/properties are null");
-    List<String> expectedFields = stream(names).sorted().toList();
-    Field[] declaredFields = actual.getClass().getDeclaredFields();
-    List<String> actualFields = stream(declaredFields).filter(field -> !isStatic(field.getModifiers()))
-                                                      .filter(field -> !field.isSynthetic())
-                                                      .filter(FieldSupport.extraction()::isAllowedToRead)
-                                                      .map(Field::getName)
-                                                      .sorted()
-                                                      .toList();
-    if (!expectedFields.equals(actualFields)) {
-      List<String> fieldsNotFound = stream(names).filter(name -> !actualFields.contains(name)).collect(toList());
-      List<String> extraFields = actualFields.stream()
-                                             .filter(actualField -> !expectedFields.contains(actualField))
-                                             .collect(toList());
-      throw assertionErrorCreator.assertionError(info, shouldContainOnly(actual, names, fieldsNotFound, extraFields,
-                                                                         FIELDS_GROUP_DESCRIPTION));
-    }
-  }
-
-  private <A> Object extractPropertyOrField(A actual, String name) {
-    return PropertyOrFieldSupport.EXTRACTION.getValueOf(name, actual);
-  }
-
-  private void throwAsRuntime(Throwable ex) {
-    if (ex instanceof RuntimeException exception) {
-      throw exception;
-    }
-    throw new RuntimeException(ex);
-  }
 }
