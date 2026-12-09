@@ -17,6 +17,7 @@ package org.assertj.core.api;
 
 import static org.assertj.core.error.ShouldBeEqualByComparingFieldByFieldRecursively.shouldBeEqualByComparingFieldByFieldRecursively;
 import static org.assertj.core.error.ShouldNotBeEqualComparingFieldByFieldRecursively.shouldNotBeEqualComparingFieldByFieldRecursively;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 
 import java.util.Comparator;
 import java.util.List;
@@ -163,10 +164,10 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
       if (actual == expected) return;
       if (expected == null) {
         // for the assertion to pass, actual must be null, but this is not the case since actual != expected
-        objects.assertNull(info, actual);
+        assertActualIsNull();
       }
       // at this point expected is not null, which means actual must not be null for the assertion to pass
-      objects.assertNotNull(info, actual);
+      assertNotNull(info, actual);
       // at this point, both actual and expected are not null, we can compare them recursively!
       List<ComparisonDifference> differences = determineDifferencesWith(expected);
       if (!differences.isEmpty())

@@ -19,6 +19,7 @@ import static java.util.Objects.requireNonNull;
 import static org.assertj.core.error.ShouldHaveSameClass.shouldHaveSameClass;
 import static org.assertj.core.error.ShouldNotHaveSameClass.shouldNotHaveSameClass;
 import static org.assertj.core.error.ShouldStartWith.shouldStartWith;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.CommonValidations.checkIsNotNull;
 import static org.assertj.core.util.Lists.newArrayList;
 
@@ -293,7 +294,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isSameAs(Object expected) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertSame(info, asListFromStream().stream, expected);
+        assertIsSameAs(asListFromStream().stream, expected);
       } else {
         super.isSameAs(expected);
       }
@@ -304,7 +305,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isNotSameAs(Object expected) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertNotSame(info, asListFromStream().stream, expected);
+        assertIsNotSameAs(asListFromStream().stream, expected);
       } else {
         super.isNotSameAs(expected);
       }
@@ -316,7 +317,7 @@ public class ListAssert<ELEMENT> extends
       super.assertStartsWith(sequence);
       return;
     }
-    objects.assertNotNull(info, actual);
+    assertNotNull(info, actual);
     checkIsNotNull(sequence);
     Iterator<? extends ELEMENT> iterator = asListFromStream().stream().iterator();
     if (sequence.length == 0 && iterator.hasNext()) throw AssertionErrorCreator.instance().assertionError("actual is not empty");

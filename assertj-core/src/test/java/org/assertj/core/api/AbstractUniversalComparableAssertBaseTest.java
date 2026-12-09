@@ -20,7 +20,6 @@ import static org.assertj.core.api.Assertions.setRemoveAssertJRelatedElementsFro
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 
-import org.assertj.core.api.abstract_.AbstractAssert_isNull_Test;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.Objects;
 import org.junit.jupiter.api.BeforeEach;
@@ -58,7 +57,7 @@ public abstract class AbstractUniversalComparableAssertBaseTest {
 
   /**
    * For the few API methods that don't return {@code this}, override this method to do nothing (see
-   * {@link AbstractAssert_isNull_Test#should_return_this()} for an example).
+   * {@code AbstractAssert_asInstanceOf_with_InstanceOfAssertFactory_Test#should_return_this()} for an example).
    */
   @Test
   public void should_return_this() {

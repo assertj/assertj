@@ -20,10 +20,12 @@ import static java.util.Objects.requireNonNull;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.description.Description.mostRelevantDescription;
 import static org.assertj.core.error.ShouldBe.shouldBe;
+import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldBeExactlyInstanceOf.shouldBeExactlyInstance;
 import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
 import static org.assertj.core.error.ShouldBeInstanceOfAny.shouldBeInstanceOfAny;
 import static org.assertj.core.error.ShouldBeOfClassIn.shouldBeOfClassIn;
+import static org.assertj.core.error.ShouldBeSame.shouldBeSame;
 import static org.assertj.core.error.ShouldHave.shouldHave;
 import static org.assertj.core.error.ShouldHaveSameClass.shouldHaveSameClass;
 import static org.assertj.core.error.ShouldHaveSameHashCode.shouldHaveSameHashCode;
@@ -35,6 +37,7 @@ import static org.assertj.core.error.ShouldNotBeInstance.shouldNotBeInstance;
 import static org.assertj.core.error.ShouldNotBeInstanceOfAny.shouldNotBeInstanceOfAny;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.error.ShouldNotBeOfClassIn.shouldNotBeOfClassIn;
+import static org.assertj.core.error.ShouldNotBeSame.shouldNotBeSame;
 import static org.assertj.core.error.ShouldNotHave.shouldNotHave;
 import static org.assertj.core.error.ShouldNotHaveSameClass.shouldNotHaveSameClass;
 import static org.assertj.core.error.ShouldNotHaveSameHashCode.shouldNotHaveSameHashCode;
@@ -552,7 +555,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public void isNull() {
-    executeAssertion(() -> objects.assertNull(info, actual));
+    executeAssertion(this::assertActualIsNull);
   }
 
   /**
@@ -560,7 +563,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotNull() {
-    return executeAssertion(() -> objects.assertNotNull(info, actual));
+    return executeAssertion(() -> assertNotNull(info, actual));
   }
 
   /**
@@ -574,7 +577,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
       if (!info.hasDescription()) {
         info.description(description);
       }
-      objects.assertNotNull(info, actual);
+      assertNotNull(info, actual);
     });
   }
 
@@ -583,7 +586,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isSameAs(Object expected) {
-    return executeAssertion(() -> objects.assertSame(info, actual, expected));
+    return executeAssertion(() -> assertIsSameAs(actual, expected));
   }
 
   /**
@@ -591,7 +594,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotSameAs(Object other) {
-    return executeAssertion(() -> objects.assertNotSame(info, actual, other));
+    return executeAssertion(() -> assertIsNotSameAs(actual, other));
   }
 
   /**
@@ -1502,6 +1505,23 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   <T> void assertIs(T value, Condition<? super T> condition) {
     checkConditionIsNotNull(condition);
     if (!condition.matches(value)) throw assertionError(shouldBe(value, condition));
+  }
+
+  // also used by RecursiveComparisonAssert
+  void assertActualIsNull() {
+    if (actual != null)
+      throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, null, getComparisonStrategy(),
+                                                                                info.representation()));
+  }
+
+  // The identity assertion helpers take the value to check so that ListAssert can check the stream under test instead of actual
+
+  void assertIsSameAs(Object value, Object expected) {
+    if (value != expected) throw assertionError(shouldBeSame(value, expected));
+  }
+
+  void assertIsNotSameAs(Object value, Object other) {
+    if (value == other) throw assertionError(shouldNotBeSame(value));
   }
 
   // The type assertion helpers take the value to check so that ListAssert can check the stream under test instead of actual

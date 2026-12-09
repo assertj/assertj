@@ -23,7 +23,6 @@ import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldBeIn.shouldBeIn;
-import static org.assertj.core.error.ShouldBeSame.shouldBeSame;
 import static org.assertj.core.error.ShouldContainOnly.shouldContainOnly;
 import static org.assertj.core.error.ShouldHaveAllNullFields.shouldHaveAllNullFields;
 import static org.assertj.core.error.ShouldHaveFields.shouldHaveDeclaredFields;
@@ -32,8 +31,7 @@ import static org.assertj.core.error.ShouldHavePropertyOrField.shouldHavePropert
 import static org.assertj.core.error.ShouldHavePropertyOrFieldWithValue.shouldHavePropertyOrFieldWithValue;
 import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
 import static org.assertj.core.error.ShouldNotBeIn.shouldNotBeIn;
-import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.error.ShouldNotBeSame.shouldNotBeSame;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Lists.newArrayList;
 import static org.assertj.core.util.Preconditions.checkArgument;
@@ -157,60 +155,6 @@ public class Objects {
 
   private boolean areEqual(Object actual, Object other) {
     return comparisonStrategy.areEqual(actual, other);
-  }
-
-  /**
-   * Verifies that the object is {@code null}.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   */
-  public void assertNull(AssertionInfo info, Object actual) {
-    if (actual != null)
-      throw assertionErrorCreator.assertionError(info, shouldBeEqual(actual, null, comparisonStrategy, info.representation()));
-  }
-
-  /**
-   * Verifies that the object is not {@code null}.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   */
-  public void assertNotNull(AssertionInfo info, Object actual) {
-    if (actual == null) throw assertionErrorCreator.assertionError(info, shouldNotBeNull());
-  }
-
-  /**
-   * Verifies that the labeled object is not {@code null}.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param label the object label
-   */
-  public void assertNotNull(AssertionInfo info, Object actual, String label) {
-    if (actual == null) throw assertionErrorCreator.assertionError(info, shouldNotBeNull(label));
-  }
-
-  /**
-   * Verifies that two references are identical.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param expected the expected reference
-   */
-  public void assertSame(AssertionInfo info, Object actual, Object expected) {
-    if (actual != expected) throw assertionErrorCreator.assertionError(info, shouldBeSame(actual, expected));
-  }
-
-  /**
-   * Verifies that two references are different.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param other the comparison reference
-   */
-  public void assertNotSame(AssertionInfo info, Object actual, Object other) {
-    if (actual == other) throw assertionErrorCreator.assertionError(info, shouldNotBeSame(actual));
   }
 
   /**

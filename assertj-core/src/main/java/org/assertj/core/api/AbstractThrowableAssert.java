@@ -34,6 +34,7 @@ import static org.assertj.core.error.ShouldHaveRootCause.shouldHaveRootCauseWith
 import static org.assertj.core.error.ShouldHaveRootCauseExactlyInstance.shouldHaveRootCauseExactlyInstance;
 import static org.assertj.core.error.ShouldHaveRootCauseInstance.shouldHaveRootCauseInstance;
 import static org.assertj.core.error.ShouldHaveSuppressedException.shouldHaveSuppressedException;
+import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.error.ShouldNotContainCharSequence.shouldNotContain;
 import static org.assertj.core.error.ShouldNotHaveThrown.shouldNotHaveThrown;
 import static org.assertj.core.error.ShouldNotHaveThrownExcept.shouldNotHaveThrownExcept;
@@ -1103,7 +1104,7 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
   private void assertHasMessageFindingMatch(String regex) {
     requireNonNull(regex, "regex must not be null");
     isNotNull();
-    objects.assertNotNull(info, actual.getMessage(), "exception message of actual");
+    if (actual.getMessage() == null) throw assertionError(shouldNotBeNull("exception message of actual"));
     if (Pattern.compile(regex, Pattern.DOTALL).asPredicate().test(actual.getMessage())) return;
     throw assertionError(shouldHaveMessageFindingMatchRegex(actual, regex));
   }

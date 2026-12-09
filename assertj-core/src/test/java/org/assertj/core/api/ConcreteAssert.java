@@ -15,7 +15,6 @@
  */
 package org.assertj.core.api;
 
-import org.assertj.core.internal.Objects;
 import org.opentest4j.AssertionFailedError;
 
 /**
@@ -36,7 +35,7 @@ public class ConcreteAssert extends AbstractAssertWithComparator<ConcreteAssert,
     // set a specific error message
     WritableAssertionInfo info = getWritableAssertionInfo();
     info.overridingErrorMessage("specific error message");
-    Objects.instance().assertNull(info, actual);
+    isNull();
     // return the current assertion for method chaining
     return this;
   }

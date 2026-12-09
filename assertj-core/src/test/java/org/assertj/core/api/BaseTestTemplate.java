@@ -23,7 +23,6 @@ import static org.mockito.Mockito.spy;
 
 import java.util.Comparator;
 
-import org.assertj.core.api.abstract_.AbstractAssert_isNull_Test;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.Objects;
@@ -86,7 +85,7 @@ public abstract class BaseTestTemplate<S extends AbstractAssert<S, A>, A> {
 
   /**
    * For the few API methods that don't return {@code this}, override this method to do nothing (see
-   * {@link AbstractAssert_isNull_Test#should_return_this()} for an example).
+   * {@code AbstractAssert_asInstanceOf_with_InstanceOfAssertFactory_Test#should_return_this()} for an example).
    */
   @Test
   public void should_return_this() {
