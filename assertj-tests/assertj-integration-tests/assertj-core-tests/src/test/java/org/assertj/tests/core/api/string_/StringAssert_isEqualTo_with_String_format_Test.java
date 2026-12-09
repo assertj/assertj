@@ -13,37 +13,40 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.string_;
+package org.assertj.tests.core.api.string_;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.Assertions.catchThrowable;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.testkit.ErrorMessagesForTest.shouldBeEqualMessage;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.IllegalFormatException;
 
-import org.assertj.core.api.StringAssert;
-import org.assertj.core.api.StringAssertBaseTest;
 import org.junit.jupiter.api.Test;
 
-class StringAssert_isEqualTo_Test extends StringAssertBaseTest {
+class StringAssert_isEqualTo_with_String_format_Test {
 
-  @Override
-  protected StringAssert invoke_api_method() {
-    return assertions.isEqualTo("%s%d%s%d", 'R', 2, 'D', 2);
+  @Test
+  void should_pass_if_actual_is_equal_to_formatted_template() {
+    assertThat("R2D2").isEqualTo("%s%d%s%d", 'R', 2, 'D', 2);
   }
 
-  @Override
-  protected void verify_internal_effects() {
-    verify(objects).assertEqual(getInfo(assertions), getActual(assertions), "R2D2");
+  @Test
+  void should_fail_if_actual_is_not_equal_to_formatted_template() {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat("C3PO").isEqualTo("%s%d%s%d", 'R', 2, 'D', 2));
+    // THEN
+    then(assertionError).hasMessage(shouldBeEqualMessage("\"C3PO\"", "\"R2D2\""));
   }
 
   @Test
   void should_not_interpret_string_with_String_format_semantics_when_given_a_single_string() {
     // GIVEN
-    String string = "12.3 %";
-    // THEN
-    assertThat(string).isEqualTo("12.3 %");
+    String actual = "12.3 %";
+    // WHEN/THEN
+    then(actual).isEqualTo("12.3 %");
   }
 
   @Test
@@ -53,7 +56,7 @@ class StringAssert_isEqualTo_Test extends StringAssertBaseTest {
     // WHEN
     Throwable exception = catchThrowable(() -> assertThat("foo").isEqualTo(template, 1));
     // THEN
-    assertThat(exception).isInstanceOf(IllegalFormatException.class);
+    then(exception).isInstanceOf(IllegalFormatException.class);
   }
 
   @Test
@@ -61,18 +64,19 @@ class StringAssert_isEqualTo_Test extends StringAssertBaseTest {
     // GIVEN
     String template = null;
     // WHEN
-    Throwable exception = catchThrowable(() -> assertThat("foo").isEqualTo(template, 1));
+    var npe = catchNullPointerException(() -> assertThat("foo").isEqualTo(template, 1));
     // THEN
-    assertThat(exception).isInstanceOf(NullPointerException.class)
-                         .hasMessageContaining("The expectedStringTemplate must not be null");
+    then(npe).hasMessage("The expectedStringTemplate must not be null");
   }
 
   @Test
-  void should_fail_if_actual_is_null_since_template_cant_be_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     String actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isEqualTo("%s", "abc"));
     // THEN
-    expectAssertionError(() -> assertThat(actual).isEqualTo("%s", "abc"));
+    then(assertionError).hasMessage(shouldBeEqualMessage("null", "\"abc\""));
   }
 
 }

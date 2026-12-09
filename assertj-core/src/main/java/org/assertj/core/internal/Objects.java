@@ -16,21 +16,15 @@
 package org.assertj.core.internal;
 
 import static java.lang.reflect.Modifier.isStatic;
-import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static java.util.Objects.deepEquals;
-import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toList;
-import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
-import static org.assertj.core.error.ShouldBeIn.shouldBeIn;
 import static org.assertj.core.error.ShouldContainOnly.shouldContainOnly;
 import static org.assertj.core.error.ShouldHaveAllNullFields.shouldHaveAllNullFields;
 import static org.assertj.core.error.ShouldHaveFields.shouldHaveDeclaredFields;
 import static org.assertj.core.error.ShouldHaveNoNullFields.shouldHaveNoNullFieldsExcept;
 import static org.assertj.core.error.ShouldHavePropertyOrField.shouldHavePropertyOrField;
 import static org.assertj.core.error.ShouldHavePropertyOrFieldWithValue.shouldHavePropertyOrFieldWithValue;
-import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
-import static org.assertj.core.error.ShouldNotBeIn.shouldNotBeIn;
 import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Lists.newArrayList;
@@ -126,102 +120,6 @@ public class Objects {
    */
   public AssertionErrorCreator getAssertionErrorCreator() {
     return assertionErrorCreator;
-  }
-
-  /**
-   * Verifies that two objects are equal.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param expected the expected object
-   */
-  public void assertEqual(AssertionInfo info, Object actual, Object expected) {
-    if (!areEqual(actual, expected))
-      throw assertionErrorCreator.assertionError(info,
-                                                 shouldBeEqual(actual, expected, comparisonStrategy, info.representation()));
-  }
-
-  /**
-   * Verifies that two objects are not equal.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param other the comparison object
-   */
-  public void assertNotEqual(AssertionInfo info, Object actual, Object other) {
-    if (areEqual(actual, other))
-      throw assertionErrorCreator.assertionError(info, shouldNotBeEqual(actual, other, comparisonStrategy));
-  }
-
-  private boolean areEqual(Object actual, Object other) {
-    return comparisonStrategy.areEqual(actual, other);
-  }
-
-  /**
-   * Verifies that the object is in the given array.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param values the candidate values
-   */
-  public void assertIsIn(AssertionInfo info, Object actual, Object[] values) {
-    checkArrayIsNotNull(values);
-    assertIsIn(info, actual, asList(values));
-  }
-
-  /**
-   * Verifies that the object is not in the given array.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param values the prohibited values
-   */
-  public void assertIsNotIn(AssertionInfo info, Object actual, Object[] values) {
-    checkArrayIsNotNull(values);
-    assertIsNotIn(info, actual, asList(values));
-  }
-
-  private void checkArrayIsNotNull(Object[] values) {
-    requireNonNull(values, "The given array should not be null");
-  }
-
-  /**
-   * Verifies that the object is in the given iterable.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param values the candidate values
-   */
-  public void assertIsIn(AssertionInfo info, Object actual, Iterable<?> values) {
-    checkNotNullIterable(values);
-    if (!isActualIn(actual, values))
-      throw assertionErrorCreator.assertionError(info, shouldBeIn(actual, values, comparisonStrategy));
-  }
-
-  /**
-   * Verifies that the object is not in the given iterable.
-   *
-   * @param info assertion information
-   * @param actual the actual object
-   * @param values the prohibited values
-   */
-  public void assertIsNotIn(AssertionInfo info, Object actual, Iterable<?> values) {
-    checkNotNullIterable(values);
-    if (isActualIn(actual, values))
-      throw assertionErrorCreator.assertionError(info, shouldNotBeIn(actual, values, comparisonStrategy));
-  }
-
-  private void checkNotNullIterable(Iterable<?> values) {
-    requireNonNull(values, "The given iterable should not be null");
-  }
-
-  private boolean isActualIn(Object actual, Iterable<?> values) {
-    for (Object value : values) {
-      if (areEqual(actual, value)) {
-        return true;
-      }
-    }
-    return false;
   }
 
   private <A> boolean canReadFieldValue(Field field, A actual) {

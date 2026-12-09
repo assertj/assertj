@@ -288,7 +288,7 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
   @Override
   public SELF isIn(Object... values) {
     usingRecursiveComparator();
-    return executeAssertion(() -> objects.assertIsIn(info, actual, values));
+    return super.isIn(values);
   }
 
   /**
@@ -339,7 +339,7 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
   @Override
   public SELF isIn(Iterable<?> values) {
     usingRecursiveComparator();
-    return executeAssertion(() -> objects.assertIsIn(info, actual, values));
+    return super.isIn(values);
   }
 
   /**
@@ -391,7 +391,7 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
   @Override
   public SELF isNotIn(Object... values) {
     usingRecursiveComparator();
-    return executeAssertion(() -> objects.assertIsNotIn(info, actual, values));
+    return super.isNotIn(values);
   }
 
   /**
@@ -443,7 +443,7 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
   @Override
   public SELF isNotIn(Iterable<?> values) {
     usingRecursiveComparator();
-    return executeAssertion(() -> objects.assertIsNotIn(info, actual, values));
+    return super.isNotIn(values);
   }
 
   /**

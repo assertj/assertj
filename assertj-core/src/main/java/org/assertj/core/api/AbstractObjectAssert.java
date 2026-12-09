@@ -33,11 +33,11 @@ import java.util.stream.Stream;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionConfiguration;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
 import org.assertj.core.description.Description;
 import org.assertj.core.groups.Tuple;
-import org.assertj.core.internal.Objects;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.util.introspection.IntrospectionError;
 
@@ -689,8 +689,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     requireNonNull(from, "The given getter method/Function must not be null");
     return executeAssertion(() -> {
       isNotNull();
-      Objects objects = getComparatorBasedObjectAssertions(expected);
-      objects.assertEqual(info, from.apply(actual), expected);
+      assertIsEqualTo(from.apply(actual), expected, comparisonStrategyFor(expected));
     });
   }
 
@@ -744,19 +743,18 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     requireNonNull(from, "The given getter method/Function must not be null");
     return executeAssertion(() -> {
       isNotNull();
-      Objects objects = getComparatorBasedObjectAssertions(expected);
-      objects.assertNotEqual(info, from.apply(actual), expected);
+      assertIsNotEqualTo(from.apply(actual), expected, comparisonStrategyFor(expected));
     });
   }
 
-  private Objects getComparatorBasedObjectAssertions(Object value) {
-    if (value == null) return objects;
+  private ComparisonStrategy comparisonStrategyFor(Object value) {
+    if (value == null) return getComparisonStrategy();
     Class<?> type = value.getClass();
     TypeComparators comparatorsByType = getComparatorsByType();
     if (comparatorsByType.hasComparatorForType(type)) {
-      return new Objects(new ComparatorBasedComparisonStrategy(comparatorsByType.getComparatorForType(type)));
+      return new ComparatorBasedComparisonStrategy(comparatorsByType.getComparatorForType(type));
     }
-    return objects;
+    return getComparisonStrategy();
   }
 
   /**
