@@ -354,42 +354,45 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     return executeAssertion(() -> objects.assertHasFieldOrPropertyWithValue(info, actual, name, value));
   }
 
-  /**
-   * Asserts that the actual object has only the specified fields and nothing else.
-   * <p>
-   * The assertion only checks declared fields (inherited fields are not checked) that are not static or synthetic.
-   * <p>
-   * By default, private fields are included in the check, this can be disabled with {@code Assertions.setAllowExtractingPrivateFields(false);}
-   * but be mindful this has a global effect on all field introspection in AssertJ.
-   * <p>
-   * Example:
-   * <pre><code class='java'> public class TolkienCharacter {
-   *
-   *   private String name;
-   *   public int age;
-   *
-   *   public String getName() {
-   *     return this.name;
-   *   }
-   * }
-   *
-   * TolkienCharacter frodo = new TolkienCharacter("Frodo", 33);
-   *
-   * // assertion succeeds:
-   * assertThat(frodo).hasOnlyFields("name", "age");
-   *
-   * // assertions fail:
-   * assertThat(frodo).hasOnlyFields("name");
-   * assertThat(frodo).hasOnlyFields("not_exists");
-   * assertThat(frodo).hasOnlyFields(null);</code></pre>
-   *
-   * @param expectedFieldNames the expected field names actual should have
-   * @return {@code this} assertion object.
-   * @throws AssertionError           if the actual object is {@code null}.
-   * @throws IllegalArgumentException if expectedFieldNames is {@code null}.
-   * @throws AssertionError           if the actual object does not have the expected fields (without extra ones)
-   * @since 3.19.0
-   */
+  /// Asserts that the actual object has only the specified fields and nothing else.
+  ///
+  /// The assertion only checks declared fields (inherited fields are not checked) that are not static or synthetic.
+  ///
+  /// By default, non-public fields are included in the check. They can be excluded with
+  /// `Assertions.setAllowExtractingPrivateFields(false)`, in which case only public fields are checked,
+  /// but be mindful this has a global effect on all field introspection in AssertJ.
+  ///
+  /// Example:
+  /// ```java
+  /// public class TolkienCharacter {
+  ///   private String name;
+  ///   public int age;
+  /// 
+  ///   public String getName() {
+  ///     return this.name;
+  ///   }
+  /// }
+  ///
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 33);
+  ///
+  /// // assertion succeeds:
+  /// assertThat(frodo).hasOnlyFields("name", "age");
+  ///
+  /// // assertions fail:
+  /// assertThat(frodo).hasOnlyFields("name");
+  /// assertThat(frodo).hasOnlyFields("not_exists");
+  /// assertThat(frodo).hasOnlyFields(null);
+  ///
+  /// // with Assertions.setAllowExtractingPrivateFields(false), only the public age field is checked:
+  /// assertThat(frodo).hasOnlyFields("age");
+  /// ```
+  ///
+  /// @param expectedFieldNames the expected field names actual should have
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual object is `null`.
+  /// @throws IllegalArgumentException if expectedFieldNames is `null`.
+  /// @throws AssertionError if the actual object does not have the expected fields (without extra ones)
+  /// @since 3.19.0
   public SELF hasOnlyFields(String... expectedFieldNames) {
     return executeAssertion(() -> objects.assertHasOnlyFields(info, actual, expectedFieldNames));
   }

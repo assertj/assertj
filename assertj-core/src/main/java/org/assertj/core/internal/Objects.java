@@ -244,6 +244,7 @@ public class Objects {
     Field[] declaredFields = actual.getClass().getDeclaredFields();
     List<String> actualFields = stream(declaredFields).filter(field -> !isStatic(field.getModifiers()))
                                                       .filter(field -> !field.isSynthetic())
+                                                      .filter(FieldSupport.extraction()::isAllowedToRead)
                                                       .map(Field::getName)
                                                       .sorted()
                                                       .toList();
