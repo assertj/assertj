@@ -16,7 +16,6 @@
 package org.assertj.tests.core.kotlin.testkit
 
 import org.assertj.core.api.AbstractAssert
-import org.assertj.core.internal.Objects
 import org.opentest4j.AssertionFailedError
 
 /**
@@ -33,7 +32,7 @@ class ConcreteAssert(actual: Any?) :
     // set a specific error message
     val info = writableAssertionInfo
     info.overridingErrorMessage("specific error message")
-    Objects.instance().assertNull(info, actual)
+    isNull()
     // return the current assertion for method chaining
     return this
   }
