@@ -22,8 +22,10 @@ import static org.assertj.core.error.ShouldNotBeIn.shouldNotBeIn;
 import static org.assertj.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
 
 import java.time.LocalDateTime;
+import java.time.chrono.ChronoLocalDateTime;
 
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
+import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -44,7 +46,9 @@ class LocalDateTimeAssert_isNotIn_Test extends LocalDateTimeAssertBaseTest {
     // WHEN
     ThrowingCallable code = () -> assertThat(REFERENCE).isNotIn(REFERENCE.toString(), AFTER.toString());
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldNotBeIn(REFERENCE, asList(REFERENCE, AFTER)).create());
+    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldNotBeIn(REFERENCE, asList(REFERENCE, AFTER),
+                                                                       new ComparatorBasedComparisonStrategy(ChronoLocalDateTime.timeLineOrder(),
+                                                                                                             "ChronoLocalDateTime.timeLineOrder()")).create());
   }
 
   @Test

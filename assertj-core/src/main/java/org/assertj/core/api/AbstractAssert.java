@@ -1510,8 +1510,19 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
 
   // also used by RecursiveComparisonAssert
   void assertActualIsNull() {
-    // a custom comparator must not make a non-null actual pass
-    if (actual != null) throw shouldBeEqualError(actual, null, getComparisonStrategy());
+    // a custom comparator must not make a non-null actual pass, the error only mentions a comparator set by the user
+    if (actual != null) throw shouldBeEqualError(actual, null, userComparisonStrategy());
+  }
+
+  // the comparison strategy used when the user has not set a comparator, overridden by assertions with a type specific default
+  ComparisonStrategy defaultComparisonStrategy() {
+    return StandardComparisonStrategy.instance();
+  }
+
+  // the comparison strategy set by the user, or the standard one if none was set: unlike a type specific default, a user
+  // comparator may give a meaning to null values
+  ComparisonStrategy userComparisonStrategy() {
+    return comparisonStrategy == defaultComparisonStrategy() ? StandardComparisonStrategy.instance() : comparisonStrategy;
   }
 
   // The equality assertion helpers take the value and the comparison strategy to use so that AbstractObjectAssert can check
@@ -1545,11 +1556,16 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
 
   private boolean isActualIn(Iterable<?> values) {
     requireNonNull(values, "The given iterable should not be null");
-    ComparisonStrategy comparisonStrategy = getComparisonStrategy();
     for (Object value : values) {
-      if (comparisonStrategy.areEqual(actual, value)) return true;
+      if (isEqualAccordingToComparisonStrategy(value)) return true;
     }
     return false;
+  }
+
+  // overridden by assertions whose equality check differs from the comparison strategy one, isIn and isNotIn then stay
+  // consistent with isEqualTo and isNotEqualTo
+  boolean isEqualAccordingToComparisonStrategy(Object other) {
+    return getComparisonStrategy().areEqual(actual, other);
   }
 
   // The identity assertion helpers take the value to check so that ListAssert can check the stream under test instead of actual

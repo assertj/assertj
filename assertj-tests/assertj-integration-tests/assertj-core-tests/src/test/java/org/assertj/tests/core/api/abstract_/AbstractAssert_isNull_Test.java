@@ -21,6 +21,7 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.testkit.ErrorMessagesForTest.shouldBeEqualMessage;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
+import java.time.OffsetDateTime;
 import java.util.Comparator;
 
 import org.assertj.tests.core.testkit.Person;
@@ -75,6 +76,16 @@ class AbstractAssert_isNull_Test {
                                            "expected: null%n" +
                                            " but was: Person[name='Yoda']%n" +
                                            "when comparing values using AlwaysEqual"));
+  }
+
+  @Test
+  void should_not_mention_the_default_comparator_of_the_actual_type() {
+    // GIVEN
+    OffsetDateTime actual = OffsetDateTime.parse("2000-01-01T00:00Z");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isNull());
+    // THEN
+    then(assertionError).hasMessage(shouldBeEqualMessage("2000-01-01T00:00Z (java.time.OffsetDateTime)", "null"));
   }
 
 }

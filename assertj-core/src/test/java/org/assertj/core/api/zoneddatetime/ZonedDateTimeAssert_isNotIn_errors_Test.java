@@ -55,7 +55,8 @@ class ZonedDateTimeAssert_isNotIn_errors_Test extends ZonedDateTimeAssertBaseTes
                                            "  2000-01-05T03:00:05Z (java.time.ZonedDateTime)%n" +
                                            "not to be in:%n" +
                                            "  [2000-01-05T03:00:05Z (java.time.ZonedDateTime),%n" +
-                                           "    2012-01-01T03:03:03Z (java.time.ZonedDateTime)]%n"));
+                                           "    2012-01-01T03:03:03Z (java.time.ZonedDateTime)]%n" +
+                                           "when comparing values using 'ChronoZonedDateTime.timeLineOrder()'"));
   }
 
   @Test

@@ -17,6 +17,7 @@ package org.assertj.core.api;
 
 import static java.time.Clock.systemUTC;
 import static java.time.LocalDateTime.now;
+import static java.util.Comparator.nullsFirst;
 import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
@@ -60,6 +61,11 @@ import org.assertj.core.internal.ChronoLocalDateTimeComparator;
 public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDateTimeAssert<SELF>> extends
     AbstractTemporalAssert<SELF, LocalDateTime> {
 
+  private static final ChronoLocalDateTimeComparator DEFAULT_COMPARATOR = ChronoLocalDateTimeComparator.getInstance();
+  // null safe so that assertions inherited from AbstractAssert like isIn can compare null values
+  private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = new ComparatorBasedComparisonStrategy(nullsFirst(DEFAULT_COMPARATOR),
+                                                                                                              DEFAULT_COMPARATOR.description());
+
   /**
    * Creates a new <code>{@link org.assertj.core.api.AbstractLocalDateTimeAssert}</code>.
    *
@@ -68,7 +74,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   protected AbstractLocalDateTimeAssert(LocalDateTime actual, Class<?> selfType) {
     super(actual, selfType);
-    this.comparisonStrategy = buildDefaultComparisonStrategy();
+    this.comparisonStrategy = defaultComparisonStrategy();
   }
 
   /**
@@ -272,7 +278,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
   public SELF isEqualTo(Object other) {
     return executeAssertion(() -> {
       if (actual == null || other == null) {
-        super.isEqualTo(other);
+        assertIsEqualTo(actual, other, userComparisonStrategy());
       } else if (!isEqualAccordingToComparisonStrategy(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, other, comparisonStrategy,
                                                                                   info.representation()));
@@ -323,7 +329,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
   public SELF isNotEqualTo(Object other) {
     return executeAssertion(() -> {
       if (actual == null || other == null) {
-        super.isNotEqualTo(other);
+        assertIsNotEqualTo(actual, other, userComparisonStrategy());
       } else if (isEqualAccordingToComparisonStrategy(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldNotBeEqual(actual, other, comparisonStrategy));
       }
@@ -429,13 +435,13 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
   @CheckReturnValue
   public SELF usingDefaultComparator() {
     SELF self = super.usingDefaultComparator();
-    self.comparisonStrategy = buildDefaultComparisonStrategy();
+    self.comparisonStrategy = defaultComparisonStrategy();
     return self;
   }
 
-  private ComparisonStrategy buildDefaultComparisonStrategy() {
-    ChronoLocalDateTimeComparator defaultComparator = ChronoLocalDateTimeComparator.getInstance();
-    return new ComparatorBasedComparisonStrategy(defaultComparator, defaultComparator.description());
+  @Override
+  ComparisonStrategy defaultComparisonStrategy() {
+    return DEFAULT_COMPARISON_STRATEGY;
   }
 
   private static Object[] convertToLocalDateTimeArray(String... dateTimesAsString) {

@@ -25,8 +25,6 @@ import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
-import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
 
@@ -40,9 +38,6 @@ import org.assertj.core.error.AssertionErrorCreator;
 public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert<SELF, TEMPORAL>, TEMPORAL extends Temporal>
     extends AbstractAssertWithComparator<SELF, TEMPORAL> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  ComparisonStrategy comparisonStrategy;
-
   /**
    * Creates a new <code>{@link org.assertj.core.api.AbstractTemporalAssert}</code>.
    * @param selfType the "self type"
@@ -50,7 +45,6 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
    */
   protected AbstractTemporalAssert(TEMPORAL actual, Class<?> selfType) {
     super(actual, selfType);
-    comparisonStrategy = StandardComparisonStrategy.instance();
   }
 
   /**
@@ -130,7 +124,6 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super TEMPORAL> customComparator, String customComparatorDescription) {
-    this.comparisonStrategy = new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription);
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
@@ -138,7 +131,6 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    this.comparisonStrategy = StandardComparisonStrategy.instance();
     return super.usingDefaultComparator();
   }
 
@@ -162,14 +154,15 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
   /// given value is then considered not equal. A [ClassCastException] thrown for a value of the actual type comes from
   /// the comparator itself and is rethrown so that it is not mistaken for a difference.
   ///
-  /// @param other the value to compare the actual value to, not `null`
+  /// @param other the value to compare the actual value to
   /// @return whether the actual value is equal to the given one according to the comparison strategy in use
   /// @throws ClassCastException if the comparator throws it while comparing values of the actual type
+  @Override
   boolean isEqualAccordingToComparisonStrategy(Object other) {
     try {
       return comparisonStrategy.areEqual(actual, other);
     } catch (ClassCastException e) {
-      if (actual.getClass().isInstance(other)) throw e;
+      if (actual == null || actual.getClass().isInstance(other)) throw e;
       return false;
     }
   }
