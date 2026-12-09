@@ -27,9 +27,6 @@ import static org.assertj.core.internal.ComparableAssertions.assertNotEqual;
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
-import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
 /**
  * Base class for all implementations of assertions for {@link Character}s.
@@ -47,8 +44,6 @@ import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
  */
 public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAssert<SELF>> extends
     AbstractComparableAssert<SELF, Character> {
-
-  private ComparisonStrategy comparisonStrategy = StandardComparisonStrategy.instance();
 
   /**
    * Creates a new {@link Character} assertion.
@@ -270,14 +265,12 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super Character> customComparator, String customComparatorDescription) {
-    this.comparisonStrategy = new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription);
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    this.comparisonStrategy = StandardComparisonStrategy.instance();
     return super.usingDefaultComparator();
   }
 }

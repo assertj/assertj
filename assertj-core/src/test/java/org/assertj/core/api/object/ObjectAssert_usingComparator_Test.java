@@ -43,6 +43,6 @@ class ObjectAssert_usingComparator_Test extends ObjectAssertBaseTest {
 
   @Override
   protected void verify_internal_effects() {
-    assertThat(getObjects(assertions).getComparator()).isSameAs(comparator);
+    assertThat(getComparator(assertions)).isSameAs(comparator);
   }
 }

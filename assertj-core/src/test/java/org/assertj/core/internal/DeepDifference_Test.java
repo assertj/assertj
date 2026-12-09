@@ -24,7 +24,6 @@ import static java.lang.Math.pow;
 import static java.lang.Math.sin;
 import static java.lang.Math.tan;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.internal.ObjectsBaseTest.noFieldComparators;
 import static org.assertj.core.internal.TypeComparators.defaultTypeComparators;
 import static org.assertj.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_STRING;
 import static org.assertj.core.util.BigDecimalComparator.BIG_DECIMAL_COMPARATOR;
@@ -475,4 +474,9 @@ class DeepDifference_Test {
     col.add("xray");
     col.add("yankee");
   }
+
+  private static Map<String, Comparator<?>> noFieldComparators() {
+    return new HashMap<>();
+  }
+
 }

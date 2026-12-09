@@ -904,14 +904,14 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     doCommonCheckForCharSequence(values);
     String actualWithoutWhitespace = removeAllWhitespaces(actual);
     Set<CharSequence> notFound = stream(values).map(AbstractCharSequenceAssert::removeAllWhitespaces)
-                                               .filter(value -> !objects.getComparisonStrategy()
-                                                                        .stringContains(actualWithoutWhitespace, value))
+                                               .filter(value -> !comparisonStrategy.stringContains(actualWithoutWhitespace,
+                                                                                                   value))
                                                .collect(toCollection(LinkedHashSet::new));
     if (notFound.isEmpty()) return;
     if (values.length == 1) {
-      throw assertionError(shouldContainIgnoringWhitespaces(actual, values[0], objects.getComparisonStrategy()));
+      throw assertionError(shouldContainIgnoringWhitespaces(actual, values[0], comparisonStrategy));
     }
-    throw assertionError(shouldContainIgnoringWhitespaces(actual, values, notFound, objects.getComparisonStrategy()));
+    throw assertionError(shouldContainIgnoringWhitespaces(actual, values, notFound, comparisonStrategy));
   }
 
   /**

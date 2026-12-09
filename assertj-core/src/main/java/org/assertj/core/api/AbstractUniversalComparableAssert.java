@@ -28,9 +28,6 @@ import java.math.BigDecimal;
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
-import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
 /**
  * Base class for {@link Comparable} assertions.
@@ -69,9 +66,6 @@ import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
  */
 public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUniversalComparableAssert<SELF, T>, T>
     extends AbstractObjectAssert<SELF, Comparable<T>> {
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  ComparisonStrategy comparisonStrategy = StandardComparisonStrategy.instance();
 
   /**
    * Creates a new comparable assertion.
@@ -273,7 +267,6 @@ public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUni
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super Comparable<T>> customComparator, String customComparatorDescription) {
-    this.comparisonStrategy = new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription);
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
@@ -281,7 +274,6 @@ public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUni
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    this.comparisonStrategy = StandardComparisonStrategy.instance();
     return super.usingDefaultComparator();
   }
 

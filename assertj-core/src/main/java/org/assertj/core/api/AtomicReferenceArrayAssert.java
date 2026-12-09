@@ -65,7 +65,6 @@ import org.assertj.core.internal.CommonErrors;
 import org.assertj.core.internal.ConfigurableRecursiveFieldByFieldComparator;
 import org.assertj.core.internal.ExtendedByTypesComparator;
 import org.assertj.core.internal.IterableElementsAssertions;
-import org.assertj.core.internal.Objects;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.presentation.PredicateDescription;
 import org.assertj.core.util.introspection.IntrospectionError;
@@ -1777,7 +1776,7 @@ public class AtomicReferenceArrayAssert<T>
   @CheckReturnValue
   public AtomicReferenceArrayAssert<T> usingElementComparator(Comparator<? super T> elementComparator) {
     this.elementComparisonStrategy = new ComparatorBasedComparisonStrategy(elementComparator);
-    objects = new Objects(new AtomicReferenceArrayElementComparisonStrategy<>(elementComparator));
+    comparisonStrategy = new AtomicReferenceArrayElementComparisonStrategy<>(elementComparator);
     return myself;
   }
 

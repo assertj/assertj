@@ -17,18 +17,19 @@ package org.assertj.core.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.setRemoveAssertJRelatedElementsFromStackTrace;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 
+import java.util.Comparator;
+
+import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Objects;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public abstract class AbstractUniversalComparableAssertBaseTest {
 
   protected UniversalComparableAssert<String> assertions;
-  protected Objects objects;
   protected AssertionErrorCreator assertionErrorCreator;
 
   @BeforeEach
@@ -39,8 +40,6 @@ public abstract class AbstractUniversalComparableAssertBaseTest {
   }
 
   protected void inject_internal_objects() {
-    objects = mock(Objects.class);
-    assertions.objects = objects;
     assertionErrorCreator = spy(assertions.assertionErrorCreator);
     assertions.assertionErrorCreator = assertionErrorCreator;
   }
@@ -77,8 +76,13 @@ public abstract class AbstractUniversalComparableAssertBaseTest {
     return someAssertions.actual;
   }
 
-  protected Objects getObjects(UniversalComparableAssert<String> someAssertions) {
-    return someAssertions.objects;
+  protected ComparisonStrategy getComparisonStrategy(UniversalComparableAssert<String> someAssertions) {
+    return someAssertions.comparisonStrategy;
+  }
+
+  protected Comparator<?> getComparator(UniversalComparableAssert<String> someAssertions) {
+    return someAssertions.comparisonStrategy instanceof ComparatorBasedComparisonStrategy strategy ? strategy.getComparator()
+        : null;
   }
 
   /**

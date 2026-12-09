@@ -16,12 +16,13 @@
 package org.assertj.core.api;
 
 import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION_PROVIDER;
-import static org.mockito.Mockito.mock;
 
+import java.util.Comparator;
 import java.util.Date;
 
+import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.configuration.Configuration;
-import org.assertj.core.internal.Objects;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -33,13 +34,10 @@ import org.junit.jupiter.api.BeforeEach;
 public abstract class DateAssertBaseTest {
 
   protected DateAssert assertions;
-  protected Objects objects;
 
   @BeforeEach
   protected void setUp() {
-    objects = mock(Objects.class);
     assertions = new DateAssert(new Date());
-    assertions.objects = objects;
   }
 
   // TODO delete once moved to `assertj-core-tests`
@@ -62,8 +60,13 @@ public abstract class DateAssertBaseTest {
     return someAssertions.actual;
   }
 
-  protected Objects getObjects(DateAssert someAssertions) {
-    return someAssertions.objects;
+  protected ComparisonStrategy getComparisonStrategy(DateAssert someAssertions) {
+    return someAssertions.comparisonStrategy;
+  }
+
+  protected Comparator<?> getComparator(DateAssert someAssertions) {
+    return someAssertions.comparisonStrategy instanceof ComparatorBasedComparisonStrategy strategy ? strategy.getComparator()
+        : null;
   }
 
 }

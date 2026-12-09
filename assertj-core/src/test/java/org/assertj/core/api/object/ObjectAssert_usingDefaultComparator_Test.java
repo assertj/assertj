@@ -38,6 +38,6 @@ class ObjectAssert_usingDefaultComparator_Test extends ObjectAssertBaseTest {
 
   @Override
   protected void verify_internal_effects() {
-    assertThat(getObjects(assertions).getComparator()).isNull();
+    assertThat(getComparator(assertions)).isNull();
   }
 }

@@ -70,7 +70,6 @@ import org.assertj.core.internal.CommonErrors;
 import org.assertj.core.internal.ConfigurableRecursiveFieldByFieldComparator;
 import org.assertj.core.internal.ExtendedByTypesComparator;
 import org.assertj.core.internal.IterableElementsAssertions;
-import org.assertj.core.internal.Objects;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.presentation.PredicateDescription;
 import org.assertj.core.util.Strings;
@@ -1668,7 +1667,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     this.elementComparisonStrategy = new ComparatorBasedComparisonStrategy(elementComparator);
     // to have the same semantics on base assertions like isEqualTo, we need to use an iterable comparator comparing
     // elements with elementComparator parameter
-    objects = new Objects(new ObjectArrayElementComparisonStrategy<>(elementComparator));
+    comparisonStrategy = new ObjectArrayElementComparisonStrategy<>(elementComparator);
     return myself;
   }
 

@@ -69,6 +69,7 @@ import java.util.function.Supplier;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.AssertFactory.ValueProvider;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionConfiguration;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
 import org.assertj.core.condition.AllOf;
@@ -77,7 +78,6 @@ import org.assertj.core.description.Description;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.error.ErrorMessageFactory;
 import org.assertj.core.error.MessageFormatter;
-import org.assertj.core.internal.Objects;
 import org.assertj.core.internal.annotation.Contract;
 import org.assertj.core.presentation.PredicateDescription;
 import org.assertj.core.presentation.Representation;
@@ -104,10 +104,8 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
 
   private static final String ORG_ASSERTJ = "org.assert";
 
-  /**
-   * Objects instance
-   */
-  protected Objects objects = Objects.instance();
+  // the strategy used to compare actual with other values, set by usingComparator or element comparators for groups
+  ComparisonStrategy comparisonStrategy = StandardComparisonStrategy.instance();
 
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
@@ -256,7 +254,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    * @return the comparison strategy
    */
   protected ComparisonStrategy getComparisonStrategy() {
-    return objects.getComparisonStrategy();
+    return comparisonStrategy;
   }
 
   /**
@@ -1341,7 +1339,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   }
 
   SELF withAssertionState(@SuppressWarnings("rawtypes") AbstractAssert assertInstance) {
-    this.objects = assertInstance.objects;
+    this.comparisonStrategy = assertInstance.comparisonStrategy;
     this.assertionErrorHandler = assertInstance.assertionErrorHandler;
     this.skipAssertions = assertInstance.skipAssertions;
     propagateAssertionInfoFrom(assertInstance);

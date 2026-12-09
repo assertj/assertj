@@ -20,7 +20,7 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
 import static org.assertj.tests.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS;
-import static org.assertj.tests.core.testkit.NavigationMethodBaseTest.extractObjectField;
+import static org.assertj.tests.core.testkit.NavigationMethodBaseTest.extractComparisonStrategy;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.io.IOException;
@@ -110,7 +110,7 @@ class ThrowableAssert_suppressedExceptions_Test implements NavigationMethodBaseT
     // WHEN
     AbstractAssert<?, ?> result = invoke_navigation_method(underTest);
     // THEN
-    then(result).hasFieldOrPropertyWithValue("objects", extractObjectField(underTest))
+    then(result).hasFieldOrPropertyWithValue("comparisonStrategy", extractComparisonStrategy(underTest))
                 .extracting(AbstractAssert::getWritableAssertionInfo)
                 .usingRecursiveComparison().ignoringFields("description")
                 .isEqualTo(underTest.info);

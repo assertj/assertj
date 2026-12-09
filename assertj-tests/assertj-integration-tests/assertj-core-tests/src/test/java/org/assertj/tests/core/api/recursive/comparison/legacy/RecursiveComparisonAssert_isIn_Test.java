@@ -41,7 +41,7 @@ class RecursiveComparisonAssert_isIn_Test extends WithLegacyIntrospectionStrateg
     RecursiveComparisonAssert<?> recursiveComparisonAssert = assertThat(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
                                                                                .isIn(actual);
     // THEN
-    Object comparator = FieldSupport.extraction().fieldValue("objects.comparisonStrategy.comparator", Object.class,
+    Object comparator = FieldSupport.extraction().fieldValue("comparisonStrategy.comparator", Object.class,
                                                              recursiveComparisonAssert);
     then(comparator).isInstanceOf(RecursiveComparator.class);
     Object configuration = FieldSupport.extraction().fieldValue("recursiveComparisonConfiguration", Object.class, comparator);

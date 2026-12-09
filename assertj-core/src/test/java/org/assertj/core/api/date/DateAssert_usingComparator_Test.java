@@ -24,7 +24,7 @@ import java.util.Comparator;
 import java.util.Date;
 
 import org.assertj.core.api.DateAssertBaseTest;
-import org.assertj.core.internal.Objects;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.junit.jupiter.api.Test;
 
 class DateAssert_usingComparator_Test extends DateAssertBaseTest {
@@ -36,7 +36,7 @@ class DateAssert_usingComparator_Test extends DateAssertBaseTest {
     // WHEN
     assertions.usingDefaultComparator();
     // THEN
-    then(getObjects(assertions)).isSameAs(Objects.instance());
+    then(getComparisonStrategy(assertions)).isSameAs(StandardComparisonStrategy.instance());
   }
 
   @Test
@@ -44,7 +44,7 @@ class DateAssert_usingComparator_Test extends DateAssertBaseTest {
     // WHEN
     assertions.usingComparator(comparator);
     // THEN
-    then(getObjects(assertions).getComparator()).isSameAs(comparator);
+    then(getComparator(assertions)).isSameAs(comparator);
   }
 
   @Test

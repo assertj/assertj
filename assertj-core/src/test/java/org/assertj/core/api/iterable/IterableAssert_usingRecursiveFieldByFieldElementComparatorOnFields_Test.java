@@ -55,13 +55,13 @@ class IterableAssert_usingRecursiveFieldByFieldElementComparatorOnFields_Test ex
     ComparisonStrategy elementComparisonStrategy = getElementComparisonStrategy(assertions);
     then(elementComparisonStrategyBefore).isNotSameAs(elementComparisonStrategy);
     then(elementComparisonStrategy).isInstanceOf(ComparatorBasedComparisonStrategy.class);
-    then(getObjects(assertions).getComparisonStrategy()).isInstanceOf(IterableElementComparisonStrategy.class);
+    then(getComparisonStrategy(assertions)).isInstanceOf(IterableElementComparisonStrategy.class);
     var recursiveComparisonConfiguration = RecursiveComparisonConfiguration.builder()
                                                                            .withComparedFields("field")
                                                                            .build();
     ConfigurableRecursiveFieldByFieldComparator expectedComparator = new ConfigurableRecursiveFieldByFieldComparator(recursiveComparisonConfiguration);
     then(getElementComparator(assertions)).isEqualTo(expectedComparator);
-    then(getObjects(assertions).getComparisonStrategy()).extracting("elementComparator").isEqualTo(expectedComparator);
+    then(getComparisonStrategy(assertions)).extracting("elementComparator").isEqualTo(expectedComparator);
   }
 
   @Test

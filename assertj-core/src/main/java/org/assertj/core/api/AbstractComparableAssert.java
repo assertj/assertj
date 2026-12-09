@@ -27,9 +27,6 @@ import static org.assertj.core.internal.ComparableAssertions.assertNotEqualByCom
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
-import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
 /**
  * Base class for all implementations of <code>{@link ComparableAssert}</code>.
@@ -44,9 +41,6 @@ import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
  */
 public abstract class AbstractComparableAssert<SELF extends AbstractComparableAssert<SELF, ACTUAL>, ACTUAL extends Comparable<? super ACTUAL>>
     extends AbstractObjectAssert<SELF, ACTUAL> implements ComparableAssert<SELF, ACTUAL> {
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  ComparisonStrategy comparisonStrategy = StandardComparisonStrategy.instance();
 
   /**
    * Creates a new comparable assertion.
@@ -115,14 +109,12 @@ public abstract class AbstractComparableAssert<SELF extends AbstractComparableAs
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super ACTUAL> customComparator, String customComparatorDescription) {
-    this.comparisonStrategy = new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription);
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    this.comparisonStrategy = StandardComparisonStrategy.instance();
     return super.usingDefaultComparator();
   }
 

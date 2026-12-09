@@ -33,6 +33,7 @@ import org.assertj.core.api.recursive.comparison.RecursiveComparator;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonDifferenceCalculator;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonIntrospectionStrategy;
+import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.util.DualClass;
 import org.assertj.core.util.introspection.IntrospectionError;
@@ -171,12 +172,12 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
       // at this point, both actual and expected are not null, we can compare them recursively!
       List<ComparisonDifference> differences = determineDifferencesWith(expected);
       if (!differences.isEmpty())
-        throw objects.getAssertionErrorCreator().assertionError(info,
-                                                                shouldBeEqualByComparingFieldByFieldRecursively(actual,
-                                                                                                                expected,
-                                                                                                                differences,
-                                                                                                                recursiveComparisonConfiguration,
-                                                                                                                info.representation()));
+        throw AssertionErrorCreator.instance().assertionError(info,
+                                                              shouldBeEqualByComparingFieldByFieldRecursively(actual,
+                                                                                                              expected,
+                                                                                                              differences,
+                                                                                                              recursiveComparisonConfiguration,
+                                                                                                              info.representation()));
     });
   }
 
@@ -221,19 +222,19 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
   public SELF isNotEqualTo(Object other) {
     return executeAssertion(() -> {
       if (actual == other)
-        throw objects.getAssertionErrorCreator().assertionError(info,
+        throw AssertionErrorCreator.instance().assertionError(info,
+                                                              shouldNotBeEqualComparingFieldByFieldRecursively(actual,
+                                                                                                               other,
+                                                                                                               recursiveComparisonConfiguration,
+                                                                                                               info.representation()));
+      if (other != null && actual != null) {
+        List<ComparisonDifference> differences = determineDifferencesWith(other);
+        if (differences.isEmpty())
+          throw AssertionErrorCreator.instance().assertionError(info,
                                                                 shouldNotBeEqualComparingFieldByFieldRecursively(actual,
                                                                                                                  other,
                                                                                                                  recursiveComparisonConfiguration,
                                                                                                                  info.representation()));
-      if (other != null && actual != null) {
-        List<ComparisonDifference> differences = determineDifferencesWith(other);
-        if (differences.isEmpty())
-          throw objects.getAssertionErrorCreator().assertionError(info,
-                                                                  shouldNotBeEqualComparingFieldByFieldRecursively(actual,
-                                                                                                                   other,
-                                                                                                                   recursiveComparisonConfiguration,
-                                                                                                                   info.representation()));
       }
       // either actual or other was null (but not both) or there were no differences
     });

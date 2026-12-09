@@ -38,9 +38,6 @@ import java.util.Base64;
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
-import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.error.AssertionErrorCreator;
 
 /**
@@ -62,9 +59,6 @@ public class AbstractStringAssert<SELF extends AbstractStringAssert<SELF>> exten
   protected AbstractStringAssert(String actual, Class<?> selfType) {
     super(actual, selfType);
   }
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  ComparisonStrategy comparisonStrategy = StandardComparisonStrategy.instance();
 
   /**
    * Verifies that the actual value is less than the given {@link String} according to {@link String#compareTo(String)}.
@@ -385,14 +379,12 @@ public class AbstractStringAssert<SELF extends AbstractStringAssert<SELF>> exten
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super String> customComparator, String customComparatorDescription) {
-    this.comparisonStrategy = new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription);
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    this.comparisonStrategy = StandardComparisonStrategy.instance();
     return super.usingDefaultComparator();
   }
 

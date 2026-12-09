@@ -80,7 +80,7 @@ public class AtomicBooleanAssert extends AbstractAssert<AtomicBooleanAssert, Ato
   }
 
   private void assertEqual(boolean expected) {
-    if (!objects.getComparisonStrategy().areEqual(actual.get(), expected)) {
+    if (!comparisonStrategy.areEqual(actual.get(), expected)) {
       throwAssertionError(shouldHaveValue(actual, expected));
     }
   }

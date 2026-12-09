@@ -56,11 +56,11 @@ class IterableAssert_usingRecursiveFieldByFieldElementComparator_Test extends It
   protected void verify_internal_effects() {
     assertThat(elementComparisonStrategyBefore).isNotSameAs(getElementComparisonStrategy(assertions));
     assertThat(getElementComparisonStrategy(assertions)).isInstanceOf(ComparatorBasedComparisonStrategy.class);
-    assertThat(getObjects(assertions).getComparisonStrategy()).isInstanceOf(IterableElementComparisonStrategy.class);
+    assertThat(getComparisonStrategy(assertions)).isInstanceOf(IterableElementComparisonStrategy.class);
     RecursiveComparisonConfiguration recursiveComparisonConfiguration = new RecursiveComparisonConfiguration();
     ConfigurableRecursiveFieldByFieldComparator expectedComparator = new ConfigurableRecursiveFieldByFieldComparator(recursiveComparisonConfiguration);
     then(getElementComparator(assertions)).isEqualTo(expectedComparator);
-    then(getObjects(assertions).getComparisonStrategy()).extracting("elementComparator").isEqualTo(expectedComparator);
+    then(getComparisonStrategy(assertions)).extracting("elementComparator").isEqualTo(expectedComparator);
   }
 
   @Test

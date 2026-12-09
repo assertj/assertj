@@ -57,14 +57,14 @@ public interface NavigationMethodBaseTest<ASSERT extends AbstractAssertWithCompa
     // WHEN
     AbstractAssert<?, ?> result = invoke_navigation_method(underTest);
     // THEN
-    then(result).hasFieldOrPropertyWithValue("objects", extractObjectField(underTest))
+    then(result).hasFieldOrPropertyWithValue("comparisonStrategy", extractComparisonStrategy(underTest))
                 .extracting(AbstractAssert::getWritableAssertionInfo)
                 .usingRecursiveComparison()
                 .isEqualTo(underTest.info);
   }
 
-  static Object extractObjectField(AbstractAssert<?, ?> assertion) {
-    return PropertyOrFieldSupport.EXTRACTION.getValueOf("objects", assertion);
+  static Object extractComparisonStrategy(AbstractAssert<?, ?> assertion) {
+    return PropertyOrFieldSupport.EXTRACTION.getValueOf("comparisonStrategy", assertion);
   }
 
 }

@@ -29,7 +29,7 @@ import java.util.function.Function;
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.AbstractObjectAssert;
 import org.assertj.core.api.ObjectAssert;
-import org.assertj.core.internal.Objects;
+import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.util.introspection.PropertyOrFieldSupport;
 import org.assertj.tests.core.testkit.Employee;
@@ -111,8 +111,8 @@ class ObjectAssert_extracting_with_Function_Test implements NavigationMethodBase
     then(comparatorOf(result).getComparator()).isSameAs(ALWAYS_EQUALS);
   }
 
-  private static Objects comparatorOf(AbstractObjectAssert<?, ?> assertion) {
-    return (Objects) PropertyOrFieldSupport.EXTRACTION.getValueOf("objects", assertion);
+  private static ComparatorBasedComparisonStrategy comparatorOf(AbstractObjectAssert<?, ?> assertion) {
+    return (ComparatorBasedComparisonStrategy) PropertyOrFieldSupport.EXTRACTION.getValueOf("comparisonStrategy", assertion);
   }
 
   private static TypeComparators comparatorsByTypeOf(AbstractObjectAssert<?, ?> assertion) {
