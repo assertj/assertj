@@ -13,15 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.path;
+package org.assertj.tests.core.api.path;
 
 import static java.nio.charset.StandardCharsets.ISO_8859_1;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchNullPointerException;
+import static org.assertj.core.api.Assertions.catchIllegalArgumentException;
 import static org.assertj.core.api.BDDAssertions.then;
 
 import java.io.IOException;
-import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -29,19 +28,19 @@ import org.assertj.core.api.AbstractPathAssert;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-class PathAssert_usingCharset_Test {
+class PathAssert_usingCharset_String_Test {
 
   @TempDir
   Path tempDir;
 
   @Test
-  void should_fail_if_charset_is_null() {
+  void should_fail_if_charset_is_not_supported() {
     // GIVEN
     Path actual = tempDir;
     // WHEN
-    var npe = catchNullPointerException(() -> assertThat(actual).usingCharset((Charset) null));
+    var iae = catchIllegalArgumentException(() -> assertThat(actual).usingCharset("Klingon"));
     // THEN
-    then(npe).hasMessage("The charset should not be null");
+    then(iae).hasMessage("Charset:<'Klingon'> is not supported on this system");
   }
 
   @Test
@@ -49,7 +48,7 @@ class PathAssert_usingCharset_Test {
     // GIVEN
     AbstractPathAssert<?> fileAssert = assertThat(tempDir);
     // WHEN
-    AbstractPathAssert<?> result = fileAssert.usingCharset(ISO_8859_1);
+    AbstractPathAssert<?> result = fileAssert.usingCharset(ISO_8859_1.name());
     // THEN
     then(result).isSameAs(fileAssert);
   }
@@ -59,15 +58,7 @@ class PathAssert_usingCharset_Test {
     // GIVEN
     Path actual = Files.writeString(tempDir.resolve("actual.txt"), "é à", ISO_8859_1);
     // WHEN/THEN
-    then(actual).usingCharset(ISO_8859_1).hasContent("é à");
-  }
-
-  @Test
-  void should_read_actual_content_with_default_charset_if_not_set() throws IOException {
-    // GIVEN
-    Path actual = Files.writeString(tempDir.resolve("actual.txt"), "é à", Charset.defaultCharset());
-    // WHEN/THEN
-    then(actual).hasContent("é à");
+    then(actual).usingCharset(ISO_8859_1.name()).hasContent("é à");
   }
 
 }

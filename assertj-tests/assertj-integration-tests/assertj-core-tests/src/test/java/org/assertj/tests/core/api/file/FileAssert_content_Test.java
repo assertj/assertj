@@ -13,28 +13,28 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.path;
+package org.assertj.tests.core.api.file;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.error.ShouldExist.shouldExist;
-import static org.assertj.core.testkit.ClasspathResources.resourcePath;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.core.error.ShouldBeReadable.shouldBeReadable;
+import static org.assertj.tests.core.testkit.ClasspathResources.resourceFile;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
-import java.nio.file.Path;
+import java.io.File;
 
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.AbstractStringAssert;
-import org.assertj.core.api.NavigationMethodWithComparatorBaseTest;
-import org.assertj.core.api.PathAssert;
+import org.assertj.core.api.FileAssert;
+import org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest;
 import org.junit.jupiter.api.Test;
 
-class PathAssert_content_Test implements NavigationMethodWithComparatorBaseTest<PathAssert> {
+class FileAssert_content_Test implements NavigationMethodWithComparatorBaseTest<FileAssert> {
 
   @Test
   void should_return_StringAssert_on_path_content() {
     // GIVEN
-    Path file = resourcePath("actual_file.txt");
+    File file = resourceFile("actual_file.txt");
     // WHEN
     AbstractStringAssert<?> stringAssert = assertThat(file).content();
     // THEN
@@ -42,22 +42,22 @@ class PathAssert_content_Test implements NavigationMethodWithComparatorBaseTest<
   }
 
   @Test
-  void should_fail_if_actual_does_not_exist() {
+  void should_fail_if_actual_is_not_readable() {
     // GIVEN
-    Path actual = Path.of("does-not-exist");
+    File actual = new File("does-not-exist");
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(actual).content());
     // THEN
-    then(assertionError).hasMessage(shouldExist(actual).create());
+    then(assertionError).hasMessage(shouldBeReadable(actual).create());
   }
 
   @Override
-  public PathAssert getAssertion() {
-    return new PathAssert(resourcePath("actual_file.txt"));
+  public FileAssert getAssertion() {
+    return new FileAssert(resourceFile("actual_file.txt"));
   }
 
   @Override
-  public AbstractAssert<?, ?> invoke_navigation_method(PathAssert assertion) {
+  public AbstractAssert<?, ?> invoke_navigation_method(FileAssert assertion) {
     return assertion.content();
   }
 

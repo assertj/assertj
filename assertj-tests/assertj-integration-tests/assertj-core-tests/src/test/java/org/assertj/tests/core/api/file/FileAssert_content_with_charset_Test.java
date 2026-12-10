@@ -13,21 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.file;
+package org.assertj.tests.core.api.file;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeReadable.shouldBeReadable;
-import static org.assertj.core.testkit.ClasspathResources.resourceFile;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.testkit.ClasspathResources.resourceFile;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.io.File;
 
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.AbstractStringAssert;
 import org.assertj.core.api.FileAssert;
-import org.assertj.core.api.NavigationMethodWithComparatorBaseTest;
+import org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest;
 import org.junit.jupiter.api.Test;
 
 class FileAssert_content_with_charset_Test implements NavigationMethodWithComparatorBaseTest<FileAssert> {

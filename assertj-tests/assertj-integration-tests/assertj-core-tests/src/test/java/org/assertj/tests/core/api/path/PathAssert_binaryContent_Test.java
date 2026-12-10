@@ -13,21 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.path;
+package org.assertj.tests.core.api.path;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldExist.shouldExist;
-import static org.assertj.core.testkit.ClasspathResources.resourcePath;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.testkit.ClasspathResources.resourcePath;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.nio.file.Path;
 
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.AbstractByteArrayAssert;
-import org.assertj.core.api.NavigationMethodWithComparatorBaseTest;
 import org.assertj.core.api.PathAssert;
+import org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest;
 import org.junit.jupiter.api.Test;
 
 class PathAssert_binaryContent_Test implements NavigationMethodWithComparatorBaseTest<PathAssert> {

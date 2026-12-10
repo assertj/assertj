@@ -13,32 +13,33 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.file;
+package org.assertj.tests.core.api.file;
 
+import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeReadable.shouldBeReadable;
-import static org.assertj.core.testkit.ClasspathResources.resourceFile;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.testkit.ClasspathResources.resourceFile;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.io.File;
 
 import org.assertj.core.api.AbstractAssert;
-import org.assertj.core.api.AbstractStringAssert;
+import org.assertj.core.api.AbstractByteArrayAssert;
 import org.assertj.core.api.FileAssert;
-import org.assertj.core.api.NavigationMethodWithComparatorBaseTest;
+import org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest;
 import org.junit.jupiter.api.Test;
 
-class FileAssert_content_Test implements NavigationMethodWithComparatorBaseTest<FileAssert> {
+class FileAssert_binaryContent_Test implements NavigationMethodWithComparatorBaseTest<FileAssert> {
 
   @Test
-  void should_return_StringAssert_on_path_content() {
+  void should_return_ByteArrayAssert_on_path_content() {
     // GIVEN
     File file = resourceFile("actual_file.txt");
     // WHEN
-    AbstractStringAssert<?> stringAssert = assertThat(file).content();
+    AbstractByteArrayAssert<?> byteArrayAssert = assertThat(file).binaryContent();
     // THEN
-    stringAssert.isEqualTo("actual%n".formatted());
+    byteArrayAssert.asString(UTF_8).isEqualTo("actual%n".formatted());
   }
 
   @Test
@@ -46,7 +47,7 @@ class FileAssert_content_Test implements NavigationMethodWithComparatorBaseTest<
     // GIVEN
     File actual = new File("does-not-exist");
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).content());
+    var assertionError = expectAssertionError(() -> assertThat(actual).binaryContent());
     // THEN
     then(assertionError).hasMessage(shouldBeReadable(actual).create());
   }
@@ -58,7 +59,7 @@ class FileAssert_content_Test implements NavigationMethodWithComparatorBaseTest<
 
   @Override
   public AbstractAssert<?, ?> invoke_navigation_method(FileAssert assertion) {
-    return assertion.content();
+    return assertion.binaryContent();
   }
 
 }
