@@ -13,20 +13,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.extractor;
+package org.assertj.tests.core.extractor;
 
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.Assertions.tuple;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.MapEntry.entry;
-import static org.assertj.core.testkit.Maps.mapOf;
+import static org.assertj.core.extractor.Extractors.byName;
+import static org.assertj.tests.core.testkit.Maps.mapOf;
 
 import java.util.Map;
+import java.util.function.Function;
 
 import org.assertj.core.groups.Tuple;
-import org.assertj.core.testkit.Employee;
-import org.assertj.core.testkit.Name;
 import org.assertj.core.util.introspection.IntrospectionError;
+import org.assertj.tests.core.testkit.Employee;
+import org.assertj.tests.core.testkit.Name;
 import org.junit.jupiter.api.Test;
 
 class ByNameMultipleExtractorTest {
@@ -36,7 +38,7 @@ class ByNameMultipleExtractorTest {
   @Test
   void should_extract_tuples_from_fields_or_properties() {
     // GIVEN
-    ByNameMultipleExtractor underTest = new ByNameMultipleExtractor("id", "age");
+    Function<Object, Tuple> underTest = byName("id", "age");
     // WHEN
     Tuple result = underTest.apply(YODA);
     // THEN
@@ -46,7 +48,7 @@ class ByNameMultipleExtractorTest {
   @Test
   void should_extract_tuples_with_consistent_iteration_order() {
     // GIVEN
-    ByNameMultipleExtractor underTest = new ByNameMultipleExtractor("id", "name.first", "age");
+    Function<Object, Tuple> underTest = byName("id", "name.first", "age");
     // WHEN
     Tuple result = underTest.apply(YODA);
     // THEN
@@ -56,7 +58,7 @@ class ByNameMultipleExtractorTest {
   @Test
   void should_throw_error_when_no_property_nor_public_field_match_one_of_given_names() {
     // GIVEN
-    ByNameMultipleExtractor underTest = new ByNameMultipleExtractor("id", "name.first", "unknown");
+    Function<Object, Tuple> underTest = byName("id", "name.first", "unknown");
     // WHEN
     Throwable thrown = catchThrowable(() -> underTest.apply(YODA));
     // THEN
@@ -66,7 +68,7 @@ class ByNameMultipleExtractorTest {
   @Test
   void should_throw_exception_when_given_name_is_null() {
     // GIVEN
-    ByNameMultipleExtractor underTest = new ByNameMultipleExtractor((String[]) null);
+    Function<Object, Tuple> underTest = byName((String[]) null);
     // WHEN
     Throwable thrown = catchThrowable(() -> underTest.apply(YODA));
     // THEN
@@ -77,7 +79,7 @@ class ByNameMultipleExtractorTest {
   @Test
   void should_throw_exception_when_given_name_is_empty() {
     // GIVEN
-    ByNameMultipleExtractor underTest = new ByNameMultipleExtractor(); // empty vararg array
+    Function<Object, Tuple> underTest = byName(); // empty vararg array
     // WHEN
     Throwable thrown = catchThrowable(() -> underTest.apply(YODA));
     // THEN
@@ -88,7 +90,7 @@ class ByNameMultipleExtractorTest {
   @Test
   void should_throw_exception_when_no_object_is_given() {
     // GIVEN
-    ByNameMultipleExtractor underTest = new ByNameMultipleExtractor("id", "name.first", "age");
+    Function<Object, Tuple> underTest = byName("id", "name.first", "age");
     // WHEN
     Throwable thrown = catchThrowable(() -> underTest.apply(null));
     // THEN
@@ -101,7 +103,7 @@ class ByNameMultipleExtractorTest {
     // GIVEN
     Employee luke = new Employee(2L, new Name("Luke"), 22);
     Map<String, Employee> map = mapOf(entry("key1", YODA), entry("key2", luke), entry("key3", null));
-    ByNameMultipleExtractor underTest = new ByNameMultipleExtractor("key1", "key2", "key3");
+    Function<Object, Tuple> underTest = byName("key1", "key2", "key3");
     // WHEN
     Tuple result = underTest.apply(map);
     // THEN
@@ -113,7 +115,7 @@ class ByNameMultipleExtractorTest {
     // GIVEN
     Employee luke = new Employee(2L, new Name("Luke"), 22);
     Map<String, Employee> map = mapOf(entry("key1", YODA), entry("key2", luke));
-    ByNameMultipleExtractor underTest = new ByNameMultipleExtractor("key1", "key2", "bad key");
+    Function<Object, Tuple> underTest = byName("key1", "key2", "bad key");
     // WHEN
     Throwable thrown = catchThrowable(() -> underTest.apply(YODA));
     // THEN

@@ -13,17 +13,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.extractor;
+package org.assertj.tests.core.extractor;
 
 import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.core.extractor.Extractors.toStringMethod;
 
-import org.assertj.core.testkit.Employee;
-import org.assertj.core.testkit.Name;
+import java.util.function.Function;
+
+import org.assertj.tests.core.testkit.Employee;
+import org.assertj.tests.core.testkit.Name;
 import org.junit.jupiter.api.Test;
 
 class ToStringExtractorTest {
 
-  private final ToStringExtractor underTest = new ToStringExtractor();
+  private final Function<Object, String> underTest = toStringMethod();
 
   @Test
   void should_extract_toString() {
