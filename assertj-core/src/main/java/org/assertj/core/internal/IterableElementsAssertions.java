@@ -137,9 +137,9 @@ public final class IterableElementsAssertions {
       requireNonNull(consumer, "Elements in the Consumer<? super E>... expressing the assertions must not be null");
 
     checkSizes(actual, sizeOf(actual), consumers.length, info);
-    Deque<ElementsSatisfyingConsumer<E>> satisfiedElementsPerConsumer = satisfiedElementsPerConsumer(actual, consumers);
+    Deque<List<E>> satisfiedElementsPerConsumer = satisfiedElementsPerConsumer(actual, consumers);
     // fail fast check
-    boolean someRequirementsAreNotMet = satisfiedElementsPerConsumer.stream().anyMatch(e -> e.getElements().isEmpty());
+    boolean someRequirementsAreNotMet = satisfiedElementsPerConsumer.stream().anyMatch(List::isEmpty);
     if (someRequirementsAreNotMet) throw assertionErrorCreator.assertionError(info, shouldSatisfyExactlyInAnyOrder(actual));
 
     if (!areAllConsumersSatisfied(satisfiedElementsPerConsumer))
@@ -335,19 +335,22 @@ public final class IterableElementsAssertions {
   }
 
   @SafeVarargs
-  private static <E> Deque<ElementsSatisfyingConsumer<E>> satisfiedElementsPerConsumer(Iterable<? extends E> actual,
-                                                                                       Consumer<? super E>... consumers) {
-    return stream(consumers).map(consumer -> new ElementsSatisfyingConsumer<E>(actual, consumer))
+  private static <E> Deque<List<E>> satisfiedElementsPerConsumer(Iterable<? extends E> actual,
+                                                                 Consumer<? super E>... consumers) {
+    return stream(consumers).map(consumer -> IterableElementsAssertions.<E> elementsSatisfying(actual, consumer))
                             .collect(toCollection(ArrayDeque::new));
   }
 
-  private static <E> boolean areAllConsumersSatisfied(Queue<ElementsSatisfyingConsumer<E>> satisfiedElementsPerConsumer) {
+  private static <E> List<E> elementsSatisfying(Iterable<? extends E> actual, Consumer<? super E> consumer) {
+    return stream(actual).filter(byPassingAssertions(consumer)).collect(toList());
+  }
+
+  private static <E> boolean areAllConsumersSatisfied(Queue<List<E>> satisfiedElementsPerConsumer) {
     // recursively test whether we can find any specific matching permutation that can meet the requirements
     if (satisfiedElementsPerConsumer.isEmpty()) return true; // all consumers have been satisfied
 
     // pop the head (i.e., elements satisfying the current consumer), process the tail (i.e., remaining consumers)...
-    ElementsSatisfyingConsumer<E> head = satisfiedElementsPerConsumer.remove();
-    List<E> elementsSatisfyingCurrentConsumer = head.getElements();
+    List<E> elementsSatisfyingCurrentConsumer = satisfiedElementsPerConsumer.remove();
     if (elementsSatisfyingCurrentConsumer.isEmpty()) return false;   // no element satisfies current consumer
     // if we remove an element satisfying the current consumer from all remaining consumers, will other elements still satisfy
     // the remaining consumers?
@@ -356,12 +359,22 @@ public final class IterableElementsAssertions {
                                             .anyMatch(IterableElementsAssertions::areAllConsumersSatisfied);
   }
 
-  private static <E> Queue<ElementsSatisfyingConsumer<E>> removeElement(Queue<ElementsSatisfyingConsumer<E>> satisfiedElementsPerConsumer,
-                                                                        E element) {
-    // new Queue of ElementsSatisfyingConsumer without the given element, original ElementsSatisfyingConsumer are not modified.
+  private static <E> Queue<List<E>> removeElement(Queue<List<E>> satisfiedElementsPerConsumer, E element) {
+    // new Queue of element lists without the given element, the original lists are not modified.
     return satisfiedElementsPerConsumer.stream()
-                                       .map(elementsSatisfyingConsumer -> elementsSatisfyingConsumer.withoutElement(element))
+                                       .map(elements -> withoutFirstReference(elements, element))
                                        .collect(toCollection(ArrayDeque::new));
+  }
+
+  private static <E> List<E> withoutFirstReference(List<E> elements, E element) {
+    List<E> elementsWithoutElement = new ArrayList<>(elements);
+    for (int i = 0; i < elementsWithoutElement.size(); i++) {
+      if (elementsWithoutElement.get(i) == element) {
+        elementsWithoutElement.remove(i);
+        break;
+      }
+    }
+    return elementsWithoutElement;
   }
 
   private static <E> Optional<UnsatisfiedRequirement> failsRequirements(Consumer<? super E> requirements, E element) {
