@@ -27,21 +27,16 @@ public class PropertyOrFieldSupport {
   private static final String SEPARATOR = ".";
   private static final String ARRAY_INDEX_START = "[";
   private static final String ARRAY_INDEX_END = "]";
-  private PropertySupport propertySupport;
-  private FieldSupport fieldSupport;
+  private final PropertySupport propertySupport;
+  private final FieldSupport fieldSupport;
 
   /** Support instance for value extraction. */
-  public static final PropertyOrFieldSupport EXTRACTION = new PropertyOrFieldSupport();
+  public static final PropertyOrFieldSupport EXTRACTION = new PropertyOrFieldSupport(PropertySupport.instance(),
+                                                                                     FieldSupport.extraction());
   /** Support instance for object comparison. */
   public static final PropertyOrFieldSupport COMPARISON = new PropertyOrFieldSupport(PropertySupport.instance(),
                                                                                      FieldSupport.COMPARISON);
 
-  PropertyOrFieldSupport() {
-    this.propertySupport = PropertySupport.instance();
-    this.fieldSupport = FieldSupport.extraction();
-  }
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   PropertyOrFieldSupport(PropertySupport propertySupport, FieldSupport fieldSupport) {
     this.propertySupport = propertySupport;
     this.fieldSupport = fieldSupport;
