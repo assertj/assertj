@@ -13,18 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.string_;
+package org.assertj.tests.core.api.string_;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeNumeric.shouldBeNumeric;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.List;
 
 import org.assertj.core.api.SoftAssertions;
-import org.assertj.core.api.StringAssert;
-import org.assertj.core.api.StringAssertBaseTest;
 import org.assertj.core.error.ShouldBeNumeric.NumericType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -33,43 +31,26 @@ import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /**
- * Tests for <code>{@link StringAssert#asByte()}</code>.
+ * Tests for <code>{@link StringAssert#asInt()}</code>.
  *
  * @author hezean
  */
-class StringAssert_asByte_Test extends StringAssertBaseTest {
-
-  @Override
-  protected StringAssert invoke_api_method() {
-    // Verify disabled as the asByte cast throws an AssertionError when the assertion's string is not a valid byte.
-    // Tested below.
-    return null;
-  }
-
-  @Override
-  protected void verify_internal_effects() {
-    // Verify disabled as the asByte cast have no internal effect.
-  }
-
-  @Override
-  public void should_return_this() {
-    // Test disabled as the assertion does not return this.
-  }
+class StringAssert_asInt_Test {
 
   @ParameterizedTest
-  @CsvSource({ "127, 127", "-128, -128", "0, 0" })
-  void should_parse_string_as_byte_for_valid_input(String string, byte expectedByte) {
-    assertThat(string).asByte().isEqualTo(expectedByte);
+  @CsvSource({ "123, 123", "0, 0", Integer.MIN_VALUE + ", " + Integer.MIN_VALUE, Integer.MAX_VALUE + ", " + Integer.MAX_VALUE })
+  void should_parse_string_as_long_for_valid_input(String string, int expectedInt) {
+    assertThat(string).asInt().isEqualTo(expectedInt);
   }
 
   @ParameterizedTest
   @NullSource
-  @ValueSource(strings = { "1024", "1L", "foo" })
-  void should_throw_AssertionError_for_null_or_invalid_string(String string) {
+  @ValueSource(strings = { "1e100", "foo" })
+  void should_throw_AssertionError_when_null_or_not_a_valid_int(String string) {
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(string).asByte());
-    // WHEN/
-    then(assertionError).hasMessage(shouldBeNumeric(string, NumericType.BYTE).create());
+    var assertionError = expectAssertionError(() -> assertThat(string).asInt());
+    // WHEN/THEN
+    then(assertionError).hasMessage(shouldBeNumeric(string, NumericType.INTEGER).create());
   }
 
   @Test
@@ -77,7 +58,7 @@ class StringAssert_asByte_Test extends StringAssertBaseTest {
     // GIVEN
     SoftAssertions softAssertions = new SoftAssertions();
     // WHEN
-    softAssertions.assertThat("127").asByte()
+    softAssertions.assertThat("123").asInt()
                   .isEqualTo(124)
                   .isEqualTo(125);
     // THEN

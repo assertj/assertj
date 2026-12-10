@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.string_;
+package org.assertj.tests.core.api.string_;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
@@ -21,8 +21,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import java.util.List;
 
 import org.assertj.core.api.SoftAssertions;
-import org.assertj.core.api.StringAssert;
-import org.assertj.core.api.StringAssertBaseTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullSource;
@@ -33,23 +31,7 @@ import org.junit.jupiter.params.provider.ValueSource;
  *
  * @author hezean
  */
-class StringAssert_asBoolean_Test extends StringAssertBaseTest {
-
-  @Override
-  protected StringAssert invoke_api_method() {
-    assertions.asBoolean();
-    return null;
-  }
-
-  @Override
-  protected void verify_internal_effects() {
-    // Verify disabled as the asBoolean cast have no internal effect.
-  }
-
-  @Override
-  public void should_return_this() {
-    // Test disabled as the assertion does not return this.
-  }
+class StringAssert_asBoolean_Test {
 
   @ParameterizedTest
   @ValueSource(strings = { "true", "TruE" })

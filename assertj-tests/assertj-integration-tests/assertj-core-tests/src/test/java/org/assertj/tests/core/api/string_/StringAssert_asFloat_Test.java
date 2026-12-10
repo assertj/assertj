@@ -13,19 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.string_;
+package org.assertj.tests.core.api.string_;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.BDDAssertions.withinPercentage;
 import static org.assertj.core.error.ShouldBeNumeric.shouldBeNumeric;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.List;
 
 import org.assertj.core.api.SoftAssertions;
-import org.assertj.core.api.StringAssert;
-import org.assertj.core.api.StringAssertBaseTest;
 import org.assertj.core.error.ShouldBeNumeric.NumericType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -38,24 +36,7 @@ import org.junit.jupiter.params.provider.ValueSource;
  *
  * @author hezean
  */
-class StringAssert_asFloat_Test extends StringAssertBaseTest {
-
-  @Override
-  protected StringAssert invoke_api_method() {
-    // Verify disabled as the asFloat cast throws an AssertionError when the assertion's string is not a valid float.
-    // Tested below.
-    return null;
-  }
-
-  @Override
-  protected void verify_internal_effects() {
-    // Verify disabled as the asFloat cast have no internal effect.
-  }
-
-  @Override
-  public void should_return_this() {
-    // Test disabled as the assertion does not return this.
-  }
+class StringAssert_asFloat_Test {
 
   @ParameterizedTest
   @CsvSource({ "1.2f, 1.2f", "1, 1f", "1e10, 1e10f" })

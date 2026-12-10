@@ -13,13 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.string_;
+package org.assertj.tests.core.api.string_;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import java.io.UnsupportedEncodingException;
@@ -27,8 +27,6 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.stream.Stream;
 
-import org.assertj.core.api.StringAssert;
-import org.assertj.core.api.StringAssertBaseTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -37,23 +35,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 /**
  * @author Emanuel Trandafir
  */
-class StringAssert_bytes_Test extends StringAssertBaseTest {
-
-  @Override
-  protected StringAssert invoke_api_method() {
-    // Tested below.
-    return null;
-  }
-
-  @Override
-  protected void verify_internal_effects() {
-    // Verify disabled as the bytes() cast have no internal effect.
-  }
-
-  @Override
-  public void should_return_this() {
-    // Test disabled as the assertion does not return this.
-  }
+class StringAssert_bytes_Test {
 
   @ParameterizedTest
   @MethodSource

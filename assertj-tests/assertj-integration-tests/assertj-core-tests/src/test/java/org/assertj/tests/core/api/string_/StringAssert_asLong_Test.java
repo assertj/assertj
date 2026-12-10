@@ -13,18 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.string_;
+package org.assertj.tests.core.api.string_;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeNumeric.shouldBeNumeric;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.List;
 
 import org.assertj.core.api.SoftAssertions;
-import org.assertj.core.api.StringAssert;
-import org.assertj.core.api.StringAssertBaseTest;
 import org.assertj.core.error.ShouldBeNumeric.NumericType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -37,24 +35,7 @@ import org.junit.jupiter.params.provider.ValueSource;
  *
  * @author hezean
  */
-class StringAssert_asLong_Test extends StringAssertBaseTest {
-
-  @Override
-  protected StringAssert invoke_api_method() {
-    // Verify disabled as the asLong cast throws an AssertionError when the assertion's string is not a valid long.
-    // Tested below.
-    return null;
-  }
-
-  @Override
-  protected void verify_internal_effects() {
-    // Verify disabled as the asLong cast have no internal effect.
-  }
-
-  @Override
-  public void should_return_this() {
-    // Test disabled as the assertion does not return this.
-  }
+class StringAssert_asLong_Test {
 
   @ParameterizedTest
   @CsvSource({ "123, 123", "0, 0", Long.MIN_VALUE + ", " + Long.MIN_VALUE, Long.MAX_VALUE + ", " + Long.MAX_VALUE })
