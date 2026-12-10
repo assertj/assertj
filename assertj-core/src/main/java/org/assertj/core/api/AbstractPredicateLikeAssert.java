@@ -35,8 +35,7 @@ import org.assertj.core.presentation.PredicateDescription;
 abstract class AbstractPredicateLikeAssert<SELF extends AbstractPredicateLikeAssert<SELF, PRIMITIVE_PREDICATE, PRIMITIVE>, PRIMITIVE_PREDICATE, PRIMITIVE>
     extends AbstractAssertWithComparator<SELF, PRIMITIVE_PREDICATE> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Predicate<PRIMITIVE> primitivePredicate;
+  private final Predicate<PRIMITIVE> primitivePredicate;
 
   protected AbstractPredicateLikeAssert(PRIMITIVE_PREDICATE actual, Predicate<PRIMITIVE> wrappedPredicate,
                                         Class<?> selfType) {
