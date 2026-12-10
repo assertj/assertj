@@ -23,6 +23,8 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.ZonedDateTime;
 import java.time.chrono.ChronoZonedDateTime;
+import java.time.chrono.JapaneseChronology;
+import java.time.chrono.JapaneseDate;
 import java.util.Comparator;
 import java.util.List;
 
@@ -39,6 +41,9 @@ class ZonedDateTimeAssert_isNotIn_Test {
   private static final ZonedDateTime AFTER = ZonedDateTime.parse("2013-06-11T00:00Z");
   private static final Comparator<ZonedDateTime> BY_LOCAL_DATE_TIME = comparing(ZonedDateTime::toLocalDateTime);
   private static final String BY_LOCAL_DATE_TIME_DESCRIPTION = "local date time comparator";
+  private static final ChronoZonedDateTime<JapaneseDate> JAPANESE_DATE_TIME_AT_SAME_INSTANT = JapaneseChronology.INSTANCE.zonedDateTime(UTC_DATE_TIME);
+  private static final ComparatorBasedComparisonStrategy BY_LOCAL_DATE_TIME_STRATEGY = new ComparatorBasedComparisonStrategy(BY_LOCAL_DATE_TIME,
+                                                                                                                             BY_LOCAL_DATE_TIME_DESCRIPTION);
   private static final ComparatorBasedComparisonStrategy DEFAULT_COMPARISON_STRATEGY = new ComparatorBasedComparisonStrategy(ChronoZonedDateTime.timeLineOrder(),
                                                                                                                              "ChronoZonedDateTime.timeLineOrder()");
 
@@ -74,6 +79,30 @@ class ZonedDateTimeAssert_isNotIn_Test {
   @Test
   void should_pass_if_given_values_are_of_another_type() {
     assertThat(UTC_DATE_TIME).isNotIn(UTC_DATE_TIME.toLocalDate());
+  }
+
+  @Test
+  void should_fail_if_actual_is_the_same_point_in_time_as_one_of_given_values_in_another_chronology() {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(UTC_DATE_TIME).isNotIn(AFTER, JAPANESE_DATE_TIME_AT_SAME_INSTANT));
+    // THEN
+    then(assertionError).hasMessage(shouldNotBeIn(UTC_DATE_TIME, List.of(AFTER, JAPANESE_DATE_TIME_AT_SAME_INSTANT),
+                                                  DEFAULT_COMPARISON_STRATEGY).create());
+  }
+
+  @Test
+  void should_fail_if_one_of_given_values_in_another_chronology_is_equal_according_to_custom_comparator_comparing_any_chronology() {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(UTC_DATE_TIME).usingComparator(ChronoZonedDateTime.timeLineOrder())
+                                                                             .isNotIn(JAPANESE_DATE_TIME_AT_SAME_INSTANT));
+    // THEN
+    then(assertionError).hasMessage(shouldNotBeIn(UTC_DATE_TIME, List.of(JAPANESE_DATE_TIME_AT_SAME_INSTANT),
+                                                  new ComparatorBasedComparisonStrategy(ChronoZonedDateTime.timeLineOrder())).create());
+  }
+
+  @Test
+  void should_pass_if_given_values_in_another_chronology_cannot_be_compared_by_custom_comparator() {
+    assertThat(UTC_DATE_TIME).usingComparator(BY_LOCAL_DATE_TIME).isNotIn(JAPANESE_DATE_TIME_AT_SAME_INSTANT);
   }
 
 }
