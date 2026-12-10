@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.util.introspection;
+package org.assertj.tests.core.util.introspection;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.util.introspection.ClassUtils.haveSameClassNameInDifferentPackages;
@@ -36,8 +36,8 @@ class ClassUtils_haveSameClassNameInDifferentPackages_Test {
 
   static Stream<Arguments> should_return_true() {
     return Stream.of(arguments(new Date(123), new java.sql.Date(123)),
-                     arguments(new org.assertj.core.internal.objects.pkg1.Foo("foo"),
-                               new org.assertj.core.internal.objects.pkg2.Foo("foo")));
+                     arguments(new org.assertj.tests.core.internal.objects.pkg1.Foo("foo"),
+                               new org.assertj.tests.core.internal.objects.pkg2.Foo("foo")));
   }
 
   @ParameterizedTest

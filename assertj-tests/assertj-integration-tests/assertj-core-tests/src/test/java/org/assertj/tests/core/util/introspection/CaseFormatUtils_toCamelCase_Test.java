@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.util.introspection;
+package org.assertj.tests.core.util.introspection;
 
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.introspection.CaseFormatUtils.toCamelCase;

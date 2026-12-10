@@ -13,11 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.util.introspection;
+package org.assertj.tests.core.util.introspection;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import org.assertj.core.testkit.Jedi;
+import org.assertj.core.util.introspection.FieldSupport;
+import org.assertj.tests.core.testkit.Jedi;
 import org.junit.jupiter.api.Test;
 
 class FieldSupport_isAllowedToReadField_Test {

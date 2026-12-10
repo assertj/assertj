@@ -13,9 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.util.introspection.beans;
+package org.assertj.tests.core.util.introspection.beans;
 
-import org.assertj.core.testkit.Person;
+import org.assertj.tests.core.testkit.Person;
 
 public class SuperHero extends Person {
 

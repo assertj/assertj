@@ -13,14 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.util.introspection;
+package org.assertj.tests.core.util.introspection;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 
-import org.assertj.core.testkit.Person;
-import org.assertj.core.util.introspection.beans.SuperHero;
+import org.assertj.core.util.introspection.MethodSupport;
+import org.assertj.tests.core.testkit.Person;
+import org.assertj.tests.core.util.introspection.beans.SuperHero;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

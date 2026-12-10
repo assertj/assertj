@@ -13,35 +13,36 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.util.introspection;
+package org.assertj.tests.core.util.introspection;
 
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.util.introspection.ClassUtils.isInJavaLangPackage;
+import static org.assertj.core.util.introspection.ClassUtils.isOptionalOrPrimitiveOptional;
 
-import java.lang.ref.SoftReference;
-import java.sql.Date;
-import java.util.List;
+import java.util.Optional;
+import java.util.OptionalDouble;
+import java.util.OptionalInt;
+import java.util.OptionalLong;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-class ClassUtils_isInJavaLangPackage_Test {
+class ClassUtils_isOptionalOrPrimitiveOptional_Test {
 
   @ParameterizedTest
-  @ValueSource(classes = { String.class, Object.class, SoftReference.class })
-  void should_detect_java_lang_types(Class<?> clazz) {
+  @ValueSource(classes = { Optional.class, OptionalLong.class, OptionalDouble.class, OptionalInt.class })
+  void should_detect_Optional_and_primitive_Optional_types(Class<?> clazz) {
     // WHEN
-    boolean isInJavaLangPackage = isInJavaLangPackage(clazz);
+    boolean isPrimitive = isOptionalOrPrimitiveOptional(clazz);
     // THEN
-    then(isInJavaLangPackage).isTrue();
+    then(isPrimitive).isTrue();
   }
 
   @ParameterizedTest
-  @ValueSource(classes = { List.class, Date.class })
-  void should_detect_non_java_lang_types(Class<?> clazz) {
+  @ValueSource(classes = { String.class, com.google.common.base.Optional.class })
+  void should_detect_as_not_from_the_Optional_family(Class<?> clazz) {
     // WHEN
-    boolean isInJavaLangPackage = isInJavaLangPackage(clazz);
+    boolean isPrimitive = isOptionalOrPrimitiveOptional(clazz);
     // THEN
-    then(isInJavaLangPackage).isFalse();
+    then(isPrimitive).isFalse();
   }
 }
