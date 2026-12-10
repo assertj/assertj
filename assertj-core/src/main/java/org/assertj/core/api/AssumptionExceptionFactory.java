@@ -37,7 +37,6 @@ public class AssumptionExceptionFactory {
     return buildAssumptionException(assumptionExceptionClass, assertionError);
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Returns the preferred assumption exception.
    *
