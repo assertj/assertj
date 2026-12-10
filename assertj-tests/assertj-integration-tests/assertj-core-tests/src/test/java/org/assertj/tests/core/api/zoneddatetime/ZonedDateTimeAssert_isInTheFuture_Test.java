@@ -13,31 +13,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.zoneddatetime;
+package org.assertj.tests.core.api.zoneddatetime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
 
-import org.assertj.core.api.AbstractZonedDateTimeAssertBaseTest;
-import org.assertj.core.api.ZonedDateTimeAssert;
 import org.junit.jupiter.api.Test;
 
-class ZonedDateTimeAssert_isInTheFuture_Test extends AbstractZonedDateTimeAssertBaseTest {
+class ZonedDateTimeAssert_isInTheFuture_Test {
 
-  @Override
-  protected ZonedDateTimeAssert invoke_api_method() {
-    return assertions;
-  }
-
-  @Override
-  protected void verify_internal_effects() {
-    // NO-OP
-  }
+  private static final ZonedDateTime NOW = ZonedDateTime.now();
+  private static final ZonedDateTime YESTERDAY = NOW.minusDays(1);
+  private static final ZonedDateTime TOMORROW = NOW.plusDays(1);
+  private static final ZonedDateTime NOW_WITH_DIFFERENT_ZONE = NOW.withZoneSameInstant(ZoneId.of("Asia/Tokyo"));
+  private static final ZonedDateTime YESTERDAY_WITH_DIFFERENT_ZONE = NOW_WITH_DIFFERENT_ZONE.minusDays(1);
+  private static final ZonedDateTime TOMORROW_WITH_DIFFERENT_ZONE = NOW_WITH_DIFFERENT_ZONE.plusDays(1);
 
   @Test
   void should_pass_if_actual_is_in_the_future() {

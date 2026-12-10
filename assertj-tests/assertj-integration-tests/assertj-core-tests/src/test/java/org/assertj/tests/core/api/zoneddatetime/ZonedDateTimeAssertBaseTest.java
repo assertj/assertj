@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.zoneddatetime;
+package org.assertj.tests.core.api.zoneddatetime;
 
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
