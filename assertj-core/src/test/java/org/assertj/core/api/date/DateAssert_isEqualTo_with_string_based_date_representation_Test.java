@@ -163,7 +163,7 @@ class DateAssert_isEqualTo_with_string_based_date_representation_Test extends Da
 
   @Test
   void should_fail_if_date_can_be_parsed_leniently_but_is_not_valid_in_non_lenient_format() {
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(parse("2001-02-03")).isEqualTo("2001-01-34")).withMessageContaining("Failed to parse");
+    assertThatAssertionErrorIsThrownBy(() -> assertThat(parseDate("2001-02-03")).isEqualTo("2001-01-34")).withMessageContaining("Failed to parse");
   }
 
   @Test

@@ -2628,8 +2628,7 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
    * @return the corresponding Date, null if dateAsString parameter is null.
    * @throws AssertionError if the string can't be parsed as a Date
    */
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Date parse(String dateAsString) {
+  private Date parse(String dateAsString) {
     if (dateAsString == null) return null;
     // parse with date format specified by user if any, otherwise use default formats
     // no synchronization needed as userCustomDateFormat is thread local

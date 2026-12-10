@@ -48,10 +48,6 @@ public abstract class DateAssertBaseTest {
     configuration.apply();
   }
 
-  protected Date parse(String dateAsString) {
-    return assertions.parse(dateAsString);
-  }
-
   protected AssertionInfo getInfo(DateAssert someAssertions) {
     return someAssertions.info;
   }
