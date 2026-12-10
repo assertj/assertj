@@ -13,14 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.throwable;
+package org.assertj.tests.core.api.throwable;
 
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.BDDAssertions.thenExceptionOfType;
 import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
-import static org.assertj.core.testkit.ThrowingCallableFactory.codeThrowing;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.testkit.ThrowingCallableFactory.codeThrowing;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.NoSuchElementException;
 

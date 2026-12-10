@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.throwable;
+package org.assertj.tests.core.api.throwable;
 
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import org.assertj.core.testkit.Jedi;
+import org.assertj.tests.core.testkit.Jedi;
 import org.junit.jupiter.api.Test;
 
 class ThrowableAssert_built_from_lambda_Test {
