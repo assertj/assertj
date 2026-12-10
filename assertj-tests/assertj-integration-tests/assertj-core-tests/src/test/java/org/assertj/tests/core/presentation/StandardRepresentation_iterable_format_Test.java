@@ -187,6 +187,37 @@ class StandardRepresentation_iterable_format_Test extends AbstractBaseRepresenta
                                                                                                                    "    20]>"));
   }
 
+  @ParameterizedTest(name = "with printing {0} max, [1, 2, 3, 4, 5, 6] should be formatted as {1}")
+  @MethodSource
+  void should_only_format_the_first_and_last_elements_when_there_are_too_many(int maxElementsForPrinting,
+                                                                              String expectedDescription) {
+    // GIVEN
+    StandardRepresentation.setMaxElementsForPrinting(maxElementsForPrinting);
+    // WHEN
+    String formatted = STANDARD_REPRESENTATION.toStringOf(list(1, 2, 3, 4, 5, 6));
+    // THEN
+    then(formatted).isEqualTo(expectedDescription);
+  }
+
+  static Stream<Arguments> should_only_format_the_first_and_last_elements_when_there_are_too_many() {
+    return Stream.of(Arguments.of(1, "[1, ...]"),
+                     Arguments.of(2, "[1, ... 6]"),
+                     Arguments.of(3, "[1, 2, ... 6]"),
+                     Arguments.of(4, "[1, 2, ... 5, 6]"),
+                     Arguments.of(5, "[1, 2, 3, ... 5, 6]"),
+                     Arguments.of(6, "[1, 2, 3, 4, 5, 6]"));
+  }
+
+  @Test
+  void should_format_null_elements_when_there_are_too_many() {
+    // GIVEN
+    StandardRepresentation.setMaxElementsForPrinting(2);
+    // WHEN
+    String formatted = STANDARD_REPRESENTATION.toStringOf(list(null, null, null));
+    // THEN
+    then(formatted).isEqualTo("[null, ... null]");
+  }
+
   @Test
   void should_format_iterable_up_to_the_maximum_allowed_elements_single_line() {
     // GIVEN
