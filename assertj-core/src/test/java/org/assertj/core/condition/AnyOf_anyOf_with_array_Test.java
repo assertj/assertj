@@ -17,7 +17,6 @@ package org.assertj.core.condition;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.util.Arrays.array;
-import static org.assertj.core.util.Lists.newArrayList;
 
 import org.assertj.core.api.Condition;
 import org.assertj.core.api.TestCondition;
@@ -36,6 +35,6 @@ class AnyOf_anyOf_with_array_Test {
     Condition<Object> created = AnyOf.anyOf(conditions);
     assertThat(created.getClass()).isEqualTo(AnyOf.class);
     AnyOf<Object> anyOf = (AnyOf<Object>) created;
-    assertThat(anyOf.conditions).isEqualTo(newArrayList(conditions));
+    assertThat(anyOf.conditions()).containsExactly(conditions);
   }
 }

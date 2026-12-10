@@ -39,12 +39,9 @@ public class JoinDescription extends Description {
    */
   private static final String DELIMITER = ',' + LINE_SEPARATOR;
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  final Collection<Description> descriptions;
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  final String prefix;
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  final String suffix;
+  private final Collection<Description> descriptions;
+  private final String prefix;
+  private final String suffix;
 
   /**
    * Creates a new <code>{@link JoinDescription}</code>.

@@ -159,7 +159,7 @@ public class NestableCondition<ACTUAL, NESTED> extends Join<ACTUAL> {
 
   @Override
   public boolean matches(ACTUAL value) {
-    return conditions.stream().allMatch(condition -> condition.matches(value));
+    return conditions().stream().allMatch(condition -> condition.matches(value));
   }
 
   @Override

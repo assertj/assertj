@@ -15,7 +15,7 @@
  */
 package org.assertj.core.condition;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.condition.DoesNotHave.doesNotHave;
 
 import org.assertj.core.api.Condition;
@@ -31,11 +31,16 @@ class DoesNotHave_with_condition_Test {
 
   @Test
   void should_create_new_doesNotHave_with_passed_Condition() {
-    TestCondition<Object> condition = new TestCondition<>();
-    Condition<Object> created = doesNotHave(condition);
-    assertThat(created.getClass()).isEqualTo(DoesNotHave.class);
-    DoesNotHave<Object> doesNotHave = (DoesNotHave<Object>) created;
-    assertThat(doesNotHave).extracting("condition").isSameAs(condition);
+    // GIVEN
+    TestCondition<Object> condition = new TestCondition<>("test condition");
+    // WHEN
+    DoesNotHave<Object> negation = doesNotHave(condition);
+    // THEN
+    then(negation).hasToString("does not have :<test condition>");
+    condition.shouldMatch(false);
+    then(negation.matches("value")).isTrue();
+    condition.shouldMatch(true);
+    then(negation.matches("value")).isFalse();
   }
 
 }

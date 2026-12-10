@@ -37,6 +37,6 @@ class AnyOf_anyOf_with_Collection_Test {
     Condition<Object> created = AnyOf.anyOf(conditions);
     assertThat(created.getClass()).isEqualTo(AnyOf.class);
     AnyOf<Object> anyOf = (AnyOf<Object>) created;
-    assertThat(anyOf.conditions).isEqualTo(conditions);
+    assertThat(anyOf.conditions()).containsExactlyElementsOf(conditions);
   }
 }

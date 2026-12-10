@@ -15,8 +15,8 @@
  */
 package org.assertj.core.description;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Lists.list;
 
 import java.util.Collection;
@@ -40,11 +40,10 @@ class JoinDescription_constructor_Test {
     String prefix = "a";
     String suffix = "b";
     Collection<Description> descriptions = list(new TestDescription("1"), new TestDescription("2"));
+    // WHEN
     JoinDescription desc = new JoinDescription(prefix, suffix, descriptions);
     // THEN
-    assertThat(desc.prefix).isEqualTo(prefix);
-    assertThat(desc.suffix).isEqualTo(suffix);
-    assertThat(desc.descriptions).isEqualTo(descriptions);
+    then(desc.value()).isEqualTo("a%n   1,%n   2%nb".formatted());
   }
 
   @Test

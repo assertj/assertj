@@ -55,6 +55,6 @@ class Join_constructor_with_array_Test {
     // WHEN
     Join<Object> join = new ConcreteJoin(conditions);
     // THEN
-    assertThat(join.conditions).containsExactly(conditions);
+    assertThat(join.conditions()).containsExactly(conditions);
   }
 }

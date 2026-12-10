@@ -57,6 +57,6 @@ class Join_constructor_with_Collection_Test {
     // WHEN
     Join<Object> join = new ConcreteJoin(conditions);
     // THEN
-    assertThat(join.conditions).isEqualTo(conditions);
+    assertThat(join.conditions()).containsExactlyElementsOf(conditions);
   }
 }

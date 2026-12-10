@@ -37,6 +37,6 @@ class AllOf_allOf_with_Collection_Test {
     Condition<Object> created = AllOf.allOf(conditions);
     assertThat(created.getClass()).isEqualTo(AllOf.class);
     AllOf<Object> allOf = (AllOf<Object>) created;
-    assertThat(allOf.conditions).isEqualTo(conditions);
+    assertThat(allOf.conditions()).containsExactlyElementsOf(conditions);
   }
 }
