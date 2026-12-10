@@ -13,15 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.charsequence;
+package org.assertj.tests.core.api.charsequence;
 
-import static org.apache.commons.text.StringEscapeUtils.unescapeJava;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.api.charsequence.CharSequenceAssert_doesNotStartWithWhitespaces_Test.WHITESPACES;
 import static org.assertj.core.error.ShouldNotEndWithWhitespaces.shouldNotEndWithWhitespaces;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.api.charsequence.CharSequenceAssert_doesNotStartWithWhitespaces_Test.WHITESPACES;
+import static org.assertj.tests.core.api.charsequence.CharSequenceAssert_doesNotStartWithWhitespaces_Test.unescapeUnicode;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.stream.Stream;
 
@@ -52,7 +52,7 @@ class CharSequenceAssert_doesNotEndWithWhitespaces_Test {
 
   static Stream<String> should_pass_if_actual_does_not_end_with_whitespaces() {
     return Stream.concat(Stream.of("<abc>", "  ?", "\t\t\"", ""),
-                         Stream.of(WHITESPACES).map(whitespace -> unescapeJava(whitespace + "abc")));
+                         Stream.of(WHITESPACES).map(whitespace -> unescapeUnicode(whitespace + "abc")));
   }
 
   @ParameterizedTest
@@ -65,7 +65,7 @@ class CharSequenceAssert_doesNotEndWithWhitespaces_Test {
   }
 
   static Stream<String> should_fail_if_actual_ends_with_whitespaces() {
-    return Stream.of(WHITESPACES).map(whitespace -> unescapeJava("abc" + whitespace));
+    return Stream.of(WHITESPACES).map(whitespace -> unescapeUnicode("abc" + whitespace));
   }
 
 }

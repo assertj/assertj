@@ -13,21 +13,33 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.charsequence;
+package org.assertj.tests.core.api.charsequence;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.error.ShouldContainOnlyWhitespaces.shouldContainOnlyWhitespaces;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.core.error.ShouldNotContainAnyWhitespaces.shouldNotContainAnyWhitespaces;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /**
- * @author Chris Arnott
+ * @author Stephan Windmüller
  */
-class CharSequenceAssert_containsOnlyWhitespaces_Test {
+class CharSequenceAssert_doesNotContainAnyWhitespaces_Test {
+
+  @ParameterizedTest
+  @NullSource
+  @ValueSource(strings = {
+      "",
+      "a",
+      "bc"
+  })
+  void should_pass_if_actual_does_not_contain_any_whitespaces(String actual) {
+    // WHEN/THEN
+    assertThat(actual).doesNotContainAnyWhitespaces();
+  }
 
   @ParameterizedTest
   @ValueSource(strings = {
@@ -35,28 +47,20 @@ class CharSequenceAssert_containsOnlyWhitespaces_Test {
       "\t", // tab
       "\n", // line feed
       "\r", // carriage return
-      " \n\r  "
+      " \n\r  ",
+      "a ",
+      "a b",
+      "a  b",
+      "a\tb", // tab
+      "a\nb", // line feed
+      "a\rb", // carriage return
+      "a \n\r  b"
   })
-  void should_pass_if_actual_contains_only_whitespaces(String actual) {
-    // WHEN/THEN
-    assertThat(actual).containsOnlyWhitespaces();
-  }
-
-  @ParameterizedTest
-  @NullSource
-  @ValueSource(strings = {
-      "",
-      "a",
-      " bc ",
-      "\u00A0", // non-breaking space
-      "\u2007", // non-breaking space
-      "\u202F"  // non-breaking space
-  })
-  void should_fail_if_actual_does_not_contain_only_whitespaces(String actual) {
+  void should_fail_if_actual_contains_whitespaces(String actual) {
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).containsOnlyWhitespaces());
+    var assertionError = expectAssertionError(() -> assertThat(actual).doesNotContainAnyWhitespaces());
     // THEN
-    then(assertionError).hasMessage(shouldContainOnlyWhitespaces(actual).create());
+    then(assertionError).hasMessage(shouldNotContainAnyWhitespaces(actual).create());
   }
 
 }

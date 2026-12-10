@@ -13,15 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.charsequence;
+package org.assertj.tests.core.api.charsequence;
 
-import static org.apache.commons.text.StringEscapeUtils.unescapeJava;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotStartWithWhitespaces.shouldNotStartWithWhitespaces;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
@@ -69,6 +70,14 @@ class CharSequenceAssert_doesNotStartWithWhitespaces_Test {
       "\\u3000"
   };
 
+  private static final Pattern UNICODE_ESCAPE = Pattern.compile("\\\\u(\\p{XDigit}{4})");
+
+  // replaces the \\uXXXX escapes of WHITESPACES with the characters they stand for
+  static String unescapeUnicode(String text) {
+    return UNICODE_ESCAPE.matcher(text)
+                         .replaceAll(match -> Matcher.quoteReplacement(Character.toString(Integer.parseInt(match.group(1), 16))));
+  }
+
   @Test
   void should_fail_if_actual_is_null() {
     // GIVEN
@@ -95,12 +104,12 @@ class CharSequenceAssert_doesNotStartWithWhitespaces_Test {
   }
 
   static Stream<String> should_fail_if_actual_starts_with_whitespaces() {
-    return Stream.of(WHITESPACES).map(whitespace -> unescapeJava(whitespace + "abc"));
+    return Stream.of(WHITESPACES).map(whitespace -> unescapeUnicode(whitespace + "abc"));
   }
 
   static Stream<String> should_pass_if_actual_does_not_start_with_whitespaces() {
     return Stream.concat(Stream.of("<abc>", "? ", ""),
-                         Stream.of(WHITESPACES).map(whitespace -> unescapeJava("abc" + whitespace)));
+                         Stream.of(WHITESPACES).map(whitespace -> unescapeUnicode("abc" + whitespace)));
   }
 
 }
