@@ -13,31 +13,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.offsetdatetime;
+package org.assertj.tests.core.api.offsetdatetime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 
-import org.assertj.core.api.AbstractOffsetDateTimeAssertBaseTest;
-import org.assertj.core.api.OffsetDateTimeAssert;
 import org.junit.jupiter.api.Test;
 
-class OffsetDateTimeAssert_isInThePast_Test extends AbstractOffsetDateTimeAssertBaseTest {
+class OffsetDateTimeAssert_isInThePast_Test {
 
-  @Override
-  protected OffsetDateTimeAssert invoke_api_method() {
-    return assertions;
-  }
-
-  @Override
-  protected void verify_internal_effects() {
-    // NO-OP
-  }
+  private static final OffsetDateTime REFERENCE = OffsetDateTime.now(ZoneOffset.UTC);
+  private static final OffsetDateTime BEFORE = REFERENCE.minusHours(1);
+  private static final OffsetDateTime AFTER = REFERENCE.plusHours(1);
+  private static final OffsetDateTime REFERENCE_WITH_DIFFERENT_OFFSET = REFERENCE.withOffsetSameInstant(ZoneOffset.ofHours(3));
+  private static final OffsetDateTime BEFORE_WITH_DIFFERENT_OFFSET = REFERENCE_WITH_DIFFERENT_OFFSET.minusHours(1);
+  private static final OffsetDateTime AFTER_WITH_DIFFERENT_OFFSET = REFERENCE_WITH_DIFFERENT_OFFSET.plusHours(1);
 
   @Test
   void should_pass_if_actual_is_in_the_past() {
@@ -68,7 +64,7 @@ class OffsetDateTimeAssert_isInThePast_Test extends AbstractOffsetDateTimeAssert
   @Test
   void should_fail_if_actual_is_null() {
     // GIVEN
-    LocalDateTime actual = null;
+    OffsetDateTime actual = null;
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(actual).isInThePast());
     // THEN
