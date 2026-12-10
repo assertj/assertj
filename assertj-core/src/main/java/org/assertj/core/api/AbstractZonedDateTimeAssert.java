@@ -15,7 +15,6 @@
  */
 package org.assertj.core.api;
 
-import static java.util.Comparator.nullsFirst;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
 import static org.assertj.core.internal.CommonValidations.assertNotNull;
@@ -34,8 +33,6 @@ import java.time.format.DateTimeParseException;
 import java.time.temporal.TemporalUnit;
 import java.util.Comparator;
 
-import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
@@ -49,10 +46,7 @@ import org.assertj.core.internal.ChronoZonedDateTimeByInstantComparator;
 public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDateTimeAssert<SELF>> extends
     AbstractTemporalAssert<SELF, ZonedDateTime> {
 
-  private static final ChronoZonedDateTimeByInstantComparator DEFAULT_COMPARATOR = ChronoZonedDateTimeByInstantComparator.getInstance();
-  // null safe so that assertions inherited from AbstractAssert like isIn can compare null values
-  private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = new ComparatorBasedComparisonStrategy(nullsFirst(DEFAULT_COMPARATOR),
-                                                                                                              DEFAULT_COMPARATOR.description());
+  private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = timeLineComparisonStrategy(ChronoZonedDateTimeByInstantComparator.getInstance());
 
   /** Error message used when the date-time to compare is {@code null}. */
   public static final String NULL_DATE_TIME_PARAMETER_MESSAGE = "The ZonedDateTime to compare actual with should not be null";
@@ -778,15 +772,6 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return super.isCloseTo(other, offset);
   }
 
-  /** {@inheritDoc} */
-  @Override
-  @CheckReturnValue
-  public SELF usingDefaultComparator() {
-    SELF self = super.usingDefaultComparator();
-    self.comparisonStrategy = defaultComparisonStrategy();
-    return self;
-  }
-
   @Override
   ComparisonStrategy defaultComparisonStrategy() {
     return DEFAULT_COMPARISON_STRATEGY;
@@ -891,7 +876,6 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   protected AbstractZonedDateTimeAssert(ZonedDateTime actual, Class<?> selfType) {
     super(actual, selfType);
-    comparisonStrategy = defaultComparisonStrategy();
   }
 
 }

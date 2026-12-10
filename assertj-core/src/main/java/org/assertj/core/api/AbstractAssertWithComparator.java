@@ -19,7 +19,6 @@ import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
 /**
  * Base class for assertions that supports defining a comparator/BiPredicate to override the equals method of the type
@@ -64,7 +63,7 @@ public abstract class AbstractAssertWithComparator<SELF extends AbstractAssertWi
   @CheckReturnValue
   public SELF usingDefaultComparator() {
     // fall back to default strategy to compare actual with other objects.
-    this.comparisonStrategy = StandardComparisonStrategy.instance();
+    this.comparisonStrategy = defaultComparisonStrategy();
     return myself;
   }
 

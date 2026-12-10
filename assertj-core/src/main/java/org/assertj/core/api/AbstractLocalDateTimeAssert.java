@@ -17,7 +17,6 @@ package org.assertj.core.api;
 
 import static java.time.Clock.systemUTC;
 import static java.time.LocalDateTime.now;
-import static java.util.Comparator.nullsFirst;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
@@ -39,8 +38,6 @@ import java.time.temporal.TemporalUnit;
 import java.util.Arrays;
 import java.util.Comparator;
 
-import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.data.TemporalUnitOffset;
@@ -59,10 +56,7 @@ import org.assertj.core.internal.ChronoLocalDateTimeComparator;
 public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDateTimeAssert<SELF>> extends
     AbstractTemporalAssert<SELF, LocalDateTime> {
 
-  private static final ChronoLocalDateTimeComparator DEFAULT_COMPARATOR = ChronoLocalDateTimeComparator.getInstance();
-  // null safe so that assertions inherited from AbstractAssert like isIn can compare null values
-  private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = new ComparatorBasedComparisonStrategy(nullsFirst(DEFAULT_COMPARATOR),
-                                                                                                              DEFAULT_COMPARATOR.description());
+  private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = timeLineComparisonStrategy(ChronoLocalDateTimeComparator.getInstance());
 
   /**
    * Creates a new <code>{@link org.assertj.core.api.AbstractLocalDateTimeAssert}</code>.
@@ -72,7 +66,6 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   protected AbstractLocalDateTimeAssert(LocalDateTime actual, Class<?> selfType) {
     super(actual, selfType);
-    this.comparisonStrategy = defaultComparisonStrategy();
   }
 
   /**
@@ -411,17 +404,6 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   public SELF isCloseToUtcNow(TemporalUnitOffset offset) {
     return isCloseTo(now(systemUTC()), offset);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  @CheckReturnValue
-  public SELF usingDefaultComparator() {
-    SELF self = super.usingDefaultComparator();
-    self.comparisonStrategy = defaultComparisonStrategy();
-    return self;
   }
 
   @Override

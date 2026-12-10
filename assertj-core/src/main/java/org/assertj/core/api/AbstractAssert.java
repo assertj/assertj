@@ -107,8 +107,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
 
   private static final String ORG_ASSERTJ = "org.assert";
 
-  // the strategy used to compare actual with other values, set by usingComparator or element comparators for groups
-  ComparisonStrategy comparisonStrategy = StandardComparisonStrategy.instance();
+  // the strategy used to compare actual with other values, set by usingComparator or element comparators for groups,
+  // defaultComparisonStrategy() only returns constants so it can be called while this object is being constructed
+  ComparisonStrategy comparisonStrategy = defaultComparisonStrategy();
 
   // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**

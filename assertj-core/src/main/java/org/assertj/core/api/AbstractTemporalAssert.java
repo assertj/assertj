@@ -15,6 +15,7 @@
  */
 package org.assertj.core.api;
 
+import static java.util.Comparator.nullsFirst;
 import static java.util.Objects.requireNonNull;
 import static org.assertj.core.error.ShouldBeCloseTo.shouldBeCloseTo;
 import static org.assertj.core.internal.CommonValidations.assertNotNull;
@@ -25,8 +26,10 @@ import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.internal.DescribableComparator;
 
 /**
  * Base class for all implementations of assertions for {@link Temporal}s.
@@ -144,6 +147,12 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
   /// @return whether a comparator is used to compare temporal values
   boolean hasCustomComparator() {
     return comparisonStrategy instanceof ComparatorBasedComparisonStrategy;
+  }
+
+  // the default comparison strategy of the date-time assertions comparing values on the time-line, null safe so that
+  // assertions inherited from AbstractAssert like isIn can compare null values
+  static <T> ComparisonStrategy timeLineComparisonStrategy(DescribableComparator<T> comparator) {
+    return new ComparatorBasedComparisonStrategy(nullsFirst(comparator), comparator.description());
   }
 
   /// Returns whether the actual value is equal to the given one according to the comparison strategy in use.

@@ -17,7 +17,6 @@ package org.assertj.core.api;
 
 import static java.time.Clock.systemUTC;
 import static java.time.OffsetDateTime.now;
-import static java.util.Comparator.nullsFirst;
 import static org.assertj.core.error.ShouldBeAtSameInstant.shouldBeAtSameInstant;
 import static org.assertj.core.error.ShouldBeEqualIgnoringTimezone.shouldBeEqualIgnoringTimezone;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
@@ -36,8 +35,6 @@ import java.time.format.DateTimeParseException;
 import java.time.temporal.TemporalUnit;
 import java.util.Comparator;
 
-import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.data.TemporalUnitOffset;
@@ -57,10 +54,7 @@ import org.assertj.core.internal.OffsetDateTimeByInstantComparator;
 public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDateTimeAssert<SELF>> extends
     AbstractTemporalAssert<SELF, OffsetDateTime> {
 
-  private static final OffsetDateTimeByInstantComparator DEFAULT_COMPARATOR = OffsetDateTimeByInstantComparator.getInstance();
-  // null safe so that assertions inherited from AbstractAssert like isIn can compare null values
-  private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = new ComparatorBasedComparisonStrategy(nullsFirst(DEFAULT_COMPARATOR),
-                                                                                                              DEFAULT_COMPARATOR.description());
+  private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = timeLineComparisonStrategy(OffsetDateTimeByInstantComparator.getInstance());
 
   /** Error message used when the date-time to compare is {@code null}. */
   public static final String NULL_OFFSET_DATE_TIME_PARAMETER_MESSAGE = "The OffsetDateTime to compare actual with should not be null";
@@ -73,7 +67,6 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   protected AbstractOffsetDateTimeAssert(OffsetDateTime actual, Class<?> selfType) {
     super(actual, selfType);
-    comparisonStrategy = defaultComparisonStrategy();
   }
 
   /**
@@ -831,15 +824,6 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isStrictlyBetween(String startExclusive, String endExclusive) {
     return isStrictlyBetween(parse(startExclusive), parse(endExclusive));
-  }
-
-  /** {@inheritDoc} */
-  @Override
-  @CheckReturnValue
-  public SELF usingDefaultComparator() {
-    SELF self = super.usingDefaultComparator();
-    self.comparisonStrategy = defaultComparisonStrategy();
-    return self;
   }
 
   @Override
