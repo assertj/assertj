@@ -13,31 +13,54 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.util;
+package org.assertj.tests.core.util;
 
 import static org.assertj.core.api.BDDAssertions.then;
 
-import org.junit.jupiter.api.DisplayName;
+import org.assertj.core.util.NaturalOrderComparator;
 import org.junit.jupiter.api.Test;
 
-@DisplayName("NaturalOrderComparator")
-class NaturalOrderComparatorTest {
+class NaturalOrderComparator_compare_Test {
 
   private static final NaturalOrderComparator<String> NATURAL_ORDER_COMPARATOR = new NaturalOrderComparator<>(String.class);
 
   @Test
-  public void should_compare_instances_according_to_their_natural_order() {
+  void should_compare_instances_according_to_their_natural_order() {
     // GIVEN
     String s1 = "aaa";
     String s2 = "bbb";
     // WHEN
-    int less = NATURAL_ORDER_COMPARATOR.compareNonNull(s1, s2);
-    int equal = NATURAL_ORDER_COMPARATOR.compareNonNull(s1, s1);
-    int greater = NATURAL_ORDER_COMPARATOR.compareNonNull(s2, s1);
+    int less = NATURAL_ORDER_COMPARATOR.compare(s1, s2);
+    int equal = NATURAL_ORDER_COMPARATOR.compare(s1, s1);
+    int greater = NATURAL_ORDER_COMPARATOR.compare(s2, s1);
     // THEN
     then(less).isNegative();
     then(equal).isZero();
     then(greater).isPositive();
+  }
+
+  @Test
+  void should_evaluate_null_instance_as_less_than_non_null_instance() {
+    // WHEN
+    int compare = NATURAL_ORDER_COMPARATOR.compare(null, "foo");
+    // THEN
+    then(compare).isNegative();
+  }
+
+  @Test
+  void should_evaluate_non_null_instance_as_greater_than_null_instance() {
+    // WHEN
+    int compare = NATURAL_ORDER_COMPARATOR.compare("foo", null);
+    // THEN
+    then(compare).isPositive();
+  }
+
+  @Test
+  void should_evaluate_null_instances_as_equal() {
+    // WHEN
+    int compare = NATURAL_ORDER_COMPARATOR.compare(null, null);
+    // THEN
+    then(compare).isZero();
   }
 
 }
