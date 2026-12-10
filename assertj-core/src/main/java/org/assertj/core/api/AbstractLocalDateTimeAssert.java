@@ -18,12 +18,10 @@ package org.assertj.core.api;
 import static java.time.Clock.systemUTC;
 import static java.time.LocalDateTime.now;
 import static java.util.Comparator.nullsFirst;
-import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveMonth;
-import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
 import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
@@ -276,14 +274,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   @Override
   public SELF isEqualTo(Object other) {
-    return executeAssertion(() -> {
-      if (actual == null || other == null) {
-        assertIsEqualTo(actual, other, userComparisonStrategy());
-      } else if (!isEqualAccordingToComparisonStrategy(other)) {
-        throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, other, comparisonStrategy,
-                                                                                  info.representation()));
-      }
-    });
+    return super.isEqualTo(other);
   }
 
   /**
@@ -327,13 +318,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
    */
   @Override
   public SELF isNotEqualTo(Object other) {
-    return executeAssertion(() -> {
-      if (actual == null || other == null) {
-        assertIsNotEqualTo(actual, other, userComparisonStrategy());
-      } else if (isEqualAccordingToComparisonStrategy(other)) {
-        throw AssertionErrorCreator.instance().assertionError(info, shouldNotBeEqual(actual, other, comparisonStrategy));
-      }
-    });
+    return super.isNotEqualTo(other);
   }
 
   /**

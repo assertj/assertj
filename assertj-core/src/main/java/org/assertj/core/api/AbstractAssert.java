@@ -21,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.description.Description.mostRelevantDescription;
 import static org.assertj.core.error.ShouldBe.shouldBe;
 import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
+import static org.assertj.core.error.ShouldBeEqualToValueOfAnotherType.shouldBeEqualToValueOfAnotherType;
 import static org.assertj.core.error.ShouldBeExactlyInstanceOf.shouldBeExactlyInstance;
 import static org.assertj.core.error.ShouldBeIn.shouldBeIn;
 import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
@@ -59,8 +60,10 @@ import static org.assertj.core.util.Strings.formatIfArgs;
 
 import java.lang.reflect.ParameterizedType;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -535,7 +538,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
                                               + "This is not supported. Perhaps you meant 'isSameAs' instead?");
     }
 
-    return executeAssertion(() -> assertIsEqualTo(actual, expected, getComparisonStrategy()));
+    return executeAssertion(() -> {
+      if (!isEqualAccordingToComparisonStrategy(expected)) throw actualShouldBeEqualError(expected);
+    });
   }
 
   /**
@@ -548,7 +553,10 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
                                               + "This is not supported. Perhaps you meant 'isNotSameAs' instead?");
     }
 
-    return executeAssertion(() -> assertIsNotEqualTo(actual, other, getComparisonStrategy()));
+    return executeAssertion(() -> {
+      if (isEqualAccordingToComparisonStrategy(other))
+        throw assertionError(shouldNotBeEqual(actual, other, comparisonStrategyToReport(other)));
+    });
   }
 
   /**
@@ -1339,7 +1347,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   }
 
   SELF withAssertionState(@SuppressWarnings("rawtypes") AbstractAssert assertInstance) {
-    this.comparisonStrategy = assertInstance.comparisonStrategy;
+    // only propagate a comparator set by the user, a type specific default (like the temporal ones) must not replace ours
+    if (assertInstance.comparisonStrategy != assertInstance.defaultComparisonStrategy())
+      this.comparisonStrategy = assertInstance.comparisonStrategy;
     this.assertionErrorHandler = assertInstance.assertionErrorHandler;
     this.skipAssertions = assertInstance.skipAssertions;
     propagateAssertionInfoFrom(assertInstance);
@@ -1511,18 +1521,12 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   // also used by RecursiveComparisonAssert
   void assertActualIsNull() {
     // a custom comparator must not make a non-null actual pass, the error only mentions a comparator set by the user
-    if (actual != null) throw shouldBeEqualError(actual, null, userComparisonStrategy());
+    if (actual != null) throw shouldBeEqualError(actual, null, comparisonStrategyToReport(null));
   }
 
   // the comparison strategy used when the user has not set a comparator, overridden by assertions with a type specific default
   ComparisonStrategy defaultComparisonStrategy() {
     return StandardComparisonStrategy.instance();
-  }
-
-  // the comparison strategy set by the user, or the standard one if none was set: unlike a type specific default, a user
-  // comparator may give a meaning to null values
-  ComparisonStrategy userComparisonStrategy() {
-    return comparisonStrategy == defaultComparisonStrategy() ? StandardComparisonStrategy.instance() : comparisonStrategy;
   }
 
   // The equality assertion helpers take the value and the comparison strategy to use so that AbstractObjectAssert can check
@@ -1547,7 +1551,15 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   }
 
   private void assertIsIn(Iterable<?> values) {
-    if (!isActualIn(values)) throw assertionError(shouldBeIn(actual, values, getComparisonStrategy()));
+    if (isActualIn(values)) return;
+    // explain why values the comparator can't compare because of their type were not considered equal
+    Set<Class<?>> uncomparableTypes = new LinkedHashSet<>();
+    for (Object value : values) {
+      if (!canBeComparedWith(value)) uncomparableTypes.add(value.getClass());
+    }
+    throw assertionError(uncomparableTypes.isEmpty()
+        ? shouldBeIn(actual, values, getComparisonStrategy())
+        : shouldBeIn(actual, values, getComparisonStrategy(), uncomparableTypes));
   }
 
   private void assertIsNotIn(Iterable<?> values) {
@@ -1562,10 +1574,33 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return false;
   }
 
-  // overridden by assertions whose equality check differs from the comparison strategy one, isIn and isNotIn then stay
-  // consistent with isEqualTo and isNotEqualTo
+  // used by isEqualTo, isNotEqualTo, isIn and isNotIn so that they stay consistent, overridden by assertions whose equality
+  // check differs from the comparison strategy one
   boolean isEqualAccordingToComparisonStrategy(Object other) {
     return getComparisonStrategy().areEqual(actual, other);
+  }
+
+  // whether the comparison strategy can compare actual with the given value, overridden by assertions considering values
+  // their comparator can't compare as not equal
+  boolean canBeComparedWith(Object other) {
+    return true;
+  }
+
+  // the error for actual not being equal to expected, telling when the comparator could not compare them
+  AssertionError actualShouldBeEqualError(Object expected) {
+    return canBeComparedWith(expected)
+        ? shouldBeEqualError(actual, expected, comparisonStrategyToReport(expected))
+        : assertionError(shouldBeEqualToValueOfAnotherType(actual, expected, getComparisonStrategy()), actual, expected);
+  }
+
+  // the comparison strategy to mention when comparing actual with the given value: a type specific default comparator
+  // (like the temporal ones) is not mentioned when a null value is involved as it is not what made them differ, unlike a
+  // comparator set by the user which may give a meaning to null values
+  private ComparisonStrategy comparisonStrategyToReport(Object other) {
+    ComparisonStrategy comparisonStrategy = getComparisonStrategy();
+    boolean nullValueInvolved = actual == null || other == null;
+    return nullValueInvolved && comparisonStrategy == defaultComparisonStrategy() ? StandardComparisonStrategy.instance()
+        : comparisonStrategy;
   }
 
   // The identity assertion helpers take the value to check so that ListAssert can check the stream under test instead of actual

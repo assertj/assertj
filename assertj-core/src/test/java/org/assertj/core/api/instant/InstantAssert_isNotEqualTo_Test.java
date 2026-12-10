@@ -15,12 +15,14 @@
  */
 package org.assertj.core.api.instant;
 
+import static java.util.Comparator.naturalOrder;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
 import static org.assertj.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
 
 import java.time.Instant;
+import java.time.LocalDate;
 
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
@@ -49,6 +51,11 @@ class InstantAssert_isNotEqualTo_Test extends InstantAssertBaseTest {
     // THEN
     assertThatIllegalArgumentException().isThrownBy(code)
                                         .withMessage("The String representing the Instant to compare actual with should not be null");
+  }
+
+  @Test
+  void should_pass_if_other_is_of_another_type_with_custom_comparator() {
+    assertThat(REFERENCE).usingComparator(naturalOrder()).isNotEqualTo(LocalDate.EPOCH);
   }
 
 }

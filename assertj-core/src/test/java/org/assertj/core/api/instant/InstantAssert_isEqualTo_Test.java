@@ -15,16 +15,21 @@
  */
 package org.assertj.core.api.instant;
 
+import static java.util.Comparator.naturalOrder;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.core.error.ShouldBeEqualToValueOfAnotherType.shouldBeEqualToValueOfAnotherType;
 import static org.assertj.core.testkit.ErrorMessagesForTest.shouldBeEqualMessage;
 import static org.assertj.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.time.LocalDate;
 
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
+import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.junit.jupiter.api.Test;
 
 class InstantAssert_isEqualTo_Test extends InstantAssertBaseTest {
@@ -63,6 +68,19 @@ class InstantAssert_isEqualTo_Test extends InstantAssertBaseTest {
     // WHEN/THEN
     then(timestamp).isEqualTo(instant);
     then(timestamp).isAfterOrEqualTo(instant);
+  }
+
+  @Test
+  void should_fail_if_other_is_of_another_type_with_custom_comparator() {
+    // GIVEN
+    LocalDate other = LocalDate.EPOCH;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(REFERENCE).usingComparator(naturalOrder(), "natural order")
+                                                                         .isEqualTo(other));
+    // THEN
+    then(assertionError).hasMessage(shouldBeEqualToValueOfAnotherType(REFERENCE, other,
+                                                                      new ComparatorBasedComparisonStrategy(naturalOrder(),
+                                                                                                            "natural order")).create());
   }
 
 }

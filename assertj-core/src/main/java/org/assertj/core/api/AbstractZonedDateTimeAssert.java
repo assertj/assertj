@@ -16,10 +16,8 @@
 package org.assertj.core.api;
 
 import static java.util.Comparator.nullsFirst;
-import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
-import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
 import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
 import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
@@ -365,14 +363,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   @Override
   public SELF isEqualTo(Object expected) {
-    return executeAssertion(() -> {
-      if (actual == null || expected == null) {
-        assertIsEqualTo(actual, expected, userComparisonStrategy());
-      } else if (!isEqualAccordingToComparisonStrategy(expected)) {
-        throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(actual, expected, comparisonStrategy,
-                                                                                  info.representation()));
-      }
-    });
+    return super.isEqualTo(expected);
   }
 
   /**
@@ -435,13 +426,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   @Override
   public SELF isNotEqualTo(Object expected) {
-    return executeAssertion(() -> {
-      if (actual == null || expected == null) {
-        assertIsNotEqualTo(actual, expected, userComparisonStrategy());
-      } else if (isEqualAccordingToComparisonStrategy(expected)) {
-        throw AssertionErrorCreator.instance().assertionError(info, shouldNotBeEqual(actual, expected, comparisonStrategy));
-      }
-    });
+    return super.isNotEqualTo(expected);
   }
 
   /**

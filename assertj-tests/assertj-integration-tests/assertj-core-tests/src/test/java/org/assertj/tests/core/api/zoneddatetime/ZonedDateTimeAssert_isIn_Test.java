@@ -79,7 +79,8 @@ class ZonedDateTimeAssert_isIn_Test {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(UTC_DATE_TIME).isIn(localDate));
     // THEN
-    then(assertionError).hasMessage(shouldBeIn(UTC_DATE_TIME, List.of(localDate), DEFAULT_COMPARISON_STRATEGY).create());
+    then(assertionError).hasMessage(shouldBeIn(UTC_DATE_TIME, List.of(localDate), DEFAULT_COMPARISON_STRATEGY,
+                                               List.of(LocalDate.class)).create());
   }
 
 }

@@ -24,6 +24,7 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.OffsetDateTime;
 import java.time.ZonedDateTime;
+import java.util.List;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.junit.jupiter.api.Test;
@@ -88,7 +89,8 @@ class OffsetDateTimeAssert_isIn_Test {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(REFERENCE).isIn(sameInstant));
     // THEN
-    then(assertionError).hasMessage(shouldBeIn(REFERENCE, asList(sameInstant), DEFAULT_COMPARISON_STRATEGY).create());
+    then(assertionError).hasMessage(shouldBeIn(REFERENCE, asList(sameInstant), DEFAULT_COMPARISON_STRATEGY,
+                                               List.of(ZonedDateTime.class)).create());
   }
 
   @Test

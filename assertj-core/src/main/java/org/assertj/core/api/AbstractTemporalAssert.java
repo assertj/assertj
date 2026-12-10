@@ -166,4 +166,17 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
       return false;
     }
   }
+
+  // only called once isEqualAccordingToComparisonStrategy has returned false, so a ClassCastException means that other
+  // is of another type than actual
+  @Override
+  boolean canBeComparedWith(Object other) {
+    if (actual == null || other == null) return true;
+    try {
+      comparisonStrategy.areEqual(actual, other);
+      return true;
+    } catch (ClassCastException e) {
+      return false;
+    }
+  }
 }

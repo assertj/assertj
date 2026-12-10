@@ -20,6 +20,8 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeIn.shouldBeIn;
 import static org.assertj.core.util.Arrays.array;
 
+import java.util.List;
+
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.description.Description;
 import org.assertj.core.description.TextDescription;
@@ -65,5 +67,43 @@ class ShouldBeIn_create_Test {
                                    "to be in:%n" +
                                    "  [\"Luke\", \"Leia\"]%n" +
                                    "when comparing values using CaseInsensitiveStringComparator"));
+  }
+
+  @Test
+  void should_create_error_message_when_comparator_cannot_compare_actual_with_a_value_of_another_type() {
+    // GIVEN
+    ErrorMessageFactory factory = shouldBeIn("Yoda", array(1, "Luke"),
+                                             new ComparatorBasedComparisonStrategy(CaseInsensitiveStringComparator.INSTANCE),
+                                             List.of(Integer.class));
+    // WHEN
+    String message = factory.create(new TextDescription("Test"), new StandardRepresentation());
+    // THEN
+    then(message).isEqualTo(format("[Test] %n" +
+                                   "Expecting actual:%n" +
+                                   "  \"Yoda\"%n" +
+                                   "to be in:%n" +
+                                   "  [1, \"Luke\"]%n" +
+                                   "when comparing values using CaseInsensitiveStringComparator which can't compare java.lang.String with "
+                                   +
+                                   "java.lang.Integer, values of different types are not equal"));
+  }
+
+  @Test
+  void should_create_error_message_when_comparator_cannot_compare_actual_with_values_of_other_types() {
+    // GIVEN
+    ErrorMessageFactory factory = shouldBeIn("Yoda", array(1, 2L),
+                                             new ComparatorBasedComparisonStrategy(CaseInsensitiveStringComparator.INSTANCE),
+                                             List.of(Integer.class, Long.class));
+    // WHEN
+    String message = factory.create(new TextDescription("Test"), new StandardRepresentation());
+    // THEN
+    then(message).isEqualTo(format("[Test] %n" +
+                                   "Expecting actual:%n" +
+                                   "  \"Yoda\"%n" +
+                                   "to be in:%n" +
+                                   "  [1, 2L]%n" +
+                                   "when comparing values using CaseInsensitiveStringComparator which can't compare java.lang.String with "
+                                   +
+                                   "[java.lang.Integer, java.lang.Long], values of different types are not equal"));
   }
 }

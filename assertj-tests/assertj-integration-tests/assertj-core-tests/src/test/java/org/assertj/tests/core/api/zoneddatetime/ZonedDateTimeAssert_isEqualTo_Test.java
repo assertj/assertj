@@ -21,6 +21,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchIllegalArgumentException;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.core.api.InstanceOfAssertFactories.ZONED_DATE_TIME;
+import static org.assertj.core.error.ShouldBeEqualToValueOfAnotherType.shouldBeEqualToValueOfAnotherType;
 import static org.assertj.tests.core.testkit.TestData.someInfo;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.tests.core.util.AssertionsUtil.shouldBeEqualMessage;
@@ -173,7 +175,7 @@ class ZonedDateTimeAssert_isEqualTo_Test {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(REFERENCE).isEqualTo(other));
     // THEN
-    then(assertionError).hasMessage(shouldBeEqualMessage(someInfo(), REFERENCE, other, DEFAULT_COMPARISON_STRATEGY));
+    then(assertionError).hasMessage(shouldBeEqualToValueOfAnotherType(REFERENCE, other, DEFAULT_COMPARISON_STRATEGY).create());
   }
 
   @Test
@@ -184,7 +186,7 @@ class ZonedDateTimeAssert_isEqualTo_Test {
     var assertionError = expectAssertionError(() -> assertThat(REFERENCE).usingComparator(BY_DAY, BY_DAY_DESCRIPTION)
                                                                          .isEqualTo(other));
     // THEN
-    then(assertionError).hasMessage(shouldBeEqualMessage(someInfo(), REFERENCE, other, BY_DAY_STRATEGY));
+    then(assertionError).hasMessage(shouldBeEqualToValueOfAnotherType(REFERENCE, other, BY_DAY_STRATEGY).create());
   }
 
   @Test
@@ -203,6 +205,14 @@ class ZonedDateTimeAssert_isEqualTo_Test {
     Throwable thrown = catchThrowable(() -> assertThat(REFERENCE).isEqualTo("not a ZonedDateTime"));
     // THEN
     then(thrown).isInstanceOf(DateTimeParseException.class);
+  }
+
+  @Test
+  void should_pass_if_actual_reached_from_another_assertion_is_at_the_same_instant_as_other_in_another_time_zone() {
+    // GIVEN
+    Object actual = REFERENCE.withZoneSameInstant(ZoneId.of("Europe/Paris"));
+    // WHEN/THEN
+    then(actual).asInstanceOf(ZONED_DATE_TIME).isEqualTo(REFERENCE);
   }
 
 }

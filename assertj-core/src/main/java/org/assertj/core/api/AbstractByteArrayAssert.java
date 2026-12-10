@@ -1024,12 +1024,9 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    *                              or values are the same but the order is not.
    */
   public SELF containsExactly(byte... values) {
-    // In #1801 we changed objects.assertEqual to arrays.assertContainsExactly to get a better error message but it came with
-    // significant performance degradation as #1898 showed.
-    // We can't get the best of both approaches even if we call assertContainsExactly only when assertEqual, assertContainsExactly
-    // would take a long time to compute the diff between both arrays.
-    // We can at least solve the representation of byte[] arrays so that they show the bytes
-    return executeAssertion(() -> assertIsEqualTo(actual, values, getComparisonStrategy()));
+    // unlike other arrays, check equality instead of comparing element by element: the latter gives a better error message
+    // but was too slow for large byte arrays (#1801, #1898)
+    return isEqualTo(values);
   }
 
   /**
@@ -1058,13 +1055,10 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
    * @since 3.19.0
    */
   public SELF containsExactly(Byte[] values) {
-    // In #1801 we changed objects.assertEqual to arrays.assertContainsExactly to get a better error message but it came with
-    // significant performance degradation as #1898 showed.
-    // We can't get the best of both approaches even if we call assertContainsExactly only when assertEqual, assertContainsExactly
-    // would take a long time to compute the diff between both arrays.
-    // We can at least solve the representation of byte[] arrays so that they show the bytes
+    // unlike other arrays, check equality instead of comparing element by element: the latter gives a better error message
+    // but was too slow for large byte arrays (#1801, #1898)
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> assertIsEqualTo(actual, toPrimitiveByteArray(values), getComparisonStrategy()));
+    return isEqualTo(toPrimitiveByteArray(values));
   }
 
   /**
