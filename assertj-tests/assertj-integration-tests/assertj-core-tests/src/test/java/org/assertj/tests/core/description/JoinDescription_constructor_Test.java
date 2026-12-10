@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.description;
+package org.assertj.tests.core.description;
 
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
@@ -22,7 +22,9 @@ import static org.assertj.core.util.Lists.list;
 import java.util.Collection;
 import java.util.List;
 
-import org.assertj.core.internal.TestDescription;
+import org.assertj.core.description.Description;
+import org.assertj.core.description.JoinDescription;
+import org.assertj.tests.core.testkit.TestDescription;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
