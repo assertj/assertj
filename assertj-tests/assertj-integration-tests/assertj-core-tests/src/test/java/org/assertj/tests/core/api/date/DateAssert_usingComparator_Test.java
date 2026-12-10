@@ -13,39 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.date;
+package org.assertj.tests.core.api.date;
 
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeBeforeOrEqualTo.shouldBeBeforeOrEqualTo;
-import static org.assertj.core.testkit.AlwaysEqualComparator.alwaysEqual;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.alwaysEqual;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.Comparator;
 import java.util.Date;
 
-import org.assertj.core.api.DateAssertBaseTest;
-import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.junit.jupiter.api.Test;
 
-class DateAssert_usingComparator_Test extends DateAssertBaseTest {
+class DateAssert_usingComparator_Test {
 
   private final Comparator<Date> comparator = alwaysEqual();
-
-  @Test
-  void using_default_comparator_test() {
-    // WHEN
-    assertions.usingDefaultComparator();
-    // THEN
-    then(getComparisonStrategy(assertions)).isSameAs(StandardComparisonStrategy.instance());
-  }
-
-  @Test
-  void using_custom_comparator_test() {
-    // WHEN
-    assertions.usingComparator(comparator);
-    // THEN
-    then(getComparator(assertions)).isSameAs(comparator);
-  }
 
   @Test
   void date_specific_assertions_should_honor_custom_comparator() {

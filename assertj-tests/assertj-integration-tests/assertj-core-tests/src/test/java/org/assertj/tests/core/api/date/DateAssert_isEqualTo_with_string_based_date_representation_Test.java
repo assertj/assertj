@@ -13,17 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.date;
+package org.assertj.tests.core.api.date;
 
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.registerCustomDateFormat;
 import static org.assertj.core.api.Assertions.useDefaultDateFormatsOnly;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.testkit.Dates.parseDate;
-import static org.assertj.core.testkit.Dates.parseDatetime;
-import static org.assertj.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.testkit.Dates.parseDate;
+import static org.assertj.tests.core.testkit.Dates.parseDatetime;
+import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
@@ -37,7 +37,6 @@ import java.util.Date;
 import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 
-import org.assertj.core.api.DateAssertBaseTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -47,14 +46,12 @@ import org.junit.jupiter.api.Test;
  *
  * @author Joel Costigliola
  */
-class DateAssert_isEqualTo_with_string_based_date_representation_Test extends DateAssertBaseTest {
+class DateAssert_isEqualTo_with_string_based_date_representation_Test {
 
   private TimeZone defaultTimeZone;
 
-  @Override
   @BeforeEach
-  public void setUp() {
-    super.setUp();
+  void setUp() {
     defaultTimeZone = TimeZone.getDefault();
   }
 
