@@ -16,8 +16,8 @@
 package org.example.test;
 
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.Lists.list;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.List;
 
@@ -26,7 +26,7 @@ import org.assertj.core.description.TextDescription;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.error.MultipleAssertionsError;
 import org.assertj.core.presentation.StandardRepresentation;
-import org.assertj.core.testkit.Person;
+import org.assertj.tests.core.testkit.Person;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 

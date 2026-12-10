@@ -16,7 +16,7 @@
 package org.example.test;
 
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.BDDSoftAssertions;
 import org.junit.jupiter.api.Test;
