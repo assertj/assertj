@@ -15,8 +15,12 @@
  */
 package org.assertj.core.api;
 
+import static java.util.Calendar.DECEMBER;
 import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 
+import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
@@ -28,16 +32,21 @@ import org.junit.jupiter.params.provider.MethodSource;
 @DisplayName("EntryPoint assertions useDefaultDateFormatsOnly method")
 class EntryPointAssertions_useDefaultDateFormatsOnly_Test extends EntryPointAssertionsBaseTest {
 
+  // "yyyyddMM" is not one of the default date formats
+  private static final String CHRISTMAS_2002_AS_YYYYDDMM = "20022512";
+  private static final Date CHRISTMAS_2002 = new GregorianCalendar(2002, DECEMBER, 25).getTime();
+
   @ParameterizedTest
   @MethodSource("useDefaultDateFormatsOnlyFunctions")
   void should_set_default_DefaultDateFormatsOnly(Pair<Consumer<String>, Runnable> params) {
     // GIVEN
     params.getLeft().accept("yyyyddMM");
-    then(AbstractDateAssert.userDateFormats.get()).hasSize(1);
+    then(CHRISTMAS_2002).isEqualTo(CHRISTMAS_2002_AS_YYYYDDMM);
     // WHEN
     params.getRight().run();
     // THEN
-    then(AbstractDateAssert.userDateFormats.get()).isEmpty();
+    var assertionError = expectAssertionError(() -> then(CHRISTMAS_2002).isEqualTo(CHRISTMAS_2002_AS_YYYYDDMM));
+    then(assertionError).hasMessageStartingWith("Failed to parse " + CHRISTMAS_2002_AS_YYYYDDMM);
   }
 
   private static Stream<Pair<Consumer<String>, Runnable>> useDefaultDateFormatsOnlyFunctions() {

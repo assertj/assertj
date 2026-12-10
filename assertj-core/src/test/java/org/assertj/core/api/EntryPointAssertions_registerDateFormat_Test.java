@@ -15,10 +15,13 @@
  */
 package org.assertj.core.api;
 
+import static java.util.Calendar.DECEMBER;
 import static org.assertj.core.api.BDDAssertions.then;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
@@ -30,6 +33,10 @@ import org.junit.jupiter.params.provider.MethodSource;
 @DisplayName("EntryPoint assertions registerCustomDateFormat method")
 class EntryPointAssertions_registerDateFormat_Test extends EntryPointAssertionsBaseTest {
 
+  // "yyyyddMM" is not one of the default date formats
+  private static final String CHRISTMAS_2002_AS_YYYYDDMM = "20022512";
+  private static final Date CHRISTMAS_2002 = new GregorianCalendar(2002, DECEMBER, 25).getTime();
+
   @BeforeEach
   void beforeEachTest() {
     // reset to the default value to avoid side effects on the other tests
@@ -40,11 +47,11 @@ class EntryPointAssertions_registerDateFormat_Test extends EntryPointAssertionsB
   @MethodSource("registerCustomDateFormatFunctions")
   void should_register_DateFormat(Consumer<DateFormat> registerCustomDateFormatFunction) {
     // GIVEN
-    DateFormat dateFormat = new SimpleDateFormat();
+    DateFormat dateFormat = new SimpleDateFormat("yyyyddMM");
     // WHEN
     registerCustomDateFormatFunction.accept(dateFormat);
     // THEN
-    then(AbstractDateAssert.userDateFormats.get()).hasSize(1);
+    then(CHRISTMAS_2002).isEqualTo(CHRISTMAS_2002_AS_YYYYDDMM);
   }
 
   private static Stream<Consumer<DateFormat>> registerCustomDateFormatFunctions() {
@@ -61,7 +68,7 @@ class EntryPointAssertions_registerDateFormat_Test extends EntryPointAssertionsB
     // WHEN
     registerCustomDateFormatFunction.accept(dateFormatAsString);
     // THEN
-    then(AbstractDateAssert.userDateFormats.get()).hasSize(1);
+    then(CHRISTMAS_2002).isEqualTo(CHRISTMAS_2002_AS_YYYYDDMM);
   }
 
   private static Stream<Consumer<String>> registerCustomDateFormatAsStringFunctions() {

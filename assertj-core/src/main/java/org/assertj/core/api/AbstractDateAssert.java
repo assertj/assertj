@@ -129,8 +129,7 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
    * to Date.<br>
    * It keeps the insertion order, so the first format added will be the first format used.
    */
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  static ThreadLocal<LinkedHashSet<DateFormat>> userDateFormats = ThreadLocal.withInitial(LinkedHashSet::new);
+  private static final ThreadLocal<LinkedHashSet<DateFormat>> userDateFormats = ThreadLocal.withInitial(LinkedHashSet::new);
 
   /**
    * Creates a new {@link Date} assertion.
