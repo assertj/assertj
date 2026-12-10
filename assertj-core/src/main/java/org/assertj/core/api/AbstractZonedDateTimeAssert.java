@@ -36,7 +36,6 @@ import java.util.Comparator;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.ChronoZonedDateTimeByInstantComparator;
 
 /**
  * Base class for assertions on {@link ZonedDateTime} values.
@@ -46,7 +45,8 @@ import org.assertj.core.internal.ChronoZonedDateTimeByInstantComparator;
 public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDateTimeAssert<SELF>> extends
     AbstractTemporalAssert<SELF, ZonedDateTime> {
 
-  private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = timeLineComparisonStrategy(ChronoZonedDateTimeByInstantComparator.getInstance());
+  private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = timeLineComparisonStrategy(ChronoZonedDateTime.timeLineOrder(),
+                                                                                                   "ChronoZonedDateTime.timeLineOrder()");
 
   /** Error message used when the date-time to compare is {@code null}. */
   public static final String NULL_DATE_TIME_PARAMETER_MESSAGE = "The ZonedDateTime to compare actual with should not be null";

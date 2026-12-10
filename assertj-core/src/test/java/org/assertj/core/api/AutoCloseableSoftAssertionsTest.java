@@ -42,9 +42,6 @@ import java.util.OptionalInt;
 import java.util.OptionalLong;
 
 import org.assertj.core.error.MultipleAssertionsError;
-import org.assertj.core.internal.ChronoLocalDateTimeComparator;
-import org.assertj.core.internal.ChronoZonedDateTimeByInstantComparator;
-import org.assertj.core.internal.OffsetDateTimeByInstantComparator;
 import org.junit.jupiter.api.Test;
 
 class AutoCloseableSoftAssertionsTest {
@@ -238,10 +235,10 @@ class AutoCloseableSoftAssertionsTest {
                                                                "2015-01-02 (java.time.LocalDate)"));
       assertThat(errors.get(41)).contains(shouldBeEqualMessage("2015-01-01T23:59:59 (java.time.LocalDateTime)",
                                                                "2015-01-01T23:59 (java.time.LocalDateTime)")
-                                          + "%nwhen comparing values using '%s'".formatted(ChronoLocalDateTimeComparator.getInstance()));
+                                          + "%nwhen comparing values using 'ChronoLocalDateTime.timeLineOrder()'".formatted());
       assertThat(errors.get(42)).contains(shouldBeEqualMessage("2015-01-01T23:59:59Z (java.time.ZonedDateTime)",
                                                                "2015-01-01T23:59Z (java.time.ZonedDateTime)")
-                                          + "%nwhen comparing values using '%s'".formatted(ChronoZonedDateTimeByInstantComparator.getInstance()));
+                                          + "%nwhen comparing values using 'ChronoZonedDateTime.timeLineOrder()'".formatted());
       assertThat(errors.get(43)).contains(shouldBeEqualMessage("OptionalInt[0]", "1"));
       assertThat(errors.get(44)).contains(shouldBeEqualMessage("OptionalDouble[0.0]", "1.0"));
       assertThat(errors.get(45)).contains(shouldBeEqualMessage("OptionalLong[0]", "1L"));
@@ -251,7 +248,7 @@ class AutoCloseableSoftAssertionsTest {
 
       assertThat(errors.get(48)).contains(shouldBeEqualMessage(OffsetDateTime.MIN + " (java.time.OffsetDateTime)",
                                                                OffsetDateTime.MAX + " (java.time.OffsetDateTime)")
-                                          + "%nwhen comparing values using '%s'".formatted(OffsetDateTimeByInstantComparator.getInstance()));
+                                          + "%nwhen comparing values using 'OffsetDateTime.timeLineOrder()'".formatted());
       return;
     }
     fail("Should not reach here");

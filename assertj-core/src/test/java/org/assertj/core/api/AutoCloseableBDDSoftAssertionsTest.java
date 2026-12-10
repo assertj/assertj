@@ -38,7 +38,6 @@ import java.util.OptionalLong;
 
 import org.assertj.core.data.MapEntry;
 import org.assertj.core.error.MultipleAssertionsError;
-import org.assertj.core.internal.OffsetDateTimeByInstantComparator;
 import org.assertj.core.util.Lists;
 import org.junit.jupiter.api.Test;
 
@@ -224,7 +223,7 @@ class AutoCloseableBDDSoftAssertionsTest {
       assertThat(errors.get(43)).contains(shouldBeEqualMessage("12:00Z", "13:00Z"));
       assertThat(errors.get(44)).contains(shouldBeEqualMessage(OffsetDateTime.MIN + " (java.time.OffsetDateTime)",
                                                                OffsetDateTime.MAX + " (java.time.OffsetDateTime)")
-                                          + "%nwhen comparing values using '%s'".formatted(OffsetDateTimeByInstantComparator.getInstance()));
+                                          + "%nwhen comparing values using 'OffsetDateTime.timeLineOrder()'".formatted());
       return;
     }
     fail("Should not reach here");
