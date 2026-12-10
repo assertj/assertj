@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.filter;
+package org.assertj.tests.core.api.filter;
 
 import static org.assertj.core.api.filter.Filters.filter;
 
-import org.assertj.core.testkit.Player;
+import org.assertj.tests.core.testkit.Player;
 
 class Filter_with_property_equals_to_given_value_short_version_Test extends AbstractTest_equals_filter {
 

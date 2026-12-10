@@ -13,43 +13,43 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.filter;
+package org.assertj.tests.core.api.filter;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.filter.Filters.filter;
 
-import org.assertj.core.testkit.Player;
-import org.assertj.core.testkit.WithPlayerData;
 import org.assertj.core.util.introspection.IntrospectionError;
+import org.assertj.tests.core.testkit.Player;
+import org.assertj.tests.core.testkit.WithPlayerData;
 import org.junit.jupiter.api.Test;
 
-class Filter_with_property_not_in_given_values_Test extends WithPlayerData {
+class Filter_with_property_not_equals_to_given_value_Test extends WithPlayerData {
 
   @Test
-  void should_filter_iterable_elements_with_property_not_in_given_values() {
-    Iterable<Player> filteredPlayers = filter(players).with("team").notIn("Los Angeles Lakers", "Miami Heat").get();
-    assertThat(filteredPlayers).containsOnly(jordan, duncan);
+  void should_filter_iterable_elements_with_property_not_equals_to_given_value() {
+    Iterable<Player> nonOKCPlayers = filter(players).with("team").notEqualsTo("Chicago Bulls").get();
+    assertThat(nonOKCPlayers).containsOnly(kobe, duncan, magic);
     // players is not modified
     assertThat(players).hasSize(4);
 
-    filteredPlayers = filter(players).with("name.last").notIn("Jordan", "Duncan").get();
-    assertThat(filteredPlayers).containsOnly(kobe, magic);
+    Iterable<Player> filteredPlayers = filter(players).with("name.last").notEqualsTo("Jordan").get();
+    assertThat(filteredPlayers).containsOnly(kobe, duncan, magic);
     // players is not modified
     assertThat(players).hasSize(4);
   }
 
   @Test
   void should_fail_if_property_to_filter_on_is_null() {
-    assertThatIllegalArgumentException().isThrownBy(() -> filter(players).with(null).notIn("foo", "bar"))
+    assertThatIllegalArgumentException().isThrownBy(() -> filter(players).with(null).notEqualsTo("foo"))
                                         .withMessage("The property/field name to filter on should not be null or empty");
   }
 
   @Test
   void should_fail_if_elements_to_filter_do_not_have_property_used_by_filter() {
-    assertThatExceptionOfType(IntrospectionError.class).isThrownBy(() -> filter(players).with("country").in("France",
-                                                                                                            "Italy"))
+    assertThatExceptionOfType(IntrospectionError.class).isThrownBy(() -> filter(players).with("country")
+                                                                                        .notEqualsTo("France"))
                                                        .withMessageContaining("Can't find any field or property with name 'country'");
   }
 

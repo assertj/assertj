@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.filter;
+package org.assertj.tests.core.api.filter;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
@@ -22,8 +22,8 @@ import static org.assertj.core.util.Lists.newArrayList;
 
 import java.util.List;
 
-import org.assertj.core.testkit.Player;
-import org.assertj.core.testkit.WithPlayerData;
+import org.assertj.tests.core.testkit.Player;
+import org.assertj.tests.core.testkit.WithPlayerData;
 import org.junit.jupiter.api.Test;
 
 class Filter_with_common_Test extends WithPlayerData {

@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.filter;
+package org.assertj.tests.core.api.filter;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
@@ -21,9 +21,9 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 import static org.assertj.core.api.Assertions.setAllowExtractingPrivateFields;
 import static org.assertj.core.api.filter.Filters.filter;
 
-import org.assertj.core.testkit.Player;
-import org.assertj.core.testkit.WithPlayerData;
 import org.assertj.core.util.introspection.IntrospectionError;
+import org.assertj.tests.core.testkit.Player;
+import org.assertj.tests.core.testkit.WithPlayerData;
 import org.junit.jupiter.api.Test;
 
 public abstract class AbstractTest_equals_filter extends WithPlayerData {
