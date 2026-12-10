@@ -13,59 +13,46 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.matcher;
+package org.assertj.tests.core.api.matcher;
 
-import static java.util.regex.Pattern.compile;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.MatcherShouldMatch.shouldMatch;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 
-class MatcherAssert_groups_Test {
-
-  private static final Pattern PATTERN = compile("hi my name is (\\S+) (\\S+)");
-  private static final Pattern NAMED_PATTERN = compile("hi my name is (?<first>\\S+) (?<last>\\S+)");
+class MatcherAssert_matches_Test {
 
   @Test
-  void should_fail_on_groups_if_Matcher_is_null() {
+  void should_fail_if_Matcher_is_null() {
     // GIVEN
     Matcher nullActual = null;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(nullActual).groups());
+    var assertionError = expectAssertionError(() -> assertThat(nullActual).matches());
     // THEN
     then(assertionError).hasMessage(actualIsNull());
   }
 
   @Test
-  void should_fail_on_groups_if_Matcher_does_not_match() {
+  void should_fail_if_Matcher_does_not_match() {
     // GIVEN
-    Matcher actual = NAMED_PATTERN.matcher("bonjour je m'appelle slim shady");
+    Matcher actual = Pattern.compile("a*").matcher("abc");
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).groups());
+    var assertionError = expectAssertionError(() -> assertThat(actual).matches());
     // THEN
     then(assertionError).hasMessage(shouldMatch(actual).create());
   }
 
   @Test
-  void should_pass_if_groups_match() {
+  void should_pass_if_Matcher_matches() {
     // GIVEN
-    Matcher actual = PATTERN.matcher("hi my name is slim shady");
+    Matcher actual = Pattern.compile("a*").matcher("aaa");
     // WHEN/THEN
-    then(actual).groups().containsExactly("slim", "shady");
-  }
-
-  @Test
-  void should_pass_if_groups_are_empty() {
-    // GIVEN
-    Pattern pattern = compile("hi my name is \\S+ \\S+");
-    Matcher actual = pattern.matcher("hi my name is slim shady");
-    // WHEN/THEN
-    then(actual).groups().isEmpty();
+    then(actual).matches();
   }
 }

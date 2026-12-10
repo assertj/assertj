@@ -13,61 +13,59 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.matcher;
+package org.assertj.tests.core.api.matcher;
 
 import static java.util.regex.Pattern.compile;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.error.MatcherShouldHaveGroup.shouldHaveGroup;
 import static org.assertj.core.error.MatcherShouldMatch.shouldMatch;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 
-class MatcherAssert_group_with_int_Test {
+class MatcherAssert_groups_Test {
 
   private static final Pattern PATTERN = compile("hi my name is (\\S+) (\\S+)");
+  private static final Pattern NAMED_PATTERN = compile("hi my name is (?<first>\\S+) (?<last>\\S+)");
 
   @Test
-  void should_fail_on_numbered_group_if_Matcher_is_null() {
+  void should_fail_on_groups_if_Matcher_is_null() {
     // GIVEN
     Matcher nullActual = null;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(nullActual).group(1));
+    var assertionError = expectAssertionError(() -> assertThat(nullActual).groups());
     // THEN
     then(assertionError).hasMessage(actualIsNull());
   }
 
   @Test
-  void should_fail_on_numbered_group_if_Matcher_does_not_match() {
+  void should_fail_on_groups_if_Matcher_does_not_match() {
     // GIVEN
-    Matcher actual = PATTERN.matcher("bonjour je m'appelle slim shady");
+    Matcher actual = NAMED_PATTERN.matcher("bonjour je m'appelle slim shady");
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).group(1));
+    var assertionError = expectAssertionError(() -> assertThat(actual).groups());
     // THEN
     then(assertionError).hasMessage(shouldMatch(actual).create());
   }
 
   @Test
-  void should_fail_on_numbered_group_if_does_not_exist() {
-    // GIVEN
-    Matcher actual = PATTERN.matcher("hi my name is slim shady");
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).group(3));
-    // THEN
-    then(assertionError).hasMessage(shouldHaveGroup(actual, 3).create());
-  }
-
-  @Test
-  void should_pass_if_numbered_group_matches() {
+  void should_pass_if_groups_match() {
     // GIVEN
     Matcher actual = PATTERN.matcher("hi my name is slim shady");
     // WHEN/THEN
-    then(actual).group(1).isEqualTo("slim");
-    then(actual).group(2).isEqualTo("shady");
+    then(actual).groups().containsExactly("slim", "shady");
+  }
+
+  @Test
+  void should_pass_if_groups_are_empty() {
+    // GIVEN
+    Pattern pattern = compile("hi my name is \\S+ \\S+");
+    Matcher actual = pattern.matcher("hi my name is slim shady");
+    // WHEN/THEN
+    then(actual).groups().isEmpty();
   }
 }
