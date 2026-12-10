@@ -28,17 +28,17 @@ import org.junit.jupiter.params.provider.MethodSource;
 @DisplayName("EntryPoint assertions setAllowExtractingPrivateFields method")
 class EntryPointAssertions_setAllowExtractingPrivateFields_Test extends EntryPointAssertionsBaseTest {
 
-  private static final boolean DEFAULT_ALLOW_EXTRACTING_PRIVATE_FIELDS = FieldSupport.comparison().isAllowedToUsePrivateFields();
+  private static final boolean DEFAULT_ALLOW_EXTRACTING_PRIVATE_FIELDS = FieldSupport.extraction().isAllowedToUsePrivateFields();
 
   @ParameterizedTest
   @MethodSource("setAllowExtractingPrivateFieldsFunctions")
-  void should_set_allowComparingPrivateFields_value(Consumer<Boolean> setAllowExtractingPrivateFieldsFunction) {
+  void should_set_allowExtractingPrivateFields_value(Consumer<Boolean> setAllowExtractingPrivateFieldsFunction) {
     // GIVEN
-    boolean allowComparingPrivateFields = !DEFAULT_ALLOW_EXTRACTING_PRIVATE_FIELDS;
+    boolean allowExtractingPrivateFields = !DEFAULT_ALLOW_EXTRACTING_PRIVATE_FIELDS;
     // WHEN
-    setAllowExtractingPrivateFieldsFunction.accept(allowComparingPrivateFields);
+    setAllowExtractingPrivateFieldsFunction.accept(allowExtractingPrivateFields);
     // THEN
-    then(FieldSupport.extraction().isAllowedToUsePrivateFields()).isEqualTo(allowComparingPrivateFields);
+    then(FieldSupport.extraction().isAllowedToUsePrivateFields()).isEqualTo(allowExtractingPrivateFields);
   }
 
   private static Stream<Consumer<Boolean>> setAllowExtractingPrivateFieldsFunctions() {
