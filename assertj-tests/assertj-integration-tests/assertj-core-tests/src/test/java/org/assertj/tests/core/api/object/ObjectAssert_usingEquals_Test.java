@@ -13,17 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.object;
+package org.assertj.tests.core.api.object;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.testkit.BiPredicates.ALWAYS_DIFFERENT;
-import static org.assertj.core.testkit.BiPredicates.ALWAYS_EQUALS;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.testkit.BiPredicates.ALWAYS_DIFFERENT;
+import static org.assertj.tests.core.testkit.BiPredicates.ALWAYS_EQUALS;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.function.BiPredicate;
 
-import org.assertj.core.testkit.Jedi;
+import org.assertj.tests.core.testkit.Jedi;
 import org.junit.jupiter.api.Test;
 
 class ObjectAssert_usingEquals_Test {

@@ -36,9 +36,9 @@ import org.junit.jupiter.api.Test;
 ///
 /// This template factors most of the code to make the actual tests quick to write.
 ///
-/// For each assertion class (e.g [ObjectAssert]), the template is specialized by a "base" class in the same package
-/// ([ObjectAssertBaseTest]). To avoid cluttering the main package with hundreds of classes, the concrete tests reside in
-/// a subpackage ([org.assertj.core.api.object]). The base class also serves as a proxy to the package-private fields
+/// For each assertion class (e.g [ConcreteAssert]), the template is specialized by a "base" class in the same package
+/// ([AbstractAssertBaseTest]). To avoid cluttering the main package with hundreds of classes, the concrete tests reside in
+/// a subpackage ([org.assertj.core.api.abstract_]). The base class also serves as a proxy to the package-private fields
 /// of the assertion that need to be verified in the tests.
 ///
 /// @param <S> the "self" type of the assertion under test.
