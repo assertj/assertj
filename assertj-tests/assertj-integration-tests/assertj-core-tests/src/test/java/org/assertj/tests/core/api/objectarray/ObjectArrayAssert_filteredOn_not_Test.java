@@ -13,42 +13,40 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.objectarray;
+package org.assertj.tests.core.api.objectarray;
 
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
-import static org.assertj.core.api.Assertions.in;
 import static org.assertj.core.api.Assertions.not;
 import static org.assertj.core.api.Assertions.setAllowExtractingPrivateFields;
 
-import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.assertj.core.util.introspection.IntrospectionError;
 import org.junit.jupiter.api.Test;
 
-class ObjectArrayAssert_filteredOn_Test extends ObjectArrayAssert_filtered_baseTest {
+class ObjectArrayAssert_filteredOn_not_Test extends ObjectArrayAssert_filtered_baseTest {
 
   @Test
-  void should_filter_object_array_under_test_on_property_values() {
-    assertThat(employees).filteredOn("age", 800).containsOnly(yoda, obiwan);
+  void should_apply_not_filter() {
+    assertThat(employees).filteredOn("age", not(800)).containsOnly(luke, noname);
   }
 
   @Test
   void should_filter_object_array_under_test_on_property_not_backed_by_a_field_values() {
-    assertThat(employees).filteredOn("adult", false).containsOnly(noname);
-    assertThat(employees).filteredOn("adult", true).containsOnly(yoda, obiwan, luke);
+    assertThat(employees).filteredOn("adult", not(false)).containsOnly(yoda, obiwan, luke);
+    assertThat(employees).filteredOn("adult", not(true)).containsOnly(noname);
   }
 
   @Test
   void should_filter_object_array_under_test_on_public_field_values() {
-    assertThat(employees).filteredOn("id", 1L).containsOnly(yoda);
+    assertThat(employees).filteredOn("id", not(1L)).containsOnly(noname, obiwan, luke);
   }
 
   @Test
   void should_filter_object_array_under_test_on_private_field_values() {
-    assertThat(employees).filteredOn("city", "New York").containsOnly(yoda, obiwan, luke, noname);
-    assertThat(employees).filteredOn("city", "Paris").isEmpty();
+    assertThat(employees).filteredOn("city", not("New York")).isEmpty();
+    assertThat(employees).filteredOn("city", not("Paris")).containsOnly(yoda, obiwan, luke, noname);
   }
 
   @Test
@@ -56,7 +54,7 @@ class ObjectArrayAssert_filteredOn_Test extends ObjectArrayAssert_filtered_baseT
     setAllowExtractingPrivateFields(false);
     try {
       assertThatExceptionOfType(IntrospectionError.class).isThrownBy(() -> {
-        assertThat(employees).filteredOn("city", "New York").isEmpty();
+        assertThat(employees).filteredOn("city", not("New York"));
       });
     } finally {
       setAllowExtractingPrivateFields(true);
@@ -65,24 +63,24 @@ class ObjectArrayAssert_filteredOn_Test extends ObjectArrayAssert_filtered_baseT
 
   @Test
   void should_filter_object_array_under_test_on_nested_property_values() {
-    assertThat(employees).filteredOn("name.first", "Luke").containsOnly(luke);
+    assertThat(employees).filteredOn("name.first", not("Luke")).containsOnly(yoda, obiwan, noname);
   }
 
   @Test
   void should_filter_object_array_under_test_on_nested_mixed_property_and_field_values() {
-    assertThat(employees).filteredOn("name.last", "Vader").isEmpty();
-    assertThat(employees).filteredOn("name.last", "Skywalker").containsOnly(luke);
+    assertThat(employees).filteredOn("name.last", not("Vader")).containsOnly(luke, yoda, obiwan, noname);
+    assertThat(employees).filteredOn("name.last", not("Skywalker")).containsOnly(yoda, obiwan, noname);
   }
 
   @Test
   void should_fail_if_given_property_or_field_name_is_null() {
-    assertThatIllegalArgumentException().isThrownBy(() -> assertThat(employees).filteredOn((String) null, 800))
+    assertThatIllegalArgumentException().isThrownBy(() -> assertThat(employees).filteredOn((String) null, not(800)))
                                         .withMessage("The property/field name to filter on should not be null or empty");
   }
 
   @Test
   void should_fail_if_given_property_or_field_name_is_empty() {
-    assertThatIllegalArgumentException().isThrownBy(() -> assertThat(employees).filteredOn("", 800))
+    assertThatIllegalArgumentException().isThrownBy(() -> assertThat(employees).filteredOn("", not(800)))
                                         .withMessage("The property/field name to filter on should not be null or empty");
   }
 
@@ -95,14 +93,7 @@ class ObjectArrayAssert_filteredOn_Test extends ObjectArrayAssert_filtered_baseT
 
   @Test
   void should_fail_if_on_of_the_object_array_element_does_not_have_given_property_or_field() {
-    assertThatExceptionOfType(IntrospectionError.class).isThrownBy(() -> assertThat(employees).filteredOn("secret", "???"))
+    assertThatExceptionOfType(IntrospectionError.class).isThrownBy(() -> assertThat(employees).filteredOn("secret", not("???")))
                                                        .withMessageContaining("Can't find any field or property with name 'secret'");
-  }
-
-  @Test
-  void should_fail_if_filter_operators_are_combined() {
-    ThrowingCallable code = () -> assertThat(employees).filteredOn("age", not(in(800))).containsOnly(luke, noname);
-    assertThatExceptionOfType(UnsupportedOperationException.class).isThrownBy(code)
-                                                                  .withMessageStartingWith("Combining operator is not supported");
   }
 }

@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.objectarray;
+package org.assertj.tests.core.api.objectarray;
 
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -27,9 +27,9 @@ import java.util.function.Consumer;
 
 import org.assertj.core.api.IterableAssert;
 import org.assertj.core.api.SoftAssertions;
-import org.assertj.core.testkit.CaseInsensitiveStringComparator;
-import org.assertj.core.testkit.Employee;
-import org.assertj.core.testkit.TolkienCharacter;
+import org.assertj.tests.core.testkit.CaseInsensitiveStringComparator;
+import org.assertj.tests.core.testkit.Employee;
+import org.assertj.tests.core.testkit.TolkienCharacter;
 import org.junit.jupiter.api.Test;
 
 class ObjectArrayAssert_filteredOnAssertions_Test extends ObjectArrayAssert_filtered_baseTest {

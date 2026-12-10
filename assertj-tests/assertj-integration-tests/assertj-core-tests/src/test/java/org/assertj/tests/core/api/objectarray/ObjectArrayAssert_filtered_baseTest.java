@@ -13,14 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.objectarray;
+package org.assertj.tests.core.api.objectarray;
 
 import static java.util.Arrays.asList;
-import static org.assertj.core.testkit.TolkienCharacter.Race.HOBBIT;
+import static org.assertj.tests.core.testkit.TolkienCharacter.Race.HOBBIT;
 
-import org.assertj.core.testkit.Employee;
-import org.assertj.core.testkit.Name;
-import org.assertj.core.testkit.TolkienCharacter;
+import org.assertj.tests.core.testkit.Employee;
+import org.assertj.tests.core.testkit.Name;
+import org.assertj.tests.core.testkit.TolkienCharacter;
 import org.junit.jupiter.api.BeforeEach;
 
 public class ObjectArrayAssert_filtered_baseTest {

@@ -13,31 +13,31 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.objectarray;
+package org.assertj.tests.core.api.objectarray;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.tuple;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.api.GroupAssertTestHelper.comparatorsByTypeOf;
-import static org.assertj.core.api.GroupAssertTestHelper.firstNameFunction;
-import static org.assertj.core.api.GroupAssertTestHelper.lastNameFunction;
-import static org.assertj.core.api.GroupAssertTestHelper.throwingFirstNameExtractor;
 import static org.assertj.core.data.MapEntry.entry;
 import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
-import static org.assertj.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_STRING;
-import static org.assertj.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_TUPLE;
-import static org.assertj.core.testkit.Maps.mapOf;
-import static org.assertj.core.testkit.TolkienCharacter.Race.DWARF;
-import static org.assertj.core.testkit.TolkienCharacter.Race.ELF;
-import static org.assertj.core.testkit.TolkienCharacter.Race.HOBBIT;
-import static org.assertj.core.testkit.TolkienCharacter.Race.MAIA;
-import static org.assertj.core.testkit.TolkienCharacter.Race.MAN;
 import static org.assertj.core.util.Arrays.array;
-import static org.assertj.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_STRING;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_TUPLE;
+import static org.assertj.tests.core.testkit.GroupAssertTestHelper.comparatorsByTypeOf;
+import static org.assertj.tests.core.testkit.GroupAssertTestHelper.firstNameFunction;
+import static org.assertj.tests.core.testkit.GroupAssertTestHelper.lastNameFunction;
+import static org.assertj.tests.core.testkit.GroupAssertTestHelper.throwingFirstNameExtractor;
+import static org.assertj.tests.core.testkit.Maps.mapOf;
+import static org.assertj.tests.core.testkit.TolkienCharacter.Race.DWARF;
+import static org.assertj.tests.core.testkit.TolkienCharacter.Race.ELF;
+import static org.assertj.tests.core.testkit.TolkienCharacter.Race.HOBBIT;
+import static org.assertj.tests.core.testkit.TolkienCharacter.Race.MAIA;
+import static org.assertj.tests.core.testkit.TolkienCharacter.Race.MAN;
+import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.List;
 import java.util.Map;
@@ -47,10 +47,10 @@ import org.assertj.core.api.AbstractIterableAssert;
 import org.assertj.core.api.AbstractListAssert;
 import org.assertj.core.api.iterable.ThrowingExtractor;
 import org.assertj.core.groups.Tuple;
-import org.assertj.core.testkit.Employee;
-import org.assertj.core.testkit.Name;
-import org.assertj.core.testkit.TolkienCharacter;
 import org.assertj.core.util.introspection.IntrospectionError;
+import org.assertj.tests.core.testkit.Employee;
+import org.assertj.tests.core.testkit.Name;
+import org.assertj.tests.core.testkit.TolkienCharacter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

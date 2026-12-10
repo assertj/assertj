@@ -13,23 +13,23 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.objectarray;
+package org.assertj.tests.core.api.objectarray;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.InstanceOfAssertFactories.THROWABLE;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
-import static org.assertj.core.testkit.Name.lastNameComparator;
-import static org.assertj.core.testkit.Name.name;
 import static org.assertj.core.util.Arrays.array;
+import static org.assertj.tests.core.testkit.Name.lastNameComparator;
+import static org.assertj.tests.core.testkit.Name.name;
 
 import java.util.function.Function;
 
 import org.assertj.core.api.ObjectArrayAssert;
 import org.assertj.core.api.SoftAssertions;
-import org.assertj.core.testkit.Employee;
-import org.assertj.core.testkit.Name;
+import org.assertj.tests.core.testkit.Employee;
+import org.assertj.tests.core.testkit.Name;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.objectarray;
+package org.assertj.tests.core.api.objectarray;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
@@ -23,7 +23,7 @@ import static org.assertj.core.api.InstanceOfAssertFactories.THROWABLE;
 import java.util.function.Predicate;
 
 import org.assertj.core.api.SoftAssertions;
-import org.assertj.core.testkit.Employee;
+import org.assertj.tests.core.testkit.Employee;
 import org.junit.jupiter.api.Test;
 
 class ObjectArrayAssert_filteredOn_predicate_Test extends ObjectArrayAssert_filtered_baseTest {
