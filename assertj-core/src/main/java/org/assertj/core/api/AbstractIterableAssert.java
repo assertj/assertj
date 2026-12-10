@@ -2228,7 +2228,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    * @deprecated This method is deprecated because it performs a <b>shallow</b> field by field comparison, i.e. elements are compared
    * field by field but the fields are compared with equals, use {@link #usingRecursiveFieldByFieldElementComparator()}
    * or {@link #usingRecursiveComparison()} instead to perform a true recursive comparison.
-   * <br>See <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
+   * <br>See <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>
    */
   @CheckReturnValue
   @Deprecated
@@ -2395,13 +2395,13 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    * assertThat(doctors).usingRecursiveFieldByFieldElementComparator(configuration)
    *                    .contains(howard);</code></pre>
    *
-   * A detailed documentation for the recursive comparison is available here: <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>.
+   * A detailed documentation for the recursive comparison is available here: <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>.
    * <p>
    * The default recursive comparison behavior is {@link RecursiveComparisonConfiguration configured} as follows:
    * <ul>
    *   <li> different types of iterable can be compared by default, this allows to compare for example an {@code List<Person>} and a {@code LinkedHashSet<PersonDto>}.<br>
    *        This behavior can be turned off by calling {@link RecursiveComparisonAssert#withStrictTypeChecking() withStrictTypeChecking}.</li>
-   *   <li>overridden equals methods are used in the comparison (unless stated otherwise - see <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison-ignoring-equals">https://assertj.github.io/doc/#assertj-core-recursive-comparison-ignoring-equals</a>)</li>
+   *   <li>overridden equals methods are used in the comparison (unless stated otherwise - see <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/#using-overridden-equals">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/#using-overridden-equals</a>)</li>
    *   <li>the following types are compared with these comparators:
    *     <ul>
    *       <li>{@code java.lang.Double}: {@code DoubleComparator} with precision of 1.0E-15</li>
@@ -2474,13 +2474,13 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    * assertThat(doctors).usingRecursiveComparison()
    *                    .isEqualTo(people);</code></pre>
    *
-   * A detailed documentation for the recursive comparison is available here: <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>.
+   * A detailed documentation for the recursive comparison is available here: <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>.
    * <p>
    * The default recursive comparison behavior is {@link RecursiveComparisonConfiguration configured} as follows:
    * <ul>
    *   <li> different types of iterable can be compared by default, this allows to compare for example an {@code List<Person>} and a {@code LinkedHashSet<PersonDto>}.<br>
    *        This behavior can be turned off by calling {@link RecursiveComparisonAssert#withStrictTypeChecking() withStrictTypeChecking}.</li>
-   *   <li>overridden equals methods are used in the comparison (unless stated otherwise - see <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison-ignoring-equals">https://assertj.github.io/doc/#assertj-core-recursive-comparison-ignoring-equals</a>)</li>
+   *   <li>overridden equals methods are used in the comparison (unless stated otherwise - see <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/#using-overridden-equals">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/#using-overridden-equals</a>)</li>
    *   <li>the following types are compared with these comparators:
    *     <ul>
    *       <li>{@code java.lang.Double}: {@code DoubleComparator} with precision of 1.0E-15</li>
@@ -2654,10 +2654,10 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    * @param fields the fields/properties to compare using element comparators
    * @return {@code this} assertion object.
    * @see #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)
-   * @see <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
+   * @see <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>
    * @deprecated This method is deprecated because it performs a <b>shallow</b> field by field comparison, i.e. elements are
    * compared field by field but the fields are compared with equals, use {@link #usingRecursiveFieldByFieldElementComparatorOnFields(String...)} instead.
-   * <br>See <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
+   * <br>See <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>
    */
   @Deprecated
   @CheckReturnValue
@@ -2700,13 +2700,13 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    *
    * assertThat(list(derrickRose)).usingRecursiveFieldByFieldElementComparator(configuration)
    *                              .contains(jalenRose);</code></pre>
-   * The recursive comparison is documented here: <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
+   * The recursive comparison is documented here: <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>
    * <p>
    * @param fields the field names to exclude in the elements comparison.
    * @return {@code this} assertion object.
    * @since 3.20.0
    * @see #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)
-   * @see <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
+   * @see <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>
    */
   @CheckReturnValue
   public SELF usingRecursiveFieldByFieldElementComparatorOnFields(String... fields) {
@@ -2751,10 +2751,10 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    * @param fields the field names to exclude in the elements comparison.
    * @return {@code this} assertion object.
    * @see #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)
-   * @see <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
+   * @see <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>
    * @deprecated This method is deprecated because it performs a <b>shallow</b> field by field comparison, i.e. elements are
    * compared field by field but the fields are compared with equals, use {@link #usingRecursiveFieldByFieldElementComparatorIgnoringFields(String...)} instead.
-   * <br>See <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
+   * <br>See <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>
    */
   @Deprecated
   @CheckReturnValue
@@ -2797,13 +2797,13 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    *
    * assertThat(list(derrickRose)).usingRecursiveFieldByFieldElementComparator(configuration)
    *                              .contains(jalenRose);</code></pre>
-   * The recursive comparison is documented here: <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
+   * The recursive comparison is documented here: <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>
    * <p>
    * @param fields the field names to exclude in the elements comparison.
    * @return {@code this} assertion object.
    * @since 3.20.0
    * @see #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)
-   * @see <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
+   * @see <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>
    */
   @CheckReturnValue
   public SELF usingRecursiveFieldByFieldElementComparatorIgnoringFields(String... fields) {
