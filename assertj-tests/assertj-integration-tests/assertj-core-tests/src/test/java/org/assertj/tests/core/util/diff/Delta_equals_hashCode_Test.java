@@ -13,16 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.util.diff;
+package org.assertj.tests.core.util.diff;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.testkit.EqualsHashCodeContractAssert.assertEqualsIsReflexive;
-import static org.assertj.core.testkit.EqualsHashCodeContractAssert.assertEqualsIsSymmetric;
-import static org.assertj.core.testkit.EqualsHashCodeContractAssert.assertEqualsIsTransitive;
-import static org.assertj.core.testkit.EqualsHashCodeContractAssert.assertMaintainsEqualsAndHashCodeContract;
+import static org.assertj.tests.core.testkit.EqualsHashCodeContractAssert.assertEqualsIsReflexive;
+import static org.assertj.tests.core.testkit.EqualsHashCodeContractAssert.assertEqualsIsSymmetric;
+import static org.assertj.tests.core.testkit.EqualsHashCodeContractAssert.assertEqualsIsTransitive;
+import static org.assertj.tests.core.testkit.EqualsHashCodeContractAssert.assertMaintainsEqualsAndHashCodeContract;
 
 import java.util.Collections;
 
+import org.assertj.core.util.diff.ChangeDelta;
+import org.assertj.core.util.diff.Chunk;
+import org.assertj.core.util.diff.Delta;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.util.diff;
+package org.assertj.tests.core.util.diff;
 
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
@@ -22,36 +22,43 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Collections;
 import java.util.List;
 
+import org.assertj.core.util.diff.ChangeDelta;
+import org.assertj.core.util.diff.Chunk;
+import org.assertj.core.util.diff.Delta;
 import org.junit.jupiter.api.Test;
 
-class DeleteDeltaTest {
+class ChangeDeltaTest {
   private static List<String> EMPTY_LIST = Collections.emptyList();
 
   @Test
   void testGetType() {
     // given
     Chunk<String> chunk = new Chunk<>(1, EMPTY_LIST);
-    Delta<String> delta = new DeleteDelta<>(chunk, chunk);
+    Delta<String> delta = new ChangeDelta<>(chunk, chunk);
 
     // when
     Delta.TYPE type = delta.getType();
 
     // then
-    assertThat(type).isEqualTo(Delta.TYPE.DELETE);
+    assertThat(type).isEqualTo(Delta.TYPE.CHANGE);
   }
 
   @Test
   void testToString() {
     // given
-    Chunk<String> chunk1 = new Chunk<>(0, asList("line1", "line2"));
-    Chunk<String> chunk2 = new Chunk<>(1, EMPTY_LIST);
-    Delta<String> delta = new DeleteDelta<>(chunk1, chunk2);
+    Chunk<String> chunk1 = new Chunk<>(0, asList("LINE1", "LINE2"));
+    Chunk<String> chunk2 = new Chunk<>(1, asList("line1", "line2"));
+    Delta<String> delta = new ChangeDelta<>(chunk1, chunk2);
 
     // when
     String desc = delta.toString();
 
     // then
-    assertThat(desc).isEqualTo(format("Missing content at line 1:%n"
+    assertThat(desc).isEqualTo(format("Changed content at line 1:%n"
+                                      + "expecting:%n"
+                                      + "  [\"LINE1\",%n"
+                                      + "   \"LINE2\"]%n"
+                                      + "but was:%n"
                                       + "  [\"line1\",%n"
                                       + "   \"line2\"]%n"));
   }

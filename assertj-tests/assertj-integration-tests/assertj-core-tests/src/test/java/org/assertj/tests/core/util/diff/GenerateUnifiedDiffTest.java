@@ -13,16 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.util.diff;
+package org.assertj.tests.core.util.diff;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.testkit.ClasspathResources.resourceFile;
+import static org.assertj.tests.core.testkit.ClasspathResources.resourceFile;
 
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.assertj.core.util.Files;
+import org.assertj.core.util.diff.DiffUtils;
+import org.assertj.core.util.diff.Patch;
 import org.junit.jupiter.api.Test;
 
 class GenerateUnifiedDiffTest {

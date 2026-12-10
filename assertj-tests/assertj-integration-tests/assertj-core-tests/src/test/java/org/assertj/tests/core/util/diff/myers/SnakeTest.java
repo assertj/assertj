@@ -13,10 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.util.diff.myers;
+package org.assertj.tests.core.util.diff.myers;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.assertj.core.util.diff.myers.Snake;
 import org.junit.jupiter.api.Test;
 
 class SnakeTest {
