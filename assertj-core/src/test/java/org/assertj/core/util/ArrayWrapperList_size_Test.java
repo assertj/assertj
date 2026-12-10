@@ -40,7 +40,7 @@ class ArrayWrapperList_size_Test {
   @ParameterizedTest
   @MethodSource("arrays")
   void should_return_size_of_array(int[] array) {
-    ArrayWrapperList list = new ArrayWrapperList(array);
+    ArrayWrapperList list = ArrayWrapperList.wrap(array);
     assertThat(list.size()).isEqualTo(array.length);
   }
 }

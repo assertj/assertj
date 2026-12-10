@@ -77,8 +77,7 @@ import org.assertj.core.util.introspection.PropertyOrFieldSupport;
 public class Filters<E> {
 
   // initialIterable is never modified, it represents the group before any filters have been performed
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  final Iterable<E> initialIterable;
+  private final Iterable<E> initialIterable;
   List<E> filteredIterable;
 
   private static final PropertyOrFieldSupport PROPERTY_OR_FIELD_SUPPORT = PropertyOrFieldSupport.EXTRACTION;

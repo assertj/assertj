@@ -153,7 +153,6 @@ public class ComparisonDifference implements Comparable<ComparisonDifference> {
     return decomposedPath;
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Returns the concatenated field path.
    *

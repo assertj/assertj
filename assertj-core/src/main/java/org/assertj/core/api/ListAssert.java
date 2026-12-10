@@ -342,8 +342,7 @@ public class ListAssert<ELEMENT> extends
     return (ListFromStream<ELEMENT, Stream<ELEMENT>>) actual;
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  static class ListFromStream<ELEMENT, STREAM extends BaseStream<ELEMENT, STREAM>> extends AbstractList<ELEMENT> {
+  private static class ListFromStream<ELEMENT, STREAM extends BaseStream<ELEMENT, STREAM>> extends AbstractList<ELEMENT> {
     private final BaseStream<ELEMENT, STREAM> stream;
     private List<ELEMENT> list;
 

@@ -40,7 +40,7 @@ class Condition_as_String_Test {
   void should_set_description() {
     String description = someTextDescription();
     condition.as(description);
-    assertThat(condition.description.value()).isEqualTo(description);
+    assertThat(condition.description().value()).isEqualTo(description);
   }
 
   @Test

@@ -111,7 +111,6 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   // defaultComparisonStrategy() only returns constants so it can be called while this object is being constructed
   ComparisonStrategy comparisonStrategy = defaultComparisonStrategy();
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * the assertion info
    */
@@ -127,14 +126,11 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   protected final SELF myself;
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   // = ConfigurationProvider.CONFIGURATION_PROVIDER.representation(); ?
   static Representation customRepresentation = null;
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   AssertionErrorCreator assertionErrorCreator;
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   static boolean printAssertionsDescription;
 
   private static Consumer<Description> descriptionConsumer;

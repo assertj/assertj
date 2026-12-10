@@ -35,7 +35,7 @@ class Not_with_condition_Test {
     Condition<Object> created = not(condition);
     assertThat(created.getClass()).isEqualTo(Not.class);
     Not<Object> not = (Not<Object>) created;
-    assertThat(not.condition).isEqualTo(condition);
+    assertThat(not).extracting("condition").isSameAs(condition);
   }
 
 }

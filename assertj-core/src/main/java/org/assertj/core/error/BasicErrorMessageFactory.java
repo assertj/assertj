@@ -40,8 +40,7 @@ public class BasicErrorMessageFactory implements ErrorMessageFactory {
   /** The error message arguments. */
   protected final Object[] arguments;
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  MessageFormatter formatter = MessageFormatter.instance();
+  private MessageFormatter formatter = MessageFormatter.instance();
 
   /**
    * To avoid quoted String in message format.

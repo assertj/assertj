@@ -39,14 +39,14 @@ class Condition_describedAs_String_Test {
   void should_set_description() {
     String description = someTextDescription();
     condition.describedAs(description);
-    assertThat(condition.description.value()).isEqualTo(description);
+    assertThat(condition.description().value()).isEqualTo(description);
   }
 
   @Test
   void should_set_empty_description_if_description_is_null() {
     String description = null;
     condition.describedAs(description);
-    assertThat(condition.description.value()).isEmpty();
+    assertThat(condition.description().value()).isEmpty();
   }
 
   @Test

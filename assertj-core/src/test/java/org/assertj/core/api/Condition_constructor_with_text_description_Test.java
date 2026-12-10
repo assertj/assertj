@@ -36,7 +36,7 @@ class Condition_constructor_with_text_description_Test {
         return false;
       }
     };
-    assertThat(condition.description.value()).isEqualTo(text);
+    assertThat(condition.description().value()).isEqualTo(text);
   }
 
   @Test
@@ -47,6 +47,6 @@ class Condition_constructor_with_text_description_Test {
         return false;
       }
     };
-    assertThat(condition.description.value()).isEmpty();
+    assertThat(condition.description().value()).isEmpty();
   }
 }

@@ -35,6 +35,6 @@ class Condition_default_constructor_Test {
         return false;
       }
     };
-    assertThat(condition.description.value()).isEqualTo(condition.getClass().getSimpleName());
+    assertThat(condition.description().value()).isEqualTo(condition.getClass().getSimpleName());
   }
 }

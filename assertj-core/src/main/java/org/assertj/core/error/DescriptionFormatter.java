@@ -36,8 +36,7 @@ public class DescriptionFormatter {
     return INSTANCE;
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  DescriptionFormatter() {}
+  private DescriptionFormatter() {}
 
   /**
    * Formats the given <code>{@link Description}</code> by surrounding its text value with square brackets and adding a space at

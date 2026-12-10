@@ -35,7 +35,7 @@ class DoesNotHave_with_condition_Test {
     Condition<Object> created = doesNotHave(condition);
     assertThat(created.getClass()).isEqualTo(DoesNotHave.class);
     DoesNotHave<Object> doesNotHave = (DoesNotHave<Object>) created;
-    assertThat(doesNotHave.condition).isEqualTo(condition);
+    assertThat(doesNotHave).extracting("condition").isSameAs(condition);
   }
 
 }

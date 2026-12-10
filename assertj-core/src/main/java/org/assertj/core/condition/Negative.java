@@ -26,8 +26,7 @@ import org.assertj.core.api.Condition;
  */
 public abstract class Negative<T> extends Condition<T> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  final Condition<? super T> condition;
+  private final Condition<? super T> condition;
 
   @Override
   public boolean matches(T value) {

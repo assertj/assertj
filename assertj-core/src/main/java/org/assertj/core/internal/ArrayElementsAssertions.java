@@ -198,7 +198,6 @@ public final class ArrayElementsAssertions {
     hasSameSizeAsCheck(info, array, other, sizeOf(array));
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Verifies that the actual array contains the given values.
    *

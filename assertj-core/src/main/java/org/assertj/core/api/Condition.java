@@ -55,8 +55,7 @@ public class Condition<T> implements Descriptable<Condition<T>> {
     }
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Description description;
+  private Description description;
 
   // might not be used
   private Predicate<T> predicate;

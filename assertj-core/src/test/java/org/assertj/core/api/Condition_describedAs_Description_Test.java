@@ -55,7 +55,7 @@ class Condition_describedAs_Description_Test {
   void should_set_empty_description_if_description_is_null() {
     String message = null;
     condition.describedAs(message);
-    assertThat(condition.description.value()).isEmpty();
+    assertThat(condition.description().value()).isEmpty();
   }
 
   @Test

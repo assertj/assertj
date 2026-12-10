@@ -39,8 +39,7 @@ public class MessageFormatter {
     return INSTANCE;
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  DescriptionFormatter descriptionFormatter = DescriptionFormatter.instance();
+  private DescriptionFormatter descriptionFormatter = DescriptionFormatter.instance();
 
   MessageFormatter() {}
 

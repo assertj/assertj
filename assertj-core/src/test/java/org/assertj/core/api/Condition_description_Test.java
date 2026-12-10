@@ -39,7 +39,7 @@ class Condition_description_Test {
   @Test
   void should_return_description() {
     String description = "do or do not, there is not try";
-    condition.description = new TextDescription(description);
+    condition.describedAs(new TextDescription(description));
     assertThat(condition.description().value()).isEqualTo(description);
   }
 }

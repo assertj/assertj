@@ -47,8 +47,7 @@ import org.assertj.core.error.AssertionErrorCreator;
  */
 public class AbstractStringAssert<SELF extends AbstractStringAssert<SELF>> extends AbstractCharSequenceAssert<SELF, String> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
+  private AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
   /**
    * Creates a new {@link String} assertion.

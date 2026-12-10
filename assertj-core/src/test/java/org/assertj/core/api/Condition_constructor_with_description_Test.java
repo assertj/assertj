@@ -38,7 +38,7 @@ class Condition_constructor_with_description_Test {
         return false;
       }
     };
-    assertThat(condition.description).isSameAs(d);
+    assertThat(condition.description()).isSameAs(d);
   }
 
   @Test
@@ -49,6 +49,6 @@ class Condition_constructor_with_description_Test {
         return false;
       }
     };
-    assertThat(condition.description.value()).isEmpty();
+    assertThat(condition.description().value()).isEmpty();
   }
 }

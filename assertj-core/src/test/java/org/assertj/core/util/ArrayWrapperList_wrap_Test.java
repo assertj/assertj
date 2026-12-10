@@ -30,8 +30,10 @@ class ArrayWrapperList_wrap_Test {
   void should_create_ArrayWrapperList_if_array_is_not_null() {
     int[] array = { 6, 8 };
     ArrayWrapperList list = ArrayWrapperList.wrap(array);
-    assertThat(list).isNotNull();
-    assertThat(list.array).isSameAs(array);
+    assertThat(list).containsExactly(6, 8);
+    // the list wraps the array, it does not copy it
+    array[0] = 7;
+    assertThat(list).containsExactly(7, 8);
   }
 
   @Test
