@@ -13,34 +13,42 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.condition;
+package org.assertj.tests.core.condition;
 
-import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.condition.Not.not;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.condition.DoesNotHave.doesNotHave;
 
 import org.assertj.core.api.Condition;
-import org.assertj.core.api.TestCondition;
+import org.assertj.tests.core.testkit.TestCondition;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Tests for <code>{@link Not#not(Condition)}</code>.
+ * Tests for <code>{@link Not#matches(Object)}</code>.
  * 
  * @author Nicolas François
  */
-class Not_with_condition_Test {
+class DoesNotHave_matches_Test {
+
+  private TestCondition<Object> condition;
+  private Condition<Object> doesNotHave;
+
+  @BeforeEach
+  public void setUp() {
+    condition = new TestCondition<>();
+    doesNotHave = doesNotHave(condition);
+  }
 
   @Test
-  void should_create_new_notOf_with_passed_Conditions() {
-    // GIVEN
-    TestCondition<Object> condition = new TestCondition<>("test condition");
-    // WHEN
-    Not<Object> negation = not(condition);
-    // THEN
-    then(negation).hasToString("not :<test condition>");
+  void should_match_if_Condition_not_match() {
     condition.shouldMatch(false);
-    then(negation.matches("value")).isTrue();
+    assertThat(doesNotHave.matches("Yoda")).isTrue();
+  }
+
+  @Test
+  void should_not_match_Conditions_match() {
     condition.shouldMatch(true);
-    then(negation.matches("value")).isFalse();
+    assertThat(doesNotHave.matches("Yoda")).isFalse();
   }
 
 }

@@ -13,28 +13,31 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.condition;
+package org.assertj.tests.core.condition;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.util.Arrays.array;
+
+import java.util.Collection;
 
 import org.assertj.core.api.Condition;
-import org.assertj.core.api.TestCondition;
+import org.assertj.core.condition.AnyOf;
+import org.assertj.core.util.Lists;
+import org.assertj.tests.core.testkit.TestCondition;
 import org.junit.jupiter.api.Test;
 
 /**
- * Tests for <code>{@link AllOf#allOf(Condition...)}</code>.
+ * Tests for <code>{@link AnyOf#anyOf(Condition...)}</code>.
  * 
  * @author Yvonne Wang
  */
-class AllOf_allOf_with_array_Test {
+class AnyOf_anyOf_with_Collection_Test {
 
   @Test
-  void should_create_new_AllOf_with_passed_Conditions() {
-    Condition<Object>[] conditions = array(new TestCondition<>(), new TestCondition<>());
-    Condition<Object> created = AllOf.allOf(conditions);
-    assertThat(created.getClass()).isEqualTo(AllOf.class);
-    AllOf<Object> allOf = (AllOf<Object>) created;
-    assertThat(allOf.conditions()).containsExactly(conditions);
+  void should_create_new_AnyOf_with_passed_Conditions() {
+    Collection<Condition<Object>> conditions = Lists.newArrayList(new TestCondition<>());
+    Condition<Object> created = AnyOf.anyOf(conditions);
+    assertThat(created.getClass()).isEqualTo(AnyOf.class);
+    AnyOf<Object> anyOf = (AnyOf<Object>) created;
+    assertThat(anyOf.conditions()).containsExactlyElementsOf(conditions);
   }
 }

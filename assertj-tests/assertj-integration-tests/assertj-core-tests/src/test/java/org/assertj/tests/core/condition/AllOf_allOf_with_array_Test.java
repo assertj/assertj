@@ -13,15 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.condition;
+package org.assertj.tests.core.condition;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.util.Lists.newArrayList;
-
-import java.util.Collection;
+import static org.assertj.core.util.Arrays.array;
 
 import org.assertj.core.api.Condition;
-import org.assertj.core.api.TestCondition;
+import org.assertj.core.condition.AllOf;
+import org.assertj.tests.core.testkit.TestCondition;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -29,14 +28,14 @@ import org.junit.jupiter.api.Test;
  * 
  * @author Yvonne Wang
  */
-class AllOf_allOf_with_Collection_Test {
+class AllOf_allOf_with_array_Test {
 
   @Test
   void should_create_new_AllOf_with_passed_Conditions() {
-    Collection<Condition<Object>> conditions = newArrayList(new TestCondition<>());
+    Condition<Object>[] conditions = array(new TestCondition<>(), new TestCondition<>());
     Condition<Object> created = AllOf.allOf(conditions);
     assertThat(created.getClass()).isEqualTo(AllOf.class);
     AllOf<Object> allOf = (AllOf<Object>) created;
-    assertThat(allOf.conditions()).containsExactlyElementsOf(conditions);
+    assertThat(allOf.conditions()).containsExactly(conditions);
   }
 }

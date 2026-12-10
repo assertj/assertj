@@ -13,28 +13,35 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.condition;
+package org.assertj.tests.core.condition;
 
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.condition.Not.not;
+import static org.assertj.core.condition.DoesNotHave.doesNotHave;
 
 import org.assertj.core.api.Condition;
-import org.assertj.core.api.TestCondition;
+import org.assertj.core.condition.DoesNotHave;
+import org.assertj.tests.core.testkit.TestCondition;
 import org.junit.jupiter.api.Test;
 
 /**
- * Tests for <code>{@link Not#toString()}</code>.
- *
+ * Tests for <code>{@link DoesNotHave#doesNotHave(Condition)}</code>.
+ * 
  * @author Nicolas François
  */
-class Not_toString_Test {
+class DoesNotHave_with_condition_Test {
 
   @Test
-  void should_implement_toString_showing_descriptions_of_inner_Conditions() {
+  void should_create_new_doesNotHave_with_passed_Condition() {
     // GIVEN
-    Condition<Object> not = not(new TestCondition<>("Jedi"));
+    TestCondition<Object> condition = new TestCondition<>("test condition");
+    // WHEN
+    DoesNotHave<Object> negation = doesNotHave(condition);
     // THEN
-    then(not).hasToString("not :<Jedi>");
+    then(negation).hasToString("does not have :<test condition>");
+    condition.shouldMatch(false);
+    then(negation.matches("value")).isTrue();
+    condition.shouldMatch(true);
+    then(negation.matches("value")).isFalse();
   }
 
 }

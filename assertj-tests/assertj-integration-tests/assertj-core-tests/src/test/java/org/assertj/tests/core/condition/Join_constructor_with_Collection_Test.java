@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.condition;
+package org.assertj.tests.core.condition;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
@@ -22,7 +22,8 @@ import static org.assertj.core.util.Lists.list;
 import java.util.Collection;
 
 import org.assertj.core.api.Condition;
-import org.assertj.core.api.TestCondition;
+import org.assertj.core.condition.Join;
+import org.assertj.tests.core.testkit.TestCondition;
 import org.junit.jupiter.api.Test;
 
 /**

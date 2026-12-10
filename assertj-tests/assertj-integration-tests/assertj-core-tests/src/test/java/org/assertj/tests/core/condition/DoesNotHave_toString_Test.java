@@ -13,45 +13,36 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.condition;
+package org.assertj.tests.core.condition;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.condition.AnyOf.anyOf;
+import static org.assertj.core.condition.DoesNotHave.doesNotHave;
 
 import org.assertj.core.api.Condition;
-import org.assertj.core.api.TestCondition;
+import org.assertj.tests.core.testkit.TestCondition;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Tests for <code>{@link AnyOf#matches(Object)}</code>.
+ * Tests for <code>{@link DoesNotHave#toString()}</code>.
  * 
- * @author Yvonne Wang
+ * @author Nicolas François
  */
-class AnyOf_matches_Test {
+class DoesNotHave_toString_Test {
 
-  private TestCondition<Object> condition1;
-  private TestCondition<Object> condition2;
-  private Condition<Object> anyOf;
+  private TestCondition<Object> condition;
+  private Condition<Object> doesNotHave;
 
   @BeforeEach
   public void setUp() {
-    condition1 = new TestCondition<>();
-    condition2 = new TestCondition<>();
-    anyOf = anyOf(condition1, condition2);
+    condition = new TestCondition<>("JediPower");
+    doesNotHave = doesNotHave(condition);
   }
 
   @Test
-  void should_match_if_at_least_one_Condition_matches() {
-    condition1.shouldMatch(false);
-    condition2.shouldMatch(true);
-    assertThat(anyOf.matches("Yoda")).isTrue();
+  void should_implement_toString_showing_descriptions_of_inner_Conditions() {
+    String expected = "does not have :<JediPower>";
+    assertThat(doesNotHave).hasToString(expected);
   }
 
-  @Test
-  void should_not_match_if_none_of_the_Conditions_match() {
-    condition1.shouldMatch(false);
-    condition2.shouldMatch(false);
-    assertThat(anyOf.matches("Yoda")).isFalse();
-  }
 }

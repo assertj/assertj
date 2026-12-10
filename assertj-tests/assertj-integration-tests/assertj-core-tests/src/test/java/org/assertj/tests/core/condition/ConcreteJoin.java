@@ -13,17 +13,34 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.condition;
+package org.assertj.tests.core.condition;
+
+import java.util.Collection;
+
+import org.assertj.core.api.Condition;
+import org.assertj.core.condition.Join;
 
 /**
- * same as {@link JediCondition}, only the description is different, it works better on error message
- * 
- * @author Nicolas François
+ * @author Yvonne Wang
  */
-public class JediPowerCondition extends JediCondition {
+public class ConcreteJoin extends Join<Object> {
 
-  public JediPowerCondition() {
-    super("Jedi Power");
+  @SafeVarargs
+  public ConcreteJoin(Condition<Object>... conditions) {
+    super(conditions);
   }
 
+  public ConcreteJoin(Collection<Condition<Object>> conditions) {
+    super(conditions);
+  }
+
+  @Override
+  public boolean matches(Object value) {
+    return false;
+  }
+
+  @Override
+  public String descriptionPrefix() {
+    return "concrete";
+  }
 }

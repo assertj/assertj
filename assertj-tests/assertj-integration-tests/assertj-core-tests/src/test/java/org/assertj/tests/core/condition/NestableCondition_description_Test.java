@@ -13,16 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.condition;
+package org.assertj.tests.core.condition;
 
 import static java.lang.String.format;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.condition.NestableConditionFixtures.address;
-import static org.assertj.core.condition.NestableConditionFixtures.customer;
-import static org.assertj.core.condition.NestableConditionFixtures.first;
-import static org.assertj.core.condition.NestableConditionFixtures.firstLine;
-import static org.assertj.core.condition.NestableConditionFixtures.name;
-import static org.assertj.core.condition.NestableConditionFixtures.postcode;
+import static org.assertj.tests.core.condition.NestableConditionFixtures.address;
+import static org.assertj.tests.core.condition.NestableConditionFixtures.customer;
+import static org.assertj.tests.core.condition.NestableConditionFixtures.first;
+import static org.assertj.tests.core.condition.NestableConditionFixtures.firstLine;
+import static org.assertj.tests.core.condition.NestableConditionFixtures.name;
+import static org.assertj.tests.core.condition.NestableConditionFixtures.postcode;
 
 import org.assertj.core.api.Condition;
 import org.junit.jupiter.api.Test;

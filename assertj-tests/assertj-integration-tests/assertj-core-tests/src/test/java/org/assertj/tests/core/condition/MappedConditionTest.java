@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.condition;
+package org.assertj.tests.core.condition;
 
 import static java.lang.String.format;
 import static java.lang.System.lineSeparator;
@@ -26,6 +26,7 @@ import java.util.Optional;
 import java.util.function.Function;
 
 import org.assertj.core.api.Condition;
+import org.assertj.core.condition.MappedCondition;
 import org.assertj.core.description.Description;
 import org.junit.jupiter.api.Test;
 

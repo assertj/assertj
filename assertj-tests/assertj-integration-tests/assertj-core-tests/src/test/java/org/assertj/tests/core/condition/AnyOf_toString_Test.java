@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.condition;
+package org.assertj.tests.core.condition;
 
 import static java.lang.String.format;
 import static org.assertj.core.api.BDDAssertions.then;
@@ -21,7 +21,7 @@ import static org.assertj.core.condition.AnyOf.anyOf;
 import static org.assertj.core.util.Lists.list;
 
 import org.assertj.core.api.Condition;
-import org.assertj.core.api.TestCondition;
+import org.assertj.tests.core.testkit.TestCondition;
 import org.junit.jupiter.api.Test;
 
 /**

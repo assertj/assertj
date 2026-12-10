@@ -13,42 +13,45 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.condition;
+package org.assertj.tests.core.condition;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.condition.Not.not;
+import static org.assertj.core.condition.AnyOf.anyOf;
 
 import org.assertj.core.api.Condition;
-import org.assertj.core.api.TestCondition;
+import org.assertj.tests.core.testkit.TestCondition;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Tests for <code>{@link Not#matches(Object)}</code>.
+ * Tests for <code>{@link AnyOf#matches(Object)}</code>.
  * 
- * @author Nicolas François
+ * @author Yvonne Wang
  */
-class Not_matches_Test {
+class AnyOf_matches_Test {
 
-  private TestCondition<Object> condition;
-  private Condition<Object> not;
+  private TestCondition<Object> condition1;
+  private TestCondition<Object> condition2;
+  private Condition<Object> anyOf;
 
   @BeforeEach
   public void setUp() {
-    condition = new TestCondition<>();
-    not = not(condition);
+    condition1 = new TestCondition<>();
+    condition2 = new TestCondition<>();
+    anyOf = anyOf(condition1, condition2);
   }
 
   @Test
-  void should_match_if_condition_does_not_match() {
-    condition.shouldMatch(false);
-    assertThat(not.matches("Yoda")).isTrue();
+  void should_match_if_at_least_one_Condition_matches() {
+    condition1.shouldMatch(false);
+    condition2.shouldMatch(true);
+    assertThat(anyOf.matches("Yoda")).isTrue();
   }
 
   @Test
-  void should_not_match_if_condition_matches() {
-    condition.shouldMatch(true);
-    assertThat(not.matches("Yoda")).isFalse();
+  void should_not_match_if_none_of_the_Conditions_match() {
+    condition1.shouldMatch(false);
+    condition2.shouldMatch(false);
+    assertThat(anyOf.matches("Yoda")).isFalse();
   }
-
 }

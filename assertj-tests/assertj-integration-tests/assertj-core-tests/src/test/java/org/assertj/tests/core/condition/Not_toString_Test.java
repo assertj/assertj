@@ -13,33 +13,28 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.condition;
+package org.assertj.tests.core.condition;
 
-import java.util.Collection;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.core.condition.Not.not;
 
 import org.assertj.core.api.Condition;
+import org.assertj.tests.core.testkit.TestCondition;
+import org.junit.jupiter.api.Test;
 
 /**
- * @author Yvonne Wang
+ * Tests for <code>{@link Not#toString()}</code>.
+ *
+ * @author Nicolas François
  */
-public class ConcreteJoin extends Join<Object> {
+class Not_toString_Test {
 
-  @SafeVarargs
-  public ConcreteJoin(Condition<Object>... conditions) {
-    super(conditions);
+  @Test
+  void should_implement_toString_showing_descriptions_of_inner_Conditions() {
+    // GIVEN
+    Condition<Object> not = not(new TestCondition<>("Jedi"));
+    // THEN
+    then(not).hasToString("not :<Jedi>");
   }
 
-  public ConcreteJoin(Collection<Condition<Object>> conditions) {
-    super(conditions);
-  }
-
-  @Override
-  public boolean matches(Object value) {
-    return false;
-  }
-
-  @Override
-  public String descriptionPrefix() {
-    return "concrete";
-  }
 }

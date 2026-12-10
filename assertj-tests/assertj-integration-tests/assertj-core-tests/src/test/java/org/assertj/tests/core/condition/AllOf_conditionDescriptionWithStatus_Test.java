@@ -13,22 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.condition;
+package org.assertj.tests.core.condition;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static java.lang.String.format;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.condition.AllOf.allOf;
 
 import org.assertj.core.api.Condition;
-import org.assertj.core.api.TestCondition;
+import org.assertj.tests.core.testkit.TestCondition;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for <code>{@link AllOf#matches(Object)}</code>.
- * 
- * @author Yvonne Wang
- */
-class AllOf_matches_Test {
+class AllOf_conditionDescriptionWithStatus_Test {
 
   private TestCondition<Object> condition1;
   private TestCondition<Object> condition2;
@@ -42,16 +38,26 @@ class AllOf_matches_Test {
   }
 
   @Test
-  void should_match_if_all_Condition_match() {
+  void should_return_description_with_all_succeeding_conditions() {
+    // GIVEN
     condition1.shouldMatch(true);
     condition2.shouldMatch(true);
-    assertThat(allOf.matches("Yoda")).isTrue();
+    // WHEN/THEN
+    then(allOf.conditionDescriptionWithStatus("Yoda")).hasToString(format("[✓] all of:[%n" +
+                                                                          "   [✓] TestCondition,%n" +
+                                                                          "   [✓] TestCondition%n" +
+                                                                          "]"));
   }
 
   @Test
-  void should_not_match_if_at_least_one_Condition_does_not_match() {
+  void should_return_description_with_failing_and_succeeding_conditions() {
+    // GIVEN
     condition1.shouldMatch(true);
     condition2.shouldMatch(false);
-    assertThat(allOf.matches("Yoda")).isFalse();
+    // WHEN/THEN
+    then(allOf.conditionDescriptionWithStatus("Yoda")).hasToString(format("[✗] all of:[%n" +
+                                                                          "   [✓] TestCondition,%n" +
+                                                                          "   [✗] TestCondition%n" +
+                                                                          "]"));
   }
 }
