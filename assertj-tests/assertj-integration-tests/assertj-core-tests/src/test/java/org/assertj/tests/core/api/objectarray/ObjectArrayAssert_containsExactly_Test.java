@@ -17,7 +17,11 @@ package org.assertj.tests.core.api.objectarray;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.core.error.ShouldContainExactly.shouldContainExactly;
+import static org.assertj.core.util.Arrays.asList;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 
@@ -47,6 +51,33 @@ class ObjectArrayAssert_containsExactly_Test {
     }).containsExactly(actual.clone());
     // THEN
     then(comparisons).hasValue(size);
+  }
+
+  @Test
+  void should_fail_reporting_missing_and_unexpected_duplicate_elements() {
+    // GIVEN
+    String[] actual = { "#", "#", "$" };
+    String[] values = { "$", "$", "#" };
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).containsExactly(values));
+    // THEN
+    then(assertionError).hasMessage(shouldContainExactly(actual, asList(values), List.of("$"), List.of("#")).create());
+  }
+
+  @Test
+  void should_fail_reporting_missing_and_unexpected_duplicate_elements_compared_by_identity() {
+    // GIVEN
+    Foo foo1 = new Foo();
+    Foo foo2 = new Foo();
+    Foo[] actual = { foo1, foo1, foo2 };
+    Foo[] values = { foo1, foo2, foo2 };
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).containsExactly(values));
+    // THEN
+    then(assertionError).hasMessage(shouldContainExactly(actual, asList(values), List.of(foo2), List.of(foo1)).create());
+  }
+
+  private static class Foo {
   }
 
 }

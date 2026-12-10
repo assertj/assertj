@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.internal;
+package org.assertj.tests.core.internal;
 
 import static java.lang.Math.E;
 import static java.lang.Math.PI;
@@ -25,10 +25,10 @@ import static java.lang.Math.sin;
 import static java.lang.Math.tan;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.internal.TypeComparators.defaultTypeComparators;
-import static org.assertj.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_STRING;
 import static org.assertj.core.util.BigDecimalComparator.BIG_DECIMAL_COMPARATOR;
 import static org.assertj.core.util.Lists.newArrayList;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_STRING;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -50,6 +50,8 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentSkipListMap;
 
+import org.assertj.core.internal.DeepDifference;
+import org.assertj.core.internal.TypeComparators;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -186,7 +188,6 @@ class DeepDifference_Test {
     Map<String, Integer> map2 = new HashMap<>();
     fillMap(map2);
     assertHaveNoDifferences(map1, map2);
-    assertThat(DeepDifference.deepHashCode(map1)).isEqualTo(DeepDifference.deepHashCode(map2));
 
     map1 = new TreeMap<>();
     fillMap(map1);
@@ -194,7 +195,6 @@ class DeepDifference_Test {
     map2 = Collections.synchronizedSortedMap((SortedMap<String, Integer>) map2);
     fillMap(map2);
     assertHaveNoDifferences(map1, map2);
-    assertThat(DeepDifference.deepHashCode(map1)).isEqualTo(DeepDifference.deepHashCode(map2));
   }
 
   @Test
@@ -207,7 +207,6 @@ class DeepDifference_Test {
     assertHaveDifferences(map1, map2);
 
     // Hashcodes are equals because the Maps have same elements
-    assertThat(DeepDifference.deepHashCode(map1)).isEqualTo(DeepDifference.deepHashCode(map2));
 
     map2 = new TreeMap<>();
     fillMap(map2);
@@ -215,7 +214,6 @@ class DeepDifference_Test {
     assertHaveDifferences(map1, map2);
 
     // Hashcodes are different because contents of maps are different
-    assertThat(DeepDifference.deepHashCode(map1)).isNotEqualTo(DeepDifference.deepHashCode(map2));
 
     // Inequality because ConcurrentSkipListMap is a SortedMap
     map1 = new HashMap<>();
@@ -241,7 +239,6 @@ class DeepDifference_Test {
     Collection<String> col2 = new LinkedList<>();
     fillCollection(col2);
     assertHaveNoDifferences(col1, col2);
-    assertThat(DeepDifference.deepHashCode(col1)).isEqualTo(DeepDifference.deepHashCode(col2));
 
     // unordered Collections (Set)
     col1 = new LinkedHashSet<>();
@@ -249,7 +246,6 @@ class DeepDifference_Test {
     col2 = new HashSet<>();
     fillCollection(col2);
     assertHaveNoDifferences(col1, col2);
-    assertThat(DeepDifference.deepHashCode(col1)).isEqualTo(DeepDifference.deepHashCode(col2));
 
     col1 = new TreeSet<>();
     fillCollection(col1);
@@ -257,7 +253,6 @@ class DeepDifference_Test {
     Collections.synchronizedSortedSet((SortedSet<String>) col2);
     fillCollection(col2);
     assertHaveNoDifferences(col1, col2);
-    assertThat(DeepDifference.deepHashCode(col1)).isEqualTo(DeepDifference.deepHashCode(col2));
   }
 
   @Test
@@ -267,13 +262,11 @@ class DeepDifference_Test {
     Collection<String> col2 = new HashSet<>();
     fillCollection(col2);
     assertHaveDifferences(col1, col2);
-    assertThat(DeepDifference.deepHashCode(col1)).isEqualTo(DeepDifference.deepHashCode(col2));
 
     col2 = new TreeSet<>();
     fillCollection(col2);
     col2.remove("lima");
     assertHaveDifferences(col1, col2);
-    assertThat(DeepDifference.deepHashCode(col1)).isNotEqualTo(DeepDifference.deepHashCode(col2));
 
     assertHaveDifferences(new HashMap<>(), new ArrayList<>());
     assertHaveDifferences(new ArrayList<>(), new HashMap<>());
@@ -285,19 +278,26 @@ class DeepDifference_Test {
     Object[] a2 = new Object[] { "alpha", "bravo", "charlie", "delta" };
 
     assertHaveNoDifferences(a1, a2);
-    assertThat(DeepDifference.deepHashCode(a1)).isEqualTo(DeepDifference.deepHashCode(a2));
     a2[3] = "echo";
     assertHaveDifferences(a1, a2);
-    assertThat(DeepDifference.deepHashCode(a1)).isNotEqualTo(DeepDifference.deepHashCode(a2));
   }
 
   @Test
-  void testHasCustomMethod() {
-    assertThat(DeepDifference.hasCustomEquals(EmptyClass.class)).isFalse();
-    assertThat(DeepDifference.hasCustomHashCode(Class1.class)).isFalse();
+  void should_compare_objects_with_their_equals_method_when_they_override_it() {
+    // GIVEN
+    Wrapper actual = new Wrapper(new EqualsIgnoringValue(1));
+    Wrapper other = new Wrapper(new EqualsIgnoringValue(2));
+    // WHEN/THEN
+    assertHaveNoDifferences(actual, other);
+  }
 
-    assertThat(DeepDifference.hasCustomEquals(EmptyClassWithEquals.class)).isTrue();
-    assertThat(DeepDifference.hasCustomHashCode(EmptyClassWithEquals.class)).isTrue();
+  @Test
+  void should_compare_objects_field_by_field_when_they_do_not_override_equals() {
+    // GIVEN
+    Wrapper actual = new Wrapper(new Class1(true, 1.0, 1));
+    Wrapper other = new Wrapper(new Class1(true, 1.0, 2));
+    // WHEN/THEN
+    assertHaveDifferences(actual, other);
   }
 
   @Test
@@ -343,14 +343,17 @@ class DeepDifference_Test {
     assertThat(DeepDifference.determineDifferences(x, y, fieldComparators, typeComparators)).isNotEmpty();
   }
 
-  private static class EmptyClass {
-  }
+  private static class EqualsIgnoringValue {
+    @SuppressWarnings("unused")
+    private final int value;
 
-  private static class EmptyClassWithEquals {
+    private EqualsIgnoringValue(int value) {
+      this.value = value;
+    }
 
     @Override
     public boolean equals(Object obj) {
-      return obj instanceof EmptyClassWithEquals;
+      return obj instanceof EqualsIgnoringValue;
     }
 
     @Override
