@@ -13,14 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api;
+package org.assertj.tests.core.api;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.presentation.HexadecimalRepresentation.HEXA_REPRESENTATION;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
+import org.assertj.core.api.Assertions;
+import org.assertj.core.api.BDDAssertions;
 import org.assertj.core.presentation.Representation;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -31,13 +35,13 @@ class EntryPointAssertions_useRepresentation_Test extends EntryPointAssertionsBa
 
   @ParameterizedTest
   @MethodSource("useRepresentationFunctions")
-  void should_set_customRepresentation_value(Consumer<Representation> useRepresentationFunction) {
+  void should_use_the_given_representation_in_error_messages(Consumer<Representation> useRepresentationFunction) {
     // GIVEN
-    Representation customRepresentation = HEXA_REPRESENTATION;
+    useRepresentationFunction.accept(HEXA_REPRESENTATION);
     // WHEN
-    useRepresentationFunction.accept(customRepresentation);
+    var assertionError = expectAssertionError(() -> assertThat(10).isEqualTo(11));
     // THEN
-    then(AbstractAssert.customRepresentation).isEqualTo(customRepresentation);
+    then(assertionError).hasMessageContainingAll("0x0000_000A", "0x0000_000B");
   }
 
   private static Stream<Consumer<Representation>> useRepresentationFunctions() {

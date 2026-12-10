@@ -13,37 +13,38 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api;
+package org.assertj.tests.core.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.error.ShouldHaveRootCause.shouldHaveRootCause;
+import static org.assertj.core.error.ShouldHaveCause.shouldHaveCause;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
+import org.assertj.core.api.ThrowableAssertAlternative;
 import org.junit.jupiter.api.Test;
 
-class ThrowableAssertAlternative_havingRootCause_Test {
+class ThrowableAssertAlternative_havingCause_Test {
 
   @Test
-  void should_return_root_cause_if_throwable_has_cause() {
+  void should_return_cause_if_throwable_has_cause() {
     // GIVEN
-    Throwable rootCause = new Throwable("root message");
-    Throwable throwable = new Throwable("top level message", new Throwable("cause message", rootCause));
+    Throwable cause = new Throwable("cause message");
+    Throwable throwable = new Throwable("top level message", cause);
     // WHEN
-    ThrowableAssertAlternative<?> rootCauseAssertions = new ThrowableAssertAlternative<>(throwable).havingRootCause();
+    ThrowableAssertAlternative<?> causeAssertions = new ThrowableAssertAlternative<>(throwable).havingCause();
     // THEN
-    assertThat(rootCauseAssertions.actual).isSameAs(rootCause);
+    causeAssertions.isSameAs(cause);
   }
 
   @Test
-  void should_fail_if_throwable_has_no_root_cause() {
+  void should_fail_if_throwable_has_no_cause() {
     // GIVEN
     Throwable throwable = new Throwable("top level message");
     ThrowableAssertAlternative<Throwable> taa = new ThrowableAssertAlternative<>(throwable);
     // WHEN
-    var error = expectAssertionError(taa::havingRootCause);
+    var error = expectAssertionError(taa::havingCause);
     // THEN
-    assertThat(error).hasMessage(shouldHaveRootCause(throwable).create());
+    assertThat(error).hasMessage(shouldHaveCause(throwable).create());
   }
 
   @Test
@@ -51,9 +52,8 @@ class ThrowableAssertAlternative_havingRootCause_Test {
     // GIVEN
     ThrowableAssertAlternative<Throwable> taa = new ThrowableAssertAlternative<>(null);
     // WHEN
-    var error = expectAssertionError(taa::havingRootCause);
+    var error = expectAssertionError(taa::havingCause);
     // THEN
     assertThat(error).hasMessage(shouldNotBeNull().create());
   }
-
 }

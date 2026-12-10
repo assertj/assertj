@@ -13,13 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api;
+package org.assertj.tests.core.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
+import org.assertj.core.api.ObjectAssert;
 import org.junit.jupiter.api.Test;
 
 class AbstractAssert_usingRecursiveComparison_Test {
@@ -27,7 +28,8 @@ class AbstractAssert_usingRecursiveComparison_Test {
   @Test
   void should_honor_test_description() {
     // GIVEN
-    AbstractAssert<?, ?> assertion = assertThat("foo");
+    Object actual = "foo";
+    ObjectAssert<Object> assertion = assertThat(actual);
     // WHEN
     var error = expectAssertionError(() -> assertion.as("test description")
                                                     .usingRecursiveComparison()
@@ -39,24 +41,28 @@ class AbstractAssert_usingRecursiveComparison_Test {
   @Test
   void should_honor_representation() {
     // GIVEN
-    AbstractAssert<?, ?> assertion = assertThat("foo");
+    Object actual = "\u00C4";
+    ObjectAssert<Object> assertion = assertThat(actual);
     // WHEN
-    RecursiveComparisonAssert<?> recursiveAssertion = assertion.withRepresentation(UNICODE_REPRESENTATION)
-                                                               .usingRecursiveComparison();
+    var error = expectAssertionError(() -> assertion.withRepresentation(UNICODE_REPRESENTATION)
+                                                    .usingRecursiveComparison()
+                                                    .isEqualTo("B"));
     // THEN
-    then(recursiveAssertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(error).hasMessageContaining("\\u00c4");
   }
 
   @Test
   void should_honor_overridden_error_message() {
     // GIVEN
-    AbstractAssert<?, ?> assertion = assertThat("foo");
+    Object actual = "foo";
+    ObjectAssert<Object> assertion = assertThat(actual);
     String errorMessage = "boom";
     // WHEN
-    RecursiveComparisonAssert<?> recursiveAssertion = assertion.overridingErrorMessage(errorMessage)
-                                                               .usingRecursiveComparison();
+    var error = expectAssertionError(() -> assertion.overridingErrorMessage(errorMessage)
+                                                    .usingRecursiveComparison()
+                                                    .isEqualTo("bar"));
     // THEN
-    then(recursiveAssertion.info.overridingErrorMessage()).isEqualTo(errorMessage);
+    then(error).hasMessage(errorMessage);
   }
 
 }

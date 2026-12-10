@@ -13,26 +13,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api;
+package org.assertj.tests.core.api;
 
 import static org.assertj.core.api.BDDAssertions.then;
 
-import org.assertj.core.api.Condition.Status;
-import org.assertj.core.condition.JediCondition;
+import org.assertj.core.api.Condition;
+import org.assertj.core.description.Description;
+import org.assertj.tests.core.testkit.JediCondition;
 import org.junit.jupiter.api.Test;
 
-class Condition_status_Test {
+class Condition_conditionDescriptionWithStatus_Test {
 
-  private Condition<String> jediCondition = new JediCondition();
+  private final Condition<String> jediCondition = new JediCondition();
 
   @Test
-  void should_return_success_status() {
+  void should_return_description_with_success_status() {
     // GIVEN
     String yoda = "Yoda";
     // WHEN
-    Status status = jediCondition.status(yoda);
+    Description description = jediCondition.conditionDescriptionWithStatus(yoda);
     // THEN
-    then(status).isEqualTo(Status.SUCCESS);
+    then(description.value()).isEqualTo("[✓] Jedi");
   }
 
   @Test
@@ -40,9 +41,9 @@ class Condition_status_Test {
     // GIVEN
     String vader = "Vader";
     // WHEN
-    Status status = jediCondition.status(vader);
+    Description description = jediCondition.conditionDescriptionWithStatus(vader);
     // THEN
-    then(status).isEqualTo(Status.FAIL);
+    then(description.value()).isEqualTo("[✗] Jedi");
   }
 
 }

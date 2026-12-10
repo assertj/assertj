@@ -13,16 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api;
+package org.assertj.tests.core.api;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION_PROVIDER;
 import static org.assertj.core.presentation.HexadecimalRepresentation.HEXA_REPRESENTATION;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import org.apache.commons.lang3.tuple.Pair;
+import org.assertj.core.api.Assertions;
+import org.assertj.core.api.BDDAssertions;
 import org.assertj.core.presentation.Representation;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -33,14 +36,14 @@ class EntryPointAssertions_useDefaultRepresentation_Test extends EntryPointAsser
 
   @ParameterizedTest
   @MethodSource("useRepresentationFunctions")
-  void should_set_default_Representation(Pair<Consumer<Representation>, Runnable> params) {
+  void should_use_the_default_representation_in_error_messages(Pair<Consumer<Representation>, Runnable> params) {
     // GIVEN
     params.getLeft().accept(HEXA_REPRESENTATION);
-    // WHEN
     params.getRight().run();
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(10).isEqualTo(11));
     // THEN
-    // TODO we don't go back to null representation, but shoud we?
-    then(AbstractAssert.customRepresentation).isEqualTo(CONFIGURATION_PROVIDER.representation());
+    then(assertionError).hasMessage("%nexpected: 11%n but was: 10".formatted());
   }
 
   private static Stream<Pair<Consumer<Representation>, Runnable>> useRepresentationFunctions() {

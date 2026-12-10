@@ -13,17 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api;
+package org.assertj.tests.core.api;
 
+import static org.assertj.core.api.Assertions.useDefaultRepresentation;
+import static org.assertj.core.api.Assertions.useRepresentation;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.BDDAssertions.thenNullPointerException;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.core.api.BDDAssertions.thenThrownBySupplier;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 
+import org.assertj.core.api.AbstractThrowableAssert;
 import org.assertj.core.api.throwing.ThrowingSupplier;
 import org.assertj.core.presentation.StandardRepresentation;
 import org.junit.jupiter.api.Test;
@@ -32,7 +36,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-class WithAssertions_assertThatThrownBySupplier_Test implements WithAssertions {
+class BDDAssertions_thenThrownBySupplier_Test {
 
   @ParameterizedTest
   @MethodSource("returned_values")
@@ -40,7 +44,7 @@ class WithAssertions_assertThatThrownBySupplier_Test implements WithAssertions {
     // GIVEN
     ThrowingSupplier<?> supplier = () -> value;
     // WHEN
-    var error = expectAssertionError(() -> assertThatThrownBySupplier(supplier));
+    var error = expectAssertionError(() -> thenThrownBySupplier(supplier));
     // THEN
     then(error).hasMessage("%nExpecting code to raise a throwable, but it returned %s instead.", valueRepresentation);
   }
@@ -61,7 +65,7 @@ class WithAssertions_assertThatThrownBySupplier_Test implements WithAssertions {
       throw expected;
     };
     // WHEN
-    var throwableAssert = invokeAssertThatThrownBySupplier(supplier, described);
+    var throwableAssert = invokeThenThrownBySupplier(supplier, described);
     // THEN
     throwableAssert.isSameAs(expected);
   }
@@ -72,7 +76,7 @@ class WithAssertions_assertThatThrownBySupplier_Test implements WithAssertions {
     // GIVEN
     var calls = new AtomicInteger();
     // WHEN
-    var error = expectAssertionError(() -> invokeAssertThatThrownBySupplier(calls::incrementAndGet, described));
+    var error = expectAssertionError(() -> invokeThenThrownBySupplier(calls::incrementAndGet, described));
     // THEN
     then(calls).hasValue(1);
     then(error).hasMessageContaining("returned 1 instead");
@@ -88,7 +92,7 @@ class WithAssertions_assertThatThrownBySupplier_Test implements WithAssertions {
       throw new IOException("boom");
     };
     // WHEN
-    var throwableAssert = invokeAssertThatThrownBySupplier(supplier, described);
+    var throwableAssert = invokeThenThrownBySupplier(supplier, described);
     // THEN
     then(calls).hasValue(1);
     throwableAssert.isInstanceOf(IOException.class);
@@ -99,7 +103,7 @@ class WithAssertions_assertThatThrownBySupplier_Test implements WithAssertions {
     // GIVEN
     ThrowingSupplier<?> supplier = () -> 42;
     // WHEN
-    var error = expectAssertionError(() -> assertThatThrownBySupplier(supplier, "computing %s", "answer"));
+    var error = expectAssertionError(() -> thenThrownBySupplier(supplier, "computing %s", "answer"));
     // THEN
     then(error).hasMessage("[computing answer] %nExpecting code to raise a throwable, but it returned 42 instead.".formatted());
   }
@@ -111,8 +115,7 @@ class WithAssertions_assertThatThrownBySupplier_Test implements WithAssertions {
       throw new IOException("boom");
     };
     // WHEN
-    var error = expectAssertionError(() -> assertThatThrownBySupplier(supplier, "computing %s",
-                                                                      "answer").hasMessage("different"));
+    var error = expectAssertionError(() -> thenThrownBySupplier(supplier, "computing %s", "answer").hasMessage("different"));
     // THEN
     then(error).hasMessageStartingWith("[computing answer]");
   }
@@ -120,7 +123,6 @@ class WithAssertions_assertThatThrownBySupplier_Test implements WithAssertions {
   @Test
   void should_use_custom_representation_for_returned_value() {
     // GIVEN
-    var previousRepresentation = AbstractAssert.customRepresentation;
     useRepresentation(new StandardRepresentation() {
       @Override
       public String toStringOf(Object value) {
@@ -129,11 +131,11 @@ class WithAssertions_assertThatThrownBySupplier_Test implements WithAssertions {
     });
     try {
       // WHEN
-      var error = expectAssertionError(() -> assertThatThrownBySupplier(() -> 42));
+      var error = expectAssertionError(() -> thenThrownBySupplier(() -> 42));
       // THEN
       then(error).hasMessage("%nExpecting code to raise a throwable, but it returned the answer instead.".formatted());
     } finally {
-      useRepresentation(previousRepresentation);
+      useDefaultRepresentation();
     }
   }
 
@@ -143,7 +145,7 @@ class WithAssertions_assertThatThrownBySupplier_Test implements WithAssertions {
     // GIVEN
     ThrowingSupplier<?> supplier = null;
     // WHEN/THEN
-    thenNullPointerException().isThrownBy(() -> invokeAssertThatThrownBySupplier(supplier, described))
+    thenNullPointerException().isThrownBy(() -> invokeThenThrownBySupplier(supplier, described))
                               .withMessage("The supplier must not be null");
   }
 
@@ -152,7 +154,7 @@ class WithAssertions_assertThatThrownBySupplier_Test implements WithAssertions {
     // GIVEN
     int expectedCount = 0;
     // WHEN
-    var error = expectAssertionError(() -> assertThatThrownBySupplier(WithAssertions_assertThatThrownBySupplier_Test::return_count));
+    var error = expectAssertionError(() -> thenThrownBySupplier(BDDAssertions_thenThrownBySupplier_Test::return_count));
     // THEN
     then(error).hasMessage("%nExpecting code to raise a throwable, but it returned %s instead.", expectedCount);
   }
@@ -161,8 +163,8 @@ class WithAssertions_assertThatThrownBySupplier_Test implements WithAssertions {
     return values.length;
   }
 
-  private AbstractThrowableAssert<?, ? extends Throwable> invokeAssertThatThrownBySupplier(ThrowingSupplier<?> supplier,
-                                                                                           boolean addDescription) {
-    return addDescription ? assertThatThrownBySupplier(supplier, "computing %s", "answer") : assertThatThrownBySupplier(supplier);
+  private static AbstractThrowableAssert<?, ? extends Throwable> invokeThenThrownBySupplier(ThrowingSupplier<?> supplier,
+                                                                                            boolean addDescription) {
+    return addDescription ? thenThrownBySupplier(supplier, "computing %s", "answer") : thenThrownBySupplier(supplier);
   }
 }

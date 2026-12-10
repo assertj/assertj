@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api;
+package org.assertj.tests.core.api;
 
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.InstanceOfAssertFactories.STRING;
@@ -24,6 +24,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.assertj.core.api.AbstractAssert;
+import org.assertj.core.api.AssertFactory;
+import org.assertj.core.api.SoftAssertions;
+import org.assertj.core.api.StringAssert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -1055,9 +1059,8 @@ class SoftAssertions_navigations_on_null_actual_Test {
    */
   @Test
   void extracting_with_factory_returning_different_assert_type_should_not_throw_class_cast() {
-    // GIVEN a custom assert whose myself is NOT assignable to StringAssert
-    CustomAssert custom = new CustomAssert(null);
-    custom.assertionErrorHandler = softly;
+    // GIVEN a soft custom assert whose myself is NOT assignable to StringAssert
+    CustomAssert custom = softly.proxy(CustomAssert.class, Box.class, null);
     // WHEN extracting via Function factory and by-name factory, both producing StringAssert (incompatible with CustomAssert)
     custom.extractingAsString().startsWith("foo");
     custom.extractingValueAsString().startsWith("bar");

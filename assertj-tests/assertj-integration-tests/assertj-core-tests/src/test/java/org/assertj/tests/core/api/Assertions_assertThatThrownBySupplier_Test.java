@@ -13,18 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api;
+package org.assertj.tests.core.api;
 
+import static org.assertj.core.api.Assertions.assertThatThrownBySupplier;
+import static org.assertj.core.api.Assertions.useDefaultRepresentation;
 import static org.assertj.core.api.Assertions.useRepresentation;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.BDDAssertions.thenNullPointerException;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import java.io.IOException;
-import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 
+import org.assertj.core.api.AbstractThrowableAssert;
 import org.assertj.core.api.throwing.ThrowingSupplier;
 import org.assertj.core.presentation.StandardRepresentation;
 import org.junit.jupiter.api.Test;
@@ -33,21 +36,17 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-class BDDSoftAssertions_thenThrownBySupplier_Test {
-
-  private final BDDSoftAssertions softly = new BDDSoftAssertions();
+class Assertions_assertThatThrownBySupplier_Test {
 
   @ParameterizedTest
   @MethodSource("returned_values")
-  void should_collect_failure_with_returned_value(Object value, String valueRepresentation) {
+  void should_fail_with_returned_value(Object value, String valueRepresentation) {
     // GIVEN
     ThrowingSupplier<?> supplier = () -> value;
     // WHEN
-    softly.thenThrownBySupplier(supplier);
+    var error = expectAssertionError(() -> assertThatThrownBySupplier(supplier));
     // THEN
-    then(softly.assertionErrorsCollected()).singleElement()
-                                           .satisfies(error -> then(error).hasMessage("%nExpecting code to raise a throwable, but it returned %s instead.",
-                                                                                      valueRepresentation));
+    then(error).hasMessage("%nExpecting code to raise a throwable, but it returned %s instead.", valueRepresentation);
   }
 
   static Stream<Arguments> returned_values() {
@@ -59,21 +58,6 @@ class BDDSoftAssertions_thenThrownBySupplier_Test {
 
   @ParameterizedTest
   @ValueSource(booleans = { false, true })
-  void should_collect_failure_and_continue_when_supplier_returns(boolean described) {
-    // GIVEN
-    ThrowingSupplier<?> supplier = () -> 42;
-    // WHEN
-    invokeThenThrownBySupplier(supplier, described);
-    softly.then(1).isEqualTo(2);
-    // THEN
-    List<AssertionError> errorsCollected = softly.assertionErrorsCollected();
-    then(errorsCollected).hasSize(2);
-    then(errorsCollected.get(0)).hasMessageContaining("Expecting code to raise a throwable, but it returned 42 instead.");
-    then(errorsCollected.get(1)).hasMessageContainingAll("expected: 2", " but was: 1");
-  }
-
-  @ParameterizedTest
-  @ValueSource(booleans = { false, true })
   void should_capture_the_original_throwable(boolean described) {
     // GIVEN
     var expected = new Throwable("boom");
@@ -81,10 +65,9 @@ class BDDSoftAssertions_thenThrownBySupplier_Test {
       throw expected;
     };
     // WHEN
-    var throwableAssert = invokeThenThrownBySupplier(supplier, described);
+    var throwableAssert = invokeAssertThatThrownBySupplier(supplier, described);
     // THEN
     throwableAssert.isSameAs(expected);
-    then(softly.assertionErrorsCollected()).isEmpty();
   }
 
   @ParameterizedTest
@@ -93,11 +76,10 @@ class BDDSoftAssertions_thenThrownBySupplier_Test {
     // GIVEN
     var calls = new AtomicInteger();
     // WHEN
-    invokeThenThrownBySupplier(calls::incrementAndGet, described);
+    var error = expectAssertionError(() -> invokeAssertThatThrownBySupplier(calls::incrementAndGet, described));
     // THEN
     then(calls).hasValue(1);
-    then(softly.assertionErrorsCollected()).singleElement()
-                                           .satisfies(error -> then(error).hasMessageContaining("returned 1 instead"));
+    then(error).hasMessageContaining("returned 1 instead");
   }
 
   @ParameterizedTest
@@ -110,11 +92,10 @@ class BDDSoftAssertions_thenThrownBySupplier_Test {
       throw new IOException("boom");
     };
     // WHEN
-    var throwableAssert = invokeThenThrownBySupplier(supplier, described);
+    var throwableAssert = invokeAssertThatThrownBySupplier(supplier, described);
     // THEN
     then(calls).hasValue(1);
     throwableAssert.isInstanceOf(IOException.class);
-    then(softly.assertionErrorsCollected()).isEmpty();
   }
 
   @Test
@@ -122,10 +103,9 @@ class BDDSoftAssertions_thenThrownBySupplier_Test {
     // GIVEN
     ThrowingSupplier<?> supplier = () -> 42;
     // WHEN
-    softly.thenThrownBySupplier(supplier, "computing %s", "answer");
+    var error = expectAssertionError(() -> assertThatThrownBySupplier(supplier, "computing %s", "answer"));
     // THEN
-    then(softly.assertionErrorsCollected()).singleElement()
-                                           .satisfies(error -> then(error).hasMessage("[computing answer] %nExpecting code to raise a throwable, but it returned 42 instead.".formatted()));
+    then(error).hasMessage("[computing answer] %nExpecting code to raise a throwable, but it returned 42 instead.".formatted());
   }
 
   @Test
@@ -135,16 +115,15 @@ class BDDSoftAssertions_thenThrownBySupplier_Test {
       throw new IOException("boom");
     };
     // WHEN
-    softly.thenThrownBySupplier(supplier, "computing %s", "answer").hasMessage("different");
+    var error = expectAssertionError(() -> assertThatThrownBySupplier(supplier, "computing %s",
+                                                                      "answer").hasMessage("different"));
     // THEN
-    then(softly.assertionErrorsCollected()).singleElement()
-                                           .satisfies(error -> then(error).hasMessageStartingWith("[computing answer]"));
+    then(error).hasMessageStartingWith("[computing answer]");
   }
 
   @Test
   void should_use_custom_representation_for_returned_value() {
     // GIVEN
-    var previousRepresentation = AbstractAssert.customRepresentation;
     useRepresentation(new StandardRepresentation() {
       @Override
       public String toStringOf(Object value) {
@@ -153,12 +132,11 @@ class BDDSoftAssertions_thenThrownBySupplier_Test {
     });
     try {
       // WHEN
-      softly.thenThrownBySupplier(() -> 42);
+      var error = expectAssertionError(() -> assertThatThrownBySupplier(() -> 42));
       // THEN
-      then(softly.assertionErrorsCollected()).singleElement()
-                                             .satisfies(error -> then(error).hasMessage("%nExpecting code to raise a throwable, but it returned the answer instead.".formatted()));
+      then(error).hasMessage("%nExpecting code to raise a throwable, but it returned the answer instead.".formatted());
     } finally {
-      useRepresentation(previousRepresentation);
+      useDefaultRepresentation();
     }
   }
 
@@ -168,7 +146,7 @@ class BDDSoftAssertions_thenThrownBySupplier_Test {
     // GIVEN
     ThrowingSupplier<?> supplier = null;
     // WHEN/THEN
-    thenNullPointerException().isThrownBy(() -> invokeThenThrownBySupplier(supplier, described))
+    thenNullPointerException().isThrownBy(() -> invokeAssertThatThrownBySupplier(supplier, described))
                               .withMessage("The supplier must not be null");
   }
 
@@ -177,20 +155,19 @@ class BDDSoftAssertions_thenThrownBySupplier_Test {
     // GIVEN
     int expectedCount = 0;
     // WHEN
-    softly.thenThrownBySupplier(BDDSoftAssertions_thenThrownBySupplier_Test::return_count);
+    var error = expectAssertionError(() -> assertThatThrownBySupplier(Assertions_assertThatThrownBySupplier_Test::return_count));
     // THEN
-    then(softly.assertionErrorsCollected()).singleElement()
-                                           .satisfies(error -> then(error).hasMessage("%nExpecting code to raise a throwable, but it returned %s instead.",
-                                                                                      expectedCount));
+    then(error).hasMessage("%nExpecting code to raise a throwable, but it returned %s instead.", expectedCount);
   }
 
   private static int return_count(Object... values) {
     return values.length;
   }
 
-  private AbstractThrowableAssert<?, ? extends Throwable> invokeThenThrownBySupplier(ThrowingSupplier<?> supplier,
-                                                                                     boolean addDescription) {
-    return addDescription ? softly.thenThrownBySupplier(supplier, "computing %s", "answer")
-        : softly.thenThrownBySupplier(supplier);
+  private static AbstractThrowableAssert<?, ? extends Throwable> invokeAssertThatThrownBySupplier(ThrowingSupplier<?> supplier,
+                                                                                                  boolean addDescription) {
+    return addDescription
+        ? assertThatThrownBySupplier(supplier, "computing %s", "answer")
+        : assertThatThrownBySupplier(supplier);
   }
 }

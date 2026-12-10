@@ -13,19 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api;
+package org.assertj.tests.core.api;
 
-import static org.assertj.core.api.Assertions.assertThatThrownBySupplier;
-import static org.assertj.core.api.Assertions.useRepresentation;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.BDDAssertions.thenNullPointerException;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 
+import org.assertj.core.api.AbstractThrowableAssert;
+import org.assertj.core.api.WithAssertions;
 import org.assertj.core.api.throwing.ThrowingSupplier;
 import org.assertj.core.presentation.StandardRepresentation;
 import org.junit.jupiter.api.Test;
@@ -34,7 +34,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-class Assertions_assertThatThrownBySupplier_Test {
+class WithAssertions_assertThatThrownBySupplier_Test implements WithAssertions {
 
   @ParameterizedTest
   @MethodSource("returned_values")
@@ -122,7 +122,6 @@ class Assertions_assertThatThrownBySupplier_Test {
   @Test
   void should_use_custom_representation_for_returned_value() {
     // GIVEN
-    var previousRepresentation = AbstractAssert.customRepresentation;
     useRepresentation(new StandardRepresentation() {
       @Override
       public String toStringOf(Object value) {
@@ -135,7 +134,7 @@ class Assertions_assertThatThrownBySupplier_Test {
       // THEN
       then(error).hasMessage("%nExpecting code to raise a throwable, but it returned the answer instead.".formatted());
     } finally {
-      useRepresentation(previousRepresentation);
+      useDefaultRepresentation();
     }
   }
 
@@ -154,7 +153,7 @@ class Assertions_assertThatThrownBySupplier_Test {
     // GIVEN
     int expectedCount = 0;
     // WHEN
-    var error = expectAssertionError(() -> assertThatThrownBySupplier(Assertions_assertThatThrownBySupplier_Test::return_count));
+    var error = expectAssertionError(() -> assertThatThrownBySupplier(WithAssertions_assertThatThrownBySupplier_Test::return_count));
     // THEN
     then(error).hasMessage("%nExpecting code to raise a throwable, but it returned %s instead.", expectedCount);
   }
@@ -163,10 +162,8 @@ class Assertions_assertThatThrownBySupplier_Test {
     return values.length;
   }
 
-  private static AbstractThrowableAssert<?, ? extends Throwable> invokeAssertThatThrownBySupplier(ThrowingSupplier<?> supplier,
-                                                                                                  boolean addDescription) {
-    return addDescription
-        ? assertThatThrownBySupplier(supplier, "computing %s", "answer")
-        : assertThatThrownBySupplier(supplier);
+  private AbstractThrowableAssert<?, ? extends Throwable> invokeAssertThatThrownBySupplier(ThrowingSupplier<?> supplier,
+                                                                                           boolean addDescription) {
+    return addDescription ? assertThatThrownBySupplier(supplier, "computing %s", "answer") : assertThatThrownBySupplier(supplier);
   }
 }

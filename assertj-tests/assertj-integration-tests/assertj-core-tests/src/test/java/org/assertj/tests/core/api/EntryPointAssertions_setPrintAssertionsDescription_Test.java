@@ -13,13 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api;
+package org.assertj.tests.core.api;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
+import org.assertj.core.api.Assertions;
+import org.assertj.core.api.BDDAssertions;
+import org.assertj.core.api.WithAssertions;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -27,17 +35,40 @@ import org.junit.jupiter.params.provider.MethodSource;
 @DisplayName("EntryPoint assertions setPrintAssertionsDescription method")
 class EntryPointAssertions_setPrintAssertionsDescription_Test extends EntryPointAssertionsBaseTest {
 
-  private static final boolean DEFAULT_EXTRACTING_BARE_NAME_PROPERTY_METHODS = AbstractAssert.printAssertionsDescription;
+  private final PrintStream originalSystemOut = System.out;
+  private final ByteArrayOutputStream systemOutContent = new ByteArrayOutputStream();
+
+  @BeforeEach
+  void captureSystemOut() {
+    System.setOut(new PrintStream(systemOutContent));
+  }
+
+  @AfterEach
+  void restoreSystemOut() {
+    System.setOut(originalSystemOut);
+  }
 
   @ParameterizedTest
   @MethodSource("setPrintAssertionsDescriptionMethodsFunctions")
-  void should_set_printAssertionsDescription_value(Consumer<Boolean> setPrintAssertionsDescriptionMethodsFunction) {
+  void should_print_assertions_description_when_enabled(Consumer<Boolean> setPrintAssertionsDescriptionFunction) {
     // GIVEN
-    boolean printAssertionsDescription = !DEFAULT_EXTRACTING_BARE_NAME_PROPERTY_METHODS;
+    setPrintAssertionsDescriptionFunction.accept(true);
     // WHEN
-    setPrintAssertionsDescriptionMethodsFunction.accept(printAssertionsDescription);
+    assertThat("abc").as("printed description").startsWith("a");
     // THEN
-    then(AbstractAssert.printAssertionsDescription).isEqualTo(printAssertionsDescription);
+    then(systemOutContent).hasToString("printed description%n".formatted());
+  }
+
+  @ParameterizedTest
+  @MethodSource("setPrintAssertionsDescriptionMethodsFunctions")
+  void should_not_print_assertions_description_when_disabled(Consumer<Boolean> setPrintAssertionsDescriptionFunction) {
+    // GIVEN
+    setPrintAssertionsDescriptionFunction.accept(true);
+    setPrintAssertionsDescriptionFunction.accept(false);
+    // WHEN
+    assertThat("abc").as("not printed description").startsWith("a");
+    // THEN
+    then(systemOutContent.toString()).isEmpty();
   }
 
   private static Stream<Consumer<Boolean>> setPrintAssertionsDescriptionMethodsFunctions() {
