@@ -13,26 +13,26 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.list;
+package org.assertj.tests.core.api.list;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
-import static org.assertj.core.api.GroupAssertTestHelper.comparatorsByTypeOf;
-import static org.assertj.core.api.GroupAssertTestHelper.firstNameFunction;
-import static org.assertj.core.api.GroupAssertTestHelper.lastNameFunction;
-import static org.assertj.core.api.GroupAssertTestHelper.throwingFirstNameExtractor;
 import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
-import static org.assertj.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_STRING;
-import static org.assertj.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_TUPLE;
 import static org.assertj.core.util.Lists.newArrayList;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_STRING;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_TUPLE;
+import static org.assertj.tests.core.testkit.GroupAssertTestHelper.comparatorsByTypeOf;
+import static org.assertj.tests.core.testkit.GroupAssertTestHelper.firstNameFunction;
+import static org.assertj.tests.core.testkit.GroupAssertTestHelper.lastNameFunction;
+import static org.assertj.tests.core.testkit.GroupAssertTestHelper.throwingFirstNameExtractor;
 
 import java.util.List;
 
 import org.assertj.core.api.AbstractListAssert;
 import org.assertj.core.groups.Tuple;
-import org.assertj.core.testkit.Employee;
-import org.assertj.core.testkit.Name;
+import org.assertj.tests.core.testkit.Employee;
+import org.assertj.tests.core.testkit.Name;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
