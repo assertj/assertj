@@ -13,36 +13,37 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.localdatetime;
+package org.assertj.tests.core.api.localdatetime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.Test;
 
-class LocalDateTimeAssert_hasHour_Test {
+class LocalDateTimeAssert_hasNano_Test {
+
   @Test
-  void should_pass_if_actual_is_in_given_hour() {
+  void should_pass_if_actual_is_in_given_nanosecond() {
     // GIVEN
-    LocalDateTime actual = LocalDateTime.of(2021, 12, 31, 23, 59, 59);
+    LocalDateTime actual = LocalDateTime.of(2021, 12, 31, 23, 59, 55, 15);
     // WHEN/THEN
-    then(actual).hasHour(23);
+    then(actual).hasNano(15);
   }
 
   @Test
-  void should_fail_if_actual_is_not_in_given_hour() {
+  void should_fail_if_actual_is_not_in_given_second() {
     // GIVEN
-    LocalDateTime actual = LocalDateTime.of(2021, 12, 31, 23, 59, 59);
-    int expectedHour = 22;
+    LocalDateTime actual = LocalDateTime.of(2021, 12, 31, 23, 59, 55, 15);
+    int expectedNanosecond = 58;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasHour(expectedHour));
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasNano(expectedNanosecond));
     // THEN
-    then(assertionError).hasMessage(shouldHaveDateField(actual, "hour", expectedHour).create());
+    then(assertionError).hasMessage(shouldHaveDateField(actual, "nanosecond", expectedNanosecond).create());
   }
 
   @Test
@@ -50,7 +51,7 @@ class LocalDateTimeAssert_hasHour_Test {
     // GIVEN
     LocalDateTime actual = null;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasHour(1));
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasNano(1));
     // THEN
     then(assertionError).hasMessage(actualIsNull());
   }

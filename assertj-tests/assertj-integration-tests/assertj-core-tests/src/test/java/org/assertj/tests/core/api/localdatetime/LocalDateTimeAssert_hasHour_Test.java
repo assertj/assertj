@@ -13,47 +13,45 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.localdatetime;
+package org.assertj.tests.core.api.localdatetime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.Test;
 
-class LocalDateTimeAssert_hasDayOfMonth_Test {
+class LocalDateTimeAssert_hasHour_Test {
+  @Test
+  void should_pass_if_actual_is_in_given_hour() {
+    // GIVEN
+    LocalDateTime actual = LocalDateTime.of(2021, 12, 31, 23, 59, 59);
+    // WHEN/THEN
+    then(actual).hasHour(23);
+  }
+
+  @Test
+  void should_fail_if_actual_is_not_in_given_hour() {
+    // GIVEN
+    LocalDateTime actual = LocalDateTime.of(2021, 12, 31, 23, 59, 59);
+    int expectedHour = 22;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasHour(expectedHour));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveDateField(actual, "hour", expectedHour).create());
+  }
 
   @Test
   void should_fail_if_actual_is_null() {
     // GIVEN
     LocalDateTime actual = null;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasDayOfMonth(1));
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasHour(1));
     // THEN
     then(assertionError).hasMessage(actualIsNull());
   }
-
-  @Test
-  void should_pass_if_actual_is_on_given_day() {
-    // GIVEN
-    LocalDateTime actual = LocalDateTime.of(2022, 1, 1, 0, 0, 0);
-    // WHEN/THEN
-    then(actual).hasDayOfMonth(1);
-  }
-
-  @Test
-  void should_fail_if_actual_is_not_on_given_day() {
-    // GIVEN
-    LocalDateTime actual = LocalDateTime.of(2022, 1, 1, 0, 0, 0);
-    int expectedDay = 2;
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasDayOfMonth(expectedDay));
-    // THEN
-    then(assertionError).hasMessage(shouldHaveDateField(actual, "day of month", expectedDay).create());
-  }
-
 }

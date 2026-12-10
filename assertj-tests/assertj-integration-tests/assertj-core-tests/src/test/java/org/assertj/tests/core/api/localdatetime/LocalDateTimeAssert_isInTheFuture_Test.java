@@ -13,46 +13,49 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.localdatetime;
+package org.assertj.tests.core.api.localdatetime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
 
-class LocalDateTimeAssert_hasSecond_Test {
+class LocalDateTimeAssert_isInTheFuture_Test extends LocalDateTimeAssertBaseTest {
 
   @Test
-  void should_pass_if_actual_is_in_given_second() {
-    // GIVEN
-    LocalDateTime actual = LocalDateTime.of(2021, 12, 31, 23, 59, 55);
-    // WHEN/THEN
-    then(actual).hasSecond(55);
+  void should_pass_if_actual_is_in_the_future() {
+    assertThat(AFTER).isInTheFuture();
   }
 
   @Test
-  void should_fail_if_actual_is_not_in_given_second() {
-    // GIVEN
-    LocalDateTime actual = LocalDateTime.of(2021, 12, 31, 23, 59, 55);
-    int expectedSecond = 58;
+  void should_fail_if_actual_is_now() {
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasSecond(expectedSecond));
+    var assertionError = expectAssertionError(() -> assertThat(REFERENCE).isInTheFuture());
     // THEN
-    then(assertionError).hasMessage(shouldHaveDateField(actual, "second", expectedSecond).create());
+    then(assertionError).hasMessage(shouldBeInTheFuture(REFERENCE).create());
+  }
+
+  @Test
+  void should_fail_if_actual_is_in_the_past() {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(BEFORE).isInTheFuture());
+    // THEN
+    then(assertionError).hasMessage(shouldBeInTheFuture(BEFORE).create());
   }
 
   @Test
   void should_fail_if_actual_is_null() {
     // GIVEN
-    LocalDateTime actual = null;
+    LocalDate actual = null;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasSecond(1));
+    var assertionError = expectAssertionError(() -> assertThat(actual).isInTheFuture());
     // THEN
     then(assertionError).hasMessage(actualIsNull());
   }
+
 }

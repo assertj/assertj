@@ -13,47 +13,46 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.localdatetime;
+package org.assertj.tests.core.api.localdatetime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.Test;
 
-class LocalDateTimeAssert_hasYear_Test {
+class LocalDateTimeAssert_hasMonthValue_Test {
 
   @Test
   void should_fail_if_actual_is_null() {
     // GIVEN
     LocalDateTime actual = null;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasYear(2022));
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasMonthValue(1));
     // THEN
     then(assertionError).hasMessage(actualIsNull());
   }
 
   @Test
-  void should_pass_if_actual_is_in_given_year() {
+  void should_fail_if_actual_has_not_same_month_value() {
     // GIVEN
-    LocalDateTime actual = LocalDateTime.of(2022, 1, 1, 0, 0, 0);
-    // WHEN/THEN
-    then(actual).hasYear(2022);
+    LocalDateTime actual = LocalDateTime.of(2030, 8, 5, 0, 59, 59);
+    int monthValue = 10;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasMonthValue(monthValue));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveDateField(actual, "month", monthValue).create());
   }
 
   @Test
-  void should_fail_if_actual_is_not_in_given_year() {
+  void should_pass_if_actual_has_same_month_value() {
     // GIVEN
-    LocalDateTime actual = LocalDateTime.of(2022, 1, 1, 0, 0, 0);
-    int expectedYear = 2021;
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasYear(expectedYear));
-    // THEN
-    then(assertionError).hasMessage(shouldHaveDateField(actual, "year", expectedYear).create());
+    LocalDateTime actual = LocalDateTime.of(2000, 3, 21, 15, 30, 0);
+    // WHEN/THEN
+    then(actual).hasMonthValue(3);
   }
-
 }
