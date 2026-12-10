@@ -22,10 +22,10 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.ThrowableAssert;
-import org.assertj.tests.core.testkit.NavigationMethodBaseTest;
+import org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest;
 import org.junit.jupiter.api.Test;
 
-class ThrowableAssert_cause_Test implements NavigationMethodBaseTest<ThrowableAssert<Throwable>> {
+class ThrowableAssert_cause_Test implements NavigationMethodWithComparatorBaseTest<ThrowableAssert<Throwable>> {
 
   private final Throwable cause = new NullPointerException();
 

@@ -13,26 +13,24 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.map;
+package org.assertj.tests.core.api.map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import org.assertj.core.api.AbstractAssert;
-import org.assertj.core.api.AbstractListAssert;
+import org.assertj.core.api.AbstractObjectAssert;
 import org.assertj.core.api.MapAssert;
-import org.assertj.core.api.NavigationMethodBaseTest;
-import org.assertj.core.api.ObjectAssert;
+import org.assertj.tests.core.testkit.NavigationMethodBaseTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class MapAssert_extractingByKeys_Test implements NavigationMethodBaseTest<MapAssert<Object, Object>> {
+class MapAssert_extractingByKey_with_Key_Test implements NavigationMethodBaseTest<MapAssert<Object, Object>> {
 
   private static final Object NAME = "name";
   private Map<Object, Object> map;
@@ -49,41 +47,41 @@ class MapAssert_extractingByKeys_Test implements NavigationMethodBaseTest<MapAss
     // GIVEN
     Map<Object, Object> map = null;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(map).extractingByKeys(NAME, "age"));
+    var assertionError = expectAssertionError(() -> assertThat(map).extractingByKey(NAME));
     // THEN
-    then(assertionError).hasMessageContainingAll("[extractingByKeys: name, age]", actualIsNull());
+    then(assertionError).hasMessageContainingAll("[extractingByKey: name]", actualIsNull());
   }
 
   @Test
-  void should_allow_list_assertions_on_values_extracted_from_given_map_keys() {
+  void should_allow_object_assertions_on_value_extracted_from_given_map_key() {
     // WHEN
-    AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>> result = assertThat(map).extractingByKeys(NAME, "age");
+    AbstractObjectAssert<?, Object> result = assertThat(map).extractingByKey(NAME);
     // THEN
-    result.containsExactly("kawhi", 25);
+    result.isEqualTo("kawhi");
   }
 
   @Test
-  void should_extract_null_element_from_unknown_key() {
+  void should_extract_null_object_from_unknown_key() {
     // WHEN
-    AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>> result = assertThat(map).extractingByKeys(NAME, "unknown");
+    AbstractObjectAssert<?, Object> result = assertThat(map).extractingByKey("unknown");
     // THEN
-    result.containsExactly("kawhi", null);
-  }
-
-  @Test
-  void should_extract_empty_list_if_no_keys_are_provided() {
-    // WHEN
-    AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>> result = assertThat(map).extractingByKeys();
-    // THEN
-    result.isEmpty();
+    result.isNull();
   }
 
   @Test
   void should_use_key_name_as_description() {
     // WHEN
-    var error = expectAssertionError(() -> assertThat(map).extractingByKeys(NAME, "age").isEmpty());
+    var error = expectAssertionError(() -> assertThat(map).extractingByKey(NAME).isNull());
     // THEN
-    then(error).hasMessageContaining("[extractingByKeys: name, age]");
+    then(error).hasMessageContaining("[extractingByKey: name]");
+  }
+
+  @Test
+  void should_keep_existing_description_if_set_when_extracting_value_object() {
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(map).as("check name").extractingByKey(NAME).isNull());
+    // THEN
+    then(error).hasMessageContaining("[check name]");
   }
 
   @Override
@@ -93,7 +91,7 @@ class MapAssert_extractingByKeys_Test implements NavigationMethodBaseTest<MapAss
 
   @Override
   public AbstractAssert<?, ?> invoke_navigation_method(MapAssert<Object, Object> assertion) {
-    return assertion.extractingByKeys(NAME, "age");
+    return assertion.extractingByKey(NAME);
   }
 
 }

@@ -24,11 +24,11 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.AbstractStringAssert;
 import org.assertj.core.api.ByteArrayAssert;
-import org.assertj.tests.core.testkit.NavigationMethodBaseTest;
+import org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest;
 import org.junit.jupiter.api.Test;
 
 /// @author Stefano Cordio
-class ByteArrayAssert_asBase64Encoded_Test implements NavigationMethodBaseTest<ByteArrayAssert> {
+class ByteArrayAssert_asBase64Encoded_Test implements NavigationMethodWithComparatorBaseTest<ByteArrayAssert> {
 
   @Test
   void should_fail_if_actual_is_null() {

@@ -17,12 +17,8 @@ package org.assertj.tests.core.testkit;
 
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
-import static org.assertj.tests.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS;
-
-import java.util.UUID;
 
 import org.assertj.core.api.AbstractAssert;
-import org.assertj.core.api.AbstractAssertWithComparator;
 import org.assertj.core.util.introspection.PropertyOrFieldSupport;
 import org.junit.jupiter.api.Test;
 
@@ -31,29 +27,18 @@ import org.junit.jupiter.api.Test;
  *
  * @author Stefano Cordio
  */
-public interface NavigationMethodBaseTest<ASSERT extends AbstractAssertWithComparator<ASSERT, ?>> {
+public interface NavigationMethodBaseTest<ASSERT extends AbstractAssert<ASSERT, ?>> {
 
   ASSERT getAssertion();
 
   AbstractAssert<?, ?> invoke_navigation_method(ASSERT assertion);
 
   @Test
-  default void should_honor_registered_comparator() {
-    // GIVEN
-    ASSERT underTest = getAssertion().usingComparator(ALWAYS_EQUALS);
-    // WHEN
-    AbstractAssert<?, ?> result = invoke_navigation_method(underTest);
-    // THEN
-    result.isEqualTo(UUID.randomUUID()); // random value to avoid false positives
-  }
-
-  @Test
   default void should_keep_existing_assertion_state() {
     // GIVEN
     ASSERT underTest = getAssertion().as("description")
                                      .withFailMessage("error message")
-                                     .withRepresentation(UNICODE_REPRESENTATION)
-                                     .usingComparator(ALWAYS_EQUALS);
+                                     .withRepresentation(UNICODE_REPRESENTATION);
     // WHEN
     AbstractAssert<?, ?> result = invoke_navigation_method(underTest);
     // THEN

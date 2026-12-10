@@ -37,7 +37,7 @@ import org.assertj.core.api.ObjectAssert;
 import org.assertj.core.util.introspection.IntrospectionError;
 import org.assertj.tests.core.testkit.Employee;
 import org.assertj.tests.core.testkit.Name;
-import org.assertj.tests.core.testkit.NavigationMethodBaseTest;
+import org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -45,7 +45,7 @@ import org.junit.jupiter.api.Test;
  * @author Stefano Cordio
  */
 class ObjectAssert_extracting_with_String_and_InstanceOfAssertFactory_Test
-    implements NavigationMethodBaseTest<ObjectAssert<Employee>> {
+    implements NavigationMethodWithComparatorBaseTest<ObjectAssert<Employee>> {
 
   private Employee luke;
 

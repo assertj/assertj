@@ -20,7 +20,7 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
 import static org.assertj.tests.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS;
-import static org.assertj.tests.core.testkit.NavigationMethodBaseTest.extractComparisonStrategy;
+import static org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest.extractComparisonStrategy;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.io.IOException;
@@ -28,11 +28,11 @@ import java.io.IOException;
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.SoftAssertions;
 import org.assertj.core.api.ThrowableAssert;
-import org.assertj.tests.core.testkit.NavigationMethodBaseTest;
+import org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class ThrowableAssert_suppressedExceptions_Test implements NavigationMethodBaseTest<ThrowableAssert<Throwable>> {
+class ThrowableAssert_suppressedExceptions_Test implements NavigationMethodWithComparatorBaseTest<ThrowableAssert<Throwable>> {
 
   private final Throwable actual = new Throwable("initial error");
 

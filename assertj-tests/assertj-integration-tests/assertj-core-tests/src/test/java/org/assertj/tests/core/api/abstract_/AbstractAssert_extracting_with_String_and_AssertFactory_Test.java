@@ -31,14 +31,14 @@ import org.assertj.core.util.introspection.IntrospectionError;
 import org.assertj.tests.core.api.abstract_.AbstractAssert_extracting_with_String_and_AssertFactory_Test.TestAssert;
 import org.assertj.tests.core.testkit.Employee;
 import org.assertj.tests.core.testkit.Name;
-import org.assertj.tests.core.testkit.NavigationMethodBaseTest;
+import org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
  * @author Stefano Cordio
  */
-class AbstractAssert_extracting_with_String_and_AssertFactory_Test implements NavigationMethodBaseTest<TestAssert> {
+class AbstractAssert_extracting_with_String_and_AssertFactory_Test implements NavigationMethodWithComparatorBaseTest<TestAssert> {
 
   private TestAssert underTest;
 
