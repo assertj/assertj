@@ -13,39 +13,37 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.localdate;
+package org.assertj.tests.core.api.localdate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
 
-class LocalDateAssert_isInThePast_Test extends LocalDateAssertBaseTest {
+class LocalDateAssert_hasYear_Test {
 
   @Test
-  void should_pass_if_actual_is_in_the_past() {
-    assertThat(BEFORE).isInThePast();
+  void should_pass_if_actual_is_in_given_year() {
+    // GIVEN
+    LocalDate actual = LocalDate.of(2022, 1, 1);
+    // WHEN/THEN
+    then(actual).hasYear(2022);
   }
 
   @Test
-  void should_fail_if_actual_is_today() {
+  void should_fail_if_actual_is_not_in_given_year() {
+    // GIVEN
+    LocalDate actual = LocalDate.of(2022, 1, 1);
+    int expectedYear = 2021;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(REFERENCE).isInThePast());
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasYear(expectedYear));
     // THEN
-    then(assertionError).hasMessage(shouldBeInThePast(REFERENCE).create());
-  }
-
-  @Test
-  void should_fail_if_actual_is_in_the_future() {
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(AFTER).isInThePast());
-    // THEN
-    then(assertionError).hasMessage(shouldBeInThePast(AFTER).create());
+    then(assertionError).hasMessage(shouldHaveDateField(actual, "year", expectedYear).create());
   }
 
   @Test
@@ -53,7 +51,7 @@ class LocalDateAssert_isInThePast_Test extends LocalDateAssertBaseTest {
     // GIVEN
     LocalDate actual = null;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).isInThePast());
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasYear(LocalDate.now().getYear()));
     // THEN
     then(assertionError).hasMessage(actualIsNull());
   }

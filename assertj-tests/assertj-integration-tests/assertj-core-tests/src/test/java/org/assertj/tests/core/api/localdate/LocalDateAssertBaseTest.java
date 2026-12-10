@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.localdate;
+package org.assertj.tests.core.api.localdate;
 
 import java.time.LocalDate;
 

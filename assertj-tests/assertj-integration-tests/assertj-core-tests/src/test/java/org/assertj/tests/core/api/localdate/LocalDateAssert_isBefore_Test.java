@@ -13,17 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.localdate;
+package org.assertj.tests.core.api.localdate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
-import static org.assertj.core.error.ShouldBeBeforeOrEqualTo.shouldBeBeforeOrEqualTo;
-import static org.assertj.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.core.error.ShouldBeBefore.shouldBeBefore;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
 
 import java.time.LocalDate;
 
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -31,42 +32,49 @@ import org.junit.jupiter.api.Test;
  * @author Joel Costigliola
  * @author Marcin Zajączkowski
  */
-class LocalDateAssert_isBeforeOrEqualTo_Test extends LocalDateAssertBaseTest {
+@DisplayName("LocalDateAssert isBefore")
+class LocalDateAssert_isBefore_Test extends LocalDateAssertBaseTest {
 
   @Test
   void should_pass_if_actual_is_before_date_parameter() {
-    assertThat(BEFORE).isBeforeOrEqualTo(REFERENCE);
+    assertThat(BEFORE).isBefore(REFERENCE);
   }
 
   @Test
   void should_pass_if_actual_is_before_date_as_string_parameter() {
-    assertThat(BEFORE).isBeforeOrEqualTo(REFERENCE.toString());
-  }
-
-  @Test
-  void should_pass_if_actual_is_equal_to_date_parameter() {
-    assertThat(REFERENCE).isBeforeOrEqualTo(REFERENCE);
-  }
-
-  @Test
-  void should_pass_if_actual_is_equal_to_date_as_string_parameter() {
-    assertThat(REFERENCE).isBeforeOrEqualTo(REFERENCE.toString());
+    assertThat(BEFORE).isBefore(REFERENCE.toString());
   }
 
   @Test
   void should_fail_if_actual_is_after_date_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(AFTER).isBeforeOrEqualTo(REFERENCE);
+    ThrowingCallable code = () -> assertThat(AFTER).isBefore(REFERENCE);
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBeforeOrEqualTo(AFTER, REFERENCE).create());
+    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBefore(AFTER, REFERENCE).create());
   }
 
   @Test
   void should_fail_if_actual_is_after_date_as_string_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(AFTER).isBeforeOrEqualTo(REFERENCE.toString());
+    ThrowingCallable code = () -> assertThat(AFTER).isBefore(REFERENCE.toString());
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBeforeOrEqualTo(AFTER, REFERENCE).create());
+    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBefore(AFTER, REFERENCE).create());
+  }
+
+  @Test
+  void should_fail_if_actual_is_equal_to_date_parameter() {
+    // WHEN
+    ThrowingCallable code = () -> assertThat(REFERENCE).isBefore(REFERENCE);
+    // THEN
+    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBefore(REFERENCE, REFERENCE).create());
+  }
+
+  @Test
+  void should_fail_if_actual_is_equal_to_date_as_string_parameter() {
+    // WHEN
+    ThrowingCallable code = () -> assertThat(REFERENCE).isBefore(REFERENCE.toString());
+    // THEN
+    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBefore(REFERENCE, REFERENCE).create());
   }
 
   @Test
@@ -74,7 +82,7 @@ class LocalDateAssert_isBeforeOrEqualTo_Test extends LocalDateAssertBaseTest {
     // GIVEN
     LocalDate localDate = null;
     // WHEN
-    ThrowingCallable code = () -> assertThat(localDate).isBeforeOrEqualTo(LocalDate.now());
+    ThrowingCallable code = () -> assertThat(localDate).isBefore(LocalDate.now());
     // THEN
     assertThatAssertionErrorIsThrownBy(code).withMessage(actualIsNull());
   }
@@ -84,7 +92,7 @@ class LocalDateAssert_isBeforeOrEqualTo_Test extends LocalDateAssertBaseTest {
     // GIVEN
     LocalDate otherLocalDate = null;
     // WHEN
-    ThrowingCallable code = () -> assertThat(LocalDate.now()).isBeforeOrEqualTo(otherLocalDate);
+    ThrowingCallable code = () -> assertThat(LocalDate.now()).isBefore(otherLocalDate);
     // THEN
     assertThatIllegalArgumentException().isThrownBy(code)
                                         .withMessage("The LocalDate to compare actual with should not be null");
@@ -95,7 +103,7 @@ class LocalDateAssert_isBeforeOrEqualTo_Test extends LocalDateAssertBaseTest {
     // GIVEN
     String otherLocalDateAsString = null;
     // WHEN
-    ThrowingCallable code = () -> assertThat(LocalDate.now()).isBeforeOrEqualTo(otherLocalDateAsString);
+    ThrowingCallable code = () -> assertThat(LocalDate.now()).isBefore(otherLocalDateAsString);
     // THEN
     assertThatIllegalArgumentException().isThrownBy(code)
                                         .withMessage("The String representing the LocalDate to compare actual with should not be null");

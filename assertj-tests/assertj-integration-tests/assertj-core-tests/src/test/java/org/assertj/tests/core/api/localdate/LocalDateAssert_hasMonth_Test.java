@@ -13,37 +13,38 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.localdate;
+package org.assertj.tests.core.api.localdate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.core.error.ShouldHaveDateField.shouldHaveMonth;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.LocalDate;
+import java.time.Month;
 
 import org.junit.jupiter.api.Test;
 
-class LocalDateAsset_hasDayOfMonth_Test {
+class LocalDateAssert_hasMonth_Test {
 
   @Test
-  void should_pass_if_actual_is_on_given_day() {
+  void should_pass_if_actual_is_in_given_month() {
     // GIVEN
-    LocalDate actual = LocalDate.of(2022, 1, 1);
+    LocalDate actual = LocalDate.of(2021, 2, 22);
     // WHEN/THEN
-    then(actual).hasDayOfMonth(1);
+    then(actual).hasMonth(Month.FEBRUARY);
   }
 
   @Test
-  void should_fail_if_actual_is_not_on_given_day() {
+  void should_fail_if_actual_is_not_in_given_month() {
     // GIVEN
     LocalDate actual = LocalDate.of(2022, 1, 1);
-    int expectedDay = 2;
+    Month wrongMonth = Month.DECEMBER;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasDayOfMonth(expectedDay));
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasMonth(wrongMonth));
     // THEN
-    then(assertionError).hasMessage(shouldHaveDateField(actual, "day", expectedDay).create());
+    then(assertionError).hasMessage(shouldHaveMonth(actual, wrongMonth).create());
   }
 
   @Test
@@ -51,7 +52,7 @@ class LocalDateAsset_hasDayOfMonth_Test {
     // GIVEN
     LocalDate actual = null;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasDayOfMonth(LocalDate.now().getDayOfMonth()));
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasMonth(LocalDate.now().getMonth()));
     // THEN
     then(assertionError).hasMessage(actualIsNull());
   }

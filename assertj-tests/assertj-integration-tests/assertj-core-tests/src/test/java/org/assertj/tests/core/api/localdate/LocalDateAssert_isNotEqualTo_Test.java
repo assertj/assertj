@@ -13,13 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.localdate;
+package org.assertj.tests.core.api.localdate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
-import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.testkit.ErrorMessagesForTest.shouldBeEqualMessage;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
+import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
 
 import java.time.LocalDate;
 
@@ -27,24 +26,21 @@ import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
 
 /**
- * Only test String based assertion (tests with {@link java.time.LocalDate} are already defined in assertj-core)
- *
- * @author Joel Costigliola
- * @author Marcin Zajączkowski
+ * Only test String based assertion (tests with {@link LocalDate} are already defined in assertj-core)
  */
-class LocalDateAssert_isEqualTo_Test extends LocalDateAssertBaseTest {
+class LocalDateAssert_isNotEqualTo_Test extends LocalDateAssertBaseTest {
 
   @Test
-  void should_pass_if_actual_is_equal_to_date_as_string_parameter() {
-    assertThat(REFERENCE).isEqualTo(REFERENCE.toString());
+  void should_pass_if_actual_is_not_equal_to_date_as_string_parameter() {
+    assertThat(REFERENCE).isNotEqualTo(AFTER.toString());
   }
 
   @Test
-  void should_fail_if_actual_is_not_equal_to_date_as_string_parameter() {
+  void should_fail_if_actual_is_equal_to_date_as_string_parameter() {
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(AFTER).isEqualTo(REFERENCE.toString()));
+    ThrowingCallable code = () -> assertThat(REFERENCE).isNotEqualTo(REFERENCE.toString());
     // THEN
-    then(assertionError).hasMessage(shouldBeEqualMessage(AFTER + " (java.time.LocalDate)", REFERENCE + " (java.time.LocalDate)"));
+    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldNotBeEqual(REFERENCE, REFERENCE).create());
   }
 
   @Test
@@ -52,7 +48,7 @@ class LocalDateAssert_isEqualTo_Test extends LocalDateAssertBaseTest {
     // GIVEN
     String otherLocalDateAsString = null;
     // WHEN
-    ThrowingCallable code = () -> assertThat(LocalDate.now()).isEqualTo(otherLocalDateAsString);
+    ThrowingCallable code = () -> assertThat(LocalDate.now()).isNotEqualTo(otherLocalDateAsString);
     // THEN
     assertThatIllegalArgumentException().isThrownBy(code)
                                         .withMessage("The String representing the LocalDate to compare actual with should not be null");
