@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.localtime;
+package org.assertj.tests.core.api.localtime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
-import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
-import static org.assertj.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.testkit.ErrorMessagesForTest.shouldBeEqualMessage;
+import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
 
 import java.time.LocalTime;
 
@@ -26,26 +26,20 @@ import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/**
- * Only test String based assertion (tests with {@link LocalTime} are already defined in assertj-core)
- * 
- * @author Joel Costigliola
- * @author Marcin Zajączkowski
- */
-@DisplayName("LocalTimeAssert isNotEqualTo")
-class LocalTimeAssert_isNotEqualTo_Test extends LocalTimeAssertBaseTest {
+@DisplayName("LocalTimeAssert isEqualTo")
+class LocalTimeAssert_isEqualTo_Test extends LocalTimeAssertBaseTest {
 
   @Test
-  void should_pass_if_actual_is_not_equal_to_localTime_as_string_parameter() {
-    assertThat(REFERENCE).isNotEqualTo(AFTER.toString());
+  void should_pass_if_actual_is_equal_to_localTime_as_string_parameter() {
+    assertThat(REFERENCE).isEqualTo(REFERENCE.toString());
   }
 
   @Test
-  void should_fail_if_actual_is_equal_to_localTime_as_string_parameter() {
+  void should_fail_if_actual_is_not_equal_to_date_as_string_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(REFERENCE).isNotEqualTo(REFERENCE.toString());
+    ThrowingCallable code = () -> assertThat(AFTER).isEqualTo(REFERENCE.toString());
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldNotBeEqual(REFERENCE, REFERENCE).create());
+    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeEqualMessage(AFTER.toString(), REFERENCE.toString()));
   }
 
   @Test
@@ -53,7 +47,7 @@ class LocalTimeAssert_isNotEqualTo_Test extends LocalTimeAssertBaseTest {
     // GIVEN
     String otherLocalTimeAsString = null;
     // WHEN
-    ThrowingCallable code = () -> assertThat(LocalTime.now()).isNotEqualTo(otherLocalTimeAsString);
+    ThrowingCallable code = () -> assertThat(LocalTime.now()).isEqualTo(otherLocalTimeAsString);
     // THEN
     assertThatIllegalArgumentException().isThrownBy(code)
                                         .withMessage("The String representing the LocalTime to compare actual with should not be null");

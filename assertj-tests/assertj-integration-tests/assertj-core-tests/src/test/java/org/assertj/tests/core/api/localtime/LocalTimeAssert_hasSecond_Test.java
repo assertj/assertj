@@ -13,36 +13,36 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.localtime;
+package org.assertj.tests.core.api.localtime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.LocalTime;
 
 import org.junit.jupiter.api.Test;
 
-class LocalTimeAssert_hasHour_Test {
+class LocalTimeAssert_hasSecond_Test {
   @Test
-  void should_pass_if_actual_is_in_given_hour() {
+  void should_pass_if_actual_is_in_given_second() {
     // GIVEN
     LocalTime actual = LocalTime.of(23, 59, 59);
     // WHEN/THEN
-    then(actual).hasHour(23);
+    then(actual).hasSecond(59);
   }
 
   @Test
-  void should_fail_if_actual_is_not_in_given_hour() {
+  void should_fail_if_actual_is_not_in_given_second() {
     // GIVEN
     LocalTime actual = LocalTime.of(23, 59, 59);
-    int expectedHour = 22;
+    int expectedSecond = 58;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasHour(expectedHour));
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasSecond(expectedSecond));
     // THEN
-    then(assertionError).hasMessage(shouldHaveDateField(actual, "hour", expectedHour).create());
+    then(assertionError).hasMessage(shouldHaveDateField(actual, "second", expectedSecond).create());
   }
 
   @Test

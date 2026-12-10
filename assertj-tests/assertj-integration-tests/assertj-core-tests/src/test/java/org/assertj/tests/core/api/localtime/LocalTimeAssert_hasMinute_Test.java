@@ -13,36 +13,37 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.localtime;
+package org.assertj.tests.core.api.localtime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.LocalTime;
 
 import org.junit.jupiter.api.Test;
 
-class LocalTimeAssert_hasNano_Test {
+class LocalTimeAssert_hasMinute_Test {
+
   @Test
-  void should_pass_if_actual_is_in_given_nano() {
+  void should_pass_if_actual_is_in_given_minute() {
     // GIVEN
-    LocalTime actual = LocalTime.of(23, 59, 59, 59);
+    LocalTime actual = LocalTime.of(23, 59, 0);
     // WHEN/THEN
-    then(actual).hasNano(59);
+    then(actual).hasMinute(59);
   }
 
   @Test
-  void should_fail_if_actual_is_not_in_given_nano() {
+  void should_fail_if_actual_is_not_in_given_minute() {
     // GIVEN
-    LocalTime actual = LocalTime.of(23, 59, 59, 59);
-    int expectedNano = 58;
+    LocalTime actual = LocalTime.of(23, 59, 0);
+    int expectedMinute = 58;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasNano(expectedNano));
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasMinute(expectedMinute));
     // THEN
-    then(assertionError).hasMessage(shouldHaveDateField(actual, "nano", expectedNano).create());
+    then(assertionError).hasMessage(shouldHaveDateField(actual, "minute", expectedMinute).create());
   }
 
   @Test
@@ -50,7 +51,7 @@ class LocalTimeAssert_hasNano_Test {
     // GIVEN
     LocalTime actual = null;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasNano(LocalTime.now().getNano()));
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasMinute(1));
     // THEN
     then(assertionError).hasMessage(actualIsNull());
   }

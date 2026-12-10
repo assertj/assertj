@@ -13,13 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.localtime;
+package org.assertj.tests.core.api.localtime;
 
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
-import static org.assertj.core.error.ShouldNotBeIn.shouldNotBeIn;
-import static org.assertj.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.core.error.ShouldBeIn.shouldBeIn;
+import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
 
 import java.time.LocalTime;
 
@@ -33,20 +33,20 @@ import org.junit.jupiter.api.Test;
  * @author Joel Costigliola
  * @author Marcin Zajączkowski
  */
-@DisplayName("LocalTimeAssert isNotIn")
-class LocalTimeAssert_isNotIn_Test extends LocalTimeAssertBaseTest {
+@DisplayName("LocalTimeAssert isIn")
+class LocalTimeAssert_isIn_Test extends LocalTimeAssertBaseTest {
 
   @Test
-  void should_pass_if_actual_is_not_in_localTimes_as_string_array_parameter() {
-    assertThat(REFERENCE).isNotIn(AFTER.toString(), BEFORE.toString());
+  void should_pass_if_actual_is_in_localTimes_as_string_array_parameter() {
+    assertThat(REFERENCE).isIn(REFERENCE.toString(), AFTER.toString());
   }
 
   @Test
-  void should_fail_if_actual_is_in_localTimes_as_string_array_parameter() {
+  void should_fail_if_actual_is_not_in_localTimes_as_string_array_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(REFERENCE).isNotIn(REFERENCE.toString(), AFTER.toString());
+    ThrowingCallable code = () -> assertThat(REFERENCE).isIn(AFTER.toString(), BEFORE.toString());
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldNotBeIn(REFERENCE, asList(REFERENCE, AFTER)).create());
+    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeIn(REFERENCE, asList(AFTER, BEFORE)).create());
   }
 
   @Test
@@ -54,7 +54,7 @@ class LocalTimeAssert_isNotIn_Test extends LocalTimeAssertBaseTest {
     // GIVEN
     String[] otherLocalTimesAsString = null;
     // WHEN
-    ThrowingCallable code = () -> assertThat(LocalTime.now()).isNotIn(otherLocalTimesAsString);
+    ThrowingCallable code = () -> assertThat(LocalTime.now()).isIn(otherLocalTimesAsString);
     // THEN
     assertThatIllegalArgumentException().isThrownBy(code)
                                         .withMessage("The given LocalTime array should not be null");
@@ -65,7 +65,7 @@ class LocalTimeAssert_isNotIn_Test extends LocalTimeAssertBaseTest {
     // GIVEN
     String[] otherLocalTimesAsString = new String[0];
     // WHEN
-    ThrowingCallable code = () -> assertThat(LocalTime.now()).isNotIn(otherLocalTimesAsString);
+    ThrowingCallable code = () -> assertThat(LocalTime.now()).isIn(otherLocalTimesAsString);
     // THEN
     assertThatIllegalArgumentException().isThrownBy(code)
                                         .withMessage("The given LocalTime array should not be empty");
