@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.api.offsettime;
+package org.assertj.tests.core.api.offsettime;
 
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -28,47 +28,40 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Only test String based assertion (tests with {@link java.time.OffsetTime} are already defined in assertj-core)
- *
+ * 
  * @author Joel Costigliola
  * @author Marcin Zajączkowski
  */
-class OffsetTimeAssert_isNotIn_Test extends OffsetTimeAssertBaseTest {
+class OffsetTimeAssert_isNotEqualTo_Test extends OffsetTimeAssertBaseTest {
 
   @Test
-  void test_isNotIn_assertion() {
+  void test_isNotEqualTo_assertion() {
     // WHEN
-    assertThat(REFERENCE).isNotIn(REFERENCE.plusHours(1).toString(), REFERENCE.plusHours(2).toString());
+    assertThat(REFERENCE).isNotEqualTo(REFERENCE.plusHours(1).toString());
     // THEN
-    verify_that_isNotIn_assertion_fails_and_throws_AssertionError(REFERENCE);
+    verify_that_isNotEqualTo_assertion_fails_and_throws_AssertionError(REFERENCE);
   }
 
   @Test
-  void test_isNotIn_assertion_error_message() {
+  void test_isNotEqualTo_assertion_error_message() {
     assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(OffsetTime.of(3, 0, 5, 0,
-                                                                                              ZoneOffset.UTC)).isNotIn("03:00:05Z",
-                                                                                                                       "03:03:03Z"))
+                                                                                              ZoneOffset.UTC)).isNotEqualTo("03:00:05Z"))
                                                    .withMessage(format("%n" +
                                                                        "Expecting actual:%n" +
                                                                        "  03:00:05Z%n" +
-                                                                       "not to be in:%n" +
-                                                                       "  [03:00:05Z, 03:03:03Z]%n"));
+                                                                       "not to be equal to:%n" +
+                                                                       "  03:00:05Z%n"));
   }
 
   @Test
-  void should_fail_if_offsetTimes_as_string_array_parameter_is_null() {
-    assertThatIllegalArgumentException().isThrownBy(() -> assertThat(OffsetTime.now()).isNotIn((String[]) null))
-                                        .withMessage("The given OffsetTime array should not be null");
+  void should_fail_if_offsetTime_as_string_parameter_is_null() {
+    assertThatIllegalArgumentException().isThrownBy(() -> assertThat(OffsetTime.now()).isNotEqualTo((String) null))
+                                        .withMessage("The String representing the OffsetTime to compare actual with should not be null");
   }
 
-  @Test
-  void should_fail_if_offsetTimes_as_string_array_parameter_is_empty() {
-    assertThatIllegalArgumentException().isThrownBy(() -> assertThat(OffsetTime.now()).isNotIn(new String[0]))
-                                        .withMessage("The given OffsetTime array should not be empty");
-  }
-
-  private static void verify_that_isNotIn_assertion_fails_and_throws_AssertionError(OffsetTime reference) {
+  private static void verify_that_isNotEqualTo_assertion_fails_and_throws_AssertionError(OffsetTime reference) {
     try {
-      assertThat(reference).isNotIn(reference.toString(), reference.plusHours(1).toString());
+      assertThat(reference).isNotEqualTo(reference.toString());
     } catch (AssertionError e) {
       // AssertionError was expected
       return;
