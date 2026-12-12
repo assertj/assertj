@@ -70,10 +70,8 @@ import static org.assertj.core.internal.ArrayElementsAssertions.assertHasExactly
 import static org.assertj.core.internal.ArrayElementsAssertions.assertHasOnlyElementsOfType;
 import static org.assertj.core.internal.ArrayElementsAssertions.assertHasOnlyElementsOfTypes;
 import static org.assertj.core.internal.ArrayElementsAssertions.assertIsArray;
-import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsEmpty;
-import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsNull;
-import static org.assertj.core.internal.CommonErrors.iterableOfValuesToLookForIsEmpty;
-import static org.assertj.core.internal.CommonErrors.iterableOfValuesToLookForIsNull;
+import static org.assertj.core.internal.CommonValidations.arrayOfValuesToLookForIsEmpty;
+import static org.assertj.core.internal.CommonValidations.arrayOfValuesToLookForIsNull;
 import static org.assertj.core.internal.CommonValidations.checkConditionIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkIterableIsNotNull;
@@ -87,6 +85,8 @@ import static org.assertj.core.internal.CommonValidations.checkSizes;
 import static org.assertj.core.internal.CommonValidations.checkSubsequenceIsNotNull;
 import static org.assertj.core.internal.CommonValidations.failIfEmptySinceActualIsNotEmpty;
 import static org.assertj.core.internal.CommonValidations.hasSameSizeAsCheck;
+import static org.assertj.core.internal.CommonValidations.iterableOfValuesToLookForIsEmpty;
+import static org.assertj.core.internal.CommonValidations.iterableOfValuesToLookForIsNull;
 import static org.assertj.core.internal.ErrorMessages.emptySequence;
 import static org.assertj.core.internal.ErrorMessages.emptySubsequence;
 import static org.assertj.core.internal.ErrorMessages.nullSequence;
@@ -139,7 +139,7 @@ import org.assertj.core.description.Description;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.groups.FieldsOrPropertiesExtractor;
 import org.assertj.core.groups.Tuple;
-import org.assertj.core.internal.CommonErrors;
+import org.assertj.core.internal.CommonValidations;
 import org.assertj.core.internal.ConfigurableRecursiveFieldByFieldComparator;
 import org.assertj.core.internal.ExtendedByTypesComparator;
 import org.assertj.core.internal.IndexedDiff;
@@ -1865,7 +1865,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
             extractedValues.add(value);
           }
         } else {
-          CommonErrors.wrongElementTypeForFlatExtracting(group);
+          CommonValidations.wrongElementTypeForFlatExtracting(group);
         }
       }
       return newListAssertInstanceForMethodsChangingElementType(extractedValues);

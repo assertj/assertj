@@ -66,7 +66,7 @@ import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.groups.FieldsOrPropertiesExtractor;
 import org.assertj.core.groups.Tuple;
 import org.assertj.core.internal.ArrayElementsAssertions;
-import org.assertj.core.internal.CommonErrors;
+import org.assertj.core.internal.CommonValidations;
 import org.assertj.core.internal.ConfigurableRecursiveFieldByFieldComparator;
 import org.assertj.core.internal.ExtendedByTypesComparator;
 import org.assertj.core.internal.IterableElementsAssertions;
@@ -2381,7 +2381,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
             extractedValues.add(value);
           }
         } else {
-          CommonErrors.wrongElementTypeForFlatExtracting(group);
+          CommonValidations.wrongElementTypeForFlatExtracting(group);
         }
       }
       return newListAssertInstance(extractedValues).withAssertionState(myself);

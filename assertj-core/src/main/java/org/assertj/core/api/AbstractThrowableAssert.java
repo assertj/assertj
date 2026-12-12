@@ -39,8 +39,8 @@ import static org.assertj.core.error.ShouldNotContainCharSequence.shouldNotConta
 import static org.assertj.core.error.ShouldNotHaveThrown.shouldNotHaveThrown;
 import static org.assertj.core.error.ShouldNotHaveThrownExcept.shouldNotHaveThrownExcept;
 import static org.assertj.core.error.ShouldStartWith.shouldStartWith;
-import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsEmpty;
-import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsNull;
+import static org.assertj.core.internal.CommonValidations.arrayOfValuesToLookForIsEmpty;
+import static org.assertj.core.internal.CommonValidations.arrayOfValuesToLookForIsNull;
 import static org.assertj.core.internal.CommonValidations.checkTypeIsNotNull;
 import static org.assertj.core.util.Throwables.getRootCause;
 import static org.assertj.core.util.Throwables.getStackTrace;

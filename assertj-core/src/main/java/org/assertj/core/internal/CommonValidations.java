@@ -26,9 +26,6 @@ import static org.assertj.core.error.ShouldHaveSizeGreaterThanOrEqualTo.shouldHa
 import static org.assertj.core.error.ShouldHaveSizeLessThan.shouldHaveSizeLessThan;
 import static org.assertj.core.error.ShouldHaveSizeLessThanOrEqualTo.shouldHaveSizeLessThanOrEqualTo;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsNull;
-import static org.assertj.core.internal.CommonErrors.iterableOfValuesToLookForIsEmpty;
-import static org.assertj.core.internal.CommonErrors.iterableOfValuesToLookForIsNull;
 import static org.assertj.core.internal.ErrorMessages.nullSequence;
 import static org.assertj.core.internal.ErrorMessages.nullSubsequence;
 import static org.assertj.core.util.Arrays.isArrayEmpty;
@@ -328,5 +325,60 @@ public final class CommonValidations {
   /// @throws NullPointerException if the given predicate is `null`
   public static void checkPredicateIsNotNull(Predicate<?> predicate) {
     requireNonNull(predicate, "The predicate to evaluate should not be null");
+  }
+
+  /**
+   * Creates an exception for a null array of values.
+   *
+   * @return the exception
+   */
+  public static NullPointerException arrayOfValuesToLookForIsNull() {
+    return new NullPointerException(ErrorMessages.arrayOfValuesToLookForIsNull());
+  }
+
+  /**
+   * Creates an exception for a null iterable.
+   *
+   * @return the exception
+   */
+  public static NullPointerException iterableToLookForIsNull() {
+    return new NullPointerException(ErrorMessages.iterableToLookForIsNull());
+  }
+
+  /**
+   * Creates an exception for a null iterable of values.
+   *
+   * @return the exception
+   */
+  public static NullPointerException iterableOfValuesToLookForIsNull() {
+    return new NullPointerException(ErrorMessages.iterableValuesToLookForIsNull());
+  }
+
+  /**
+   * Creates an exception for an empty array of values.
+   *
+   * @return the exception
+   */
+  public static IllegalArgumentException arrayOfValuesToLookForIsEmpty() {
+    return new IllegalArgumentException(ErrorMessages.arrayOfValuesToLookForIsEmpty());
+  }
+
+  /**
+   * Creates an exception for an empty iterable of values.
+   *
+   * @return the exception
+   */
+  public static IllegalArgumentException iterableOfValuesToLookForIsEmpty() {
+    return new IllegalArgumentException(ErrorMessages.iterableValuesToLookForIsEmpty());
+  }
+
+  /**
+   * Throws an exception for a value that cannot be flat-extracted.
+   *
+   * @param group the invalid extracted value
+   */
+  public static void wrongElementTypeForFlatExtracting(Object group) {
+    throw new IllegalArgumentException("Flat extracting expects extracted values to be Iterables or arrays but was a "
+                                       + group.getClass().getSimpleName());
   }
 }

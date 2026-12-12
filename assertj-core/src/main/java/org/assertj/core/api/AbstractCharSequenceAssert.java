@@ -86,8 +86,8 @@ import static org.assertj.core.error.ShouldNotStartWithWhitespaces.shouldNotStar
 import static org.assertj.core.error.ShouldStartWith.shouldStartWith;
 import static org.assertj.core.error.ShouldStartWithIgnoringCase.shouldStartWithIgnoringCase;
 import static org.assertj.core.internal.ArrayElementsAssertions.assertIsArray;
-import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsEmpty;
-import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsNull;
+import static org.assertj.core.internal.CommonValidations.arrayOfValuesToLookForIsEmpty;
+import static org.assertj.core.internal.CommonValidations.arrayOfValuesToLookForIsNull;
 import static org.assertj.core.internal.CommonValidations.checkLineCounts;
 import static org.assertj.core.internal.CommonValidations.checkSizeBetween;
 import static org.assertj.core.internal.CommonValidations.checkSizes;
