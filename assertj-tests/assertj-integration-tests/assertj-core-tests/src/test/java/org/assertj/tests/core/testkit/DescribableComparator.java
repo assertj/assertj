@@ -13,25 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.internal;
+package org.assertj.tests.core.testkit;
 
 import java.util.Comparator;
 
-/**
- * Comparator providing a human-readable description.
- *
- * @param <T> the compared type
- */
+/// Comparator providing a human-readable description.
+///
+/// @param <T> the compared type
 public abstract class DescribableComparator<T> implements Comparator<T> {
 
-  /** Creates a new describable comparator. */
-  public DescribableComparator() {}
-
-  /**
-   * Returns this comparator's description.
-   *
-   * @return the comparator description
-   */
   public abstract String description();
 
   @Override

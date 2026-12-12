@@ -24,8 +24,6 @@ import java.util.Iterator;
 import java.util.Set;
 import java.util.TreeSet;
 
-import org.assertj.core.internal.DescribableComparator;
-
 /**
  * Implements {@link ComparisonStrategy} contract with a comparison strategy based on a {@link Comparator}.
  *
@@ -65,16 +63,6 @@ public class ComparatorBasedComparisonStrategy extends AbstractComparisonStrateg
                                            String comparatorDescription) {
     this.comparator = comparator;
     this.comparatorDescription = comparatorDescription;
-  }
-
-  /**
-   * Creates a new <code>{@link ComparatorBasedComparisonStrategy}</code> specifying the comparison strategy with given
-   * {@link DescribableComparator}.
-   *
-   * @param comparator the comparator to use in the comparison strategy.
-   */
-  public ComparatorBasedComparisonStrategy(DescribableComparator<?> comparator) {
-    this(comparator, comparator.description());
   }
 
   /**

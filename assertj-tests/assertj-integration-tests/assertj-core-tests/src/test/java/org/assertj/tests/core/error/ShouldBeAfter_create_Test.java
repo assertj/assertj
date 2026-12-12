@@ -54,7 +54,8 @@ class ShouldBeAfter_create_Test {
   @Test
   void should_create_error_message_with_comparison_strategy() {
     // GIVEN
-    ComparatorBasedComparisonStrategy comparisonStrategy = new ComparatorBasedComparisonStrategy(NeverEqualComparator.NEVER_EQUALS);
+    ComparatorBasedComparisonStrategy comparisonStrategy = new ComparatorBasedComparisonStrategy(NeverEqualComparator.NEVER_EQUALS,
+                                                                                                 NeverEqualComparator.NEVER_EQUALS.description());
     ErrorMessageFactory factory = shouldBeAfter(Dates.parseDate("2011-01-01"), Dates.parseDate("2012-01-01"), comparisonStrategy);
     // WHEN
     String message = factory.create(new TextDescription("Test"), STANDARD_REPRESENTATION);
