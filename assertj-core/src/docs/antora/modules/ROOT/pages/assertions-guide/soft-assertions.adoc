@@ -1,10 +1,48 @@
 = Soft assertions
 
-With soft assertions AssertJ collects all assertion errors instead of stopping at the first one.
+When a test performs several assertions, the first failing one aborts the test and hides the outcome of the subsequent ones.
+
+AssertJ offers two ways to avoid fixing failures one at a time:
+
+* {assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/AbstractAssert.html#satisfies(java.util.function.Consumer\...)[`satisfies`] groups the assertions on a single object and reports all failures at once.
+* Soft assertions collect all assertion errors instead of stopping at the first one.
 
 TIP: This is especially useful for long tests like end to end tests as we can fix all reported errors at once and avoid multiple failing runs.
 
-Since soft assertions don't fail at the first error, you need to tell AssertJ when to report the captured assertion errors, there are different ways of doing so:
+[[satisfies]]
+== Grouping assertions on a single object with `satisfies`
+
+Pass the requirements to check as separate consumers: `satisfies` evaluates each of them and reports every failure, without a soft assertions instance:
+
+[source,java]
+----
+include::example$java/example/core/SoftAssertionsExample.java[tags=satisfies-grouping]
+----
+
+As `sam`'s age and name are both wrong, the assertion fails with all the failures reported:
+
+[source, text]
+----
+2 assertion errors for: TolkienCharacter [name=Sam, age=39, race=HOBBIT]
+
+-- error 1 --
+expected: 38
+ but was: 39
+first 3 stack trace elements:
+    ...
+
+-- error 2 --
+expected: "Samwise Gamgee"
+ but was: "Sam"
+first 3 stack trace elements:
+    ...
+----
+
+(stack trace lines omitted for brevity)
+
+Within a single consumer the first failing assertion aborts the consumer, so put each requirement in its own consumer to get all failures reported.
+
+For assertions on several objects, use soft assertions: they collect all assertion errors instead of stopping at the first one. As soft assertions don't fail at the first error, you need to tell AssertJ when to report the captured assertion errors, there are different ways of doing so:
 
 * Calling `assertAll()` (basic approach)
 * Using the provided xref:assertions-guide/soft-assertions.adoc#junit5-soft-assertions[JUnit 5 extension] which injects a `SoftAssertions` or a `BDDSoftAssertions` parameter and calls `assertAll()` after each tests
