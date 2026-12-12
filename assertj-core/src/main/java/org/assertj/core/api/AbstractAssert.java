@@ -143,7 +143,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   // Set by navigation methods (e.g. extracting) when they find actual == null after a failed
   // soft null-guard, so that downstream assertions on the navigated (null) value do not
   // pile up errors they cannot possibly succeed. Propagated by withAssertionState.
-  boolean skipAssertions;
+  private boolean skipAssertions;
 
   // Depth counter for nested soft assertion call detection (replaces stack trace scanning)
   private static final ThreadLocal<Integer> SOFT_CALL_DEPTH = ThreadLocal.withInitial(() -> 0);
@@ -1496,8 +1496,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    * so there is no risk of a runtime cast mismatch.
    */
   private <A extends AbstractAssert<?, ?>> A markAsDeadChain(A deadChain) {
-    deadChain.withAssertionState(myself);
-    deadChain.skipAssertions = true;
+    AbstractAssert<?, ?> navigatedAssert = deadChain;
+    navigatedAssert.withAssertionState(myself);
+    navigatedAssert.skipAssertions = true;
     return deadChain;
   }
 
