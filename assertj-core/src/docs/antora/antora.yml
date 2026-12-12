@@ -16,5 +16,5 @@ ext:
         - dir: assertj-core/target/reports/apidocs
           clean: true
           into: modules/ROOT/attachments/api
-        - dir: assertj-core/src/test/java/example
+        - dir: assertj-tests/assertj-integration-tests/assertj-core-tests/src/test/java/example
           into: modules/ROOT/examples/java/example
