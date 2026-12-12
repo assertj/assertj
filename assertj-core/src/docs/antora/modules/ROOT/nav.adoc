@@ -15,6 +15,7 @@
 ** xref:assertions-guide/assumptions.adoc[]
 * xref:extension.adoc[]
 * xref:migration.adoc[]
+* xref:upgrading-to-4.adoc[]
 * xref:samples.adoc[]
 * {assertj-core-github}/releases[Release Notes]
 * xref:dependency-metadata.adoc[]

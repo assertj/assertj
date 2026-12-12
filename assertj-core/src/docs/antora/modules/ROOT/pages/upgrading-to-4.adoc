@@ -1,0 +1,38 @@
+= Upgrading to AssertJ 4
+
+This page lists the breaking changes to be aware of when upgrading from AssertJ 3.x to AssertJ 4.
+
+IMPORTANT: These upgrade notes are a work in progress and do not cover all the breaking changes in AssertJ 4 yet.
+
+[[breaking-changes]]
+== Breaking changes
+
+[[comparator-based-comparison-strategy]]
+=== `ComparatorBasedComparisonStrategy` no longer accepts a `DescribableComparator`
+
+`ComparatorBasedComparisonStrategy` has moved from `org.assertj.core.internal` to `org.assertj.core.api.comparisonstrategy`, and its `ComparatorBasedComparisonStrategy(DescribableComparator)` constructor has been removed.
+`DescribableComparator` was an internal class and is no longer part of `assertj-core`.
+
+Use the constructor taking the comparator and its description instead.
+If your comparator extended `DescribableComparator`, implement `Comparator` directly and pass its description explicitly.
+
+Before:
+
+[source,java]
+----
+import org.assertj.core.internal.ComparatorBasedComparisonStrategy;
+
+new ComparatorBasedComparisonStrategy(myDescribableComparator);
+----
+
+After:
+
+[source,java]
+----
+import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+
+new ComparatorBasedComparisonStrategy(myComparator, "my comparator description");
+----
+
+NOTE: The single-argument `ComparatorBasedComparisonStrategy(Comparator)` constructor also compiles, but it sets no description: assertion error messages then show the comparator's `toString()` instead, unquoted.
+Pass the description explicitly to keep the error messages unchanged.
