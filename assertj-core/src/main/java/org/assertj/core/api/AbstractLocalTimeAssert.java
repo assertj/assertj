@@ -654,17 +654,6 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     return LocalTime.parse(localTimeAsString);
   }
 
-  /**
-   * Returns true if both localtime are in the same year, month, day of month, hour and minute, false otherwise.
-   *
-   * @param actual the actual localtime. expected not be null
-   * @param other the other localtime. expected not be null
-   * @return true if both localtime are in the same year, month, day of month, hour and minute, false otherwise.
-   */
-  private static boolean areEqualIgnoringSeconds(LocalTime actual, LocalTime other) {
-    return haveSameHourField(actual, other) && actual.getMinute() == other.getMinute();
-  }
-
   private static boolean haveSameHourField(LocalTime actual, LocalTime other) {
     return actual.getHour() == other.getHour();
   }

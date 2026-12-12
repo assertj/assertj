@@ -814,61 +814,6 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
   }
 
   /**
-   * Returns true if both datetime are in the same year, month, day of month, hour and minute, false otherwise.
-   *
-   * @param actual the actual datetime. expected not be null
-   * @param other the other datetime. expected not be null
-   * @return true if both datetime are in the same year, month, day of month, hour and minute, false otherwise.
-   */
-  private static boolean areEqualIgnoringSeconds(ZonedDateTime actual, ZonedDateTime other) {
-    return areEqualIgnoringMinutes(actual, other) && actual.getMinute() == other.getMinute();
-  }
-
-  /**
-   * Returns true if both datetime are in the same year, month, day of month and hour, false otherwise.
-   *
-   * @param actual the actual datetime. expected not be null
-   * @param other the other datetime. expected not be null
-   * @return true if both datetime are in the same year, month, day of month and hour, false otherwise.
-   */
-  private static boolean areEqualIgnoringMinutes(ZonedDateTime actual, ZonedDateTime other) {
-    return haveSameYearMonthAndDayOfMonth(actual, other) && actual.getHour() == other.getHour();
-  }
-
-  /**
-   * Returns true if both datetime are in the same year, month and day of month, false otherwise.
-   *
-   * @param actual the actual datetime. expected not be null
-   * @param other the other datetime. expected not be null
-   * @return true if both datetime are in the same year, month and day of month, false otherwise
-   */
-  private static boolean haveSameYearMonthAndDayOfMonth(ZonedDateTime actual, ZonedDateTime other) {
-    return haveSameYearAndMonth(actual, other) && actual.getDayOfMonth() == other.getDayOfMonth();
-  }
-
-  /**
-   * Returns true if both datetime are in the same year and month, false otherwise.
-   *
-   * @param actual the actual datetime. expected not be null
-   * @param other the other datetime. expected not be null
-   * @return true if both datetime are in the same year and month, false otherwise
-   */
-  private static boolean haveSameYearAndMonth(ZonedDateTime actual, ZonedDateTime other) {
-    return haveSameYear(actual, other) && actual.getMonth() == other.getMonth();
-  }
-
-  /**
-   * Returns true if both datetime are in the same year, false otherwise.
-   *
-   * @param actual the actual datetime. expected not be null
-   * @param other the other datetime. expected not be null
-   * @return true if both datetime are in the same year, false otherwise
-   */
-  private static boolean haveSameYear(ZonedDateTime actual, ZonedDateTime other) {
-    return actual.getYear() == other.getYear();
-  }
-
-  /**
    * Creates a new {@link ZonedDateTime} assertion.
    *
    * @param actual the actual date-time to verify
