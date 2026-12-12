@@ -180,6 +180,16 @@
             <skipXmlReport>true</skipXmlReport>
           </configuration>
         </plugin>
+        <plugin>
+          <groupId>org.pitest</groupId>
+          <artifactId>pitest-maven</artifactId>
+          <configuration>
+            <excludedTestClasses>
+              <!-- documentation examples: some fail on purpose, others change the global configuration -->
+              <param>example.*</param>
+            </excludedTestClasses>
+          </configuration>
+        </plugin>
       </plugins>
     </pluginManagement>
     <plugins>
