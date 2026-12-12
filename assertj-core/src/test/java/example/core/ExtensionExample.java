@@ -17,6 +17,7 @@ package example.core;
 
 // @formatter:off
 
+import static example.core.DetailExceptionAssert.assertThatDetailException;
 import static example.core.TolkienCharacterAssert.assertThat;
 import static example.data.Race.HOBBIT;
 import static org.assertj.core.api.Assertions.allOf;
@@ -34,6 +35,7 @@ import java.util.Set;
 import org.assertj.core.api.Condition;
 import org.junit.jupiter.api.Test;
 
+import example.data.DetailExceptionThrower;
 import example.data.TolkienCharacter;
 
 // not run by the build (class name does not match *Test), one example fails on purpose
@@ -124,6 +126,18 @@ class ExtensionExample {
     // code is more elegant when TolkienCharacterAssert.assertThat is imported statically :
     assertThat(frodo).hasName("Frodo");
     // end::custom_assertion_usage[]
+  }
+
+  @Test
+  void custom_exception_assertion_usage() {
+    // tag::custom_exception_assertion_usage[]
+    DetailExceptionThrower underTest = new DetailExceptionThrower();
+
+    assertThatDetailException()
+        .isThrownBy(underTest::throwException)
+        .hasMessage("message")
+        .withDetail("a detailed exception explanation");
+    // end::custom_exception_assertion_usage[]
   }
 }
 // @formatter:on
