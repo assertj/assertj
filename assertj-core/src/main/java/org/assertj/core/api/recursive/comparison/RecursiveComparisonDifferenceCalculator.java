@@ -56,16 +56,13 @@ import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-/**
- * Based on {@link org.assertj.core.internal.DeepDifference}
- * but takes a {@link RecursiveComparisonConfiguration},
- * {@link org.assertj.core.internal.DeepDifference}
- * being itself based on the deep equals implementation of
- * <a href="https://github.com/jdereg/java-util">https://github.com/jdereg/java-util</a>
- *
- * @author John DeRegnaucourt (john@cedarsoftware.com)
- * @author Pascal Schumacher
- */
+/// Computes the differences between two objects compared field by field recursively, as configured by a
+/// [RecursiveComparisonConfiguration].
+///
+/// Originally based on the deep equals implementation of [java-util](https://github.com/jdereg/java-util).
+///
+/// @author John DeRegnaucourt (john@cedarsoftware.com)
+/// @author Pascal Schumacher
 public class RecursiveComparisonDifferenceCalculator {
 
   /**
