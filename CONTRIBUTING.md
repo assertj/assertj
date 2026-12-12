@@ -7,6 +7,7 @@ We appreciate your effort, and to make sure that your pull request is easy to re
 * Use JDK 25 or newer to build the project.
 * Use **[AssertJ code Eclipse formatting preferences](eclipse/assertj-eclipse-formatter.xml)** (for IntelliJ IDEA users, you can import it with the [Adapter for Eclipse Code Formatter](https://plugins.jetbrains.com/plugin/6546-adapter-for-eclipse-code-formatter) plugin)
 * Write a complete Javadoc for each assertion method with a code example (succeeding and failing assertion(s)).
+* Write the `assertj-core` tests in the `assertj-tests/assertj-integration-tests/assertj-core-tests` module, under the `org.assertj.tests.core` package; `assertj-core` itself has no tests.
 * As we use JUnit 6, favor `package-private` visibility for test classes and methods.
 * Write one JUnit test class for each assertion method with the following naming convention: `<AssertClass>_<assertion>_Test`.
 * Write test assertions with AssertJ! Let's eat our own dog food.
@@ -14,7 +15,7 @@ We appreciate your effort, and to make sure that your pull request is easy to re
 * Successful assertion unit test method names should start with: `should_pass_xxx` (if you find a better test name, use your best judgment and go for it!)
 * Failing assertion unit test method names should start with: `should_fail_xxx`. (if you find a better test name, use your best judgment and go for it!)
 * Put `GIVEN` `WHEN` `THEN` steps in each test; prefer `BDDAssertions.then` over `Assertions.assertThat` for assertions in the `THEN` step. Steps can be combined or omitted if a separate step does not provide much benefit to test readability; just ensure that the WHEN step (either single or combined) contains the test target.
-* Use `AssertionUtil.expectAssertionError` for tests expecting an `AssertionError` - see `OptionalAssert_containsInstanceOf_Test` below for an example.
+* Use `AssertionsUtil.expectAssertionError` for tests expecting an `AssertionError` - see `OptionalAssert_containsInstanceOf_Test` below for an example.
 * Use static import when it makes the code more readable.
 * If possible, add a (fun) code example in [assertj-examples](https://github.com/assertj/assertj-examples) and use it in the Javadoc.
 * Execute `./mvnw spotless:apply` before submitting your PR, otherwise the build will fail if the code is not formatted correctly
@@ -24,7 +25,7 @@ A good unit test to use as a reference is `OptionalAssert_containsInstanceOf_Tes
 
 ```java
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 // other imports not shown for brevity
 
 class OptionalAssert_containsInstanceOf_Test {
@@ -67,7 +68,7 @@ Here are some of the `ThrowableAssert` assertions: `hasMessage`, `hasNoCause`, `
 * `ThrowableAssert_hasNoCause_Test`
 * `ThrowableAssert_hasMessageContaining_Test`
 
-Let's look at the `Throwables_assertHasNoCause_Test` test method names (underscore based only):
+Let's look at the `ThrowableAssert_hasNoCause_Test` test method names (underscore based only):
 * `should_pass_if_actual_has_no_cause`
 * `should_fail_if_actual_is_null`
 * `should_fail_if_actual_has_a_cause`

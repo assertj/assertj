@@ -12,6 +12,7 @@ This file defines the technical stack, development conventions, and documentatio
 ## Code and Testing Conventions
 
 ### Visibility and Structure
+* Write the `assertj-core` tests in the `assertj-tests/assertj-integration-tests/assertj-core-tests` module, under the `org.assertj.tests.core` package (e.g., `org.assertj.tests.core.api.optional`); `assertj-core` itself has no tests.
 * Prefer `package-private` (no modifier) visibility for test classes and methods.
   * `@Nested` test classes, test helper methods, and test constants should also be package-private (or `private` where appropriate).
 * Write exactly one JUnit test class for each assertion method under test in the public API (e.g., `OptionalAssert_containsInstanceOf_Test` tests `OptionalAssert#containsInstanceOf`).
@@ -30,7 +31,7 @@ This file defines the technical stack, development conventions, and documentatio
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.OptionalShouldBePresent.shouldBePresent;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.Optional;
 
