@@ -7,7 +7,9 @@ We appreciate your effort, and to make sure that your pull request is easy to re
 * Use JDK 25 or newer to build the project.
 * Use **[AssertJ code Eclipse formatting preferences](eclipse/assertj-eclipse-formatter.xml)** (for IntelliJ IDEA users, you can import it with the [Adapter for Eclipse Code Formatter](https://plugins.jetbrains.com/plugin/6546-adapter-for-eclipse-code-formatter) plugin)
 * Write a complete Javadoc for each assertion method with a code example (succeeding and failing assertion(s)).
+* Write new Javadoc in Markdown using `///` comments, and convert existing Javadoc to Markdown when updating it.
 * As we use JUnit 5, favor `package-private` visibility for test classes and methods.
+* When choosing where to place test classes, prefer dedicated test modules such as `assertj-core-tests` and `assertj-guava-tests` over production modules' `src/test` directories. Documentation examples are covered separately in the [Documentation](#documentation) section.
 * Write one JUnit test class for each assertion method with the following naming convention: `<AssertClass>_<assertion>_Test`.
 * Write test assertions with AssertJ! Let's eat our own dog food.
 * The unit test method naming convention is underscore-based (like Python) rather than camel-case; we find it more readable for long test names!
@@ -72,54 +74,39 @@ Let's look at the `Throwables_assertHasNoCause_Test` test method names (undersco
 * `should_fail_if_actual_is_null`
 * `should_fail_if_actual_has_a_cause`
 
-A good Javadoc example taken from [`AbstractCharSequenceAssert.containsSequence`](assertj-core/src/main/java/org/assertj/core/api/AbstractCharSequenceAssert.java) including:
+A good Javadoc example from [`AbstractCharSequenceAssert.containsSequence`](assertj-core/src/main/java/org/assertj/core/api/AbstractCharSequenceAssert.java) includes:
 * assertion description
 * a code example showing how to use the assertion (succeeding and failing assertion)
 * parameters description (if any)
 * exceptions description
-* since tag (e.g. `@since 3.9.0`)
 
-```java
-/**
- * Verifies that the actual {@code CharSequence} contains all the given strings <b>in the given order</b>.
- * <p>
- * Example:
- *
- * <pre><code class='java'> String book = "{ 'title':'A Game of Thrones', 'author':'George Martin'}";
- *
- * // this assertion succeeds ...
- * assertThat(book).containsSequence("{", "title", "A Game of Thrones", "}");
- *
- * // ... but this one fails as "author" must come after "A Game of Thrones"
- * assertThat(book).containsSequence("{", "author", "A Game of Thrones", "}"); </code></pre>
- *
- * @param values the Strings to look for, in order.
- * @return {@code this} assertion object.
- * @throws NullPointerException if the given values is {@code null}.
- * @throws IllegalArgumentException if the given values is empty.
- * @throws AssertionError if the actual {@code CharSequence} is {@code null}.
- * @throws AssertionError if the actual {@code CharSequence} does not contain all the given strings <b>in the given order</b>.
- * @since 2.1.0 / 3.1.0
- */
-```
-
-Note that to get a good HTML rendering for the code examples, the code should start at the same line and one space after `<pre><code class='java'>`.
-
-Good:
-```text
- * <pre><code class='java'> String book = "{ 'title':'A Game of Thrones', 'author':'George Martin'}";
-```
-
-BAD! (missing space)
-```text
- * <pre><code class='java'>String book = "{ 'title':'A Game of Thrones', 'author':'George Martin'}";
-```
-
-BAD! (not in the same line)
-```text
- * <pre><code class='java'>
- * String book = "{ 'title':'A Game of Thrones', 'author':'George Martin'}";
-```
+````java
+/// Verifies that the actual [CharSequence] contains the given sequence of values **in the given order without any other values between them**.
+///
+/// **Breaking change since 2.9.0**: in previous versions this assertion behaved like
+/// [containsSubsequence][#containsSubsequence(CharSequence...)] and allowed other values between the sequence values.
+///
+/// Example:
+/// ```java
+/// String book = "{ 'title':'A Game of Thrones', 'author':'George Martin'}";
+///
+/// // this assertion succeeds
+/// assertThat(book).containsSequence("'title'", ":", "'A Game of Thrones'");
+///
+/// // this assertion fails because there are values between the expected sequence (e.g. "'title':'")
+/// assertThat(book).containsSequence("{", "A Game of Thrones", "George Martin", "}");
+///
+/// // this one fails as ":" must come after "'title'"
+/// assertThat(book).containsSequence(":", "'title'", "'A Game of Thrones'");
+/// ```
+///
+/// @param values the sequence of charSequence to look for, in order.
+/// @return `this` assertion object.
+/// @throws NullPointerException if the given sequence of charSequence is `null`.
+/// @throws IllegalArgumentException if the given sequence of charSequence is empty.
+/// @throws AssertionError if the actual [CharSequence] is `null`.
+/// @throws AssertionError if the actual [CharSequence] does not contain the given sequence of values in the given order without any other values between them.
+````
 
 You can generate the Javadoc and read it in your browser to see what it actually looks like.
 

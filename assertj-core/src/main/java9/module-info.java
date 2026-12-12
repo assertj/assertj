@@ -20,6 +20,7 @@ module org.assertj.core {
   exports org.assertj.core.api;
   exports org.assertj.core.api.exception;
   exports org.assertj.core.api.filter;
+  exports org.assertj.core.api.function;
   exports org.assertj.core.api.iterable;
   exports org.assertj.core.api.junit.jupiter;
   exports org.assertj.core.api.recursive.comparison;

@@ -1354,88 +1354,96 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return internalExtracting(mapper);
   }
 
-  /**
-   * Extract the values from Iterable's elements under test by applying an extracting function (which might throw an
-   * exception) on them. The returned iterable becomes the instance under test.
-   * <p>
-   * Any checked exception raised in the extractor is rethrown wrapped in a {@link RuntimeException}.
-   * <p>
-   * It allows to test values from the elements more safely than by using {@link #extracting(String)}, as it
-   * doesn't utilize introspection.
-   * <p>
-   * Let's have a look at an example:
-   * <pre><code class='java'> // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
-   * // they can be public field or properties, both can be extracted.
-   * List&lt;TolkienCharacter&gt; fellowshipOfTheRing = new ArrayList&lt;TolkienCharacter&gt;();
-   *
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Sam&quot;, 38, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gandalf&quot;, 2020, MAIA));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Legolas&quot;, 1000, ELF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Pippin&quot;, 28, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gimli&quot;, 139, DWARF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Aragorn&quot;, 87, MAN);
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Boromir&quot;, 37, MAN));
-   *
-   * assertThat(fellowshipOfTheRing).extracting(input -&gt; {
-   *   if (input.getAge() &lt; 20) {
-   *     throw new Exception("age &lt; 20");
-   *   }
-   *   return input.getName();
-   * }).contains("Frodo");</code></pre>
-   *
-   * Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
-   * test, for example if it's a {@link HashSet}, you won't be able to make any assumptions on the extracted values
-   * order.
-   *
-   * @param <EXCEPTION> the exception type of {@link ThrowingExtractor}
-   * @param <V> the type of elements extracted.
-   * @param extractor the object transforming input object to desired one
-   * @return a new assertion object whose object under test is the list of values extracted
-   * @since 3.7.0
-   */
+  /// Extract the values from Iterable's elements under test by applying an extracting function (which might throw an
+  /// exception) on them. The returned iterable becomes the instance under test.
+  ///
+  /// Any checked exception raised in the extractor is rethrown wrapped in a [RuntimeException].
+  ///
+  /// It allows to test values from the elements more safely than by using [#extracting(String)], as it
+  /// doesn't utilize introspection.
+  ///
+  /// Let's have a look at an example:
+  /// ```java
+  /// // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
+  /// // they can be public field or properties, both can be extracted.
+  /// List<TolkienCharacter> fellowshipOfTheRing = new ArrayList<TolkienCharacter>();
+  ///
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Frodo", 33, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Sam", 38, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gandalf", 2020, MAIA));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Legolas", 1000, ELF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Pippin", 28, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gimli", 139, DWARF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Aragorn", 87, MAN));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Boromir", 37, MAN));
+  ///
+  /// assertThat(fellowshipOfTheRing).extracting(input -> {
+  ///   if (input.getAge() < 20) {
+  ///     throw new Exception("age < 20");
+  ///   }
+  ///   return input.getName();
+  /// }).contains("Frodo");
+  /// ```
+  ///
+  /// Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
+  /// test, for example if it's a [HashSet], you won't be able to make any assumptions on the extracted values
+  /// order.
+  ///
+  /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
+  /// @param <V> the type of elements extracted.
+  /// @param extractor the object transforming input object to desired one
+  /// @return a new assertion object whose object under test is the list of values extracted
+  /// @since 3.7.0
+  /// @deprecated Use [#extracting(Function)] with
+  ///             [ThrowingFunction.of][org.assertj.core.api.function.ThrowingFunction#of(org.assertj.core.api.function.ThrowingFunction)]
+  ///             to adapt an extractor that may throw a checked exception.
+  @Deprecated
   @CheckReturnValue
   public <V, EXCEPTION extends Exception> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> extracting(ThrowingExtractor<? super ELEMENT, V, EXCEPTION> extractor) {
     return internalExtracting(extractor);
   }
 
-  /**
-   * Maps the Iterable's elements by applying the given mapping function (which might throw an exception), the returned list
-   * becomes the instance under test.
-   * <p>
-   * Any checked exception raised in the function is rethrown wrapped in a {@link RuntimeException}.
-   * <p>
-   * This allows to test values from the elements more safely than by using {@link #extracting(String)}.
-   * <p>
-   * Let's have a look at an example:
-   * <pre><code class='java'> // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
-   * List&lt;TolkienCharacter&gt; fellowshipOfTheRing = new ArrayList&lt;TolkienCharacter&gt;();
-   *
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Sam&quot;, 38, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gandalf&quot;, 2020, MAIA));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Legolas&quot;, 1000, ELF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Pippin&quot;, 28, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gimli&quot;, 139, DWARF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Aragorn&quot;, 87, MAN);
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Boromir&quot;, 37, MAN));
-   *
-   * assertThat(fellowshipOfTheRing).map(input -&gt; {
-   *   if (input.getAge() &lt; 20) {
-   *     throw new Exception("age &lt; 20");
-   *   }
-   *   return input.getName();
-   * }).contains("Frodo");</code></pre>
-   *
-   * Note that the order of mapped values is consistent with the order of the Iterable under test, for example if it's a
-   * {@link HashSet}, you won't be able to make any assumptions on the extracted values order.
-   *
-   * @param <EXCEPTION> the exception type of {@link ThrowingExtractor}
-   * @param <V> the type of elements extracted.
-   * @param mapper the function transforming input object to desired one
-   * @return a new assertion object whose object under test is the list of values extracted
-   * @since 3.19.0
-   */
+  /// Maps the Iterable's elements by applying the given mapping function (which might throw an exception), the returned list
+  /// becomes the instance under test.
+  ///
+  /// Any checked exception raised in the function is rethrown wrapped in a [RuntimeException].
+  ///
+  /// This allows to test values from the elements more safely than by using [#extracting(String)].
+  ///
+  /// Let's have a look at an example:
+  /// ```java
+  /// // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
+  /// List<TolkienCharacter> fellowshipOfTheRing = new ArrayList<TolkienCharacter>();
+  ///
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Frodo", 33, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Sam", 38, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gandalf", 2020, MAIA));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Legolas", 1000, ELF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Pippin", 28, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gimli", 139, DWARF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Aragorn", 87, MAN));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Boromir", 37, MAN));
+  ///
+  /// assertThat(fellowshipOfTheRing).map(input -> {
+  ///   if (input.getAge() < 20) {
+  ///     throw new Exception("age < 20");
+  ///   }
+  ///   return input.getName();
+  /// }).contains("Frodo");
+  /// ```
+  ///
+  /// Note that the order of mapped values is consistent with the order of the Iterable under test, for example if it's a
+  /// [HashSet], you won't be able to make any assumptions on the extracted values order.
+  ///
+  /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
+  /// @param <V> the type of elements extracted.
+  /// @param mapper the function transforming input object to desired one
+  /// @return a new assertion object whose object under test is the list of values extracted
+  /// @since 3.19.0
+  /// @deprecated Use [#map(Function)] with
+  ///             [ThrowingFunction.of][org.assertj.core.api.function.ThrowingFunction#of(org.assertj.core.api.function.ThrowingFunction)]
+  ///             to adapt an extractor that may throw a checked exception.
+  @Deprecated
   @CheckReturnValue
   public <V, EXCEPTION extends Exception> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> map(ThrowingExtractor<? super ELEMENT, V, EXCEPTION> mapper) {
     return internalExtracting(mapper);
@@ -1526,75 +1534,83 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return doFlatExtracting(mapper);
   }
 
-  /**
-   * Extracts Iterable elements values by applying a function (which might throw a checked exception) on them and
-   * concatenates/flattens the result into a single list that becomes the instance under test.
-   * <p>
-   * Example:
-   * <pre><code class='java'> CartoonCharacter bart = new CartoonCharacter("Bart Simpson");
-   * CartoonCharacter lisa = new CartoonCharacter("Lisa Simpson");
-   * CartoonCharacter maggie = new CartoonCharacter("Maggie Simpson");
-   *
-   * CartoonCharacter homer = new CartoonCharacter("Homer Simpson");
-   * homer.getChildren().add(bart);
-   * homer.getChildren().add(lisa);
-   * homer.getChildren().add(maggie);
-   *
-   * CartoonCharacter pebbles = new CartoonCharacter("Pebbles Flintstone");
-   * CartoonCharacter fred = new CartoonCharacter("Fred Flintstone");
-   * fred.getChildren().add(pebbles);
-   *
-   * List&lt;CartoonCharacter&gt; parents = list(homer, fred);
-   *
-   * // check children property where getChildren() can throw an Exception!
-   * assertThat(parents).flatExtracting(CartoonCharacter::getChildren)
-   *                    .containsOnly(bart, lisa, maggie, pebbles);</code></pre>
-   *
-   * The extracted values order is consistent with both the order of the iterable itself and the extracted collections.
-   *
-   * @param <V> the type of extracted values.
-   * @param <EXCEPTION> the exception type of {@link ThrowingExtractor}
-   * @param extractor the object transforming input object to an {@code Iterable} of desired ones
-   * @return a new assertion object whose object under test is the list of values extracted
-   * @since 3.7.0
-   */
+  /// Extracts Iterable elements values by applying a function (which might throw a checked exception) on them and
+  /// concatenates/flattens the result into a single list that becomes the instance under test.
+  ///
+  /// Example:
+  /// ```java
+  /// CartoonCharacter bart = new CartoonCharacter("Bart Simpson");
+  /// CartoonCharacter lisa = new CartoonCharacter("Lisa Simpson");
+  /// CartoonCharacter maggie = new CartoonCharacter("Maggie Simpson");
+  ///
+  /// CartoonCharacter homer = new CartoonCharacter("Homer Simpson");
+  /// homer.getChildren().add(bart);
+  /// homer.getChildren().add(lisa);
+  /// homer.getChildren().add(maggie);
+  ///
+  /// CartoonCharacter pebbles = new CartoonCharacter("Pebbles Flintstone");
+  /// CartoonCharacter fred = new CartoonCharacter("Fred Flintstone");
+  /// fred.getChildren().add(pebbles);
+  ///
+  /// List<CartoonCharacter> parents = list(homer, fred);
+  ///
+  /// // check children property where getChildren() can throw an Exception!
+  /// assertThat(parents).flatExtracting(CartoonCharacter::getChildren)
+  ///                    .containsOnly(bart, lisa, maggie, pebbles);
+  /// ```
+  ///
+  /// The extracted values order is consistent with both the order of the iterable itself and the extracted collections.
+  ///
+  /// @param <V> the type of extracted values.
+  /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
+  /// @param extractor the object transforming input object to an `Iterable` of desired ones
+  /// @return a new assertion object whose object under test is the list of values extracted
+  /// @since 3.7.0
+  /// @deprecated Use [#flatExtracting(Function)] with
+  ///             [ThrowingFunction.of][org.assertj.core.api.function.ThrowingFunction#of(org.assertj.core.api.function.ThrowingFunction)]
+  ///             to adapt an extractor that may throw a checked exception.
+  @Deprecated
   @CheckReturnValue
   public <V, EXCEPTION extends Exception> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> flatExtracting(ThrowingExtractor<? super ELEMENT, ? extends Collection<V>, EXCEPTION> extractor) {
     return doFlatExtracting(extractor);
   }
 
-  /**
-   * Maps the Iterable's elements under test by applying a mapping function (which might throw a checked exception) and
-   * concatenates/flattens the result into a single list that becomes the instance under test.
-   * <p>
-   * Example:
-   * <pre><code class='java'> CartoonCharacter bart = new CartoonCharacter("Bart Simpson");
-   * CartoonCharacter lisa = new CartoonCharacter("Lisa Simpson");
-   * CartoonCharacter maggie = new CartoonCharacter("Maggie Simpson");
-   *
-   * CartoonCharacter homer = new CartoonCharacter("Homer Simpson");
-   * homer.getChildren().add(bart);
-   * homer.getChildren().add(lisa);
-   * homer.getChildren().add(maggie);
-   *
-   * CartoonCharacter pebbles = new CartoonCharacter("Pebbles Flintstone");
-   * CartoonCharacter fred = new CartoonCharacter("Fred Flintstone");
-   * fred.getChildren().add(pebbles);
-   *
-   * List&lt;CartoonCharacter&gt; parents = list(homer, fred);
-   *
-   * // check children property where getChildren() can throw an Exception!
-   * assertThat(parents).flatMap(CartoonCharacter::getChildren)
-   *                    .containsOnly(bart, lisa, maggie, pebbles);</code></pre>
-   *
-   * The mapped values order is consistent with both the order of the iterable itself and the mapped collections.
-   *
-   * @param <V> the type of mapped values.
-   * @param <EXCEPTION> the exception type of {@link ThrowingExtractor}
-   * @param mapper the object transforming input object to an {@code Iterable} of desired ones
-   * @return a new assertion object whose object under test is the list of values extracted
-   * @since 3.19.0
-   */
+  /// Maps the Iterable's elements under test by applying a mapping function (which might throw a checked exception) and
+  /// concatenates/flattens the result into a single list that becomes the instance under test.
+  ///
+  /// Example:
+  /// ```java
+  /// CartoonCharacter bart = new CartoonCharacter("Bart Simpson");
+  /// CartoonCharacter lisa = new CartoonCharacter("Lisa Simpson");
+  /// CartoonCharacter maggie = new CartoonCharacter("Maggie Simpson");
+  ///
+  /// CartoonCharacter homer = new CartoonCharacter("Homer Simpson");
+  /// homer.getChildren().add(bart);
+  /// homer.getChildren().add(lisa);
+  /// homer.getChildren().add(maggie);
+  ///
+  /// CartoonCharacter pebbles = new CartoonCharacter("Pebbles Flintstone");
+  /// CartoonCharacter fred = new CartoonCharacter("Fred Flintstone");
+  /// fred.getChildren().add(pebbles);
+  ///
+  /// List<CartoonCharacter> parents = list(homer, fred);
+  ///
+  /// // check children property where getChildren() can throw an Exception!
+  /// assertThat(parents).flatMap(CartoonCharacter::getChildren)
+  ///                    .containsOnly(bart, lisa, maggie, pebbles);
+  /// ```
+  ///
+  /// The mapped values order is consistent with both the order of the iterable itself and the mapped collections.
+  ///
+  /// @param <V> the type of mapped values.
+  /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
+  /// @param mapper the object transforming input object to an `Iterable` of desired ones
+  /// @return a new assertion object whose object under test is the list of values extracted
+  /// @since 3.19.0
+  /// @deprecated Use [#flatMap(Function)] with
+  ///             [ThrowingFunction.of][org.assertj.core.api.function.ThrowingFunction#of(org.assertj.core.api.function.ThrowingFunction)]
+  ///             to adapt an extractor that may throw a checked exception.
+  @Deprecated
   @CheckReturnValue
   public <V, EXCEPTION extends Exception> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> flatMap(ThrowingExtractor<? super ELEMENT, ? extends Collection<V>, EXCEPTION> mapper) {
     return doFlatExtracting(mapper);
@@ -1681,82 +1697,90 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return newListAssertInstanceForMethodsChangingElementType(result);
   }
 
-  /**
-   * Extracts multiple values from each {@code Iterable}'s element according to the given {@link ThrowingExtractor}s
-   * and concatenates/flattens them in a list that becomes the object under test.
-   * <p>
-   * If extracted values were not flattened, instead of a simple list like (given 2 extractors):
-   * <pre>  element1.value1, element1.value2, element2.value1, element2.value2, ...  </pre>
-   * we would get a list of list like:
-   * <pre>  list(element1.value1, element1.value2), list(element2.value1, element2.value2), ...  </pre>
-   * <p>
-   * Example:
-   * <pre><code class='java'> // fellowshipOfTheRing is a List&lt;TolkienCharacter&gt;
-   *
-   * // values are extracted in order and flattened: age1, name1, age2, name2, age3 ...
-   * assertThat(fellowshipOfTheRing).flatExtracting(input -&gt; {
-   *   if (input.getAge() &lt; 20) {
-   *     throw new Exception("age &lt; 20");
-   *   }
-   *   return input.getName();
-   * }, input2 -&gt; {
-   *   if (input2.getAge() &lt; 20) {
-   *     throw new Exception("age &lt; 20");
-   *   }
-   *   return input2.getAge();
-   * }).contains(33 ,"Frodo",
-   *     1000, "Legolas",
-   *     87, "Aragorn");</code></pre>
-   *
-   * The resulting extracted values list is ordered by {@code Iterable}'s element first and then extracted values,
-   * this is why is in the example age values come before names.
-   *
-   * @param <EXCEPTION> the exception type of {@link ThrowingExtractor}
-   * @param extractors all the extractors to apply on each actual {@code Iterable}'s elements
-   * @return a new assertion object whose object under test is a flattened list of all extracted values.
-   * @since 3.7.0
-   */
+  /// Extracts multiple values from each `Iterable`'s element according to the given [ThrowingExtractor]s
+  /// and concatenates/flattens them in a list that becomes the object under test.
+  ///
+  /// If extracted values were not flattened, instead of a simple list like (given 2 extractors):
+  /// `element1.value1, element1.value2, element2.value1, element2.value2, ...`
+  /// we would get a list of list like:
+  /// `list(element1.value1, element1.value2), list(element2.value1, element2.value2), ...`
+  ///
+  /// Example:
+  /// ```java
+  /// // fellowshipOfTheRing is a List<TolkienCharacter>
+  ///
+  /// // values are extracted in order and flattened: age1, name1, age2, name2, age3 ...
+  /// assertThat(fellowshipOfTheRing).flatExtracting(input -> {
+  ///   if (input.getAge() < 20) {
+  ///     throw new Exception("age < 20");
+  ///   }
+  ///   return input.getName();
+  /// }, input2 -> {
+  ///   if (input2.getAge() < 20) {
+  ///     throw new Exception("age < 20");
+  ///   }
+  ///   return input2.getAge();
+  /// }).contains(33, "Frodo",
+  ///             1000, "Legolas",
+  ///             87, "Aragorn");
+  /// ```
+  ///
+  /// The resulting extracted values list is ordered by `Iterable`'s element first and then extracted values,
+  /// this is why is in the example age values come before names.
+  ///
+  /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
+  /// @param extractors all the extractors to apply on each actual `Iterable`'s elements
+  /// @return a new assertion object whose object under test is a flattened list of all extracted values.
+  /// @since 3.7.0
+  /// @deprecated Use [#flatExtracting(Function...)] with
+  ///             [ThrowingFunction.of][org.assertj.core.api.function.ThrowingFunction#of(org.assertj.core.api.function.ThrowingFunction)]
+  ///             to adapt each extractor that may throw a checked exception.
+  @Deprecated
   @CheckReturnValue
   @SafeVarargs
   public final <EXCEPTION extends Exception> AbstractListAssert<?, List<? extends Object>, Object, ObjectAssert<Object>> flatExtracting(ThrowingExtractor<? super ELEMENT, ?, EXCEPTION>... extractors) {
     return flatExtractingForProxy(extractors);
   }
 
-  /**
-   * Maps multiple values from each {@code Iterable}'s element according to the given {@link ThrowingExtractor}s and
-   * concatenates/flattens them in a list that becomes the object under test.
-   * <p>
-   * If mapped values were not flattened, instead of a simple list like (given 2 mappers):
-   * <pre>  element1.value1, element1.value2, element2.value1, element2.value2, ...  </pre>
-   * we would get a list of list like:
-   * <pre>  list(element1.value1, element1.value2), list(element2.value1, element2.value2), ...  </pre>
-   * <p>
-   * Example:
-   * <pre><code class='java'> // fellowshipOfTheRing is a List&lt;TolkienCharacter&gt;
-   *
-   * // values are extracted in order and flattened: age1, name1, age2, name2, age3 ...
-   * assertThat(fellowshipOfTheRing).flatMap(input -&gt; {
-   *   if (input.getAge() &lt; 20) {
-   *     throw new Exception("age &lt; 20");
-   *   }
-   *   return input.getName();
-   * }, input2 -&gt; {
-   *   if (input2.getAge() &lt; 20) {
-   *     throw new Exception("age &lt; 20");
-   *   }
-   *   return input2.getAge();
-   * }).contains(33 ,"Frodo",
-   *     1000, "Legolas",
-   *     87, "Aragorn");</code></pre>
-   *
-   * The resulting mapped values list is ordered by {@code Iterable}'s element first and then mapped values, this is why is in
-   * the example age values come before names.
-   *
-   * @param <EXCEPTION> the exception type of {@link ThrowingExtractor}
-   * @param mappers all the mappers to apply on each actual {@code Iterable}'s elements
-   * @return a new assertion object whose object under test is a flattened list of all extracted values.
-   * @since 3.19.0
-   */
+  /// Maps multiple values from each `Iterable`'s element according to the given [ThrowingExtractor]s and
+  /// concatenates/flattens them in a list that becomes the object under test.
+  ///
+  /// If mapped values were not flattened, instead of a simple list like (given 2 mappers):
+  /// `element1.value1, element1.value2, element2.value1, element2.value2, ...`
+  /// we would get a list of list like:
+  /// `list(element1.value1, element1.value2), list(element2.value1, element2.value2), ...`
+  ///
+  /// Example:
+  /// ```java
+  /// // fellowshipOfTheRing is a List<TolkienCharacter>
+  ///
+  /// // values are extracted in order and flattened: age1, name1, age2, name2, age3 ...
+  /// assertThat(fellowshipOfTheRing).flatMap(input -> {
+  ///   if (input.getAge() < 20) {
+  ///     throw new Exception("age < 20");
+  ///   }
+  ///   return input.getName();
+  /// }, input2 -> {
+  ///   if (input2.getAge() < 20) {
+  ///     throw new Exception("age < 20");
+  ///   }
+  ///   return input2.getAge();
+  /// }).contains(33, "Frodo",
+  ///             1000, "Legolas",
+  ///             87, "Aragorn");
+  /// ```
+  ///
+  /// The resulting mapped values list is ordered by `Iterable`'s element first and then mapped values, this is why is in
+  /// the example age values come before names.
+  ///
+  /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
+  /// @param mappers all the mappers to apply on each actual `Iterable`'s elements
+  /// @return a new assertion object whose object under test is a flattened list of all extracted values.
+  /// @since 3.19.0
+  /// @deprecated Use [#flatMap(Function...)] with
+  ///             [ThrowingFunction.of][org.assertj.core.api.function.ThrowingFunction#of(org.assertj.core.api.function.ThrowingFunction)]
+  ///             to adapt each extractor that may throw a checked exception.
+  @Deprecated
   @CheckReturnValue
   @SafeVarargs
   public final <EXCEPTION extends Exception> AbstractListAssert<?, List<? extends Object>, Object, ObjectAssert<Object>> flatMap(ThrowingExtractor<? super ELEMENT, ?, EXCEPTION>... mappers) {

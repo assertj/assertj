@@ -2,6 +2,8 @@
 
 This file defines the technical stack, development conventions, and documentation standards for this repository. All AI agents, code generators, and automated review tools must strictly adhere to these rules. If a more specific `AGENTS.md` exists deeper in the tree, follow that file for the narrower scope.
 
+Follow the [project's contribution guidelines](CONTRIBUTING.md).
+
 ## Technical Stack
 * **Build Toolchain**: Use JDK 25 or newer to build the project and generate documentation.
 * **Production Code Compatibility**: Target the language version declared in the `java.version` property of the root POM.
@@ -20,8 +22,8 @@ This file defines the technical stack, development conventions, and documentatio
 * **Variable Declarations**: `var` is permitted for local variables in test methods when the right-hand side type is explicit.
 
 ### Test Architecture (GIVEN/WHEN/THEN)
-* Use explicit `GIVEN`, `WHEN`, and `THEN` comments in every test.
-* **Assertions**: Prefer `BDDAssertions.then` over `Assertions.assertThat` for assertions in the `THEN` step, except for `WHEN/THEN` steps meant to test the `assertThat` entry point directly.
+* Use `GIVEN`, `WHEN`, and `THEN` steps in tests. Steps can be combined or omitted if a separate step does not improve readability; the `WHEN` step, whether separate or combined, must contain the test target.
+* **Assertions**: Prefer `BDDAssertions.then` over `Assertions.assertThat` for assertions in the `THEN` step.
 * **Exception Testing**: Use `AssertionsUtil.expectAssertionError` for tests expecting an `AssertionError`.
 * **Imports**: Use static imports when it improves code readability.
 
@@ -53,7 +55,7 @@ class OptionalAssert_containsInstanceOf_Test {
     // GIVEN
     Optional<String> actual = Optional.of("something");
     // WHEN/THEN
-    assertThat(actual).containsInstanceOf(String.class);
+    then(actual).containsInstanceOf(String.class);
   }
 
 }
