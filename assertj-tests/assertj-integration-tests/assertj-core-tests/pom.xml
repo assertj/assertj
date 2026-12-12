@@ -158,6 +158,10 @@
         <artifactId>pitest-maven</artifactId>
         <configuration combine.children="append">
           <crossModule>true</crossModule>
+          <excludedTestClasses>
+            <!-- documentation examples: some fail on purpose, others change the global configuration -->
+            <param>example.*</param>
+          </excludedTestClasses>
         </configuration>
       </plugin>
     </plugins>
