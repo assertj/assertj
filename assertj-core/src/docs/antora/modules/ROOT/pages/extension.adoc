@@ -182,3 +182,46 @@ public void ambiguous_assertThat_resolution() {
   assertThat("frodo").contains("do");
 }
 ----
+
+[[custom-exception-assertions]]
+== Custom exception assertions
+
+Writing assertions for your own exception types follows the <<custom-assertions>> approach with one difference: the assertion class extends {assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/AbstractThrowableAssert.html[`AbstractThrowableAssert`] instead of `AbstractAssert`, as the object under test is the thrown exception itself. All the exception assertions (`hasMessage`, `hasCause`, ...) are then inherited in addition to the regular ones.
+
+Given this business exception:
+[source,java]
+----
+include::example$java/example/data/DetailException.java[tags=custom_exception,indent=0]
+----
+
+and this business logic throwing it:
+[source,java]
+----
+include::example$java/example/data/DetailExceptionThrower.java[tags=custom_exception_thrower,indent=0]
+----
+
+the `DetailExceptionAssert` class is created by extending `AbstractThrowableAssert`:
+[source,java]
+----
+include::example$java/example/core/DetailExceptionAssert.java[tags=custom_exception_assert,indent=0]
+----
+<1> Inherits from `AbstractThrowableAssert`
+<2> Constructor to build the assertion class with the exception under test
+<3> An entry point to the assertion class to use with static import
+<4> Runs the code, checks that the thrown exception is a `DetailException` and makes it the object under test
+<5> An assertion specific to `DetailException`
+
+which allows writing tests like:
+[source,java]
+----
+import static example.core.DetailExceptionAssert.assertThatDetailException;
+
+include::example$java/example/core/ExtensionExample.java[tags=custom_exception_assertion_usage,indent=0]
+----
+
+If the expected detail does not match, the assertion fails with a message showing both values:
+[source,text]
+----
+Expected exception's detail to be <another detailed explanation> but was <a detailed exception explanation>
+----
+
