@@ -15,10 +15,24 @@
  */
 package example.core;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import example.data.Race;
+import example.data.TolkienCharacter;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.Test;
 
 public class SoftAssertionsExample {
+
+  // tag::satisfies-grouping[]
+  @Test
+  void satisfies_grouping_example() {
+    TolkienCharacter sam = new TolkienCharacter("Sam", 39, Race.HOBBIT);
+
+    assertThat(sam).satisfies(character -> assertThat(character.getAge()).isEqualTo(38),
+                              character -> assertThat(character.getName()).isEqualTo("Samwise Gamgee"));
+  }
+  // end::satisfies-grouping[]
 
   // tag::basic-soft-assertions[]
   @Test
