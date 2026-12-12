@@ -33,21 +33,15 @@ public class ConfigurableRecursiveFieldByFieldComparator implements Comparator<O
   private RecursiveComparisonConfiguration configuration;
   private RecursiveComparisonDifferenceCalculator recursiveComparisonDifferenceCalculator;
 
-  // for testing
-  ConfigurableRecursiveFieldByFieldComparator(RecursiveComparisonConfiguration configuration,
-                                              RecursiveComparisonDifferenceCalculator recursiveComparisonDifferenceCalculator) {
-    requireNonNull(configuration, "RecursiveComparisonConfiguration must not be null");
-    this.configuration = configuration;
-    this.recursiveComparisonDifferenceCalculator = recursiveComparisonDifferenceCalculator;
-  }
-
   /**
    * Creates a comparator using the given recursive comparison configuration.
    *
    * @param configuration the recursive comparison configuration
    */
   public ConfigurableRecursiveFieldByFieldComparator(RecursiveComparisonConfiguration configuration) {
-    this(configuration, new RecursiveComparisonDifferenceCalculator());
+    requireNonNull(configuration, "RecursiveComparisonConfiguration must not be null");
+    this.configuration = configuration;
+    this.recursiveComparisonDifferenceCalculator = new RecursiveComparisonDifferenceCalculator();
   }
 
   @Override

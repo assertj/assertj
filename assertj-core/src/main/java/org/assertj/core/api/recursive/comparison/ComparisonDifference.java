@@ -49,12 +49,12 @@ public class ComparisonDifference implements Comparable<ComparisonDifference> {
                                                 "- actual value  : %s%n" +
                                                 "- expected value: %s%s";
 
-  final List<String> decomposedPath;
+  private final List<String> decomposedPath;
   final String concatenatedPath;
   final Object actual;
   final Object expected;
-  final Optional<String> additionalInformation;
-  final String template;
+  private final Optional<String> additionalInformation;
+  private final String template;
 
   /**
    * Creates a difference from the given dual value.

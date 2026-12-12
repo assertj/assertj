@@ -688,7 +688,7 @@ public class DeepDifference {
    * @return true, if the passed in Class has a .equals() method somewhere
    *         between itself and just below Object in it's inheritance.
    */
-  static boolean hasCustomEquals(Class<?> c) {
+  private static boolean hasCustomEquals(Class<?> c) {
     if (customEquals.containsKey(c)) {
       return customEquals.get(c);
     }
@@ -724,7 +724,7 @@ public class DeepDifference {
    * @param obj Object who hashCode is desired.
    * @return the 'deep' hashCode value for the passed in object.
    */
-  static int deepHashCode(Object obj) {
+  private static int deepHashCode(Object obj) {
     Set<Object> visited = new HashSet<>();
     LinkedList<Object> stack = new LinkedList<>();
     stack.addFirst(obj);
@@ -787,7 +787,7 @@ public class DeepDifference {
    * @return true, if the passed in Class has a .hashCode() method somewhere
    *         between itself and just below Object in it's inheritance.
    */
-  static boolean hasCustomHashCode(Class<?> c) {
+  private static boolean hasCustomHashCode(Class<?> c) {
     Class<?> origClass = c;
     if (customHash.containsKey(c)) {
       return customHash.get(c);

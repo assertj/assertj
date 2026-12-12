@@ -170,7 +170,7 @@ public class SoftAssertionsExtension
 
   private static final Namespace SOFT_ASSERTIONS_EXTENSION_NAMESPACE = Namespace.create(SoftAssertionsExtension.class);
 
-  static class ThreadLocalErrorCollector implements AssertionErrorCollector {
+  private static class ThreadLocalErrorCollector implements AssertionErrorCollector {
 
     InheritableThreadLocal<AssertionErrorCollector> threadLocal = new InheritableThreadLocal<>();
 
@@ -209,7 +209,7 @@ public class SoftAssertionsExtension
     }
   }
 
-  static boolean isAnnotatedConcurrent(ExtensionContext context) {
+  private static boolean isAnnotatedConcurrent(ExtensionContext context) {
     return findAnnotation(context.getRequiredTestClass(), Execution.class).map(Execution::value)
                                                                           .map(x -> x == ExecutionMode.CONCURRENT)
                                                                           .orElse(false);

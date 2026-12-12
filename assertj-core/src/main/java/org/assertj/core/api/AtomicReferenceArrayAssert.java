@@ -84,7 +84,7 @@ public class AtomicReferenceArrayAssert<T>
 
   private final T[] array;
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
-  ComparisonStrategy elementComparisonStrategy = StandardComparisonStrategy.instance();
+  private ComparisonStrategy elementComparisonStrategy = StandardComparisonStrategy.instance();
 
   private TypeComparators comparatorsByType;
   private TypeComparators comparatorsForElementPropertyOrFieldTypes;

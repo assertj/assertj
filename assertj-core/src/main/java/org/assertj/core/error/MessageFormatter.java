@@ -41,7 +41,7 @@ public class MessageFormatter {
 
   private DescriptionFormatter descriptionFormatter = DescriptionFormatter.instance();
 
-  MessageFormatter() {}
+  private MessageFormatter() {}
 
   /**
    * Interprets a printf-style format {@code String} for failed assertion messages. It is similar to

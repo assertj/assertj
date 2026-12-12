@@ -116,13 +116,13 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
                                                                                                         .toInstant()),
                                                                                 s -> new Date(Timestamp.valueOf(s).getTime()));
 
-  static final List<String> DEFAULT_DATE_PARSERS_REPRESENTATION = list("yyyy-MM-dd'T'HH:mm:ss.SSSX",
-                                                                       "yyyy-MM-dd'T'HH:mm:ss.SSS",
-                                                                       "yyyy-MM-dd HH:mm:ss.SSS",
-                                                                       "yyyy-MM-dd'T'HH:mm:ssX",
-                                                                       "yyyy-MM-dd'T'HH:mm:ss",
-                                                                       "yyyy-MM-dd HH:mm:ss",
-                                                                       "yyyy-MM-dd");
+  private static final List<String> DEFAULT_DATE_PARSERS_REPRESENTATION = list("yyyy-MM-dd'T'HH:mm:ss.SSSX",
+                                                                               "yyyy-MM-dd'T'HH:mm:ss.SSS",
+                                                                               "yyyy-MM-dd HH:mm:ss.SSS",
+                                                                               "yyyy-MM-dd'T'HH:mm:ssX",
+                                                                               "yyyy-MM-dd'T'HH:mm:ss",
+                                                                               "yyyy-MM-dd HH:mm:ss",
+                                                                               "yyyy-MM-dd");
 
   /**
    * Used in String based Date assertions - like {@link #isAfter(String)} - to convert input date represented as string

@@ -35,17 +35,13 @@ class VisitedDualValues {
     visitedDualValues.add(new VisitedDualValue(dualValue));
   }
 
-  void registerComparisonDifference(DualValue dualValue, ComparisonDifference comparisonDifference) {
-    registerComparisonDifference(dualValue, comparisonDifference, false);
-  }
-
   void registerComparisonDifference(DualValue dualValue, ComparisonDifference comparisonDifference,
                                     boolean fieldLocationMatters) {
     registerComparisonDifferences(dualValue, list(comparisonDifference), fieldLocationMatters);
   }
 
-  void registerComparisonDifferences(DualValue dualValue, List<ComparisonDifference> comparisonDifferences,
-                                     boolean fieldLocationMatters) {
+  private void registerComparisonDifferences(DualValue dualValue, List<ComparisonDifference> comparisonDifferences,
+                                             boolean fieldLocationMatters) {
     Optional<VisitedDualValue> visitedDualValue = visitedDualValues.stream()
                                                                    .filter(value -> fieldLocationMatters
                                                                        ? value.dualValue.equals(dualValue)
@@ -58,10 +54,6 @@ class VisitedDualValues {
       newVisitedDualValue.comparisonDifferences.addAll(comparisonDifferences);
       visitedDualValues.add(newVisitedDualValue);
     }
-  }
-
-  Optional<Set<ComparisonDifference>> getRegisteredComparisonDifferencesOf(DualValue dualValue) {
-    return getRegisteredComparisonDifferencesOf(dualValue, false);
   }
 
   Optional<Set<ComparisonDifference>> getRegisteredComparisonDifferencesOf(DualValue dualValue,

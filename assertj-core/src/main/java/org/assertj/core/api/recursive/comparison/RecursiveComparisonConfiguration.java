@@ -1287,7 +1287,7 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return ignoredOverriddenEqualsForTypes.contains(clazz);
   }
 
-  boolean matchesAnIgnoredOverriddenEqualsField(DualValue dualValue) {
+  private boolean matchesAnIgnoredOverriddenEqualsField(DualValue dualValue) {
     FieldLocation fieldLocation = dualValue.fieldLocation;
     return ignoredOverriddenEqualsForFields.stream().anyMatch(fieldLocation::exactlyMatches)
            || matchesAnIgnoredOverriddenEqualsRegex(fieldLocation);

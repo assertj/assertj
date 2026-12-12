@@ -78,7 +78,7 @@ public class Filters<E> {
 
   // initialIterable is never modified, it represents the group before any filters have been performed
   private final Iterable<E> initialIterable;
-  List<E> filteredIterable;
+  private List<E> filteredIterable;
 
   private static final PropertyOrFieldSupport PROPERTY_OR_FIELD_SUPPORT = PropertyOrFieldSupport.EXTRACTION;
 

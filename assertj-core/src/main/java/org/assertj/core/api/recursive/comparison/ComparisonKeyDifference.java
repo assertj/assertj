@@ -25,12 +25,12 @@ import org.assertj.core.presentation.Representation;
  */
 public class ComparisonKeyDifference extends ComparisonDifference {
 
-  static final String TEMPLATE_FOR_KEY_DIFFERENCE = "map key difference:%n" +
-                                                    "- actual key  : %s%n" +
-                                                    "- expected key: %s";
+  private static final String TEMPLATE_FOR_KEY_DIFFERENCE = "map key difference:%n" +
+                                                            "- actual key  : %s%n" +
+                                                            "- expected key: %s";
 
-  final Object actualKey;
-  final Object expectedKey;
+  private final Object actualKey;
+  private final Object expectedKey;
 
   /**
    * Creates a map key comparison difference.

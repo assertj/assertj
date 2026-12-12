@@ -1169,7 +1169,7 @@ public class RecursiveComparisonDifferenceCalculator {
    * between itself and just below Object in its inheritance.
    */
   @SuppressWarnings("DuplicatedCode")
-  static boolean hasOverriddenEquals(Class<?> c) {
+  private static boolean hasOverriddenEquals(Class<?> c) {
     if (customEquals.containsKey(c)) {
       return customEquals.get(c);
     }

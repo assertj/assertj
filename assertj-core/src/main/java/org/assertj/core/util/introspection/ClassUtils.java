@@ -99,7 +99,7 @@ public class ClassUtils {
    * @param cls             the class to look up, may be {@code null}
    * @param interfacesFound the {@code Set} of interfaces for the class
    */
-  static void getAllInterfaces(Class<?> cls, HashSet<Class<?>> interfacesFound) {
+  private static void getAllInterfaces(Class<?> cls, HashSet<Class<?>> interfacesFound) {
     while (cls != null) {
       Class<?>[] interfaces = cls.getInterfaces();
 

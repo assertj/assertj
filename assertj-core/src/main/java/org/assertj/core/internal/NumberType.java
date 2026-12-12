@@ -163,7 +163,7 @@ public final class NumberType<N extends Number & Comparable<N>> {
   ///
   /// @param number the number to check
   /// @return whether the number is a floating point number
-  static boolean isFloatingPoint(Number number) {
+  private static boolean isFloatingPoint(Number number) {
     return number instanceof Float || number instanceof Double;
   }
 

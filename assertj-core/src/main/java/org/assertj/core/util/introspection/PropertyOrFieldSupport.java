@@ -37,7 +37,7 @@ public class PropertyOrFieldSupport {
   public static final PropertyOrFieldSupport COMPARISON = new PropertyOrFieldSupport(PropertySupport.instance(),
                                                                                      FieldSupport.COMPARISON);
 
-  PropertyOrFieldSupport(PropertySupport propertySupport, FieldSupport fieldSupport) {
+  private PropertyOrFieldSupport(PropertySupport propertySupport, FieldSupport fieldSupport) {
     this.propertySupport = propertySupport;
     this.fieldSupport = fieldSupport;
   }

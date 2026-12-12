@@ -26,7 +26,6 @@ import static org.assertj.core.error.ShouldHaveSizeGreaterThanOrEqualTo.shouldHa
 import static org.assertj.core.error.ShouldHaveSizeLessThan.shouldHaveSizeLessThan;
 import static org.assertj.core.error.ShouldHaveSizeLessThanOrEqualTo.shouldHaveSizeLessThanOrEqualTo;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsEmpty;
 import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsNull;
 import static org.assertj.core.internal.CommonErrors.iterableOfValuesToLookForIsEmpty;
 import static org.assertj.core.internal.CommonErrors.iterableOfValuesToLookForIsNull;
@@ -92,11 +91,7 @@ public final class CommonValidations {
     requireNonNull(number, "The given number should not be null");
   }
 
-  static void checkIsNotEmpty(Object[] values) {
-    if (values.length == 0) throw arrayOfValuesToLookForIsEmpty();
-  }
-
-  static void checkIsNotEmpty(Iterable<?> iterable) {
+  private static void checkIsNotEmpty(Iterable<?> iterable) {
     if (!iterable.iterator().hasNext()) throw iterableOfValuesToLookForIsEmpty();
   }
 
@@ -109,13 +104,8 @@ public final class CommonValidations {
     if (values == null) throw arrayOfValuesToLookForIsNull();
   }
 
-  static void checkIsNotNull(Iterable<?> iterable) {
+  private static void checkIsNotNull(Iterable<?> iterable) {
     if (iterable == null) throw iterableOfValuesToLookForIsNull();
-  }
-
-  static void checkIsNotNullAndNotEmpty(Object[] values) {
-    checkIsNotNull(values);
-    checkIsNotEmpty(values);
   }
 
   static void checkIsNotNullAndNotEmpty(Iterable<?> iterable) {
@@ -176,11 +166,11 @@ public final class CommonValidations {
     checkSameSizes(info, actual, other, sizeOfActual, other.size());
   }
 
-  static void checkOtherIsNotNull(Object other, String otherType) {
+  private static void checkOtherIsNotNull(Object other, String otherType) {
     requireNonNull(other, "The " + otherType + " to compare actual size with should not be null");
   }
 
-  static void checkSameSizes(AssertionInfo info, Object actual, Object other, int sizeOfActual, int sizeOfOther) {
+  private static void checkSameSizes(AssertionInfo info, Object actual, Object other, int sizeOfActual, int sizeOfOther) {
     if (sizeOfActual != sizeOfOther)
       throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldHaveSameSizeAs(actual, other, sizeOfActual, sizeOfOther));
   }

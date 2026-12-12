@@ -55,7 +55,7 @@ public class AssertionErrorCreator {
   /// flag indicating whether or not we remove elements related to AssertJ from assertion error stack trace.
   private boolean removeAssertJRelatedElementsFromStackTrace = Configuration.REMOVE_ASSERTJ_RELATED_ELEMENTS_FROM_STACK_TRACE;
 
-  AssertionErrorCreator(ConstructorInvoker constructorInvoker) {
+  private AssertionErrorCreator(ConstructorInvoker constructorInvoker) {
     this.constructorInvoker = constructorInvoker;
     this.valueWrapperCreateMethod = getValueWrapperCreateMethod();
     this.fileInfoConstructor = getFileInfoConstructor();

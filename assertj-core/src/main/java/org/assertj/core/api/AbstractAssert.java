@@ -127,11 +127,11 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   protected final SELF myself;
 
   // = ConfigurationProvider.CONFIGURATION_PROVIDER.representation(); ?
-  static Representation customRepresentation = null;
+  private static Representation customRepresentation = null;
 
   AssertionErrorCreator assertionErrorCreator;
 
-  static boolean printAssertionsDescription;
+  private static boolean printAssertionsDescription;
 
   private static Consumer<Description> descriptionConsumer;
 
@@ -1584,7 +1584,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   }
 
   // the error for actual not being equal to expected, telling when the comparator could not compare them
-  AssertionError actualShouldBeEqualError(Object expected) {
+  private AssertionError actualShouldBeEqualError(Object expected) {
     return canBeComparedWith(expected)
         ? shouldBeEqualError(actual, expected, comparisonStrategyToReport(expected))
         : assertionError(shouldBeEqualToValueOfAnotherType(actual, expected, getComparisonStrategy()), actual, expected);
