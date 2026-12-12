@@ -16,6 +16,7 @@
 package org.assertj.core.internal;
 
 import static java.lang.reflect.Array.getLength;
+import static java.util.Collections.unmodifiableList;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.error.ActualIsNotEmpty.actualIsNotEmpty;
@@ -80,7 +81,6 @@ import static org.assertj.core.internal.CommonValidations.checkSizeLessThanOrEqu
 import static org.assertj.core.internal.CommonValidations.checkSizes;
 import static org.assertj.core.internal.CommonValidations.hasSameSizeAsCheck;
 import static org.assertj.core.internal.CommonValidations.iterableToLookForIsNull;
-import static org.assertj.core.internal.IterableDiff.diff;
 import static org.assertj.core.util.ArrayWrapperList.wrap;
 import static org.assertj.core.util.Arrays.isArray;
 import static org.assertj.core.util.Arrays.isArrayEmpty;
@@ -107,6 +107,7 @@ import org.assertj.core.api.AssertionInfo;
 import org.assertj.core.api.Condition;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.util.ArrayWrapperList;
@@ -305,7 +306,7 @@ public final class ArrayElementsAssertions {
     if (haveSameElementsInSameOrder(comparisonStrategy, actual, values)) return;
 
     List<Object> actualAsList = asList(actual);
-    IterableDiff<?> diff = diff(actualAsList, asList(values), comparisonStrategy);
+    IterableDiff<?> diff = IterableDiff.diff(actualAsList, asList(values), comparisonStrategy);
     if (!diff.differencesFound()) {
       // actual and values have the same elements but are they in the same order ?
       int arrayLength = sizeOf(actual);
@@ -1002,7 +1003,7 @@ public final class ArrayElementsAssertions {
                                                      Object[] actual, Class<?>... expectedTypes) {
     assertNotNull(info, actual);
     List<Class<?>> actualTypeList = Stream.of(actual).map(Object::getClass).collect(toList());
-    IterableDiff<Class<?>> typesDiff = diff(actualTypeList, list(expectedTypes));
+    IterableDiff<Class<?>> typesDiff = IterableDiff.diff(actualTypeList, list(expectedTypes));
     if (typesDiff.differencesFound()) {
       throw assertionErrorCreator.assertionError(info, shouldHaveTypes(actual, list(expectedTypes), typesDiff.missing,
                                                                        typesDiff.unexpected));
@@ -1027,6 +1028,89 @@ public final class ArrayElementsAssertions {
     if (!nonMatchingElementsByType.isEmpty()) {
       throw assertionErrorCreator.assertionError(info, shouldNotHaveAnyElementsOfTypes(actual, unexpectedTypes,
                                                                                        nonMatchingElementsByType));
+    }
+  }
+
+  /// Immutable difference between two iterables, computed with a [ComparisonStrategy].
+  ///
+  /// @param <T> the type of element to compare.
+  private static final class IterableDiff<T> {
+
+    private final ComparisonStrategy comparisonStrategy;
+
+    List<T> unexpected;
+    List<T> missing;
+
+    private IterableDiff(Iterable<T> actual, Iterable<T> expected, ComparisonStrategy comparisonStrategy) {
+      this.comparisonStrategy = comparisonStrategy;
+      // return the elements in actual that are not in expected: actual - expected
+      this.unexpected = unexpectedActualElements(actual, expected);
+      // return the elements in expected that are not in actual: expected - actual
+      this.missing = missingActualElements(actual, expected);
+    }
+
+    static <T> IterableDiff<T> diff(Iterable<T> actual, Iterable<T> expected, ComparisonStrategy comparisonStrategy) {
+      return new IterableDiff<>(actual, expected, comparisonStrategy);
+    }
+
+    static <T> IterableDiff<T> diff(Iterable<T> actual, Iterable<T> expected) {
+      return diff(actual, expected, StandardComparisonStrategy.instance());
+    }
+
+    boolean differencesFound() {
+      return !unexpected.isEmpty() || !missing.isEmpty();
+    }
+
+    /// Returns the list of elements in the first iterable that are not in the second, i.e. first - second
+    ///
+    /// @param actual the list we want to subtract from
+    /// @param expected the list to subtract
+    /// @return the list of elements in the first iterable that are not in the second, i.e. first - second
+    private List<T> unexpectedActualElements(Iterable<T> actual, Iterable<T> expected) {
+      List<T> missingInFirst = new ArrayList<>();
+      // use a copy to deal correctly with potential duplicates
+      List<T> copyOfExpected = newArrayList(expected);
+      for (T elementInActual : actual) {
+        if (isActualElementInExpected(elementInActual, copyOfExpected)) {
+          // remove the element otherwise a duplicate would be found in the case if there is one in actual
+          iterablesRemoveFirst(copyOfExpected, elementInActual);
+        } else {
+          missingInFirst.add(elementInActual);
+        }
+      }
+      return unmodifiableList(missingInFirst);
+    }
+
+    private boolean isActualElementInExpected(T elementInActual, List<T> copyOfExpected) {
+      // the order of comparisonStrategy.areEqual is important if element comparison is not symmetrical, we must compare actual to
+      // expected but not expected to actual, for ex recursive comparison where:
+      // - actual element is PersonDto, expected a list of Person
+      // - Person has more fields than PersonDto => comparing PersonDto to Person is ok as it looks at PersonDto fields only,
+      // --- the opposite always fails as the reference fields are Person fields and PersonDto does not have all of them.
+      return copyOfExpected.stream().anyMatch(expectedElement -> comparisonStrategy.areEqual(elementInActual, expectedElement));
+    }
+
+    private List<T> missingActualElements(Iterable<T> actual, Iterable<T> expected) {
+      List<T> missingInExpected = new ArrayList<>();
+      // use a copy to deal correctly with potential duplicates
+      List<T> copyOfActual = newArrayList(actual);
+      for (T expectedElement : expected) {
+        if (iterableContains(copyOfActual, expectedElement)) {
+          // remove the element otherwise a duplicate would be found in the case if there is one in actual
+          iterablesRemoveFirst(copyOfActual, expectedElement);
+        } else {
+          missingInExpected.add(expectedElement);
+        }
+      }
+      return unmodifiableList(missingInExpected);
+    }
+
+    private boolean iterableContains(Iterable<?> actual, T expectedElement) {
+      return comparisonStrategy.iterableContains(actual, expectedElement);
+    }
+
+    private void iterablesRemoveFirst(Iterable<?> actual, T value) {
+      comparisonStrategy.iterablesRemoveFirst(actual, value);
     }
   }
 
