@@ -29,8 +29,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 
+import org.assertj.core.error.BinaryDiffResult;
 import org.assertj.core.internal.BinaryDiff;
-import org.assertj.core.internal.BinaryDiffResult;
 import org.junit.jupiter.api.Test;
 
 class InputStreamAssert_hasBinaryContent_Test {

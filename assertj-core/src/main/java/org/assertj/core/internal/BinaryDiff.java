@@ -23,6 +23,8 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import org.assertj.core.error.BinaryDiffResult;
+
 /**
  * Compares the binary content of two inputStreams/paths.
  * 

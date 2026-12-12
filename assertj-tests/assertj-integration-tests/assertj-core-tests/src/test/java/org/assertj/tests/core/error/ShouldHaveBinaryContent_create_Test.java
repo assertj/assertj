@@ -21,7 +21,7 @@ import static org.assertj.core.error.ShouldHaveBinaryContent.shouldHaveBinaryCon
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 
-import org.assertj.core.internal.BinaryDiffResult;
+import org.assertj.core.error.BinaryDiffResult;
 import org.assertj.tests.core.testkit.TestDescription;
 import org.junit.jupiter.api.Test;
 

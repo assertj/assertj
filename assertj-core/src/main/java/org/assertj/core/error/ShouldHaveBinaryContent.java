@@ -19,8 +19,6 @@ import java.io.File;
 import java.io.InputStream;
 import java.nio.file.Path;
 
-import org.assertj.core.internal.BinaryDiffResult;
-
 /**
  * Creates an error message indicating that an assertion that verifies that a file/path has a given binary content failed.
  *

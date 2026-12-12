@@ -26,7 +26,7 @@ import java.io.InputStream;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 
-import org.assertj.core.internal.DigestDiff;
+import org.assertj.core.error.DigestDiff;
 import org.assertj.tests.core.testkit.TestDescription;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -33,7 +33,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.core.internal.IndexedDiff;
+import org.assertj.core.error.IndexedDiff;
 import org.junit.jupiter.api.Test;
 
 /// @author Joel Costigliola

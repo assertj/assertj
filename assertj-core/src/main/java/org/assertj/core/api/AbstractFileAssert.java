@@ -74,10 +74,10 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 import org.assertj.core.annotation.CheckReturnValue;
+import org.assertj.core.error.BinaryDiffResult;
+import org.assertj.core.error.DigestDiff;
 import org.assertj.core.internal.BinaryDiff;
-import org.assertj.core.internal.BinaryDiffResult;
 import org.assertj.core.internal.Diff;
-import org.assertj.core.internal.DigestDiff;
 import org.assertj.core.internal.FileContent;
 import org.assertj.core.util.diff.Delta;
 

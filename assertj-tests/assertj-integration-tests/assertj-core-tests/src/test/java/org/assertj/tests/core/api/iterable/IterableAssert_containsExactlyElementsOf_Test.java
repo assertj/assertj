@@ -29,7 +29,7 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import java.util.List;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.core.internal.IndexedDiff;
+import org.assertj.core.error.IndexedDiff;
 import org.junit.jupiter.api.Test;
 
 /// @author Jean-Christophe Gay

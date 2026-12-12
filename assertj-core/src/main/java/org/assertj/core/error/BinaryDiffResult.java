@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.core.internal;
+package org.assertj.core.error;
 
 /**
  * Value class to hold the result of comparing two binary streams.

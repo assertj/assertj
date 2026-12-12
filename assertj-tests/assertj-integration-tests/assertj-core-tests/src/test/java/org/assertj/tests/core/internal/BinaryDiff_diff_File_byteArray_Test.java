@@ -23,8 +23,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import org.assertj.core.error.BinaryDiffResult;
 import org.assertj.core.internal.BinaryDiff;
-import org.assertj.core.internal.BinaryDiffResult;
 import org.assertj.tests.core.testkit.PathFactory;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
