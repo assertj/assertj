@@ -21,8 +21,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.MapEntry.entry;
 import static org.assertj.core.error.ShouldNotContain.shouldNotContain;
-import static org.assertj.core.internal.ErrorMessages.entriesToLookForIsEmpty;
-import static org.assertj.core.internal.ErrorMessages.entriesToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
@@ -72,7 +70,7 @@ class MapAssert_doesNotContain_Test {
     // WHEN
     var iae = catchIllegalArgumentException(() -> assertThat(ACTUAL).doesNotContain());
     // THEN
-    then(iae).hasMessage(entriesToLookForIsEmpty());
+    then(iae).hasMessage("The array of entries to look for should not be empty");
   }
 
   @Test
@@ -82,7 +80,7 @@ class MapAssert_doesNotContain_Test {
     // WHEN
     var npe = catchNullPointerException(() -> assertThat(ACTUAL).doesNotContain(entries));
     // THEN
-    then(npe).hasMessage(entriesToLookForIsNull());
+    then(npe).hasMessage("The array of entries to look for should not be null");
   }
 
   @Test

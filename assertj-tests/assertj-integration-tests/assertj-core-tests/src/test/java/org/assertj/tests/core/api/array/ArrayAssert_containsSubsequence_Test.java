@@ -21,7 +21,6 @@ import static org.assertj.core.error.ActualIsNotEmpty.actualIsNotEmpty;
 import static org.assertj.core.error.ShouldContainSubsequence.actualDoesNotHaveEnoughElementsToContainSubsequence;
 import static org.assertj.core.error.ShouldContainSubsequence.shouldContainSubsequence;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
@@ -110,7 +109,7 @@ class ArrayAssert_containsSubsequence_Test {
     // WHEN
     var exception = catchNullPointerException(() -> type.containsSubsequence(type.assertThat(actual), null));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @ParameterizedTest
@@ -209,7 +208,7 @@ class ArrayAssert_containsSubsequence_Test {
     var exception = catchNullPointerException(() -> type.containsSubsequence(type.assertThatUsingElementComparator(actual),
                                                                              null));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @ParameterizedTest

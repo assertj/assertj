@@ -26,8 +26,6 @@ import static org.assertj.core.error.ShouldHaveSizeGreaterThanOrEqualTo.shouldHa
 import static org.assertj.core.error.ShouldHaveSizeLessThan.shouldHaveSizeLessThan;
 import static org.assertj.core.error.ShouldHaveSizeLessThanOrEqualTo.shouldHaveSizeLessThanOrEqualTo;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.nullSequence;
-import static org.assertj.core.internal.ErrorMessages.nullSubsequence;
 import static org.assertj.core.util.Arrays.isArrayEmpty;
 import static org.assertj.core.util.IterableUtil.sizeOf;
 
@@ -299,7 +297,7 @@ public final class CommonValidations {
    * @param sequence the sequence to check
    */
   public static void checkSequenceIsNotNull(Object sequence) {
-    requireNonNull(sequence, nullSequence());
+    requireNonNull(sequence, "The sequence of values should not be null");
   }
 
   /**
@@ -308,7 +306,7 @@ public final class CommonValidations {
    * @param subsequence the subsequence to check
    */
   public static void checkSubsequenceIsNotNull(Object subsequence) {
-    requireNonNull(subsequence, nullSubsequence());
+    requireNonNull(subsequence, "The subsequence of values should not be null");
   }
 
   /// Verifies that the given condition is not `null`.
@@ -333,7 +331,7 @@ public final class CommonValidations {
    * @return the exception
    */
   public static NullPointerException arrayOfValuesToLookForIsNull() {
-    return new NullPointerException(ErrorMessages.arrayOfValuesToLookForIsNull());
+    return new NullPointerException("The array of values to look for should not be null");
   }
 
   /**
@@ -342,7 +340,7 @@ public final class CommonValidations {
    * @return the exception
    */
   public static NullPointerException iterableToLookForIsNull() {
-    return new NullPointerException(ErrorMessages.iterableToLookForIsNull());
+    return new NullPointerException("The iterable to look for should not be null");
   }
 
   /**
@@ -351,7 +349,7 @@ public final class CommonValidations {
    * @return the exception
    */
   public static NullPointerException iterableOfValuesToLookForIsNull() {
-    return new NullPointerException(ErrorMessages.iterableValuesToLookForIsNull());
+    return new NullPointerException("The iterable of values to look for should not be null");
   }
 
   /**
@@ -360,7 +358,7 @@ public final class CommonValidations {
    * @return the exception
    */
   public static IllegalArgumentException arrayOfValuesToLookForIsEmpty() {
-    return new IllegalArgumentException(ErrorMessages.arrayOfValuesToLookForIsEmpty());
+    return new IllegalArgumentException("The array of values to look for should not be empty");
   }
 
   /**
@@ -369,7 +367,7 @@ public final class CommonValidations {
    * @return the exception
    */
   public static IllegalArgumentException iterableOfValuesToLookForIsEmpty() {
-    return new IllegalArgumentException(ErrorMessages.iterableValuesToLookForIsEmpty());
+    return new IllegalArgumentException("The iterable of values to look for should not be empty");
   }
 
   /**

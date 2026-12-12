@@ -18,7 +18,6 @@ package org.assertj.tests.core.api.list;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.testkit.ObjectArrays.emptyArray;
@@ -55,7 +54,7 @@ class ListAssert_startsWith_Test {
   void should_fail_if_sequence_is_null() {
     // GIVEN/WHEN/THEN
     assertThatNullPointerException().isThrownBy(() -> assertThat(infiniteStream).startsWith((String[]) null))
-                                    .withMessage(valuesToLookForIsNull());
+                                    .withMessage("The array of values to look for should not be null");
   }
 
   @Test

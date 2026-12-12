@@ -22,7 +22,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ActualIsNotEmpty.actualIsNotEmpty;
 import static org.assertj.core.error.ShouldContainAnyOf.shouldContainAnyOf;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.tests.core.testkit.Name.name;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
@@ -97,7 +96,7 @@ class IterableAssert_containsAnyOf_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(list("Luke", "Yoda", "Leia")).containsAnyOf(values));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @Test

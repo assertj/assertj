@@ -17,8 +17,6 @@ package org.assertj.tests.core.data;
 
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.internal.ErrorMessages.offsetValueIsNotPositive;
-import static org.assertj.core.internal.ErrorMessages.strictOffsetValueIsNotStrictlyPositive;
 
 import org.assertj.core.data.Offset;
 import org.junit.jupiter.api.Test;
@@ -60,7 +58,7 @@ class Offset_Test {
     Throwable thrown = catchThrowable(() -> Offset.offset(value));
     // THEN
     then(thrown).isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(offsetValueIsNotPositive());
+                .hasMessage("An offset value should be greater than or equal to zero");
   }
 
   @ParameterizedTest
@@ -87,7 +85,7 @@ class Offset_Test {
     Throwable thrown = catchThrowable(() -> Offset.strictOffset(value));
     // THEN
     then(thrown).isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(strictOffsetValueIsNotStrictlyPositive());
+                .hasMessage("A strict offset value should be greater than zero");
   }
 
   @Test

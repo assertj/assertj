@@ -25,8 +25,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.MapEntry.entry;
 import static org.assertj.core.error.ShouldContainValues.shouldContainValues;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsEmpty;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Sets.set;
 import static org.assertj.tests.core.testkit.MapSuppliers.MODIFIABLE_MAPS;
@@ -69,7 +67,7 @@ class MapAssert_containsValues_Test {
     // WHEN
     var npe = catchNullPointerException(() -> assertThat(actual).containsValues(values));
     // THEN
-    then(npe).hasMessage(valuesToLookForIsNull());
+    then(npe).hasMessage("The array of values to look for should not be null");
   }
 
   @Test
@@ -80,7 +78,7 @@ class MapAssert_containsValues_Test {
     // WHEN
     var iae = catchIllegalArgumentException(() -> assertThat(actual).containsValues(values));
     // THEN
-    then(iae).hasMessage(valuesToLookForIsEmpty());
+    then(iae).hasMessage("The array of values to look for should not be empty");
   }
 
   @Test

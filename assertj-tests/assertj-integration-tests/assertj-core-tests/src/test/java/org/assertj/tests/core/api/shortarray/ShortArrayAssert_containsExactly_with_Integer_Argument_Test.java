@@ -19,7 +19,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldContainExactly.elementsDifferAtIndex;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.tests.core.testkit.ShortArrays.arrayOf;
 import static org.assertj.tests.core.testkit.ShortArrays.emptyArray;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
@@ -42,7 +41,7 @@ class ShortArrayAssert_containsExactly_with_Integer_Argument_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(emptyArray()).containsExactly(values));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @Test

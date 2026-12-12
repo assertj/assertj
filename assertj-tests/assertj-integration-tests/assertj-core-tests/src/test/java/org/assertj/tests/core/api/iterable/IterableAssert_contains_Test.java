@@ -24,7 +24,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ActualIsNotEmpty.actualIsNotEmpty;
 import static org.assertj.core.error.ShouldContain.shouldContain;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Sets.set;
@@ -65,7 +64,7 @@ class IterableAssert_contains_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(list("Luke", "Yoda", "Leia")).contains(values));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @Test

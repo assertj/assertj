@@ -26,8 +26,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.MapEntry.entry;
 import static org.assertj.core.error.ShouldContainOnlyKeys.shouldContainOnlyKeys;
-import static org.assertj.core.internal.ErrorMessages.keysToLookForIsEmpty;
-import static org.assertj.core.internal.ErrorMessages.keysToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.core.util.Lists.list;
@@ -76,7 +74,7 @@ class MapAssert_containsOnlyKeys_with_Iterable_Test {
     // WHEN
     var thrown = catchNullPointerException(() -> assertThat(ACTUAL).containsOnlyKeys(keys));
     // THEN
-    then(thrown).hasMessage(keysToLookForIsNull("keys iterable"));
+    then(thrown).hasMessage("The keys iterable to look for should not be null");
   }
 
   @Test
@@ -86,7 +84,7 @@ class MapAssert_containsOnlyKeys_with_Iterable_Test {
     // WHEN
     var thrown = catchIllegalArgumentException(() -> assertThat(ACTUAL).containsOnlyKeys(keys));
     // THEN
-    then(thrown).hasMessage(keysToLookForIsEmpty("keys iterable"));
+    then(thrown).hasMessage("The keys iterable to look for should not be empty");
   }
 
   @Test

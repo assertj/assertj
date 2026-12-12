@@ -22,8 +22,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.error.ShouldNotContain.shouldNotContain;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsEmpty;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
@@ -56,7 +54,7 @@ class IterableAssert_doesNotContain_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(actual).doesNotContain(values));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @Test
@@ -64,7 +62,7 @@ class IterableAssert_doesNotContain_Test {
     // WHEN
     var exception = catchIllegalArgumentException(() -> assertThat(ACTUAL).doesNotContain());
     // THEN
-    then(exception).hasMessage(valuesToLookForIsEmpty());
+    then(exception).hasMessage("The array of values to look for should not be empty");
   }
 
   @Test

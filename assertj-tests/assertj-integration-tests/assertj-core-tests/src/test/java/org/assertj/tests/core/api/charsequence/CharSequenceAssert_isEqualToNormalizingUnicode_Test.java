@@ -19,7 +19,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeEqualNormalizingUnicode.shouldBeEqualNormalizingUnicode;
-import static org.assertj.core.internal.ErrorMessages.charSequenceToLookForIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
@@ -40,7 +39,7 @@ class CharSequenceAssert_isEqualToNormalizingUnicode_Test {
     // WHEN
     var npe = catchNullPointerException(() -> assertThat(actual).isEqualToNormalizingUnicode(null));
     // THEN
-    then(npe).hasMessage(charSequenceToLookForIsNull());
+    then(npe).hasMessage("The char sequence to look for should not be null");
   }
 
   @Test

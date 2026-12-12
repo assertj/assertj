@@ -21,8 +21,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.error.ShouldNotContain.shouldNotContain;
-import static org.assertj.core.internal.ErrorMessages.iterableValuesToLookForIsEmpty;
-import static org.assertj.core.internal.ErrorMessages.iterableValuesToLookForIsNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
@@ -57,7 +55,7 @@ class ObjectArrayAssert_doesNotContainAnyElementsOf_Test {
     // WHEN
     var exception = catchIllegalArgumentException(() -> assertThat(ACTUAL).doesNotContainAnyElementsOf(values));
     // THEN
-    then(exception).hasMessage(iterableValuesToLookForIsEmpty());
+    then(exception).hasMessage("The iterable of values to look for should not be empty");
   }
 
   @Test
@@ -67,7 +65,7 @@ class ObjectArrayAssert_doesNotContainAnyElementsOf_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(ACTUAL).doesNotContainAnyElementsOf(values));
     // THEN
-    then(exception).hasMessage(iterableValuesToLookForIsNull());
+    then(exception).hasMessage("The iterable of values to look for should not be null");
   }
 
   @Test

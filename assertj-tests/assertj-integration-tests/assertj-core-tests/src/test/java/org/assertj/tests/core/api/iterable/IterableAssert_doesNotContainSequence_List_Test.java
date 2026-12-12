@@ -22,8 +22,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.error.ShouldNotContainSequence.shouldNotContainSequence;
-import static org.assertj.core.internal.ErrorMessages.emptySequence;
-import static org.assertj.core.internal.ErrorMessages.nullSequence;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.List;
@@ -53,7 +51,7 @@ class IterableAssert_doesNotContainSequence_List_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(ACTUAL).doesNotContainSequence(sequence));
     // THEN
-    then(exception).hasMessage(nullSequence());
+    then(exception).hasMessage("The sequence of values should not be null");
   }
 
   @Test
@@ -63,7 +61,7 @@ class IterableAssert_doesNotContainSequence_List_Test {
     // WHEN
     var exception = catchIllegalArgumentException(() -> assertThat(ACTUAL).doesNotContainSequence(sequence));
     // THEN
-    then(exception).hasMessage(emptySequence());
+    then(exception).hasMessage("The sequence of values should not be empty");
   }
 
   @Test

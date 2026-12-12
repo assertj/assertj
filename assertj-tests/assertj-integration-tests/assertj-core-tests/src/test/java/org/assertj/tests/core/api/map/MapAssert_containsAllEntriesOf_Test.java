@@ -22,7 +22,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.MapEntry.entry;
 import static org.assertj.core.error.ShouldContainEntries.shouldContainEntries;
-import static org.assertj.core.internal.ErrorMessages.mapOfEntriesToLookForIsNull;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.core.util.Sets.set;
@@ -87,7 +86,7 @@ class MapAssert_containsAllEntriesOf_Test {
     // WHEN
     var npe = catchNullPointerException(() -> assertThat(ACTUAL).containsAllEntriesOf(other));
     // THEN
-    then(npe).hasMessage(mapOfEntriesToLookForIsNull());
+    then(npe).hasMessage("The map of entries to look for should not be null");
   }
 
   @Test

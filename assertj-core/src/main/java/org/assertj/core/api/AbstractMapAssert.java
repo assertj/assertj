@@ -55,12 +55,6 @@ import static org.assertj.core.internal.CommonValidations.checkSizeLessThan;
 import static org.assertj.core.internal.CommonValidations.checkSizeLessThanOrEqualTo;
 import static org.assertj.core.internal.CommonValidations.checkSizes;
 import static org.assertj.core.internal.CommonValidations.hasSameSizeAsCheck;
-import static org.assertj.core.internal.ErrorMessages.entriesToLookForIsNull;
-import static org.assertj.core.internal.ErrorMessages.entryToLookForIsNull;
-import static org.assertj.core.internal.ErrorMessages.keysToLookForIsEmpty;
-import static org.assertj.core.internal.ErrorMessages.keysToLookForIsNull;
-import static org.assertj.core.internal.ErrorMessages.mapOfEntriesToLookForIsNull;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsEmpty;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Arrays.asList;
 import static org.assertj.core.util.Arrays.isArray;
@@ -2642,4 +2636,29 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     return valueEquals != null ? valueEquals.test(actualEntryValue, expectedEntryValue)
         : deepEquals(actualEntryValue, expectedEntryValue);
   }
+
+  private static String keysToLookForIsEmpty(String placeholder) {
+    return "The %s to look for should not be empty".formatted(placeholder);
+  }
+
+  private static String keysToLookForIsNull(String placeholder) {
+    return "The %s to look for should not be null".formatted(placeholder);
+  }
+
+  private static String entriesToLookForIsNull() {
+    return "The array of entries to look for should not be null";
+  }
+
+  private static String mapOfEntriesToLookForIsNull() {
+    return "The map of entries to look for should not be null";
+  }
+
+  private static String entryToLookForIsNull() {
+    return "Entries to look for should not be null";
+  }
+
+  private static String valuesToLookForIsEmpty() {
+    return "The array of values to look for should not be empty";
+  }
+
 }

@@ -21,7 +21,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ActualIsNotEmpty.actualIsNotEmpty;
 import static org.assertj.core.error.ShouldContainOnly.shouldContainOnly;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
@@ -73,7 +72,7 @@ class ObjectArrayAssert_hasSameElementsAs_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(ACTUAL).hasSameElementsAs(values));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @Test

@@ -17,7 +17,6 @@ package org.assertj.core.api;
 
 import static java.util.Arrays.asList;
 import static java.util.Collections.unmodifiableList;
-import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toCollection;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.StreamSupport.stream;
@@ -87,10 +86,6 @@ import static org.assertj.core.internal.CommonValidations.failIfEmptySinceActual
 import static org.assertj.core.internal.CommonValidations.hasSameSizeAsCheck;
 import static org.assertj.core.internal.CommonValidations.iterableOfValuesToLookForIsEmpty;
 import static org.assertj.core.internal.CommonValidations.iterableOfValuesToLookForIsNull;
-import static org.assertj.core.internal.ErrorMessages.emptySequence;
-import static org.assertj.core.internal.ErrorMessages.emptySubsequence;
-import static org.assertj.core.internal.ErrorMessages.nullSequence;
-import static org.assertj.core.internal.ErrorMessages.nullSubsequence;
 import static org.assertj.core.internal.IterableElementsAssertions.byPassingAssertions;
 import static org.assertj.core.internal.TypeComparators.defaultTypeComparators;
 import static org.assertj.core.util.Arrays.isArray;
@@ -4006,7 +4001,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   }
 
   private void assertIterableDoesNotContainSequence(Object[] sequence) {
-    requireNonNull(sequence, nullSequence());
+    checkSequenceIsNotNull(sequence);
     if (sequence.length == 0) throw new IllegalArgumentException(emptySequence());
     isNotNull();
     // check for elements in values that are missing in actual.
@@ -4053,7 +4048,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   }
 
   private void assertIterableDoesNotContainSubsequence(Object[] subsequence) {
-    requireNonNull(subsequence, nullSubsequence());
+    checkSubsequenceIsNotNull(subsequence);
     if (subsequence.length == 0) throw new IllegalArgumentException(emptySubsequence());
     isNotNull();
 
@@ -4446,6 +4441,14 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
       return (SELF) new FactoryBasedAssert<>(iterable, assertFactory);
     }
 
+  }
+
+  private static String emptySequence() {
+    return "The sequence of values should not be empty";
+  }
+
+  private static String emptySubsequence() {
+    return "The subsequence of values should not be empty";
   }
 
 }

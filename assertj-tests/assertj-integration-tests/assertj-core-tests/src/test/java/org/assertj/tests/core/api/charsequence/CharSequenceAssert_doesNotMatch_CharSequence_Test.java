@@ -21,7 +21,6 @@ import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.error.ShouldNotMatchPattern.shouldNotMatch;
-import static org.assertj.core.internal.ErrorMessages.regexPatternIsNull;
 import static org.assertj.tests.core.testkit.TestData.matchAnything;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
@@ -42,7 +41,7 @@ class CharSequenceAssert_doesNotMatch_CharSequence_Test {
     // WHEN
     var npe = catchNullPointerException(() -> assertThat(ACTUAL).doesNotMatch(regex));
     // THEN
-    then(npe).hasMessage(regexPatternIsNull());
+    then(npe).hasMessage("The regular expression pattern to match should not be null");
   }
 
   @Test
@@ -86,7 +85,7 @@ class CharSequenceAssert_doesNotMatch_CharSequence_Test {
     var npe = catchNullPointerException(() -> assertThat(ACTUAL).usingComparator(CaseInsensitiveStringComparator.INSTANCE)
                                                                 .doesNotMatch(regex));
     // THEN
-    then(npe).hasMessage(regexPatternIsNull());
+    then(npe).hasMessage("The regular expression pattern to match should not be null");
   }
 
   @Test

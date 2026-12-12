@@ -19,7 +19,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldContainSequence.shouldContainSequence;
-import static org.assertj.core.internal.ErrorMessages.nullSequence;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
@@ -41,7 +40,7 @@ class ObjectArrayAssert_containsSequence_List_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(ACTUAL).containsSequence(sequence));
     // THEN
-    then(exception).hasMessage(nullSequence());
+    then(exception).hasMessage("The sequence of values should not be null");
   }
 
   @Test

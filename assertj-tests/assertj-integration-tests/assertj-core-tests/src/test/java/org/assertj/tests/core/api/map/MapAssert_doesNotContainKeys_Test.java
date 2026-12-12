@@ -24,7 +24,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.MapEntry.entry;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.error.ShouldNotContainKeys.shouldNotContainKeys;
-import static org.assertj.core.internal.ErrorMessages.keysToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Sets.set;
 import static org.assertj.tests.core.testkit.MapSuppliers.CASE_INSENSITIVE_MAPS;
@@ -68,7 +67,7 @@ class MapAssert_doesNotContainKeys_Test {
     // WHEN
     var npe = catchNullPointerException(() -> assertThat(actual).doesNotContainKeys(keys));
     // THEN
-    then(npe).hasMessage(keysToLookForIsNull("array of keys"));
+    then(npe).hasMessage("The array of keys to look for should not be null");
   }
 
   @ParameterizedTest

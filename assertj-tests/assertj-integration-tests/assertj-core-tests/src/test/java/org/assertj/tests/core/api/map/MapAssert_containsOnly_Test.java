@@ -25,7 +25,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.MapEntry.entry;
 import static org.assertj.core.error.ShouldBeEmpty.shouldBeEmpty;
 import static org.assertj.core.error.ShouldContainOnly.shouldContainOnly;
-import static org.assertj.core.internal.ErrorMessages.entriesToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.core.util.Lists.list;
@@ -78,7 +77,7 @@ class MapAssert_containsOnly_Test {
     // WHEN
     var npe = catchNullPointerException(() -> assertThat(ACTUAL).containsOnly(entries));
     // THEN
-    then(npe).hasMessage(entriesToLookForIsNull());
+    then(npe).hasMessage("The array of entries to look for should not be null");
   }
 
   @Test

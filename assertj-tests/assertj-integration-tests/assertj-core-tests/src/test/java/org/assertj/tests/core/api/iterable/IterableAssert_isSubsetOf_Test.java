@@ -21,7 +21,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeSubsetOf.shouldBeSubsetOf;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.iterableToLookForIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.List;
@@ -51,7 +50,7 @@ class IterableAssert_isSubsetOf_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(List.of("Yoda", "Luke")).isSubsetOf(values));
     // THEN
-    then(exception).hasMessage(iterableToLookForIsNull());
+    then(exception).hasMessage("The iterable to look for should not be null");
   }
 
   @Test

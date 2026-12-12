@@ -25,8 +25,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.MapEntry.entry;
 import static org.assertj.core.error.ShouldContainOnlyKeys.shouldContainOnlyKeys;
-import static org.assertj.core.internal.ErrorMessages.keysToLookForIsEmpty;
-import static org.assertj.core.internal.ErrorMessages.keysToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.core.util.Lists.list;
@@ -75,7 +73,7 @@ class MapAssert_containsOnlyKeys_Test {
     // WHEN
     var thrown = catchNullPointerException(() -> assertThat(ACTUAL).containsOnlyKeys(keys));
     // THEN
-    then(thrown).hasMessage(keysToLookForIsNull("array of keys"));
+    then(thrown).hasMessage("The array of keys to look for should not be null");
   }
 
   @Test
@@ -85,7 +83,7 @@ class MapAssert_containsOnlyKeys_Test {
     // WHEN
     var thrown = catchIllegalArgumentException(() -> assertThat(ACTUAL).containsOnlyKeys(keys));
     // THEN
-    then(thrown).hasMessage(keysToLookForIsEmpty("array of keys"));
+    then(thrown).hasMessage("The array of keys to look for should not be empty");
   }
 
   @ParameterizedTest

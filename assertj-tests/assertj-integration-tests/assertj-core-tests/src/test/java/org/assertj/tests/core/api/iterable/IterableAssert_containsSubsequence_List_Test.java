@@ -22,7 +22,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ActualIsNotEmpty.actualIsNotEmpty;
 import static org.assertj.core.error.ShouldContainSubsequence.shouldContainSubsequence;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.nullSubsequence;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
@@ -44,7 +43,7 @@ class IterableAssert_containsSubsequence_List_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(actual).containsSubsequence(subsequence));
     // THEN
-    then(exception).hasMessage(nullSubsequence());
+    then(exception).hasMessage("The subsequence of values should not be null");
   }
 
   @Test

@@ -24,7 +24,6 @@ import static org.assertj.core.configuration.Configuration.MAX_INDICES_FOR_PRINT
 import static org.assertj.core.error.ShouldContainExactly.shouldContainExactly;
 import static org.assertj.core.error.ShouldContainExactly.shouldContainExactlyWithIndexes;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.tests.core.testkit.SinglyIterableFactory.createSinglyIterable;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
@@ -81,7 +80,7 @@ class IterableAssert_containsExactly_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(List.<String> of()).containsExactly(values));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @Test

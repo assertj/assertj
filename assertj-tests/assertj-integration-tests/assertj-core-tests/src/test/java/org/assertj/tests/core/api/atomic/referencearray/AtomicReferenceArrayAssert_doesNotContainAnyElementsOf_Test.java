@@ -21,8 +21,6 @@ import static org.assertj.core.api.Assertions.catchIllegalArgumentException;
 import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotContain.shouldNotContain;
-import static org.assertj.core.internal.ErrorMessages.iterableValuesToLookForIsEmpty;
-import static org.assertj.core.internal.ErrorMessages.iterableValuesToLookForIsNull;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
 import static org.assertj.tests.core.testkit.ObjectArrays.arrayOf;
@@ -54,7 +52,7 @@ class AtomicReferenceArrayAssert_doesNotContainAnyElementsOf_Test {
     // WHEN
     var exception = catchIllegalArgumentException(() -> assertThat(ACTUAL).doesNotContainAnyElementsOf(List.of()));
     // THEN
-    then(exception).hasMessage(iterableValuesToLookForIsEmpty());
+    then(exception).hasMessage("The iterable of values to look for should not be empty");
   }
 
   @Test
@@ -64,7 +62,7 @@ class AtomicReferenceArrayAssert_doesNotContainAnyElementsOf_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(ACTUAL).doesNotContainAnyElementsOf(values));
     // THEN
-    then(exception).hasMessage(iterableValuesToLookForIsNull());
+    then(exception).hasMessage("The iterable of values to look for should not be null");
   }
 
   @Test

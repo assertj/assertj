@@ -21,7 +21,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldContain.shouldContain;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.iterableToLookForIsNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
 import static org.assertj.tests.core.testkit.SinglyIterableFactory.createSinglyIterable;
@@ -67,7 +66,7 @@ class IterableAssert_containsAll_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(list("Luke", "Yoda", "Leia")).containsAll(values));
     // THEN
-    then(exception).hasMessage(iterableToLookForIsNull());
+    then(exception).hasMessage("The iterable to look for should not be null");
   }
 
   @Test

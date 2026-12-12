@@ -21,7 +21,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ActualIsNotEmpty.actualIsNotEmpty;
 import static org.assertj.core.error.ShouldContainExactly.elementsDifferAtIndex;
 import static org.assertj.core.error.ShouldContainExactly.shouldContainExactly;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.core.util.Arrays.asList;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.api.array.ArrayType.BYTE;
@@ -128,7 +127,7 @@ class ArrayAssert_containsExactly_Test {
     // WHEN
     var exception = catchNullPointerException(() -> type.containsExactly(type.assertThat(actual), null));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @ParameterizedTest
@@ -203,7 +202,7 @@ class ArrayAssert_containsExactly_Test {
     var exception = catchNullPointerException(() -> type.containsExactly(type.assertThatUsingElementComparator(actual),
                                                                          null));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @ParameterizedTest

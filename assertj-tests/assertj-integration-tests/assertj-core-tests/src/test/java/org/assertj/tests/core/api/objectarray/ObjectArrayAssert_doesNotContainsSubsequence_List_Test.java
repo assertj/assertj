@@ -19,7 +19,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotContainSubsequence.shouldNotContainSubsequence;
-import static org.assertj.core.internal.ErrorMessages.nullSubsequence;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
@@ -41,7 +40,7 @@ class ObjectArrayAssert_doesNotContainsSubsequence_List_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(ACTUAL).doesNotContainSubsequence(subsequence));
     // THEN
-    then(exception).hasMessage(nullSubsequence());
+    then(exception).hasMessage("The subsequence of values should not be null");
   }
 
   @Test

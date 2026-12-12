@@ -25,7 +25,6 @@ import static org.assertj.core.error.ShouldBeEmpty.shouldBeEmpty;
 import static org.assertj.core.error.ShouldContainExactly.elementsDifferAtIndex;
 import static org.assertj.core.error.ShouldContainExactly.shouldContainExactly;
 import static org.assertj.core.error.ShouldHaveSameSizeAs.shouldHaveSameSizeAs;
-import static org.assertj.core.internal.ErrorMessages.entriesToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Arrays.asList;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
@@ -62,7 +61,7 @@ class MapAssert_containsExactly_Test {
     // WHEN
     var npe = catchNullPointerException(() -> assertThat(ACTUAL).containsExactly(entries));
     // THEN
-    then(npe).hasMessage(entriesToLookForIsNull());
+    then(npe).hasMessage("The array of entries to look for should not be null");
   }
 
   @Test

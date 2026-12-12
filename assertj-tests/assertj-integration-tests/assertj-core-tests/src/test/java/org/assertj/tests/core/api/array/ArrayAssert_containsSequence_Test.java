@@ -20,7 +20,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ActualIsNotEmpty.actualIsNotEmpty;
 import static org.assertj.core.error.ShouldContainSequence.shouldContainSequence;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
@@ -101,7 +100,7 @@ class ArrayAssert_containsSequence_Test {
     // WHEN
     var exception = catchNullPointerException(() -> type.containsSequence(type.assertThat(actual), null));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @ParameterizedTest
@@ -172,7 +171,7 @@ class ArrayAssert_containsSequence_Test {
     var exception = catchNullPointerException(() -> type.containsSequence(type.assertThatUsingElementComparator(actual),
                                                                           null));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @ParameterizedTest

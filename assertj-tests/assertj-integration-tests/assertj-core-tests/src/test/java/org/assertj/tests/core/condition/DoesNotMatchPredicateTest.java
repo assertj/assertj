@@ -17,7 +17,6 @@ package org.assertj.tests.core.condition;
 
 import static java.lang.String.format;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.internal.ErrorMessages.predicateIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.Objects;
@@ -83,13 +82,13 @@ class DoesNotMatchPredicateTest implements WithAssertions {
   @Test
   void should_fail_if_given_predicate_is_null() {
     assertThatNullPointerException().isThrownBy(() -> assertThat(yoda).doesNotMatch(null))
-                                    .withMessage(predicateIsNull());
+                                    .withMessage("The predicate must not be null");
   }
 
   @Test
   void should_fail_if_given_predicate_with_description_is_null() {
     assertThatNullPointerException().isThrownBy(() -> assertThat(yoda).doesNotMatch(null, "whatever ..."))
-                                    .withMessage(predicateIsNull());
+                                    .withMessage("The predicate must not be null");
   }
 
   @Test

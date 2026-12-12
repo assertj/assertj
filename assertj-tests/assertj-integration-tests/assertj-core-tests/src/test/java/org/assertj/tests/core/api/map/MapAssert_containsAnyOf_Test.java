@@ -21,8 +21,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.MapEntry.entry;
 import static org.assertj.core.error.ShouldBeEmpty.shouldBeEmpty;
 import static org.assertj.core.error.ShouldContainAnyOf.shouldContainAnyOf;
-import static org.assertj.core.internal.ErrorMessages.entriesToLookForIsNull;
-import static org.assertj.core.internal.ErrorMessages.entryToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.testkit.Maps.mapOf;
@@ -82,7 +80,7 @@ class MapAssert_containsAnyOf_Test {
     // WHEN
     var npe = catchNullPointerException(() -> assertThat(ACTUAL).containsAnyOf(entries));
     // THEN
-    then(npe).hasMessage(entriesToLookForIsNull());
+    then(npe).hasMessage("The array of entries to look for should not be null");
   }
 
   @Test
@@ -93,7 +91,7 @@ class MapAssert_containsAnyOf_Test {
     // WHEN
     var npe = catchNullPointerException(() -> assertThat(ACTUAL).containsAnyOf(entries));
     // THEN
-    then(npe).hasMessage(entryToLookForIsNull());
+    then(npe).hasMessage("Entries to look for should not be null");
   }
 
   @Test

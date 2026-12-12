@@ -23,7 +23,6 @@ import static org.assertj.core.error.ActualIsNotEmpty.actualIsNotEmpty;
 import static org.assertj.core.error.ShouldContainSubsequence.actualDoesNotHaveEnoughElementsToContainSubsequence;
 import static org.assertj.core.error.ShouldContainSubsequence.shouldContainSubsequence;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
@@ -85,7 +84,7 @@ class IterableAssert_containsSubsequence_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(actual).containsSubsequence(subsequence));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @Test
@@ -179,7 +178,7 @@ class IterableAssert_containsSubsequence_Test {
     var exception = catchNullPointerException(() -> assertThat(actual).usingElementComparator(CASE_INSENSITIVE_ORDER)
                                                                       .containsSubsequence(subsequence));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @Test

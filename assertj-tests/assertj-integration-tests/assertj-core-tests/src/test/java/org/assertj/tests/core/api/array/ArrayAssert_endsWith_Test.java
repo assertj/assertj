@@ -19,7 +19,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldEndWith.shouldEndWith;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
@@ -92,7 +91,7 @@ class ArrayAssert_endsWith_Test {
     // WHEN
     var exception = catchNullPointerException(() -> type.endsWith(type.assertThat(actual), null));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @ParameterizedTest
@@ -150,7 +149,7 @@ class ArrayAssert_endsWith_Test {
     // WHEN
     var exception = catchNullPointerException(() -> type.endsWith(type.assertThatUsingElementComparator(actual), null));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @ParameterizedTest

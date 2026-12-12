@@ -22,8 +22,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.error.ShouldNotContainSubsequence.shouldNotContainSubsequence;
-import static org.assertj.core.internal.ErrorMessages.emptySubsequence;
-import static org.assertj.core.internal.ErrorMessages.nullSubsequence;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.List;
@@ -54,7 +52,7 @@ class IterableAssert_doesNotContainSubsequence_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(ACTUAL).doesNotContainSubsequence(subsequence));
     // THEN
-    then(exception).hasMessage(nullSubsequence());
+    then(exception).hasMessage("The subsequence of values should not be null");
   }
 
   @Test
@@ -62,7 +60,7 @@ class IterableAssert_doesNotContainSubsequence_Test {
     // WHEN
     var exception = catchIllegalArgumentException(() -> assertThat(ACTUAL).doesNotContainSubsequence());
     // THEN
-    then(exception).hasMessage(emptySubsequence());
+    then(exception).hasMessage("The subsequence of values should not be empty");
   }
 
   @Test

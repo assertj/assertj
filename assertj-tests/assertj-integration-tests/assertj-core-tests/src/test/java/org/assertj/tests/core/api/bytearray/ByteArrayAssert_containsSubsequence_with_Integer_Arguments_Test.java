@@ -21,7 +21,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ActualIsNotEmpty.actualIsNotEmpty;
 import static org.assertj.core.error.ShouldContainSubsequence.actualDoesNotHaveEnoughElementsToContainSubsequence;
 import static org.assertj.core.error.ShouldContainSubsequence.shouldContainSubsequence;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.testkit.ByteArrays.arrayOf;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
@@ -61,7 +60,7 @@ class ByteArrayAssert_containsSubsequence_with_Integer_Arguments_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(ACTUAL).containsSubsequence(subsequence));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @Test
@@ -142,7 +141,7 @@ class ByteArrayAssert_containsSubsequence_with_Integer_Arguments_Test {
     var exception = catchNullPointerException(() -> assertThat(ACTUAL).usingElementComparator(ABS_VALUE_COMPARATOR)
                                                                       .containsSubsequence(subsequence));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @Test
