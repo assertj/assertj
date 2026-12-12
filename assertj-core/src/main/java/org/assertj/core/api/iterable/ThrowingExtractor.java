@@ -17,19 +17,18 @@ package org.assertj.core.api.iterable;
 
 import java.util.function.Function;
 
-import org.assertj.core.api.AtomicReferenceArrayAssert;
-import org.assertj.core.api.ListAssert;
-import org.assertj.core.api.ObjectArrayAssert;
-
-/**
- * Function converting an element to another element. Used in {@link ListAssert#extracting(ThrowingExtractor)},
- * {@link ObjectArrayAssert#extracting(ThrowingExtractor)} and
- * {@link AtomicReferenceArrayAssert#extracting(ThrowingExtractor)}.
- *
- * @param <F> type of element from which the conversion happens
- * @param <T> target element type
- * @param <EXCEPTION> type of exception which might be thrown during conversion
- */
+/// Function converting an element to another element. Used in
+/// [org.assertj.core.api.ListAssert#extracting(ThrowingExtractor)],
+/// [org.assertj.core.api.ObjectArrayAssert#extracting(ThrowingExtractor)] and
+/// [org.assertj.core.api.AtomicReferenceArrayAssert#extracting(ThrowingExtractor)].
+///
+/// An existing extractor can be adapted with `ThrowingFunction.of(extractor::extractThrows)`.
+///
+/// @param <F> type of element from which the conversion happens
+/// @param <T> target element type
+/// @param <EXCEPTION> type of exception which might be thrown during conversion
+/// @deprecated Use [org.assertj.core.api.function.ThrowingFunction] instead.
+@Deprecated
 @FunctionalInterface
 public interface ThrowingExtractor<F, T, EXCEPTION extends Exception> extends Function<F, T> {
 
