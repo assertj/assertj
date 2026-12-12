@@ -3877,35 +3877,16 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     return comparatorsForElementPropertyOrFieldTypes;
   }
 
-  @SuppressWarnings({ "rawtypes", "unchecked" })
+  @SuppressWarnings({ "rawtypes" })
   @Override
   SELF withAssertionState(AbstractAssert assertInstance) {
+    super.withAssertionState(assertInstance);
     if (assertInstance instanceof AbstractObjectArrayAssert objectArrayAssert) {
-      return (SELF) super.withAssertionState(assertInstance).withElementComparisonStrategy(objectArrayAssert.elementComparisonStrategy)
-                                                            .withTypeComparators(objectArrayAssert.comparatorsByType)
-                                                            .withComparatorsForElementPropertyOrFieldNames(objectArrayAssert.comparatorsForElementPropertyOrFieldNames)
-                                                            .withComparatorsForElementPropertyOrFieldTypes(objectArrayAssert.comparatorsForElementPropertyOrFieldTypes);
+      elementComparisonStrategy = objectArrayAssert.elementComparisonStrategy;
+      comparatorsByType = objectArrayAssert.comparatorsByType;
+      comparatorsForElementPropertyOrFieldNames = objectArrayAssert.comparatorsForElementPropertyOrFieldNames;
+      comparatorsForElementPropertyOrFieldTypes = objectArrayAssert.comparatorsForElementPropertyOrFieldTypes;
     }
-    return super.withAssertionState(assertInstance);
-  }
-
-  SELF withElementComparisonStrategy(ComparisonStrategy elementComparisonStrategy) {
-    this.elementComparisonStrategy = elementComparisonStrategy;
-    return myself;
-  }
-
-  SELF withTypeComparators(TypeComparators comparatorsByType) {
-    this.comparatorsByType = comparatorsByType;
-    return myself;
-  }
-
-  SELF withComparatorsForElementPropertyOrFieldNames(Map<String, Comparator<?>> comparatorsForElementPropertyOrFieldNames) {
-    this.comparatorsForElementPropertyOrFieldNames = comparatorsForElementPropertyOrFieldNames;
-    return myself;
-  }
-
-  SELF withComparatorsForElementPropertyOrFieldTypes(TypeComparators comparatorsForElementPropertyOrFieldTypes) {
-    this.comparatorsForElementPropertyOrFieldTypes = comparatorsForElementPropertyOrFieldTypes;
     return myself;
   }
 

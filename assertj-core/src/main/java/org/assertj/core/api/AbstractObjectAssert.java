@@ -1077,20 +1077,11 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
   @SuppressWarnings({ "rawtypes" })
   @Override
   SELF withAssertionState(AbstractAssert assertInstance) {
+    super.withAssertionState(assertInstance);
     if (assertInstance instanceof AbstractObjectAssert objectAssert) {
-      return (SELF) super.withAssertionState(assertInstance).withTypeComparator(objectAssert.comparatorsByType)
-                                                            .withComparatorByPropertyOrField(objectAssert.comparatorsByPropertyOrField);
+      comparatorsByType = objectAssert.comparatorsByType;
+      comparatorsByPropertyOrField = objectAssert.comparatorsByPropertyOrField;
     }
-    return super.withAssertionState(assertInstance);
-  }
-
-  SELF withTypeComparator(TypeComparators comparatorsByType) {
-    this.comparatorsByType = comparatorsByType;
-    return myself;
-  }
-
-  SELF withComparatorByPropertyOrField(Map<String, Comparator<?>> comparatorsToPropagate) {
-    this.comparatorsByPropertyOrField = comparatorsToPropagate;
     return myself;
   }
 

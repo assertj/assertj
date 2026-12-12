@@ -3811,39 +3811,20 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   @SuppressWarnings({ "rawtypes" })
   @Override
   SELF withAssertionState(AbstractAssert assertInstance) {
+    super.withAssertionState(assertInstance);
     if (assertInstance instanceof AbstractIterableAssert iterableAssert) {
-      return (SELF) super.withAssertionState(assertInstance).withElementComparisonStrategy(iterableAssert.elementComparisonStrategy)
-                                                            .withTypeComparators(iterableAssert.comparatorsByType)
-                                                            .withComparatorsForElementPropertyOrFieldNames(iterableAssert.comparatorsForElementPropertyOrFieldNames)
-                                                            .withComparatorsForElementPropertyOrFieldTypes(iterableAssert.comparatorsForElementPropertyOrFieldTypes);
+      elementComparisonStrategy = iterableAssert.elementComparisonStrategy;
+      comparatorsByType = iterableAssert.comparatorsByType;
+      comparatorsForElementPropertyOrFieldNames = iterableAssert.comparatorsForElementPropertyOrFieldNames;
+      comparatorsForElementPropertyOrFieldTypes = iterableAssert.comparatorsForElementPropertyOrFieldTypes;
     }
     // we can go from ObjectArrayAssert -> IterableAssert when using extracting on an object array
-    if (assertInstance instanceof AbstractObjectArrayAssert objectArrayAssert) {
-      return (SELF) super.withAssertionState(assertInstance).withElementComparisonStrategy(objectArrayAssert.elementComparisonStrategy)
-                                                            .withTypeComparators(objectArrayAssert.comparatorsByType)
-                                                            .withComparatorsForElementPropertyOrFieldNames(objectArrayAssert.comparatorsForElementPropertyOrFieldNames)
-                                                            .withComparatorsForElementPropertyOrFieldTypes(objectArrayAssert.comparatorsForElementPropertyOrFieldTypes);
+    else if (assertInstance instanceof AbstractObjectArrayAssert objectArrayAssert) {
+      elementComparisonStrategy = objectArrayAssert.elementComparisonStrategy;
+      comparatorsByType = objectArrayAssert.comparatorsByType;
+      comparatorsForElementPropertyOrFieldNames = objectArrayAssert.comparatorsForElementPropertyOrFieldNames;
+      comparatorsForElementPropertyOrFieldTypes = objectArrayAssert.comparatorsForElementPropertyOrFieldTypes;
     }
-    return super.withAssertionState(assertInstance);
-  }
-
-  SELF withElementComparisonStrategy(ComparisonStrategy elementComparisonStrategy) {
-    this.elementComparisonStrategy = elementComparisonStrategy;
-    return myself;
-  }
-
-  SELF withTypeComparators(TypeComparators comparatorsByType) {
-    this.comparatorsByType = comparatorsByType;
-    return myself;
-  }
-
-  SELF withComparatorsForElementPropertyOrFieldNames(Map<String, Comparator<?>> comparatorsForElementPropertyOrFieldNames) {
-    this.comparatorsForElementPropertyOrFieldNames = comparatorsForElementPropertyOrFieldNames;
-    return myself;
-  }
-
-  SELF withComparatorsForElementPropertyOrFieldTypes(TypeComparators comparatorsForElementPropertyOrFieldTypes) {
-    this.comparatorsForElementPropertyOrFieldTypes = comparatorsForElementPropertyOrFieldTypes;
     return myself;
   }
 
