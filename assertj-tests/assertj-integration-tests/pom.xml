@@ -26,7 +26,7 @@
     <profile>
       <id>java-ea-incompatible</id>
       <activation>
-        <jdk>(,26)</jdk>
+        <jdk>(,28)</jdk>
       </activation>
       <modules>
         <module>assertj-core-groovy</module>

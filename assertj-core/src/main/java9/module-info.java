@@ -37,6 +37,7 @@ module org.assertj.core {
   exports org.assertj.core.util;
   exports org.assertj.core.util.diff;
   exports org.assertj.core.util.diff.myers;
+  exports org.assertj.core.util.function;
   exports org.assertj.core.util.introspection;
   exports org.assertj.core.util.xml;
 
