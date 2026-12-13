@@ -2,13 +2,430 @@
 
 This page lists the breaking changes to be aware of when upgrading from AssertJ 3.x to AssertJ 4.
 
-IMPORTANT: These upgrade notes are a work in progress and do not cover all the breaking changes in AssertJ 4 yet.
+Most of the removed API was deprecated in AssertJ 3.x: before upgrading, compile your tests against the latest 3.x release and fix the deprecation warnings, most of them point to the replacement described below.
+
+The first part, <<breaking-changes>>, covers the API changes (removed, moved or changed classes and methods) that make code written for AssertJ 3.x fail to compile.
+The second part, <<behavior-changes>>, covers the assertions that still compile but behave differently, which may make some of your tests fail or pass where they did not before.
+
+IMPORTANT: These upgrade notes are a work in progress and may not cover every change in AssertJ 4 yet.
 
 [[breaking-changes]]
 == Breaking changes
 
+[[java-17]]
+=== Java 17 is required
+
+AssertJ 4 requires Java 17 or newer, AssertJ 3.x only required Java 8.
+
+[[removed-entry-points]]
+=== Removed entry points
+
+The following entry point classes have been removed, use `Assertions` (or `BDDAssertions` / `WithAssertions`) instead:
+
+* `Java6Assertions` and `Java6BDDAssertions`
+* `Java6SoftAssertions`, `Java6BDDSoftAssertions`, `Java6JUnitSoftAssertions` and `Java6JUnitBDDSoftAssertions`, as well as the `Java6StandardSoftAssertionsProvider` and `Java6BDDSoftAssertionsProvider` interfaces: use `SoftAssertions` and `BDDSoftAssertions`
+* `AssertionsForClassTypes` and `AssertionsForInterfaceTypes`
+
+Switching to `Assertions` is usually a matter of changing the static import:
+
+[source,java]
+----
+// before
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+// after
+import static org.assertj.core.api.Assertions.assertThat;
+----
+
+In case of compiler ambiguity errors, use the type-specific helpers of `Assertions`, for example `assertThatObject(actual)`, `assertThatComparable(actual)` or `assertThatIterable(actual)`.
+
+`WithAssertions.doesNotHave(Condition)` has been removed because it clashed with `AbstractAssert.doesNotHave(Condition)` in assertion classes implementing `WithAssertions`, use `Assertions.doesNotHave(Condition)` instead.
+
+[[removed-soft-assertions]]
+=== Removed soft assertions classes
+
+JUnit 4 is no longer supported, the following classes have been removed:
+
+* `JUnitSoftAssertions` and `JUnitBDDSoftAssertions` (JUnit 4 rules)
+* `SoftAssertionsRule`
+* `PreferredAssumptionException.JUNIT4`
+
+The deprecated JUnit 5 soft assertions classes have been removed as well:
+
+* `JUnitJupiterSoftAssertions` and `JUnitJupiterBDDSoftAssertions`
+* `org.assertj.core.api.junit.jupiter.SoftlyExtension`
+
+Use `SoftAssertionsExtension` instead, it injects a `SoftAssertions` (or any `SoftAssertionsProvider`) field or parameter and calls `assertAll()` after each test.
+
+Before:
+
+[source,java]
+----
+// JUnit 4
+@Rule
+public final JUnitSoftAssertions softly = new JUnitSoftAssertions();
+
+// JUnit 5
+@RegisterExtension
+final JUnitJupiterSoftAssertions softly = new JUnitJupiterSoftAssertions();
+----
+
+After:
+
+[source,java]
+----
+@ExtendWith(SoftAssertionsExtension.class)
+class MyTest {
+
+  @InjectSoftAssertions
+  SoftAssertions softly;
+
+  @Test
+  void my_test() {
+    softly.assertThat("Frodo").startsWith("Fro");
+    // no need to call softly.assertAll(), SoftAssertionsExtension does it
+  }
+}
+----
+
+Tests that are not run with JUnit 5 can keep using `SoftAssertions` directly, either by calling `assertAll()` or with `SoftAssertions.assertSoftly(Consumer)`.
+
+Soft assertions and assumptions no longer rely on Byte Buddy proxies, so the proxy support classes `ErrorCollector`, `AssertJProxySetup` and `ProxifyMethodChangingTheObjectUnderTest` have been removed, as well as `Assumptions.generateAssumptionClass(Class)` and the `AbstractSoftAssertions.proxy(Class, Class, Object)` method (`SoftAssertionsProvider.proxy` is now a default method).
+Custom soft assertions classes that call `proxy(assertClass, actualClass, actual)` keep working: the assertion instance is now created by reflection (the assertion class needs a constructor taking the actual value) and collects its errors in the soft assertions provider.
+If you already have an assertion instance, `soft(assertion)` does the same without reflection.
+
+The protected `xxxForProxy` methods that assertion classes overrode to support soft assertions (for example `containsForProxy` or `extractingForProxy`) have been removed or renamed to `assertXxx` / `doXxx`, this only matters if you extended an AssertJ assertion class and overrode them.
+
+[[assert-with-comparator]]
+=== Comparator methods moved to `AssertWithComparator`
+
+`usingComparator(Comparator)`, `usingComparator(Comparator, String)`, `usingEquals(BiPredicate)`, `usingEquals(BiPredicate, String)` and `usingDefaultComparator()` have been moved from `Assert` / `AbstractAssert` to the new `AssertWithComparator` interface and `AbstractAssertWithComparator` class.
+
+Most assertion classes extend `AbstractAssertWithComparator`, so for them nothing changes at the source level, but you need to recompile your code.
+
+The following assertions do not support comparators anymore:
+
+* `Boolean` and `AtomicBoolean` assertions: in 3.x, `usingComparator` threw an `UnsupportedOperationException` anyway.
+* `Map` assertions: use `usingElementComparator(Comparator)` to compare entries, `usingEqualsForValues(BiPredicate)` to compare values, or `usingRecursiveComparison()`.
+* `Iterator` assertions: navigate to the remaining elements with `toIterable()` and use `usingComparator` or `usingElementComparator` on the `Iterable` assertion.
+
+If your code calls these methods through a variable typed as `Assert` or `AbstractAssert`, type it as `AssertWithComparator` or `AbstractAssertWithComparator` instead.
+If you wrote a custom assertion class that needs comparator support, extend `AbstractAssertWithComparator` instead of `AbstractAssert`:
+
+[source,java]
+----
+// before
+public class EmployeeAssert extends AbstractAssert<EmployeeAssert, Employee> { ... }
+// after
+public class EmployeeAssert extends AbstractAssertWithComparator<EmployeeAssert, Employee> { ... }
+----
+
+[[assert-actual]]
+=== `Assert.actual()` added
+
+`actual()`, which gives the object under test, is now declared in the `Assert` interface instead of `AbstractAssert`.
+Classes extending `AbstractAssert` are not impacted, but classes implementing `Assert` directly must now implement `actual()`.
+
+[[removed-deprecated-assertions]]
+=== Removed deprecated assertions
+
+The assertions below were deprecated in AssertJ 3.x and have been removed.
+
+[[removed-entry-point-methods]]
+==== Entry points and configuration
+
+[cols="1,1"]
+|===
+|Removed |Replacement
+
+|`assertThat(Iterable, AssertFactory)`, `assertThat(Iterable, Class)`, `assertThat(List, AssertFactory)`, `assertThat(List, Class)` and their `then` counterparts
+|navigation methods taking an `InstanceOfAssertFactory`, for example `assertThat(hobbits).first(STRING)`, or `assertThat(hobbits).withElementAssert(Assertions::assertThat)`
+
+|`catchThrowableOfType(ThrowingCallable, Class)`
+|`catchThrowableOfType(Class, ThrowingCallable)`
+
+|`setLenientDateParsing(boolean)` in `Assertions`, `BDDAssertions`, `WithAssertions` and `AbstractDateAssert`, `Configuration.setLenientDateParsing(boolean)`, `Configuration.lenientDateParsingEnabled()` and `Configuration.LENIENT_DATE_PARSING`
+|none, date strings are always parsed strictly
+
+|`asList()`
+|`asInstanceOf(InstanceOfAssertFactories.LIST)`
+|===
+
+[source,java]
+----
+// before
+assertThat(hobbits, StringAssert.class).first().startsWith("Fro");
+IOException e = catchThrowableOfType(() -> readFile(), IOException.class);
+// after
+assertThat(hobbits).first(STRING).startsWith("Fro"); // static import of InstanceOfAssertFactories.STRING
+IOException e = catchThrowableOfType(IOException.class, () -> readFile());
+----
+
+[[removed-object-assertions]]
+==== `Object` assertions
+
+The shallow field by field comparison assertions have been removed in favor of the xref:assertions-guide/recursive-comparison.adoc[recursive comparison].
+
+[cols="1,1"]
+|===
+|Removed |Replacement
+
+|`isEqualToComparingFieldByField(expected)`
+|`usingRecursiveComparison().isEqualTo(expected)`
+
+|`isEqualToComparingFieldByFieldRecursively(expected)`
+|`usingRecursiveComparison().isEqualTo(expected)`
+
+|`isEqualToIgnoringGivenFields(expected, fields...)`
+|`usingRecursiveComparison().ignoringFields(fields...).isEqualTo(expected)`
+
+|`isEqualToIgnoringNullFields(expected)`
+|`usingRecursiveComparison().ignoringActualNullFields().isEqualTo(expected)`
+
+|`isEqualToComparingOnlyGivenFields(expected, fields...)`
+|`usingRecursiveComparison().comparingOnlyFields(fields...).isEqualTo(expected)`
+
+|`usingComparatorForFields(comparator, fields...)`
+|`usingRecursiveComparison().withComparatorForFields(comparator, fields...)`
+
+|`ObjectAssert(AtomicReference)` constructor
+|`assertThat(atomicReference.get())`
+|===
+
+[source,java]
+----
+// before
+assertThat(frodo).isEqualToIgnoringGivenFields(frodoClone, "age");
+// after
+assertThat(frodo).usingRecursiveComparison()
+                 .ignoringFields("age")
+                 .isEqualTo(frodoClone);
+----
+
+[[removed-iterable-assertions]]
+==== `Iterable`, array and `Optional` assertions
+
+These apply to `Iterable`, `Collection`, `List`, object arrays and `AtomicReferenceArray` assertions.
+
+[cols="1,1"]
+|===
+|Removed |Replacement
+
+|`usingFieldByFieldElementComparator()`
+|`usingRecursiveFieldByFieldElementComparator()` or `usingRecursiveComparison()`
+
+|`usingElementComparatorOnFields(fields...)`
+|`usingRecursiveFieldByFieldElementComparatorOnFields(fields...)`
+
+|`usingElementComparatorIgnoringFields(fields...)`
+|`usingRecursiveFieldByFieldElementComparatorIgnoringFields(fields...)`
+
+|`usingComparatorForElementFieldsWithNames(comparator, fields...)`
+|`usingRecursiveComparison().withComparatorForFields(comparator, fields...)`
+
+|`usingComparatorForElementFieldsWithType(comparator, type)`
+|`usingRecursiveComparison().withComparatorForType(comparator, type)`
+
+|`containsOnlyElementsOf(iterable)`
+|`hasSameElementsAs(iterable)` for the same semantics, or `isSubsetOf(iterable)` which is what most users expected
+
+|`hasOnlyOneElementSatisfying(requirements)`
+|`singleElement().satisfies(requirements)`
+
+|`Optional` `usingFieldByFieldValueComparator()`
+|`get().usingRecursiveComparison()`
+|===
+
+[source,java]
+----
+// before
+assertThat(fellowship).usingElementComparatorIgnoringFields("age")
+                      .contains(frodo);
+// after
+assertThat(fellowship).usingRecursiveFieldByFieldElementComparatorIgnoringFields("age")
+                      .contains(frodo);
+----
+
+[[removed-date-assertions]]
+==== Date and time assertions
+
+[cols="1,1"]
+|===
+|Removed |Replacement
+
+|`Date` `isEqualToIgnoringHours`, `isEqualToIgnoringMinutes`, `isEqualToIgnoringSeconds`, `isEqualToIgnoringMillis`, `isInSameHourAs`, `isInSameMinuteAs` and `isInSameSecondAs`
+|`isCloseTo(Date, long)` or `isCloseTo(Instant, long)`, the semantics are not exactly the same but this is the right way to compare dates with a given precision
+
+|`Date` `isWithinYear`, `isWithinMonth`, `isWithinDayOfMonth`, `isWithinDayOfWeek`, `isWithinHourOfDay`, `isWithinMinute`, `isWithinSecond` and `isWithinMillisecond`
+|`hasYear`, `hasMonth`, `hasDayOfMonth`, `hasDayOfWeek`, `hasHourOfDay`, `hasMinute`, `hasSecond` and `hasMillisecond`
+
+|`Date` `isBeforeOrEqualsTo` and `isAfterOrEqualsTo`
+|`isBeforeOrEqualTo` and `isAfterOrEqualTo`
+
+|`LocalDateTime`, `OffsetDateTime` and `ZonedDateTime` `isEqualToIgnoringHours`, `isEqualToIgnoringMinutes`, `isEqualToIgnoringSeconds` and `isEqualToIgnoringNanos`, `LocalTime` and `OffsetTime` `isEqualToIgnoringSeconds` and `isEqualToIgnoringNanos`
+|`isCloseTo(expected, offset)`, for example `isCloseTo(expected, within(1, ChronoUnit.SECONDS))`
+|===
+
+[source,java]
+----
+// before
+assertThat(localDateTime).isEqualToIgnoringNanos(expected);
+// after
+assertThat(localDateTime).isCloseTo(expected, within(1, ChronoUnit.SECONDS));
+----
+
+[[removed-string-assertions]]
+==== `String`, `CharSequence` and byte array assertions
+
+[cols="1,1"]
+|===
+|Removed |Replacement
+
+|`isJavaBlank()` and `isNotJavaBlank()`
+|`isBlank()` and `isNotBlank()`
+
+|`isXmlEqualTo(CharSequence)` and `isXmlEqualToContentOf(File)`
+|none, use a dedicated library such as https://github.com/xmlunit/user-guide/wiki[XMLUnit]
+
+|`containsIgnoringNewLines` and `isEqualToIgnoringNewLines`
+|renamed to `containsIgnoringNewlines` and `isEqualToIgnoringNewlines`
+
+|`String` `decodedAsBase64()`
+|`asBase64Decoded()`
+
+|`byte[]` `encodedAsBase64()`
+|`asBase64Encoded()`
+|===
+
+[[removed-throwable-assertions]]
+==== `Throwable` assertions
+
+[cols="1,1"]
+|===
+|Removed |Replacement
+
+|`getCause()`
+|`cause()`
+
+|`getRootCause()`
+|`rootCause()`
+
+|`hasCauseReference(expected)`
+|`cause().isSameAs(expected)`
+
+|`hasMessageContaining(String, Object...)` and `ThrowableAssertAlternative.withMessageContaining(String, Object...)`
+|`hasMessageContaining(String.format(...))`, or `hasMessageContainingAll(values...)` if you expected the values to be checked separately
+|===
+
+These were removed because `hasMessageContaining("%s", "foo")` was frequently confused with `hasMessageContainingAll`:
+
+[source,java]
+----
+// before
+assertThat(throwable).hasMessageContaining("wrong amount %s", 123);
+// after
+assertThat(throwable).hasMessageContaining(String.format("wrong amount %s", 123));
+----
+
+[[removed-other-assertions]]
+==== Other assertions
+
+[cols="1,1"]
+|===
+|Removed |Replacement
+
+|`File` `hasContentEqualTo(File)` and `hasSameContentAs(File)`
+|`hasSameTextualContentAs(File)`
+
+|`File` `hasSameContentAs(File, Charset)`
+|`hasSameTextualContentAs(File, Charset)`
+
+|`Path` `hasSameContentAs(Path)` and `hasSameContentAs(Path, Charset)`
+|`hasSameTextualContentAs(Path)` and `hasSameTextualContentAs(Path, Charset)`
+
+|`InputStream` `hasContentEqualTo(InputStream)`
+|`hasSameContentAs(InputStream)`
+
+|`Class` `hasFields(String...)`
+|`hasPublicFields(String...)`
+
+|`Map` `extracting(Object)` and `extracting(Object...)`
+|`extractingByKey(Object)` and `extractingByKeys(Object...)`
+
+|`CompletableFuture` `hasFailed()`
+|`isCompletedExceptionally().isNotCancelled()`
+
+|`CompletableFuture` `hasNotFailed()`
+|`matches(f -> !f.isCompletedExceptionally() \|\| f.isCancelled())`
+
+|`CompletableFuture` `hasFailedWithThrowableThat()`
+|`failsWithin(Duration)` (not exactly the same semantics)
+
+|`RecursiveAssertionAssert.withCollectionAssertionPolicy(CollectionAssertionPolicy)`, `RecursiveAssertionConfiguration.setCollectionAssertionPolicy` and `RecursiveAssertionConfiguration.Builder.withCollectionAssertionPolicy`
+|`withIterableAssertionPolicy(IterableAssertionPolicy)` and `setIterableAssertionPolicy(IterableAssertionPolicy)`, `CollectionAssertionPolicy` has been removed
+|===
+
+[[custom-iterable-assertions]]
+=== Custom `Iterable` assertions and element assertion factories
+
+`ClassBasedNavigableIterableAssert` and `ClassBasedNavigableListAssert` have been removed, use `FactoryBasedNavigableIterableAssert` / `FactoryBasedNavigableListAssert` or `withElementAssert(AssertFactory)` instead.
+The static `FactoryBasedNavigableIterableAssert.assertThat` and `FactoryBasedNavigableListAssert.assertThat` methods have been removed as well.
+
+`org.assertj.core.api.iterable.Extractor` has been removed, use `java.util.function.Function` instead.
+`ObjectAssertFactory` has been removed, use `Assertions::assertThat` (or `assertThat(Object)`) instead.
+
+If you extended `AbstractIterableAssert` (or one of its subclasses), the abstract method to implement is now `toAssert(ELEMENT value)` instead of `toAssert(ELEMENT value, String description)`:
+
+[source,java]
+----
+// before
+@Override
+protected EmployeeAssert toAssert(Employee value, String description) {
+  return new EmployeeAssert(value).as(description);
+}
+// after
+@Override
+protected EmployeeAssert toAssert(Employee value) {
+  return new EmployeeAssert(value);
+}
+----
+
+[[generic-signatures]]
+=== Generic signature changes
+
+A few signatures have been changed in a way that may require changes to your code:
+
+* `InstanceOfAssertFactories.array(Class)` and `array2D(Class)` now take the component type instead of the array type:
++
+[source,java]
+----
+// before
+assertThat(value).asInstanceOf(array(String[].class));
+// after
+assertThat(value).asInstanceOf(array(String.class));
+----
+* `AbstractObjectAssert.extracting(Function...)` now returns `AbstractListAssert<?, List<? extends T>, T, ObjectAssert<T>>` instead of `AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>>`, which only matters if you assign its result to an explicitly typed variable.
+
+The type parameters of the `Iterable`, `Collection` and `List` assertion classes and of the size assertions (`AbstractIterableSizeAssert`, `AbstractMapSizeAssert`, `AbstractFileSizeAssert`...) are unchanged, but their class hierarchy changed (see <<assert-with-comparator>>), so code extending them must be recompiled.
+
+[[comparison-strategies]]
+=== Comparison strategies are now public API
+
+The comparison strategy classes have moved from `org.assertj.core.internal` to `org.assertj.core.api.comparisonstrategy`, update your imports:
+
+* `ComparisonStrategy`
+* `AbstractComparisonStrategy`
+* `StandardComparisonStrategy`
+* `ComparatorBasedComparisonStrategy`
+* `IterableElementComparisonStrategy`
+* `ObjectArrayElementComparisonStrategy`
+* `AtomicReferenceArrayElementComparisonStrategy`
+
+The error message factory methods taking a `ComparisonStrategy` (for example `ShouldContain.shouldContain(actual, expected, notFound, comparisonStrategy)`) now take the `org.assertj.core.api.comparisonstrategy.ComparisonStrategy`.
+
+The protected `usingComparisonStrategy(ComparisonStrategy)` method of `AbstractIterableAssert` and `AbstractListAssert` has been removed, as well as `AbstractAssert.areEqual(Object, Object)`.
+
 [[comparator-based-comparison-strategy]]
-=== `ComparatorBasedComparisonStrategy` no longer accepts a `DescribableComparator`
+==== `ComparatorBasedComparisonStrategy` no longer accepts a `DescribableComparator`
 
 `ComparatorBasedComparisonStrategy` has moved from `org.assertj.core.internal` to `org.assertj.core.api.comparisonstrategy`, and its `ComparatorBasedComparisonStrategy(DescribableComparator)` constructor has been removed.
 `DescribableComparator` was an internal class and is no longer part of `assertj-core`.
@@ -36,3 +453,220 @@ new ComparatorBasedComparisonStrategy(myComparator, "my comparator description")
 
 NOTE: The single-argument `ComparatorBasedComparisonStrategy(Comparator)` constructor also compiles, but it sets no description: assertion error messages then show the comparator's `toString()` instead, unquoted.
 Pass the description explicitly to keep the error messages unchanged.
+
+[[recursive-comparison]]
+=== Recursive comparison
+
+* `DefaultRecursiveComparisonIntrospectionStrategy` has been renamed to `LegacyRecursiveComparisonIntrospectionStrategy`, and the default introspection strategy is now `ComparingFields`, which only reads fields.
+The legacy strategy read properties first then fields, which was inconsistent when a property and its field differed.
+`RecursiveComparisonConfiguration.DEFAULT_RECURSIVE_COMPARISON_INTROSPECTION_STRATEGY` is now typed as `RecursiveComparisonIntrospectionStrategy`.
+To keep the 3.x behavior, use the legacy strategy explicitly:
++
+[source,java]
+----
+assertThat(actual).usingRecursiveComparison()
+                  .withIntrospectionStrategy(new LegacyRecursiveComparisonIntrospectionStrategy())
+                  .isEqualTo(expected);
+----
+* `DualValue`: the `isActualFieldXxx()` and `isExpectedFieldXxx()` methods have been renamed to `isActualXxx()` and `isExpectedXxx()` (for example `isActualFieldAnIterable()` -> `isActualAnIterable()`), and the constructors now take the parent `DualValue`.
+* `FieldLocation.matches(String)` and `matches(FieldLocation)` have been removed, use `exactlyMatches(String)` / `exactlyMatches(FieldLocation)` instead.
+* `RecursiveComparisonConfiguration.getComparatorForType(Class)` has been removed, use `getTypeComparators()` instead, and `hasComparatorForType(Class)` is no longer public.
+* `ComparingProperties.gettersIncludingInheritedOf(Class)` has been removed.
+
+[[error-package]]
+=== `org.assertj.core.error` changes
+
+These changes matter if you write custom assertions with your own error messages:
+
+* `AssertionErrorFactory` has been removed, use `AssertionErrorCreator` instead.
+`AssertionErrorCreator` is no longer extendable and its public constructor has been removed, use `AssertionErrorCreator.instance()` instead.
+`multipleAssertionsError(Description, List)` has been replaced by `multipleAssertionsError(Description, Object, List)`, and `multipleSoftAssertionsError(List)` and `tryThrowingMultipleFailuresError(List)` have been removed.
+* `AssertionErrorMessagesAggregrator` (misspelled) has been removed, use `AssertionErrorMessagesAggregator` instead.
+* `AssertJMultipleFailuresError` has been removed in favor of `MultipleAssertionsError`, whose constructor now takes the description, the object under test and the errors: `MultipleAssertionsError(Description, Object, List)`.
+* `DigestDiff`, `BinaryDiffResult` and `IndexedDiff` have moved from `org.assertj.core.internal` to `org.assertj.core.error`.
+* `BasicErrorMessageFactory.create()` and `create(Description)` are now default methods of `ErrorMessageFactory`: calls keep working but you need to recompile.
+* `ShouldBeEqual.newAssertionError(Description, Representation)` has been removed, and the `ShouldBeEqual` constructor is now protected, use the `ShouldBeEqual.shouldBeEqual(...)` factory methods instead.
+* `UnsatisfiedRequirement(Object, String)` and `ElementsShouldSatisfy.unsatisfiedRequirement(Object, String)` have been removed, use `new UnsatisfiedRequirement(Object, AssertionError)` instead.
+
+[[util-package]]
+=== `org.assertj.core.util` changes
+
+The `org.assertj.core.util` package is meant for AssertJ internal use, the following classes and methods have been removed:
+
+[cols="1,1"]
+|===
+|Removed |Replacement
+
+|`org.assertj.core.util.CheckReturnValue` and `org.assertj.core.util.CanIgnoreReturnValue`
+|`org.assertj.core.annotation.CheckReturnValue` and `org.assertj.core.annotation.CanIgnoreReturnValue`
+
+|`VisibleForTesting`, `BigIntegerComparator` and `xml.XmlStringPrettyFormatter`
+|none
+
+|`DateUtil` `newIsoDateFormat`, `newIsoDateTimeFormat`, `newTimestampDateFormat`... `DateFormat` factories, `formatAsDatetime`, `formatAsDatetimeWithMs`, `parse`, `parseDatetime` and `parseDatetimeWithMs`
+|`java.time` formatters and parsers
+
+|`Files.temporaryFolder()`
+|JUnit 5 `@TempDir`
+
+|`Files.delete(File)`
+|`java.nio.file.Files.delete(Path)`
+
+|`Lists.emptyList()`
+|`Collections.emptyList()` or `List.of()`
+
+|`Maps.format(Map)` and `Maps.format(Representation, Map)`
+|`StandardRepresentation.toStringOf(Map)`
+
+|`Objects.areEqual(Object, Object)` and `Objects.areEqualArrays(Object, Object)`
+|`java.util.Objects.deepEquals(Object, Object)`
+
+|`Preconditions.checkNotNull(Object)` and `checkNotNull(Object, String)`
+|`java.util.Objects.requireNonNull`
+|===
+
+`introspection.PropertyOrFieldSupport` and `configuration.PreferredAssumptionException` can no longer be extended.
+
+`StandardRepresentation.unambiguousToStringOf(Object)` has been removed, `unambiguousToStringOf(Object)` is now a default method of `Representation` delegating to `unambiguousToStringOf(Object, boolean)`.
+
+[[internal-packages]]
+=== Internal packages
+
+`org.assertj.core.internal` has never been part of the public API, and most of it has been removed in AssertJ 4: the assertion logic previously in classes like `Objects`, `Iterables`, `Strings`, `Dates`, `Files`, `Maps` or `Failures` now lives in the assertion classes themselves, and the deprecated field comparators (`FieldByFieldComparator`, `IgnoringFieldsComparator`, `OnFieldsComparator`) are gone.
+
+The protected fields that gave access to these classes (for example `objects` in `AbstractAssert`, `iterables` in `AbstractIterableAssert` or `arrays` in the primitive array assertions) have been removed too.
+If your custom assertions used them, call the corresponding AssertJ assertions instead, for example `assertThat(actual.getItems()).contains(item)` instead of `iterables.assertContains(info, actual.getItems(), new Object[] { item })`.
+
+[[behavior-changes]]
+== Behavior changes
+
+The changes below do not break compilation, but some of your tests may now fail, or pass where they failed before.
+
+[[all-match-on-empty]]
+=== `allMatch` and `allSatisfy` fail on an empty `Iterable` or array
+
+`allMatch` and `allSatisfy` used to pass on an empty `Iterable` or array, since there was no element to check, which was confusing: the assertions below passed in 3.x although they contradict each other.
+
+[source,java]
+----
+List<String> emptyList = List.of();
+// both fail in AssertJ 4
+assertThat(emptyList).allMatch(s -> s.contains("error"))
+                     .allMatch(s -> !s.contains("error"));
+----
+
+If an empty `Iterable` or array is a valid case, check it explicitly, for example with `satisfiesAnyOf`:
+
+[source,java]
+----
+assertThat(actual).satisfiesAnyOf(list -> assertThat(list).isEmpty(),
+                                  list -> assertThat(list).allMatch(s -> s.contains("error")));
+----
+
+This applies to `Iterable`, object array and `AtomicReferenceArray` assertions, `Map` assertions are unchanged.
+
+[[catch-throwable]]
+=== `catchThrowable` and its variants fail if no exception is thrown
+
+`catchThrowable` and `catchThrowableOfType` used to return `null` when the given code did not throw anything, they now fail with an `Expecting code to raise a ...` error.
+The same goes for `catchException`, `catchRuntimeException`, `catchNullPointerException`, `catchIllegalArgumentException`, `catchIOException`, `catchReflectiveOperationException`, `catchIllegalStateException` and `catchIndexOutOfBoundsException`.
+
+To check that some code does not throw any exception, use `assertThatNoException()` or `assertThatCode(...)`:
+
+[source,java]
+----
+// before
+assertThat(catchThrowable(() -> service.process())).isNull();
+// after
+assertThatNoException().isThrownBy(() -> service.process());
+----
+
+[[recursive-comparison-behavior]]
+=== Recursive comparison
+
+* As described in <<recursive-comparison>>, the default introspection strategy is now `ComparingFields`, which only reads fields.
+* When actual and expected are not of the same type, the actual fields that are not in expected *and* the expected fields that are not in actual are now reported as differences.
+In 3.x, comparing an object with an expected object having more fields passed as long as the common fields matched.
+To compare only the fields declared in both objects, specify them with `comparingOnlyFields`:
++
+[source,java]
+----
+// Person has a name field, PersonDto has name and id fields
+// passed in 3.x, fails in AssertJ 4 since id is not in Person
+assertThat(person).usingRecursiveComparison()
+                  .isEqualTo(personDto);
+// passes in AssertJ 4
+assertThat(person).usingRecursiveComparison()
+                  .comparingOnlyFields("name")
+                  .isEqualTo(personDto);
+----
+* `withStrictTypeChecking()` now requires actual and expected values to have the same type.
+In 3.x, an expected value whose type was a subtype of the actual value type was accepted.
+* Throwables are now compared by message, cause and suppressed exceptions, so two different exceptions of the same type with the same message are equal.
+In 3.x, they were compared with `equals`, that is by reference.
+* Map keys are now compared recursively instead of with `equals`, a map key matches if it is recursively equal to the expected key.
+* Comparing a proxied value (for example a Hibernate lazy-loading proxy) with a non proxied value now throws an `IllegalArgumentException`, as AssertJ can't access the proxied real value.
+
+[[number-assertions]]
+=== Number assertions
+
+* Without a custom comparator, `isLessThan(double)`, `isGreaterThan(double)`, `isPositive()`, `isNegative()`, `isNotPositive()` and `isNotNegative()` (and their `float` counterparts) now use the primitive `<` and `>` operators instead of `Double.compareTo` / `Float.compareTo`:
+** any comparison with `NaN` fails: `assertThat(Double.NaN).isGreaterThan(1.0)` and `assertThat(Double.NaN).isPositive()` passed in 3.x,
+** `0.0` and `-0.0` are equal, so `-0.0` is neither positive nor negative, and a boxed `-0.0` is zero,
+** the comparison methods taking boxed values (`Double`, `Float`) keep the `compareTo` semantics.
+* `isCloseTo` and `isNotCloseTo`, with an offset or a percentage, now compute the difference exactly.
+The difference between whole numbers could overflow (for example between `Integer.MIN_VALUE` and `Integer.MAX_VALUE`), making `isCloseTo` pass for numbers far apart, and `double` / `float` differences were rounded, so results could change for values at the boundary of the offset or percentage.
+* `withPercentage` now rejects `NaN` and infinite percentages with an `IllegalArgumentException`.
+* `isNotCloseTo` with a strict offset (`byLessThan`) now fails for `NaN` and for an infinity compared with itself, as `isCloseTo` already passed for them.
+* Assertions on a `null` actual that threw a `NullPointerException`, like `isLessThanOrEqualTo(double)` or `isEven()`, now fail with an "actual is null" error.
+
+[[temporal-assertions]]
+=== Date and time assertions
+
+* `Date` assertions taking a date as a `String` now parse it with the `java.time` ISO parsers (`OffsetDateTime`, `LocalDateTime`, `LocalDate`) and `Timestamp.valueOf` instead of `SimpleDateFormat`.
+The supported patterns are the same, but the parsing is stricter: for example a time zone offset must be written `+01:00` or `Z`, `+0100` is not accepted anymore.
+Register the format you need with `registerCustomDateFormat`:
++
+[source,java]
+----
+Assertions.registerCustomDateFormat("yyyy-MM-dd'T'HH:mm:ssZ");
+assertThat(date).isEqualTo("2026-12-13T10:15:30+0100");
+----
+* A comparator set with `usingComparator` is now used by `isBefore`, `isBeforeOrEqualTo`, `isAfter` and `isAfterOrEqualTo` of `Instant`, `LocalDate`, `LocalTime`, `OffsetTime` and `YearMonth` assertions, which used to ignore it.
+* `OffsetTime` `isBetween` and `isStrictlyBetween` now compare instants, like `isBefore` and `isAfter`, so two values representing the same instant in different offsets are equal.
+* `isEqualTo` with a value of another type on `LocalDateTime`, `OffsetDateTime` and `ZonedDateTime` assertions now fails (and `isNotEqualTo` passes) instead of throwing a `ClassCastException`.
+* The `LocalDateTime`, `OffsetDateTime` and `ZonedDateTime` assertions reached by navigation (`asInstanceOf`, `first()`, `extractingByKey`...) now keep their default time-line comparator.
+
+[[object-assertions-behavior]]
+=== Object assertions
+
+* `hasNoNullFieldsOrPropertiesExcept` now fails if one of the given fields to ignore does not exist.
+* `extracting` with field or property names on an `Iterable` of maps now returns `null` for a missing map key instead of throwing an `IntrospectionError`, like `Map.get` does.
+* `hasOnlyFields` only checks public fields when private field extraction is disabled with `Assertions.setAllowExtractingPrivateFields(false)`.
+* `hasToString` and `doesNotHaveToString` now handle a `toString()` returning `null` instead of throwing a `NullPointerException`.
+* `returns` and `doesNotReturn` no longer compare the returned value with the comparator set with `usingComparator`, which is meant for actual, only comparators registered with `usingComparatorForType` apply.
+* `usingComparator` on `AtomicInteger`, `AtomicLong` and `LongAdder` assertions now applies the comparator to the atomic holder as its type says, value assertions like `hasValueGreaterThan` used to throw a `ClassCastException` unless the comparator only relied on `Number`.
+
+[[other-assertions-behavior]]
+=== Other assertions
+
+* `File`, `Path` and `InputStream` `hasContent` now take trailing newlines into account: `"abc\n"` and `"abc"` are no longer considered the same content, while `\n`, `\r` and `\r\n` are still equivalent line terminators.
+* `Class` `hasPublicMethods` now reports methods that exist but are not public, together with the missing ones.
+* `hasSameClassAs` and `doesNotHaveSameClassAs` on `Stream` assertions now compare the class of the stream instead of the internal list AssertJ wraps it in.
+
+[[soft-assertions-behavior]]
+=== Soft assertions
+
+* When a navigation method fails in soft assertions mode, for example `first()` on an empty list or `succeedsWithin` on a future that does not complete, the assertions chained after it are skipped instead of failing with additional, misleading errors.
+* Soft assertions errors honor `Assertions.setMaxStackTraceElementsDisplayed`.
+
+[[error-messages]]
+=== Error messages
+
+Several error messages have been improved, tests checking the exact AssertJ error messages may need to be updated:
+
+* multi-line values are indented consistently,
+* `satisfies` and `satisfiesAnyOf` errors include the object under test,
+* class names include their package when two classes with the same simple name are involved,
+* map entry errors no longer show values for missing keys,
+* recursive comparison errors describe the differences more clearly.
