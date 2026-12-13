@@ -183,6 +183,31 @@ public void ambiguous_assertThat_resolution() {
 }
 ----
 
+[[assert-provider]]
+=== Letting the object under test provide its assertion
+
+An object can provide its matching custom assertion itself by implementing {assertj-core-javadoc}/org.assertj.core/org/assertj/core/api/AssertProvider.html[`AssertProvider`]. AssertJ's regular `assertThat` methods then delegate to the object's `assertThat` method.
+
+This is useful for test-facing objects provided by a library or test DSL because users can keep the standard AssertJ entry point instead of static-importing a library-specific assertion factory.
+
+Given this object implementing `AssertProvider`:
+[source,java]
+----
+include::example$java/example/core/Button.java[tags=user_guide,indent=0]
+----
+
+and its custom assertion class:
+[source,java]
+----
+include::example$java/example/core/ButtonAssert.java[tags=user_guide,indent=0]
+----
+
+the assertion can be accessed through AssertJ's regular `assertThat` method or directly from the object:
+[source,java]
+----
+include::example$java/example/core/AssertProviderExample.java[tags=assert_provider_usage,indent=0]
+----
+
 [[custom-exception-assertions]]
 == Custom exception assertions
 
