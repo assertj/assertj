@@ -19,8 +19,6 @@ The next sections focus on some features worth knowing to get the best of Assert
 - xref:assertions-guide/exception-assertions.adoc#exception-assertions-no-exception[Testing that no exception is thrown]
 
 
-If you use java 7, check the xref:assertions-guide/exception-assertions.adoc#exception-assertions-java-7[Java 7 section].
-
 [[throwable-assertions-message]]
 == Checking exception message
 
@@ -175,21 +173,4 @@ or similarly:
 [source,java]
 ----
 include::example$java/example/core/ExceptionAssertionsExample.java[tags=does_not_throw_any_exception]
-----
-
-[[exception-assertions-java-7]]
-== With Java 7 (AssertJ 2.x)
-
-Asserting on exceptions is not as nice compared to the Java 8 way, this is how you would do it in AssertJ 2.x :
-
-. Put the code that should throw the exception in a try-catch.
-. Call fail method immediately after, so that the test fails if the exception is not thrown.
-. Assert the caught exception.
-
-Note that `fail` method can be statically imported from `Assertions` class.
-
-[source,java]
-----
-include::example$java/example/core/ExceptionAssertionsExample.java[tags=java_7_imports,indent=0]
-include::example$java/example/core/ExceptionAssertionsExample.java[tags=java_7,indent=0]
 ----

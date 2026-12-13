@@ -23,7 +23,7 @@ import static example.data.Race.HOBBIT;
 import static org.assertj.core.api.Assertions.allOf;
 import static org.assertj.core.api.Assertions.anyOf;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.not;
+import static org.assertj.core.api.Assertions.catchThrowable;import static org.assertj.core.api.Assertions.not;
 import static org.assertj.core.util.Lists.list;
 // tag::condition_import[]
 import static org.assertj.core.util.Sets.newLinkedHashSet;
@@ -84,9 +84,12 @@ class ExtensionExample {
 
   @Test
   void condition_error_message() {
-    // tag::condition_error_message[]
-    assertThat("Vader").is(jedi);
-    // end::condition_error_message[]
+    Throwable thrown = catchThrowable(() ->{
+      // tag::condition_error_message[]
+      assertThat("Vader").is(jedi);
+      // end::condition_error_message[]
+    });
+    assertThat(thrown).isInstanceOf(Error.class);
   }
 
   @Test

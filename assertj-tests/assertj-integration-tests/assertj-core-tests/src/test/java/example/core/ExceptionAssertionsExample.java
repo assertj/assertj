@@ -19,11 +19,6 @@ package example.core;
 
 // tag::java_7_imports[]
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.fail;
-import static org.assertj.core.api.Assertions.failBecauseExceptionWasNotThrown;
-// ... code omitted for brevity
-
-// end::java_7_imports[]
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIOException;
@@ -41,6 +36,9 @@ import java.util.Arrays;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+
+// ... code omitted for brevity
+// end::java_7_imports[]
 
 // not run by the build (class name does not match *Test), some examples fail on purpose
 class ExceptionAssertionsExample {
@@ -264,33 +262,5 @@ class ExceptionAssertionsExample {
     // end::does_not_throw_any_exception[]
   }
 
-  @Test
-  void java_7() {
-    // tag::java_7[]
-    assertThat(fellowshipOfTheRing).hasSize(9);
-
-    // here's the typical pattern to use Fail :
-    try {
-      fellowshipOfTheRing.get(9); // argggl !
-      // we should not arrive here => use fail to expresses that
-      // if IndexOutOfBoundsException was not thrown, test would fail the specified message
-      fail("IndexOutOfBoundsException expected because fellowshipOfTheRing has only 9 elements");
-    } catch (IndexOutOfBoundsException e) {
-      assertThat(e).hasMessage("Index: 9, Size: 9");
-    }
-
-    // Warning: don't catch Throwable as it would also catch the AssertionError thrown by fail method
-
-    // another way to do the same thing
-    try {
-      fellowshipOfTheRing.get(9); // argggl !
-      // if IndexOutOfBoundsException was not thrown, test would fail with message :
-      // "Expected IndexOutOfBoundsException to be thrown"
-      failBecauseExceptionWasNotThrown(IndexOutOfBoundsException.class);
-    } catch (IndexOutOfBoundsException e) {
-      assertThat(e).hasMessage("Index: 9, Size: 9");
-    }
-    // end::java_7[]
-  }
 }
 // @formatter:on
