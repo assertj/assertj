@@ -26,7 +26,7 @@ import org.assertj.core.configuration.Configuration;
  * There are several ways to replace the {@link StandardRepresentation} as the default {@link Representation}:  
  * <ul>
  * <li>call {@link Assertions#useRepresentation(Representation)}, from this point all assertions will use the given representation.</li>
- * <li>use a {@link Configuration} overriding the default representation specified with {@link Configuration#representation()} as explained <a href="https://assertj.github.io/doc/#automatic-configuration-discovery">here</a>.</li>
+ * <li>use a {@link Configuration} overriding the default representation specified with {@link Configuration#representation()} as explained <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/configuration/#automatic-configuration-discovery">here</a>.</li>
  * <li>register a representation as a service discovered at program startup.</li>
  * </ul>
  * <p>

@@ -299,6 +299,40 @@
     </pluginManagement>
     <plugins>
       <plugin>
+        <!-- provides parsedVersion.* for the versioned docs.assertj.dev URLs that Spotless keeps up to date -->
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>3.9.0</version>
+        <executions>
+          <execution>
+            <id>parse-version</id>
+            <goals>
+              <goal>parse-version</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <!-- Configured for the inherited check only, because parsedVersion.* is not set when running spotless:apply directly.
+                 To fix the links, run: mvn build-helper:parse-version spotless:apply@default -->
+            <id>default</id>
+            <configuration>
+              <java>
+                <replaceRegex>
+                  <name>Link to the docs of this version</name>
+                  <searchRegex>docs\.assertj\.dev/assertj-core/\d+\.\d+/</searchRegex>
+                  <replacement>docs.assertj.dev/assertj-core/${parsedVersion.majorVersion}.${parsedVersion.minorVersion}/</replacement>
+                </replaceRegex>
+              </java>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
         <groupId>biz.aQute.bnd</groupId>
         <artifactId>bnd-maven-plugin</artifactId>
         <executions>
