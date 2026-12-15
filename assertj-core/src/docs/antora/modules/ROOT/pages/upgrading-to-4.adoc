@@ -371,6 +371,9 @@ assertThat(throwable).hasMessageContaining(String.format("wrong amount %s", 123)
 The static `FactoryBasedNavigableIterableAssert.assertThat` and `FactoryBasedNavigableListAssert.assertThat` methods have been removed as well.
 
 `org.assertj.core.api.iterable.Extractor` has been removed, use `java.util.function.Function` instead.
+`org.assertj.core.api.iterable.ThrowingExtractor` and its assertion overloads have also been removed.
+Use `Function` for extractors that do not throw checked exceptions, or `org.assertj.core.util.function.ThrowingFunction.of` to adapt a lambda or method reference that does.
+For example, replace `ThrowingExtractor<Path, Long, IOException> size = Files::size` with `ThrowingFunction<Path, Long> size = ThrowingFunction.of(Files::size)`.
 `ObjectAssertFactory` has been removed, use `Assertions::assertThat` (or `assertThat(Object)`) instead.
 
 If you extended `AbstractIterableAssert` (or one of its subclasses), the abstract method to implement is now `toAssert(ELEMENT value)` instead of `toAssert(ELEMENT value, String description)`:

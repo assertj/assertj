@@ -22,6 +22,16 @@ import org.junit.jupiter.api.Test
 class IterableAssert_extracting_Test {
 
   @Test
+  fun `should support a lambda without an adapter`() {
+    // GIVEN
+    val assertion = assertThat(listOf("alpha", "beta"))
+    // WHEN
+    val result = assertion.extracting { it.uppercase() }
+    // THEN
+    result.containsExactly("ALPHA", "BETA")
+  }
+
+  @Test
   fun `should support ThrowingFunction`() {
     // GIVEN
     val values = listOf("alpha", "beta")

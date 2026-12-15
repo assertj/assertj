@@ -30,7 +30,7 @@ import java.util.function.Function;
 
 import org.assertj.core.api.AbstractIterableAssert;
 import org.assertj.core.api.AbstractListAssert;
-import org.assertj.core.api.iterable.ThrowingExtractor;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.tests.core.testkit.AlwaysEqualComparator;
 import org.assertj.tests.core.testkit.CartoonCharacter;
 import org.junit.jupiter.api.BeforeEach;
@@ -50,7 +50,7 @@ class IterableAssert_flatExtracting_with_SortedSet_Test {
   private CartoonCharacter pebbles;
   private CartoonCharacter fred;
 
-  private static final ThrowingExtractor<CartoonCharacter, List<CartoonCharacter>, Exception> childrenThrowingExtractor = CartoonCharacter::getChildren;
+  private static final ThrowingFunction<CartoonCharacter, List<CartoonCharacter>> childrenThrowingFunction = CartoonCharacter::getChildren;
 
   private static final Function<CartoonCharacter, List<CartoonCharacter>> children = CartoonCharacter::getChildren;
 
@@ -62,9 +62,9 @@ class IterableAssert_flatExtracting_with_SortedSet_Test {
     }
   };
 
-  private final ThrowingExtractor<CartoonCharacter, List<CartoonCharacter>, Exception> throwingExtractor = new ThrowingExtractor<CartoonCharacter, List<CartoonCharacter>, Exception>() {
+  private final ThrowingFunction<CartoonCharacter, List<CartoonCharacter>> throwingExtractor = new ThrowingFunction<CartoonCharacter, List<CartoonCharacter>>() {
     @Override
-    public List<CartoonCharacter> extractThrows(CartoonCharacter cartoonCharacter) throws Exception {
+    public List<CartoonCharacter> applyWithException(CartoonCharacter cartoonCharacter) throws Exception {
       if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
       return cartoonCharacter.getChildren();
     }
@@ -127,10 +127,10 @@ class IterableAssert_flatExtracting_with_SortedSet_Test {
   @Test
   void should_rethrow_throwing_extractor_checked_exception_as_a_runtime_exception() {
     SortedSet<CartoonCharacter> childCharacters = newSortedSet(bart, lisa, maggie);
-    assertThatExceptionOfType(RuntimeException.class).isThrownBy(() -> assertThat(childCharacters).flatExtracting(cartoonCharacter -> {
+    assertThatExceptionOfType(RuntimeException.class).isThrownBy(() -> assertThat(childCharacters).flatExtracting(ThrowingFunction.of(cartoonCharacter -> {
       if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
       return cartoonCharacter.getChildren();
-    })).withMessage("java.lang.Exception: no children");
+    }))).withMessage("java.lang.Exception: no children");
   }
 
   @Test
@@ -145,18 +145,18 @@ class IterableAssert_flatExtracting_with_SortedSet_Test {
   @Test
   void should_allow_assertions_on_joined_lists_when_extracting_children_with_throwing_extractor() {
     SortedSet<CartoonCharacter> cartoonCharacters = newSortedSet(homer, fred);
-    assertThat(cartoonCharacters).flatExtracting(cartoonCharacter -> {
+    assertThat(cartoonCharacters).flatExtracting(ThrowingFunction.of(cartoonCharacter -> {
       if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
       return cartoonCharacter.getChildren();
-    }).containsOnly(bart, lisa, maggie, pebbles);
+    })).containsOnly(bart, lisa, maggie, pebbles);
   }
 
   @Test
   void should_allow_assertions_on_joined_lists_when_extracting_children_with_anonymous_class_throwing_extractor() {
     SortedSet<CartoonCharacter> cartoonCharacters = newSortedSet(homer, fred);
-    assertThat(cartoonCharacters).flatExtracting(new ThrowingExtractor<CartoonCharacter, List<CartoonCharacter>, Exception>() {
+    assertThat(cartoonCharacters).flatExtracting(new ThrowingFunction<CartoonCharacter, List<CartoonCharacter>>() {
       @Override
-      public List<CartoonCharacter> extractThrows(CartoonCharacter cartoonCharacter) throws Exception {
+      public List<CartoonCharacter> applyWithException(CartoonCharacter cartoonCharacter) throws Exception {
         if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
         return cartoonCharacter.getChildren();
       }
@@ -262,7 +262,7 @@ class IterableAssert_flatExtracting_with_SortedSet_Test {
 
   @SuppressWarnings("deprecation")
   @Test
-  void flatExtracting_with_ThrowingExtractor_should_keep_assertion_state() {
+  void flatExtracting_with_ThrowingFunction_should_keep_assertion_state() {
     // GIVEN
     AlwaysEqualComparator<CartoonCharacter> cartoonCharacterAlwaysEqualComparator = alwaysEqual();
     // WHEN
@@ -272,7 +272,7 @@ class IterableAssert_flatExtracting_with_SortedSet_Test {
            = assertThat(newSortedSet(homer, fred)).as("test description")
                                                   .withFailMessage("error message")
                                                   .withRepresentation(UNICODE_REPRESENTATION)
-                                                  .flatExtracting(childrenThrowingExtractor)
+                                                  .flatExtracting(childrenThrowingFunction)
                                                   .usingComparatorForType(cartoonCharacterAlwaysEqualComparator, CartoonCharacter.class)
                                                   .contains(bart, lisa, new CartoonCharacter("Unknown"));
     // @format:on

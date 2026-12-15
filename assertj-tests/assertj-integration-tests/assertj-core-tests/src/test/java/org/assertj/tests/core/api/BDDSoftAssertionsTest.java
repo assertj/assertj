@@ -97,9 +97,9 @@ import org.assertj.core.api.AutoCloseableBDDSoftAssertions;
 import org.assertj.core.api.BDDSoftAssertions;
 import org.assertj.core.api.Condition;
 import org.assertj.core.api.SoftAssertions;
-import org.assertj.core.api.iterable.ThrowingExtractor;
 import org.assertj.core.data.MapEntry;
 import org.assertj.core.error.MultipleAssertionsError;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.tests.core.testkit.Animal;
 import org.assertj.tests.core.testkit.AnnotatedClass;
 import org.assertj.tests.core.testkit.AnnotatedClass.AnotherAnnotation;
@@ -125,8 +125,8 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
 
   private Map<String, Object> iterableMap;
 
-  private ThrowingExtractor<Name, String, Exception> throwingFirstNameExtractor;
-  private ThrowingExtractor<Name, String, Exception> throwingLastNameExtractor;
+  private ThrowingFunction<Name, String> throwingFirstNameExtractor;
+  private ThrowingFunction<Name, String> throwingLastNameExtractor;
   private Function<Name, String> firstNameFunction;
   private Function<Name, String> lastNameFunction;
 
@@ -1117,7 +1117,7 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .hasSize(1)
           .containsAnyOf(homer, fred);
     softly.then(characters)
-          .flatExtracting(CartoonCharacter::getChildrenWithException)
+          .flatExtracting(ThrowingFunction.of(CartoonCharacter::getChildrenWithException))
           .as("using flatExtracting on Iterable with exception")
           .containsExactlyInAnyOrder(homer, fred);
     softly.then(characters)
@@ -1170,7 +1170,7 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .contains("Sauron");
     softly.then(names)
           .flatExtracting(throwingFirstNameExtractor, throwingLastNameExtractor)
-          .as("flatExtracting with multiple ThrowingExtractors")
+          .as("flatExtracting with multiple ThrowingFunctions")
           .contains("John", "Jane", "Doe")
           .contains("Sauron");
     softly.then(names)
@@ -1216,7 +1216,7 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .as("using flatMap on Iterable")
           .containsAnyOf(homer, fred);
     softly.then(characters)
-          .flatMap(CartoonCharacter::getChildrenWithException)
+          .flatMap(ThrowingFunction.of(CartoonCharacter::getChildrenWithException))
           .as("using flatMap on Iterable with exception")
           .containsExactlyInAnyOrder(homer, fred);
     softly.then(names)
@@ -1226,12 +1226,12 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .contains("Sauron");
     softly.then(names)
           .flatMap(throwingFirstNameExtractor, throwingLastNameExtractor)
-          .as("flatMap with multiple ThrowingExtractors")
+          .as("flatMap with multiple ThrowingFunctions")
           .contains("John", "Jane", "Doe")
           .contains("Sauron");
     softly.then(names)
           .map(throwingFirstNameExtractor)
-          .as("map with ThrowingExtractor")
+          .as("map with ThrowingFunction")
           .contains("frodo");
     softly.then(names)
           .map(firstNameFunction)
@@ -1280,7 +1280,7 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
     assertThat(errorsCollected.get(20)).hasMessageContaining("123");
     assertThat(errorsCollected.get(21)).hasMessageContaining("Sauron");
     assertThat(errorsCollected.get(22)).hasMessageContaining("flatExtracting with multiple Extractors");
-    assertThat(errorsCollected.get(23)).hasMessageContaining("flatExtracting with multiple ThrowingExtractors");
+    assertThat(errorsCollected.get(23)).hasMessageContaining("flatExtracting with multiple ThrowingFunctions");
     assertThat(errorsCollected.get(24)).hasMessageContaining("Sam");
     assertThat(errorsCollected.get(25)).hasMessageContaining("Ronaldo");
     assertThat(errorsCollected.get(26)).hasMessageContaining("filteredOn with condition");
@@ -1293,8 +1293,8 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
     assertThat(errorsCollected.get(33)).hasMessageContaining("using flatMap on Iterable");
     assertThat(errorsCollected.get(34)).hasMessageContaining("using flatMap on Iterable with exception");
     assertThat(errorsCollected.get(35)).hasMessageContaining("flatMap with multiple Extractors");
-    assertThat(errorsCollected.get(36)).hasMessageContaining("flatMap with multiple ThrowingExtractors");
-    assertThat(errorsCollected.get(37)).hasMessageContaining("map with ThrowingExtractor");
+    assertThat(errorsCollected.get(36)).hasMessageContaining("flatMap with multiple ThrowingFunctions");
+    assertThat(errorsCollected.get(37)).hasMessageContaining("map with ThrowingFunction");
     assertThat(errorsCollected.get(38)).hasMessageContaining("map with function");
     assertThat(errorsCollected.get(39)).hasMessageContaining("map with multiple functions");
     assertThat(errorsCollected.get(40)).hasMessageContaining("satisfiesExactly");
@@ -1322,7 +1322,7 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .hasSize(1)
           .containsAnyOf(homer, fred);
     softly.then(characters)
-          .flatExtracting(CartoonCharacter::getChildrenWithException)
+          .flatExtracting(ThrowingFunction.of(CartoonCharacter::getChildrenWithException))
           .as("using flatExtracting on Iterable with exception")
           .containsExactlyInAnyOrder(homer, fred);
     softly.then(characters)
@@ -1375,7 +1375,7 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .contains("Sauron");
     softly.then(names)
           .flatExtracting(throwingFirstNameExtractor, throwingLastNameExtractor)
-          .as("flatExtracting with multiple ThrowingExtractors")
+          .as("flatExtracting with multiple ThrowingFunctions")
           .contains("John", "Jane", "Doe")
           .contains("Sauron");
     softly.then(names)
@@ -1423,7 +1423,7 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .contains("Sauron");
     softly.then(names)
           .flatMap(throwingFirstNameExtractor, throwingLastNameExtractor)
-          .as("flatMap with multiple ThrowingExtractors")
+          .as("flatMap with multiple ThrowingFunctions")
           .contains("John", "Jane", "Doe")
           .contains("Sauron");
     softly.then(characters)
@@ -1431,12 +1431,12 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .as("using flatMap on Iterable")
           .containsAnyOf(homer, fred);
     softly.then(characters)
-          .flatMap(CartoonCharacter::getChildrenWithException)
+          .flatMap(ThrowingFunction.of(CartoonCharacter::getChildrenWithException))
           .as("using flatMap on Iterable with exception")
           .containsExactlyInAnyOrder(homer, fred);
     softly.then(names)
           .map(throwingFirstNameExtractor)
-          .as("using map with ThrowingExtractor")
+          .as("using map with ThrowingFunction")
           .contains("frodo");
     softly.then(names)
           .map(firstNameFunction)
@@ -1485,7 +1485,7 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
     assertThat(errorsCollected.get(20)).hasMessageContaining("123");
     assertThat(errorsCollected.get(21)).hasMessageContaining("Sauron");
     assertThat(errorsCollected.get(22)).hasMessageContaining("flatExtracting with multiple Extractors");
-    assertThat(errorsCollected.get(23)).hasMessageContaining("flatExtracting with multiple ThrowingExtractors");
+    assertThat(errorsCollected.get(23)).hasMessageContaining("flatExtracting with multiple ThrowingFunctions");
     assertThat(errorsCollected.get(24)).hasMessageContaining("Sam");
     assertThat(errorsCollected.get(25)).hasMessageContaining("Ronaldo");
     assertThat(errorsCollected.get(26)).hasMessageContaining("filteredOn with condition");
@@ -1496,10 +1496,10 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
     assertThat(errorsCollected.get(31)).hasMessageContaining("using flatExtracting(String fieldOrPropertyName)");
     assertThat(errorsCollected.get(32)).hasMessageContaining("filteredOn with consumer");
     assertThat(errorsCollected.get(33)).hasMessageContaining("flatMap with multiple Extractors");
-    assertThat(errorsCollected.get(34)).hasMessageContaining("flatMap with multiple ThrowingExtractors");
+    assertThat(errorsCollected.get(34)).hasMessageContaining("flatMap with multiple ThrowingFunctions");
     assertThat(errorsCollected.get(35)).hasMessageContaining("using flatMap on Iterable");
     assertThat(errorsCollected.get(36)).hasMessageContaining("using flatMap on Iterable with exception");
-    assertThat(errorsCollected.get(37)).hasMessageContaining("using map with ThrowingExtractor");
+    assertThat(errorsCollected.get(37)).hasMessageContaining("using map with ThrowingFunction");
     assertThat(errorsCollected.get(38)).hasMessageContaining("map with function");
     assertThat(errorsCollected.get(39)).hasMessageContaining("map with multiple functions");
     assertThat(errorsCollected.get(40)).hasMessageContaining("satisfiesExactly");
@@ -1527,7 +1527,7 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .hasSize(1)
           .containsAnyOf(homer, fred);
     softly.then(characters)
-          .flatExtracting(CartoonCharacter::getChildrenWithException)
+          .flatExtracting(ThrowingFunction.of(CartoonCharacter::getChildrenWithException))
           .as("using flatExtracting on Iterable with exception")
           .containsExactlyInAnyOrder(homer, fred);
     softly.then(characters)

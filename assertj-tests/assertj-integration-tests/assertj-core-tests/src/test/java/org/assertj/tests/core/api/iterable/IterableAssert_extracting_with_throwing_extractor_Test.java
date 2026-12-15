@@ -31,8 +31,8 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.AbstractListAssert;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
-import org.assertj.core.api.iterable.ThrowingExtractor;
 import org.assertj.core.groups.Tuple;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.tests.core.testkit.Employee;
 import org.assertj.tests.core.testkit.Name;
 import org.junit.jupiter.api.Test;
@@ -42,7 +42,7 @@ class IterableAssert_extracting_with_throwing_extractor_Test {
   private Iterable<Employee> jedis = list(new Employee(1L, new Name("Yoda"), 800),
                                           new Employee(2L, new Name("Luke", "Skywalker"), 26));
 
-  private static final ThrowingExtractor<Employee, Object, Exception> throwingExtractor = employee -> {
+  private static final ThrowingFunction<Employee, Object> throwingExtractor = employee -> {
     if (employee.getAge() < 20) throw new Exception("age < 20");
     return employee.getName().getFirst();
   };
@@ -62,12 +62,12 @@ class IterableAssert_extracting_with_throwing_extractor_Test {
   @Test
   void should_allow_extracting_with_anonymous_class_throwing_extractor() {
     // GIVEN
-    ThrowingExtractor<Employee, Object, Exception> nameThrowingExtractor = employee -> {
+    ThrowingFunction<Employee, Object> nameThrowingFunction = employee -> {
       if (employee.getAge() < 20) throw new Exception("age < 20");
       return employee.getName().getFirst();
     };
     // WHEN/THEN
-    then(jedis).extracting(nameThrowingExtractor).containsOnly("Yoda", "Luke");
+    then(jedis).extracting(nameThrowingFunction).containsOnly("Yoda", "Luke");
   }
 
   @Test
@@ -83,10 +83,10 @@ class IterableAssert_extracting_with_throwing_extractor_Test {
   @Test
   void should_rethrow_throwing_extractor_checked_exception_as_a_runtime_exception() {
     // GIVEN
-    ThrowingCallable code = () -> assertThat(jedis).extracting(employee -> {
+    ThrowingCallable code = () -> assertThat(jedis).extracting(ThrowingFunction.of(employee -> {
       if (employee.getAge() > 100) throw new Exception("age > 100");
       return employee.getName().getFirst();
-    });
+    }));
     // WHEN
     RuntimeException runtimeException = catchThrowableOfType(RuntimeException.class, code);
     // THEN
@@ -153,7 +153,7 @@ class IterableAssert_extracting_with_throwing_extractor_Test {
   }
 
   @Test
-  void extracting_with_ThrowingExtractor_should_fail_when_actual_is_null() {
+  void extracting_with_ThrowingFunction_should_fail_when_actual_is_null() {
     // GIVEN
     jedis = null;
     // WHEN
@@ -163,7 +163,7 @@ class IterableAssert_extracting_with_throwing_extractor_Test {
   }
 
   @Test
-  void extracting_with_ThrowingExtractors_should_fail_when_actual_is_null() {
+  void extracting_with_ThrowingFunctions_should_fail_when_actual_is_null() {
     // GIVEN
     jedis = null;
     // WHEN

@@ -42,9 +42,9 @@ import java.util.TreeSet;
 import java.util.function.Function;
 
 import org.assertj.core.api.AbstractListAssert;
-import org.assertj.core.api.iterable.ThrowingExtractor;
 import org.assertj.core.extractor.Extractors;
 import org.assertj.core.groups.Tuple;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.core.util.introspection.IntrospectionError;
 import org.assertj.tests.core.testkit.Employee;
 import org.assertj.tests.core.testkit.Name;
@@ -68,9 +68,9 @@ class IterableAssert_extracting_with_SortedSet_Test {
 
   private static final Function<Employee, Integer> age = Employee::getAge;
 
-  private static final ThrowingExtractor<Employee, Object, Exception> throwingExtractor = new ThrowingExtractor<Employee, Object, Exception>() {
+  private static final ThrowingFunction<Employee, Object> throwingExtractor = new ThrowingFunction<Employee, Object>() {
     @Override
-    public Object extractThrows(Employee employee) throws Exception {
+    public Object applyWithException(Employee employee) throws Exception {
       if (employee.getAge() < 20) throw new Exception("age < 20");
       return employee.getName().getFirst();
     }
@@ -207,10 +207,10 @@ class IterableAssert_extracting_with_SortedSet_Test {
 
   @Test
   void should_rethrow_throwing_extractor_checked_exception_as_a_runtime_exception() {
-    assertThatExceptionOfType(RuntimeException.class).isThrownBy(() -> assertThat(jedis).extracting(employee -> {
+    assertThatExceptionOfType(RuntimeException.class).isThrownBy(() -> assertThat(jedis).extracting(ThrowingFunction.of(employee -> {
       if (employee.getAge() > 100) throw new Exception("age > 100");
       return employee.getName().getFirst();
-    })).withMessage("java.lang.Exception: age > 100");
+    }))).withMessage("java.lang.Exception: age > 100");
   }
 
   @Test
@@ -223,17 +223,17 @@ class IterableAssert_extracting_with_SortedSet_Test {
 
   @Test
   void should_allow_extracting_with_throwing_extractor() {
-    assertThat(jedis).extracting(employee -> {
+    assertThat(jedis).extracting(ThrowingFunction.of(employee -> {
       if (employee.getAge() < 20) throw new Exception("age < 20");
       return employee.getName().getFirst();
-    }).containsOnly("Yoda", "Luke");
+    })).containsOnly("Yoda", "Luke");
   }
 
   @Test
   void should_allow_extracting_with_anonymous_class_throwing_extractor() {
-    assertThat(jedis).extracting(new ThrowingExtractor<Employee, Object, Exception>() {
+    assertThat(jedis).extracting(new ThrowingFunction<Employee, Object>() {
       @Override
-      public Object extractThrows(Employee employee) throws Exception {
+      public Object applyWithException(Employee employee) throws Exception {
         if (employee.getAge() < 20) throw new Exception("age < 20");
         return employee.getName().getFirst();
       }

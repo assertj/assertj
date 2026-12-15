@@ -34,7 +34,7 @@ import java.util.List;
 import java.util.function.Function;
 
 import org.assertj.core.api.AbstractListAssert;
-import org.assertj.core.api.iterable.ThrowingExtractor;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.tests.core.testkit.CaseInsensitiveStringComparator;
 import org.assertj.tests.core.testkit.TolkienCharacter;
 import org.junit.jupiter.api.BeforeEach;
@@ -47,8 +47,8 @@ class IterableAssert_flatExtracting_with_multiple_extractors_Test {
   @SuppressWarnings("deprecation")
   private static final Function<TolkienCharacter, String> name = TolkienCharacter::getName;
   private static final Function<TolkienCharacter, Integer> age = TolkienCharacter::getAge;
-  private static final ThrowingExtractor<TolkienCharacter, String, Exception> nameThrowingExtractor = TolkienCharacter::getName;
-  private static final ThrowingExtractor<TolkienCharacter, Integer, Exception> ageThrowingExtractor = TolkienCharacter::getAge;
+  private static final ThrowingFunction<TolkienCharacter, String> nameThrowingFunction = TolkienCharacter::getName;
+  private static final ThrowingFunction<TolkienCharacter, Integer> ageThrowingFunction = TolkienCharacter::getAge;
 
   @BeforeEach
   void setUp() {
@@ -117,13 +117,13 @@ class IterableAssert_flatExtracting_with_multiple_extractors_Test {
 
   @Test
   void should_allow_assertions_on_multiple_extracted_values_using_throwing_extractor() {
-    assertThat(fellowshipOfTheRing).flatExtracting(input -> {
+    assertThat(fellowshipOfTheRing).flatExtracting(ThrowingFunction.of(input -> {
       if (input.getAge() < 20) throw new Exception("age < 20");
       return input.getName();
-    }, input2 -> {
+    }), ThrowingFunction.of(input2 -> {
       if (input2.getAge() < 20) throw new Exception("age < 20");
       return input2.getAge();
-    }).contains(33, "Frodo", 38, "Sam");
+    })).contains(33, "Frodo", 38, "Sam");
   }
 
   @SuppressWarnings("deprecation")
@@ -149,7 +149,7 @@ class IterableAssert_flatExtracting_with_multiple_extractors_Test {
 
   @SuppressWarnings("deprecation")
   @Test
-  void flatExtracting_with_multiple_ThrowingExtractors_should_keep_assertion_state() {
+  void flatExtracting_with_multiple_ThrowingFunctions_should_keep_assertion_state() {
     // WHEN
     // not all comparators are used but we want to test that they are passed correctly after extracting
     // @format:off
@@ -158,7 +158,7 @@ class IterableAssert_flatExtracting_with_multiple_extractors_Test {
                                        .withFailMessage("error message")
                                        .withRepresentation(UNICODE_REPRESENTATION)
                                        .usingComparatorForType(CaseInsensitiveStringComparator.INSTANCE, String.class)
-                                       .flatExtracting(ageThrowingExtractor, nameThrowingExtractor)
+                                       .flatExtracting(ageThrowingFunction, nameThrowingFunction)
                                        .contains(33, "frodo", 38, "SAM");
     // @format:on
     // THEN
@@ -189,12 +189,12 @@ class IterableAssert_flatExtracting_with_multiple_extractors_Test {
   }
 
   @Test
-  void flatExtracting_with_ThrowingExtractors_should_fail_when_actual_is_null() {
+  void flatExtracting_with_ThrowingFunctions_should_fail_when_actual_is_null() {
     // GIVEN
     fellowshipOfTheRing = null;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(fellowshipOfTheRing).flatExtracting(ageThrowingExtractor,
-                                                                                                   nameThrowingExtractor)
+    var assertionError = expectAssertionError(() -> assertThat(fellowshipOfTheRing).flatExtracting(ageThrowingFunction,
+                                                                                                   nameThrowingFunction)
                                                                                    .isEmpty());
     // THEN
     then(assertionError).hasMessageContainingAll("[flatExtracting]", actualIsNull());

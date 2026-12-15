@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.function.Function;
 
-import org.assertj.core.api.iterable.ThrowingExtractor;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.tests.core.testkit.CartoonCharacter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -100,10 +100,10 @@ class AtomicReferenceArrayAssert_flatExtracting_Test {
   @Test
   void should_rethrow_throwing_extractor_checked_exception_as_a_runtime_exception() {
     AtomicReferenceArray<CartoonCharacter> childCharacters = new AtomicReferenceArray<>(array(bart, lisa, maggie));
-    assertThatExceptionOfType(RuntimeException.class).isThrownBy(() -> assertThat(childCharacters).flatExtracting(cartoonCharacter -> {
+    assertThatExceptionOfType(RuntimeException.class).isThrownBy(() -> assertThat(childCharacters).flatExtracting(ThrowingFunction.of(cartoonCharacter -> {
       if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
       return cartoonCharacter.getChildren();
-    })).withMessage("java.lang.Exception: no children");
+    }))).withMessage("java.lang.Exception: no children");
   }
 
   @Test
@@ -118,18 +118,18 @@ class AtomicReferenceArrayAssert_flatExtracting_Test {
   @Test
   void should_allow_assertions_on_joined_lists_when_extracting_children_with_throwing_extractor() {
     AtomicReferenceArray<CartoonCharacter> cartoonCharacters = new AtomicReferenceArray<>(array(homer, fred));
-    assertThat(cartoonCharacters).flatExtracting(cartoonCharacter -> {
+    assertThat(cartoonCharacters).flatExtracting(ThrowingFunction.of(cartoonCharacter -> {
       if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
       return cartoonCharacter.getChildren();
-    }).containsOnly(bart, lisa, maggie, pebbles);
+    })).containsOnly(bart, lisa, maggie, pebbles);
   }
 
   @Test
   void should_allow_assertions_on_joined_lists_when_extracting_children_with_anonymous_class_throwing_extractor() {
     AtomicReferenceArray<CartoonCharacter> cartoonCharacters = new AtomicReferenceArray<>(array(homer, fred));
-    assertThat(cartoonCharacters).flatExtracting(new ThrowingExtractor<CartoonCharacter, List<CartoonCharacter>, Exception>() {
+    assertThat(cartoonCharacters).flatExtracting(new ThrowingFunction<CartoonCharacter, List<CartoonCharacter>>() {
       @Override
-      public List<CartoonCharacter> extractThrows(CartoonCharacter cartoonCharacter) throws Exception {
+      public List<CartoonCharacter> applyWithException(CartoonCharacter cartoonCharacter) throws Exception {
         if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
         return cartoonCharacter.getChildren();
       }

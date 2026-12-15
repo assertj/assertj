@@ -763,10 +763,10 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
   ///
   /// @param values the sequence of charSequence to look for, in order.
   /// @return `this` assertion object.
-  /// @throws NullPointerException     if the given sequence of charSequence is `null`.
+  /// @throws NullPointerException if the given sequence of charSequence is `null`.
   /// @throws IllegalArgumentException if the given sequence of charSequence is empty.
-  /// @throws AssertionError           if the actual [CharSequence] is `null`.
-  /// @throws AssertionError           if the actual [CharSequence] does not contain the given sequence of values in the given order without
+  /// @throws AssertionError if the actual [CharSequence] is `null`.
+  /// @throws AssertionError if the actual [CharSequence] does not contain the given sequence of values in the given order without
   ///           any other values between them.
   public SELF containsSequence(CharSequence... values) {
     return executeAssertion(() -> assertContainsSequence(values));

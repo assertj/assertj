@@ -21,7 +21,7 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssumptionNotMetE
 import java.util.function.Function;
 
 import org.assertj.core.api.Assertions;
-import org.assertj.core.api.iterable.ThrowingExtractor;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.tests.core.testkit.CartoonCharacter;
 import org.assertj.tests.core.testkit.TolkienCharacter;
 import org.assertj.tests.core.testkit.TolkienCharacter.Race;
@@ -45,8 +45,8 @@ public abstract class BaseAssumptionsRunnerTest {
   protected static CartoonCharacter lisa;
   protected static CartoonCharacter maggie;
   protected static CartoonCharacter bart;
-  protected static ThrowingExtractor<? super TolkienCharacter, String, Exception> throwingNameExtractor;
-  protected static ThrowingExtractor<? super TolkienCharacter, Integer, Exception> throwingAgeExtractor;
+  protected static ThrowingFunction<? super TolkienCharacter, String> throwingNameExtractor;
+  protected static ThrowingFunction<? super TolkienCharacter, Integer> throwingAgeExtractor;
   protected static Function<? super TolkienCharacter, String> nameExtractor;
   protected static Function<? super TolkienCharacter, Integer> ageExtractor;
   protected static Function<TolkienCharacter, String> nameExtractorFunction;

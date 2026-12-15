@@ -31,7 +31,7 @@ import java.util.function.Function;
 
 import org.assertj.core.api.AbstractIterableAssert;
 import org.assertj.core.api.AbstractListAssert;
-import org.assertj.core.api.iterable.ThrowingExtractor;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.tests.core.testkit.AlwaysEqualComparator;
 import org.assertj.tests.core.testkit.CartoonCharacter;
 import org.junit.jupiter.api.BeforeEach;
@@ -51,7 +51,7 @@ class IterableAssert_flatExtracting_Test {
   private CartoonCharacter pebbles;
   private CartoonCharacter fred;
 
-  private static final ThrowingExtractor<CartoonCharacter, List<CartoonCharacter>, Exception> childrenThrowingExtractor = CartoonCharacter::getChildren;
+  private static final ThrowingFunction<CartoonCharacter, List<CartoonCharacter>> childrenThrowingFunction = CartoonCharacter::getChildren;
 
   private static final Function<CartoonCharacter, List<CartoonCharacter>> children = CartoonCharacter::getChildren;
 
@@ -63,9 +63,9 @@ class IterableAssert_flatExtracting_Test {
     }
   };
 
-  private final ThrowingExtractor<CartoonCharacter, List<CartoonCharacter>, Exception> throwingExtractor = new ThrowingExtractor<CartoonCharacter, List<CartoonCharacter>, Exception>() {
+  private final ThrowingFunction<CartoonCharacter, List<CartoonCharacter>> throwingExtractor = new ThrowingFunction<CartoonCharacter, List<CartoonCharacter>>() {
     @Override
-    public List<CartoonCharacter> extractThrows(CartoonCharacter cartoonCharacter) throws Exception {
+    public List<CartoonCharacter> applyWithException(CartoonCharacter cartoonCharacter) throws Exception {
       if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
       return cartoonCharacter.getChildren();
     }
@@ -150,11 +150,11 @@ class IterableAssert_flatExtracting_Test {
     List<CartoonCharacter> childCharacters = list(bart, lisa, maggie);
     // WHEN
     RuntimeException runtimeException = catchThrowableOfType(RuntimeException.class,
-                                                             () -> assertThat(childCharacters).flatExtracting(cartoonCharacter -> {
+                                                             () -> assertThat(childCharacters).flatExtracting(ThrowingFunction.of(cartoonCharacter -> {
                                                                if (cartoonCharacter.getChildren().isEmpty())
                                                                  throw new Exception("no children");
                                                                return cartoonCharacter.getChildren();
-                                                             }));
+                                                             })));
     // THEN
     then(runtimeException).hasMessage("java.lang.Exception: no children");
   }
@@ -179,10 +179,10 @@ class IterableAssert_flatExtracting_Test {
     // GIVEN
     List<CartoonCharacter> cartoonCharacters = list(homer, fred);
     // WHEN/THEN
-    assertThat(cartoonCharacters).flatExtracting(cartoonCharacter -> {
+    assertThat(cartoonCharacters).flatExtracting(ThrowingFunction.of(cartoonCharacter -> {
       if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
       return cartoonCharacter.getChildren();
-    }).containsOnly(bart, lisa, maggie, pebbles);
+    })).containsOnly(bart, lisa, maggie, pebbles);
   }
 
   @Test
@@ -190,9 +190,9 @@ class IterableAssert_flatExtracting_Test {
     // GIVEN
     List<CartoonCharacter> cartoonCharacters = list(homer, fred);
     // WHEN/THEN
-    assertThat(cartoonCharacters).flatExtracting(new ThrowingExtractor<CartoonCharacter, List<CartoonCharacter>, Exception>() {
+    assertThat(cartoonCharacters).flatExtracting(new ThrowingFunction<CartoonCharacter, List<CartoonCharacter>>() {
       @Override
-      public List<CartoonCharacter> extractThrows(CartoonCharacter cartoonCharacter) throws Exception {
+      public List<CartoonCharacter> applyWithException(CartoonCharacter cartoonCharacter) throws Exception {
         if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
         return cartoonCharacter.getChildren();
       }
@@ -320,7 +320,7 @@ class IterableAssert_flatExtracting_Test {
 
   @SuppressWarnings("deprecation")
   @Test
-  void flatExtracting_with_ThrowingExtractor_should_keep_assertion_state() {
+  void flatExtracting_with_ThrowingFunction_should_keep_assertion_state() {
     // GIVEN
     AlwaysEqualComparator<CartoonCharacter> cartoonCharacterAlwaysEqualComparator = alwaysEqual();
     // WHEN
@@ -331,7 +331,7 @@ class IterableAssert_flatExtracting_Test {
                                      .withFailMessage("error message")
                                      .withRepresentation(UNICODE_REPRESENTATION)
                                      .usingComparatorForType(cartoonCharacterAlwaysEqualComparator, CartoonCharacter.class)
-                                     .flatExtracting(childrenThrowingExtractor)
+                                     .flatExtracting(childrenThrowingFunction)
                                      .contains(bart, lisa, new CartoonCharacter("Unknown"));
     // @format:on
     // THEN
@@ -352,11 +352,11 @@ class IterableAssert_flatExtracting_Test {
   }
 
   @Test
-  void extracting_with_ThrowingExtractor_should_fail_when_actual_is_null() {
+  void extracting_with_ThrowingFunction_should_fail_when_actual_is_null() {
     // GIVEN
     List<CartoonCharacter> characters = null;
     // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(characters).flatExtracting(childrenThrowingExtractor).isEmpty());
+    var assertionError = expectAssertionError(() -> assertThat(characters).flatExtracting(childrenThrowingFunction).isEmpty());
     // THEN
     then(assertionError).hasMessageContainingAll("[flatExtracting]", actualIsNull());
   }

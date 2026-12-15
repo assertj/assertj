@@ -45,8 +45,8 @@ import java.util.function.Function;
 
 import org.assertj.core.api.AbstractIterableAssert;
 import org.assertj.core.api.AbstractListAssert;
-import org.assertj.core.api.iterable.ThrowingExtractor;
 import org.assertj.core.groups.Tuple;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.core.util.introspection.IntrospectionError;
 import org.assertj.tests.core.testkit.Employee;
 import org.assertj.tests.core.testkit.Name;
@@ -81,7 +81,7 @@ class ObjectArrayAssert_extracting_Test {
     fellowshipOfTheRing[7] = TolkienCharacter.of("Boromir", 37, MAN);
   }
 
-  private static final ThrowingExtractor<Employee, Object, Exception> THROWING_EXTRACTOR = employee -> {
+  private static final ThrowingFunction<Employee, Object> THROWING_EXTRACTOR = employee -> {
     if (employee.getAge() < 20) throw new Exception("age < 20");
     return employee.getName().getFirst();
   };
@@ -160,10 +160,10 @@ class ObjectArrayAssert_extracting_Test {
 
   @Test
   void should_rethrow_throwing_extractor_checked_exception_as_a_runtime_exception() {
-    assertThatExceptionOfType(RuntimeException.class).isThrownBy(() -> assertThat(jedis).extracting(employee -> {
+    assertThatExceptionOfType(RuntimeException.class).isThrownBy(() -> assertThat(jedis).extracting(ThrowingFunction.of(employee -> {
       if (employee.getAge() > 100) throw new Exception("age > 100");
       return employee.getName().getFirst();
-    })).withMessage("java.lang.Exception: age > 100");
+    }))).withMessage("java.lang.Exception: age > 100");
   }
 
   @Test
@@ -181,7 +181,7 @@ class ObjectArrayAssert_extracting_Test {
 
   @Test
   void should_allow_extracting_with_anonymous_class_throwing_extractor() {
-    assertThat(jedis).extracting((ThrowingExtractor<Employee, Object, Exception>) employee -> {
+    assertThat(jedis).extracting((ThrowingFunction<Employee, Object>) employee -> {
       if (employee.getAge() < 20) throw new Exception("age < 20");
       return employee.getName().getFirst();
     }).containsOnly("Yoda", "Luke");
@@ -520,7 +520,7 @@ class ObjectArrayAssert_extracting_Test {
   }
 
   @Test
-  void extracting_with_ThrowingExtractor_should_fail_when_actual_is_null() {
+  void extracting_with_ThrowingFunction_should_fail_when_actual_is_null() {
     // GIVEN
     jedis = null;
     // WHEN
@@ -530,7 +530,7 @@ class ObjectArrayAssert_extracting_Test {
   }
 
   @Test
-  void extracting_with_ThrowingExtractors_should_fail_when_actual_is_null() {
+  void extracting_with_ThrowingFunctions_should_fail_when_actual_is_null() {
     // GIVEN
     jedis = null;
     // WHEN

@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.function.Function;
 
-import org.assertj.core.api.iterable.ThrowingExtractor;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.core.util.introspection.IntrospectionError;
 import org.assertj.tests.core.testkit.Employee;
 import org.assertj.tests.core.testkit.Name;
@@ -176,10 +176,10 @@ class AtomicReferenceArrayAssert_extracting_Test {
 
   @Test
   void should_rethrow_throwing_extractor_checked_exception_as_a_runtime_exception() {
-    assertThatExceptionOfType(RuntimeException.class).isThrownBy(() -> assertThat(employees).extracting(employee -> {
+    assertThatExceptionOfType(RuntimeException.class).isThrownBy(() -> assertThat(employees).extracting(ThrowingFunction.of(employee -> {
       if (employee.getAge() > 100) throw new Exception("age > 100");
       return employee.getName().getFirst();
-    })).withMessage("java.lang.Exception: age > 100");
+    }))).withMessage("java.lang.Exception: age > 100");
   }
 
   @Test
@@ -192,17 +192,17 @@ class AtomicReferenceArrayAssert_extracting_Test {
 
   @Test
   void should_allow_extracting_with_throwing_extractor() {
-    assertThat(employees).extracting(employee -> {
+    assertThat(employees).extracting(ThrowingFunction.of(employee -> {
       if (employee.getAge() < 20) throw new Exception("age < 20");
       return employee.getName().getFirst();
-    }).containsOnly("Yoda", "Luke");
+    })).containsOnly("Yoda", "Luke");
   }
 
   @Test
   void should_allow_extracting_with_anonymous_class_throwing_extractor() {
-    assertThat(employees).extracting(new ThrowingExtractor<Employee, Object, Exception>() {
+    assertThat(employees).extracting(new ThrowingFunction<Employee, Object>() {
       @Override
-      public Object extractThrows(Employee employee) throws Exception {
+      public Object applyWithException(Employee employee) throws Exception {
         if (employee.getAge() < 20) throw new Exception("age < 20");
         return employee.getName().getFirst();
       }

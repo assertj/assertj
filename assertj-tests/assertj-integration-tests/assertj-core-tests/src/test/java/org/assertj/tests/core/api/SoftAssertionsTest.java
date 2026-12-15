@@ -101,10 +101,10 @@ import org.assertj.core.api.Assertions;
 import org.assertj.core.api.AutoCloseableSoftAssertions;
 import org.assertj.core.api.Condition;
 import org.assertj.core.api.SoftAssertions;
-import org.assertj.core.api.iterable.ThrowingExtractor;
 import org.assertj.core.data.MapEntry;
 import org.assertj.core.error.MultipleAssertionsError;
 import org.assertj.core.util.Lists;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.tests.core.testkit.Animal;
 import org.assertj.tests.core.testkit.AnnotatedClass;
 import org.assertj.tests.core.testkit.AnnotatedClass.AnotherAnnotation;
@@ -141,8 +141,8 @@ class SoftAssertionsTest extends BaseAssertionsTest {
 
   private Map<String, Object> iterableMap;
 
-  private static final ThrowingExtractor<Name, String, Exception> throwingFirstNameFunction = Name::getFirst;
-  private static final ThrowingExtractor<Name, String, Exception> throwingLastNameFunction = Name::getLast;
+  private static final ThrowingFunction<Name, String> throwingFirstNameFunction = Name::getFirst;
+  private static final ThrowingFunction<Name, String> throwingLastNameFunction = Name::getLast;
   private static final Function<Name, String> firstNameFunction = Name::getFirst;
   private static final Function<Name, String> lastNameFunction = Name::getLast;
 
@@ -1383,7 +1383,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
     softly.assertThat(characters)
           .as("using flatExtracting on Iterable with exception")
           .overridingErrorMessage("error message")
-          .flatExtracting(CartoonCharacter::getChildrenWithException)
+          .flatExtracting(ThrowingFunction.of(CartoonCharacter::getChildrenWithException))
           .containsExactlyInAnyOrder(homer, fred);
     softly.assertThat(characters)
           .containsOnly(bart);
@@ -1448,7 +1448,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
           .contains("Sauron");
     softly.assertThat(names)
           .overridingErrorMessage("error message")
-          .as("flatExtracting with multiple ThrowingExtractors")
+          .as("flatExtracting with multiple ThrowingFunctions")
           .flatExtracting(throwingFirstNameFunction, throwingLastNameFunction)
           .contains("John", "Jane", "Doe")
           .contains("Sauron");
@@ -1509,7 +1509,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
     softly.assertThat(characters)
           .as("using flatMap on Iterable with exception")
           .overridingErrorMessage("error message")
-          .flatMap(CartoonCharacter::getChildrenWithException)
+          .flatMap(ThrowingFunction.of(CartoonCharacter::getChildrenWithException))
           .containsExactlyInAnyOrder(homer, fred);
     softly.assertThat(names)
           .overridingErrorMessage("error message")
@@ -1519,7 +1519,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
           .contains("Sauron");
     softly.assertThat(names)
           .overridingErrorMessage("error message")
-          .as("flatMap with multiple ThrowingExtractors")
+          .as("flatMap with multiple ThrowingFunctions")
           .flatMap(throwingFirstNameFunction, throwingLastNameFunction)
           .contains("John", "Jane", "Doe")
           .contains("Sauron");
@@ -1574,7 +1574,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
     then(errorsCollected.get(20)).hasMessage("[filteredOn(name -> name.first.startsWith(\"Jo\"))] error message");
     then(errorsCollected.get(21)).hasMessage("[name.first.startsWith(\"Jo\")] error message");
     then(errorsCollected.get(22)).hasMessage("[flatExtracting with multiple Extractors] error message");
-    then(errorsCollected.get(23)).hasMessage("[flatExtracting with multiple ThrowingExtractors] error message");
+    then(errorsCollected.get(23)).hasMessage("[flatExtracting with multiple ThrowingFunctions] error message");
     then(errorsCollected.get(24)).hasMessage("[extractingResultOf(\"getFirst\")] error message");
     then(errorsCollected.get(25)).hasMessage("[extractingResultOf(\"getFirst\", String.class)] error message");
     then(errorsCollected.get(26)).hasMessage("[filteredOn with condition] error message");
@@ -1587,7 +1587,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
     then(errorsCollected.get(33)).hasMessageContaining("using flatMap on Iterable");
     then(errorsCollected.get(34)).hasMessageContaining("using flatMap on Iterable with exception");
     then(errorsCollected.get(35)).hasMessageContaining("flatMap with multiple Extractors");
-    then(errorsCollected.get(36)).hasMessageContaining("flatMap with multiple ThrowingExtractors");
+    then(errorsCollected.get(36)).hasMessageContaining("flatMap with multiple ThrowingFunctions");
     then(errorsCollected.get(37)).hasMessageContaining("map(throwingFirstNameFunction)");
     then(errorsCollected.get(38)).hasMessageContaining("map(firstNameFunction)");
     then(errorsCollected.get(39)).hasMessageContaining("map with multiple functions");
@@ -1623,7 +1623,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
     softly.assertThat(characters)
           .as("using flatExtracting on Iterable with exception")
           .overridingErrorMessage("error message")
-          .flatExtracting(CartoonCharacter::getChildrenWithException)
+          .flatExtracting(ThrowingFunction.of(CartoonCharacter::getChildrenWithException))
           .containsExactlyInAnyOrder(homer, fred);
     softly.assertThat(characters)
           .containsOnly(bart);
@@ -1688,7 +1688,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
           .contains("Sauron");
     softly.assertThat(names)
           .overridingErrorMessage("error message")
-          .as("flatExtracting with multiple ThrowingExtractors")
+          .as("flatExtracting with multiple ThrowingFunctions")
           .flatExtracting(throwingFirstNameFunction, throwingLastNameFunction)
           .contains("John", "Jane", "Doe")
           .contains("Sauron");
@@ -1749,7 +1749,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
           .contains("Sauron");
     softly.assertThat(names)
           .overridingErrorMessage("error message")
-          .as("flatMap with multiple ThrowingExtractors")
+          .as("flatMap with multiple ThrowingFunctions")
           .flatMap(throwingFirstNameFunction, throwingLastNameFunction)
           .contains("John", "Jane", "Doe")
           .contains("Sauron");
@@ -1761,7 +1761,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
     softly.assertThat(characters)
           .as("using flatMap on Iterable with exception")
           .overridingErrorMessage("error message")
-          .flatMap(CartoonCharacter::getChildrenWithException)
+          .flatMap(ThrowingFunction.of(CartoonCharacter::getChildrenWithException))
           .containsExactlyInAnyOrder(homer, fred);
     softly.assertThat(names)
           .as("map(throwingFirstNameFunction)")
@@ -1814,7 +1814,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
     then(errorsCollected.get(20)).hasMessage("[filteredOn(name -> name.first.startsWith(\"Jo\"))] error message");
     then(errorsCollected.get(21)).hasMessage("[name.first.startsWith(\"Jo\")] error message");
     then(errorsCollected.get(22)).hasMessage("[flatExtracting with multiple Extractors] error message");
-    then(errorsCollected.get(23)).hasMessage("[flatExtracting with multiple ThrowingExtractors] error message");
+    then(errorsCollected.get(23)).hasMessage("[flatExtracting with multiple ThrowingFunctions] error message");
     then(errorsCollected.get(24)).hasMessage("[extractingResultOf(\"getFirst\")] error message");
     then(errorsCollected.get(25)).hasMessage("[extractingResultOf(\"getFirst\", String.class)] error message");
     then(errorsCollected.get(26)).hasMessage("[filteredOn with condition] error message");
@@ -1825,7 +1825,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
     then(errorsCollected.get(31)).hasMessage("[using flatExtracting(String fieldOrPropertyName)] error message");
     then(errorsCollected.get(32)).hasMessage("[filteredOn with consumer] error message");
     then(errorsCollected.get(33)).hasMessageContaining("flatMap with multiple Extractors");
-    then(errorsCollected.get(34)).hasMessageContaining("flatMap with multiple ThrowingExtractors");
+    then(errorsCollected.get(34)).hasMessageContaining("flatMap with multiple ThrowingFunctions");
     then(errorsCollected.get(35)).hasMessageContaining("using flatMap on Iterable");
     then(errorsCollected.get(36)).hasMessageContaining("using flatMap on Iterable with exception");
     then(errorsCollected.get(37)).hasMessageContaining("map(throwingFirstNameFunction)");
@@ -1863,7 +1863,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
     softly.assertThat(characters)
           .overridingErrorMessage("error message")
           .as("using flatExtracting on Iterable with exception")
-          .flatExtracting(CartoonCharacter::getChildrenWithException)
+          .flatExtracting(ThrowingFunction.of(CartoonCharacter::getChildrenWithException))
           .containsExactlyInAnyOrder(homer, fred);
     softly.assertThat(characters)
           .containsOnly(bart);

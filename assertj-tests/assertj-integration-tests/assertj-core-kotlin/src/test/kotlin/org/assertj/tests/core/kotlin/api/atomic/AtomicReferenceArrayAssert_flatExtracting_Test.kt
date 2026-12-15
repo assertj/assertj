@@ -23,6 +23,16 @@ import org.junit.jupiter.api.Test
 class AtomicReferenceArrayAssert_flatExtracting_Test {
 
   @Test
+  fun `should support a lambda without an adapter`() {
+    // GIVEN
+    val assertion = assertThat(AtomicReferenceArray(arrayOf("ab", "cd")))
+    // WHEN
+    val result = assertion.flatExtracting { it.toList() }
+    // THEN
+    result.containsExactly('a', 'b', 'c', 'd')
+  }
+
+  @Test
   fun `should support ThrowingFunction`() {
     // GIVEN
     val values = AtomicReferenceArray(arrayOf("ab", "cd"))
