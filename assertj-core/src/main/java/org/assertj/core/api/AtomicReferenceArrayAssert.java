@@ -26,6 +26,12 @@ import static org.assertj.core.extractor.Extractors.extractedDescriptionOfMethod
 import static org.assertj.core.extractor.Extractors.resultOf;
 import static org.assertj.core.internal.CommonValidations.checkSequenceIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkSubsequenceIsNotNull;
+import static org.assertj.core.internal.IterableElementsAssertions.assertAllMatch;
+import static org.assertj.core.internal.IterableElementsAssertions.assertAllSatisfy;
+import static org.assertj.core.internal.IterableElementsAssertions.assertAnyMatch;
+import static org.assertj.core.internal.IterableElementsAssertions.assertAnySatisfy;
+import static org.assertj.core.internal.IterableElementsAssertions.assertNoneMatch;
+import static org.assertj.core.internal.IterableElementsAssertions.assertNoneSatisfy;
 import static org.assertj.core.internal.TypeComparators.defaultTypeComparators;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Arrays.isArray;
@@ -2817,8 +2823,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> allMatch(Predicate<? super T> predicate) {
-    return executeAssertion(() -> IterableElementsAssertions.assertAllMatch(info, newArrayList(array), predicate,
-                                                                            PredicateDescription.GIVEN));
+    return executeAssertion(() -> assertAllMatch(info, newArrayList(array), predicate,
+                                                 PredicateDescription.GIVEN));
   }
 
   /**
@@ -2858,8 +2864,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> allMatch(Predicate<? super T> predicate, String predicateDescription) {
-    return executeAssertion(() -> IterableElementsAssertions.assertAllMatch(info, newArrayList(array), predicate,
-                                                                            new PredicateDescription(predicateDescription)));
+    return executeAssertion(() -> assertAllMatch(info, newArrayList(array), predicate,
+                                                 new PredicateDescription(predicateDescription)));
   }
 
   /**
@@ -2934,8 +2940,7 @@ public class AtomicReferenceArrayAssert<T>
   }
 
   private AtomicReferenceArrayAssert<T> internalAllSatisfy(Consumer<? super T> requirements) {
-    IterableElementsAssertions.assertAllSatisfy(info, newArrayList(array), requirements);
-    return myself;
+    return executeAssertion(() -> assertAllSatisfy(info, newArrayList(array), requirements));
   }
 
   /**
@@ -2962,8 +2967,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> anyMatch(Predicate<? super T> predicate) {
-    return executeAssertion(() -> IterableElementsAssertions.assertAnyMatch(info, newArrayList(array), predicate,
-                                                                            PredicateDescription.GIVEN));
+    return executeAssertion(() -> assertAnyMatch(info, newArrayList(array), predicate,
+                                                 PredicateDescription.GIVEN));
   }
 
   /**
@@ -2993,8 +2998,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> anyMatch(Predicate<? super T> predicate, String predicateDescription) {
-    return executeAssertion(() -> IterableElementsAssertions.assertAnyMatch(info, newArrayList(array), predicate,
-                                                                            new PredicateDescription(predicateDescription)));
+    return executeAssertion(() -> assertAnyMatch(info, newArrayList(array), predicate,
+                                                 new PredicateDescription(predicateDescription)));
   }
 
   /**
@@ -3067,8 +3072,7 @@ public class AtomicReferenceArrayAssert<T>
   }
 
   private AtomicReferenceArrayAssert<T> internalAnySatisfy(Consumer<? super T> requirements) {
-    IterableElementsAssertions.assertAnySatisfy(info, newArrayList(array), requirements);
-    return myself;
+    return executeAssertion(() -> assertAnySatisfy(info, newArrayList(array), requirements));
   }
 
   /**
@@ -3118,8 +3122,7 @@ public class AtomicReferenceArrayAssert<T>
   }
 
   private AtomicReferenceArrayAssert<T> internalNoneSatisfy(Consumer<? super T> restrictions) {
-    IterableElementsAssertions.assertNoneSatisfy(info, newArrayList(array), restrictions);
-    return myself;
+    return executeAssertion(() -> assertNoneSatisfy(info, newArrayList(array), restrictions));
   }
 
   /**
@@ -3511,8 +3514,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> noneMatch(Predicate<? super T> predicate) {
-    return executeAssertion(() -> IterableElementsAssertions.assertNoneMatch(info, newArrayList(array), predicate,
-                                                                             PredicateDescription.GIVEN));
+    return executeAssertion(() -> assertNoneMatch(info, newArrayList(array), predicate,
+                                                  PredicateDescription.GIVEN));
   }
 
   /**
@@ -3543,8 +3546,8 @@ public class AtomicReferenceArrayAssert<T>
    */
   @Override
   public AtomicReferenceArrayAssert<T> noneMatch(Predicate<? super T> predicate, String predicateDescription) {
-    return executeAssertion(() -> IterableElementsAssertions.assertNoneMatch(info, newArrayList(array), predicate,
-                                                                             new PredicateDescription(predicateDescription)));
+    return executeAssertion(() -> assertNoneMatch(info, newArrayList(array), predicate,
+                                                  new PredicateDescription(predicateDescription)));
   }
 
   // lazy init TypeComparators

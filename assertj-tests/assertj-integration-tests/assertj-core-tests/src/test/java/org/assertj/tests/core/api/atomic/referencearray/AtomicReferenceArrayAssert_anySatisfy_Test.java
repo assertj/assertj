@@ -30,6 +30,7 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.function.Consumer;
 
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.Test;
 
 class AtomicReferenceArrayAssert_anySatisfy_Test {
@@ -86,6 +87,17 @@ class AtomicReferenceArrayAssert_anySatisfy_Test {
                                                        "to satisfy the given assertions requirements but none did:%n%n"))
                         .hasMessageContainingAll(shouldStartWith("Yoda", "L").create(),
                                                  shouldStartWith("Mace", "L").create());
+  }
+
+  @Test
+  void should_collect_error_with_soft_assertions() {
+    // GIVEN
+    SoftAssertions softly = new SoftAssertions();
+    AtomicReferenceArray<String> actual = new AtomicReferenceArray<>(array("Yoda", "Mace"));
+    // WHEN
+    softly.assertThat(actual).anySatisfy(STARTS_WITH_L);
+    // THEN
+    then(softly.assertionErrorsCollected()).hasSize(1);
   }
 
 }

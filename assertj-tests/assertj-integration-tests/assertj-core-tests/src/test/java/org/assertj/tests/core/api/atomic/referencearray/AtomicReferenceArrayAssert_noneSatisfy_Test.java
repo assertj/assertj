@@ -27,6 +27,7 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.function.Consumer;
 
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.Test;
 
 class AtomicReferenceArrayAssert_noneSatisfy_Test {
@@ -72,6 +73,17 @@ class AtomicReferenceArrayAssert_noneSatisfy_Test {
     var assertionError = expectAssertionError(() -> assertThat(actual).noneSatisfy(STARTS_WITH_L));
     // THEN
     then(assertionError).hasMessage(noElementsShouldSatisfy(list("Luke", "Yoda", "Leia"), list("Luke", "Leia")).create());
+  }
+
+  @Test
+  void should_collect_error_with_soft_assertions() {
+    // GIVEN
+    SoftAssertions softly = new SoftAssertions();
+    AtomicReferenceArray<String> actual = new AtomicReferenceArray<>(array("Luke", "Yoda"));
+    // WHEN
+    softly.assertThat(actual).noneSatisfy(STARTS_WITH_L);
+    // THEN
+    then(softly.assertionErrorsCollected()).hasSize(1);
   }
 
 }
