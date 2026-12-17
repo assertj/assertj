@@ -84,7 +84,7 @@ public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, A
    */
   @Override
   public <ASSERT extends AbstractAssert<? extends ASSERT, ELEMENT>> AbstractListAssert<?, ACTUAL, ELEMENT, ASSERT> withElementAssert(AssertFactory<ELEMENT, ASSERT> assertFactory) {
-    return new FactoryBasedAssert<>(actual, assertFactory);
+    return new FactoryBasedAssert<>(actual, assertFactory).withAssertionState(myself);
   }
 
   /** {@inheritDoc} */

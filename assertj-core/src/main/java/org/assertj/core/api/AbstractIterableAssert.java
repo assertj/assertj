@@ -234,7 +234,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    * @since 3.28.0
    */
   public <ASSERT extends AbstractAssert<? extends ASSERT, ELEMENT>> AbstractIterableAssert<?, ACTUAL, ELEMENT, ASSERT> withElementAssert(AssertFactory<ELEMENT, ASSERT> assertFactory) {
-    return new FactoryBasedAssert<>(actual, assertFactory);
+    return new FactoryBasedAssert<>(actual, assertFactory).withAssertionState(myself);
   }
 
   @Override

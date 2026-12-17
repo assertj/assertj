@@ -16,10 +16,14 @@
 package org.assertj.tests.core.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveCause.shouldHaveCause;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
+import java.io.IOException;
+
+import org.assertj.core.api.SoftAssertions;
 import org.assertj.core.api.ThrowableAssertAlternative;
 import org.junit.jupiter.api.Test;
 
@@ -56,4 +60,20 @@ class ThrowableAssertAlternative_havingCause_Test {
     // THEN
     assertThat(error).hasMessage(shouldNotBeNull().create());
   }
+
+  @Test
+  void should_collect_errors_of_chained_assertions_with_soft_assertions() {
+    // GIVEN
+    SoftAssertions softly = new SoftAssertions();
+    // WHEN
+    softly.assertThatExceptionOfType(RuntimeException.class)
+          .isThrownBy(() -> {
+            throw new RuntimeException(new IOException("boom!"));
+          })
+          .havingCause()
+          .withMessage("not boom!");
+    // THEN
+    then(softly.assertionErrorsCollected()).hasSize(1);
+  }
+
 }

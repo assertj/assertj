@@ -18,6 +18,7 @@ package org.assertj.tests.core.api.atomic.referencearray;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.tuple;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.MapEntry.entry;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.tests.core.testkit.Maps.mapOf;
@@ -26,6 +27,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.function.Function;
 
+import org.assertj.core.api.SoftAssertions;
 import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.core.util.introspection.IntrospectionError;
 import org.assertj.tests.core.testkit.Employee;
@@ -207,6 +209,19 @@ class AtomicReferenceArrayAssert_extracting_Test {
         return employee.getName().getFirst();
       }
     }).containsOnly("Yoda", "Luke");
+  }
+
+  @Test
+  void should_collect_errors_of_chained_assertions_with_soft_assertions() {
+    // GIVEN
+    SoftAssertions softly = new SoftAssertions();
+    // WHEN
+    softly.assertThat(employees).extracting("age").contains(999);
+    softly.assertThat(employees).extracting("age", Integer.class).contains(999);
+    softly.assertThat(employees).extracting("id", "age").contains(tuple(0L, 999));
+    softly.assertThat(employees).extracting(Employee::getAge).contains(999);
+    // THEN
+    then(softly.assertionErrorsCollected()).hasSize(4);
   }
 
 }

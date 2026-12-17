@@ -16,6 +16,7 @@
 package org.assertj.tests.core.api.list;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.util.List;
 
@@ -25,6 +26,7 @@ import org.assertj.core.api.AbstractStringAssert;
 import org.assertj.core.api.AssertFactory;
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.ObjectAssert;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.Test;
 
 class ListAssert_withElementAssert_Test {
@@ -55,6 +57,17 @@ class ListAssert_withElementAssert_Test {
     result.hasSize(2)
           .first()
           .startsWith("Hom");
+  }
+
+  @Test
+  void should_collect_errors_of_chained_assertions_with_soft_assertions() {
+    // GIVEN
+    SoftAssertions softly = new SoftAssertions();
+    // WHEN
+    softly.assertThat(List.of("Yoda")).withElementAssert(Assertions::assertThat)
+          .contains("Luke");
+    // THEN
+    then(softly.assertionErrorsCollected()).hasSize(1);
   }
 
 }

@@ -634,8 +634,7 @@ public class ThrowableAssertAlternative<ACTUAL extends Throwable>
    * @since 3.16.0
    */
   public ThrowableAssertAlternative<?> havingCause() {
-    AbstractThrowableAssert<?, ?> causeAssert = getDelegate().cause();
-    return new ThrowableAssertAlternative<>(causeAssert.actual);
+    return alternativeOf(getDelegate().cause());
   }
 
   /**
@@ -649,8 +648,14 @@ public class ThrowableAssertAlternative<ACTUAL extends Throwable>
    * @since 3.16.0
    */
   public ThrowableAssertAlternative<?> havingRootCause() {
-    AbstractThrowableAssert<?, ?> rootCauseAssert = getDelegate().rootCause();
-    return new ThrowableAssertAlternative<>(rootCauseAssert.actual);
+    return alternativeOf(getDelegate().rootCause());
+  }
+
+  // keeps the assertion state (soft assertions, description...) of the navigated throwable assert
+  private static ThrowableAssertAlternative<?> alternativeOf(AbstractThrowableAssert<?, ?> throwableAssert) {
+    ThrowableAssertAlternative<?> alternative = new ThrowableAssertAlternative<>(throwableAssert.actual);
+    alternative.delegate.withAssertionState(throwableAssert);
+    return alternative.withAssertionState(throwableAssert);
   }
 
   /**

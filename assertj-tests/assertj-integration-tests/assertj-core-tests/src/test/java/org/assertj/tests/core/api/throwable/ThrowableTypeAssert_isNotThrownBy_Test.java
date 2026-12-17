@@ -22,6 +22,7 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.io.IOException;
 
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.Test;
 
 class ThrowableTypeAssert_isNotThrownBy_Test {
@@ -59,6 +60,16 @@ class ThrowableTypeAssert_isNotThrownBy_Test {
                                                                                                 .isNotThrownBy(codeThrowing(new IOException())));
     // THEN
     then(assertionError).hasMessageContainingAll("oops", "Expecting code not to raise a java.io.IOException");
+  }
+
+  @Test
+  void should_collect_error_with_soft_assertions() {
+    // GIVEN
+    SoftAssertions softly = new SoftAssertions();
+    // WHEN
+    softly.assertThatExceptionOfType(IOException.class).isNotThrownBy(codeThrowing(new IOException()));
+    // THEN
+    then(softly.assertionErrorsCollected()).hasSize(1);
   }
 
 }

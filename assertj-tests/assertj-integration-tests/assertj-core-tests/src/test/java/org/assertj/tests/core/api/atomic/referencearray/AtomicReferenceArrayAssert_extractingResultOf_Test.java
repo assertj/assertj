@@ -18,10 +18,12 @@ package org.assertj.tests.core.api.atomic.referencearray;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Arrays.array;
 
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
+import org.assertj.core.api.SoftAssertions;
 import org.assertj.tests.core.testkit.FluentJedi;
 import org.assertj.tests.core.testkit.Name;
 import org.junit.jupiter.api.BeforeAll;
@@ -77,4 +79,16 @@ class AtomicReferenceArrayAssert_extractingResultOf_Test {
                                                                                       .isEmpty())
                                                    .withMessageContaining("[Extracted: result of age()]");
   }
+
+  @Test
+  void should_collect_errors_of_chained_assertions_with_soft_assertions() {
+    // GIVEN
+    SoftAssertions softly = new SoftAssertions();
+    // WHEN
+    softly.assertThat(jedis).extractingResultOf("age").contains(999);
+    softly.assertThat(jedis).extractingResultOf("age", Integer.class).contains(999);
+    // THEN
+    then(softly.assertionErrorsCollected()).hasSize(2);
+  }
+
 }

@@ -92,16 +92,19 @@ public class ThrowableTypeAssert<T extends Throwable> implements Descriptable<Th
    *
    * @param throwingCallable code will not throw the exception of expected type
    */
-  @SuppressWarnings("CatchMayIgnoreException")
   public void isNotThrownBy(final ThrowingCallable throwingCallable) {
-    try {
-      throwingCallable.call();
-    } catch (Throwable throwable) {
-      if (expectedThrowableType.isInstance(throwable)) {
-        throwAssertionError("Expecting code not to raise a " + expectedThrowableType.getName());
-      }
+    checkThrowableIsNotOfExpectedType(catchThrowable(throwingCallable));
+  }
+
+  /// Fails if the given throwable is an instance of the expected type, nothing thrown (`null`) or another type of throwable
+  /// is fine.
+  ///
+  /// @param throwable the throwable thrown by the code under test, `null` if none was thrown
+  /// @throws AssertionError if the throwable is an instance of the expected type
+  protected void checkThrowableIsNotOfExpectedType(Throwable throwable) {
+    if (expectedThrowableType.isInstance(throwable)) {
+      throwAssertionError("Expecting code not to raise a " + expectedThrowableType.getName());
     }
-    // if nothing was thrown, the assertion succeeds
   }
 
   private void throwAssertionError(String message) {

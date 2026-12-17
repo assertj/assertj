@@ -63,7 +63,11 @@ public class HashSetAssert<ELEMENT>
    * @return <code>{@link AbstractCollectionAssert}</code> which ignores hash code comparisons.
    */
   public AbstractCollectionAssert<?, Collection<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> skippingHashCodeComparison() {
-    return CollectionAssert.assertThatCollection(actual);
+    CollectionAssert<ELEMENT> collectionAssert = new CollectionAssert<ELEMENT>(actual).withAssertionState(myself);
+    // don't keep the hash set element comparison strategy as it is precisely what is skipped
+    if (collectionAssert.getElementComparisonStrategy() instanceof InHashSetComparisonStrategy)
+      collectionAssert.usingComparisonStrategy(StandardComparisonStrategy.instance());
+    return collectionAssert;
   }
 
   @Override

@@ -17,10 +17,12 @@ package org.assertj.tests.core.api.atomic.referencearray;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Arrays.array;
 
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
+import org.assertj.core.api.SoftAssertions;
 import org.assertj.tests.core.testkit.CartoonCharacter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -79,4 +81,16 @@ class AtomicReferenceArrayAssert_flatExtracting_with_String_parameter_Test {
     assertThatIllegalArgumentException().isThrownBy(() -> assertThat(new CartoonCharacter[] { homer,
         fred }).flatExtracting("name")).withMessage("Flat extracting expects extracted values to be Iterables or arrays but was a String");
   }
+
+  @Test
+  void should_collect_errors_of_chained_assertions_with_soft_assertions() {
+    // GIVEN
+    SoftAssertions softly = new SoftAssertions();
+    AtomicReferenceArray<CartoonCharacter> cartoonCharacters = new AtomicReferenceArray<>(array(homer, fred));
+    // WHEN
+    softly.assertThat(cartoonCharacters).flatExtracting("children").contains(homer);
+    // THEN
+    then(softly.assertionErrorsCollected()).hasSize(1);
+  }
+
 }
