@@ -345,7 +345,7 @@ limitations under the License.
         <plugin>
           <groupId>org.pitest</groupId>
           <artifactId>pitest-maven</artifactId>
-          <version>1.30.2</version>
+          <version>1.31.0</version>
           <configuration>
             <features>
               <feature>+auto_threads</feature>
