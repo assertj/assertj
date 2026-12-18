@@ -99,7 +99,13 @@ public class Diff {
    * @throws IOException if a path cannot be read
    */
   public List<Delta<String>> diff(Path actual, Charset actualCharset, Path expected, Charset expectedCharset) throws IOException {
-    return diff(newBufferedReader(actual, actualCharset), newBufferedReader(expected, expectedCharset));
+    BufferedReader actualReader = newBufferedReader(actual, actualCharset);
+    try {
+      return diff(actualReader, newBufferedReader(expected, expectedCharset));
+    } catch (Throwable t) {
+      closeQuietly(actualReader);
+      throw t;
+    }
   }
 
   /**
