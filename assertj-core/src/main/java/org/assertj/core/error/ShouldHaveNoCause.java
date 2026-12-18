@@ -15,6 +15,9 @@
  */
 package org.assertj.core.error;
 
+import static org.assertj.core.util.Strings.escapePercent;
+import static org.assertj.core.util.Throwables.getStackTrace;
+
 /**
  * Creates an error message indicating that an assertion that verifies that an {@link Throwable} has no cause failed.
  * 
@@ -32,6 +35,12 @@ public class ShouldHaveNoCause extends BasicErrorMessageFactory {
   }
 
   private ShouldHaveNoCause(Throwable actual) {
-    super("%nExpecting exception without cause, but cause was: %s", actual.getCause());
+    super("%nExpecting exception without cause, but cause was:%n" +
+          "  %s%n" +
+          "with message:%n" +
+          "  %s%n" +
+          "%n" +
+          "Throwable that failed the check:%n" + escapePercent(getStackTrace(actual)),
+          actual.getCause().getClass().getName(), actual.getCause().getMessage());
   }
 }
