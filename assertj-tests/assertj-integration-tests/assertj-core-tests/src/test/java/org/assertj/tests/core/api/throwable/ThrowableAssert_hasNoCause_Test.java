@@ -15,10 +15,11 @@
  */
 package org.assertj.tests.core.api.throwable;
 
+import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.error.ShouldHaveNoCause.shouldHaveNoCause;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
+import static org.assertj.core.util.Throwables.getStackTrace;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
@@ -44,11 +45,20 @@ class ThrowableAssert_hasNoCause_Test {
   @Test
   void should_fail_if_actual_has_a_cause() {
     // GIVEN
-    Throwable actual = new Throwable(new NullPointerException());
+    Throwable cause = new NullPointerException("Throwable message");
+    Throwable actual = new Throwable(cause);
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(actual).hasNoCause());
     // THEN
-    then(assertionError).hasMessage(shouldHaveNoCause(actual).create());
+    then(assertionError).hasMessage(format("%n" +
+                                           "Expecting exception without cause, but cause was:%n" +
+                                           "  \"java.lang.NullPointerException\"%n" +
+                                           "with message:%n" +
+                                           "  \"Throwable message\"%n" +
+                                           "%n" +
+                                           "Throwable that failed the check:%n" +
+                                           "%s",
+                                           getStackTrace(actual)));
   }
 
 }
