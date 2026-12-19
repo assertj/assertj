@@ -1423,15 +1423,15 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   /// [#extracting(Function)], which can be worked around by specifying `V` explicitly, e.g.
   /// `.<Class<?>> extracting(Object::getClass)`.
   ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#extracting(Function)] for lambdas and method references, even when
+  /// they do not throw checked exceptions.
+  ///
   /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
   /// @param <V> the type of elements extracted.
   /// @param extractor the object transforming input object to desired one
   /// @return a new assertion object whose object under test is the list of values extracted
   /// @since 3.7.0
-  /// @deprecated Use [#extracting(Function)] with
-  ///             [ThrowingFunction.of][org.assertj.core.util.function.ThrowingFunction#of(org.assertj.core.util.function.ThrowingFunction)]
-  ///             to adapt an extractor that may throw a checked exception.
-  @Deprecated
   @CheckReturnValue
   public <V, EXCEPTION extends Exception> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> extracting(ThrowingExtractor<? super ELEMENT, V, EXCEPTION> extractor) {
     return internalExtracting(extractor);
@@ -1475,15 +1475,15 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   /// [#extracting(Function)], which can be worked around by specifying `V` explicitly, e.g.
   /// `.<Class<?>> map(Object::getClass)`.
   ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#map(Function)] for lambdas and method references, even when
+  /// they do not throw checked exceptions.
+  ///
   /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
   /// @param <V> the type of elements extracted.
   /// @param mapper the function transforming input object to desired one
   /// @return a new assertion object whose object under test is the list of values extracted
   /// @since 3.19.0
-  /// @deprecated Use [#map(Function)] with
-  ///             [ThrowingFunction.of][org.assertj.core.util.function.ThrowingFunction#of(org.assertj.core.util.function.ThrowingFunction)]
-  ///             to adapt an extractor that may throw a checked exception.
-  @Deprecated
   @CheckReturnValue
   public <V, EXCEPTION extends Exception> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> map(ThrowingExtractor<? super ELEMENT, V, EXCEPTION> mapper) {
     return internalExtracting(mapper);
@@ -1601,15 +1601,15 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   ///
   /// The extracted values order is consistent with both the order of the iterable itself and the extracted collections.
   ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#flatExtracting(Function)] for lambdas and method references, even when
+  /// they do not throw checked exceptions.
+  ///
   /// @param <V> the type of extracted values.
   /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
   /// @param extractor the object transforming input object to an `Iterable` of desired ones
   /// @return a new assertion object whose object under test is the list of values extracted
   /// @since 3.7.0
-  /// @deprecated Use [#flatExtracting(Function)] with
-  ///             [ThrowingFunction.of][org.assertj.core.util.function.ThrowingFunction#of(org.assertj.core.util.function.ThrowingFunction)]
-  ///             to adapt an extractor that may throw a checked exception.
-  @Deprecated
   @CheckReturnValue
   public <V, EXCEPTION extends Exception> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> flatExtracting(ThrowingExtractor<? super ELEMENT, ? extends Collection<V>, EXCEPTION> extractor) {
     return doFlatExtracting(extractor);
@@ -1642,15 +1642,15 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   ///
   /// The mapped values order is consistent with both the order of the iterable itself and the mapped collections.
   ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#flatMap(Function)] for lambdas and method references, even when
+  /// they do not throw checked exceptions.
+  ///
   /// @param <V> the type of mapped values.
   /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
   /// @param mapper the object transforming input object to an `Iterable` of desired ones
   /// @return a new assertion object whose object under test is the list of values extracted
   /// @since 3.19.0
-  /// @deprecated Use [#flatMap(Function)] with
-  ///             [ThrowingFunction.of][org.assertj.core.util.function.ThrowingFunction#of(org.assertj.core.util.function.ThrowingFunction)]
-  ///             to adapt an extractor that may throw a checked exception.
-  @Deprecated
   @CheckReturnValue
   public <V, EXCEPTION extends Exception> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> flatMap(ThrowingExtractor<? super ELEMENT, ? extends Collection<V>, EXCEPTION> mapper) {
     return doFlatExtracting(mapper);
@@ -1768,14 +1768,14 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   /// The resulting extracted values list is ordered by `Iterable`'s element first and then extracted values,
   /// this is why is in the example age values come before names.
   ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#flatExtracting(Function...)] for lambdas and method references, even when
+  /// they do not throw checked exceptions.
+  ///
   /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
   /// @param extractors all the extractors to apply on each actual `Iterable`'s elements
   /// @return a new assertion object whose object under test is a flattened list of all extracted values.
   /// @since 3.7.0
-  /// @deprecated Use [#flatExtracting(Function...)] with
-  ///             [ThrowingFunction.of][org.assertj.core.util.function.ThrowingFunction#of(org.assertj.core.util.function.ThrowingFunction)]
-  ///             to adapt each extractor that may throw a checked exception.
-  @Deprecated
   @CheckReturnValue
   @SafeVarargs
   public final <EXCEPTION extends Exception> AbstractListAssert<?, List<? extends Object>, Object, ObjectAssert<Object>> flatExtracting(ThrowingExtractor<? super ELEMENT, ?, EXCEPTION>... extractors) {
@@ -1813,14 +1813,14 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   /// The resulting mapped values list is ordered by `Iterable`'s element first and then mapped values, this is why is in
   /// the example age values come before names.
   ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#flatMap(Function...)] for lambdas and method references, even when
+  /// they do not throw checked exceptions.
+  ///
   /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
   /// @param mappers all the mappers to apply on each actual `Iterable`'s elements
   /// @return a new assertion object whose object under test is a flattened list of all extracted values.
   /// @since 3.19.0
-  /// @deprecated Use [#flatMap(Function...)] with
-  ///             [ThrowingFunction.of][org.assertj.core.util.function.ThrowingFunction#of(org.assertj.core.util.function.ThrowingFunction)]
-  ///             to adapt each extractor that may throw a checked exception.
-  @Deprecated
   @CheckReturnValue
   @SafeVarargs
   public final <EXCEPTION extends Exception> AbstractListAssert<?, List<? extends Object>, Object, ObjectAssert<Object>> flatMap(ThrowingExtractor<? super ELEMENT, ?, EXCEPTION>... mappers) {
