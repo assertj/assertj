@@ -17,9 +17,10 @@ package org.assertj.tests.core.api.instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeAfter.shouldBeAfter;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.Instant;
 
@@ -41,33 +42,33 @@ class InstantAssert_isAfter_Test extends InstantAssertBaseTest {
   @Test
   void should_fail_if_actual_is_before_date_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(BEFORE).isAfter(REFERENCE);
+    var error = expectAssertionError(() -> assertThat(BEFORE).isAfter(REFERENCE));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeAfter(BEFORE, REFERENCE).create());
+    then(error).hasMessage(shouldBeAfter(BEFORE, REFERENCE).create());
   }
 
   @Test
   void should_fail_if_actual_is_before_date_as_string_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(BEFORE).isAfter(REFERENCE.toString());
+    var error = expectAssertionError(() -> assertThat(BEFORE).isAfter(REFERENCE.toString()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeAfter(BEFORE, REFERENCE).create());
+    then(error).hasMessage(shouldBeAfter(BEFORE, REFERENCE).create());
   }
 
   @Test
   void should_fail_if_actual_is_equal_to_date_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(REFERENCE).isAfter(REFERENCE);
+    var error = expectAssertionError(() -> assertThat(REFERENCE).isAfter(REFERENCE));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeAfter(REFERENCE, REFERENCE).create());
+    then(error).hasMessage(shouldBeAfter(REFERENCE, REFERENCE).create());
   }
 
   @Test
   void should_fail_if_actual_is_equal_to_date_as_string_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(REFERENCE).isAfter(REFERENCE.toString());
+    var error = expectAssertionError(() -> assertThat(REFERENCE).isAfter(REFERENCE.toString()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeAfter(REFERENCE, REFERENCE).create());
+    then(error).hasMessage(shouldBeAfter(REFERENCE, REFERENCE).create());
   }
 
   @Test
@@ -75,9 +76,9 @@ class InstantAssert_isAfter_Test extends InstantAssertBaseTest {
     // GIVEN
     Instant instant = null;
     // WHEN
-    ThrowingCallable code = () -> assertThat(instant).isAfter(Instant.now());
+    var error = expectAssertionError(() -> assertThat(instant).isAfter(Instant.now()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test

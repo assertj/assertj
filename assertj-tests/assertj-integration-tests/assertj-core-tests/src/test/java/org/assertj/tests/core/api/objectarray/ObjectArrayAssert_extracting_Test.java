@@ -36,7 +36,6 @@ import static org.assertj.tests.core.testkit.TolkienCharacter.Race.ELF;
 import static org.assertj.tests.core.testkit.TolkienCharacter.Race.HOBBIT;
 import static org.assertj.tests.core.testkit.TolkienCharacter.Race.MAIA;
 import static org.assertj.tests.core.testkit.TolkienCharacter.Race.MAN;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.List;
@@ -308,60 +307,76 @@ class ObjectArrayAssert_extracting_Test {
 
   @Test
   void should_use_property_field_names_as_description_when_extracting_simple_value_list() {
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(jedis).extracting("name.first").isEmpty())
-                                                                                                  .withMessageContaining("[Extracted: name.first]");
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(jedis).extracting("name.first").isEmpty());
+    // THEN
+    then(error).hasMessageContaining("[Extracted: name.first]");
   }
 
   @Test
   void should_use_property_field_names_as_description_when_extracting_typed_simple_value_list() {
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(jedis).extracting("name.first", String.class)
-                                                              .isEmpty())
-                                                                         .withMessageContaining("[Extracted: name.first]");
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(jedis).extracting("name.first", String.class)
+                                                            .isEmpty());
+    // THEN
+    then(error).hasMessageContaining("[Extracted: name.first]");
   }
 
   @Test
   void should_use_property_field_names_as_description_when_extracting_tuples_list() {
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(jedis).extracting("name.first", "name.last").isEmpty())
-                                                                                                               .withMessageContaining("[Extracted: name.first, name.last]");
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(jedis).extracting("name.first", "name.last").isEmpty());
+    // THEN
+    then(error).hasMessageContaining("[Extracted: name.first, name.last]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_typed_simple_value_list() {
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(jedis).as("check employees first name")
-                                                              .extracting("name.first", String.class)
-                                                              .isEmpty())
-                                                                         .withMessageContaining("[check employees first name]");
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(jedis).as("check employees first name")
+                                                            .extracting("name.first", String.class)
+                                                            .isEmpty());
+    // THEN
+    then(error).hasMessageContaining("[check employees first name]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_tuples_list() {
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(jedis).as("check employees name")
-                                                              .extracting("name.first", "name.last")
-                                                              .isEmpty())
-                                                                         .withMessageContaining("[check employees name]");
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(jedis).as("check employees name")
+                                                            .extracting("name.first", "name.last")
+                                                            .isEmpty());
+    // THEN
+    then(error).hasMessageContaining("[check employees name]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_simple_value_list() {
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(jedis).as("check employees first name")
-                                                              .extracting("name.first").isEmpty())
-                                                                                                  .withMessageContaining("[check employees first name]");
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(jedis).as("check employees first name")
+                                                            .extracting("name.first").isEmpty());
+    // THEN
+    then(error).hasMessageContaining("[check employees first name]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_using_extractor() {
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(jedis).as("check employees first name")
-                                                              .extracting(input -> input.getName()
-                                                                                        .getFirst())
-                                                              .isEmpty())
-                                                                         .withMessageContaining("[check employees first name]");
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(jedis).as("check employees first name")
+                                                            .extracting(input -> input.getName()
+                                                                                      .getFirst())
+                                                            .isEmpty());
+    // THEN
+    then(error).hasMessageContaining("[check employees first name]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_using_throwing_extractor() {
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(jedis).as("expected exception")
-                                                              .extracting(THROWING_EXTRACTOR).isEmpty())
-                                                                                                        .withMessageContaining("[expected exception]");
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(jedis).as("expected exception")
+                                                            .extracting(THROWING_EXTRACTOR).isEmpty());
+    // THEN
+    then(error).hasMessageContaining("[expected exception]");
   }
 
   @Test

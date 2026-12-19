@@ -16,11 +16,11 @@
 package org.assertj.tests.core.api.atomic.longadder;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.LongAdder;
 
-import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
 
 class LongAdderAssert_overridingErrorMessage_Test {
@@ -30,10 +30,10 @@ class LongAdderAssert_overridingErrorMessage_Test {
     // GIVEN
     String error = "ssss";
     // WHEN
-    ThrowingCallable code = () -> assertThat(new LongAdder()).withFailMessage(error)
-                                                             .isLessThan(-1L);
+    var assertionError = expectAssertionError(() -> assertThat(new LongAdder()).withFailMessage(error)
+                                                                               .isLessThan(-1L));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
   @Test
@@ -41,10 +41,10 @@ class LongAdderAssert_overridingErrorMessage_Test {
     // GIVEN
     String error = "ssss";
     // WHEN
-    ThrowingCallable code = () -> assertThat(new LongAdder()).overridingErrorMessage(error)
-                                                             .isLessThan(-1L);
+    var assertionError = expectAssertionError(() -> assertThat(new LongAdder()).overridingErrorMessage(error)
+                                                                               .isLessThan(-1L));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
   @Test
@@ -52,10 +52,10 @@ class LongAdderAssert_overridingErrorMessage_Test {
     // GIVEN
     String error = "ssss";
     // WHEN
-    ThrowingCallable code = () -> assertThat(new LongAdder()).withFailMessage(() -> error)
-                                                             .isLessThan(-1L);
+    var assertionError = expectAssertionError(() -> assertThat(new LongAdder()).withFailMessage(() -> error)
+                                                                               .isLessThan(-1L));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
   @Test
@@ -63,10 +63,10 @@ class LongAdderAssert_overridingErrorMessage_Test {
     // GIVEN
     String error = "ssss";
     // WHEN
-    ThrowingCallable code = () -> assertThat(new LongAdder()).overridingErrorMessage(() -> error)
-                                                             .isLessThan(-1L);
+    var assertionError = expectAssertionError(() -> assertThat(new LongAdder()).overridingErrorMessage(() -> error)
+                                                                               .isLessThan(-1L));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
 }

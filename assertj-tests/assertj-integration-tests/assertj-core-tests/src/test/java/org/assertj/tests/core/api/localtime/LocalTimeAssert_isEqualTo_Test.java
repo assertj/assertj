@@ -17,8 +17,9 @@ package org.assertj.tests.core.api.localtime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.testkit.ErrorMessagesForTest.shouldBeEqualMessage;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.LocalTime;
 
@@ -37,9 +38,9 @@ class LocalTimeAssert_isEqualTo_Test extends LocalTimeAssertBaseTest {
   @Test
   void should_fail_if_actual_is_not_equal_to_date_as_string_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(AFTER).isEqualTo(REFERENCE.toString());
+    var error = expectAssertionError(() -> assertThat(AFTER).isEqualTo(REFERENCE.toString()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeEqualMessage(AFTER.toString(), REFERENCE.toString()));
+    then(error).hasMessage(shouldBeEqualMessage(AFTER.toString(), REFERENCE.toString()));
   }
 
   @Test

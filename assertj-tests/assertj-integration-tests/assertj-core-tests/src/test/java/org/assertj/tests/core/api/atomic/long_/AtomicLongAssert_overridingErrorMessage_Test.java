@@ -16,11 +16,11 @@
 package org.assertj.tests.core.api.atomic.long_;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicLong;
 
-import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
 
 class AtomicLongAssert_overridingErrorMessage_Test {
@@ -30,10 +30,10 @@ class AtomicLongAssert_overridingErrorMessage_Test {
     // GIVEN
     String error = "ssss";
     // WHEN
-    ThrowingCallable code = () -> assertThat(new AtomicLong(0)).withFailMessage(error)
-                                                               .hasValueLessThan(-1);
+    var assertionError = expectAssertionError(() -> assertThat(new AtomicLong(0)).withFailMessage(error)
+                                                                                 .hasValueLessThan(-1));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
   @Test
@@ -41,10 +41,10 @@ class AtomicLongAssert_overridingErrorMessage_Test {
     // GIVEN
     String error = "ssss";
     // WHEN
-    ThrowingCallable code = () -> assertThat(new AtomicLong(0)).overridingErrorMessage(error)
-                                                               .hasValueLessThan(-1);
+    var assertionError = expectAssertionError(() -> assertThat(new AtomicLong(0)).overridingErrorMessage(error)
+                                                                                 .hasValueLessThan(-1));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
   @Test
@@ -52,10 +52,10 @@ class AtomicLongAssert_overridingErrorMessage_Test {
     // GIVEN
     String error = "ssss";
     // WHEN
-    ThrowingCallable code = () -> assertThat(new AtomicLong(0)).withFailMessage(() -> error)
-                                                               .hasValueLessThan(-1);
+    var assertionError = expectAssertionError(() -> assertThat(new AtomicLong(0)).withFailMessage(() -> error)
+                                                                                 .hasValueLessThan(-1));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
   @Test
@@ -63,9 +63,9 @@ class AtomicLongAssert_overridingErrorMessage_Test {
     // GIVEN
     String error = "ssss";
     // WHEN
-    ThrowingCallable code = () -> assertThat(new AtomicLong(0)).overridingErrorMessage(() -> error)
-                                                               .hasValueLessThan(-1);
+    var assertionError = expectAssertionError(() -> assertThat(new AtomicLong(0)).overridingErrorMessage(() -> error)
+                                                                                 .hasValueLessThan(-1));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 }

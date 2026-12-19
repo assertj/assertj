@@ -17,9 +17,10 @@ package org.assertj.tests.core.api.localtime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeBefore.shouldBeBefore;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.LocalTime;
 
@@ -48,33 +49,33 @@ class LocalTimeAssert_isBefore_Test extends LocalTimeAssertBaseTest {
   @Test
   void should_fail_if_actual_is_after_localTime_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(AFTER).isBefore(REFERENCE);
+    var error = expectAssertionError(() -> assertThat(AFTER).isBefore(REFERENCE));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBefore(AFTER, REFERENCE).create());
+    then(error).hasMessage(shouldBeBefore(AFTER, REFERENCE).create());
   }
 
   @Test
   void should_fail_if_actual_is_after_localTime_as_string_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(AFTER).isBefore(REFERENCE.toString());
+    var error = expectAssertionError(() -> assertThat(AFTER).isBefore(REFERENCE.toString()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBefore(AFTER, REFERENCE).create());
+    then(error).hasMessage(shouldBeBefore(AFTER, REFERENCE).create());
   }
 
   @Test
   void should_fail_if_actual_is_equal_to_localTime_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(REFERENCE).isBefore(REFERENCE);
+    var error = expectAssertionError(() -> assertThat(REFERENCE).isBefore(REFERENCE));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBefore(REFERENCE, REFERENCE).create());
+    then(error).hasMessage(shouldBeBefore(REFERENCE, REFERENCE).create());
   }
 
   @Test
   void should_fail_if_actual_is_equal_to_localTime_as_string_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(REFERENCE).isBefore(REFERENCE.toString());
+    var error = expectAssertionError(() -> assertThat(REFERENCE).isBefore(REFERENCE.toString()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBefore(REFERENCE, REFERENCE).create());
+    then(error).hasMessage(shouldBeBefore(REFERENCE, REFERENCE).create());
   }
 
   @Test
@@ -82,9 +83,9 @@ class LocalTimeAssert_isBefore_Test extends LocalTimeAssertBaseTest {
     // GIVEN
     LocalTime actual = null;
     // WHEN
-    ThrowingCallable code = () -> assertThat(actual).isBefore(LocalTime.now());
+    var error = expectAssertionError(() -> assertThat(actual).isBefore(LocalTime.now()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test

@@ -21,7 +21,6 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeEqualToValueOfAnotherType.shouldBeEqualToValueOfAnotherType;
 import static org.assertj.tests.core.testkit.ErrorMessagesForTest.shouldBeEqualMessage;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.sql.Timestamp;
@@ -42,9 +41,9 @@ class InstantAssert_isEqualTo_Test extends InstantAssertBaseTest {
   @Test
   void should_fail_if_actual_is_not_equal_to_date_as_string_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(REFERENCE).isEqualTo(AFTER.toString());
+    var error = expectAssertionError(() -> assertThat(REFERENCE).isEqualTo(AFTER.toString()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeEqualMessage(REFERENCE.toString(), AFTER.toString()));
+    then(error).hasMessage(shouldBeEqualMessage(REFERENCE.toString(), AFTER.toString()));
   }
 
   @Test

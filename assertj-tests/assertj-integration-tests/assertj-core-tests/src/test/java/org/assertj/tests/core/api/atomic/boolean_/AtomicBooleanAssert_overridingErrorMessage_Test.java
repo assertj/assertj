@@ -16,11 +16,11 @@
 package org.assertj.tests.core.api.atomic.boolean_;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
 
 class AtomicBooleanAssert_overridingErrorMessage_Test {
@@ -30,10 +30,10 @@ class AtomicBooleanAssert_overridingErrorMessage_Test {
     // GIVEN
     String error = "ssss";
     // WHEN
-    ThrowingCallable code = () -> assertThat(new AtomicBoolean(true)).withFailMessage(error)
-                                                                     .isFalse();
+    var assertionError = expectAssertionError(() -> assertThat(new AtomicBoolean(true)).withFailMessage(error)
+                                                                                       .isFalse());
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
   @Test
@@ -41,10 +41,10 @@ class AtomicBooleanAssert_overridingErrorMessage_Test {
     // GIVEN
     String error = "ssss";
     // WHEN
-    ThrowingCallable code = () -> assertThat(new AtomicBoolean(true)).overridingErrorMessage(error)
-                                                                     .isFalse();
+    var assertionError = expectAssertionError(() -> assertThat(new AtomicBoolean(true)).overridingErrorMessage(error)
+                                                                                       .isFalse());
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
   @Test
@@ -52,10 +52,10 @@ class AtomicBooleanAssert_overridingErrorMessage_Test {
     // GIVEN
     String error = "ssss";
     // WHEN
-    ThrowingCallable code = () -> assertThat(new AtomicBoolean(true)).withFailMessage(() -> error)
-                                                                     .isFalse();
+    var assertionError = expectAssertionError(() -> assertThat(new AtomicBoolean(true)).withFailMessage(() -> error)
+                                                                                       .isFalse());
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
   @Test
@@ -63,9 +63,9 @@ class AtomicBooleanAssert_overridingErrorMessage_Test {
     // GIVEN
     String error = "ssss";
     // WHEN
-    ThrowingCallable code = () -> assertThat(new AtomicBoolean(true)).overridingErrorMessage(() -> error)
-                                                                     .isFalse();
+    var assertionError = expectAssertionError(() -> assertThat(new AtomicBoolean(true)).overridingErrorMessage(() -> error)
+                                                                                       .isFalse());
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 }

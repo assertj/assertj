@@ -18,8 +18,9 @@ package org.assertj.tests.core.api.localdate;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeIn.shouldBeIn;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.LocalDate;
 
@@ -44,9 +45,9 @@ class LocalDateAssert_isIn_Test extends LocalDateAssertBaseTest {
   @Test
   void should_fail_if_actual_is_not_in_dates_as_string_array_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(REFERENCE).isIn(AFTER.toString(), BEFORE.toString());
+    var error = expectAssertionError(() -> assertThat(REFERENCE).isIn(AFTER.toString(), BEFORE.toString()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeIn(REFERENCE, asList(AFTER, BEFORE)).create());
+    then(error).hasMessage(shouldBeIn(REFERENCE, asList(AFTER, BEFORE)).create());
   }
 
   @Test

@@ -22,7 +22,6 @@ import static org.assertj.core.api.Assertions.useDefaultDateFormatsOnly;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.testkit.Dates.parseDate;
 import static org.assertj.tests.core.testkit.Dates.parseDatetime;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.sql.Timestamp;
@@ -160,7 +159,10 @@ class DateAssert_isEqualTo_with_string_based_date_representation_Test {
 
   @Test
   void should_fail_if_date_can_be_parsed_leniently_but_is_not_valid_in_non_lenient_format() {
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(parseDate("2001-02-03")).isEqualTo("2001-01-34")).withMessageContaining("Failed to parse");
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(parseDate("2001-02-03")).isEqualTo("2001-01-34"));
+    // THEN
+    then(error).hasMessageContaining("Failed to parse");
   }
 
   @Test

@@ -16,14 +16,12 @@
 package org.assertj.tests.core.util;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.catchThrowableOfType;
 import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 
 import org.assertj.core.api.AssertionInfo;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
-import org.assertj.core.api.ThrowableAssertAlternative;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.error.AssertionErrorCreator;
@@ -35,10 +33,6 @@ public class AssertionsUtil {
     AssertionError error = catchThrowableOfType(AssertionError.class, shouldRaiseAssertionError);
     assertThat(error).as("The code under test should have raised an AssertionError").isNotNull();
     return error;
-  }
-
-  public static ThrowableAssertAlternative<AssertionError> assertThatAssertionErrorIsThrownBy(ThrowingCallable shouldRaiseAssertionError) {
-    return assertThatExceptionOfType(AssertionError.class).isThrownBy(shouldRaiseAssertionError);
   }
 
   public static void expectAssumptionNotMetException(ThrowingCallable shouldRaiseError) {
