@@ -1091,6 +1091,7 @@ public class AtomicReferenceArrayAssert<T>
    * @throws NullPointerException if the given type array is {@code null}.
    * @throws AssertionError if actual is {@code null}.
    * @throws AssertionError if the actual elements types don't exactly match the given ones (in the given order).
+   * @since 3.20.0
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasExactlyElementsOfTypes(Class<?>... expectedTypes) {
