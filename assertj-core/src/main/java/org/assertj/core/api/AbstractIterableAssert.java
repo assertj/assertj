@@ -3229,30 +3229,39 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return internalFilteredOnAssertions(elementAssertions);
   }
 
-  /**
-   * Filters the iterable under test keeping only elements matching the given assertions specified with a {@link ThrowingConsumer}.
-   * <p>
-   * This is the same assertion as {@link #filteredOnAssertions(Consumer)} but the given consumer can throw checked exceptions.<br>
-   * More precisely, {@link RuntimeException} and {@link AssertionError} are rethrown as they are and {@link Throwable} wrapped in a {@link RuntimeException}.
-   * <p>
-   * Example: check young hobbits whose age &lt; 34:
-   *
-   * <pre><code class='java'> TolkienCharacter pippin = new TolkienCharacter("Pippin", 28, HOBBIT);
-   * TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
-   * TolkienCharacter merry = new TolkienCharacter("Merry", 36, HOBBIT);
-   * TolkienCharacter sam = new TolkienCharacter("Sam", 38, HOBBIT);
-   *
-   * List&lt;TolkienCharacter&gt; hobbits = list(frodo, sam, merry, pippin);
-   *
-   * // the code would compile even if getAge() threw a checked exception
-   * assertThat(hobbits).filteredOnAssertions(hobbit -&gt; assertThat(hobbit.getAge()).isLessThan(34))
-   *                    .containsOnly(frodo, pippin);</code></pre>
-   *
-   * @param elementAssertions containing AssertJ assertions to filter on
-   * @return a new assertion object with the filtered iterable under test
-   * @throws IllegalArgumentException if the given {@link ThrowingConsumer} is {@code null}.
-   * @since 3.21.0
-   */
+  /// Filters the iterable under test keeping only elements matching the given assertions specified with a [ThrowingConsumer].
+  ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#filteredOnAssertions(Consumer)] for lambdas and method references,
+  /// even when they do not throw checked exceptions. Use
+  /// [org.assertj.core.util.function.ThrowingConsumer#of(org.assertj.core.util.function.ThrowingConsumer)]
+  /// to pass a lambda or method reference that throws checked exceptions to the [Consumer] overload.
+  ///
+  /// This is the same assertion as [#filteredOnAssertions(Consumer)] but the given consumer can throw checked exceptions.
+  ///
+  /// More precisely, [RuntimeException] and [AssertionError] are rethrown as they are and [Throwable] wrapped in a
+  /// [RuntimeException].
+  ///
+  /// Example: check young hobbits whose age &lt; 34:
+  ///
+  /// ```java
+  /// TolkienCharacter pippin = new TolkienCharacter("Pippin", 28, HOBBIT);
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
+  /// TolkienCharacter merry = new TolkienCharacter("Merry", 36, HOBBIT);
+  /// TolkienCharacter sam = new TolkienCharacter("Sam", 38, HOBBIT);
+  ///
+  /// List<TolkienCharacter> hobbits = list(frodo, sam, merry, pippin);
+  ///
+  /// // the code would compile even if getAge() threw a checked exception
+  /// assertThat(hobbits).filteredOnAssertions(hobbit -> assertThat(hobbit.getAge()).isLessThan(34))
+  ///                    .containsOnly(frodo, pippin);
+  /// ```
+  ///
+  /// @param elementAssertions containing AssertJ assertions to filter on
+  /// @return a new assertion object with the filtered iterable under test
+  /// @throws IllegalArgumentException if the given [ThrowingConsumer] is `null`.
+  /// @since 3.21.0
+  ///
   public SELF filteredOnAssertions(ThrowingConsumer<? super ELEMENT> elementAssertions) {
     return internalFilteredOnAssertions(elementAssertions);
   }

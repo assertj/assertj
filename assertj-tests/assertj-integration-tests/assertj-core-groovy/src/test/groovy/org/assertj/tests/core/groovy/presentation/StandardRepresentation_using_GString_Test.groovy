@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.tests.core.groovy
+package org.assertj.tests.core.groovy.presentation
 
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach

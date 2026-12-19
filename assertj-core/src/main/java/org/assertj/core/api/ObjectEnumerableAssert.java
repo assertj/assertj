@@ -1318,39 +1318,48 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
    */
   SELF allSatisfy(Consumer<? super ELEMENT> requirements);
 
-  /**
-   * Verifies that all the elements satisfy the given requirements expressed as a {@link ThrowingConsumer}.
-   * <p>
-   * This is useful to perform a group of assertions on elements.
-   * <p>
-   * This is the same assertion as {@link #allSatisfy(Consumer)} but the given consumer can throw checked exceptions.<br>
-   * More precisely, {@link RuntimeException} and {@link AssertionError} are rethrown as they are and {@link Throwable} wrapped in a {@link RuntimeException}. 
-   * <p>
-   * Example:
-   * <pre><code class='java'>  // read() throws IOException
-   * // note that the code would not compile if isNotEmpty, startsWithA or startsWithZ were declared as a Consumer&lt;Reader&gt; 
-   * ThrowingConsumer&lt;Reader&gt; isNotEmpty = reader -&gt; assertThat(reader.read()).isEqualTo(-1);
-   * ThrowingConsumer&lt;Reader&gt; startsWithA = reader -&gt; assertThat(reader.read()).isEqualTo('A');
-   *
-   * // ABC.txt contains: ABC  
-   * // XYZ.txt contains: XYZ  
-   * Iterable&lt;FileReader&gt; fileReaders = Arrays.asList(new FileReader("ABC.txt"), new FileReader("XYZ.txt"));
-   * 
-   * // assertion succeeds as none of the files are empty
-   * assertThat(fileReaders).allSatisfy(isNotEmpty);
-   *
-   * // assertion fails as XYZ.txt does not start with 'A':
-   * assertThat(fileReaders).allSatisfy(startsWithA);</code></pre>
-   * <p>
-   * If the actual iterable is empty, this assertion succeeds as there is nothing to check.
-   *
-   * @param requirements the given {@link ThrowingConsumer}.
-   * @return {@code this} object.
-   * @throws NullPointerException if given {@link ThrowingConsumer} is null
-   * @throws RuntimeException rethrown as is by the given {@link ThrowingConsumer} or wrapping any {@link Throwable}.    
-   * @throws AssertionError if one or more elements don't satisfy the given requirements.
-   * @since 3.21.0
-   */
+  /// Verifies that all the elements satisfy the given requirements expressed as a [ThrowingConsumer].
+  ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#allSatisfy(Consumer)] for lambdas and method references,
+  /// even when they do not throw checked exceptions. Use
+  /// [org.assertj.core.util.function.ThrowingConsumer#of(org.assertj.core.util.function.ThrowingConsumer)]
+  /// to pass a lambda or method reference that throws checked exceptions to the [Consumer] overload.
+  ///
+  /// This is useful to perform a group of assertions on elements.
+  ///
+  /// This is the same assertion as [#allSatisfy(Consumer)] but the given consumer can throw checked exceptions.
+  ///
+  /// More precisely, [RuntimeException] and [AssertionError] are rethrown as they are and [Throwable] wrapped in a
+  /// [RuntimeException].
+  ///
+  /// Example:
+  /// ```java
+  /// // read() throws IOException
+  /// // note that the code would not compile if isNotEmpty, startsWithA or startsWithZ were declared as a Consumer<Reader>
+  /// ThrowingConsumer<Reader> isNotEmpty = reader -> assertThat(reader.read()).isEqualTo(-1);
+  /// ThrowingConsumer<Reader> startsWithA = reader -> assertThat(reader.read()).isEqualTo('A');
+  ///
+  /// // ABC.txt contains: ABC
+  /// // XYZ.txt contains: XYZ
+  /// Iterable<FileReader> fileReaders = Arrays.asList(new FileReader("ABC.txt"), new FileReader("XYZ.txt"));
+  ///
+  /// // assertion succeeds as none of the files are empty
+  /// assertThat(fileReaders).allSatisfy(isNotEmpty);
+  ///
+  /// // assertion fails as XYZ.txt does not start with 'A':
+  /// assertThat(fileReaders).allSatisfy(startsWithA);
+  /// ```
+  ///
+  /// If the actual iterable is empty, this assertion succeeds as there is nothing to check.
+  ///
+  /// @param requirements the given [ThrowingConsumer].
+  /// @return `this` object.
+  /// @throws NullPointerException if given [ThrowingConsumer] is null
+  /// @throws RuntimeException rethrown as is by the given [ThrowingConsumer] or wrapping any [Throwable].
+  /// @throws AssertionError if one or more elements don't satisfy the given requirements.
+  /// @since 3.21.0
+  ///
   SELF allSatisfy(ThrowingConsumer<? super ELEMENT> requirements);
 
   /**
@@ -1396,52 +1405,61 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
   @SuppressWarnings("unchecked")
   SELF satisfiesExactly(Consumer<? super ELEMENT>... allRequirements);
 
-  /**
-   * Verifies that each element satisfies the requirements corresponding to its index, so the first element must satisfy the
-   * first requirements, the second element the second requirements etc...
-   * <p>
-   * Each requirement is expressed as a {@link ThrowingConsumer}, there must be as many requirements as there are iterable elements.
-   * <p>
-   * This is the same assertion as {@link #satisfiesExactly(Consumer...)} but the given consumers can throw checked exceptions.<br>
-   * More precisely, {@link RuntimeException} and {@link AssertionError} are rethrown as they are and {@link Throwable} wrapped in a {@link RuntimeException}. 
-   * <p>
-   * Example:
-   * <pre><code class='java'> Iterable&lt;TolkienCharacter&gt; characters = list(frodo, aragorn, legolas);
-   * 
-   * // the code would compile even if TolkienCharacter.getRace(), isMortal() or getName() threw a checked exception
-   *
-   * // assertions succeed
-   * assertThat(characters).satisfiesExactly(character -&gt; assertThat(character.getRace()).isEqualTo("Hobbit"),
-   *                                         character -&gt; assertThat(character.isMortal()).isTrue(),
-   *                                         character -&gt; assertThat(character.getName()).isEqualTo("Legolas"));
-   *
-   * // you can specify more than one assertion per requirement
-   * assertThat(characters).satisfiesExactly(character -&gt; {
-   *                                            assertThat(character.getRace()).isEqualTo("Hobbit");
-   *                                            assertThat(character.getName()).isEqualTo("Frodo");
-   *                                         },
-   *                                         character -&gt; {
-   *                                            assertThat(character.isMortal()).isTrue();
-   *                                            assertThat(character.getName()).isEqualTo("Aragorn");
-   *                                         },
-   *                                         character -&gt; {
-   *                                            assertThat(character.getRace()).isEqualTo("Elf");
-   *                                            assertThat(character.getName()).isEqualTo("Legolas");
-   *                                         });
-   *
-   * // assertion fails as aragorn does not meet the second requirements
-   * assertThat(characters).satisfiesExactly(character -&gt; assertThat(character.getRace()).isEqualTo("Hobbit"),
-   *                                         character -&gt; assertThat(character.isMortal()).isFalse(),
-   *                                         character -&gt; assertThat(character.getName()).isEqualTo("Legolas"));</code></pre>
-   *
-   * @param allRequirements the requirements to meet.
-   * @return {@code this} to chain assertions.
-   * @throws NullPointerException if given requirements are null.
-   * @throws RuntimeException rethrown as is by the given {@link ThrowingConsumer} or wrapping any {@link Throwable}.    
-   * @throws AssertionError if any element does not satisfy the requirements at the same index
-   * @throws AssertionError if there are not as many requirements as there are iterable elements.
-   * @since 3.21.0
-   */
+  /// Verifies that each element satisfies the requirements corresponding to its index, so the first element must satisfy the
+  /// first requirements, the second element the second requirements etc...
+  ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#satisfiesExactly(Consumer...)] for lambdas and method references,
+  /// even when they do not throw checked exceptions. Use
+  /// [org.assertj.core.util.function.ThrowingConsumer#of(org.assertj.core.util.function.ThrowingConsumer)]
+  /// to pass a lambda or method reference that throws checked exceptions to the [Consumer] overload.
+  ///
+  /// Each requirement is expressed as a [ThrowingConsumer], there must be as many requirements as there are iterable elements.
+  ///
+  /// This is the same assertion as [#satisfiesExactly(Consumer...)] but the given consumers can throw checked exceptions.
+  ///
+  /// More precisely, [RuntimeException] and [AssertionError] are rethrown as they are and [Throwable] wrapped in a
+  /// [RuntimeException].
+  ///
+  /// Example:
+  /// ```java
+  /// Iterable<TolkienCharacter> characters = list(frodo, aragorn, legolas);
+  ///
+  /// // the code would compile even if TolkienCharacter.getRace(), isMortal() or getName() threw a checked exception
+  ///
+  /// // assertions succeed
+  /// assertThat(characters).satisfiesExactly(character -> assertThat(character.getRace()).isEqualTo("Hobbit"),
+  ///                                         character -> assertThat(character.isMortal()).isTrue(),
+  ///                                         character -> assertThat(character.getName()).isEqualTo("Legolas"));
+  ///
+  /// // you can specify more than one assertion per requirement
+  /// assertThat(characters).satisfiesExactly(character -> {
+  ///   assertThat(character.getRace()).isEqualTo("Hobbit");
+  ///   assertThat(character.getName()).isEqualTo("Frodo");
+  /// },
+  ///                                         character -> {
+  ///                                           assertThat(character.isMortal()).isTrue();
+  ///                                           assertThat(character.getName()).isEqualTo("Aragorn");
+  ///                                         },
+  ///                                         character -> {
+  ///                                           assertThat(character.getRace()).isEqualTo("Elf");
+  ///                                           assertThat(character.getName()).isEqualTo("Legolas");
+  ///                                         });
+  ///
+  /// // assertion fails as aragorn does not meet the second requirements
+  /// assertThat(characters).satisfiesExactly(character -> assertThat(character.getRace()).isEqualTo("Hobbit"),
+  ///                                         character -> assertThat(character.isMortal()).isFalse(),
+  ///                                         character -> assertThat(character.getName()).isEqualTo("Legolas"));
+  /// ```
+  ///
+  /// @param allRequirements the requirements to meet.
+  /// @return `this` to chain assertions.
+  /// @throws NullPointerException if given requirements are null.
+  /// @throws RuntimeException rethrown as is by the given [ThrowingConsumer] or wrapping any [Throwable].
+  /// @throws AssertionError if any element does not satisfy the requirements at the same index
+  /// @throws AssertionError if there are not as many requirements as there are iterable elements.
+  /// @since 3.21.0
+  ///
   @SuppressWarnings("unchecked")
   SELF satisfiesExactly(ThrowingConsumer<? super ELEMENT>... allRequirements);
 
@@ -1499,57 +1517,68 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
   @SuppressWarnings("unchecked")
   SELF satisfiesExactlyInAnyOrder(Consumer<? super ELEMENT>... allRequirements);
 
-  /**
-   * Verifies that at least one combination of iterable elements exists that satisfies the {@link ThrowingConsumer}s in order (there must be as
-   * many consumers as iterable elements and once a consumer is matched it cannot be reused to match other elements).
-   * <p>
-   * This is a variation of {@link #satisfiesExactly(ThrowingConsumer...)} where order does not matter.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> List&lt;String&gt; starWarsCharacterNames = list("Luke", "Leia", "Yoda");
-   *
-   * // these assertions succeed:
-   * assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -&gt; assertThat(name).contains("Y"), // matches "Yoda"
-   *                                                               name -&gt; assertThat(name).contains("L"), // matches "Luke" and "Leia"
-   *                                                               name -&gt; {
-   *                                                                 assertThat(name).hasSize(4);
-   *                                                                 assertThat(name).doesNotContain("a"); // matches "Luke" but not "Leia"
-   *                                                               })
-   *                                   .satisfiesExactlyInAnyOrder(name -&gt; assertThat(name).contains("Yo"),
-   *                                                               name -&gt; assertThat(name).contains("Lu"),
-   *                                                               name -&gt; assertThat(name).contains("Le"))
-   *                                   .satisfiesExactlyInAnyOrder(name -&gt; assertThat(name).contains("Le"),
-   *                                                               name -&gt; assertThat(name).contains("Yo"),
-   *                                                               name -&gt; assertThat(name).contains("Lu"));
-   *
-   * // this assertion fails as 3 consumers/requirements are expected
-   * assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -&gt; assertThat(name).contains("Y"),
-   *                                                               name -&gt; assertThat(name).contains("L"));
-   *
-   * // this assertion fails as no element contains "Han" (first consumer/requirements can't be met)
-   * assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -&gt; assertThat(name).contains("Han"),
-   *                                                               name -&gt; assertThat(name).contains("L"),
-   *                                                               name -&gt; assertThat(name).contains("Y"));
-   *
-   * // this assertion fails as "Yoda" element can't satisfy any consumers/requirements (even though all consumers/requirements are met)
-   * assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -&gt; assertThat(name).contains("L"),
-   *                                                               name -&gt; assertThat(name).contains("L"),
-   *                                                               name -&gt; assertThat(name).contains("L"));
-   *
-   * // this assertion fails as no combination of elements can satisfy the consumers in order
-   * // the problem is if the last consumer is matched by Leia then no other consumer can match Luke (and vice versa)
-   * assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -&gt; assertThat(name).contains("Y"),
-   *                                                               name -&gt; assertThat(name).contains("o"),
-   *                                                               name -&gt; assertThat(name).contains("L"));</code></pre>
-   *
-   * @param allRequirements the consumers that are expected to be satisfied by the elements of the given {@code Iterable}.
-   * @return this assertion object.
-   * @throws NullPointerException if the given consumers array or any consumer is {@code null}.
-   * @throws RuntimeException rethrown as is by the given {@link ThrowingConsumer} or wrapping any {@link Throwable}.    
-   * @throws AssertionError if there is no permutation of elements that satisfies the individual consumers in order
-   * @throws AssertionError if there are not as many requirements as there are iterable elements.
-   * @since 3.21.0
-   */
+  /// Verifies that at least one combination of iterable elements exists that satisfies the [ThrowingConsumer]s in order (there
+  /// must be as
+  /// many consumers as iterable elements and once a consumer is matched it cannot be reused to match other elements).
+  ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#satisfiesExactlyInAnyOrder(Consumer...)] for lambdas and method references,
+  /// even when they do not throw checked exceptions. Use
+  /// [org.assertj.core.util.function.ThrowingConsumer#of(org.assertj.core.util.function.ThrowingConsumer)]
+  /// to pass a lambda or method reference that throws checked exceptions to the [Consumer] overload.
+  ///
+  /// This is a variation of [#satisfiesExactly(ThrowingConsumer...)] where order does not matter.
+  ///
+  /// Examples:
+  /// ```java
+  /// List<String> starWarsCharacterNames = list("Luke", "Leia", "Yoda");
+  ///
+  /// // these assertions succeed:
+  /// assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Y"), // matches "Yoda"
+  ///                                                               name -> assertThat(name).contains("L"), // matches "Luke" and
+  ///                                                                                                       // "Leia"
+  ///                                                               name -> {
+  ///                                                                 assertThat(name).hasSize(4);
+  ///                                                                 assertThat(name).doesNotContain("a"); // matches "Luke" but
+  ///                                                                                                       // not "Leia"
+  ///                                                               })
+  ///                                   .satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Yo"),
+  ///                                                               name -> assertThat(name).contains("Lu"),
+  ///                                                               name -> assertThat(name).contains("Le"))
+  ///                                   .satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Le"),
+  ///                                                               name -> assertThat(name).contains("Yo"),
+  ///                                                               name -> assertThat(name).contains("Lu"));
+  ///
+  /// // this assertion fails as 3 consumers/requirements are expected
+  /// assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Y"),
+  ///                                                               name -> assertThat(name).contains("L"));
+  ///
+  /// // this assertion fails as no element contains "Han" (first consumer/requirements can't be met)
+  /// assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Han"),
+  ///                                                               name -> assertThat(name).contains("L"),
+  ///                                                               name -> assertThat(name).contains("Y"));
+  ///
+  /// // this assertion fails as "Yoda" element can't satisfy any consumers/requirements (even though all consumers/requirements
+  /// // are met)
+  /// assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("L"),
+  ///                                                               name -> assertThat(name).contains("L"),
+  ///                                                               name -> assertThat(name).contains("L"));
+  ///
+  /// // this assertion fails as no combination of elements can satisfy the consumers in order
+  /// // the problem is if the last consumer is matched by Leia then no other consumer can match Luke (and vice versa)
+  /// assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Y"),
+  ///                                                               name -> assertThat(name).contains("o"),
+  ///                                                               name -> assertThat(name).contains("L"));
+  /// ```
+  ///
+  /// @param allRequirements the consumers that are expected to be satisfied by the elements of the given `Iterable`.
+  /// @return this assertion object.
+  /// @throws NullPointerException if the given consumers array or any consumer is `null`.
+  /// @throws RuntimeException rethrown as is by the given [ThrowingConsumer] or wrapping any [Throwable].
+  /// @throws AssertionError if there is no permutation of elements that satisfies the individual consumers in order
+  /// @throws AssertionError if there are not as many requirements as there are iterable elements.
+  /// @since 3.21.0
+  ///
   @SuppressWarnings("unchecked")
   SELF satisfiesExactlyInAnyOrder(ThrowingConsumer<? super ELEMENT>... allRequirements);
 
@@ -1578,30 +1607,38 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
    */
   SELF satisfiesOnlyOnce(Consumer<? super ELEMENT> requirements);
 
-  /**
-   * Verifies that there is exactly one element in the iterable under tests that satisfies the {@link ThrowingConsumer}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> List&lt;String&gt; starWarsCharacterNames = list("Luke", "Leia", "Yoda");
-   *
-   * // these assertions succeed:
-   * assertThat(starWarsCharacterNames).satisfiesOnlyOnce(name -&gt; assertThat(name).contains("Y")) // matches only "Yoda"
-   *                                   .satisfiesOnlyOnce(name -&gt; assertThat(name).contains("Lu")) // matches only "Luke"
-   *                                   .satisfiesOnlyOnce(name -&gt; assertThat(name).contains("Le")); // matches only "Leia"
-   *
-   * // this assertion fails because the requirements are satisfied two times
-   * assertThat(starWarsCharacterNames).satisfiesOnlyOnce(name -&gt; assertThat(name).contains("a")); // matches "Leia" and "Yoda"
-   *
-   * // this assertion fails because no element contains "Han"
-   * assertThat(starWarsCharacterNames).satisfiesOnlyOnce(name -&gt; assertThat(name).contains("Han"));</code></pre>
-   *
-   * @param requirements the {@link ThrowingConsumer} that is expected to be satisfied only once by the elements of the given {@code Iterable}.
-   * @return this assertion object.
-   * @throws NullPointerException if the given requirements are {@code null}.
-   * @throws RuntimeException rethrown as is by the given {@link ThrowingConsumer} or wrapping any {@link Throwable}.    
-   * @throws AssertionError if the requirements are not satisfied only once
-   * @since 3.24.0
-   */
+  /// Verifies that there is exactly one element in the iterable under tests that satisfies the [ThrowingConsumer].
+  ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#satisfiesOnlyOnce(Consumer)] for lambdas and method references,
+  /// even when they do not throw checked exceptions. Use
+  /// [org.assertj.core.util.function.ThrowingConsumer#of(org.assertj.core.util.function.ThrowingConsumer)]
+  /// to pass a lambda or method reference that throws checked exceptions to the [Consumer] overload.
+  ///
+  /// Examples:
+  /// ```java
+  /// List<String> starWarsCharacterNames = list("Luke", "Leia", "Yoda");
+  ///
+  /// // these assertions succeed:
+  /// assertThat(starWarsCharacterNames).satisfiesOnlyOnce(name -> assertThat(name).contains("Y")) // matches only "Yoda"
+  ///                                   .satisfiesOnlyOnce(name -> assertThat(name).contains("Lu")) // matches only "Luke"
+  ///                                   .satisfiesOnlyOnce(name -> assertThat(name).contains("Le")); // matches only "Leia"
+  ///
+  /// // this assertion fails because the requirements are satisfied two times
+  /// assertThat(starWarsCharacterNames).satisfiesOnlyOnce(name -> assertThat(name).contains("a")); // matches "Leia" and "Yoda"
+  ///
+  /// // this assertion fails because no element contains "Han"
+  /// assertThat(starWarsCharacterNames).satisfiesOnlyOnce(name -> assertThat(name).contains("Han"));
+  /// ```
+  ///
+  /// @param requirements the [ThrowingConsumer] that is expected to be satisfied only once by the elements of the given
+  ///          `Iterable`.
+  /// @return this assertion object.
+  /// @throws NullPointerException if the given requirements are `null`.
+  /// @throws RuntimeException rethrown as is by the given [ThrowingConsumer] or wrapping any [Throwable].
+  /// @throws AssertionError if the requirements are not satisfied only once
+  /// @since 3.24.0
+  ///
   SELF satisfiesOnlyOnce(ThrowingConsumer<? super ELEMENT> requirements);
 
   /**
@@ -1679,39 +1716,48 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
    */
   SELF anySatisfy(Consumer<? super ELEMENT> requirements);
 
-  /**
-   * Verifies that at least one element satisfies the given requirements expressed as a {@link ThrowingConsumer}.
-   * <p>
-   * This is useful to check that a group of assertions is verified by (at least) one element.
-   * <p>
-   * This is the same assertion as {@link #anySatisfy(Consumer)} but the given consumer can throw checked exceptions.<br>
-   * More precisely, {@link RuntimeException} and {@link AssertionError} are rethrown as they are and {@link Throwable} wrapped in a {@link RuntimeException}. 
-   * <p>
-   * Example:
-   * <pre><code class='java'>  // read() throws IOException
-   * // note that the code would not compile if startsWithA, startsWithY or startsWithZ were declared as a Consumer&lt;Reader&gt; 
-   * ThrowingConsumer&lt;Reader&gt; startsWithA = reader -&gt; assertThat(reader.read()).isEqualTo('A');
-   * ThrowingConsumer&lt;Reader&gt; startsWithZ = reader -&gt; assertThat(reader.read()).isEqualTo('Z');
-   *
-   * // ABC.txt contains: ABC  
-   * // XYZ.txt contains: XYZ  
-   * Iterable&lt;FileReader&gt; fileReaders = Arrays.asList(new FileReader("ABC.txt"), new FileReader("XYZ.txt"));
-   * 
-   * // assertion succeeds as ABC.txt starts with 'A'
-   * assertThat(fileReaders).anySatisfy(startsWithA);
-   *
-   * // assertion fails none of the files starts with 'Z':
-   * assertThat(fileReaders).anySatisfy(startsWithZ);</code></pre>
-   * <p>
-   * If the actual iterable is empty, this assertion succeeds as there is nothing to check.
-   *
-   * @param requirements the given {@link ThrowingConsumer}.
-   * @return {@code this} object.
-   * @throws NullPointerException if given {@link ThrowingConsumer} is null
-   * @throws RuntimeException rethrown as is by the given {@link ThrowingConsumer} or wrapping any {@link Throwable}.    
-   * @throws AssertionError no elements satisfy the given requirements.
-   * @since 3.21.0
-   */
+  /// Verifies that at least one element satisfies the given requirements expressed as a [ThrowingConsumer].
+  ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#anySatisfy(Consumer)] for lambdas and method references,
+  /// even when they do not throw checked exceptions. Use
+  /// [org.assertj.core.util.function.ThrowingConsumer#of(org.assertj.core.util.function.ThrowingConsumer)]
+  /// to pass a lambda or method reference that throws checked exceptions to the [Consumer] overload.
+  ///
+  /// This is useful to check that a group of assertions is verified by (at least) one element.
+  ///
+  /// This is the same assertion as [#anySatisfy(Consumer)] but the given consumer can throw checked exceptions.
+  ///
+  /// More precisely, [RuntimeException] and [AssertionError] are rethrown as they are and [Throwable] wrapped in a
+  /// [RuntimeException].
+  ///
+  /// Example:
+  /// ```java
+  /// // read() throws IOException
+  /// // note that the code would not compile if startsWithA, startsWithY or startsWithZ were declared as a Consumer<Reader>
+  /// ThrowingConsumer<Reader> startsWithA = reader -> assertThat(reader.read()).isEqualTo('A');
+  /// ThrowingConsumer<Reader> startsWithZ = reader -> assertThat(reader.read()).isEqualTo('Z');
+  ///
+  /// // ABC.txt contains: ABC
+  /// // XYZ.txt contains: XYZ
+  /// Iterable<FileReader> fileReaders = Arrays.asList(new FileReader("ABC.txt"), new FileReader("XYZ.txt"));
+  ///
+  /// // assertion succeeds as ABC.txt starts with 'A'
+  /// assertThat(fileReaders).anySatisfy(startsWithA);
+  ///
+  /// // assertion fails none of the files starts with 'Z':
+  /// assertThat(fileReaders).anySatisfy(startsWithZ);
+  /// ```
+  ///
+  /// If the actual iterable is empty, this assertion succeeds as there is nothing to check.
+  ///
+  /// @param requirements the given [ThrowingConsumer].
+  /// @return `this` object.
+  /// @throws NullPointerException if given [ThrowingConsumer] is null
+  /// @throws RuntimeException rethrown as is by the given [ThrowingConsumer] or wrapping any [Throwable].
+  /// @throws AssertionError no elements satisfy the given requirements.
+  /// @since 3.21.0
+  ///
   SELF anySatisfy(ThrowingConsumer<? super ELEMENT> requirements);
 
   /**
@@ -1733,39 +1779,48 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
    */
   SELF noneSatisfy(Consumer<? super ELEMENT> restrictions);
 
-  /**
-   * Verifies that no elements satisfy the given restrictions expressed as a {@link Consumer}.
-   * <p>
-   * This is useful to check that a group of assertions is verified by (at least) one element.
-   * <p>
-   * This is the same assertion as {@link #anySatisfy(Consumer)} but the given consumer can throw checked exceptions.<br>
-   * More precisely, {@link RuntimeException} and {@link AssertionError} are rethrown as they are and {@link Throwable} wrapped in a {@link RuntimeException}. 
-   * <p>
-   * Example:
-   * <pre><code class='java'>  // read() throws IOException
-   * // note that the code would not compile if startsWithA, startsWithY or startsWithZ were declared as a Consumer&lt;Reader&gt; 
-   * ThrowingConsumer&lt;Reader&gt; startsWithA = reader -&gt; assertThat(reader.read()).isEqualTo('A');
-   * ThrowingConsumer&lt;Reader&gt; startsWithZ = reader -&gt; assertThat(reader.read()).isEqualTo('Z');
-   *
-   * // ABC.txt contains: ABC  
-   * // XYZ.txt contains: XYZ  
-   * Iterable&lt;FileReader&gt; fileReaders = Arrays.asList(new FileReader("ABC.txt"), new FileReader("XYZ.txt"));
-   * 
-   * // assertion succeeds as none of the file starts 'Z'
-   * assertThat(fileReaders).noneSatisfy(startsWithZ);
-   *
-   * // assertion fails as ABC.txt starts with 'A':
-   * assertThat(fileReaders).noneSatisfy(startsWithA);</code></pre>
-   * <p>
-   * Note that this assertion succeeds if the group (collection, array, ...) is empty whatever the restrictions are.
-   *
-   * @param restrictions the given {@link ThrowingConsumer}.
-   * @return {@code this} object.
-   * @throws NullPointerException if given {@link ThrowingConsumer} is null
-   * @throws RuntimeException rethrown as is by the given {@link ThrowingConsumer} or wrapping any {@link Throwable}.    
-   * @throws AssertionError if one or more elements satisfy the given requirements.
-   * @since 3.21.0
-   */
+  /// Verifies that no elements satisfy the given restrictions expressed as a [Consumer].
+  ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#noneSatisfy(Consumer)] for lambdas and method references,
+  /// even when they do not throw checked exceptions. Use
+  /// [org.assertj.core.util.function.ThrowingConsumer#of(org.assertj.core.util.function.ThrowingConsumer)]
+  /// to pass a lambda or method reference that throws checked exceptions to the [Consumer] overload.
+  ///
+  /// This is useful to check that a group of assertions is verified by (at least) one element.
+  ///
+  /// This is the same assertion as [#anySatisfy(Consumer)] but the given consumer can throw checked exceptions.
+  ///
+  /// More precisely, [RuntimeException] and [AssertionError] are rethrown as they are and [Throwable] wrapped in a
+  /// [RuntimeException].
+  ///
+  /// Example:
+  /// ```java
+  /// // read() throws IOException
+  /// // note that the code would not compile if startsWithA, startsWithY or startsWithZ were declared as a Consumer<Reader>
+  /// ThrowingConsumer<Reader> startsWithA = reader -> assertThat(reader.read()).isEqualTo('A');
+  /// ThrowingConsumer<Reader> startsWithZ = reader -> assertThat(reader.read()).isEqualTo('Z');
+  ///
+  /// // ABC.txt contains: ABC
+  /// // XYZ.txt contains: XYZ
+  /// Iterable<FileReader> fileReaders = Arrays.asList(new FileReader("ABC.txt"), new FileReader("XYZ.txt"));
+  ///
+  /// // assertion succeeds as none of the file starts 'Z'
+  /// assertThat(fileReaders).noneSatisfy(startsWithZ);
+  ///
+  /// // assertion fails as ABC.txt starts with 'A':
+  /// assertThat(fileReaders).noneSatisfy(startsWithA);
+  /// ```
+  ///
+  /// Note that this assertion succeeds if the group (collection, array, ...) is empty whatever the restrictions are.
+  ///
+  /// @param restrictions the given [ThrowingConsumer].
+  /// @return `this` object.
+  /// @throws NullPointerException if given [ThrowingConsumer] is null
+  /// @throws RuntimeException rethrown as is by the given [ThrowingConsumer] or wrapping any [Throwable].
+  /// @throws AssertionError if one or more elements satisfy the given requirements.
+  /// @since 3.21.0
+  ///
   SELF noneSatisfy(ThrowingConsumer<? super ELEMENT> restrictions);
 
   /**

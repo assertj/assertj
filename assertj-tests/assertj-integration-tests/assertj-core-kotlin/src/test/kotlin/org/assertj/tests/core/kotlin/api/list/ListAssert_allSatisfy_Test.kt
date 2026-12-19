@@ -13,26 +13,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.tests.core.groovy
+package org.assertj.tests.core.kotlin.api.list
 
-import groovy.transform.CompileStatic
-import org.assertj.core.api.AbstractCharSequenceAssert
+import org.assertj.core.api.Assertions.assertThat
+import org.assertj.core.util.function.ThrowingConsumer
 import org.junit.jupiter.api.Test
 
-import static org.assertj.core.api.Assertions.assertThatCharSequence
-
-@CompileStatic
-class Assertions_assertThatCharSequence_Test {
+class ListAssert_allSatisfy_Test {
 
   @Test
-  void should_accept_interpolated_expressions() {
+  fun `should support allSatisfy with explicit consumer adapter`() {
     // GIVEN
-    def foo = "foo"
-    def actual = /.*${foo}.*/
-    // WHEN
-    AbstractCharSequenceAssert<?, ? extends CharSequence> result = assertThatCharSequence(actual)
-    // THEN
-    result.isEqualTo(/.*${foo}.*/)
+    val actual = listOf("value")
+    // WHEN/THEN
+    assertThat(actual).allSatisfy(ThrowingConsumer.of { value ->
+      assertThat(value).isEqualTo("value")
+    })
   }
 
 }

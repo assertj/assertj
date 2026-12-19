@@ -13,23 +13,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.tests.core.groovy
+package org.assertj.tests.core.groovy.api
 
 import groovy.transform.CompileStatic
 import org.assertj.core.api.AbstractStringAssert
+import org.assertj.core.api.WithAssertions
 import org.junit.jupiter.api.Test
 
-import static org.assertj.core.api.Assertions.assertThat
+import static org.mockito.Answers.CALLS_REAL_METHODS
+import static org.mockito.Mockito.mock
 
 @CompileStatic
-class Assertions_assertThat_Test {
+class WithAssertions_assertThat_Test {
+
+  private final WithAssertions underTest = mock(WithAssertions, CALLS_REAL_METHODS)
 
   @Test
   void should_accept_dollar_slashy_strings() {
     // GIVEN
     def actual = $/.*foo.*/$
     // WHEN
-    AbstractStringAssert<?> result = assertThat(actual)
+    AbstractStringAssert<?> result = underTest.assertThat(actual)
     // THEN
     result.isEqualTo(".*foo.*")
   }
@@ -39,7 +43,7 @@ class Assertions_assertThat_Test {
     // GIVEN
     def actual = /.*foo.*/
     // WHEN
-    AbstractStringAssert<?> result = assertThat(actual)
+    AbstractStringAssert<?> result = underTest.assertThat(actual)
     // THEN
     result.isEqualTo(".*foo.*")
   }
@@ -51,7 +55,7 @@ class Assertions_assertThat_Test {
         .*foo.*
         '''.stripIndent()
     // WHEN
-    AbstractStringAssert<?> result = assertThat(actual)
+    AbstractStringAssert<?> result = underTest.assertThat(actual)
     // THEN
     result.isEqualTo("\n.*foo.*\n")
   }

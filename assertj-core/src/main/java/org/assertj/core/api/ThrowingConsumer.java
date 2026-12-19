@@ -17,14 +17,14 @@ package org.assertj.core.api;
 
 import java.util.function.Consumer;
 
-/**
- * {@link Consumer} that deals with checked exceptions by rethrowing them as {@link RuntimeException}.
- * <p>
- * More precisely, {@link RuntimeException} and {@link AssertionError} are rethrown as they are,
- * while any other {@link Throwable} is wrapped in a {@link RuntimeException} and rethrown.
- *
- * @param <T> consumed type
- */
+/// [Consumer] that deals with checked exceptions by rethrowing them as [RuntimeException].
+///
+/// More precisely, [RuntimeException] and [AssertionError] are rethrown as they are, while any other [Throwable] is
+/// wrapped in a [RuntimeException] and rethrown.
+///
+/// @param <T> consumed type
+/// @deprecated Use [org.assertj.core.util.function.ThrowingConsumer] instead.
+@Deprecated
 @FunctionalInterface
 public interface ThrowingConsumer<T> extends Consumer<T> {
 

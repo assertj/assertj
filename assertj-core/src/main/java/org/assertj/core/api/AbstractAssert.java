@@ -1003,38 +1003,48 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return satisfiesForProxy(requirements);
   }
 
-  /**
-   * Verifies that the actual object satisfied the given requirements expressed as {@link ThrowingConsumer}s.
-   * <p>
-   * This is the same assertion as {@link #satisfies(Consumer[])} except that a {@link ThrowingConsumer} rethrows checked exceptions as {@link RuntimeException}.
-   * More precisely, {@link RuntimeException} and {@link AssertionError} are rethrown as they are and {@link Throwable} wrapped in a {@link RuntimeException}.
-   * If each assertion is passed as a separate argument, all of them will be evaluated and assertion error will contain all failures.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // read() throws IOException
-   * ThrowingConsumer&lt;Reader&gt; hasReachedEOF = reader -&gt; assertThat(reader.read()).isEqualTo(-1);
-   * ThrowingConsumer&lt;Reader&gt; nextCharacterA = reader -&gt; assertThat(reader.read()).isEqualTo('a');
-   * ThrowingConsumer&lt;Reader&gt; nextCharacterB = reader -&gt; assertThat(reader.read()).isEqualTo('b');
-   * ThrowingConsumer&lt;Reader&gt; nextCharacterZ = reader -&gt; assertThat(reader.read()).isEqualTo('z');
-   *
-   * // alphabet.txt contains: abcdefghijklmnopqrstuvwxyz
-   * // empty.txt is empty
-   *
-   * // assertion succeeds:
-   * assertThat(new FileReader("empty.txt")).satisfies(hasReachedEOF);
-   * assertThat(new FileReader("alphabet.txt")).satisfies(nextCharacterA, nextCharacterB);
-   *
-   * // assertion fails:
-   * assertThat(new FileReader("alphabet.txt")).satisfies(nextCharacterA, hasReachedEOF);
-   * assertThat(new FileReader("alphabet.txt")).satisfies(nextCharacterB, nextCharacterZ);</code></pre>
-   *
-   * @param assertions the group of assertions to run against the object under test - must not be null.
-   * @return this assertion object.
-   * @throws IllegalArgumentException if any given assertions group is null
-   * @throws RuntimeException         rethrown as is by the given {@link ThrowingConsumer} or wrapping any {@link Throwable}.
-   * @throws AssertionError           rethrown as is by the given {@link ThrowingConsumer}
-   * @since 3.21.0
-   */
+  /// Verifies that the actual object satisfied the given requirements expressed as [ThrowingConsumer]s.
+  ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#satisfies(Consumer...)] for lambdas and method references,
+  /// even when they do not throw checked exceptions. Use
+  /// [org.assertj.core.util.function.ThrowingConsumer#of(org.assertj.core.util.function.ThrowingConsumer)]
+  /// to pass a lambda or method reference that throws checked exceptions to the [Consumer] overload.
+  ///
+  /// This is the same assertion as [#satisfies(Consumer\[\])] except that a [ThrowingConsumer] rethrows checked exceptions as
+  /// [RuntimeException].
+  /// More precisely, [RuntimeException] and [AssertionError] are rethrown as they are and [Throwable] wrapped in a
+  /// [RuntimeException].
+  /// If each assertion is passed as a separate argument, all of them will be evaluated and assertion error will contain all
+  /// failures.
+  ///
+  /// Example:
+  /// ```java
+  /// // read() throws IOException
+  /// ThrowingConsumer<Reader> hasReachedEOF = reader -> assertThat(reader.read()).isEqualTo(-1);
+  /// ThrowingConsumer<Reader> nextCharacterA = reader -> assertThat(reader.read()).isEqualTo('a');
+  /// ThrowingConsumer<Reader> nextCharacterB = reader -> assertThat(reader.read()).isEqualTo('b');
+  /// ThrowingConsumer<Reader> nextCharacterZ = reader -> assertThat(reader.read()).isEqualTo('z');
+  ///
+  /// // alphabet.txt contains: abcdefghijklmnopqrstuvwxyz
+  /// // empty.txt is empty
+  ///
+  /// // assertion succeeds:
+  /// assertThat(new FileReader("empty.txt")).satisfies(hasReachedEOF);
+  /// assertThat(new FileReader("alphabet.txt")).satisfies(nextCharacterA, nextCharacterB);
+  ///
+  /// // assertion fails:
+  /// assertThat(new FileReader("alphabet.txt")).satisfies(nextCharacterA, hasReachedEOF);
+  /// assertThat(new FileReader("alphabet.txt")).satisfies(nextCharacterB, nextCharacterZ);
+  /// ```
+  ///
+  /// @param assertions the group of assertions to run against the object under test - must not be null.
+  /// @return this assertion object.
+  /// @throws IllegalArgumentException if any given assertions group is null
+  /// @throws RuntimeException rethrown as is by the given [ThrowingConsumer] or wrapping any [Throwable].
+  /// @throws AssertionError rethrown as is by the given [ThrowingConsumer]
+  /// @since 3.21.0
+  ///
   @SafeVarargs
   public final SELF satisfies(ThrowingConsumer<? super ACTUAL>... assertions) {
     return satisfiesForProxy(assertions);
@@ -1097,37 +1107,48 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return satisfiesAnyOfForProxy(assertions);
   }
 
-  /**
-   * Verifies that the actual object under test satisfies at least one of the given assertions group expressed as {@link ThrowingConsumer}s.
-   * <p>
-   * This allows users to perform <b>OR like assertions</b> since only one the assertions group has to be met.
-   * <p>
-   * This is the same assertion as {@link #satisfiesAnyOf(Consumer...)} but the given consumers can throw checked exceptions.<br>
-   * More precisely, {@link RuntimeException} and {@link AssertionError} are rethrown as they are and {@link Throwable} wrapped in a {@link RuntimeException}.
-   * <p>
-   * {@link #overridingErrorMessage(String, Object...) Overriding error message} is not supported as it would prevent from
-   * getting the error messages of the failing assertions, these are valuable to figure out what went wrong.<br>
-   * Describing the assertion is supported (for example with {@link #as(String, Object...)}).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // read() throws IOException
-   * ThrowingConsumer&lt;Reader&gt; hasReachedEOF = reader -&gt; assertThat(reader.read()).isEqualTo(-1);
-   * ThrowingConsumer&lt;Reader&gt; startsWithZ = reader -&gt; assertThat(reader.read()).isEqualTo('Z');
-   *
-   * // assertion succeeds as the file is empty (note that if hasReachedEOF was declared as a Consumer&lt;Reader&gt; the following line would not compile):
-   * assertThat(new FileReader("empty.txt")).satisfiesAnyOf(hasReachedEOF, startsWithZ);
-   *
-   * // alphabet.txt contains: abcdefghijklmnopqrstuvwxyz
-   * // assertion fails as alphabet.txt is not empty and starts with 'a':
-   * assertThat(new FileReader("alphabet.txt")).satisfiesAnyOf(hasReachedEOF, startsWithZ);</code></pre>
-   *
-   * @param assertions the group of assertions to run against the object under test - must not be null.
-   * @return this assertion object.
-   * @throws IllegalArgumentException if any given assertions group is null
-   * @throws RuntimeException         rethrown as is by the given {@link ThrowingConsumer} or wrapping any {@link Throwable}.
-   * @throws AssertionError           rethrown as is by the given {@link ThrowingConsumer}
-   * @since 3.21.0
-   */
+  /// Verifies that the actual object under test satisfies at least one of the given assertions group expressed as
+  /// [ThrowingConsumer]s.
+  ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#satisfiesAnyOf(Consumer...)] for lambdas and method references,
+  /// even when they do not throw checked exceptions. Use
+  /// [org.assertj.core.util.function.ThrowingConsumer#of(org.assertj.core.util.function.ThrowingConsumer)]
+  /// to pass a lambda or method reference that throws checked exceptions to the [Consumer] overload.
+  ///
+  /// This allows users to perform **OR like assertions** since only one the assertions group has to be met.
+  ///
+  /// This is the same assertion as [#satisfiesAnyOf(Consumer...)] but the given consumers can throw checked exceptions.
+  ///
+  /// More precisely, [RuntimeException] and [AssertionError] are rethrown as they are and [Throwable] wrapped in a
+  /// [RuntimeException].
+  ///
+  /// [Overriding error message][#overridingErrorMessage(String, Object...)] is not supported as it would prevent from
+  /// getting the error messages of the failing assertions, these are valuable to figure out what went wrong.
+  ///
+  /// Describing the assertion is supported (for example with [#as(String, Object...)]).
+  ///
+  /// Example:
+  /// ```java
+  /// // read() throws IOException
+  /// ThrowingConsumer<Reader> hasReachedEOF = reader -> assertThat(reader.read()).isEqualTo(-1);
+  /// ThrowingConsumer<Reader> startsWithZ = reader -> assertThat(reader.read()).isEqualTo('Z');
+  ///
+  /// // assertion succeeds as the file is empty (note that if hasReachedEOF was declared as a Consumer<Reader> the following line would not compile):
+  /// assertThat(new FileReader("empty.txt")).satisfiesAnyOf(hasReachedEOF, startsWithZ);
+  ///
+  /// // alphabet.txt contains: abcdefghijklmnopqrstuvwxyz
+  /// // assertion fails as alphabet.txt is not empty and starts with 'a':
+  /// assertThat(new FileReader("alphabet.txt")).satisfiesAnyOf(hasReachedEOF, startsWithZ);
+  /// ```
+  ///
+  /// @param assertions the group of assertions to run against the object under test - must not be null.
+  /// @return this assertion object.
+  /// @throws IllegalArgumentException if any given assertions group is null
+  /// @throws RuntimeException rethrown as is by the given [ThrowingConsumer] or wrapping any [Throwable].
+  /// @throws AssertionError rethrown as is by the given [ThrowingConsumer]
+  /// @since 3.21.0
+  ///
   @SafeVarargs
   public final SELF satisfiesAnyOf(ThrowingConsumer<? super ACTUAL>... assertions) {
     return satisfiesAnyOfForProxy(assertions);
