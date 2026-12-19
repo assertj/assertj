@@ -37,7 +37,6 @@ import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -2653,48 +2652,54 @@ public class AtomicReferenceArrayAssert<T>
     return new ObjectArrayAssert<>(result).as(description);
   }
 
-  /**
-   * Extract the values from the array's elements by applying an extracting function on them. The returned
-   * array becomes a new object under test.
-   * <p>
-   * It allows to test values from the elements in safer way than by using {@link #extracting(String)}, as it
-   * doesn't utilize introspection.
-   * <p>
-   * Let's take a look an example:
-   * <pre><code class='java'> // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
-   * // they can be public field or properties, both can be extracted.
-   * AtomicReferenceArray&lt;TolkienCharacter&gt; fellowshipOfTheRing = new AtomicReferenceArray&lt;&gt;(new TolkienCharacter[]{
-   *   new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT),
-   *   new TolkienCharacter(&quot;Sam&quot;, 38, HOBBIT),
-   *   new TolkienCharacter(&quot;Gandalf&quot;, 2020, MAIA),
-   *   new TolkienCharacter(&quot;Legolas&quot;, 1000, ELF),
-   *   new TolkienCharacter(&quot;Pippin&quot;, 28, HOBBIT),
-   *   new TolkienCharacter(&quot;Gimli&quot;, 139, DWARF),
-   *   new TolkienCharacter(&quot;Aragorn&quot;, 87, MAN,
-   *   new TolkienCharacter(&quot;Boromir&quot;, 37, MAN)
-   * };
-   *
-   *
-   * // this extracts the race
-   * Function&lt;TolkienCharacter, Race&gt; race = new Function&lt;TolkienCharacter, Race&gt;() {
-   *    {@literal @}Override
-   *    public Race extract(TolkienCharacter input) {
-   *        return input.getRace();
-   *    }
-   * }
-   *
-   * // fellowship has hobbits, right, my presioussss?
-   * assertThat(fellowshipOfTheRing).extracting(race).contains(HOBBIT);</code></pre>
-   *
-   * Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
-   * test, for example if it's a {@link HashSet}, you won't be able to make any assumptions on the extracted values
-   * order.
-   *
-   * @param <U> the extracted values type
-   * @param extractor the object transforming input object to desired one
-   * @return a new assertion object whose object under test is the list of values extracted
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Extract the values from the array's elements by applying an extracting function on them. The returned
+  /// array becomes a new object under test.
+  ///
+  /// It allows to test values from the elements in safer way than by using [#extracting(String)], as it
+  /// doesn't utilize introspection.
+  ///
+  /// Let's take a look an example:
+  /// ```java
+  /// // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
+  /// // they can be public field or properties, both can be extracted.
+  /// AtomicReferenceArray<TolkienCharacter> fellowshipOfTheRing = new AtomicReferenceArray<>(new TolkienCharacter[]{
+  ///   new TolkienCharacter("Frodo", 33, HOBBIT),
+  ///   new TolkienCharacter("Sam", 38, HOBBIT),
+  ///   new TolkienCharacter("Gandalf", 2020, MAIA),
+  ///   new TolkienCharacter("Legolas", 1000, ELF),
+  ///   new TolkienCharacter("Pippin", 28, HOBBIT),
+  ///   new TolkienCharacter("Gimli", 139, DWARF),
+  ///   new TolkienCharacter("Aragorn", 87, MAN,
+  ///   new TolkienCharacter("Boromir", 37, MAN)
+  /// };
+  ///
+  ///
+  /// // this extracts the race
+  /// Function<TolkienCharacter, Race> race = new Function<TolkienCharacter, Race>() {
+  ///    @Override
+  ///    public Race extract(TolkienCharacter input) {
+  ///        return input.getRace();
+  ///    }
+  /// }
+  ///
+  /// // fellowship has hobbits, right, my presioussss?
+  /// assertThat(fellowshipOfTheRing).extracting(race).contains(HOBBIT);
+  /// ```
+  ///
+  /// Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
+  /// test, for example if it's a [java.util.HashSet], you won't be able to make any assumptions on the extracted values
+  /// order.
+  ///
+  /// **Extractors returning a wildcard-parameterized type**
+  ///
+  /// Extractors returning a type with wildcards, such as `Class<?>`, are subject to the same limitation described in
+  /// [AbstractIterableAssert#extracting(Function)], which can be worked around by specifying `U` explicitly, e.g.
+  /// `.<Class<?>> extracting(Object::getClass)`.
+  ///
+  /// @param <U> the extracted values type
+  /// @param extractor the object transforming input object to desired one
+  /// @return a new assertion object whose object under test is the list of values extracted
+  /// @since 2.7.0 / 3.7.0
   @CheckReturnValue
   public <U> ObjectArrayAssert<U> extracting(Function<? super T, U> extractor) {
     U[] extracted = FieldsOrPropertiesExtractor.extract(array, extractor);
@@ -2734,8 +2739,14 @@ public class AtomicReferenceArrayAssert<T>
   /// ```
   ///
   /// Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
-  /// test, for example if it's a [HashSet], you won't be able to make any assumptions on the extracted values
+  /// test, for example if it's a [java.util.HashSet], you won't be able to make any assumptions on the extracted values
   /// order.
+  ///
+  /// **Extractors returning a wildcard-parameterized type**
+  ///
+  /// Extractors returning a type with wildcards, such as `Class<?>`, are subject to the same limitation described in
+  /// [AbstractIterableAssert#extracting(Function)], which can be worked around by specifying `U` explicitly, e.g.
+  /// `.<Class<?>> extracting(Object::getClass)`.
   ///
   /// @param <U> the extracted values type
   /// @param <EXCEPTION> the exception type
