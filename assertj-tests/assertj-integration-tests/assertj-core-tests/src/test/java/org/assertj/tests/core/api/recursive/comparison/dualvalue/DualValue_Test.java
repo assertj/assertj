@@ -22,6 +22,7 @@ import static org.assertj.tests.core.api.recursive.data.DualValueUtil.rootDualVa
 import java.util.Objects;
 
 import org.assertj.core.api.recursive.comparison.DualValue;
+import org.assertj.core.api.recursive.comparison.FieldLocation;
 import org.junit.jupiter.api.Test;
 
 import nl.jqno.equalsverifier.EqualsVerifier;
@@ -33,8 +34,11 @@ class DualValue_Test {
     EqualsVerifier.forClass(DualValue.class)
                   .withFactory(values -> new DualValue(values.get("fieldLocation"), values.get("actual"),
                                                        values.get("expected"), null, values.getBoolean("isKeyMapDualValue")))
-                  // required as parentDualValue makes DualValue recursive
-                  .withPrefabValues(DualValue.class, rootDualValue("actual1", "expected1"), rootDualValue("actual2", "expected2"))
+                  // explicit values and copies, as Java 28+ prevents EqualsVerifier from instantiating non-serializable types
+                  .withPrefabValues(FieldLocation.class, new FieldLocation("a"), new FieldLocation("b"), new FieldLocation("a"))
+                  // also required as parentDualValue makes DualValue recursive
+                  .withPrefabValues(DualValue.class, rootDualValue("actual1", "expected1"), rootDualValue("actual2", "expected2"),
+                                    rootDualValue("actual1", "expected1"))
                   .withNonnullFields("fieldLocation")
                   .withIgnoredFields("hashCode")
                   .withIgnoredFields("parentDualValue")

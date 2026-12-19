@@ -237,6 +237,8 @@ class InstanceOfAssertFactoryTest {
       EqualsVerifier.forClass(underTest)
                     .withFactory(instanceFactory(underTest))
                     .withNonnullFields("rawClass", "typeArguments")
+                    // explicit values, as Java 28+ prevents EqualsVerifier from instantiating non-serializable types
+                    .withPrefabValuesForField("typeArguments", new Type[] { String.class }, new Type[] { Integer.class })
                     .verify();
     }
 
