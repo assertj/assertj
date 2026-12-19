@@ -478,28 +478,39 @@ public abstract class AbstractOptionalAssert<SELF extends AbstractOptionalAssert
     return assertThat(actual.flatMap(mapper));
   }
 
-  /**
-   * Call {@link Optional#map(Function) map} on the {@code Optional} under test, assertions chained afterwards are performed on the {@code Optional} resulting from the map call.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(Optional.&lt;String&gt;empty()).map(String::length)
-   *                                     .isEmpty();
-   *
-   * assertThat(Optional.of("42")).contains("42")
-   *                              .map(String::length)
-   *                              .contains(2);
-   *
-   * // assertion fails
-   * assertThat(Optional.of("42")).map(String::length)
-   *                              .contains(3);</code></pre>
-   *
-   * @param <U> the type wrapped in the {@link Optional} after the {@link Optional#map(Function) map} operation.
-   * @param mapper the {@link Function} to use in the {@link Optional#map(Function) map} operation.
-   * @return a new {@link AbstractOptionalAssert} for assertions chaining on the map of the Optional.
-   * @throws AssertionError if the actual {@link Optional} is null.
-   * @since 3.6.0
-   */
+  /// Call [map][Optional#map(Function)] on the `Optional` under test, assertions chained afterwards are performed on the
+  /// `Optional` resulting from the map call.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions succeed
+  /// assertThat(Optional.<String> empty()).map(String::length)
+  ///                                      .isEmpty();
+  ///
+  /// assertThat(Optional.of("42")).contains("42")
+  ///                              .map(String::length)
+  ///                              .contains(2);
+  ///
+  /// // assertion fails
+  /// assertThat(Optional.of("42")).map(String::length)
+  ///                              .contains(3);
+  /// ```
+  ///
+  /// **Mappers returning a wildcard-parameterized type**
+  ///
+  /// Since Java 26, a mapper returning a type with wildcards, such as `Class<?>`, makes the inferred `U` a captured type
+  /// that rejects the expected value. Specifying `U` explicitly avoids the issue, see also
+  /// [AbstractIterableAssert#extracting(Function)]:
+  ///
+  /// ```java
+  /// assertThat(Optional.of("text")).<Class<?>> map(Object::getClass).contains(String.class);
+  /// ```
+  ///
+  /// @param <U> the type wrapped in the [Optional] after the [map][Optional#map(Function)] operation.
+  /// @param mapper the [Function] to use in the [map][Optional#map(Function)] operation.
+  /// @return a new [AbstractOptionalAssert] for assertions chaining on the map of the Optional.
+  /// @throws AssertionError if the actual [Optional] is null.
+  /// @since 3.6.0
   @CheckReturnValue
   public <U> AbstractOptionalAssert<?, U> map(Function<? super VALUE, ? extends U> mapper) {
     isNotNull();

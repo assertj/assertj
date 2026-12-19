@@ -1278,37 +1278,59 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return newListAssertInstanceForMethodsChangingElementType(values).as(description);
   }
 
-  /**
-   * Extract the values from Iterable's elements under test by applying an extracting function on them. The returned
-   * iterable becomes the instance under test.
-   * <p>
-   * It allows to test values from the elements more safely than by using {@link #extracting(String)}, as it
-   * doesn't utilize introspection.
-   * <p>
-   * Let's have a look at an example:
-   * <pre><code class='java'> // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
-   * // they can be public field or properties, both can be extracted.
-   * List&lt;TolkienCharacter&gt; fellowshipOfTheRing = new ArrayList&lt;TolkienCharacter&gt;();
-   *
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Sam&quot;, 38, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gandalf&quot;, 2020, MAIA));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Legolas&quot;, 1000, ELF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Pippin&quot;, 28, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gimli&quot;, 139, DWARF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Aragorn&quot;, 87, MAN);
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Boromir&quot;, 37, MAN));
-   *
-   * // fellowship has hobbitses, right, my presioussss?
-   * assertThat(fellowshipOfTheRing).extracting(TolkienCharacter::getRace).contains(HOBBIT);</code></pre>
-   *
-   * Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
-   * test, for example if it's a {@link HashSet}, you won't be able to make any assumptions on the extracted values order.
-   *
-   * @param <V> the type of elements extracted.
-   * @param extractor the object transforming input object to desired one
-   * @return a new assertion object whose object under test is the list of values extracted
-   */
+  /// Extract the values from Iterable's elements under test by applying an extracting function on them. The returned
+  /// iterable becomes the instance under test.
+  ///
+  /// It allows to test values from the elements more safely than by using [#extracting(String...)], as it
+  /// doesn't utilize introspection.
+  ///
+  /// Let's have a look at an example:
+  ///
+  /// ```java
+  /// // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
+  /// // they can be public field or properties, both can be extracted.
+  /// List<TolkienCharacter> fellowshipOfTheRing = new ArrayList<TolkienCharacter>();
+  ///
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Frodo", 33, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Sam", 38, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gandalf", 2020, MAIA));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Legolas", 1000, ELF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Pippin", 28, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gimli", 139, DWARF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Aragorn", 87, MAN);
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Boromir", 37, MAN));
+  ///
+  /// // fellowship has hobbitses, right, my presioussss?
+  /// assertThat(fellowshipOfTheRing).extracting(TolkienCharacter::getRace).contains(HOBBIT);
+  /// ```
+  ///
+  /// Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
+  /// test, for example if it's a [HashSet], you won't be able to make any assumptions on the extracted values order.
+  ///
+  /// **Extractors returning a wildcard-parameterized type**
+  ///
+  /// If the extractor returns a type with wildcards, such as `Class<?>`, the inferred `V` may be a captured type
+  /// that rejects the expected values. For example, since Java 26 (see
+  /// [JDK-8369517](https://bugs.openjdk.org/browse/JDK-8369517)) the following does not compile, as `V` is inferred
+  /// as `Class<capture of ? extends Object>`:
+  ///
+  /// ```java
+  /// List<Object> objects = Arrays.asList("text", 1);
+  /// assertThat(objects).extracting(Object::getClass).containsExactly(String.class, Integer.class);
+  /// ```
+  ///
+  /// Specifying `V` explicitly avoids the issue:
+  ///
+  /// ```java
+  /// List<Object> objects = Arrays.asList("text", 1);
+  /// assertThat(objects).<Class<?>> extracting(Object::getClass).containsExactly(String.class, Integer.class);
+  /// ```
+  ///
+  /// Lambdas returning a wildcard-parameterized type, such as `o -> o.getClass()`, are also affected on all Java versions.
+  ///
+  /// @param <V> the type of elements extracted.
+  /// @param extractor the object transforming input object to desired one
+  /// @return a new assertion object whose object under test is the list of values extracted
   @CheckReturnValue
   public <V> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> extracting(Function<? super ELEMENT, V> extractor) {
     return internalExtracting(extractor);
@@ -1320,36 +1342,42 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return newListAssertInstanceForMethodsChangingElementType(values);
   }
 
-  /**
-   * Maps the Iterable's elements under test by applying a mapping function, the resulting list becomes the instance under test.
-   * <p>
-   * This allows to test values from the elements more safely than by using {@link #extracting(String)}.
-   * <p>
-   * Let's have a look at an example:
-   * <pre><code class='java'> // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
-   * List&lt;TolkienCharacter&gt; fellowshipOfTheRing = new ArrayList&lt;TolkienCharacter&gt;();
-   *
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Sam&quot;, 38, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gandalf&quot;, 2020, MAIA));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Legolas&quot;, 1000, ELF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Pippin&quot;, 28, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gimli&quot;, 139, DWARF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Aragorn&quot;, 87, MAN);
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Boromir&quot;, 37, MAN));
-   *
-   * // fellowship has hobbitses, right, my precioussss?
-   * assertThat(fellowshipOfTheRing).map(TolkienCharacter::getRace)
-   *                                .contains(HOBBIT);</code></pre>
-   *
-   * Note that the order of mapped values is consistent with the order of the Iterable under test, for example if
-   * it's a {@link HashSet}, you won't be able to make any assumptions on the extracted values order.
-   *
-   * @param <V> the type of elements resulting of the map operation.
-   * @param mapper the {@link Function} transforming input object to desired one
-   * @return a new assertion object whose object under test is the list of values extracted
-   * @since 3.19.0
-   */
+  /// Maps the Iterable's elements under test by applying a mapping function, the resulting list becomes the instance under test.
+  ///
+  /// This allows to test values from the elements more safely than by using [#extracting(String)].
+  ///
+  /// Let's have a look at an example:
+  /// ```java
+  /// // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
+  /// List<TolkienCharacter> fellowshipOfTheRing = new ArrayList<TolkienCharacter>();
+  ///
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Frodo", 33, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Sam", 38, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gandalf", 2020, MAIA));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Legolas", 1000, ELF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Pippin", 28, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gimli", 139, DWARF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Aragorn", 87, MAN);
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Boromir", 37, MAN));
+  ///
+  /// // fellowship has hobbitses, right, my precioussss?
+  /// assertThat(fellowshipOfTheRing).map(TolkienCharacter::getRace)
+  ///                                .contains(HOBBIT);
+  /// ```
+  ///
+  /// Note that the order of mapped values is consistent with the order of the Iterable under test, for example if
+  /// it's a [HashSet], you won't be able to make any assumptions on the extracted values order.
+  ///
+  /// **Mappers returning a wildcard-parameterized type**
+  ///
+  /// Mappers returning a type with wildcards, such as `Class<?>`, are subject to the same limitation described in
+  /// [#extracting(Function)], which can be worked around by specifying `V` explicitly, e.g.
+  /// `.<Class<?>> map(Object::getClass)`.
+  ///
+  /// @param <V> the type of elements resulting of the map operation.
+  /// @param mapper the [Function] transforming input object to desired one
+  /// @return a new assertion object whose object under test is the list of values extracted
+  /// @since 3.19.0
   public <V> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> map(Function<? super ELEMENT, V> mapper) {
     return internalExtracting(mapper);
   }
@@ -1388,6 +1416,12 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   /// Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
   /// test, for example if it's a [HashSet], you won't be able to make any assumptions on the extracted values
   /// order.
+  ///
+  /// **Extractors returning a wildcard-parameterized type**
+  ///
+  /// Extractors returning a type with wildcards, such as `Class<?>`, are subject to the same limitation described in
+  /// [#extracting(Function)], which can be worked around by specifying `V` explicitly, e.g.
+  /// `.<Class<?>> extracting(Object::getClass)`.
   ///
   /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
   /// @param <V> the type of elements extracted.
@@ -1434,6 +1468,12 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   ///
   /// Note that the order of mapped values is consistent with the order of the Iterable under test, for example if it's a
   /// [HashSet], you won't be able to make any assumptions on the extracted values order.
+  ///
+  /// **Mappers returning a wildcard-parameterized type**
+  ///
+  /// Mappers returning a type with wildcards, such as `Class<?>`, are subject to the same limitation described in
+  /// [#extracting(Function)], which can be worked around by specifying `V` explicitly, e.g.
+  /// `.<Class<?>> map(Object::getClass)`.
   ///
   /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
   /// @param <V> the type of elements extracted.

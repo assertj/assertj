@@ -2532,37 +2532,43 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     return newListAssertInstance(values).withAssertionState(myself).as(description);
   }
 
-  /**
-   * Extract the values from the array's elements by applying an extracting function on them, the resulting list becomes
-   * the new object under test.
-   * <p>
-   * This method is similar to {@link #extracting(String)} but more refactoring friendly as it does not use introspection.
-   * <p>
-   * Let's take a look an example:
-   * <pre><code class='java'> // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
-   * // they can be public field or properties, both can be extracted.
-   * TolkienCharacter[] fellowshipOfTheRing = new TolkienCharacter[] {
-   *   new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT),
-   *   new TolkienCharacter(&quot;Sam&quot;, 38, HOBBIT),
-   *   new TolkienCharacter(&quot;Gandalf&quot;, 2020, MAIA),
-   *   new TolkienCharacter(&quot;Legolas&quot;, 1000, ELF),
-   *   new TolkienCharacter(&quot;Pippin&quot;, 28, HOBBIT),
-   *   new TolkienCharacter(&quot;Gimli&quot;, 139, DWARF),
-   *   new TolkienCharacter(&quot;Aragorn&quot;, 87, MAN,
-   *   new TolkienCharacter(&quot;Boromir&quot;, 37, MAN)
-   * };
-   *
-   * // fellowship has hobbitses, right, my presioussss?
-   * assertThat(fellowshipOfTheRing).extracting(TolkienCharacter::getRace).contains(HOBBIT);</code></pre>
-   *
-   * Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
-   * test, for example if it's a {@link HashSet}, you won't be able to make any assumptions on the extracted values
-   * order.
-   *
-   * @param <U> the type of elements to extract.
-   * @param extractor the object transforming input object to desired one
-   * @return a new assertion object whose object under test is the list of extracted values.
-   */
+  /// Extract the values from the array's elements by applying an extracting function on them, the resulting list becomes
+  /// the new object under test.
+  ///
+  /// This method is similar to [#extracting(String)] but more refactoring friendly as it does not use introspection.
+  ///
+  /// Let's take a look an example:
+  /// ```java
+  /// // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
+  /// // they can be public field or properties, both can be extracted.
+  /// TolkienCharacter[] fellowshipOfTheRing = new TolkienCharacter[] {
+  ///   new TolkienCharacter("Frodo", 33, HOBBIT),
+  ///   new TolkienCharacter("Sam", 38, HOBBIT),
+  ///   new TolkienCharacter("Gandalf", 2020, MAIA),
+  ///   new TolkienCharacter("Legolas", 1000, ELF),
+  ///   new TolkienCharacter("Pippin", 28, HOBBIT),
+  ///   new TolkienCharacter("Gimli", 139, DWARF),
+  ///   new TolkienCharacter("Aragorn", 87, MAN,
+  ///   new TolkienCharacter("Boromir", 37, MAN)
+  /// };
+  ///
+  /// // fellowship has hobbitses, right, my presioussss?
+  /// assertThat(fellowshipOfTheRing).extracting(TolkienCharacter::getRace).contains(HOBBIT);
+  /// ```
+  ///
+  /// Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
+  /// test, for example if it's a [HashSet], you won't be able to make any assumptions on the extracted values
+  /// order.
+  ///
+  /// **Extractors returning a wildcard-parameterized type**
+  ///
+  /// Extractors returning a type with wildcards, such as `Class<?>`, are subject to the same limitation described in
+  /// [AbstractIterableAssert#extracting(Function)], which can be worked around by specifying `U` explicitly, e.g.
+  /// `.<Class<?>> extracting(Object::getClass)`.
+  ///
+  /// @param <U> the type of elements to extract.
+  /// @param extractor the object transforming input object to desired one
+  /// @return a new assertion object whose object under test is the list of extracted values.
   @CheckReturnValue
   public <U> AbstractListAssert<?, List<? extends U>, U, ObjectAssert<U>> extracting(Function<? super ELEMENT, U> extractor) {
     List<U> values = FieldsOrPropertiesExtractor.extract(Arrays.asList(actual), extractor);
@@ -2601,6 +2607,12 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
   /// ```
   ///
   /// Note that the order of extracted property/field values is consistent with the iteration order of the array under test.
+  ///
+  /// **Extractors returning a wildcard-parameterized type**
+  ///
+  /// Extractors returning a type with wildcards, such as `Class<?>`, are subject to the same limitation described in
+  /// [AbstractIterableAssert#extracting(Function)], which can be worked around by specifying `V` explicitly, e.g.
+  /// `.<Class<?>> extracting(Object::getClass)`.
   ///
   /// @param <V> the type of elements to extract.
   /// @param <EXCEPTION> the exception type of [ThrowingExtractor]
