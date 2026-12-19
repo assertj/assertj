@@ -19,7 +19,6 @@ import static java.lang.String.format;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeNormalized.shouldBeNormalized;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
-import static org.mockito.Mockito.mock;
 
 import java.nio.file.Path;
 
@@ -32,7 +31,7 @@ class ShouldBeNormalized_create_Test {
   @Test
   void should_create_error_message() {
     // GIVEN
-    final Path actual = mock(Path.class);
+    final Path actual = Path.of("actual");
     ErrorMessageFactory factory = shouldBeNormalized(actual);
     // WHEN
     String actualMessage = factory.create(new TextDescription("Test"), STANDARD_REPRESENTATION);

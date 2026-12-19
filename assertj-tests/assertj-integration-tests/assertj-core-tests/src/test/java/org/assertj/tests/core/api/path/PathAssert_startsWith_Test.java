@@ -19,17 +19,13 @@ import static java.nio.file.Files.createDirectory;
 import static java.nio.file.Files.createFile;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchNullPointerException;
-import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldStartWithPath.shouldStartWith;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.testkit.PathFactory.tryToCreateSymbolicLink;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.spy;
 
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.nio.file.Path;
 
 import org.junit.jupiter.api.Test;
@@ -60,34 +56,6 @@ class PathAssert_startsWith_Test {
     var npe = catchNullPointerException(() -> assertThat(actual).startsWith(other));
     // THEN
     then(npe).hasMessage("the expected start path should not be null");
-  }
-
-  @Test
-  void should_rethrow_IOException_as_UncheckedIOException_if_actual_cannot_be_resolved() throws IOException {
-    // GIVEN
-    Path actual = spy(createFile(tempDir.resolve("actual")));
-    Path other = createFile(tempDir.resolve("other"));
-    IOException exception = new IOException("boom!");
-    given(actual.toRealPath()).willThrow(exception);
-    // WHEN
-    Throwable thrown = catchThrowable(() -> assertThat(actual).startsWith(other));
-    // THEN
-    then(thrown).isInstanceOf(UncheckedIOException.class)
-                .hasCause(exception);
-  }
-
-  @Test
-  void should_rethrow_IOException_as_UncheckedIOException_if_other_cannot_be_resolved() throws IOException {
-    // GIVEN
-    Path actual = createFile(tempDir.resolve("actual"));
-    Path other = spy(createFile(tempDir.resolve("other")));
-    IOException exception = new IOException("boom!");
-    given(other.toRealPath()).willThrow(exception);
-    // WHEN
-    Throwable thrown = catchThrowable(() -> assertThat(actual).startsWith(other));
-    // THEN
-    then(thrown).isInstanceOf(UncheckedIOException.class)
-                .hasCause(exception);
   }
 
   @Test

@@ -20,7 +20,6 @@ import static org.assertj.core.api.Assertions.catchIllegalArgumentException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.testkit.ThrowingCallableFactory.codeThrowing;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.mock;
 
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
@@ -56,9 +55,14 @@ class Assertions_catchIllegalArgumentException_Test {
   }
 
   @Test
-  void catchIllegalArgumentException_should_catch_mocked_throwable() {
+  void catchIllegalArgumentException_should_catch_throwable_with_null_stack_trace() {
     // GIVEN
-    IllegalArgumentException exception = mock();
+    IllegalArgumentException exception = new IllegalArgumentException() {
+      @Override
+      public StackTraceElement[] getStackTrace() {
+        return null;
+      }
+    };
     // WHEN
     Throwable actual = catchIllegalArgumentException(codeThrowing(exception));
     // THEN

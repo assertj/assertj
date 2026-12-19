@@ -15,9 +15,6 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.mockito.Answers.CALLS_REAL_METHODS;
-import static org.mockito.Mockito.mock;
-
 import java.util.LinkedList;
 import java.util.List;
 
@@ -27,7 +24,7 @@ import org.junit.jupiter.api.Test;
 
 class WithAssertions_assertThatObject_Test {
 
-  static WithAssertions withAssertions = mock(CALLS_REAL_METHODS);
+  static WithAssertions withAssertions = new WithAssertions() {};
 
   @Test
   void should_preserve_actual_type_for_object_assertions() {

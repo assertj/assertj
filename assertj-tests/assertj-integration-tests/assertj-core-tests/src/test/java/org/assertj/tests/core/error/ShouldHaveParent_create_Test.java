@@ -18,7 +18,6 @@ package org.assertj.tests.core.error;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveParent.shouldHaveParent;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
-import static org.mockito.Mockito.mock;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -35,7 +34,7 @@ import org.junit.jupiter.api.io.TempDir;
  */
 class ShouldHaveParent_create_Test {
   private final File expectedFileParent = new FakeFile("expected.parent");
-  private final Path expectedPathParent = mock(Path.class);
+  private final Path expectedPathParent = Path.of("expected.parent");
   @TempDir
   File tempDir;
   private TestDescription description;
@@ -72,7 +71,7 @@ class ShouldHaveParent_create_Test {
   @Test
   void should_create_error_message_when_path_has_no_parent() {
     // GIVEN
-    final Path actual = mock(Path.class);
+    final Path actual = Path.of("actual");
     // WHEN
     String actualMessage = shouldHaveParent(actual, expectedPathParent).create(description, STANDARD_REPRESENTATION);
     // THEN
@@ -83,8 +82,8 @@ class ShouldHaveParent_create_Test {
   @Test
   void should_create_error_message_when_path_does_not_have_expected_parent() {
     // GIVEN
-    final Path actual = mock(Path.class);
-    final Path actualParent = mock(Path.class);
+    final Path actual = Path.of("actual.parent", "actual");
+    final Path actualParent = Path.of("actual.parent");
     // WHEN
     String actualMessage = shouldHaveParent(actual, actualParent, expectedPathParent).create(description,
                                                                                              STANDARD_REPRESENTATION);

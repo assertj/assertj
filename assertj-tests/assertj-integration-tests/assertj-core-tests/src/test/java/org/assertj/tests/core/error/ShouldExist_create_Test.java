@@ -19,7 +19,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldExist.shouldExist;
 import static org.assertj.core.error.ShouldExist.shouldExistNoFollowLinks;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
-import static org.mockito.Mockito.mock;
 
 import java.nio.file.Path;
 
@@ -50,7 +49,7 @@ class ShouldExist_create_Test {
   @Test
   void should_create_error_message_for_Path_following_symbolic_links() {
     // GIVEN
-    final Path actual = mock(Path.class);
+    final Path actual = Path.of("actual");
     // WHEN
     String actualMessage = shouldExist(actual).create(description, STANDARD_REPRESENTATION);
     // THEN
@@ -60,7 +59,7 @@ class ShouldExist_create_Test {
   @Test
   void should_create_error_message_for_Path_not_following_symbolic_links() {
     // GIVEN
-    final Path actual = mock(Path.class);
+    final Path actual = Path.of("actual");
     // WHEN
     String actualMessage = shouldExistNoFollowLinks(actual).create(description, STANDARD_REPRESENTATION);
     // THEN

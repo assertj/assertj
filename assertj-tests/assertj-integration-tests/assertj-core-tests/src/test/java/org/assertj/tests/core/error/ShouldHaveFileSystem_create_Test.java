@@ -18,11 +18,10 @@ package org.assertj.tests.core.error;
 import static java.lang.String.format;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveFileSystem.shouldHaveFileSystem;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
 
 import java.io.File;
 import java.nio.file.FileSystem;
+import java.nio.file.FileSystems;
 import java.nio.file.Path;
 
 import org.assertj.core.description.TextDescription;
@@ -40,24 +39,22 @@ class ShouldHaveFileSystem_create_Test {
   void should_create_error_message_for_expected_file_system() {
     // GIVEN
     Path actual = Path.of("/foo/bar");
-    FileSystem fileSystem = mock(FileSystem.class);
-    given(fileSystem.toString()).willReturn("MySpecialFileSystem");
+    FileSystem fileSystem = FileSystems.getDefault();
     // WHEN
     String message = shouldHaveFileSystem(actual, fileSystem).create();
     // THEN
     then(message).isEqualTo(format("%nExpecting path:%n" +
                                    "  %sfoo%sbar%n" +
                                    "to have file system:%n" +
-                                   "  MySpecialFileSystem",
-                                   File.separator, File.separator));
+                                   "  %s",
+                                   File.separator, File.separator, fileSystem));
   }
 
   @Test
   void should_create_error_message_for_expected_file_system_with_test_description() {
     // GIVEN
     Path actual = Path.of("/foo/bar");
-    FileSystem fileSystem = mock(FileSystem.class);
-    given(fileSystem.toString()).willReturn("MySpecialFileSystem");
+    FileSystem fileSystem = FileSystems.getDefault();
     // WHEN
     String message = shouldHaveFileSystem(actual, fileSystem).create(new TextDescription("Test"));
     // THEN
@@ -65,7 +62,7 @@ class ShouldHaveFileSystem_create_Test {
                                    "Expecting path:%n" +
                                    "  %sfoo%sbar%n" +
                                    "to have file system:%n" +
-                                   "  MySpecialFileSystem",
-                                   File.separator, File.separator));
+                                   "  %s",
+                                   File.separator, File.separator, fileSystem));
   }
 }

@@ -19,8 +19,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeEmptyDirectory.shouldBeEmptyDirectory;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
 import static org.assertj.core.util.Lists.list;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -36,17 +34,17 @@ class ShouldBeEmptyDirectory_create_Test {
   @Test
   void should_create_error_message_for_Path() {
     // GIVEN
-    final Path directory = mockPath("/root");
-    final Path file1 = mockPath("/bin/file1");
-    final Path file2 = mockPath("/bin/file2");
+    final Path directory = Path.of("root");
+    final Path file1 = Path.of("file1");
+    final Path file2 = Path.of("file2");
     List<Path> directoryContent = list(file1, file2);
     // WHEN
     String message = shouldBeEmptyDirectory(directory, directoryContent).create(DESCRIPTION, STANDARD_REPRESENTATION);
     // THEN
     then(message).isEqualTo("[Test] %nExpecting actual:%n" +
-                            "  /root%n" +
+                            "  root%n" +
                             "to be an empty directory but it contained:%n" +
-                            "  [/bin/file1, /bin/file2]",
+                            "  [file1, file2]",
                             directory, directoryContent);
   }
 
@@ -64,12 +62,6 @@ class ShouldBeEmptyDirectory_create_Test {
                             "to be an empty directory but it contained:%n" +
                             "  %s",
                             directory, directoryContent);
-  }
-
-  private static Path mockPath(String pathToString) {
-    final Path directory = mock(Path.class);
-    given(directory.toString()).willReturn(pathToString);
-    return directory;
   }
 
 }

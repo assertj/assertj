@@ -44,7 +44,7 @@ class RecursiveAssertionDriver_OptionalPolicy_Test extends AbstractRecursiveAsse
                                                                                    .build();
     RecursiveAssertionDriver driver = new RecursiveAssertionDriver(configuration);
     // WHEN
-    List<FieldLocation> failedFields = driver.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = driver.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(new FieldLocation("optional.value"));
   }
@@ -58,7 +58,7 @@ class RecursiveAssertionDriver_OptionalPolicy_Test extends AbstractRecursiveAsse
                                                                                    .build();
     RecursiveAssertionDriver driver = new RecursiveAssertionDriver(configuration);
     // WHEN
-    List<FieldLocation> failedFields = driver.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = driver.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(new FieldLocation("optional"));
   }
@@ -72,7 +72,7 @@ class RecursiveAssertionDriver_OptionalPolicy_Test extends AbstractRecursiveAsse
                                                                                    .build();
     RecursiveAssertionDriver driver = new RecursiveAssertionDriver(configuration);
     // WHEN
-    List<FieldLocation> failedFields = driver.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = driver.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(new FieldLocation("optional"), new FieldLocation("optional.value"));
   }

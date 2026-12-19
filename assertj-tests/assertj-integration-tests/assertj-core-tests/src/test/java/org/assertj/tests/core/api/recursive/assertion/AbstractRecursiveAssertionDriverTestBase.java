@@ -15,32 +15,18 @@
  */
 package org.assertj.tests.core.api.recursive.assertion;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
-
 import java.util.function.Predicate;
 
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionConfiguration;
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionDriver;
-import org.junit.jupiter.api.BeforeEach;
 
 abstract class AbstractRecursiveAssertionDriverTestBase {
 
-  protected Predicate<Object> succeedingMockPredicate;
-  protected Predicate<Object> failingMockPredicate;
+  protected final Predicate<Object> succeedingPredicate = value -> true;
+  protected final Predicate<Object> failingPredicate = value -> false;
 
   Object emptyTestObject() {
     return new Object();
-  }
-
-  @SuppressWarnings("unchecked")
-  @BeforeEach
-  public void prepareMockPredicates() {
-    succeedingMockPredicate = mock(Predicate.class, "call-verification-predicate-succeeding");
-    when(succeedingMockPredicate.test(any())).thenReturn(true);
-    failingMockPredicate = mock(Predicate.class, "call-verification-predicate-failing");
-    when(failingMockPredicate.test(any())).thenReturn(false);
   }
 
   protected RecursiveAssertionDriver testSubjectWithDefaultConfiguration() {

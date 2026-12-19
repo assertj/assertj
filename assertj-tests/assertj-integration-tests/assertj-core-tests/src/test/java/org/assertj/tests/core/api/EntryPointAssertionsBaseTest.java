@@ -15,9 +15,6 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.mockito.Answers.CALLS_REAL_METHODS;
-import static org.mockito.Mockito.mock;
-
 import org.assertj.core.api.WithAssertions;
 import org.assertj.core.configuration.Configuration;
 import org.assertj.core.configuration.ConfigurationProvider;
@@ -25,7 +22,7 @@ import org.junit.jupiter.api.AfterEach;
 
 public class EntryPointAssertionsBaseTest {
 
-  protected static final WithAssertions withAssertions = mock(WithAssertions.class, CALLS_REAL_METHODS);
+  protected static final WithAssertions withAssertions = new WithAssertions() {};
 
   // TODO delete once moved to `assertj-core-tests`
   @AfterEach

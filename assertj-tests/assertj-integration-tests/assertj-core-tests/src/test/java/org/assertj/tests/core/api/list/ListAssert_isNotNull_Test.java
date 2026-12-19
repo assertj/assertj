@@ -16,8 +16,7 @@
 package org.assertj.tests.core.api.list;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verifyNoInteractions;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.util.stream.Stream;
 
@@ -28,11 +27,12 @@ class ListAssert_isNotNull_Test {
   @Test
   void should_pass_with_stream_without_consuming_it() {
     // GIVEN
-    Stream<?> actual = mock();
+    Stream<String> actual = Stream.of("Luke", "Leia");
     // WHEN
     assertThat(actual).isNotNull();
     // THEN
-    verifyNoInteractions(actual);
+    // toList() would throw an IllegalStateException if the assertion had consumed the stream
+    then(actual.toList()).containsExactly("Luke", "Leia");
   }
 
 }

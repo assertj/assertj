@@ -24,11 +24,10 @@ import static org.assertj.core.error.ShouldHaveParent.shouldHaveParent;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.testkit.PathFactory.tryToCreateSymbolicLink;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 
 import org.junit.jupiter.api.Test;
@@ -75,29 +74,25 @@ class PathAssert_hasParent_Test {
   @Test
   void should_rethrow_IOException_as_UncheckedIOException_if_actual_cannot_be_resolved() throws IOException {
     // GIVEN
-    Path actual = mock(Path.class);
+    Path actual = tempDir.resolve("non-existent");
     Path expected = createFile(tempDir.resolve("expected"));
-    IOException exception = new IOException("boom!");
-    given(actual.toRealPath()).willThrow(exception);
     // WHEN
     Throwable thrown = catchThrowable(() -> assertThat(actual).hasParent(expected));
     // THEN
     then(thrown).isInstanceOf(UncheckedIOException.class)
-                .hasCause(exception);
+                .hasCauseInstanceOf(NoSuchFileException.class);
   }
 
   @Test
   void should_rethrow_IOException_as_UncheckedIOException_if_other_cannot_be_resolved() throws IOException {
     // GIVEN
     Path actual = createFile(tempDir.resolve("actual"));
-    Path expected = mock(Path.class);
-    IOException exception = new IOException("boom!");
-    given(expected.toRealPath()).willThrow(exception);
+    Path expected = tempDir.resolve("non-existent");
     // WHEN
     Throwable thrown = catchThrowable(() -> assertThat(actual).hasParent(expected));
     // THEN
     then(thrown).isInstanceOf(UncheckedIOException.class)
-                .hasCause(exception);
+                .hasCauseInstanceOf(NoSuchFileException.class);
   }
 
   @Test

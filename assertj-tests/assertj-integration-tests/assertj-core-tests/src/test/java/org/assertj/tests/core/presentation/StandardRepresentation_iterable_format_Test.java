@@ -22,16 +22,13 @@ import static org.apache.commons.lang3.StringUtils.countMatches;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
 import static org.assertj.core.util.Lists.list;
-import static org.mockito.Mockito.RETURNS_SMART_NULLS;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verifyNoMoreInteractions;
-import static org.mockito.Mockito.withSettings;
 
+import java.io.IOException;
 import java.nio.file.DirectoryStream;
-import java.nio.file.SecureDirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
@@ -40,10 +37,10 @@ import org.assertj.core.presentation.HexadecimalRepresentation;
 import org.assertj.core.presentation.StandardRepresentation;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.junit.jupiter.params.provider.ValueSource;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
@@ -107,21 +104,17 @@ class StandardRepresentation_iterable_format_Test extends AbstractBaseRepresenta
     then(formattedAfterNewLine).isEqualTo(expectedDescription.formatted());
   }
 
-  @ParameterizedTest(name = "Iterables derived from {0} should not be iterated across")
-  @ValueSource(classes = { DirectoryStream.class, SecureDirectoryStream.class })
-  <T extends Iterable<?>> void should_use_fallback_toString_if_iterable_is_blacklisted(Class<T> type) {
+  @Test
+  void should_use_fallback_toString_for_directory_stream_without_iterating_over_it(@TempDir Path tempDir) throws IOException {
     // GIVEN
-    String expectedToString = "defaultToString-" + UUID.randomUUID();
-    T iterable = mock(type, withSettings().name(expectedToString).defaultAnswer(RETURNS_SMART_NULLS));
-
-    // WHEN
-    String formatted = STANDARD_REPRESENTATION.toStringOf(iterable);
-
-    // THEN
-    then(formatted).isEqualTo(expectedToString);
-    // Mockito will not verify the toString call due to internal implementation details, but just
-    // pretend we are verifying that here. The test logic verifies this implicitly anyway.
-    verifyNoMoreInteractions(iterable);
+    try (DirectoryStream<Path> directoryStream = Files.newDirectoryStream(tempDir)) {
+      // WHEN
+      String formatted = STANDARD_REPRESENTATION.toStringOf(directoryStream);
+      // THEN
+      then(formatted).isEqualTo(directoryStream.toString());
+      // iterator() would throw an IllegalStateException if the representation had already iterated over the stream
+      then(directoryStream.iterator()).isExhausted();
+    }
   }
 
   private static Stream<Arguments> should_format_iterable_source() {

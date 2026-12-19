@@ -21,8 +21,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveBinaryContent.shouldHaveBinaryContent;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -59,13 +57,11 @@ class InputStreamAssert_hasBinaryContent_Test {
   }
 
   @Test
-  void should_rethrow_IOException() throws Exception {
+  void should_rethrow_IOException() {
     // GIVEN
-    @SuppressWarnings("resource")
-    InputStream actual = mock();
     byte[] expected = new byte[0];
     IOException cause = new IOException();
-    given(actual.read()).willThrow(cause);
+    InputStream actual = new ThrowingInputStream(cause);
     // WHEN
     Exception exception = catchException(() -> assertThat(actual).hasBinaryContent(expected));
     // THEN

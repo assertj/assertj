@@ -40,7 +40,7 @@ class RecursiveAssertionDriver_MapPolicyTest extends AbstractRecursiveAssertionD
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = classWithMap();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("map"));
   }
@@ -54,7 +54,7 @@ class RecursiveAssertionDriver_MapPolicyTest extends AbstractRecursiveAssertionD
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = classWithMap();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("map").field("VAL[value0]"),
                                     rootFieldLocation().field("map").field("VAL[value1]"));
@@ -69,7 +69,7 @@ class RecursiveAssertionDriver_MapPolicyTest extends AbstractRecursiveAssertionD
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = classWithMap();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("map"),
                                     rootFieldLocation().field("map").field("KEY[key0]"),

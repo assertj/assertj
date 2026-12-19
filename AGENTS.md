@@ -9,7 +9,7 @@ Follow the [project's contribution guidelines](CONTRIBUTING.md).
 * **Production Code Compatibility**: Target the language version declared in the `java.version` property of the root POM.
   * Do *not* use preview features or APIs introduced in later Java versions.
 * **Dependency Management**: Maven (always use the wrapper via `./mvnw`).
-* **Testing Ecosystem**: JUnit, Mockito, and AssertJ.
+* **Testing Ecosystem**: JUnit and AssertJ.
 
 ## Code and Testing Conventions
 

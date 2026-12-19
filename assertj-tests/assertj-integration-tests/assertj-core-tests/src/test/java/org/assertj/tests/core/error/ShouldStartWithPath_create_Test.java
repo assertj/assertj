@@ -18,7 +18,6 @@ package org.assertj.tests.core.error;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldStartWithPath.shouldStartWith;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
-import static org.mockito.Mockito.mock;
 
 import java.nio.file.Path;
 
@@ -30,8 +29,8 @@ final class ShouldStartWithPath_create_Test {
   @Test
   void should_create_error_message() {
     // GIVEN
-    final Path actual = mock(Path.class);
-    final Path other = mock(Path.class);
+    final Path actual = Path.of("actual");
+    final Path other = Path.of("other");
     // WHEN
     String actualMessage = shouldStartWith(actual, other).create(new TestDescription("Test"), STANDARD_REPRESENTATION);
     // THEN

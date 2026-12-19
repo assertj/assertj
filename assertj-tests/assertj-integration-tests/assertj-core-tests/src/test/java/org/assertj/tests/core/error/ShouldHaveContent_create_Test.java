@@ -20,27 +20,24 @@ import static java.nio.charset.Charset.defaultCharset;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION_PROVIDER;
 import static org.assertj.core.error.ShouldHaveContent.shouldHaveContent;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import java.util.List;
 
 import org.assertj.core.description.TextDescription;
 import org.assertj.core.error.ErrorMessageFactory;
 import org.assertj.core.util.Lists;
+import org.assertj.core.util.diff.Chunk;
 import org.assertj.core.util.diff.Delta;
+import org.assertj.core.util.diff.InsertDelta;
 import org.junit.jupiter.api.Test;
 
 class ShouldHaveContent_create_Test {
-
-  private static final String DIFF = "diff !";
 
   @Test
   void should_create_error_message() {
     // GIVEN
     final FakeFile file = new FakeFile("xyz");
-    Delta<String> delta = mock(Delta.class);
-    when(delta.toString()).thenReturn(DIFF);
+    Delta<String> delta = new InsertDelta<>(new Chunk<>(0, List.of()), new Chunk<>(0, List.of("extra line")));
     List<Delta<String>> diffs = Lists.list(delta);
     ErrorMessageFactory factory = shouldHaveContent(file, defaultCharset(), diffs);
     // WHEN
@@ -50,7 +47,7 @@ class ShouldHaveContent_create_Test {
                                    + "File:%n"
                                    + "  xyz%n"
                                    + "read with charset %s does not have the expected content:%n%n"
-                                   + DIFF,
-                                   defaultCharset().name()));
+                                   + "%s",
+                                   defaultCharset().name(), delta));
   }
 }

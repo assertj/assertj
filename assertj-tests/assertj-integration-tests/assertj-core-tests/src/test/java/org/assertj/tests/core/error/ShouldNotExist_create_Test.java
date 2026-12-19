@@ -19,7 +19,6 @@ import static java.lang.String.format;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotExist.shouldNotExist;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
-import static org.mockito.Mockito.mock;
 
 import java.nio.file.Path;
 
@@ -51,7 +50,7 @@ class ShouldNotExist_create_Test {
   @Test
   void should_create_error_message_for_Path_object() {
     // GIVEN
-    final Path path = mock(Path.class);
+    final Path path = Path.of("xyz");
     // WHEN
     String actualMessage = shouldNotExist(path).create(TEST_DESCRIPTION, STANDARD_REPRESENTATION);
     // THEN

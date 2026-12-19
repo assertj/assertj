@@ -14,8 +14,6 @@
 
   <properties>
     <argLine>
-      <!-- https://github.com/mockito/mockito/issues/3037 -->
-      -javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar
       <!-- java.base -->
       --add-opens java.base/java.lang=org.assertj.core
       --add-opens java.base/java.math=ALL-UNNAMED
@@ -137,11 +135,6 @@
           <artifactId>assertj-core</artifactId>
         </exclusion>
       </exclusions>
-    </dependency>
-    <dependency>
-      <groupId>org.mockito</groupId>
-      <artifactId>mockito-junit-jupiter</artifactId>
-      <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.springframework</groupId>

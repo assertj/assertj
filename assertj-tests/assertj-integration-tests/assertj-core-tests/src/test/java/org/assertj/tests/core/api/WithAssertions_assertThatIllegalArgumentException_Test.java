@@ -19,8 +19,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
 import static org.assertj.tests.core.testkit.ThrowingCallableFactory.codeThrowing;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Answers.CALLS_REAL_METHODS;
-import static org.mockito.Mockito.mock;
 
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.assertj.core.api.WithAssertions;
@@ -28,7 +26,7 @@ import org.junit.jupiter.api.Test;
 
 class WithAssertions_assertThatIllegalArgumentException_Test {
 
-  static WithAssertions withAssertions = mock(CALLS_REAL_METHODS);
+  static WithAssertions withAssertions = new WithAssertions() {};
 
   @Test
   void should_pass_if_IllegalArgumentException_is_thrown() {

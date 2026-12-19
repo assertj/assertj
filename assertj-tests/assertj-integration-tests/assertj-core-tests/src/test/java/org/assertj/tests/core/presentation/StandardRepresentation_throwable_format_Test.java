@@ -18,8 +18,6 @@ package org.assertj.tests.core.presentation;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import org.assertj.core.configuration.Configuration;
 import org.assertj.core.presentation.Representation;
@@ -89,8 +87,17 @@ class StandardRepresentation_throwable_format_Test {
   @Test
   void should_display_toString_when_null_stack() {
     // GIVEN
-    Throwable throwable = mock();
-    when(throwable.toString()).thenReturn("throwable string");
+    Throwable throwable = new Throwable() {
+      @Override
+      public StackTraceElement[] getStackTrace() {
+        return null;
+      }
+
+      @Override
+      public String toString() {
+        return "throwable string";
+      }
+    };
     // WHEN
     String actual = REPRESENTATION.toStringOf(throwable);
     // THEN

@@ -19,15 +19,13 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveMessage.shouldHaveMessage;
 import static org.assertj.tests.core.testkit.ThrowingCallableFactory.codeThrowing;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Answers.CALLS_REAL_METHODS;
-import static org.mockito.Mockito.mock;
 
 import org.assertj.core.api.WithAssertions;
 import org.junit.jupiter.api.Test;
 
 class WithAssertions_assertThatThrownBy_Test {
 
-  static WithAssertions withAssertions = mock(CALLS_REAL_METHODS);
+  static WithAssertions withAssertions = new WithAssertions() {};
 
   @Test
   void should_work_with_runtime_exception_thrown() {

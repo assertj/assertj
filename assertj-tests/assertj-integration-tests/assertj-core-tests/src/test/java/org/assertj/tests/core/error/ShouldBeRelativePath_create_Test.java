@@ -17,7 +17,6 @@ package org.assertj.tests.core.error;
 
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeRelativePath.shouldBeRelativePath;
-import static org.mockito.Mockito.mock;
 
 import java.nio.file.Path;
 
@@ -51,7 +50,7 @@ class ShouldBeRelativePath_create_Test {
   @Test
   void should_create_error_message_for_Path() {
     // GIVEN
-    final Path path = mock(Path.class);
+    final Path path = Path.of("xyz");
     ErrorMessageFactory factory = shouldBeRelativePath(path);
     // WHEN
     String message = factory.create(TEST_DESCRIPTION, STANDARD_REPRESENTATION);

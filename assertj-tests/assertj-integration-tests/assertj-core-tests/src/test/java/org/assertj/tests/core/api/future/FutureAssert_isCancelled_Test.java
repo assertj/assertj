@@ -18,9 +18,8 @@ package org.assertj.tests.core.api.future;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Future;
 
 import org.junit.jupiter.api.Test;
@@ -30,18 +29,16 @@ class FutureAssert_isCancelled_Test {
   @Test
   void should_pass_if_actual_is_cancelled() {
     // GIVEN
-    Future<?> actual = mock(Future.class);
-    // WHEN
-    when(actual.isCancelled()).thenReturn(true);
-    // THEN
+    Future<?> actual = new CompletableFuture<>();
+    actual.cancel(true);
+    // WHEN/THEN
     then(actual).isCancelled();
   }
 
   @Test
   void should_fail_if_actual_is_not_cancelled() {
     // GIVEN
-    Future<?> actual = mock(Future.class);
-    when(actual.isCancelled()).thenReturn(false);
+    Future<?> actual = new CompletableFuture<>();
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(actual).isCancelled());
     // THEN

@@ -20,8 +20,6 @@ import static org.assertj.core.api.BDDAssumptions.given;
 import static org.assertj.core.api.BDDAssumptions.givenCode;
 import static org.assertj.core.api.BDDAssumptions.givenObject;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssumptionNotMetException;
-import static org.mockito.BDDMockito.willReturn;
-import static org.mockito.Mockito.mock;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -552,7 +550,7 @@ class BDDAssumptionsTest {
 
   @Nested
   class BDDAssumptions_given_ClassLoader_Test {
-    private final ClassLoader actual = mock(ClassLoader.class);
+    private final ClassLoader actual = getClass().getClassLoader();
 
     @Test
     void should_run_test_when_assumption_passes() {
@@ -966,11 +964,11 @@ class BDDAssumptionsTest {
 
   @Nested
   class BDDAssumptions_given_Future_Test {
-    private final Future<Integer> actual = mock(Future.class);
+    private final Future<Integer> actual = new CompletableFuture<>();
 
     @BeforeEach
     void beforeEach() {
-      willReturn(true).given(actual).isCancelled();
+      actual.cancel(true);
     }
 
     @Test

@@ -15,9 +15,6 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.mockito.Answers.CALLS_REAL_METHODS;
-import static org.mockito.Mockito.mock;
-
 import java.math.BigInteger;
 
 import org.assertj.core.api.AbstractBigIntegerAssert;
@@ -26,7 +23,7 @@ import org.junit.jupiter.api.Test;
 
 class WithAssertions_assertThatBigInteger_Test {
 
-  static WithAssertions withAssertions = mock(CALLS_REAL_METHODS);
+  static WithAssertions withAssertions = new WithAssertions() {};
 
   @Test
   void should_accept_BigInteger() {

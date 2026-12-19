@@ -17,9 +17,10 @@ package org.assertj.tests.core.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.BDDAssertions.then;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 import org.assertj.tests.core.util.Employee;
@@ -32,10 +33,20 @@ class StandardComparisonStrategy_isGreaterThan_Test extends AbstractTest_Standar
 
   @Test
   void verify_that_isGreaterThan_delegates_to_compare_method() {
-    Employee boss = mock(Employee.class);
+    // GIVEN
+    List<Employee> comparedEmployees = new ArrayList<>();
+    Employee boss = new Employee(10000, 35) {
+      @Override
+      public int compareTo(Employee other) {
+        comparedEmployees.add(other);
+        return super.compareTo(other);
+      }
+    };
     Employee young = new Employee(10000, 25);
+    // WHEN
     standardComparisonStrategy.isGreaterThan(boss, young);
-    verify(boss).compareTo(young);
+    // THEN
+    then(comparedEmployees).containsExactly(young);
   }
 
   @Test

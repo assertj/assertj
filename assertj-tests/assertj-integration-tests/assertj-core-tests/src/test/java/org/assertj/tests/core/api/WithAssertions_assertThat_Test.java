@@ -15,9 +15,6 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.mockito.Answers.CALLS_REAL_METHODS;
-import static org.mockito.Mockito.mock;
-
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.InputStream;
@@ -165,7 +162,7 @@ import org.junit.jupiter.api.Test;
 
 class WithAssertions_assertThat_Test {
 
-  private final WithAssertions underTest = mock(CALLS_REAL_METHODS);
+  private final WithAssertions underTest = new WithAssertions() {};
 
   @Test
   void should_accept_AssertDelegateTarget() {

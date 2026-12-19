@@ -16,7 +16,6 @@
 package org.assertj.tests.core.api;
 
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.mockito.Mockito.mock;
 
 import java.util.function.Function;
 
@@ -33,7 +32,7 @@ class Assertions_from_with_Function_Test {
   @Test
   void should_return_the_given_extractor() {
     // GIVEN
-    Function<?, ?> extractor = mock();
+    Function<?, ?> extractor = Function.identity();
     // WHEN
     Function<?, ?> result = Assertions.from(extractor);
     // THEN

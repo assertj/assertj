@@ -17,8 +17,6 @@ package org.assertj.tests.core.error;
 
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveNoParent.shouldHaveNoParent;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -50,24 +48,20 @@ class ShouldHaveNoParent_create_Test {
   @Test
   void should_create_error_message_when_file_has_a_parent() {
     // GIVEN
-    final File file = mock(File.class);
-    final FakeFile parent = new FakeFile("unexpected.parent");
-    when(file.getParentFile()).thenReturn(parent);
-    String fileAbsolutePath = "/path/to/file";
-    when(file.getAbsolutePath()).thenReturn(fileAbsolutePath);
+    final File parent = new File("unexpected.parent");
+    final File file = new File(parent, "file");
     // WHEN
     String actualMessage = shouldHaveNoParent(file).create(description, representation);
     // THEN
-    then(actualMessage).isEqualTo("[Test] %nExpecting file (or directory):%n  %s%nnot to have a parent, but parent was:%n  %s".formatted(fileAbsolutePath,
-                                                                                                                                         parent));
+    then(actualMessage).isEqualTo("[Test] %nExpecting file (or directory):%n  %s%nnot to have a parent, but parent was:%n  %s".formatted(file.getAbsolutePath(),
+                                                                                                                                         parent.getAbsolutePath()));
   }
 
   @Test
   void should_create_error_message_when_path_has_a_parent() {
     // GIVEN
-    final Path path = mock(Path.class);
-    final Path parent = mock(Path.class);
-    when(path.getParent()).thenReturn(parent);
+    final Path parent = Path.of("unexpected.parent");
+    final Path path = parent.resolve("file");
     // WHEN
     String actualMessage = shouldHaveNoParent(path).create(description, representation);
     // THEN

@@ -18,33 +18,24 @@ package org.assertj.tests.core.internal;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
-import static org.mockito.BDDMockito.given;
 
 import org.assertj.core.internal.UnambiguousRepresentation;
 import org.assertj.core.presentation.Representation;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 /**
  * Tests for {@link UnambiguousRepresentation}.
  */
-@ExtendWith(MockitoExtension.class)
 @DisplayName("UnambiguousRepresentation")
 class UnambiguousRepresentation_Test {
-
-  @Mock
-  private Representation representation;
 
   @Test
   void should_use_toStringOf_given_they_are_different() {
     // GIVEN
     Object actual = new Object();
     Object expected = new Object();
-    given(representation.toStringOf(actual)).willReturn("actual");
-    given(representation.toStringOf(expected)).willReturn("expected");
+    Representation representation = object -> object == actual ? "actual" : "expected";
     // WHEN
     UnambiguousRepresentation actualRepresentation = new UnambiguousRepresentation(representation, actual, expected);
     // THEN
@@ -57,10 +48,18 @@ class UnambiguousRepresentation_Test {
     // GIVEN
     Object actual = new Object();
     Object expected = new Object();
-    given(representation.toStringOf(actual)).willReturn("representation");
-    given(representation.toStringOf(expected)).willReturn("representation");
-    given(representation.unambiguousToStringOf(actual, false)).willReturn("actual");
-    given(representation.unambiguousToStringOf(expected, false)).willReturn("expected");
+    Representation representation = new Representation() {
+      @Override
+      public String toStringOf(Object object) {
+        return "representation";
+      }
+
+      @Override
+      public String unambiguousToStringOf(Object object, boolean withPackageName) {
+        String name = object == actual ? "actual" : "expected";
+        return withPackageName ? name + " with package name" : name;
+      }
+    };
     // WHEN
     UnambiguousRepresentation actualRepresentation = new UnambiguousRepresentation(representation, actual, expected);
     // THEN

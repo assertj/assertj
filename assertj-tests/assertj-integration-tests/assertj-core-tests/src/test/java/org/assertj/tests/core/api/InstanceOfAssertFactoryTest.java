@@ -18,17 +18,10 @@ package org.assertj.tests.core.api;
 import static java.lang.Class.forName;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
-import static org.assertj.core.api.BDDAssertions.from;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.mockito.AdditionalAnswers.delegatesTo;
-import static org.mockito.ArgumentMatchers.assertArg;
-import static org.mockito.BDDMockito.willReturn;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
 
 import java.lang.reflect.Constructor;
-import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.Collections;
 import java.util.List;
@@ -36,8 +29,8 @@ import java.util.List;
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.Assert;
 import org.assertj.core.api.AssertFactory;
-import org.assertj.core.api.AssertFactory.ValueProvider;
 import org.assertj.core.api.InstanceOfAssertFactory;
+import org.assertj.tests.core.testkit.RecordingValueProvider;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -49,12 +42,12 @@ import nl.jqno.equalsverifier.InstanceFactory;
  */
 class InstanceOfAssertFactoryTest {
 
-  private final AbstractAssert<?, ?> abstractAssert = mock();
+  private final AbstractAssert<?, ?> abstractAssert = assertThat("assert returned by the delegate");
 
   @Nested
   class With_Class {
 
-    private final AssertFactory<Integer, AbstractAssert<?, ?>> delegate = mock();
+    private final AssertFactory<Integer, AbstractAssert<?, ?>> delegate = value -> value == 0 ? abstractAssert : null;
     private final InstanceOfAssertFactory<Integer, AbstractAssert<?, ?>> underTest = new InstanceOfAssertFactory<>(Integer.class,
                                                                                                                    delegate);
 
@@ -80,7 +73,6 @@ class InstanceOfAssertFactoryTest {
     void createAssert_should_return_assert_factory_result_if_actual_is_an_instance_of_given_type() {
       // GIVEN
       int actual = 0;
-      willReturn(abstractAssert).given(delegate).createAssert(actual);
       // WHEN
       Assert<? extends Assert<?, ?>, ?> result = underTest.createAssert(actual);
       // THEN
@@ -102,20 +94,19 @@ class InstanceOfAssertFactoryTest {
     void createAssert_with_ValueProvider_should_return_assert_factory_result_if_provided_value_is_an_instance_of_given_type() {
       // GIVEN
       int actual = 0;
-      ValueProvider<Integer> valueProvider = mockThatDelegatesTo(type -> actual);
-      willReturn(abstractAssert).given(delegate).createAssert(actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Assert<? extends Assert<?, ?>, ?> result = underTest.createAssert(valueProvider);
       // THEN
       then(result).isSameAs(abstractAssert);
-      verify(valueProvider).apply(Integer.class);
+      valueProvider.verifyRequestedType(Integer.class);
     }
 
     @Test
     void createAssert_with_ValueProvider_should_throw_assertion_error_if_provided_value_is_not_an_instance_of_given_type() {
       // GIVEN
       String actual = "string";
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Throwable throwable = catchThrowable(() -> underTest.createAssert(valueProvider));
       // THEN
@@ -137,7 +128,7 @@ class InstanceOfAssertFactoryTest {
   class With_Class_and_Type_array {
 
     @SuppressWarnings("rawtypes")
-    private final AssertFactory<List, AbstractAssert<?, ?>> delegate = mock();
+    private final AssertFactory<List, AbstractAssert<?, ?>> delegate = value -> value.isEmpty() ? abstractAssert : null;
 
     @SuppressWarnings("rawtypes")
     private final InstanceOfAssertFactory<List, AbstractAssert<?, ?>> underTest = new InstanceOfAssertFactory<>(List.class,
@@ -176,7 +167,6 @@ class InstanceOfAssertFactoryTest {
     void createAssert_should_return_assert_factory_result_if_actual_is_an_instance_of_given_type() {
       // GIVEN
       List<Integer> actual = Collections.emptyList();
-      willReturn(abstractAssert).given(delegate).createAssert(actual);
       // WHEN
       Assert<? extends Assert<?, ?>, ?> result = underTest.createAssert(actual);
       // THEN
@@ -198,20 +188,19 @@ class InstanceOfAssertFactoryTest {
     void createAssert_with_ValueProvider_should_return_assert_factory_result_if_provided_value_is_an_instance_of_given_type() {
       // GIVEN
       List<Integer> actual = Collections.emptyList();
-      ValueProvider<List<Integer>> valueProvider = mockThatDelegatesTo(type -> actual);
-      willReturn(abstractAssert).given(delegate).createAssert(actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Assert<? extends Assert<?, ?>, ?> result = underTest.createAssert(valueProvider);
       // THEN
       then(result).isSameAs(abstractAssert);
-      verify(valueProvider).apply(parameterizedType(List.class, Integer.class));
+      valueProvider.verifyRequestedParameterizedType(List.class, Integer.class);
     }
 
     @Test
     void createAssert_with_ValueProvider_should_throw_assertion_error_if_provided_value_is_not_an_instance_of_given_type() {
       // GIVEN
       String actual = "string";
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Throwable throwable = catchThrowable(() -> underTest.createAssert(valueProvider));
       // THEN
@@ -267,18 +256,4 @@ class InstanceOfAssertFactoryTest {
 
   }
 
-  @SuppressWarnings("unchecked")
-  @SafeVarargs
-  private static <T> T mockThatDelegatesTo(T delegate, T... reified) {
-    if (reified.length > 0) {
-      throw new IllegalArgumentException("Java will detect class automagically.");
-    }
-    return mock((Class<T>) reified.getClass().getComponentType(), delegatesTo(delegate));
-  }
-
-  private static ParameterizedType parameterizedType(Class<?> rawClass, Class<?>... typeArguments) {
-    return assertArg(argument -> assertThat(argument).returns(typeArguments, from(ParameterizedType::getActualTypeArguments))
-                                                     .returns(rawClass, from(ParameterizedType::getRawType))
-                                                     .returns(null, from(ParameterizedType::getOwnerType)));
-  }
 }

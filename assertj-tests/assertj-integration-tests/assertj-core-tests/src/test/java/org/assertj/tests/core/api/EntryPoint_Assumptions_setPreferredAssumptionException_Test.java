@@ -24,8 +24,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION_PROVIDER;
 import static org.assertj.core.configuration.PreferredAssumptionException.JUNIT5;
 import static org.assertj.core.configuration.PreferredAssumptionException.TEST_NG;
-import static org.mockito.Answers.CALLS_REAL_METHODS;
-import static org.mockito.Mockito.mock;
 
 import java.util.function.Consumer;
 import java.util.stream.Stream;
@@ -41,7 +39,7 @@ import org.opentest4j.TestAbortedException;
 
 class EntryPoint_Assumptions_setPreferredAssumptionException_Test {
 
-  private static final WithAssumptions withAssumptions = mock(WithAssumptions.class, CALLS_REAL_METHODS);
+  private static final WithAssumptions withAssumptions = new WithAssumptions() {};
 
   // TODO delete once moved to `assertj-core-tests`
   @AfterEach

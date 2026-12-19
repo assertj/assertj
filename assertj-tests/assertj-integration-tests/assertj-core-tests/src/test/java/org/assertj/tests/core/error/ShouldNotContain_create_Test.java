@@ -21,8 +21,6 @@ import static org.assertj.core.error.ShouldNotContain.directoryShouldNotContain;
 import static org.assertj.core.error.ShouldNotContain.shouldNotContain;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -86,8 +84,7 @@ class ShouldNotContain_create_Test {
   @Test
   void should_create_error_message_for_file_directory() {
     // GIVEN
-    File directory = mock(File.class);
-    given(directory.getAbsolutePath()).willReturn("root");
+    File directory = new FakeFile("root");
     List<File> matchingContent = list(new File("root", "foo.txt"), new File("root", "bar.txt"));
     ErrorMessageFactory factory = directoryShouldNotContain(directory, matchingContent, "glob:**.java");
     // WHEN

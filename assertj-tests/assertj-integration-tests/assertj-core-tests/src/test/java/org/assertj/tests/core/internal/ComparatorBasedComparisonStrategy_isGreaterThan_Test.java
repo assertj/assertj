@@ -17,13 +17,14 @@ package org.assertj.tests.core.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.BDDAssertions.then;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Locale;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
-import org.assertj.tests.core.testkit.CaseInsensitiveStringComparator;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -33,12 +34,17 @@ class ComparatorBasedComparisonStrategy_isGreaterThan_Test extends AbstractTest_
 
   @Test
   void verify_that_isGreaterThan_delegates_to_compare_method() {
-    caseInsensitiveStringComparator = mock(CaseInsensitiveStringComparator.class);
-    caseInsensitiveComparisonStrategy = new ComparatorBasedComparisonStrategy(caseInsensitiveStringComparator);
-    String s1 = "string1";
-    String s2 = "string2";
-    caseInsensitiveComparisonStrategy.isGreaterThan(s1, s2);
-    verify(caseInsensitiveStringComparator).compare(s1, s2);
+    // GIVEN
+    List<List<String>> comparedStrings = new ArrayList<>();
+    Comparator<String> recordingComparator = (s1, s2) -> {
+      comparedStrings.add(List.of(s1, s2));
+      return 0;
+    };
+    var comparisonStrategy = new ComparatorBasedComparisonStrategy(recordingComparator);
+    // WHEN
+    comparisonStrategy.isGreaterThan("string1", "string2");
+    // THEN
+    then(comparedStrings).containsExactly(List.of("string1", "string2"));
   }
 
   @Test

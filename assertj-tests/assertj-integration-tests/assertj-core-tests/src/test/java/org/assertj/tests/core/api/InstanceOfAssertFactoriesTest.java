@@ -17,9 +17,7 @@ package org.assertj.tests.core.api;
 
 import static java.time.temporal.ChronoUnit.SECONDS;
 import static java.util.concurrent.CompletableFuture.completedFuture;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.entry;
-import static org.assertj.core.api.Assertions.from;
 import static org.assertj.core.api.Assertions.within;
 import static org.assertj.core.api.InstanceOfAssertFactories.ARRAY;
 import static org.assertj.core.api.InstanceOfAssertFactories.ARRAY_2D;
@@ -139,15 +137,10 @@ import static org.assertj.core.api.InstanceOfAssertFactories.throwable;
 import static org.assertj.core.api.InstanceOfAssertFactories.type;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
-import static org.mockito.AdditionalAnswers.delegatesTo;
-import static org.mockito.ArgumentMatchers.assertArg;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.InputStream;
-import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -294,6 +287,7 @@ import org.assertj.core.api.TemporalAssert;
 import org.assertj.core.util.Lists;
 import org.assertj.core.util.Sets;
 import org.assertj.core.util.Strings;
+import org.assertj.tests.core.testkit.RecordingValueProvider;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -326,12 +320,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       PredicateAssert<Object> result = PREDICATE.createAssert(valueProvider);
       // THEN
       result.accepts((Object) null);
-      verify(valueProvider).apply(parameterizedType(Predicate.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(Predicate.class, Object.class);
     }
 
   }
@@ -352,12 +346,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       PredicateAssert<String> result = predicate(String.class).createAssert(valueProvider);
       // THEN
       result.accepts("");
-      verify(valueProvider).apply(parameterizedType(Predicate.class, String.class));
+      valueProvider.verifyRequestedParameterizedType(Predicate.class, String.class);
     }
 
   }
@@ -378,12 +372,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       IntPredicateAssert result = INT_PREDICATE.createAssert(valueProvider);
       // THEN
       result.accepts(0);
-      verify(valueProvider).apply(IntPredicate.class);
+      valueProvider.verifyRequestedType(IntPredicate.class);
     }
 
   }
@@ -404,12 +398,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       LongPredicateAssert result = LONG_PREDICATE.createAssert(valueProvider);
       // THEN
       result.accepts(0L);
-      verify(valueProvider).apply(LongPredicate.class);
+      valueProvider.verifyRequestedType(LongPredicate.class);
     }
 
   }
@@ -430,12 +424,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       DoublePredicateAssert result = DOUBLE_PREDICATE.createAssert(valueProvider);
       // THEN
       result.accepts(0.0);
-      verify(valueProvider).apply(DoublePredicate.class);
+      valueProvider.verifyRequestedType(DoublePredicate.class);
     }
 
   }
@@ -456,12 +450,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       CompletableFutureAssert<Object> result = COMPLETABLE_FUTURE.createAssert(valueProvider);
       // THEN
       result.isDone();
-      verify(valueProvider).apply(parameterizedType(CompletableFuture.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(CompletableFuture.class, Object.class);
     }
 
   }
@@ -482,12 +476,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       CompletableFutureAssert<String> result = completableFuture(String.class).createAssert(valueProvider);
       // THEN
       result.isDone();
-      verify(valueProvider).apply(parameterizedType(CompletableFuture.class, String.class));
+      valueProvider.verifyRequestedParameterizedType(CompletableFuture.class, String.class);
     }
 
   }
@@ -508,12 +502,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       CompletableFutureAssert<Object> result = COMPLETION_STAGE.createAssert(valueProvider);
       // THEN
       result.isDone();
-      verify(valueProvider).apply(parameterizedType(CompletionStage.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(CompletionStage.class, Object.class);
     }
 
   }
@@ -534,12 +528,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       CompletableFutureAssert<String> result = completionStage(String.class).createAssert(valueProvider);
       // THEN
       result.isDone();
-      verify(valueProvider).apply(parameterizedType(CompletionStage.class, String.class));
+      valueProvider.verifyRequestedParameterizedType(CompletionStage.class, String.class);
     }
 
   }
@@ -560,12 +554,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       OptionalAssert<Object> result = OPTIONAL.createAssert(valueProvider);
       // THEN
       result.isPresent();
-      verify(valueProvider).apply(parameterizedType(Optional.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(Optional.class, Object.class);
     }
 
   }
@@ -586,12 +580,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       OptionalAssert<String> result = optional(String.class).createAssert(valueProvider);
       // THEN
       result.isPresent();
-      verify(valueProvider).apply(parameterizedType(Optional.class, String.class));
+      valueProvider.verifyRequestedParameterizedType(Optional.class, String.class);
     }
 
   }
@@ -612,12 +606,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       OptionalDoubleAssert result = OPTIONAL_DOUBLE.createAssert(valueProvider);
       // THEN
       result.isPresent();
-      verify(valueProvider).apply(OptionalDouble.class);
+      valueProvider.verifyRequestedType(OptionalDouble.class);
     }
 
   }
@@ -638,12 +632,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       OptionalIntAssert result = OPTIONAL_INT.createAssert(valueProvider);
       // THEN
       result.isPresent();
-      verify(valueProvider).apply(OptionalInt.class);
+      valueProvider.verifyRequestedType(OptionalInt.class);
     }
 
   }
@@ -664,12 +658,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       OptionalLongAssert result = OPTIONAL_LONG.createAssert(valueProvider);
       // THEN
       result.isPresent();
-      verify(valueProvider).apply(OptionalLong.class);
+      valueProvider.verifyRequestedType(OptionalLong.class);
     }
 
   }
@@ -690,12 +684,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       MatcherAssert result = MATCHER.createAssert(valueProvider);
       // THEN
       result.matches();
-      verify(valueProvider).apply(Matcher.class);
+      valueProvider.verifyRequestedType(Matcher.class);
     }
 
   }
@@ -716,12 +710,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractBigDecimalAssert<?> result = BIG_DECIMAL.createAssert(valueProvider);
       // THEN
       result.isEqualTo("0.0");
-      verify(valueProvider).apply(BigDecimal.class);
+      valueProvider.verifyRequestedType(BigDecimal.class);
     }
 
   }
@@ -742,12 +736,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractBigIntegerAssert<?> result = BIG_INTEGER.createAssert(valueProvider);
       // THEN
       result.isEqualTo(0L);
-      verify(valueProvider).apply(BigInteger.class);
+      valueProvider.verifyRequestedType(BigInteger.class);
     }
 
   }
@@ -768,12 +762,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractUriAssert<?> result = URI_TYPE.createAssert(valueProvider);
       // THEN
       result.hasHost("localhost");
-      verify(valueProvider).apply(URI.class);
+      valueProvider.verifyRequestedType(URI.class);
     }
 
   }
@@ -796,12 +790,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractUrlAssert<?> result = URL_TYPE.createAssert(valueProvider);
       // THEN
       result.hasHost("localhost");
-      verify(valueProvider).apply(URL.class);
+      valueProvider.verifyRequestedType(URL.class);
     }
 
   }
@@ -822,12 +816,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractBooleanAssert<?> result = BOOLEAN.createAssert(valueProvider);
       // THEN
       result.isTrue();
-      verify(valueProvider).apply(Boolean.class);
+      valueProvider.verifyRequestedType(Boolean.class);
     }
 
   }
@@ -848,12 +842,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractBooleanArrayAssert<?> result = BOOLEAN_ARRAY.createAssert(valueProvider);
       // THEN
       result.containsExactly(true, false);
-      verify(valueProvider).apply(boolean[].class);
+      valueProvider.verifyRequestedType(boolean[].class);
     }
 
   }
@@ -874,12 +868,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Boolean2DArrayAssert result = BOOLEAN_2D_ARRAY.createAssert(valueProvider);
       // THEN
       result.hasDimensions(2, 2);
-      verify(valueProvider).apply(boolean[][].class);
+      valueProvider.verifyRequestedType(boolean[][].class);
     }
 
   }
@@ -900,12 +894,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractByteAssert<?> result = BYTE.createAssert(valueProvider);
       // THEN
       result.isEqualTo((byte) 0);
-      verify(valueProvider).apply(Byte.class);
+      valueProvider.verifyRequestedType(Byte.class);
     }
 
   }
@@ -926,12 +920,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractByteArrayAssert<?> result = BYTE_ARRAY.createAssert(valueProvider);
       // THEN
       result.containsExactly(0, 1);
-      verify(valueProvider).apply(byte[].class);
+      valueProvider.verifyRequestedType(byte[].class);
     }
 
   }
@@ -952,12 +946,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Byte2DArrayAssert result = BYTE_2D_ARRAY.createAssert(valueProvider);
       // THEN
       result.hasDimensions(2, 2);
-      verify(valueProvider).apply(byte[][].class);
+      valueProvider.verifyRequestedType(byte[][].class);
     }
 
   }
@@ -978,12 +972,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractCharacterAssert<?> result = CHARACTER.createAssert(valueProvider);
       // THEN
       result.isLowerCase();
-      verify(valueProvider).apply(Character.class);
+      valueProvider.verifyRequestedType(Character.class);
     }
 
   }
@@ -1004,12 +998,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractCharArrayAssert<?> result = CHAR_ARRAY.createAssert(valueProvider);
       // THEN
       result.doesNotHaveDuplicates();
-      verify(valueProvider).apply(char[].class);
+      valueProvider.verifyRequestedType(char[].class);
     }
 
   }
@@ -1030,12 +1024,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Char2DArrayAssert result = CHAR_2D_ARRAY.createAssert(valueProvider);
       // THEN
       result.hasDimensions(2, 2);
-      verify(valueProvider).apply(char[][].class);
+      valueProvider.verifyRequestedType(char[][].class);
     }
 
   }
@@ -1056,12 +1050,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       ClassAssert result = CLASS.createAssert(valueProvider);
       // THEN
       result.hasAnnotations(FunctionalInterface.class);
-      verify(valueProvider).apply(Class.class);
+      valueProvider.verifyRequestedType(Class.class);
     }
 
   }
@@ -1084,12 +1078,12 @@ class InstanceOfAssertFactoriesTest {
     @MethodSource("valueProviders")
     void createAssert_with_ValueProvider(ValueProvider<?> delegate) {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(delegate);
+      var valueProvider = new RecordingValueProvider(delegate);
       // WHEN
       AbstractDoubleAssert<?> result = DOUBLE.createAssert(valueProvider);
       // THEN
       result.isZero();
-      verify(valueProvider).apply(Double.class);
+      valueProvider.verifyRequestedType(Double.class);
     }
 
     private Stream<ValueProvider<?>> valueProviders() {
@@ -1115,12 +1109,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractDoubleArrayAssert<?> result = DOUBLE_ARRAY.createAssert(valueProvider);
       // THEN
       result.containsExactly(0.0, 1.0);
-      verify(valueProvider).apply(double[].class);
+      valueProvider.verifyRequestedType(double[].class);
     }
 
   }
@@ -1141,12 +1135,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Double2DArrayAssert result = DOUBLE_2D_ARRAY.createAssert(valueProvider);
       // THEN
       result.hasDimensions(2, 2);
-      verify(valueProvider).apply(double[][].class);
+      valueProvider.verifyRequestedType(double[][].class);
     }
 
   }
@@ -1167,12 +1161,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractFileAssert<?> result = FILE.createAssert(valueProvider);
       // THEN
       result.doesNotExist();
-      verify(valueProvider).apply(File.class);
+      valueProvider.verifyRequestedType(File.class);
     }
 
   }
@@ -1180,7 +1174,7 @@ class InstanceOfAssertFactoriesTest {
   @Nested
   class Future_Factory {
 
-    private final Object actual = mock(Future.class);
+    private final Object actual = new CompletableFuture<>();
 
     @Test
     void createAssert() {
@@ -1193,12 +1187,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       FutureAssert<Object> result = FUTURE.createAssert(valueProvider);
       // THEN
       result.isNotDone();
-      verify(valueProvider).apply(parameterizedType(Future.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(Future.class, Object.class);
     }
 
   }
@@ -1206,7 +1200,7 @@ class InstanceOfAssertFactoriesTest {
   @Nested
   class Future_Typed_Factory {
 
-    private final Object actual = mock(Future.class);
+    private final Object actual = new CompletableFuture<>();
 
     @Test
     void createAssert() {
@@ -1219,12 +1213,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       FutureAssert<String> result = future(String.class).createAssert(valueProvider);
       // THEN
       result.isNotDone();
-      verify(valueProvider).apply(parameterizedType(Future.class, String.class));
+      valueProvider.verifyRequestedParameterizedType(Future.class, String.class);
     }
 
   }
@@ -1245,12 +1239,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractInputStreamAssert<?, ?> result = INPUT_STREAM.createAssert(valueProvider);
       // THEN
       result.hasContent("stream");
-      verify(valueProvider).apply(InputStream.class);
+      valueProvider.verifyRequestedType(InputStream.class);
     }
 
   }
@@ -1271,12 +1265,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractFloatAssert<?> result = FLOAT.createAssert(valueProvider);
       // THEN
       result.isZero();
-      verify(valueProvider).apply(Float.class);
+      valueProvider.verifyRequestedType(Float.class);
     }
 
   }
@@ -1297,12 +1291,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractFloatArrayAssert<?> result = FLOAT_ARRAY.createAssert(valueProvider);
       // THEN
       result.containsExactly(0.0f, 1.0f);
-      verify(valueProvider).apply(float[].class);
+      valueProvider.verifyRequestedType(float[].class);
     }
 
   }
@@ -1323,12 +1317,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Float2DArrayAssert result = FLOAT_2D_ARRAY.createAssert(valueProvider);
       // THEN
       result.hasDimensions(2, 2);
-      verify(valueProvider).apply(float[][].class);
+      valueProvider.verifyRequestedType(float[][].class);
     }
 
   }
@@ -1351,12 +1345,12 @@ class InstanceOfAssertFactoriesTest {
     @MethodSource("valueProviders")
     void createAssert_with_ValueProvider(ValueProvider<?> delegate) {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(delegate);
+      var valueProvider = new RecordingValueProvider(delegate);
       // WHEN
       AbstractIntegerAssert<?> result = INTEGER.createAssert(valueProvider);
       // THEN
       result.isZero();
-      verify(valueProvider).apply(Integer.class);
+      valueProvider.verifyRequestedType(Integer.class);
     }
 
     private Stream<ValueProvider<?>> valueProviders() {
@@ -1382,12 +1376,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractIntArrayAssert<?> result = INT_ARRAY.createAssert(valueProvider);
       // THEN
       result.containsExactly(0, 1);
-      verify(valueProvider).apply(int[].class);
+      valueProvider.verifyRequestedType(int[].class);
     }
 
   }
@@ -1408,12 +1402,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Int2DArrayAssert result = INT_2D_ARRAY.createAssert(valueProvider);
       // THEN
       result.hasDimensions(2, 2);
-      verify(valueProvider).apply(int[][].class);
+      valueProvider.verifyRequestedType(int[][].class);
     }
 
   }
@@ -1434,12 +1428,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractLongAssert<?> result = LONG.createAssert(valueProvider);
       // THEN
       result.isZero();
-      verify(valueProvider).apply(Long.class);
+      valueProvider.verifyRequestedType(Long.class);
     }
 
   }
@@ -1460,12 +1454,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractLongArrayAssert<?> result = LONG_ARRAY.createAssert(valueProvider);
       // THEN
       result.containsExactly(0L, 1L);
-      verify(valueProvider).apply(long[].class);
+      valueProvider.verifyRequestedType(long[].class);
     }
 
   }
@@ -1486,12 +1480,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Long2DArrayAssert result = LONG_2D_ARRAY.createAssert(valueProvider);
       // THEN
       result.hasDimensions(2, 2);
-      verify(valueProvider).apply(long[][].class);
+      valueProvider.verifyRequestedType(long[][].class);
     }
 
   }
@@ -1512,12 +1506,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       ObjectAssert<String> result = type(String.class).createAssert(valueProvider);
       // THEN
       result.extracting(String::isEmpty).isEqualTo(false);
-      verify(valueProvider).apply(String.class);
+      valueProvider.verifyRequestedType(String.class);
     }
 
   }
@@ -1540,12 +1534,12 @@ class InstanceOfAssertFactoriesTest {
     @MethodSource("valueProviders")
     void createAssert_with_ValueProvider(ValueProvider<?> delegate) {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(delegate);
+      var valueProvider = new RecordingValueProvider(delegate);
       // WHEN
       ObjectArrayAssert<Object> result = ARRAY.createAssert(valueProvider);
       // THEN
       result.containsExactly(0, "");
-      verify(valueProvider).apply(Object[].class);
+      valueProvider.verifyRequestedType(Object[].class);
     }
 
     private Stream<ValueProvider<?>> valueProviders() {
@@ -1573,12 +1567,12 @@ class InstanceOfAssertFactoriesTest {
     @MethodSource("valueProviders")
     void createAssert_with_ValueProvider(ValueProvider<?> delegate) {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(delegate);
+      var valueProvider = new RecordingValueProvider(delegate);
       // WHEN
       ObjectArrayAssert<Integer> result = array(Integer.class).createAssert(valueProvider);
       // THEN
       result.containsExactly(0, 1);
-      verify(valueProvider).apply(Integer[].class);
+      valueProvider.verifyRequestedType(Integer[].class);
     }
 
     private Stream<ValueProvider<?>> valueProviders() {
@@ -1604,12 +1598,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Object2DArrayAssert<Object> result = ARRAY_2D.createAssert(valueProvider);
       // THEN
       result.hasDimensions(2, 2);
-      verify(valueProvider).apply(Object[][].class);
+      valueProvider.verifyRequestedType(Object[][].class);
     }
 
   }
@@ -1630,12 +1624,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Object2DArrayAssert<Integer> result = array2D(Integer.class).createAssert(valueProvider);
       // THEN
       result.hasDimensions(2, 2);
-      verify(valueProvider).apply(Integer[][].class);
+      valueProvider.verifyRequestedType(Integer[][].class);
     }
   }
 
@@ -1655,12 +1649,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractShortAssert<?> result = SHORT.createAssert(valueProvider);
       // THEN
       result.isZero();
-      verify(valueProvider).apply(Short.class);
+      valueProvider.verifyRequestedType(Short.class);
     }
 
   }
@@ -1681,12 +1675,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractShortArrayAssert<?> result = SHORT_ARRAY.createAssert(valueProvider);
       // THEN
       result.containsExactly((short) 0, (short) 1);
-      verify(valueProvider).apply(short[].class);
+      valueProvider.verifyRequestedType(short[].class);
     }
 
   }
@@ -1707,12 +1701,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       Short2DArrayAssert result = SHORT_2D_ARRAY.createAssert(valueProvider);
       // THEN
       result.hasDimensions(2, 2);
-      verify(valueProvider).apply(short[][].class);
+      valueProvider.verifyRequestedType(short[][].class);
     }
 
   }
@@ -1733,12 +1727,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractDateAssert<?> result = DATE.createAssert(valueProvider);
       // THEN
       result.isBeforeOrEqualTo(new Date());
-      verify(valueProvider).apply(Date.class);
+      valueProvider.verifyRequestedType(Date.class);
     }
 
   }
@@ -1759,12 +1753,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       TemporalAssert result = TEMPORAL.createAssert(valueProvider);
       // THEN
       result.isCloseTo(ZonedDateTime.now(), within(10, SECONDS));
-      verify(valueProvider).apply(Temporal.class);
+      valueProvider.verifyRequestedType(Temporal.class);
     }
 
   }
@@ -1785,12 +1779,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractZonedDateTimeAssert<?> result = ZONED_DATE_TIME.createAssert(valueProvider);
       // THEN
       result.isBeforeOrEqualTo(ZonedDateTime.now());
-      verify(valueProvider).apply(ZonedDateTime.class);
+      valueProvider.verifyRequestedType(ZonedDateTime.class);
     }
 
   }
@@ -1811,12 +1805,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractLocalDateTimeAssert<?> result = LOCAL_DATE_TIME.createAssert(valueProvider);
       // THEN
       result.isBeforeOrEqualTo(LocalDateTime.now());
-      verify(valueProvider).apply(LocalDateTime.class);
+      valueProvider.verifyRequestedType(LocalDateTime.class);
     }
 
   }
@@ -1837,12 +1831,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractOffsetDateTimeAssert<?> result = OFFSET_DATE_TIME.createAssert(valueProvider);
       // THEN
       result.isBeforeOrEqualTo(OffsetDateTime.now());
-      verify(valueProvider).apply(OffsetDateTime.class);
+      valueProvider.verifyRequestedType(OffsetDateTime.class);
     }
 
   }
@@ -1863,12 +1857,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractOffsetTimeAssert<?> result = OFFSET_TIME.createAssert(valueProvider);
       // THEN
       result.isBeforeOrEqualTo(OffsetTime.now());
-      verify(valueProvider).apply(OffsetTime.class);
+      valueProvider.verifyRequestedType(OffsetTime.class);
     }
 
   }
@@ -1889,12 +1883,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractLocalTimeAssert<?> result = LOCAL_TIME.createAssert(valueProvider);
       // THEN
       result.isBeforeOrEqualTo(LocalTime.now());
-      verify(valueProvider).apply(LocalTime.class);
+      valueProvider.verifyRequestedType(LocalTime.class);
     }
 
   }
@@ -1915,12 +1909,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractLocalDateAssert<?> result = LOCAL_DATE.createAssert(valueProvider);
       // THEN
       result.isBeforeOrEqualTo(LocalDate.now());
-      verify(valueProvider).apply(LocalDate.class);
+      valueProvider.verifyRequestedType(LocalDate.class);
     }
 
   }
@@ -1941,12 +1935,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractYearMonthAssert<?> result = YEAR_MONTH.createAssert(valueProvider);
       // THEN
       result.isBeforeOrEqualTo(YearMonth.now());
-      verify(valueProvider).apply(YearMonth.class);
+      valueProvider.verifyRequestedType(YearMonth.class);
     }
 
   }
@@ -1967,12 +1961,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractInstantAssert<?> result = INSTANT.createAssert(valueProvider);
       // THEN
       result.isBeforeOrEqualTo(Instant.now());
-      verify(valueProvider).apply(Instant.class);
+      valueProvider.verifyRequestedType(Instant.class);
     }
 
   }
@@ -1993,12 +1987,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractDurationAssert<?> result = DURATION.createAssert(valueProvider);
       // THEN
       result.hasHours(10);
-      verify(valueProvider).apply(Duration.class);
+      valueProvider.verifyRequestedType(Duration.class);
     }
 
   }
@@ -2019,12 +2013,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractPeriodAssert<?> result = PERIOD.createAssert(valueProvider);
       // THEN
       result.hasYears(1);
-      verify(valueProvider).apply(Period.class);
+      valueProvider.verifyRequestedType(Period.class);
     }
 
   }
@@ -2045,12 +2039,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicBooleanAssert result = ATOMIC_BOOLEAN.createAssert(valueProvider);
       // THEN
       result.isFalse();
-      verify(valueProvider).apply(AtomicBoolean.class);
+      valueProvider.verifyRequestedType(AtomicBoolean.class);
     }
 
   }
@@ -2071,12 +2065,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicIntegerAssert result = ATOMIC_INTEGER.createAssert(valueProvider);
       // THEN
       result.hasValue(0);
-      verify(valueProvider).apply(AtomicInteger.class);
+      valueProvider.verifyRequestedType(AtomicInteger.class);
     }
 
   }
@@ -2097,12 +2091,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicIntegerArrayAssert result = ATOMIC_INTEGER_ARRAY.createAssert(valueProvider);
       // THEN
       result.containsExactly(0, 1);
-      verify(valueProvider).apply(AtomicIntegerArray.class);
+      valueProvider.verifyRequestedType(AtomicIntegerArray.class);
     }
 
   }
@@ -2123,12 +2117,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicIntegerFieldUpdaterAssert<Object> result = ATOMIC_INTEGER_FIELD_UPDATER.createAssert(valueProvider);
       // THEN
       result.hasValue(0, new Container());
-      verify(valueProvider).apply(parameterizedType(AtomicIntegerFieldUpdater.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicIntegerFieldUpdater.class, Object.class);
     }
 
     private static class Container {
@@ -2155,12 +2149,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicIntegerFieldUpdaterAssert<Container> result = atomicIntegerFieldUpdater(Container.class).createAssert(valueProvider);
       // THEN
       result.hasValue(0, new Container());
-      verify(valueProvider).apply(parameterizedType(AtomicIntegerFieldUpdater.class, Container.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicIntegerFieldUpdater.class, Container.class);
     }
 
     private static class Container {
@@ -2187,12 +2181,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       LongAdderAssert result = LONG_ADDER.createAssert(valueProvider);
       // THEN
       result.hasValue(0L);
-      verify(valueProvider).apply(LongAdder.class);
+      valueProvider.verifyRequestedType(LongAdder.class);
     }
 
   }
@@ -2213,12 +2207,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicLongAssert result = ATOMIC_LONG.createAssert(valueProvider);
       // THEN
       result.hasValue(0L);
-      verify(valueProvider).apply(AtomicLong.class);
+      valueProvider.verifyRequestedType(AtomicLong.class);
     }
 
   }
@@ -2239,12 +2233,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicLongArrayAssert result = ATOMIC_LONG_ARRAY.createAssert(valueProvider);
       // THEN
       result.containsExactly(0L, 1L);
-      verify(valueProvider).apply(AtomicLongArray.class);
+      valueProvider.verifyRequestedType(AtomicLongArray.class);
     }
 
   }
@@ -2265,12 +2259,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicLongFieldUpdaterAssert<Object> result = ATOMIC_LONG_FIELD_UPDATER.createAssert(valueProvider);
       // THEN
       result.hasValue(0L, new Container());
-      verify(valueProvider).apply(parameterizedType(AtomicLongFieldUpdater.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicLongFieldUpdater.class, Object.class);
     }
 
     private static class Container {
@@ -2297,12 +2291,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicLongFieldUpdaterAssert<Container> result = atomicLongFieldUpdater(Container.class).createAssert(valueProvider);
       // THEN
       result.hasValue(0L, new Container());
-      verify(valueProvider).apply(parameterizedType(AtomicLongFieldUpdater.class, Container.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicLongFieldUpdater.class, Container.class);
     }
 
     private static class Container {
@@ -2329,12 +2323,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicReferenceAssert<Object> result = ATOMIC_REFERENCE.createAssert(valueProvider);
       // THEN
       result.hasValue(null);
-      verify(valueProvider).apply(parameterizedType(AtomicReference.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicReference.class, Object.class);
     }
 
   }
@@ -2355,12 +2349,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicReferenceAssert<Integer> result = atomicReference(Integer.class).createAssert(valueProvider);
       // THEN
       result.hasValue(0);
-      verify(valueProvider).apply(parameterizedType(AtomicReference.class, Integer.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicReference.class, Integer.class);
     }
 
   }
@@ -2381,12 +2375,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicReferenceArrayAssert<Object> result = ATOMIC_REFERENCE_ARRAY.createAssert(valueProvider);
       // THEN
       result.containsExactly(0, "");
-      verify(valueProvider).apply(parameterizedType(AtomicReferenceArray.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicReferenceArray.class, Object.class);
     }
 
   }
@@ -2407,12 +2401,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicReferenceArrayAssert<Integer> result = atomicReferenceArray(Integer.class).createAssert(valueProvider);
       // THEN
       result.containsExactly(0, 1);
-      verify(valueProvider).apply(parameterizedType(AtomicReferenceArray.class, Integer.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicReferenceArray.class, Integer.class);
     }
 
   }
@@ -2433,12 +2427,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicReferenceFieldUpdaterAssert<Object, Object> result = ATOMIC_REFERENCE_FIELD_UPDATER.createAssert(valueProvider);
       // THEN
       result.hasValue(null, new Container());
-      verify(valueProvider).apply(parameterizedType(AtomicReferenceFieldUpdater.class, Object.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicReferenceFieldUpdater.class, Object.class, Object.class);
     }
 
     private static class Container {
@@ -2466,14 +2460,14 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicReferenceFieldUpdaterAssert<String, Container> result = atomicReferenceFieldUpdater(String.class,
                                                                                                 Container.class).createAssert(valueProvider);
       // THEN
       result.hasValue(null, new Container());
-      verify(valueProvider).apply(parameterizedType(AtomicReferenceFieldUpdater.class, String.class,
-                                                    Container.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicReferenceFieldUpdater.class, String.class,
+                                                     Container.class);
     }
 
     private static class Container {
@@ -2500,12 +2494,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicMarkableReferenceAssert<Object> result = ATOMIC_MARKABLE_REFERENCE.createAssert(valueProvider);
       // THEN
       result.hasReference(null);
-      verify(valueProvider).apply(parameterizedType(AtomicMarkableReference.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicMarkableReference.class, Object.class);
     }
 
   }
@@ -2526,12 +2520,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicMarkableReferenceAssert<Integer> result = atomicMarkableReference(Integer.class).createAssert(valueProvider);
       // THEN
       result.hasReference(0);
-      verify(valueProvider).apply(parameterizedType(AtomicMarkableReference.class, Integer.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicMarkableReference.class, Integer.class);
     }
 
   }
@@ -2552,12 +2546,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicStampedReferenceAssert<Object> result = ATOMIC_STAMPED_REFERENCE.createAssert(valueProvider);
       // THEN
       result.hasReference(null);
-      verify(valueProvider).apply(parameterizedType(AtomicStampedReference.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicStampedReference.class, Object.class);
     }
 
   }
@@ -2578,12 +2572,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AtomicStampedReferenceAssert<Integer> result = atomicStampedReference(Integer.class).createAssert(valueProvider);
       // THEN
       result.hasReference(0);
-      verify(valueProvider).apply(parameterizedType(AtomicStampedReference.class, Integer.class));
+      valueProvider.verifyRequestedParameterizedType(AtomicStampedReference.class, Integer.class);
     }
 
   }
@@ -2604,12 +2598,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractThrowableAssert<?, Throwable> result = THROWABLE.createAssert(valueProvider);
       // THEN
       result.hasMessage("message");
-      verify(valueProvider).apply(Throwable.class);
+      valueProvider.verifyRequestedType(Throwable.class);
     }
 
   }
@@ -2630,12 +2624,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractThrowableAssert<?, RuntimeException> result = throwable(RuntimeException.class).createAssert(valueProvider);
       // THEN
       result.hasMessage("message");
-      verify(valueProvider).apply(RuntimeException.class);
+      valueProvider.verifyRequestedType(RuntimeException.class);
     }
 
   }
@@ -2656,12 +2650,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractThrowableAssert<?, SQLException> result = SQL_EXCEPTION.createAssert(valueProvider);
       // THEN
       result.hasMessage("message");
-      verify(valueProvider).apply(SQLException.class);
+      valueProvider.verifyRequestedType(SQLException.class);
     }
   }
 
@@ -2681,12 +2675,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractThrowableAssert<?, SQLException> result = sqlException(SQLException.class).createAssert(valueProvider);
       // THEN
       result.hasMessage("message");
-      verify(valueProvider).apply(SQLException.class);
+      valueProvider.verifyRequestedType(SQLException.class);
     }
 
   }
@@ -2707,12 +2701,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractCharSequenceAssert<?, ? extends CharSequence> result = CHAR_SEQUENCE.createAssert(valueProvider);
       // THEN
       result.startsWith("str");
-      verify(valueProvider).apply(CharSequence.class);
+      valueProvider.verifyRequestedType(CharSequence.class);
     }
 
   }
@@ -2733,12 +2727,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractCharSequenceAssert<?, ? extends CharSequence> result = STRING_BUILDER.createAssert(valueProvider);
       // THEN
       result.startsWith("str");
-      verify(valueProvider).apply(StringBuilder.class);
+      valueProvider.verifyRequestedType(StringBuilder.class);
     }
 
   }
@@ -2759,12 +2753,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractCharSequenceAssert<?, ? extends CharSequence> result = STRING_BUFFER.createAssert(valueProvider);
       // THEN
       result.startsWith("str");
-      verify(valueProvider).apply(StringBuffer.class);
+      valueProvider.verifyRequestedType(StringBuffer.class);
     }
 
   }
@@ -2785,12 +2779,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractStringAssert<?> result = STRING.createAssert(valueProvider);
       // THEN
       result.startsWith("str");
-      verify(valueProvider).apply(String.class);
+      valueProvider.verifyRequestedType(String.class);
     }
 
   }
@@ -2811,12 +2805,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       IterableAssert<Object> result = ITERABLE.createAssert(valueProvider);
       // THEN
       result.contains("Bart", "Lisa");
-      verify(valueProvider).apply(parameterizedType(Iterable.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(Iterable.class, Object.class);
     }
 
   }
@@ -2837,12 +2831,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       IterableAssert<String> result = iterable(String.class).createAssert(valueProvider);
       // THEN
       result.contains("Bart", "Lisa");
-      verify(valueProvider).apply(parameterizedType(Iterable.class, String.class));
+      valueProvider.verifyRequestedParameterizedType(Iterable.class, String.class);
     }
 
   }
@@ -2863,12 +2857,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       IteratorAssert<Object> result = ITERATOR.createAssert(valueProvider);
       // THEN
       result.hasNext();
-      verify(valueProvider).apply(parameterizedType(Iterator.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(Iterator.class, Object.class);
     }
 
   }
@@ -2889,12 +2883,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       IteratorAssert<String> result = iterator(String.class).createAssert(valueProvider);
       // THEN
       result.hasNext();
-      verify(valueProvider).apply(parameterizedType(Iterator.class, String.class));
+      valueProvider.verifyRequestedParameterizedType(Iterator.class, String.class);
     }
 
   }
@@ -2915,12 +2909,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractCollectionAssert<?, Collection<?>, Object, ObjectAssert<Object>> result = COLLECTION.createAssert(valueProvider);
       // THEN
       result.contains("Bart", "Lisa");
-      verify(valueProvider).apply(parameterizedType(Collection.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(Collection.class, Object.class);
     }
 
   }
@@ -2941,12 +2935,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractCollectionAssert<?, Collection<? extends String>, String, ObjectAssert<String>> result = collection(String.class).createAssert(valueProvider);
       // THEN
       result.contains("Bart", "Lisa");
-      verify(valueProvider).apply(parameterizedType(Collection.class, String.class));
+      valueProvider.verifyRequestedParameterizedType(Collection.class, String.class);
     }
 
   }
@@ -2969,12 +2963,12 @@ class InstanceOfAssertFactoriesTest {
     @MethodSource("valueProviders")
     void createAssert_with_ValueProvider(ValueProvider<?> delegate) {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(delegate);
+      var valueProvider = new RecordingValueProvider(delegate);
       // WHEN
       AbstractCollectionAssert<?, Collection<?>, Object, ObjectAssert<Object>> result = SET.createAssert(valueProvider);
       // THEN
       result.contains(456, 789);
-      verify(valueProvider).apply(parameterizedType(Set.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(Set.class, Object.class);
     }
 
     private Stream<ValueProvider<?>> valueProviders() {
@@ -3002,12 +2996,12 @@ class InstanceOfAssertFactoriesTest {
     @MethodSource("valueProviders")
     void createAssert_with_ValueProvider(ValueProvider<?> delegate) {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(delegate);
+      var valueProvider = new RecordingValueProvider(delegate);
       // WHEN
       AbstractCollectionAssert<?, Collection<? extends Integer>, Integer, ObjectAssert<Integer>> result = set(Integer.class).createAssert(valueProvider);
       // THEN
       result.contains(456, 789);
-      verify(valueProvider).apply(parameterizedType(Set.class, Integer.class));
+      valueProvider.verifyRequestedParameterizedType(Set.class, Integer.class);
     }
 
     private Stream<ValueProvider<?>> valueProviders() {
@@ -3035,12 +3029,12 @@ class InstanceOfAssertFactoriesTest {
     @MethodSource("valueProviders")
     void createAssert_with_ValueProvider(ValueProvider<?> delegate) {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(delegate);
+      var valueProvider = new RecordingValueProvider(delegate);
       // WHEN
       ListAssert<Object> result = LIST.createAssert(valueProvider);
       // THEN
       result.contains(456, 789);
-      verify(valueProvider).apply(parameterizedType(List.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(List.class, Object.class);
     }
 
     private Stream<ValueProvider<?>> valueProviders() {
@@ -3068,12 +3062,12 @@ class InstanceOfAssertFactoriesTest {
     @MethodSource("valueProviders")
     void createAssert_with_ValueProvider(ValueProvider<?> delegate) {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(delegate);
+      var valueProvider = new RecordingValueProvider(delegate);
       // WHEN
       ListAssert<Integer> result = list(Integer.class).createAssert(valueProvider);
       // THEN
       result.contains(456, 789);
-      verify(valueProvider).apply(parameterizedType(List.class, Integer.class));
+      valueProvider.verifyRequestedParameterizedType(List.class, Integer.class);
     }
 
     private Stream<ValueProvider<?>> valueProviders() {
@@ -3101,12 +3095,12 @@ class InstanceOfAssertFactoriesTest {
     @MethodSource("valueProviders")
     void createAssert_with_ValueProvider(ValueProvider<?> delegate) {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(delegate);
+      var valueProvider = new RecordingValueProvider(delegate);
       // WHEN
       HashSetAssert<Object> result = HASH_SET.createAssert(valueProvider);
       // THEN
       result.contains(456, 789);
-      verify(valueProvider).apply(parameterizedType(HashSet.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(HashSet.class, Object.class);
     }
 
     private Stream<ValueProvider<?>> valueProviders() {
@@ -3134,12 +3128,12 @@ class InstanceOfAssertFactoriesTest {
     @MethodSource("valueProviders")
     void createAssert_with_ValueProvider(ValueProvider<?> delegate) {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(delegate);
+      var valueProvider = new RecordingValueProvider(delegate);
       // WHEN
       HashSetAssert<Integer> result = hashSet(Integer.class).createAssert(valueProvider);
       // THEN
       result.contains(456, 789);
-      verify(valueProvider).apply(parameterizedType(HashSet.class, Integer.class));
+      valueProvider.verifyRequestedParameterizedType(HashSet.class, Integer.class);
     }
 
     private Stream<ValueProvider<?>> valueProviders() {
@@ -3165,12 +3159,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       ListAssert<Object> result = STREAM.createAssert(valueProvider);
       // THEN
       result.containsExactly(1, 2, 3);
-      verify(valueProvider).apply(parameterizedType(Stream.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(Stream.class, Object.class);
     }
 
   }
@@ -3191,12 +3185,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       ListAssert<Integer> result = stream(Integer.class).createAssert(valueProvider);
       // THEN
       result.containsExactly(1, 2, 3);
-      verify(valueProvider).apply(parameterizedType(Stream.class, Integer.class));
+      valueProvider.verifyRequestedParameterizedType(Stream.class, Integer.class);
     }
 
   }
@@ -3217,12 +3211,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       ListAssert<Double> result = DOUBLE_STREAM.createAssert(valueProvider);
       // THEN
       result.containsExactly(1.0, 2.0, 3.0);
-      verify(valueProvider).apply(DoubleStream.class);
+      valueProvider.verifyRequestedType(DoubleStream.class);
     }
 
   }
@@ -3243,12 +3237,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       ListAssert<Long> result = LONG_STREAM.createAssert(valueProvider);
       // THEN
       result.containsExactly(1L, 2L, 3L);
-      verify(valueProvider).apply(LongStream.class);
+      valueProvider.verifyRequestedType(LongStream.class);
     }
 
   }
@@ -3269,12 +3263,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       ListAssert<Integer> result = INT_STREAM.createAssert(valueProvider);
       // THEN
       result.containsExactly(1, 2, 3);
-      verify(valueProvider).apply(IntStream.class);
+      valueProvider.verifyRequestedType(IntStream.class);
     }
 
   }
@@ -3295,12 +3289,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractPathAssert<?> result = PATH.createAssert(valueProvider);
       // THEN
       result.doesNotExist();
-      verify(valueProvider).apply(Path.class);
+      valueProvider.verifyRequestedType(Path.class);
     }
 
   }
@@ -3321,12 +3315,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       SpliteratorAssert<Object> result = SPLITERATOR.createAssert(valueProvider);
       // THEN
       result.hasCharacteristics(Spliterator.SIZED);
-      verify(valueProvider).apply(parameterizedType(Spliterator.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(Spliterator.class, Object.class);
     }
 
   }
@@ -3347,12 +3341,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       SpliteratorAssert<Integer> result = spliterator(Integer.class).createAssert(valueProvider);
       // THEN
       result.hasCharacteristics(Spliterator.SIZED);
-      verify(valueProvider).apply(parameterizedType(Spliterator.class, Integer.class));
+      valueProvider.verifyRequestedParameterizedType(Spliterator.class, Integer.class);
     }
 
   }
@@ -3373,12 +3367,12 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       MapAssert<Object, Object> result = MAP.createAssert(valueProvider);
       // THEN
       result.containsExactly(entry("key", "value"));
-      verify(valueProvider).apply(parameterizedType(Map.class, Object.class, Object.class));
+      valueProvider.verifyRequestedParameterizedType(Map.class, Object.class, Object.class);
     }
 
   }
@@ -3401,12 +3395,12 @@ class InstanceOfAssertFactoriesTest {
     @MethodSource("valueProviders")
     void createAssert_with_ValueProvider(ValueProvider<?> delegate) {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(delegate);
+      var valueProvider = new RecordingValueProvider(delegate);
       // WHEN
       MapAssert<Integer, Integer> result = map(Integer.class, Integer.class).createAssert(valueProvider);
       // THEN
       result.containsExactly(entry(123, 456));
-      verify(valueProvider).apply(parameterizedType(Map.class, Integer.class, Integer.class));
+      valueProvider.verifyRequestedParameterizedType(Map.class, Integer.class, Integer.class);
     }
 
     private Stream<ValueProvider<?>> valueProviders() {
@@ -3432,29 +3426,14 @@ class InstanceOfAssertFactoriesTest {
     @Test
     void createAssert_with_ValueProvider() {
       // GIVEN
-      ValueProvider<?> valueProvider = mockThatDelegatesTo(type -> actual);
+      var valueProvider = new RecordingValueProvider(type -> actual);
       // WHEN
       AbstractComparableAssert<?, Integer> result = comparable(Integer.class).createAssert(valueProvider);
       // THEN
       result.isEqualByComparingTo(0);
-      verify(valueProvider).apply(Integer.class);
+      valueProvider.verifyRequestedType(Integer.class);
     }
 
-  }
-
-  @SuppressWarnings("unchecked")
-  @SafeVarargs
-  private static <T> T mockThatDelegatesTo(T delegate, T... reified) {
-    if (reified.length > 0) {
-      throw new IllegalArgumentException("Leave the vararg parameter empty. That is used to detect the class instance automagically.");
-    }
-    return mock((Class<T>) reified.getClass().getComponentType(), delegatesTo(delegate));
-  }
-
-  private static ParameterizedType parameterizedType(Class<?> rawClass, Class<?>... typeArguments) {
-    return assertArg(argument -> assertThat(argument).returns(typeArguments, from(ParameterizedType::getActualTypeArguments))
-                                                     .returns(rawClass, from(ParameterizedType::getRawType))
-                                                     .returns(null, from(ParameterizedType::getOwnerType)));
   }
 
   @SuppressWarnings("unchecked")

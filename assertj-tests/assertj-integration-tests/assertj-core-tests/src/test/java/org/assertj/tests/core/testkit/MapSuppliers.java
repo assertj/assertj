@@ -17,24 +17,22 @@ package org.assertj.tests.core.testkit;
 
 import static java.lang.String.CASE_INSENSITIVE_ORDER;
 import static java.util.Comparator.naturalOrder;
-import static org.mockito.Answers.RETURNS_DEEP_STUBS;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
+import java.lang.reflect.Proxy;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.function.Function;
 import java.util.function.Supplier;
 
 import org.apache.commons.collections4.map.CaseInsensitiveMap;
 import org.apache.commons.lang3.ArrayUtils;
+import org.hibernate.collection.internal.StandardMapSemantics;
+import org.hibernate.collection.internal.StandardSortedMapSemantics;
 import org.hibernate.collection.spi.CollectionSemantics;
 import org.hibernate.collection.spi.PersistentMap;
 import org.hibernate.collection.spi.PersistentSortedMap;
-import org.hibernate.engine.spi.SharedSessionContractImplementor;
 import org.hibernate.persister.collection.CollectionPersister;
 import org.springframework.util.LinkedCaseInsensitiveMap;
 
@@ -65,28 +63,42 @@ public final class MapSuppliers {
   private MapSuppliers() {}
 
   private static <K, V> PersistentMap<K, V> persistentMap() {
-    return hibernateMap(PersistentMap::new, HashMap::new);
+    return initialize(new PersistentMap<>(), StandardMapSemantics.INSTANCE);
   }
 
-  private static <K extends Comparable<? super K>, V> PersistentSortedMap<K, V> persistentSortedMap() {
-    return hibernateMap(session -> new PersistentSortedMap<K, V>(session, naturalOrder()), TreeMap::new);
+  private static <K, V> PersistentSortedMap<K, V> persistentSortedMap() {
+    return initialize(new PersistentSortedMap<>(), StandardSortedMapSemantics.INSTANCE);
   }
 
-  private static <K, V, T extends PersistentMap<K, V>> T hibernateMap(Function<SharedSessionContractImplementor, T> supplier,
-                                                                      Supplier<Map<K, V>> innerMapSupplier) {
-    SharedSessionContractImplementor session = mock(SharedSessionContractImplementor.class, RETURNS_DEEP_STUBS);
-    T persistentMap = supplier.apply(session);
-
-    CollectionPersister persister = mock(CollectionPersister.class, RETURNS_DEEP_STUBS);
-    when(getCollectionSemantics(persister).instantiateRaw(0, persister)).thenReturn(innerMapSupplier.get());
-
-    persistentMap.initializeEmptyCollection(persister);
+  /// Initializes the given Hibernate map as an empty collection, without a Hibernate session.
+  ///
+  /// Hibernate maps are included because they cannot be cloned by map assertions: cloning calls their public no-argument
+  /// constructor, which creates an uninitialized map that throws a `LazyInitializationException` when entries are added.
+  /// Assertions must then fall back to copying the entries, see <https://github.com/assertj/assertj/issues/2448>.
+  ///
+  /// The map must be an instance of the Hibernate class itself and not of a subclass: a subclass initialized by its own
+  /// constructor could be cloned successfully, and the fallback would no longer be tested.
+  private static <T extends PersistentMap<?, ?>> T initialize(T persistentMap, CollectionSemantics<?, ?> collectionSemantics) {
+    persistentMap.initializeEmptyCollection(collectionPersister(collectionSemantics));
     return persistentMap;
   }
 
-  @SuppressWarnings("unchecked")
-  private static CollectionSemantics<Object, ?> getCollectionSemantics(CollectionPersister persister) {
-    return (CollectionSemantics<Object, ?>) persister.getCollectionSemantics();
+  /// Creates the minimal [CollectionPersister] required by [PersistentMap#initializeEmptyCollection(CollectionPersister)].
+  ///
+  /// A real persister requires a session factory and a mapped entity, but initializing an empty map only needs:
+  /// - the collection semantics, which create the underlying map
+  /// - the sorting comparator, only requested for sorted maps
+  ///
+  /// A proxy avoids implementing the many other methods of the interface. They are unsupported, so that a Hibernate upgrade
+  /// requiring any of them fails with the name of the missing method.
+  private static CollectionPersister collectionPersister(CollectionSemantics<?, ?> collectionSemantics) {
+    return (CollectionPersister) Proxy.newProxyInstance(CollectionPersister.class.getClassLoader(),
+                                                        new Class<?>[] { CollectionPersister.class },
+                                                        (proxy, method, args) -> switch (method.getName()) {
+                                                        case "getCollectionSemantics" -> collectionSemantics;
+                                                        case "getSortingComparator" -> naturalOrder();
+                                                        default -> throw new UnsupportedOperationException(method.toString());
+                                                        });
   }
 
 }

@@ -18,9 +18,8 @@ package org.assertj.tests.core.api.future;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Future;
 
 import org.junit.jupiter.api.Test;
@@ -30,18 +29,15 @@ class FutureAssert_isDone_Test {
   @Test
   void should_pass_if_actual_is_done() {
     // GIVEN
-    Future<?> actual = mock(Future.class);
-    // WHEN
-    when(actual.isDone()).thenReturn(true);
-    // THEN
+    Future<?> actual = CompletableFuture.completedFuture("done");
+    // WHEN/THEN
     then(actual).isDone();
   }
 
   @Test
   void should_fail_if_actual_is_not_done() {
     // GIVEN
-    Future<?> actual = mock(Future.class);
-    when(actual.isDone()).thenReturn(false);
+    Future<?> actual = new CompletableFuture<>();
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(actual).isDone());
     // THEN

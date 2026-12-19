@@ -15,12 +15,12 @@
  */
 package org.assertj.tests.core.internal;
 
+import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 import static org.assertj.core.internal.Digests.digestDiff;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.security.MessageDigest;
@@ -43,9 +43,9 @@ class Digests_digestDiff_Test {
   private byte[] expected = new byte[] { 0, 1 };
 
   @BeforeEach
-  public void init() {
-    stream = mock(InputStream.class);
-    digest = mock(MessageDigest.class);
+  void init() throws NoSuchAlgorithmException {
+    stream = new ByteArrayInputStream("content".getBytes(UTF_8));
+    digest = MessageDigest.getInstance("MD5");
   }
 
   @Test
@@ -71,9 +71,11 @@ class Digests_digestDiff_Test {
   @Test
   void should_pass_if_stream_is_readable() throws IOException {
     // GIVEN
-    given(digest.digest()).willReturn(expected);
+    byte[] expectedDigest = digest.digest("content".getBytes(UTF_8));
+    // WHEN
+    DigestDiff diff = digestDiff(stream, digest, expectedDigest);
     // THEN
-    digestDiff(stream, digest, expected);
+    assertThat(diff.digestsDiffer()).isFalse();
   }
 
   @Test

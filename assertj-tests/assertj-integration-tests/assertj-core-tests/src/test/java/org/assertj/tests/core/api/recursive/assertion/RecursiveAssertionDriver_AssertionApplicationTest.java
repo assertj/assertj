@@ -17,10 +17,11 @@ package org.assertj.tests.core.api.recursive.assertion;
 
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.recursive.comparison.FieldLocation.rootFieldLocation;
-import static org.mockito.Mockito.verifyNoInteractions;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionConfiguration;
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionDriver;
@@ -34,11 +35,16 @@ class RecursiveAssertionDriver_AssertionApplicationTest extends AbstractRecursiv
     // GIVEN
     RecursiveAssertionDriver objectUnderTest = testSubjectWithDefaultConfiguration();
     Object emptyTestObject = emptyTestObject();
+    List<Object> testedValues = new ArrayList<>();
+    Predicate<Object> recordingPredicate = value -> {
+      testedValues.add(value);
+      return true;
+    };
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(succeedingMockPredicate, emptyTestObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(recordingPredicate, emptyTestObject);
     // THEN
     then(failedFields).isEmpty();
-    verifyNoInteractions(succeedingMockPredicate);
+    then(testedValues).isEmpty();
   }
 
   @Test
@@ -47,7 +53,7 @@ class RecursiveAssertionDriver_AssertionApplicationTest extends AbstractRecursiv
     RecursiveAssertionDriver objectUnderTest = testSubjectWithDefaultConfiguration();
     Object emptyTestObject = objectWithNullField();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, emptyTestObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, emptyTestObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("nullField"));
   }
@@ -60,7 +66,7 @@ class RecursiveAssertionDriver_AssertionApplicationTest extends AbstractRecursiv
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object emptyTestObject = objectWithNullField();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, emptyTestObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, emptyTestObject);
     // THEN
     then(failedFields).isEmpty();
   }
@@ -74,7 +80,7 @@ class RecursiveAssertionDriver_AssertionApplicationTest extends AbstractRecursiv
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = simpleCycleStructure();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("linkToMiddle"));
   }
@@ -88,7 +94,7 @@ class RecursiveAssertionDriver_AssertionApplicationTest extends AbstractRecursiv
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = simpleCycleStructure();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("linkToMiddle"));
   }
@@ -102,7 +108,7 @@ class RecursiveAssertionDriver_AssertionApplicationTest extends AbstractRecursiv
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = simpleCycleStructure();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("linkToMiddle"));
   }
@@ -113,7 +119,7 @@ class RecursiveAssertionDriver_AssertionApplicationTest extends AbstractRecursiv
     RecursiveAssertionDriver objectUnderTest = testSubjectWithDefaultConfiguration();
     Object testObject = Optional.empty();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).isEmpty();
   }

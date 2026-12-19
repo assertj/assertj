@@ -33,6 +33,8 @@ class DualValue_Test {
     EqualsVerifier.forClass(DualValue.class)
                   .withFactory(values -> new DualValue(values.get("fieldLocation"), values.get("actual"),
                                                        values.get("expected"), null, values.getBoolean("isKeyMapDualValue")))
+                  // required as parentDualValue makes DualValue recursive
+                  .withPrefabValues(DualValue.class, rootDualValue("actual1", "expected1"), rootDualValue("actual2", "expected2"))
                   .withNonnullFields("fieldLocation")
                   .withIgnoredFields("hashCode")
                   .withIgnoredFields("parentDualValue")

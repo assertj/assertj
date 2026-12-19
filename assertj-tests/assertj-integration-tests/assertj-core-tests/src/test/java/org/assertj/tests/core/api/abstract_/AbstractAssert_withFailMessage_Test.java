@@ -16,8 +16,8 @@
 package org.assertj.tests.core.api.abstract_;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.spy;
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.function.Supplier;
 
@@ -32,23 +32,23 @@ import org.junit.jupiter.api.Test;
 class AbstractAssert_withFailMessage_Test {
 
   @Test
-  void should_delegate_to_overridingErrorMessage() {
+  void should_fail_with_given_formatted_message() {
     // GIVEN
-    AbstractAssert<?, ?> suT = spy(assertThat("test"));
+    AbstractAssert<?, ?> underTest = assertThat("test").withFailMessage("message with %s", "argument");
     // WHEN
-    suT.withFailMessage("test", "eins");
+    var assertionError = expectAssertionError(underTest::isNull);
     // THEN
-    verify(suT).overridingErrorMessage("test", "eins");
+    then(assertionError).hasMessage("message with argument");
   }
 
   @Test
-  void should_delegate_to_overridingErrorMessage_using_supplier() {
+  void should_fail_with_message_from_given_supplier() {
     // GIVEN
-    AbstractAssert<?, ?> suT = spy(assertThat("test"));
-    Supplier<String> supplier = () -> "test";
+    Supplier<String> supplier = () -> "message from supplier";
+    AbstractAssert<?, ?> underTest = assertThat("test").withFailMessage(supplier);
     // WHEN
-    suT.withFailMessage(supplier);
+    var assertionError = expectAssertionError(underTest::isNull);
     // THEN
-    verify(suT).overridingErrorMessage(supplier);
+    then(assertionError).hasMessage("message from supplier");
   }
 }

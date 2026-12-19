@@ -18,8 +18,6 @@ package org.example.test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import java.util.List;
 
@@ -107,8 +105,17 @@ class StandardRepresentation_MultipleAssertionsError_format_Test {
   @Test
   void should_display_toString_when_null_stack() {
     // GIVEN
-    Throwable throwable = mock();
-    when(throwable.toString()).thenReturn("throwable string");
+    Throwable throwable = new Throwable() {
+      @Override
+      public StackTraceElement[] getStackTrace() {
+        return null;
+      }
+
+      @Override
+      public String toString() {
+        return "throwable string";
+      }
+    };
     // WHEN
     String actual = REPRESENTATION.toStringOf(throwable);
     // THEN

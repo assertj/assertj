@@ -20,7 +20,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.testkit.ThrowingCallableFactory.codeThrowing;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.mock;
 
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
@@ -56,9 +55,14 @@ class Assertions_catchNullPointerException_Test {
   }
 
   @Test
-  void catchNullPointerException_should_catch_mocked_throwable() {
+  void catchNullPointerException_should_catch_throwable_with_null_stack_trace() {
     // GIVEN
-    NullPointerException exception = mock();
+    NullPointerException exception = new NullPointerException() {
+      @Override
+      public StackTraceElement[] getStackTrace() {
+        return null;
+      }
+    };
     // WHEN
     Throwable actual = catchNullPointerException(codeThrowing(exception));
     // THEN
