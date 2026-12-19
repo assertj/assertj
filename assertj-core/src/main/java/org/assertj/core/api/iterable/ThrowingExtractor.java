@@ -22,8 +22,6 @@ import java.util.function.Function;
 /// [org.assertj.core.api.ObjectArrayAssert#extracting(ThrowingExtractor)] and
 /// [org.assertj.core.api.AtomicReferenceArrayAssert#extracting(ThrowingExtractor)].
 ///
-/// An existing extractor can be adapted with `ThrowingFunction.of(extractor::extractThrows)`.
-///
 /// @param <F> type of element from which the conversion happens
 /// @param <T> target element type
 /// @param <EXCEPTION> type of exception which might be thrown during conversion

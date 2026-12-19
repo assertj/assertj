@@ -2696,6 +2696,10 @@ public class AtomicReferenceArrayAssert<T>
   /// [AbstractIterableAssert#extracting(Function)], which can be worked around by specifying `U` explicitly, e.g.
   /// `.<Class<?>> extracting(Object::getClass)`.
   ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#extracting(Function)] for lambdas and method references, even when
+  /// they do not throw checked exceptions.
+  ///
   /// @param <U> the extracted values type
   /// @param extractor the object transforming input object to desired one
   /// @return a new assertion object whose object under test is the list of values extracted
@@ -2753,10 +2757,6 @@ public class AtomicReferenceArrayAssert<T>
   /// @param extractor the object transforming input object to desired one
   /// @return a new assertion object whose object under test is the list of values extracted
   /// @since 3.7.0
-  /// @deprecated Use [#extracting(Function)] with
-  ///             [ThrowingFunction.of][org.assertj.core.util.function.ThrowingFunction#of(org.assertj.core.util.function.ThrowingFunction)]
-  ///             to adapt an extractor that may throw a checked exception.
-  @Deprecated
   @CheckReturnValue
   public <U, EXCEPTION extends Exception> ObjectArrayAssert<U> extracting(ThrowingExtractor<? super T, U, EXCEPTION> extractor) {
     U[] extracted = FieldsOrPropertiesExtractor.extract(array, extractor);
@@ -2838,16 +2838,16 @@ public class AtomicReferenceArrayAssert<T>
   /// The order of extracted values is consistent with both the order of the collection itself, as well as the extracted
   /// collections.
   ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#flatExtracting(Function)] for lambdas and method references, even when
+  /// they do not throw checked exceptions.
+  ///
   /// @param <U> the type of elements to extract.
   /// @param <C> the type of collection to flat/extract.
   /// @param <EXCEPTION> the exception type
   /// @param extractor the object transforming input object to an Iterable of desired ones
   /// @return a new assertion object whose object under test is the list of values extracted
   /// @since 3.7.0
-  /// @deprecated Use [#flatExtracting(Function)] with
-  ///             [ThrowingFunction.of][org.assertj.core.util.function.ThrowingFunction#of(org.assertj.core.util.function.ThrowingFunction)]
-  ///             to adapt an extractor that may throw a checked exception.
-  @Deprecated
   @CheckReturnValue
   public <U, C extends Collection<U>, EXCEPTION extends Exception> ObjectArrayAssert<U> flatExtracting(ThrowingExtractor<? super T, C, EXCEPTION> extractor) {
     return doFlatExtracting(extractor);
