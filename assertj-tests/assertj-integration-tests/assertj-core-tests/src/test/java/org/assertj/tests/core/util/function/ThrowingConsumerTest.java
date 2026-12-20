@@ -15,7 +15,8 @@
  */
 package org.assertj.tests.core.util.function;
 
-import static org.assertj.core.api.BDDAssertions.catchException;
+import static org.assertj.core.api.BDDAssertions.catchRuntimeException;
+import static org.assertj.core.api.BDDAssertions.catchThrowable;
 import static org.assertj.core.api.BDDAssertions.then;
 
 import java.io.IOException;
@@ -30,9 +31,19 @@ class ThrowingConsumerTest {
     // GIVEN
     ThrowingConsumer<Object> underTest = this::throwIllegalArgumentException;
     // WHEN
-    Exception exception = catchException(() -> underTest.accept(this));
+    RuntimeException exception = catchRuntimeException(() -> underTest.accept(this));
     // THEN
     then(exception).isInstanceOf(IllegalArgumentException.class);
+  }
+
+  @Test
+  void accept_should_rethrow_error() {
+    // GIVEN
+    ThrowingConsumer<Object> underTest = this::throwError;
+    // WHEN
+    Throwable throwable = catchThrowable(() -> underTest.accept(this));
+    // THEN
+    then(throwable).isInstanceOf(Error.class);
   }
 
   @Test
@@ -40,9 +51,19 @@ class ThrowingConsumerTest {
     // GIVEN
     ThrowingConsumer<Object> underTest = this::throwIOException;
     // WHEN
-    Exception exception = catchException(() -> underTest.accept(this));
+    RuntimeException exception = catchRuntimeException(() -> underTest.accept(this));
     // THEN
-    then(exception).isInstanceOf(RuntimeException.class).hasCauseInstanceOf(IOException.class);
+    then(exception).hasCauseInstanceOf(IOException.class);
+  }
+
+  @Test
+  void accept_should_wrap_throwable() {
+    // GIVEN
+    ThrowingConsumer<Object> underTest = this::throwThrowable;
+    // WHEN
+    Throwable throwable = catchThrowable(() -> underTest.accept(this));
+    // THEN
+    then(throwable).hasCauseInstanceOf(Throwable.class);
   }
 
   @Test
@@ -50,17 +71,35 @@ class ThrowingConsumerTest {
     // GIVEN
     ThrowingConsumer<Object> underTest = ThrowingConsumer.of(this::throwIOException);
     // WHEN
-    Exception exception = catchException(() -> underTest.accept(this));
+    RuntimeException exception = catchRuntimeException(() -> underTest.accept(this));
     // THEN
-    then(exception).isInstanceOf(RuntimeException.class).hasCauseInstanceOf(IOException.class);
+    then(exception).hasCauseInstanceOf(IOException.class);
+  }
+
+  @Test
+  void of_should_accept_method_reference_throwing_throwable() {
+    // GIVEN
+    ThrowingConsumer<Object> underTest = ThrowingConsumer.of(this::throwThrowable);
+    // WHEN
+    RuntimeException exception = catchRuntimeException(() -> underTest.accept(this));
+    // THEN
+    then(exception).hasCauseInstanceOf(Throwable.class);
+  }
+
+  private void throwIllegalArgumentException(Object input) {
+    throw new IllegalArgumentException();
   }
 
   private void throwIOException(Object input) throws IOException {
     throw new IOException();
   }
 
-  private void throwIllegalArgumentException(Object input) {
-    throw new IllegalArgumentException();
+  private void throwError(Object input) {
+    throw new Error();
+  }
+
+  private void throwThrowable(Object input) throws Throwable {
+    throw new Throwable();
   }
 
 }

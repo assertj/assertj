@@ -17,38 +17,39 @@ package org.assertj.core.util.function;
 
 import java.util.function.Consumer;
 
-/// A [Consumer] that allows invocation of code that throws a checked exception.
+/// A [Consumer] that allows invocation of code that throws any [Throwable].
 ///
 /// @param <T> the type of the input to the operation
 /// @since 3.28.0
 @FunctionalInterface
 public interface ThrowingConsumer<T> extends Consumer<T> {
 
-  /// Performs this operation on the given argument, possibly throwing a checked exception.
+  /// Performs this operation on the given argument, possibly throwing any [Throwable].
   ///
   /// @param input the input argument
-  /// @throws Exception on error
-  void acceptWithException(T input) throws Exception;
+  /// @throws Throwable on error
+  void acceptWithThrowable(T input) throws Throwable;
 
-  /// Default [Consumer#accept(Object)] that wraps any thrown checked exceptions (by default in a [RuntimeException]).
+  /// Default [Consumer#accept(Object)] that rethrows [RuntimeException] and [Error] as they are and wraps any other
+  /// [Throwable] in a [RuntimeException].
   ///
   /// @see Consumer#accept(Object)
   @Override
   default void accept(T input) {
     try {
-      acceptWithException(input);
-    } catch (RuntimeException e) {
+      acceptWithThrowable(input);
+    } catch (RuntimeException | Error e) {
       throw e;
-    } catch (Exception e) {
+    } catch (Throwable e) {
       throw new RuntimeException(e);
     }
   }
 
   /// Lambda friendly convenience method that can be used to create a [ThrowingConsumer] where the [#accept(Object)]
-  /// method wraps any checked exception thrown by the supplied lambda expression or method reference.
+  /// method wraps any checked [Throwable] thrown by the supplied lambda expression or method reference.
   ///
   /// This method can be especially useful when working with method references. It allows you to easily convert a
-  /// method that throws a checked exception into an instance compatible with a regular [Consumer].
+  /// method that declares a checked exception, including [Throwable], into an instance compatible with a regular [Consumer].
   ///
   /// For example:
   ///
