@@ -16,7 +16,6 @@
 package org.assertj.core.error;
 
 import static java.util.stream.Collectors.toList;
-import static org.assertj.core.util.Strings.escapePercent;
 import static org.assertj.core.util.Strings.join;
 
 import java.util.List;
@@ -46,7 +45,7 @@ public class ShouldBeEqualByComparingFieldByFieldRecursively extends BasicErrorM
                                                     .map(difference -> difference.multiLineDescription(representation))
                                                     .collect(toList())).with("%n%n".formatted());
     String recursiveComparisonConfigurationDescription = recursiveComparisonConfiguration.multiLineDescription(representation);
-    String differencesCount = differences.size() == 1 ? "difference:%n" : "%s differences:%n";
+    String differencesCount = differences.size() == 1 ? "difference:%n" : differences.size() + " differences:%n";
     // @format:off
     return new ShouldBeEqualByComparingFieldByFieldRecursively("%n" +
                                                                "Expecting actual:%n" +
@@ -55,11 +54,12 @@ public class ShouldBeEqualByComparingFieldByFieldRecursively extends BasicErrorM
                                                                "  %s%n" +
                                                                "when recursively comparing field by field, but found the following " + differencesCount +
                                                                "%n" +
-                                                               escapePercent(differencesDescription) + "%n" +
+                                                               "%s%n" +
                                                                "%n"+
                                                                "The recursive comparison was performed with this configuration:%n" +
-                                                               recursiveComparisonConfigurationDescription, // don't use %s to avoid AssertJ formatting String with ""
-                                                               actual, other, differences.size());
+                                                               "%s",
+                                                               actual, other, unquotedString(differencesDescription),
+                                                               unquotedString(recursiveComparisonConfigurationDescription));
     // @format:on
   }
 

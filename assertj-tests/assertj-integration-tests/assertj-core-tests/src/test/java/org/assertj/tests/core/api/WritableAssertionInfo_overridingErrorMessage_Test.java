@@ -65,4 +65,37 @@ class WritableAssertionInfo_overridingErrorMessage_Test {
                                .withMessage("An error message has already been set with overridingErrorMessage(String newErrorMessage)");
   }
 
+  @Test
+  void should_only_interpret_new_line_specifier_in_message() {
+    // GIVEN
+    WritableAssertionInfo info = new WritableAssertionInfo();
+    // WHEN
+    info.overridingErrorMessage("100% sure%n5%q");
+    // THEN
+    then(info.overridingErrorMessage()).isEqualTo("100% sure" + System.lineSeparator() + "5%q");
+  }
+
+  @Test
+  void should_only_interpret_new_line_specifier_in_supplied_message() {
+    // GIVEN
+    WritableAssertionInfo info = new WritableAssertionInfo();
+    // WHEN
+    info.overridingErrorMessage(() -> "100% sure%n5%q");
+    // THEN
+    then(info.overridingErrorMessage()).isEqualTo("100% sure" + System.lineSeparator() + "5%q");
+  }
+
+  @Test
+  void should_accept_null_messages() {
+    // GIVEN
+    WritableAssertionInfo info = new WritableAssertionInfo();
+    WritableAssertionInfo infoWithSupplier = new WritableAssertionInfo();
+    // WHEN
+    info.overridingErrorMessage((String) null);
+    infoWithSupplier.overridingErrorMessage(() -> null);
+    // THEN
+    then(info.overridingErrorMessage()).isNull();
+    then(infoWithSupplier.overridingErrorMessage()).isNull();
+  }
+
 }

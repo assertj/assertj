@@ -90,4 +90,18 @@ class ShouldNotBeEqualComparingFieldByFieldRecursively_create_Test {
                                    +
                                    "  \"Luke\"%n"));
   }
+
+  @Test
+  void should_not_interpret_format_specifiers_in_comparison_configuration() {
+    // GIVEN
+    RecursiveComparisonConfiguration recursiveComparisonConfiguration = new RecursiveComparisonConfiguration();
+    recursiveComparisonConfiguration.ignoreFieldsMatchingRegexes("x%d%n");
+    // WHEN
+    String message = shouldNotBeEqualComparingFieldByFieldRecursively("Yoda", "Luke", recursiveComparisonConfiguration,
+                                                                      REPRESENTATION).create(TEST_DESCRIPTION, REPRESENTATION);
+    // THEN
+    then(message).endsWith(recursiveComparisonConfiguration.multiLineDescription(REPRESENTATION))
+                 .contains("x%d%n");
+  }
+
 }

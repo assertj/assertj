@@ -17,7 +17,6 @@ package org.assertj.core.error;
 
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.error.GroupTypeDescription.getGroupTypeDescription;
-import static org.assertj.core.util.Strings.escapePercent;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -137,12 +136,11 @@ public class ShouldContain extends BasicErrorMessageFactory {
   }
 
   private ShouldContain(Object actual, List<String> directoryContent, String filterDescription) {
-    // not passing directoryContent and filterDescription as parameter to avoid AssertJ default String formatting
     super("%nExpecting directory:%n" +
           "  %s%n" +
-          "to contain at least one file matching " + escapePercent(filterDescription) + " but there was none.%n" +
-          "The directory content was:%n  " + escapePercent(directoryContent.toString()),
-          actual);
+          "to contain at least one file matching %s but there was none.%n" +
+          "The directory content was:%n  %s",
+          actual, unquotedString(filterDescription), unquotedString(directoryContent.toString()));
   }
 
 }

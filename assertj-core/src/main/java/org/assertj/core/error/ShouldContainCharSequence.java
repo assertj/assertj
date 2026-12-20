@@ -15,9 +15,6 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.util.Strings.escapePercent;
-import static org.assertj.core.util.Throwables.getStackTrace;
-
 import java.util.Set;
 
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
@@ -61,9 +58,9 @@ public class ShouldContainCharSequence extends BasicErrorMessageFactory {
                     "but did not.%n" +
                     "%n" +
                     "Throwable that failed the check:%n" +
-                    "%n" + escapePercent(getStackTrace(actual)); // to avoid AssertJ default String formatting
+                    "%n%s";
 
-    return new ShouldContainCharSequence(format, actual.getMessage(), sequence, StandardComparisonStrategy.instance());
+    return new ShouldContainCharSequence(format, actual, sequence);
   }
 
   /**
@@ -85,8 +82,8 @@ public class ShouldContainCharSequence extends BasicErrorMessageFactory {
                     "  %s%n" +
                     "%n" +
                     "Throwable that failed the check:%n" +
-                    "%n" + escapePercent(getStackTrace(actual)); // to avoid AssertJ default String formatting
-    return new ShouldContainCharSequence(format, actual.getMessage(), sequence, notFound, StandardComparisonStrategy.instance());
+                    "%n%s";
+    return new ShouldContainCharSequence(format, actual, sequence, notFound);
   }
 
   /**
@@ -214,6 +211,16 @@ public class ShouldContainCharSequence extends BasicErrorMessageFactory {
                                          "  %s %s",
                                          actual, notFound.iterator().next(), comparisonWay);
 
+  }
+
+  private ShouldContainCharSequence(String format, Throwable actual, CharSequence sequence) {
+    super(format, IndentWrapper.of(actual.getMessage()), IndentWrapper.of(sequence), stackTraceOf(actual));
+  }
+
+  private ShouldContainCharSequence(String format, Throwable actual, CharSequence[] values,
+                                    Set<? extends CharSequence> notFound) {
+    super(format, IndentWrapper.of(actual.getMessage()), IndentWrapper.of(values), notFound,
+          stackTraceOf(actual));
   }
 
   private ShouldContainCharSequence(String format, CharSequence actual, CharSequence sequence,

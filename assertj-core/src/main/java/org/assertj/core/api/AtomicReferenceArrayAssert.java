@@ -19,7 +19,6 @@ import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.filter.Filters.filter;
-import static org.assertj.core.description.Description.mostRelevantDescription;
 import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.extractor.Extractors.extractedDescriptionOf;
 import static org.assertj.core.extractor.Extractors.extractedDescriptionOfMethod;
@@ -2091,7 +2090,7 @@ public class AtomicReferenceArrayAssert<T>
   public ObjectArrayAssert<Object> extracting(String fieldOrProperty) {
     Object[] values = FieldsOrPropertiesExtractor.extract(array, byName(fieldOrProperty));
     String extractedDescription = extractedDescriptionOf(fieldOrProperty);
-    String description = mostRelevantDescription(info.description(), extractedDescription);
+    Description description = info.descriptionOrDefault(extractedDescription);
     return new ObjectArrayAssert<>(values).withAssertionState(myself).as(description);
   }
 
@@ -2145,7 +2144,7 @@ public class AtomicReferenceArrayAssert<T>
     @SuppressWarnings("unchecked")
     P[] values = (P[]) FieldsOrPropertiesExtractor.extract(array, byName(fieldOrProperty));
     String extractedDescription = extractedDescriptionOf(fieldOrProperty);
-    String description = mostRelevantDescription(info.description(), extractedDescription);
+    Description description = info.descriptionOrDefault(extractedDescription);
     return new ObjectArrayAssert<>(values).withAssertionState(myself).as(description);
   }
 
@@ -2205,7 +2204,7 @@ public class AtomicReferenceArrayAssert<T>
     Object[] values = FieldsOrPropertiesExtractor.extract(array, byName(propertiesOrFields));
     Tuple[] result = Arrays.copyOf(values, values.length, Tuple[].class);
     String extractedDescription = extractedDescriptionOf(propertiesOrFields);
-    String description = mostRelevantDescription(info.description(), extractedDescription);
+    Description description = info.descriptionOrDefault(extractedDescription);
     return new ObjectArrayAssert<>(result).withAssertionState(myself).as(description);
   }
 
@@ -2403,7 +2402,7 @@ public class AtomicReferenceArrayAssert<T>
   public ObjectArrayAssert<Object> extractingResultOf(String method) {
     Object[] values = FieldsOrPropertiesExtractor.extract(array, resultOf(method));
     String extractedDescription = extractedDescriptionOfMethod(method);
-    String description = mostRelevantDescription(info.description(), extractedDescription);
+    Description description = info.descriptionOrDefault(extractedDescription);
     return new ObjectArrayAssert<>(values).withAssertionState(myself).as(description);
   }
 
@@ -2455,7 +2454,7 @@ public class AtomicReferenceArrayAssert<T>
     @SuppressWarnings("unchecked")
     P[] values = (P[]) FieldsOrPropertiesExtractor.extract(array, resultOf(method));
     String extractedDescription = extractedDescriptionOfMethod(method);
-    String description = mostRelevantDescription(info.description(), extractedDescription);
+    Description description = info.descriptionOrDefault(extractedDescription);
     return new ObjectArrayAssert<>(values).withAssertionState(myself).as(description);
   }
 

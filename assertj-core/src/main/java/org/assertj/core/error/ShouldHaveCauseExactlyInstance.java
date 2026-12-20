@@ -15,9 +15,6 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.util.Strings.escapePercent;
-import static org.assertj.core.util.Throwables.getStackTrace;
-
 /**
  * Creates an error message indicating that an assertion that verifies that a {@link Throwable} have a cause
  * <b>exactly</b> instance of a certain type.
@@ -46,12 +43,12 @@ public class ShouldHaveCauseExactlyInstance extends BasicErrorMessageFactory {
           "but was an instance of:%n" +
           "  %s%n" +
           "Throwable that failed the check:%n" +
-          "%n" + escapePercent(getStackTrace(actual)),
-          expectedCauseType, actual.getCause().getClass());
+          "%n%s",
+          expectedCauseType, actual.getCause().getClass(), stackTraceOf(actual));
   }
 
   private ShouldHaveCauseExactlyInstance(Class<? extends Throwable> expectedCauseType, Throwable actual) {
     super("%nExpecting a throwable with cause being exactly an instance of:%n  %s%nbut current throwable has no cause." +
-          "%nThrowable that failed the check:%n" + escapePercent(getStackTrace(actual)), expectedCauseType);
+          "%nThrowable that failed the check:%n%s", expectedCauseType, stackTraceOf(actual));
   }
 }

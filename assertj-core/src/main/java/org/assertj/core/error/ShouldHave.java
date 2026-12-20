@@ -47,8 +47,7 @@ public class ShouldHave extends BasicErrorMessageFactory {
     super("%n" +
           "Expecting actual:%n" +
           "  %s%n" +
-          // use concatenation to avoid the string to be double quoted later on
-          "to have:%n" + join.conditionDescriptionWithStatus(actual),
-          actual);
+          "to have:%n%s",
+          actual, unquotedString(join.conditionDescriptionWithStatus(actual).toString()));
   }
 }

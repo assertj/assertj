@@ -15,7 +15,7 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.error.UnsatisfiedRequirement.describeErrors;
+import static org.assertj.core.error.UnsatisfiedRequirement.unquotedErrors;
 
 import java.util.List;
 
@@ -61,7 +61,7 @@ public class ShouldSatisfyOnlyOnce extends BasicErrorMessageFactory {
   // 0 satisfied — show all per-element errors
   private ShouldSatisfyOnlyOnce(Iterable<?> actual, List<UnsatisfiedRequirement> unsatisfiedRequirements,
                                 AssertionInfo info) {
-    super(NO_ELEMENT_SATISFIED_REQUIREMENTS + "%n%n" + describeErrors(unsatisfiedRequirements, info), actual);
+    super(NO_ELEMENT_SATISFIED_REQUIREMENTS + "%n%n%s", actual, unquotedErrors(unsatisfiedRequirements, info));
   }
 
   // 2+ satisfied — show which passed + why others failed
@@ -69,9 +69,8 @@ public class ShouldSatisfyOnlyOnce extends BasicErrorMessageFactory {
                                 List<UnsatisfiedRequirement> unsatisfiedRequirements, AssertionInfo info) {
     super(MORE_THAN_ONE_ELEMENT_SATISFIED_REQUIREMENTS
           + (unsatisfiedRequirements.isEmpty() ? ""
-              : "%n%nElements which did not satisfy the requirements:%n%n"
-                + describeErrors(unsatisfiedRequirements, info)),
-          actual, satisfiedElements.size(), satisfiedElements);
+              : "%n%nElements which did not satisfy the requirements:%n%n%s"),
+          actual, satisfiedElements.size(), satisfiedElements, unquotedErrors(unsatisfiedRequirements, info));
   }
 
 }

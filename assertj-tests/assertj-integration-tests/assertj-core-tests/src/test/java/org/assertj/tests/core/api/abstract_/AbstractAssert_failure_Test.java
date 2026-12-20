@@ -64,4 +64,12 @@ class AbstractAssert_failure_Test {
     then(error).hasMessage("[test context] my 5 errors ! %s");
   }
 
+  @Test
+  void should_unescape_percent_in_message_without_args() {
+    // WHEN
+    AssertionError error = assertion.failure("100%%");
+    // THEN
+    then(error).hasMessage("100%");
+  }
+
 }

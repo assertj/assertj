@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 open module org.assertj.tests.core {
+  requires jdk.compiler;
   requires com.fasterxml.jackson.core;
   requires com.fasterxml.jackson.databind;
   requires com.google.common;

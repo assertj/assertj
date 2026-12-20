@@ -1438,7 +1438,7 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
 
   private void describeRegisteredErrorMessagesForTypes(StringBuilder description) {
     if (!typeMessages.isEmpty()) {
-      description.append("- these types had overridden error messages:%n");
+      description.append("- these types had overridden error messages:%n".formatted());
       describeErrorMessagesForType(description);
     }
   }

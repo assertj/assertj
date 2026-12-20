@@ -15,9 +15,6 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.util.Strings.escapePercent;
-import static org.assertj.core.util.Throwables.getStackTrace;
-
 /** .
  * Creates an error message indicating that an assertion
  * that verifies that a {@link Throwable} have a certain cause
@@ -54,8 +51,7 @@ public class ShouldHaveCauseReference extends BasicErrorMessageFactory {
           + "but was:%n"
           + "  %s%n"
           + "actual cause that failed the check:%n"
-          + "%n"
-          + escapePercent(getStackTrace(actualCause)),
-          expectedCause, actualCause);
+          + "%n%s",
+          expectedCause, actualCause, stackTraceOf(actualCause));
   }
 }

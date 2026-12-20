@@ -53,4 +53,10 @@ class BasicErrorMessageFactory_unquotedString_Test {
       return unquotedString(string);
     }
   }
+
+  @Test
+  void should_accept_null() {
+    then(unquotedString(null)).hasToString("null");
+  }
+
 }

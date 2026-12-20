@@ -92,8 +92,8 @@ public class ShouldContainSubsequenceOfCharSequence extends BasicErrorMessageFac
                                                         .map(entry -> "- the %s occurrence of \"%s\" was not found".formatted(ordinal(entry.getValue()
                                                                                                                                       + 1),
                                                                                                                               entry.getKey()))
-                                                        .collect(joining("%n"));
-      detailedErrorMessage = "But:%n" + detailedErrorMessage;
+                                                        .collect(joining("%n".formatted()));
+      detailedErrorMessage = "But:%n".formatted() + detailedErrorMessage;
     }
 
     return new ShouldContainSubsequenceOfCharSequence("%nExpecting actual:%n" +
@@ -101,8 +101,8 @@ public class ShouldContainSubsequenceOfCharSequence extends BasicErrorMessageFac
                                                       "to contain the following CharSequences in this order (possibly with other values between them):%n"
                                                       +
                                                       "  %s%n" +
-                                                      detailedErrorMessage + "%n%s",
-                                                      actual, strings, comparisonStrategy);
+                                                      "%s%n%s",
+                                                      actual, strings, detailedErrorMessage, comparisonStrategy);
   }
 
   /**
@@ -135,7 +135,7 @@ public class ShouldContainSubsequenceOfCharSequence extends BasicErrorMessageFac
   }
 
   private ShouldContainSubsequenceOfCharSequence(String format, CharSequence actual, CharSequence[] strings,
-                                                 ComparisonStrategy comparisonStrategy) {
-    super(format, IndentWrapper.of(actual), IndentWrapper.of(strings), comparisonStrategy);
+                                                 String detailedErrorMessage, ComparisonStrategy comparisonStrategy) {
+    super(format, IndentWrapper.of(actual), IndentWrapper.of(strings), unquotedString(detailedErrorMessage), comparisonStrategy);
   }
 }

@@ -74,17 +74,26 @@ public class UnsatisfiedRequirement {
                   representation.toStringOf(elementNotSatisfyingRequirements), index, describeError(representation));
   }
 
-  /**
-   * Describes all unsatisfied requirements.
-   *
-   * @param unsatisfiedRequirements the unsatisfied requirements
-   * @param info assertion information
-   * @return the combined description
-   */
+  /// Describes all unsatisfied requirements.
+  ///
+  /// Any `%` is escaped so that the description can be concatenated to a format string.
+  ///
+  /// @param unsatisfiedRequirements the unsatisfied requirements
+  /// @param info assertion information
+  /// @return the combined description
   public static String describeErrors(List<UnsatisfiedRequirement> unsatisfiedRequirements, AssertionInfo info) {
-    return escapePercent(unsatisfiedRequirements.stream()
-                                                .map(unsatisfiedRequirement -> unsatisfiedRequirement.describe(info))
-                                                .collect(joining("%n%n".formatted())));
+    return escapePercent(joinDescriptions(unsatisfiedRequirements, info));
+  }
+
+  /// Same as [#describeErrors(List, AssertionInfo)] but to pass as a `%s` argument: nothing is escaped, nor quoted.
+  static CharSequence unquotedErrors(List<UnsatisfiedRequirement> unsatisfiedRequirements, AssertionInfo info) {
+    return new UnquotedString(joinDescriptions(unsatisfiedRequirements, info));
+  }
+
+  private static String joinDescriptions(List<UnsatisfiedRequirement> unsatisfiedRequirements, AssertionInfo info) {
+    return unsatisfiedRequirements.stream()
+                                  .map(unsatisfiedRequirement -> unsatisfiedRequirement.describe(info))
+                                  .collect(joining("%n%n".formatted()));
   }
 
   private String describeError(Representation representation) {

@@ -92,18 +92,18 @@ public class ShouldContainSubsequence extends BasicErrorMessageFactory {
   private ShouldContainSubsequence(Object actual, Object subsequence, int subsequenceIndex,
                                    ComparisonStrategy comparisonStrategy) {
     // Failed to find token at subsequence index %s in actual:%n %s
-    super("%nExpecting actual to contain the specified subsequence but failed to find the element at subsequence index %s in actual"
-          + describeComparisonStrategy(comparisonStrategy) + ":%n"
+    super("%nExpecting actual to contain the specified subsequence but failed to find the element at subsequence index %s in actual%s:%n"
           + "subsequence element not found in actual:%n"
           + "  %s%n"
           + "actual:%n"
           + "  %s%n"
           + "subsequence:%n  %s",
-          subsequenceIndex, Array.get(subsequence, subsequenceIndex), actual, subsequence);
+          subsequenceIndex, describeComparisonStrategy(comparisonStrategy), Array.get(subsequence, subsequenceIndex), actual,
+          subsequence);
   }
 
-  private static String describeComparisonStrategy(ComparisonStrategy comparisonStrategy) {
-    return comparisonStrategy == StandardComparisonStrategy.instance() ? ""
-        : " when comparing elements using " + comparisonStrategy;
+  private static CharSequence describeComparisonStrategy(ComparisonStrategy comparisonStrategy) {
+    return unquotedString(comparisonStrategy == StandardComparisonStrategy.instance() ? ""
+        : " when comparing elements using " + comparisonStrategy);
   }
 }

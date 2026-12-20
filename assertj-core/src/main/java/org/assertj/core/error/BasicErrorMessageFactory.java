@@ -16,14 +16,13 @@
 package org.assertj.core.error;
 
 import static java.util.Objects.deepEquals;
-import static java.util.Objects.requireNonNull;
 import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION_PROVIDER;
 import static org.assertj.core.util.Objects.HASH_CODE_PRIME;
 import static org.assertj.core.util.Objects.hashCodeFor;
 import static org.assertj.core.util.Strings.quote;
+import static org.assertj.core.util.Throwables.getStackTrace;
 
 import java.util.Arrays;
-import java.util.Objects;
 
 import org.assertj.core.description.Description;
 import org.assertj.core.presentation.Representation;
@@ -40,57 +39,6 @@ public class BasicErrorMessageFactory implements ErrorMessageFactory {
   /** The error message arguments. */
   protected final Object[] arguments;
 
-  private MessageFormatter formatter = MessageFormatter.instance();
-
-  /**
-   * To avoid quoted String in message format.
-   */
-  private static class UnquotedString implements CharSequence {
-
-    private final String string;
-
-    private UnquotedString(String string) {
-      this.string = requireNonNull(string, "string is mandatory");
-    }
-
-    @Override
-    public int length() {
-      return string.length();
-    }
-
-    @Override
-    public char charAt(int index) {
-      return string.charAt(index);
-    }
-
-    @Override
-    public CharSequence subSequence(int start, int end) {
-      return string.subSequence(start, end);
-    }
-
-    @Override
-    public String toString() {
-      return string;
-    }
-
-    @Override
-    public int hashCode() {
-      final int prime = 31;
-      int result = 1;
-      result = prime * result + ((string == null) ? 0 : string.hashCode());
-      return result;
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-      if (this == obj) return true;
-      if (obj == null) return false;
-      if (getClass() != obj.getClass()) return false;
-      UnquotedString other = (UnquotedString) obj;
-      return Objects.equals(string, other.string);
-    }
-  }
-
   /**
    * Creates a new <code>{@link BasicErrorMessageFactory}</code>.
    *
@@ -105,17 +53,29 @@ public class BasicErrorMessageFactory implements ErrorMessageFactory {
   /** {@inheritDoc} */
   @Override
   public String create(Description description, Representation representation) {
-    return formatter.format(description, representation, format, arguments);
+    return MessageFormatter.instance().format(description, representation, format, arguments);
   }
 
-  /**
-   * Return a string who will be unquoted in message format (without '')
-   *
-   * @param string the string who will be unquoted.
-   * @return an unquoted string in message format.
-   */
+  /// Wraps the given string so that it is included as is in the error message: it is neither quoted nor interpreted as a
+  /// format string.
+  ///
+  /// Use it to pass already rendered text (stack traces, descriptions, ...) as a `%s` argument instead of concatenating it
+  /// to the format string, where any `%` it contains would be interpreted as a format specifier.
+  ///
+  /// @param string the string to include as is, `null` is included as `"null"` without quotes.
+  /// @return the wrapped string.
   protected static CharSequence unquotedString(String string) {
-    return new UnquotedString(string);
+    return new UnquotedString(String.valueOf(string));
+  }
+
+  /// Returns the stack trace of the given throwable, to pass as a `%s` argument of the error message.
+  ///
+  /// The stack trace is included as is in the error message, see [#unquotedString(String)].
+  ///
+  /// @param throwable the throwable to get the stack trace of.
+  /// @return the stack trace to include in the error message.
+  protected static CharSequence stackTraceOf(Throwable throwable) {
+    return unquotedString(getStackTrace(throwable));
   }
 
   @Override

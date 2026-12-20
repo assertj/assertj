@@ -49,7 +49,7 @@ public class HamcrestCondition<T> extends Condition<T> {
    */
   public HamcrestCondition(Matcher<? extends T> matcher) {
     this.matcher = matcher;
-    as(describeMatcher());
+    as("%s", describeMatcher());
   }
 
   /**

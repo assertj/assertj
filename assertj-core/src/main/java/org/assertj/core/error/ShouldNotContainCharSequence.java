@@ -15,9 +15,6 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.util.Strings.escapePercent;
-import static org.assertj.core.util.Throwables.getStackTrace;
-
 import java.util.Set;
 
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
@@ -32,6 +29,16 @@ import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
  * @author Mikhail Mazursky
  */
 public class ShouldNotContainCharSequence extends BasicErrorMessageFactory {
+
+  private ShouldNotContainCharSequence(String format, Throwable actual, CharSequence sequence) {
+    super(format, IndentWrapper.of(actual.getMessage()), IndentWrapper.of(sequence), stackTraceOf(actual));
+  }
+
+  private ShouldNotContainCharSequence(String format, Throwable actual, CharSequence[] values,
+                                       Set<? extends CharSequence> found) {
+    super(format, IndentWrapper.of(actual.getMessage()), IndentWrapper.of(values), found,
+          stackTraceOf(actual));
+  }
 
   private ShouldNotContainCharSequence(String format, CharSequence actual, CharSequence sequence,
                                        ComparisonStrategy comparisonStrategy) {
@@ -89,9 +96,9 @@ public class ShouldNotContainCharSequence extends BasicErrorMessageFactory {
                     "but did:%n" +
                     "%n" +
                     "Throwable that failed the check:%n" +
-                    "%n" + escapePercent(getStackTrace(actual)); // to avoid AssertJ default String formatting
+                    "%n%s";
 
-    return new ShouldNotContainCharSequence(format, actual.getMessage(), sequence, StandardComparisonStrategy.instance());
+    return new ShouldNotContainCharSequence(format, actual, sequence);
   }
 
   /**
@@ -113,9 +120,9 @@ public class ShouldNotContainCharSequence extends BasicErrorMessageFactory {
                     "  %s%n" +
                     "%n" +
                     "Throwable that failed the check:%n" +
-                    "%n" + escapePercent(getStackTrace(actual)); // to avoid AssertJ default String formatting
+                    "%n%s";
 
-    return new ShouldNotContainCharSequence(format, actual.getMessage(), sequence, found, StandardComparisonStrategy.instance());
+    return new ShouldNotContainCharSequence(format, actual, sequence, found);
   }
 
   /**

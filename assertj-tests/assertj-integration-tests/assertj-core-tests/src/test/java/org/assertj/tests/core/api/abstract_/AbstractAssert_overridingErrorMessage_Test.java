@@ -15,9 +15,11 @@
  */
 package org.assertj.tests.core.api.abstract_;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 import org.assertj.core.api.AbstractAssert;
@@ -114,6 +116,32 @@ class AbstractAssert_overridingErrorMessage_Test {
                                                      .isEqualTo(expected));
     // THEN
     then(error).hasMessage("[test] new error message, expected value was : '8'");
+  }
+
+  @Test
+  void should_not_interpret_format_specifiers_in_args() {
+    // WHEN
+    var error = expectAssertionError(() -> assertions.overridingErrorMessage("got %s", "50%name 10%s").isEqualTo(8L));
+    // THEN
+    then(error).hasMessage("got 50%name 10%s");
+  }
+
+  @Test
+  void should_interpret_new_line_specifier_in_supplied_message() {
+    // WHEN
+    var error = expectAssertionError(() -> assertions.overridingErrorMessage(() -> "100%:%nerror").isEqualTo(8L));
+    // THEN
+    then(error).hasMessage("100%:" + System.lineSeparator() + "error");
+  }
+
+  @Test
+  void should_not_interpret_format_specifiers_in_args_after_navigation() {
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(List.of("a")).overridingErrorMessage("got %s", "50%name")
+                                                                   .first()
+                                                                   .isEqualTo("b"));
+    // THEN
+    then(error).hasMessage("[List check first element] got 50%name");
   }
 
 }

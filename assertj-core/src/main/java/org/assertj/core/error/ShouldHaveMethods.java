@@ -112,31 +112,33 @@ public class ShouldHaveMethods extends BasicErrorMessageFactory {
 
   private ShouldHaveMethods(Class<?> actual, Set<String> expected, String modifier, Set<String> missing,
                             Map<String, String> nonMatching, boolean declared) {
-    super(modifierMessageFormat(declared, modifier, missing, nonMatching),
-          modifierMessageArguments(actual, expected, missing, nonMatching));
+    super(modifierMessageFormat(declared, missing, nonMatching),
+          modifierMessageArguments(actual, expected, modifier, missing, nonMatching));
   }
 
-  private static String modifierMessageFormat(boolean declared, String modifier, Set<String> missing,
+  private static String modifierMessageFormat(boolean declared, Set<String> missing,
                                               Map<String, String> nonMatching) {
     StringBuilder format = new StringBuilder("%n" +
                                              "Expecting%n" +
                                              "  %s%n" +
-                                             "to have " + (declared ? "declared " : "") + modifier + " methods:%n" +
+                                             "to have " + (declared ? "declared " : "") + "%s methods:%n" +
                                              "  %s");
     if (!missing.isEmpty()) format.append("%n" +
                                           "but could not find:%n" +
                                           "  %s");
     if (!nonMatching.isEmpty()) format.append("%n" +
-                                              (missing.isEmpty() ? "but" : "and") + " the following are not " + modifier + ":%n" +
+                                              (missing.isEmpty() ? "but" : "and") + " the following are not %s:%n" +
                                               "  %s");
     return format.toString();
   }
 
-  private static Object[] modifierMessageArguments(Class<?> actual, Set<String> expected, Set<String> missing,
+  private static Object[] modifierMessageArguments(Class<?> actual, Set<String> expected, String modifier,
+                                                   Set<String> missing,
                                                    Map<String, String> nonMatching) {
-    List<Object> arguments = new ArrayList<>(List.of(actual, expected));
+    CharSequence unquotedModifier = unquotedString(String.valueOf(modifier));
+    List<Object> arguments = new ArrayList<>(List.of(actual, unquotedModifier, expected));
     if (!missing.isEmpty()) arguments.add(missing);
-    if (!nonMatching.isEmpty()) arguments.add(nonMatching);
+    if (!nonMatching.isEmpty()) arguments.addAll(List.of(unquotedModifier, nonMatching));
     return arguments.toArray();
   }
 
@@ -145,8 +147,8 @@ public class ShouldHaveMethods extends BasicErrorMessageFactory {
     super("%n" +
           "Expecting%n" +
           "  %s%n" +
-          "not to have any " + (declared ? "declared " : "")
-          + (modifier != null && !modifier.isEmpty() ? modifier + " " : "") + "methods but it has the following:%n" +
-          "  %s", actual, actualMethodsHavingModifier);
+          "not to have any " + (declared ? "declared " : "") + "%smethods but it has the following:%n" +
+          "  %s",
+          actual, unquotedString(modifier != null && !modifier.isEmpty() ? modifier + " " : ""), actualMethodsHavingModifier);
   }
 }

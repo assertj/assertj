@@ -17,6 +17,7 @@ package org.assertj.core.condition;
 
 import static java.util.Objects.requireNonNull;
 import static org.assertj.core.util.Lists.list;
+import static org.assertj.core.util.Strings.formatOrPlainText;
 
 import java.util.function.Function;
 
@@ -88,7 +89,7 @@ public class MappedCondition<FROM, TO> extends Condition<FROM> {
   public static <FROM, TO> MappedCondition<FROM, TO> mappedCondition(Function<FROM, TO> mapping, Condition<TO> condition,
                                                                      String mappingDescription, Object... args) {
     requireNonNull(mappingDescription, "The given mappingDescription should not be null");
-    return new MappedCondition<>(mapping, condition, mappingDescription.formatted(args));
+    return new MappedCondition<>(mapping, condition, formatOrPlainText(mappingDescription, args));
   }
 
   /**
@@ -124,7 +125,7 @@ public class MappedCondition<FROM, TO> extends Condition<FROM> {
   public boolean matches(FROM value) {
     TO mappedObject = mapping.apply(value);
     String desc = buildMappingDescription(value, mappedObject);
-    describedAs(desc);
+    describedAs("%s", desc);
     return condition.matches(mappedObject);
   }
 

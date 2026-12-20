@@ -45,11 +45,11 @@ public class ShouldOnlyHaveElementsOfTypes extends BasicErrorMessageFactory {
           "to only have instances of:%n" +
           "  %s%n" +
           "but these elements are not:%n" +
-          "  [" + resolveClassNames(nonMatchingElements) + "]",
-          actual, types);
+          "  [%s]",
+          actual, types, resolveClassNames(nonMatchingElements));
   }
 
-  private static String resolveClassNames(Iterable<?> elements) {
+  private static CharSequence resolveClassNames(Iterable<?> elements) {
     StringBuilder builder = new StringBuilder();
 
     for (Object element : elements) {
@@ -65,7 +65,7 @@ public class ShouldOnlyHaveElementsOfTypes extends BasicErrorMessageFactory {
       }
     }
 
-    return builder.toString();
+    return unquotedString(builder.toString());
   }
 
 }

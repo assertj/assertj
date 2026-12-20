@@ -16,6 +16,7 @@
 package org.assertj.core.condition;
 
 import static java.util.Objects.requireNonNull;
+import static org.assertj.core.util.Strings.formatIfArgs;
 
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -107,7 +108,7 @@ public final class VerboseCondition<T> extends Condition<T> {
 
   private VerboseCondition(Predicate<T> predicate, String description, Function<T, String> objectUnderTestDescriptor) {
     super(predicate, description);
-    this.description = description;
+    this.description = description == null ? null : formatIfArgs(description);
     this.objectUnderTestDescriptor = requireNonNull(objectUnderTestDescriptor,
                                                     "The objectUnderTest descriptor function must not be null, if you don't need one, consider using the basic Condition(Predicate<T> predicate, String description, Object... args) constructor");
   }
@@ -115,7 +116,7 @@ public final class VerboseCondition<T> extends Condition<T> {
   @Override
   public boolean matches(T objectUnderTest) {
     boolean matches = super.matches(objectUnderTest);
-    describedAs(buildVerboseDescription(objectUnderTest, matches));
+    describedAs("%s", buildVerboseDescription(objectUnderTest, matches));
     return matches;
   }
 

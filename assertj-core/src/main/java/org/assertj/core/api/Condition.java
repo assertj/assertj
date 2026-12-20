@@ -147,7 +147,7 @@ public class Condition<T> implements Descriptable<Condition<T>> {
    */
   public Description conditionDescriptionWithStatus(T actual) {
     Status status = status(actual);
-    return new TextDescription(status.label + " " + description().value());
+    return new TextDescription("%s %s", status.label, description().value());
   }
 
   /**

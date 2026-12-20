@@ -17,7 +17,6 @@ package org.assertj.core.error;
 
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.data.MapEntry.entry;
-import static org.assertj.core.util.Strings.escapePercent;
 
 import java.util.List;
 import java.util.Map;
@@ -57,12 +56,14 @@ public class ShouldContainEntries extends BasicErrorMessageFactory {
                                     buildValueDifferences(actual, entriesWithWrongValue, representation));
   }
 
-  private static <K, V> List<String> buildValueDifferences(Map<? extends K, ? extends V> actual,
+  private static <K, V> CharSequence buildValueDifferences(Map<? extends K, ? extends V> actual,
                                                            Set<Entry<? extends K, ? extends V>> entriesWithWrongValues,
                                                            Representation representation) {
-    return entriesWithWrongValues.stream()
-                                 .map(entryWithWrongValue -> valueDifference(actual, entryWithWrongValue, representation))
-                                 .toList();
+    return unquotedString(entriesWithWrongValues.stream()
+                                                .map(entryWithWrongValue -> valueDifference(actual, entryWithWrongValue,
+                                                                                            representation))
+                                                .toList()
+                                                .toString());
   }
 
   private static <K, V> List<K> getKeys(Set<Entry<? extends K, ? extends V>> entries) {
@@ -77,8 +78,7 @@ public class ShouldContainEntries extends BasicErrorMessageFactory {
     K key = entryWithWrongValue.getKey();
     MapEntry<K, ? extends V> actualEntry = entry(key, actual.get(key));
     V expectedValue = entryWithWrongValue.getValue();
-    return escapePercent("%s (expected: %s)".formatted(representation.toStringOf(actualEntry),
-                                                       representation.toStringOf(expectedValue)));
+    return "%s (expected: %s)".formatted(representation.toStringOf(actualEntry), representation.toStringOf(expectedValue));
   }
 
   private <K, V> ShouldContainEntries(Map<? extends K, ? extends V> actual,
@@ -95,20 +95,20 @@ public class ShouldContainEntries extends BasicErrorMessageFactory {
 
   private <K, V> ShouldContainEntries(Map<? extends K, ? extends V> actual,
                                       Entry<? extends K, ? extends V>[] expectedEntries,
-                                      List<String> valueDifferences) {
+                                      CharSequence valueDifferences) {
     super("%nExpecting map:%n" +
           "  %s%n" +
           "to contain entries:%n" +
           "  %s%n" +
           "but the following map entries had different values:%n" +
-          "  " + valueDifferences,
+          "  %s",
           actual, expectedEntries, valueDifferences);
   }
 
   private <K, V> ShouldContainEntries(Map<? extends K, ? extends V> actual,
                                       Entry<? extends K, ? extends V>[] expectedEntries,
                                       Iterable<? extends K> keysNotFound,
-                                      List<String> valueDifferences) {
+                                      CharSequence valueDifferences) {
     super("%nExpecting map:%n" +
           "  %s%n" +
           "to contain entries:%n" +
@@ -116,8 +116,8 @@ public class ShouldContainEntries extends BasicErrorMessageFactory {
           "but could not find the following map keys:%n" +
           "  %s%n" +
           "and the following map entries had different values:%n" +
-          "  " + valueDifferences,
-          actual, expectedEntries, keysNotFound);
+          "  %s",
+          actual, expectedEntries, keysNotFound, valueDifferences);
   }
 
 }

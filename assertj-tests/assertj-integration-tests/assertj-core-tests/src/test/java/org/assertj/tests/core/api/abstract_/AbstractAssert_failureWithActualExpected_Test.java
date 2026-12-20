@@ -86,4 +86,13 @@ class AbstractAssert_failureWithActualExpected_Test {
     then(afe.getActual().getEphemeralValue()).isSameAs(actual);
     then(afe.getExpected().getEphemeralValue()).isSameAs(expected);
   }
+
+  @Test
+  void should_unescape_percent_in_message_without_args() {
+    // WHEN
+    AssertionError error = assertion.failureWithActualExpected(actual, expected, "100%%");
+    // THEN
+    then(error).hasMessage("100%");
+  }
+
 }

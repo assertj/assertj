@@ -15,9 +15,6 @@
  */
 package org.assertj.core.error.future;
 
-import static org.assertj.core.util.Strings.escapePercent;
-import static org.assertj.core.util.Throwables.getStackTrace;
-
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
 import java.util.concurrent.Future;
@@ -33,13 +30,13 @@ public class ShouldBeCompletedWithin extends BasicErrorMessageFactory {
                                                                     + "Expecting%n"
                                                                     + "  <%s>%n"
                                                                     + "to be completed within %s.%n%n"
-                                                                    + "exception caught while trying to get the future result: ";
+                                                                    + "exception caught while trying to get the future result: %s";
 
   private static final String SHOULD_BE_COMPLETED_WITHIN = "%n"
                                                            + "Expecting%n"
                                                            + "  <%s>%n"
                                                            + "to be completed within %s %s.%n%n"
-                                                           + "exception caught while trying to get the future result: ";
+                                                           + "exception caught while trying to get the future result: %s";
 
   /**
    * Creates a timeout error using a duration.
@@ -68,14 +65,12 @@ public class ShouldBeCompletedWithin extends BasicErrorMessageFactory {
   }
 
   private ShouldBeCompletedWithin(Future<?> actual, Duration duration, Exception exception) {
-    // don't put the stack trace as a parameter to avoid AssertJ default String formatting
-    super(SHOULD_BE_COMPLETED_WITHIN_DURATION + escapePercent(getStackTrace(exception)), actual, duration);
+    super(SHOULD_BE_COMPLETED_WITHIN_DURATION, actual, duration, stackTraceOf(exception));
   }
 
   private ShouldBeCompletedWithin(Future<?> actual, long timeout, TimeUnit timeUnit, Exception exception) {
-    // don't put the stack trace as a parameter to avoid AssertJ default String formatting
     // ChronoUnit toString looks better than TimeUnit
-    super(SHOULD_BE_COMPLETED_WITHIN + escapePercent(getStackTrace(exception)), actual, timeout, toChronoUnit(timeUnit));
+    super(SHOULD_BE_COMPLETED_WITHIN, actual, timeout, toChronoUnit(timeUnit), stackTraceOf(exception));
   }
 
   private static ChronoUnit toChronoUnit(TimeUnit timeUnit) {

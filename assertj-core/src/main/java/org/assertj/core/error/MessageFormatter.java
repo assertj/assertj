@@ -16,11 +16,14 @@
 package org.assertj.core.error;
 
 import static java.util.Objects.requireNonNull;
+import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
 import static org.assertj.core.util.Strings.formatIfArgs;
 
 import org.assertj.core.api.comparisonstrategy.AbstractComparisonStrategy;
 import org.assertj.core.description.Description;
+import org.assertj.core.presentation.CompositeRepresentation;
 import org.assertj.core.presentation.Representation;
+import org.assertj.core.presentation.StandardRepresentation;
 
 /**
  * Formats the messages to be included in assertion errors.
@@ -43,23 +46,22 @@ public class MessageFormatter {
 
   private MessageFormatter() {}
 
-  /**
-   * Interprets a printf-style format {@code String} for failed assertion messages. It is similar to
-   * <code>{@link String#format(String, Object...)}</code>, except for:
-   * <ol>
-   * <li>the value of the given <code>{@link Description}</code> is used as the first argument referenced in the format
-   * string</li>
-   * <li>each of the arguments in the given array is converted to a {@code String} by invoking
-   * <code>{@link org.assertj.core.presentation.Representation#toStringOf(Object)}</code>.
-   * </ol>
-   * 
-   * @param d the description of the failed assertion, may be {@code null}.
-   * @param p the Representation used
-   * @param format the format string.
-   * @param args arguments referenced by the format specifiers in the format string.
-   * @throws NullPointerException if the format string is {@code null}.
-   * @return A formatted {@code String}.
-   */
+  /// Interprets a printf-style format `String` for failed assertion messages. It is similar to
+  /// [String#format(String, Object...)], except for:
+  /// 1. the value of the given [Description] is prepended to the formatted message
+  /// 2. each of the arguments in the given array is converted to a `String` by invoking
+  ///    [Representation#toStringOf(Object)], except unquoted strings which are only converted by
+  ///    [StandardRepresentation] and its subclasses.
+  ///
+  /// Arguments are never interpreted as format strings, thus text only known at runtime must be passed as an argument and not
+  /// be part of the format string.
+  ///
+  /// @param d the description of the failed assertion, may be `null`.
+  /// @param p the Representation used
+  /// @param format the format string.
+  /// @param args arguments referenced by the format specifiers in the format string.
+  /// @return A formatted `String`.
+  /// @throws NullPointerException if the format string is `null`.
   public String format(Description d, Representation p, String format, Object... args) {
     requireNonNull(format);
     requireNonNull(args);
@@ -75,9 +77,24 @@ public class MessageFormatter {
     return formatted;
   }
 
+  private static Representation standardRepresentationOf(Representation representation) {
+    if (representation instanceof StandardRepresentation) return representation;
+    if (representation instanceof CompositeRepresentation composite) {
+      for (Representation candidate : composite.getAllRepresentationsOrderedByPriority()) {
+        if (candidate instanceof StandardRepresentation) return candidate;
+      }
+    }
+    return STANDARD_REPRESENTATION;
+  }
+
   private String asText(Representation p, Object o) {
     if (o instanceof AbstractComparisonStrategy strategy) {
       return strategy.asText();
+    }
+    if (o instanceof UnquotedString unquotedString) {
+      // not all representations know how to deal with unquoted strings, the standard ones do (possibly in a custom way)
+      String text = standardRepresentationOf(p).toStringOf(unquotedString);
+      return text == null ? unquotedString.string() : text;
     }
     if (o instanceof IndentWrapper indentWrapper) {
       String text = p.toStringOf(indentWrapper.value());

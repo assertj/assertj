@@ -41,13 +41,9 @@ public class ShouldNotBeEqualComparingFieldByFieldRecursively extends BasicError
                                                                 "  %s%n" +
                                                                 "when recursively comparing field by field" +
                                                                 "%n" +
-                                                                "The recursive comparison was performed with this configuration:%n"
-                                                                +
-                                                                recursiveComparisonConfigurationDescription, // don't use %s
-                                                                                                             // to avoid AssertJ
-                                                                                                             // formatting String
-                                                                                                             // with ""
-                                                                actual, other);
+                                                                "The recursive comparison was performed with this configuration:%n%s",
+                                                                actual, other,
+                                                                unquotedString(recursiveComparisonConfigurationDescription));
   }
 
   /**

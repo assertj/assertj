@@ -15,9 +15,6 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.util.Strings.escapePercent;
-import static org.assertj.core.util.Throwables.getStackTrace;
-
 /**
  * Creates an error message indicating that an assertion that verifies that a {@link Throwable} has no suppressed exceptions failed.
  */
@@ -35,6 +32,6 @@ public class ShouldHaveNoSuppressedExceptions extends BasicErrorMessageFactory {
   private ShouldHaveNoSuppressedExceptions(Throwable actual) {
     super("%nExpecting actual throwable not to have any suppressed exceptions but had:%n" +
           "  %s%n%n" +
-          "Throwable that failed the check:%n" + escapePercent(getStackTrace(actual)), (Object) actual.getSuppressed());
+          "Throwable that failed the check:%n%s", actual.getSuppressed(), stackTraceOf(actual));
   }
 }

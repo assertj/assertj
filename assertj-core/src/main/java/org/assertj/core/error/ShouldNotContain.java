@@ -98,11 +98,10 @@ public class ShouldNotContain extends BasicErrorMessageFactory {
   }
 
   private ShouldNotContain(Object actual, List<String> matchingContent, String filterDescription) {
-    // not passing matchingContent and filterDescription as parameter to avoid AssertJ default String formatting
     super("%nExpecting directory:%n" +
           "  %s%n" +
-          "not to contain any files matching " + filterDescription + " but found some:%n" +
-          "  " + matchingContent,
-          actual);
+          "not to contain any files matching %s but found some:%n" +
+          "  %s",
+          actual, unquotedString(filterDescription), unquotedString(matchingContent.toString()));
   }
 }

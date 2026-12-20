@@ -16,7 +16,6 @@
 package org.assertj.core.error;
 
 import static java.util.stream.Collectors.toList;
-import static org.assertj.core.util.Strings.escapePercent;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -62,8 +61,8 @@ public class ShouldContainRecursively extends BasicErrorMessageFactory {
     super("%nExpecting directory or any of its subdirectories (recursively):%n" +
           "  %s%n" +
           "to contain at least one file matching %s but there was none.%n" +
-          "The directory content was:%n  " + escapePercent("[" + String.join(", ", directoryContent) + "]"),
-          actual, filterDescription);
+          "The directory content was:%n  %s",
+          actual, filterDescription, unquotedString(directoryContent.toString()));
   }
 
 }
