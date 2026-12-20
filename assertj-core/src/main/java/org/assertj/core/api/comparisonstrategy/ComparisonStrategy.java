@@ -15,6 +15,8 @@
  */
 package org.assertj.core.api.comparisonstrategy;
 
+import org.assertj.core.presentation.Representation;
+
 /**
  * Describes the contract to implement a <b>consistent</b> comparison strategy that covers :<br>
  * - comparing two objects for equality and order<br>
@@ -167,6 +169,17 @@ public interface ComparisonStrategy {
    */
   default String asText() {
     return "";
+  }
+
+  /// Same as [#asText()] but uses the given representation to describe the elements of the comparison strategy, typically its
+  /// comparator.
+  ///
+  /// Returns [#asText()] by default.
+  ///
+  /// @param representation the representation used in the error message.
+  /// @return the comparison strategy description used in error messages.
+  default String asText(Representation representation) {
+    return asText();
   }
 
 }

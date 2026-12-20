@@ -131,7 +131,7 @@ public class ShouldBeEqual {
     String actualRepresentation = representation.toStringOf(actual);
     String expectedRepresentation = representation.toStringOf(expected);
     if (hasMultilineValue(actualRepresentation, expectedRepresentation)) {
-      return errorMessageForMultilineValues(description, actualRepresentation, expectedRepresentation);
+      return errorMessageForMultilineValues(description, representation, actualRepresentation, expectedRepresentation);
     }
 
     return comparisonStrategy.isStandard()
@@ -140,11 +140,11 @@ public class ShouldBeEqual {
                                   expected, actual, comparisonStrategy);
   }
 
-  private String errorMessageForMultilineValues(Description description,
+  private String errorMessageForMultilineValues(Description description, Representation representation,
                                                 String actualRepresentation,
                                                 String expectedRepresentation) {
     String desc = DescriptionFormatter.instance().format(description);
-    return desc + messageForMultilineValues(actualRepresentation, expectedRepresentation);
+    return desc + messageForMultilineValues(representation, actualRepresentation, expectedRepresentation);
   }
 
   private boolean hasMultilineValue(String actualRepresentation, String expectedRepresentation) {
@@ -152,11 +152,12 @@ public class ShouldBeEqual {
            (expectedRepresentation != null && expectedRepresentation.contains(lineSeparator()));
   }
 
-  private String messageForMultilineValues(String actualRepresentation, String expectedRepresentation) {
+  private String messageForMultilineValues(Representation representation, String actualRepresentation,
+                                           String expectedRepresentation) {
     return comparisonStrategy.isStandard()
         ? EXPECTED_BUT_WAS_MESSAGE.formatted(indent(expectedRepresentation), indent(actualRepresentation))
         : EXPECTED_BUT_WAS_MESSAGE_USING_COMPARATOR.formatted(indent(expectedRepresentation), indent(actualRepresentation),
-                                                              comparisonStrategy.asText());
+                                                              comparisonStrategy.asText(representation));
   }
 
   /**
@@ -183,7 +184,7 @@ public class ShouldBeEqual {
     String actualRepresentation = detailedActual();
     String expectedRepresentation = detailedExpected();
     if (hasMultilineValue(actualRepresentation, expectedRepresentation)) {
-      return errorMessageForMultilineValues(description, actualRepresentation, expectedRepresentation);
+      return errorMessageForMultilineValues(description, representation, actualRepresentation, expectedRepresentation);
     }
 
     return comparisonStrategy instanceof ComparatorBasedComparisonStrategy

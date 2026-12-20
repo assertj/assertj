@@ -24,6 +24,8 @@ import java.util.Iterator;
 import java.util.Set;
 import java.util.TreeSet;
 
+import org.assertj.core.presentation.Representation;
+
 /**
  * Implements {@link ComparisonStrategy} contract with a comparison strategy based on a {@link Comparator}.
  *
@@ -162,7 +164,12 @@ public class ComparatorBasedComparisonStrategy extends AbstractComparisonStrateg
 
   @Override
   public String asText() {
-    return "when comparing values using " + this;
+    return asText(CONFIGURATION_PROVIDER.representation());
+  }
+
+  @Override
+  public String asText(Representation representation) {
+    return "when comparing values using " + representation.toStringOf(this);
   }
 
   @Override

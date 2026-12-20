@@ -56,23 +56,23 @@ public class MessageFormatter {
   /// Arguments are never interpreted as format strings, thus text only known at runtime must be passed as an argument and not
   /// be part of the format string.
   ///
-  /// @param d the description of the failed assertion, may be `null`.
-  /// @param p the Representation used
+  /// @param description the description of the failed assertion, may be `null`.
+  /// @param representation the Representation used
   /// @param format the format string.
   /// @param args arguments referenced by the format specifiers in the format string.
   /// @return A formatted `String`.
   /// @throws NullPointerException if the format string is `null`.
-  public String format(Description d, Representation p, String format, Object... args) {
+  public String format(Description description, Representation representation, String format, Object... args) {
     requireNonNull(format);
     requireNonNull(args);
-    return descriptionFormatter.format(d) + formatIfArgs(format, format(p, args));
+    return descriptionFormatter.format(description) + formatIfArgs(format, format(representation, args));
   }
 
-  private Object[] format(Representation p, Object[] args) {
+  private Object[] format(Representation representation, Object[] args) {
     int argCount = args.length;
     String[] formatted = new String[argCount];
     for (int i = 0; i < argCount; i++) {
-      formatted[i] = asText(p, args[i]);
+      formatted[i] = asText(representation, args[i]);
     }
     return formatted;
   }
@@ -87,19 +87,19 @@ public class MessageFormatter {
     return STANDARD_REPRESENTATION;
   }
 
-  private String asText(Representation p, Object o) {
+  private String asText(Representation representation, Object o) {
     if (o instanceof AbstractComparisonStrategy strategy) {
-      return strategy.asText();
+      return strategy.asText(representation);
     }
     if (o instanceof UnquotedString unquotedString) {
       // not all representations know how to deal with unquoted strings, the standard ones do (possibly in a custom way)
-      String text = standardRepresentationOf(p).toStringOf(unquotedString);
+      String text = standardRepresentationOf(representation).toStringOf(unquotedString);
       return text == null ? unquotedString.string() : text;
     }
     if (o instanceof IndentWrapper indentWrapper) {
-      String text = p.toStringOf(indentWrapper.value());
+      String text = representation.toStringOf(indentWrapper.value());
       return IndentWrapper.indentAllLines(text);
     }
-    return p.toStringOf(o);
+    return representation.toStringOf(o);
   }
 }

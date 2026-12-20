@@ -21,6 +21,8 @@ import static org.assertj.core.util.Arrays.isArray;
 import java.util.Comparator;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
+import org.assertj.core.presentation.Representation;
+
 /**
  * Comparison strategy using a comparator for atomic reference array elements.
  *
@@ -67,7 +69,12 @@ public class AtomicReferenceArrayElementComparisonStrategy<T> extends StandardCo
 
   @Override
   public String asText() {
-    return "when comparing elements using " + CONFIGURATION_PROVIDER.representation().toStringOf(elementComparator);
+    return asText(CONFIGURATION_PROVIDER.representation());
+  }
+
+  @Override
+  public String asText(Representation representation) {
+    return "when comparing elements using " + representation.toStringOf(elementComparator);
   }
 
   @Override

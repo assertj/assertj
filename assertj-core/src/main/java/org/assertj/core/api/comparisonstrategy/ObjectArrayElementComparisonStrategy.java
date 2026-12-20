@@ -20,6 +20,8 @@ import static org.assertj.core.util.Arrays.isArray;
 
 import java.util.Comparator;
 
+import org.assertj.core.presentation.Representation;
+
 /**
  * Comparison strategy applying a comparator to object array elements.
  *
@@ -64,7 +66,12 @@ public class ObjectArrayElementComparisonStrategy<T> extends StandardComparisonS
 
   @Override
   public String asText() {
-    return "when comparing elements using " + CONFIGURATION_PROVIDER.representation().toStringOf(elementComparator);
+    return asText(CONFIGURATION_PROVIDER.representation());
+  }
+
+  @Override
+  public String asText(Representation representation) {
+    return "when comparing elements using " + representation.toStringOf(elementComparator);
   }
 
   @Override

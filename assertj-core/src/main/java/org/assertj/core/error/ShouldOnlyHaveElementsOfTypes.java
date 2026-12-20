@@ -15,7 +15,8 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION_PROVIDER;
+import org.assertj.core.description.Description;
+import org.assertj.core.presentation.Representation;
 
 /**
  * Creates an error message indicating that an assertion that verifies a group of elements contains elements that
@@ -24,6 +25,10 @@ import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION
  * @author Martin Winandy
  */
 public class ShouldOnlyHaveElementsOfTypes extends BasicErrorMessageFactory {
+
+  private final Object actual;
+  private final Class<?>[] types;
+  private final Iterable<?> nonMatchingElements;
 
   /**
    * Creates a new <code>{@link ShouldOnlyHaveElementsOfTypes}</code>.
@@ -46,10 +51,20 @@ public class ShouldOnlyHaveElementsOfTypes extends BasicErrorMessageFactory {
           "  %s%n" +
           "but these elements are not:%n" +
           "  [%s]",
-          actual, types, resolveClassNames(nonMatchingElements));
+          actual, types, nonMatchingElements);
+    this.actual = actual;
+    this.types = types;
+    this.nonMatchingElements = nonMatchingElements;
   }
 
-  private static CharSequence resolveClassNames(Iterable<?> elements) {
+  @Override
+  public String create(Description description, Representation representation) {
+    // the elements can only be described here as the assertion representation is not known before
+    return MessageFormatter.instance().format(description, representation, format, actual, types,
+                                              describe(nonMatchingElements, representation));
+  }
+
+  private static CharSequence describe(Iterable<?> elements, Representation representation) {
     StringBuilder builder = new StringBuilder();
 
     for (Object element : elements) {
@@ -57,7 +72,7 @@ public class ShouldOnlyHaveElementsOfTypes extends BasicErrorMessageFactory {
         builder.append(", ");
       }
 
-      String formatted = CONFIGURATION_PROVIDER.representation().toStringOf(element);
+      String formatted = representation.toStringOf(element);
       builder.append(formatted);
 
       if (element != null && !formatted.contains(element.getClass().getName())) {

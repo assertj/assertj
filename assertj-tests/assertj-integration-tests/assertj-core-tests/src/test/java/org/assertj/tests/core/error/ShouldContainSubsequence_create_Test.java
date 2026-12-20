@@ -67,7 +67,7 @@ class ShouldContainSubsequence_create_Test {
                                    + "actual:%n"
                                    + "  [\"Yoda\", \"Luke\"]%n"
                                    + "subsequence:%n"
-                                   + "  [\"Yoda\", \"Leia\"]"));
+                                   + "  [\"Yoda\", \"Leia\"]%n"));
   }
 
   @Test
@@ -79,12 +79,13 @@ class ShouldContainSubsequence_create_Test {
     String message = factory.create(new TextDescription("Test"), STANDARD_REPRESENTATION);
     // THEN
     then(message).isEqualTo(format("[Test] %n"
-                                   + "Expecting actual to contain the specified subsequence but failed to find the element at subsequence index 1 in actual when comparing elements using CaseInsensitiveStringComparator:%n"
+                                   + "Expecting actual to contain the specified subsequence but failed to find the element at subsequence index 1 in actual:%n"
                                    + "subsequence element not found in actual:%n"
                                    + "  \"Leia\"%n"
                                    + "actual:%n"
                                    + "  [\"Yoda\", \"Luke\"]%n"
                                    + "subsequence:%n"
-                                   + "  [\"Yoda\", \"Leia\"]"));
+                                   + "  [\"Yoda\", \"Leia\"]%n"
+                                   + "when comparing values using CaseInsensitiveStringComparator"));
   }
 }

@@ -154,7 +154,7 @@ class ErrorMessageFactory_format_specifiers_in_data_Test {
     var assertionError = expectAssertionError(() -> assertThat(list("a")).usingElementComparator(comparator)
                                                                          .containsSubsequence("b"));
     // THEN
-    then(assertionError).hasMessageContaining("when comparing elements using " + DATA);
+    then(assertionError).hasMessageContaining("when comparing values using " + DATA);
   }
 
   private static MessageDigest messageDigest(String algorithm) {

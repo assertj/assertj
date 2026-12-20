@@ -21,7 +21,6 @@ import static org.assertj.core.util.Arrays.sizeOf;
 import java.lang.reflect.Array;
 
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
-import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.util.Arrays;
 import org.assertj.core.util.IterableUtil;
 
@@ -92,18 +91,12 @@ public class ShouldContainSubsequence extends BasicErrorMessageFactory {
   private ShouldContainSubsequence(Object actual, Object subsequence, int subsequenceIndex,
                                    ComparisonStrategy comparisonStrategy) {
     // Failed to find token at subsequence index %s in actual:%n %s
-    super("%nExpecting actual to contain the specified subsequence but failed to find the element at subsequence index %s in actual%s:%n"
+    super("%nExpecting actual to contain the specified subsequence but failed to find the element at subsequence index %s in actual:%n"
           + "subsequence element not found in actual:%n"
           + "  %s%n"
           + "actual:%n"
           + "  %s%n"
-          + "subsequence:%n  %s",
-          subsequenceIndex, describeComparisonStrategy(comparisonStrategy), Array.get(subsequence, subsequenceIndex), actual,
-          subsequence);
-  }
-
-  private static CharSequence describeComparisonStrategy(ComparisonStrategy comparisonStrategy) {
-    return unquotedString(comparisonStrategy == StandardComparisonStrategy.instance() ? ""
-        : " when comparing elements using " + comparisonStrategy);
+          + "subsequence:%n  %s%n%s",
+          subsequenceIndex, Array.get(subsequence, subsequenceIndex), actual, subsequence, comparisonStrategy);
   }
 }
