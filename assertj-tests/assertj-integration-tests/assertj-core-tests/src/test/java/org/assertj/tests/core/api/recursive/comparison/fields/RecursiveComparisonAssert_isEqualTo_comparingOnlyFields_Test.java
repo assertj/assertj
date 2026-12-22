@@ -29,6 +29,8 @@ import java.time.ZonedDateTime;
 import java.util.Collection;
 import java.util.Date;
 import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 
 import org.assertj.core.api.recursive.comparison.ComparisonDifference;
@@ -310,7 +312,16 @@ class RecursiveComparisonAssert_isEqualTo_comparingOnlyFields_Test extends WithC
     drWatson.friends.add(mollyHooper);
     drWatson.friends.add(sherlockHolmes);
 
+    PersonWrappers wrappedJohn = new PersonWrappers(john);
+    PersonWrappers wrappedAlice = new PersonWrappers(alice);
+
     return Stream.of(arguments(john, alice, array("naame"), "{naame}"),
+                     arguments(wrappedJohn, wrappedAlice, array("optionalPerson.name"), "{name in <optionalPerson.name>}"),
+                     arguments(wrappedJohn, wrappedAlice, array("personReference.name"), "{name in <personReference.name>}"),
+                     arguments(wrappedJohn, wrappedAlice, array("optionalPerson.value.naame"),
+                               "{naame in <optionalPerson.value.naame>}"),
+                     arguments(wrappedJohn, wrappedAlice, array("personReference.value.naame"),
+                               "{naame in <personReference.value.naame>}"),
                      arguments(john, alice, array("name", "neighbour", "number"), "{number}"),
                      arguments(john, alice, array("neighbor"), "{neighbor}"),
                      arguments(john, alice, array("neighbour.neighbor.name"), "{neighbor in <neighbour.neighbor.name>}"),
@@ -449,6 +460,43 @@ class RecursiveComparisonAssert_isEqualTo_comparingOnlyFields_Test extends WithC
     then(sherlock1).usingRecursiveComparison(recursiveComparisonConfiguration)
                    .comparingOnlyFields("friends.name")
                    .isEqualTo(sherlock2);
+  }
+
+  @Test
+  void should_only_compare_given_fields_of_optional_and_atomic_reference_values() {
+    // GIVEN
+    Person john = new Person("John");
+    john.home.address.number = 1;
+    Person otherJohn = new Person("John");
+    otherJohn.home.address.number = 2;
+    var actual = new PersonWrappers(john);
+    var expected = new PersonWrappers(otherJohn);
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
+                .comparingOnlyFields("optionalPerson.value.name", "personReference.value.name")
+                .isEqualTo(expected);
+  }
+
+  @Test
+  void should_fail_when_actual_differs_from_expected_on_compared_fields_of_optional_and_atomic_reference_values() {
+    // GIVEN
+    var actual = new PersonWrappers(new Person("John"));
+    var expected = new PersonWrappers(new Person("Jack"));
+    recursiveComparisonConfiguration.compareOnlyFields("optionalPerson.value.name", "personReference.value.name");
+    // WHEN/THEN
+    ComparisonDifference difference1 = javaTypeDiff("optionalPerson.value.name", "John", "Jack");
+    ComparisonDifference difference2 = javaTypeDiff("personReference.value.name", "John", "Jack");
+    compareRecursivelyFailsWithDifferences(actual, expected, difference1, difference2);
+  }
+
+  static class PersonWrappers {
+    final Optional<Person> optionalPerson;
+    final AtomicReference<Person> personReference;
+
+    PersonWrappers(Person person) {
+      this.optionalPerson = Optional.of(person);
+      this.personReference = new AtomicReference<>(person);
+    }
   }
 
   static class BaseClass {
