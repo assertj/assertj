@@ -37,6 +37,14 @@ class CharSequenceAssert_isUpperCase_Test {
   }
 
   @Test
+  void should_pass_if_actual_is_an_uppercase_char_sequence_other_than_string() {
+    // GIVEN
+    CharSequence actual = new StringBuilder("LEGO");
+    // WHEN/THEN
+    then(actual).isUpperCase();
+  }
+
+  @Test
   void should_fail_if_actual_is_not_only_uppercase() {
     // GIVEN
     String actual = "Lego";
