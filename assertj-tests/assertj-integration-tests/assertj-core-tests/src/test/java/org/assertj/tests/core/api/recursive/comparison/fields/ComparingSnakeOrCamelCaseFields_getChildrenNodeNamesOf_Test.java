@@ -22,6 +22,7 @@ import java.util.Set;
 
 import org.assertj.core.api.recursive.comparison.ComparingSnakeOrCamelCaseFields;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.util.DefaultLocale;
 
 class ComparingSnakeOrCamelCaseFields_getChildrenNodeNamesOf_Test {
 
@@ -47,6 +48,24 @@ class ComparingSnakeOrCamelCaseFields_getChildrenNodeNamesOf_Test {
     Set<String> cachedNodePropertiesNames = comparingSnakeOrCamelCaseFields.getChildrenNodeNamesOf(node);
     // THEN
     then(cachedNodePropertiesNames).isSameAs(nodePropertiesNames);
+  }
+
+  @Test
+  @DefaultLocale("tr-TR")
+  void getChildrenNodeNamesOf_return_all_fields_names_in_camel_case_with_Turkish_default_locale() {
+    // GIVEN
+    FieldsWithI node = new FieldsWithI();
+    // WHEN
+    Set<String> childrenNodeNames = COMPARING_SNAKE_OR_CAMEL_CASE_FIELDS.getChildrenNodeNamesOf(node);
+    // THEN
+    then(childrenNodeNames).containsExactlyInAnyOrder("id", "cardId", "fieldGuid");
+  }
+
+  @SuppressWarnings("unused")
+  static class FieldsWithI {
+    String ID = "ID value";
+    String card_id = "card_id value";
+    String fieldGUID = "fieldGUID value";
   }
 
   @SuppressWarnings("unused")
