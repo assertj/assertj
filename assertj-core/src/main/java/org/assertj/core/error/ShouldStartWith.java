@@ -18,13 +18,15 @@ package org.assertj.core.error;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a group of elements starts with a given value or
- * sequence of values failed. A group of elements can be a collection, an array or a {@code String}.
- * 
- * @author Alex Ruiz
- * @author Joel Costigliola
- */
+///
+/// Creates an error message indicating that an assertion verifying that a group of elements or a throwable message
+/// starts with a given value or sequence of values failed.
+///
+/// A group of elements can be a collection, an array or a [String].
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+///
 public class ShouldStartWith extends BasicErrorMessageFactory {
 
   /**
@@ -35,7 +37,7 @@ public class ShouldStartWith extends BasicErrorMessageFactory {
    * @return the created {@code ErrorMessageFactory}.
    */
   public static ErrorMessageFactory shouldStartWith(Object actual, Object expected, ComparisonStrategy comparisonStrategy) {
-    return new ShouldStartWith(actual, expected, comparisonStrategy);
+    return new ShouldStartWith("%nExpecting actual:%n  %s%nto start with:%n  %s%n%s", actual, expected, comparisonStrategy);
   }
 
   /**
@@ -45,12 +47,33 @@ public class ShouldStartWith extends BasicErrorMessageFactory {
    * @return the created {@code ErrorMessageFactory}.
    */
   public static ErrorMessageFactory shouldStartWith(Object actual, Object expected) {
-    return new ShouldStartWith(actual, expected, StandardComparisonStrategy.instance());
+    return new ShouldStartWith("%nExpecting actual:%n  %s%nto start with:%n  %s%n%s", actual, expected,
+                               StandardComparisonStrategy.instance());
   }
 
-  private ShouldStartWith(Object actual, Object expected, ComparisonStrategy comparisonStrategy) {
-    super("%nExpecting actual:%n  %s%nto start with:%n  %s%n%s",
-          IndentWrapper.of(actual), IndentWrapper.of(expected), comparisonStrategy);
+  /// Creates an error for a throwable message not starting with the expected text.
+  ///
+  /// @param actual the actual throwable
+  /// @param sequence the expected text
+  /// @return the error message factory
+  public static ErrorMessageFactory shouldStartWith(Throwable actual, CharSequence sequence) {
+    String format = "%n" +
+                    "Expecting throwable message:%n" +
+                    "  %s%n" +
+                    "to start with:%n" +
+                    "  %s%n" +
+                    "Throwable that failed the check:%n" +
+                    "%n%s";
+
+    return new ShouldStartWith(format, actual, sequence);
+  }
+
+  private ShouldStartWith(String format, Object actual, Object expected, ComparisonStrategy comparisonStrategy) {
+    super(format, IndentWrapper.of(actual), IndentWrapper.of(expected), comparisonStrategy);
+  }
+
+  private ShouldStartWith(String format, Throwable actual, CharSequence sequence) {
+    super(format, IndentWrapper.of(actual.getMessage()), IndentWrapper.of(sequence), stackTraceOf(actual));
   }
 
 }

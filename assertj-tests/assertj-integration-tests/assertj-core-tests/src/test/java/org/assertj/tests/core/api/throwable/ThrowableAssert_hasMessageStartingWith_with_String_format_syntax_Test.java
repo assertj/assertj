@@ -48,7 +48,7 @@ class ThrowableAssert_hasMessageStartingWith_with_String_format_syntax_Test {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(actual).hasMessageStartingWith("expected %s", "start"));
     // THEN
-    then(assertionError).hasMessage(shouldStartWith(actual.getMessage(), "expected start").create());
+    then(assertionError).hasMessage(shouldStartWith(actual, "expected start").create());
   }
 
 }
