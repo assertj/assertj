@@ -65,7 +65,7 @@ class Assertions_assertThat_inUnicode_Test {
   }
 
   @Test
-  public void should_keep_existing_description_set_before_calling_inUnicode() {
+  void should_keep_existing_description_set_before_calling_inUnicode() {
     // GIVEN
     String description = "My description";
     // WHEN

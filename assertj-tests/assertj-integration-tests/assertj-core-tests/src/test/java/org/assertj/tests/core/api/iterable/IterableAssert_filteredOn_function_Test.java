@@ -79,7 +79,7 @@ class IterableAssert_filteredOn_function_Test extends IterableAssert_filtered_ba
   }
 
   @Test
-  public void should_work_with_soft_assertions() {
+  void should_work_with_soft_assertions() {
     // GIVEN
     SoftAssertions softly = new SoftAssertions();
     // WHEN

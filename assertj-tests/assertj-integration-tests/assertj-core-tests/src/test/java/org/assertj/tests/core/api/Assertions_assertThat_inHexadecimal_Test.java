@@ -204,7 +204,7 @@ class Assertions_assertThat_inHexadecimal_Test {
   }
 
   @Test
-  public void should_keep_existing_description_set_before_calling_inHexadecimal() {
+  void should_keep_existing_description_set_before_calling_inHexadecimal() {
     // GIVEN
     String description = "My description";
     // WHEN

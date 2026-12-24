@@ -150,7 +150,7 @@ class DateAssert_isEqualTo_with_string_based_date_representation_Test {
   }
 
   @Test
-  public void should_support_nanos() {
+  void should_support_nanos() {
     // GIVEN
     Date date = Date.from(Instant.parse("1970-01-01T00:00:00.000000001Z"));
     // WHEN/THEN

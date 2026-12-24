@@ -94,7 +94,7 @@ class IterableAssert_filteredOnAssertions_ThrowingConsumer_Test extends Iterable
   }
 
   @Test
-  public void should_work_with_soft_assertions() {
+  void should_work_with_soft_assertions() {
     // GIVEN
     SoftAssertions softly = new SoftAssertions();
     ThrowingConsumer<Employee> employeeThrowingConsumer = employee -> assertThat(employee.getAge()).isGreaterThan(100);

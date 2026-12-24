@@ -66,7 +66,7 @@ class IterableAssert_filteredOn_predicate_Test extends IterableAssert_filtered_b
   }
 
   @Test
-  public void should_work_with_soft_assertions() {
+  void should_work_with_soft_assertions() {
     // GIVEN
     SoftAssertions softly = new SoftAssertions();
     // WHEN

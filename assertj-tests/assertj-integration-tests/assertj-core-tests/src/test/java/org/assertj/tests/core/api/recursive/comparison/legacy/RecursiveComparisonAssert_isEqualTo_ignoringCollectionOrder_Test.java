@@ -420,7 +420,7 @@ class RecursiveComparisonAssert_isEqualTo_ignoringCollectionOrder_Test
   }
 
   @Test
-  public void should_not_remove_already_visited_enum_dual_values_as_they_cant_produce_cycles() {
+  void should_not_remove_already_visited_enum_dual_values_as_they_cant_produce_cycles() {
     // GIVEN
     List<PersonWithEnum> persons = list(new PersonWithEnum("name-1", FIRST),
                                         new PersonWithEnum("name-2", FIRST),
@@ -464,7 +464,7 @@ class RecursiveComparisonAssert_isEqualTo_ignoringCollectionOrder_Test
   }
 
   @Test
-  public void should_not_remove_already_visited_int_dual_values_as_they_cant_produce_cycles() {
+  void should_not_remove_already_visited_int_dual_values_as_they_cant_produce_cycles() {
     // GIVEN
     List<PersonWithInt> persons = list(new PersonWithInt("name-1", 1),
                                        new PersonWithInt("name-2", 1),
@@ -535,7 +535,7 @@ class RecursiveComparisonAssert_isEqualTo_ignoringCollectionOrder_Test
 
   @ParameterizedTest
   @MethodSource
-  public void should_fix_3598(Inner<?> i1, Inner<?> i2, Inner<?> i3) {
+  void should_fix_3598(Inner<?> i1, Inner<?> i2, Inner<?> i3) {
     // GIVEN
     Outer<?> o1A = new Outer<>(i1);
     Outer<?> o2A = new Outer<>(i2);

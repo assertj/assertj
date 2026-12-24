@@ -29,7 +29,7 @@ import org.junit.jupiter.api.Test;
 class ShouldHaveScale_create_Test {
 
   @Test
-  public void should_create_error_message() {
+  void should_create_error_message() {
     // GIVEN
     BigDecimal actual = new BigDecimal("1.000");
     ErrorMessageFactory factory = shouldHaveScale(actual, 4);

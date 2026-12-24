@@ -32,13 +32,13 @@ class VerboseConditionTest {
                                                                               s -> " but length was %s".formatted(s.length(), s));
 
   @Test
-  public void should_succeed_and_display_description_without_actual() {
+  void should_succeed_and_display_description_without_actual() {
     assertThat(VERBOSE_CONDITION.matches("foo")).isTrue();
     assertThat(VERBOSE_CONDITION).hasToString("shorter than 4");
   }
 
   @Test
-  public void should_fail_and_display_actual_description_as_per_transformation_function_with_isCondition() {
+  void should_fail_and_display_actual_description_as_per_transformation_function_with_isCondition() {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat("foooo").is(VERBOSE_CONDITION));
     // THEN
@@ -48,7 +48,7 @@ class VerboseConditionTest {
   }
 
   @Test
-  public void should_fail_and_display_actual_description_as_per_transformation_function_with_hasCondition() {
+  void should_fail_and_display_actual_description_as_per_transformation_function_with_hasCondition() {
     // GIVEN
     Condition<String> shortLength = verboseCondition(actual -> actual.length() < 4,
                                                      "length shorter than 4",
@@ -62,7 +62,7 @@ class VerboseConditionTest {
   }
 
   @Test
-  public void multiple_matches_should_not_change_description() {
+  void multiple_matches_should_not_change_description() {
     VERBOSE_CONDITION.matches("foooo");
     assertThat(VERBOSE_CONDITION).hasToString("shorter than 4 but length was 5");
     VERBOSE_CONDITION.matches("foooo");
@@ -71,12 +71,12 @@ class VerboseConditionTest {
   }
 
   @Test
-  public void should_throw_NullPointerException_if_condition_predicate_is_null() {
+  void should_throw_NullPointerException_if_condition_predicate_is_null() {
     assertThatNullPointerException().isThrownBy(() -> verboseCondition(null, "description", t -> ""));
   }
 
   @Test
-  public void should_throw_NullPointerException_if_objectUnderTestDescriptor_parameter_is_null() {
+  void should_throw_NullPointerException_if_objectUnderTestDescriptor_parameter_is_null() {
     assertThatNullPointerException().isThrownBy(() -> verboseCondition(s -> s != null, "shorter than 4", null));
   }
 

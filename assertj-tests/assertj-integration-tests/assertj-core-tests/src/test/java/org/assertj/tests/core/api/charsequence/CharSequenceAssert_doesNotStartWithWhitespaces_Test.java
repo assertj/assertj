@@ -90,13 +90,13 @@ class CharSequenceAssert_doesNotStartWithWhitespaces_Test {
 
   @ParameterizedTest
   @MethodSource
-  protected void should_pass_if_actual_does_not_start_with_whitespaces(String actual) {
+  void should_pass_if_actual_does_not_start_with_whitespaces(String actual) {
     assertThat(actual).doesNotStartWithWhitespaces();
   }
 
   @ParameterizedTest
   @MethodSource
-  protected void should_fail_if_actual_starts_with_whitespaces(String actual) {
+  void should_fail_if_actual_starts_with_whitespaces(String actual) {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(actual).doesNotStartWithWhitespaces());
     // THEN

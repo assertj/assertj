@@ -135,7 +135,7 @@ class Assertions_assertThat_inBinary_Test {
   }
 
   @Test
-  public void should_keep_existing_description_set_before_calling_inBinary() {
+  void should_keep_existing_description_set_before_calling_inBinary() {
     // GIVEN
     String description = "My description";
     // WHEN

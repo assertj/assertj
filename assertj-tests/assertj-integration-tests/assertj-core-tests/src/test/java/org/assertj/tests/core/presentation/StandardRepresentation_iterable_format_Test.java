@@ -266,7 +266,7 @@ class StandardRepresentation_iterable_format_Test extends AbstractBaseRepresenta
 
   // https://github.com/assertj/assertj/issues/1990
   @Test
-  public void should_use_overridden_toString_over_iterable_representation() {
+  void should_use_overridden_toString_over_iterable_representation() {
     // GIVEN
     JsonNode a = JsonNodeFactory.instance.objectNode().put("a", 1);
     // WHEN
@@ -276,7 +276,7 @@ class StandardRepresentation_iterable_format_Test extends AbstractBaseRepresenta
   }
 
   @Test
-  public void should_use_overridden_toString_over_iterable_representation_in_collection_elements() {
+  void should_use_overridden_toString_over_iterable_representation_in_collection_elements() {
     // GIVEN
     List<ObjectNode> a = list(JsonNodeFactory.instance.objectNode().put("a", 1));
     // WHEN

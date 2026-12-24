@@ -74,7 +74,7 @@ class OptionalAssert_hasValueSatisfying_Test {
   }
 
   @Test
-  public void should_work_with_soft_assertions() {
+  void should_work_with_soft_assertions() {
     // GIVEN
     SoftAssertions softly = new SoftAssertions();
     Consumer<Integer> requirement = i -> assertThat(i).overridingErrorMessage("error message").isGreaterThan(100);

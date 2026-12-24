@@ -31,7 +31,7 @@ import org.junit.jupiter.api.Test;
  *
  * @author HuitaePark
  */
-public class SoftAssertions_proxied_AbstractListAssert_Test {
+class SoftAssertions_proxied_AbstractListAssert_Test {
 
   @Test
   void should_not_throw_class_cast_exception_when_calling_methods_with_array_args_on_proxied_custom_assertion() {

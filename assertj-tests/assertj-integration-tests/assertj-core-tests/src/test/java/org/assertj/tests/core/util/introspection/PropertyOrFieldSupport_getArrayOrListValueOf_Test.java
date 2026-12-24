@@ -30,7 +30,7 @@ import org.junit.jupiter.api.Test;
 /**
  * @author Daniel Giribet Farre
  */
-public class PropertyOrFieldSupport_getArrayOrListValueOf_Test {
+class PropertyOrFieldSupport_getArrayOrListValueOf_Test {
 
   private final PropertyOrFieldSupport underTest = PropertyOrFieldSupport.EXTRACTION;
   private final Employee yoda = new Employee(1L, new Name("Yoda"), 800);

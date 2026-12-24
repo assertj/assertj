@@ -207,7 +207,7 @@ class RecursiveComparisonAssert_isEqualTo_comparingOnlyFields_Test extends WithL
   }
 
   @Test
-  public void should_fail_when_actual_differs_from_expected_on_compared_fields_independent_of_object_order() {
+  void should_fail_when_actual_differs_from_expected_on_compared_fields_independent_of_object_order() {
     // GIVEN
     Staff staff = new Staff();
     StaffWithLessFields staffWithLessFields = new StaffWithLessFields();
@@ -241,7 +241,7 @@ class RecursiveComparisonAssert_isEqualTo_comparingOnlyFields_Test extends WithL
   }
 
   @Test
-  public void should_fix_2610() {
+  void should_fix_2610() {
     // GIVEN
     A1 actual = new A1(1, 2);
     A2 expected = new A2(2);

@@ -113,7 +113,7 @@ class RecursiveAssertionAssert_hasNoNullFields_Test {
   }
 
   @Test
-  public void should_report_null_arrays() {
+  void should_report_null_arrays() {
     // GIVEN
     Object testObject = new OuterWithArray();
     // WHEN
@@ -136,7 +136,7 @@ class RecursiveAssertionAssert_hasNoNullFields_Test {
   }
 
   @Test
-  public void should_report_null_collections() {
+  void should_report_null_collections() {
     // GIVEN
     Object testObject = new OuterWithCollection();
     // WHEN
@@ -159,7 +159,7 @@ class RecursiveAssertionAssert_hasNoNullFields_Test {
   }
 
   @Test
-  public void should_report_null_maps() {
+  void should_report_null_maps() {
     // GIVEN
     Object testObject = new OuterWithMap();
     // WHEN
@@ -182,7 +182,7 @@ class RecursiveAssertionAssert_hasNoNullFields_Test {
   }
 
   @Test
-  public void should_report_null_optionals() {
+  void should_report_null_optionals() {
     // GIVEN
     Object testObject = new OuterWithOptional();
     // WHEN
@@ -201,7 +201,7 @@ class RecursiveAssertionAssert_hasNoNullFields_Test {
   }
 
   @Test
-  public void should_support_anonymous_classes() {
+  void should_support_anonymous_classes() {
     // GIVEN
     O o = new O();
     o.i = new I() {}; // anonymous class
@@ -211,7 +211,7 @@ class RecursiveAssertionAssert_hasNoNullFields_Test {
   }
 
   @Test
-  public void should_support_local_classes() {
+  void should_support_local_classes() {
     // GIVEN
     class PhoneNumber {
     }

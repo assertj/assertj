@@ -112,7 +112,7 @@ class IterableAssert_usingRecursiveFieldByFieldElementComparator_Test {
   }
 
   @Test
-  public void javadoc_example() {
+  void javadoc_example() {
     // GIVEN
     Person drSheldon = new Person("Sheldon Cooper", true);
     Person sheldon = new Person("Sheldon Cooper", false);

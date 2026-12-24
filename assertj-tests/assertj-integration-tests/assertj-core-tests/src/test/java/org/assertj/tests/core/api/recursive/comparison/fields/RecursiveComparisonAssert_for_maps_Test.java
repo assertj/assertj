@@ -140,7 +140,7 @@ class RecursiveComparisonAssert_for_maps_Test extends WithComparingFieldsIntrosp
   }
 
   @Test
-  public void should_honor_ignored_fields() {
+  void should_honor_ignored_fields() {
     // GIVEN
     Map<String, Object> mapA = ImmutableMap.of("foo", "bar", "description", "foobar", "submap",
                                                ImmutableMap.of("subFoo", "subBar", "description", "subFooBar"));
@@ -156,7 +156,7 @@ class RecursiveComparisonAssert_for_maps_Test extends WithComparingFieldsIntrosp
   }
 
   @Test
-  public void should_honor_ignored_fields_with_sorted_maps() {
+  void should_honor_ignored_fields_with_sorted_maps() {
     // GIVEN
     Map<String, Object> mapA = ImmutableSortedMap.of("foo", "bar", "description", "foobar", "submap",
                                                      ImmutableSortedMap.of("subFoo", "subBar", "description", "subFooBar"));
@@ -172,7 +172,7 @@ class RecursiveComparisonAssert_for_maps_Test extends WithComparingFieldsIntrosp
   }
 
   @Test
-  public void should_report_missing_keys_as_missing_fields() {
+  void should_report_missing_keys_as_missing_fields() {
     // GIVEN
     Map<String, Object> mapA = ImmutableSortedMap.of("foo", "bar", "desc", "foobar", "submap",
                                                      ImmutableSortedMap.of("subFoo", "subBar", "description", "subFooBar"));

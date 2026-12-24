@@ -26,7 +26,7 @@ import java.util.concurrent.CompletableFuture;
 
 import org.junit.jupiter.api.Test;
 
-public class CompletableFutureAssert_isCompletedWithValueMatchingWithin_Test extends AbstractFutureTest {
+class CompletableFutureAssert_isCompletedWithValueMatchingWithin_Test extends AbstractFutureTest {
 
   private final Duration ONE_SECOND = Duration.ofSeconds(1L);
   private final Duration TEN_MS = Duration.ofMillis(10L);

@@ -42,7 +42,7 @@ class ObjectArrayAssert_filteredOn_predicate_Test extends ObjectArrayAssert_filt
   }
 
   @Test
-  public void should_work_with_soft_assertions() {
+  void should_work_with_soft_assertions() {
     // GIVEN
     SoftAssertions softly = new SoftAssertions();
     // WHEN

@@ -206,9 +206,9 @@ class RecursiveComparisonAssert_isEqualTo_ignoringArrayOrder_Test extends WithCo
   @ParameterizedTest(name = "{0}: actual={1} / expected={2}")
   @MethodSource
   @SuppressWarnings("unused")
-  public void should_not_remove_already_visited_dual_values_that_cant_produce_cycles(String description,
-                                                                                     WithObject actual,
-                                                                                     WithObject expected) {
+  void should_not_remove_already_visited_dual_values_that_cant_produce_cycles(String description,
+                                                                              WithObject actual,
+                                                                              WithObject expected) {
     assertThat(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
                       .ignoringArrayOrder()
                       .isEqualTo(expected);
@@ -294,7 +294,7 @@ class RecursiveComparisonAssert_isEqualTo_ignoringArrayOrder_Test extends WithCo
   }
 
   @Test
-  public void should_fix_3598() {
+  void should_fix_3598() {
     // GIVEN
     Inner i1 = new Inner(1);
     Inner i2 = new Inner(2);
