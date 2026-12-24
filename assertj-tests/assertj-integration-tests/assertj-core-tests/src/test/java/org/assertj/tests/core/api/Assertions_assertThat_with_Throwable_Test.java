@@ -15,7 +15,6 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.Assertions.catchThrowableOfType;
@@ -56,11 +55,12 @@ class Assertions_assertThat_with_Throwable_Test {
 
   @Test
   void can_capture_exception_and_then_assert_following_AAA_or_BDD_style() {
-    // when
+    // GIVEN
     Exception exception = new Exception("boom!!");
+    // WHEN
     Throwable boom = catchThrowable(codeThrowing(exception));
-    // then
-    assertThat(boom).isSameAs(exception);
+    // THEN
+    then(boom).isSameAs(exception);
   }
 
   @Test

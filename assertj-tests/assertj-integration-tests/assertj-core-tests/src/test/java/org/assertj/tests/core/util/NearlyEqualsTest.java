@@ -55,7 +55,7 @@ class NearlyEqualsTest {
 
   /** Negative large numbers */
   @Test
-  void bigNeg() {
+  void big_neg() {
     assertThat(nearlyEqual(-1000000f, -1000001f)).isTrue();
     assertThat(nearlyEqual(-1000001f, -1000000f)).isTrue();
     assertThat(nearlyEqual(-10000f, -10001f)).isFalse();
@@ -73,7 +73,7 @@ class NearlyEqualsTest {
 
   /** Numbers around -1 */
   @Test
-  void midNeg() {
+  void mid_neg() {
     assertThat(nearlyEqual(-1.000001f, -1.000002f)).isTrue();
     assertThat(nearlyEqual(-1.000002f, -1.000001f)).isTrue();
     assertThat(nearlyEqual(-1.0001f, -1.0002f)).isFalse();
@@ -91,7 +91,7 @@ class NearlyEqualsTest {
 
   /** Numbers between -1 and 0 */
   @Test
-  void smallNeg() {
+  void small_neg() {
     assertThat(nearlyEqual(-0.000000001000001f, -0.000000001000002f)).isTrue();
     assertThat(nearlyEqual(-0.000000001000002f, -0.000000001000001f)).isTrue();
     assertThat(nearlyEqual(-0.000000000001002f, -0.000000000001001f)).isFalse();
@@ -124,7 +124,7 @@ class NearlyEqualsTest {
    * Comparisons involving extreme values (overflow potential)
    */
   @Test
-  void extremeMax() {
+  void extreme_max() {
     assertThat(nearlyEqual(Float.MAX_VALUE, Float.MAX_VALUE)).isTrue();
     assertThat(nearlyEqual(Float.MAX_VALUE, -Float.MAX_VALUE)).isFalse();
     assertThat(nearlyEqual(-Float.MAX_VALUE, Float.MAX_VALUE)).isFalse();

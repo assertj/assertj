@@ -69,7 +69,6 @@ class ClassAssert_hasPermittedSubclasses_Test {
 
   @Test
   void should_pass_if_actual_has_permitted_subclass() {
-    // WHEN/THEN
     assertThat(SealedClass.class).hasPermittedSubclasses(NonSealedClass.class)
                                  .hasPermittedSubclasses(FinalClass.class)
                                  .hasPermittedSubclasses(NonSealedClass.class, FinalClass.class);

@@ -227,7 +227,6 @@ class InstanceOfAssertFactoryTest {
 
     @Test
     void should_be_private() {
-      // WHEN/THEN
       assertThat(underTest).isPrivate();
     }
 

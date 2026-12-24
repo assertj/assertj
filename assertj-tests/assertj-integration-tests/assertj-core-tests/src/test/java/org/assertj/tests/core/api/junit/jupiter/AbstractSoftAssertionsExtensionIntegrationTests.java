@@ -74,11 +74,11 @@ abstract class AbstractSoftAssertionsExtensionIntegrationTests {
                  .failed()
                  // @format:off
                  .assertThatEvents().haveExactly(nested ? 2 : 1,
-                                                 event(test("multipleFailures"),
+                                                 event(test("multiple_failures"),
                                                        finishedWithFailure(instanceOf(MultipleAssertionsError.class),
                                                                            message(msg -> msg.contains("2 assertion errors")))))
                                     .haveExactly(nested ? 2 : 1,
-                                                 event(test("parameterizedTest"),
+                                                 event(test("parameterized_test"),
                                                        finishedWithFailure(instanceOf(MultipleAssertionsError.class),
                                                                            message(msg -> msg.contains("1 assertion error")))));
                  // @format:on

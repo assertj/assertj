@@ -43,7 +43,7 @@ import org.junit.jupiter.api.Test;
 class IterableAssert_doNotBreakOnFailingTestsForDirectoryStreams_Test {
 
   @Test
-  void canPerformAssertionsOnDirectoryStream() {
+  void can_perform_assertions_on_directory_stream() {
     // Given
     OneShotDirectoryStream stream = new OneShotDirectoryStream();
     IterableAssert<Path> assertions = new IterableAssert<>(stream);
@@ -56,7 +56,7 @@ class IterableAssert_doNotBreakOnFailingTestsForDirectoryStreams_Test {
 
   @SuppressWarnings("ResultOfMethodCallIgnored")
   @Test
-  void canFailAssertionsOnIterableWithoutRecallingCallingIterator() {
+  void can_fail_assertions_on_iterable_without_recalling_calling_iterator() {
     // Given
     OneShotDirectoryStream stream = new OneShotDirectoryStream();
     IterableAssert<Path> assertions = new IterableAssert<>(stream);

@@ -50,7 +50,6 @@ class UriAssert_hasHost_Test {
       "http://www.helloworld.org:8080,   www.helloworld.org"
   })
   void should_pass_if_actual_uri_has_the_given_host(URI uri, String expectedHost) {
-    // WHEN/THEN
     assertThat(uri).hasHost(expectedHost);
   }
 

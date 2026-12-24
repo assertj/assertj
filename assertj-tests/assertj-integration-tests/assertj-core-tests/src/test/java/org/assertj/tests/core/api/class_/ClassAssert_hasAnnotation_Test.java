@@ -65,7 +65,6 @@ class ClassAssert_hasAnnotation_Test {
   @ParameterizedTest
   @MethodSource
   void should_pass_if_actual_has_annotation(Class<?> actual, Class<? extends Annotation> annotation) {
-    // WHEN/THEN
     assertThat(actual).hasAnnotation(annotation);
   }
 

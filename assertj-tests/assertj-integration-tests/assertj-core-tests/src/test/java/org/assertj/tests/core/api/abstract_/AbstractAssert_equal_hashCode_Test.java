@@ -50,7 +50,7 @@ class AbstractAssert_equal_hashCode_Test {
   }
 
   @Test
-  void shouldReturnOneAsHashCode() {
+  void should_return_one_as_hash_code() {
     assertThat(assertions.hashCode()).isEqualTo(1);
   }
 }

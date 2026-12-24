@@ -49,7 +49,6 @@ class DateAssert_isEqualTo_Test {
     @ParameterizedTest
     @MethodSource
     void should_pass(Date actual, Object expected) {
-      // WHEN/THEN
       assertThat(actual).isEqualTo(expected);
     }
 
@@ -82,7 +81,6 @@ class DateAssert_isEqualTo_Test {
     @ParameterizedTest
     @MethodSource
     void should_pass(Date actual, Instant expected) {
-      // WHEN/THEN
       assertThat(actual).isEqualTo(expected);
     }
 
@@ -102,7 +100,6 @@ class DateAssert_isEqualTo_Test {
     @ParameterizedTest
     @MethodSource
     void should_pass(Date actual, String expected) {
-      // WHEN/THEN
       assertThat(actual).isEqualTo(expected);
     }
 

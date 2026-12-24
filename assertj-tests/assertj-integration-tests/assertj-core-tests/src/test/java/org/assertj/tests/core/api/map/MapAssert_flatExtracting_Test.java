@@ -66,14 +66,12 @@ class MapAssert_flatExtracting_Test {
 
   @Test
   void should_extract_null_from_key_with_flattened_null_values() {
-    // WHEN/THEN
     assertThat(map).flatExtracting("name", "city", "id")
                    .containsExactly("Dave", "Jeff", "Dover", "Boston", "Paris", null, null);
   }
 
   @Test
   void should_extract_null_values_when_keys_are_unknown() {
-    // WHEN/THEN
     assertThat(map).flatExtracting("foo", "bar")
                    .containsExactly(null, null);
   }

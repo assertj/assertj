@@ -72,7 +72,7 @@ class SoftAssertionsExtensionIntegrationTest extends AbstractSoftAssertionsExten
 
     @Test
     @Order(1)
-    void multipleFailures(SoftAssertions softly) {
+    void multiple_failures(SoftAssertions softly) {
       softly.assertThat(1).isEqualTo(0);
       softly.assertThat(2).isEqualTo(2);
       softly.assertThat(3).isEqualTo(4);
@@ -80,7 +80,7 @@ class SoftAssertionsExtensionIntegrationTest extends AbstractSoftAssertionsExten
 
     @Test
     @Order(2)
-    void allAssertionsShouldPass(SoftAssertions softly) {
+    void all_assertions_should_pass(SoftAssertions softly) {
       softly.assertThat(1).isEqualTo(1);
       softly.assertThat(list(1, 2)).containsOnly(1, 2);
     }
@@ -88,7 +88,7 @@ class SoftAssertionsExtensionIntegrationTest extends AbstractSoftAssertionsExten
     @ParameterizedTest
     @CsvSource({ "1, 1, 2", "1, 2, 3" })
     @Order(3)
-    void parameterizedTest(int a, int b, int sum, SoftAssertions softly) {
+    void parameterized_test(int a, int b, int sum, SoftAssertions softly) {
       softly.assertThat(a + b).as("sum").isEqualTo(sum);
       softly.assertThat(a).as("operand 1 is equal to operand 2").isEqualTo(b);
     }

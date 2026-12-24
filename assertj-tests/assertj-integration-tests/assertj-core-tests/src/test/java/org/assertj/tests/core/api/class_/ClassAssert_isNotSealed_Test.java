@@ -51,7 +51,6 @@ class ClassAssert_isNotSealed_Test {
   @ParameterizedTest
   @MethodSource("nonSealed")
   void should_pass_if_actual_is_not_sealed(Class<?> actual) {
-    // WHEN/THEN
     assertThat(actual).isNotSealed();
   }
 

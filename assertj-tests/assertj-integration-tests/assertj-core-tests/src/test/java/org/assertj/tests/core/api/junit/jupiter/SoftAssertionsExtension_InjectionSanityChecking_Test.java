@@ -34,7 +34,7 @@ class SoftAssertionsExtension_InjectionSanityChecking_Test {
   @ExtendWith(SoftAssertionsExtension.class)
   static abstract class TestBase {
     @Test
-    void myTest() {}
+    void my_test() {}
   }
 
   class NoDefaultSoftAssertionsProvider extends AbstractSoftAssertions {
@@ -77,7 +77,7 @@ class SoftAssertionsExtension_InjectionSanityChecking_Test {
 
     @Override
     @Test
-    void myTest() {}
+    void my_test() {}
   }
 
   @Test
@@ -93,7 +93,7 @@ class SoftAssertionsExtension_InjectionSanityChecking_Test {
 
     @Override
     @Test
-    void myTest() {}
+    void my_test() {}
   }
 
   @Test
@@ -109,7 +109,7 @@ class SoftAssertionsExtension_InjectionSanityChecking_Test {
 
     @Override
     @Test
-    void myTest() {}
+    void my_test() {}
   }
 
   @Test

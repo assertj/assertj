@@ -75,7 +75,6 @@ class ClassAssert_isAssignableTo_Test {
       "int, int"
   })
   void should_pass_if_actual_is_assignable_to_other(Class<?> actual, Class<?> other) {
-    // WHEN/THEN
     assertThat(actual).isAssignableTo(other);
   }
 

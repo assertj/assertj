@@ -46,7 +46,6 @@ class UriAssert_hasPath_Test {
       "http://example.com,          ''"
   })
   void should_pass_if_actual_uri_has_the_given_path(URI uri, String expectedPath) {
-    // WHEN/THEN
     assertThat(uri).hasPath(expectedPath);
   }
 

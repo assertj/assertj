@@ -57,7 +57,6 @@ class ClassAssert_isRecord_Test {
 
   @Test
   void should_pass_if_actual_is_a_record() {
-    // WHEN/THEN
     assertThat(MyRecord.class).isRecord();
   }
 

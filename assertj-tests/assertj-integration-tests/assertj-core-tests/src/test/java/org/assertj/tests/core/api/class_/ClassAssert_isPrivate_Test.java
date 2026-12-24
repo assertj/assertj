@@ -52,7 +52,6 @@ class ClassAssert_isPrivate_Test {
   @ParameterizedTest
   @MethodSource("parameters")
   void should_pass_if_actual_is_private(Class<?> actual) {
-    // WHEN/THEN
     assertThat(actual).isPrivate();
   }
 

@@ -75,7 +75,7 @@ class SoftAssertionsExtensionAPIIntegrationTest {
     }
 
     @Test
-    void multipleFailuresCustom(ExtensionContext context, CustomSoftAssertions softly) {
+    void multiple_failures_custom(ExtensionContext context, CustomSoftAssertions softly) {
       AssertionErrorCollector collector = SoftAssertionsExtension.getAssertionErrorCollector(context);
       assertThat(collector.assertionErrorsCollected()).as("init").hasSize(1);
       softly.expectThat(1).isEqualTo(0);
@@ -90,7 +90,7 @@ class SoftAssertionsExtensionAPIIntegrationTest {
     }
 
     @Test
-    void multipleFailuresBDD(ExtensionContext context, BDDSoftAssertions softly) {
+    void multiple_failures_bdd(ExtensionContext context, BDDSoftAssertions softly) {
       AssertionErrorCollector collector = SoftAssertionsExtension.getAssertionErrorCollector(context);
       assertThat(collector.assertionErrorsCollected()).as("init").hasSize(1);
       softly.then(1).isEqualTo(0);
@@ -105,7 +105,7 @@ class SoftAssertionsExtensionAPIIntegrationTest {
   }
 
   @Test
-  void apiTest() {
+  void api_test() {
     EngineTestKit.engine("junit-jupiter")
                  .selectors(selectClass(APITest.class))
                  .configurationParameter("junit.jupiter.conditions.deactivate", "*")
@@ -115,23 +115,23 @@ class SoftAssertionsExtensionAPIIntegrationTest {
                  .failed()
                  // @format:off
                  .assertThatEvents().haveExactly(1,
-                                                 event(test("multipleFailuresCustom"),
+                                                 event(test("multiple_failures_custom"),
                                                        finishedWithFailure(instanceOf(MultipleAssertionsError.class),
                                                                            message(msg -> msg.contains("4 assertion errors")))))
                                     .haveExactly(1,
-                                                 event(test("multipleFailuresBDD"),
+                                                 event(test("multiple_failures_bdd"),
                                                        finishedWithFailure(instanceOf(MultipleAssertionsError.class),
                                                                            message(msg -> msg.contains("3 assertion errors")))));
                  // @format:on
     try (AutoCloseableSoftAssertions softly = new AutoCloseableSoftAssertions()) {
-      List<AssertionError> collected = APITest.map.get("multipleFailuresCustom").assertionErrorsCollected();
+      List<AssertionError> collected = APITest.map.get("multiple_failures_custom").assertionErrorsCollected();
       softly.assertThat(collected).as("size").hasSize(4);
       softly.assertThat(collected.get(0)).as("zero").hasMessageContaining("something").hasMessageContaining("nothing");
       softly.assertThat(collected.get(1)).as("one").hasMessageContaining("1").hasMessageContaining("0");
       softly.assertThat(collected.get(2)).as("two").hasMessageContaining("2").hasMessageContaining("1");
       softly.assertThat(collected.get(3)).as("three").hasMessageContaining("3").hasMessageContaining("4");
 
-      collected = APITest.map.get("multipleFailuresBDD").assertionErrorsCollected();
+      collected = APITest.map.get("multiple_failures_bdd").assertionErrorsCollected();
       softly.assertThat(collected).as("size2").hasSize(3);
       softly.assertThat(collected.get(0)).as("zero2").hasMessageContaining("something").hasMessageContaining("nothing");
       softly.assertThat(collected.get(1)).as("one2").hasMessageContaining("1").hasMessageContaining("0");

@@ -76,7 +76,7 @@ class BDDSoftAssertionsExtensionIntegrationTest extends AbstractSoftAssertionsEx
 
     @Test
     @Order(1)
-    void multipleFailures(BDDSoftAssertions softly) {
+    void multiple_failures(BDDSoftAssertions softly) {
       softly.then(1).isEqualTo(0);
       softly.then(2).isEqualTo(2);
       softly.then(3).isEqualTo(4);
@@ -84,7 +84,7 @@ class BDDSoftAssertionsExtensionIntegrationTest extends AbstractSoftAssertionsEx
 
     @Test
     @Order(2)
-    void allAssertionsShouldPass(BDDSoftAssertions softly) {
+    void all_assertions_should_pass(BDDSoftAssertions softly) {
       softly.then(1).isEqualTo(1);
       softly.then(list(1, 2)).containsOnly(1, 2);
     }
@@ -92,7 +92,7 @@ class BDDSoftAssertionsExtensionIntegrationTest extends AbstractSoftAssertionsEx
     @ParameterizedTest
     @CsvSource({ "1, 1, 2", "1, 2, 3" })
     @Order(3)
-    void parameterizedTest(int a, int b, int sum, BDDSoftAssertions softly) {
+    void parameterized_test(int a, int b, int sum, BDDSoftAssertions softly) {
       softly.then(a + b).as("sum").isEqualTo(sum);
       softly.then(a).as("operand 1 is equal to operand 2").isEqualTo(b);
     }

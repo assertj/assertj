@@ -46,7 +46,6 @@ class UriAssert_hasAuthority_Test {
       "http://www.helloworld.org:8080/news,      www.helloworld.org:8080"
   })
   void should_pass_if_actual_uri_has_the_given_authority(URI uri, String expectedAuthority) {
-    // WHEN/THEN
     assertThat(uri).hasAuthority(expectedAuthority);
   }
 

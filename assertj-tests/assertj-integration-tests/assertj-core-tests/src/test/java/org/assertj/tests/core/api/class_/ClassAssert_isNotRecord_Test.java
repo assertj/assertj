@@ -57,7 +57,6 @@ class ClassAssert_isNotRecord_Test {
       ValueSource.class
   })
   void should_pass_if_actual_is_not_a_record(Class<?> actual) {
-    // WHEN/THEN
     assertThat(actual).isNotRecord();
   }
 

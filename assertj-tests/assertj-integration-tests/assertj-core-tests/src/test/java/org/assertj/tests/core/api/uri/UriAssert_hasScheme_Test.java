@@ -35,7 +35,6 @@ class UriAssert_hasScheme_Test {
       "example.com/pages/,          "
   })
   void should_pass_if_actual_uri_has_the_given_scheme(URI uri, String expectedScheme) {
-    // WHEN/THEN
     assertThat(uri).hasScheme(expectedScheme);
   }
 

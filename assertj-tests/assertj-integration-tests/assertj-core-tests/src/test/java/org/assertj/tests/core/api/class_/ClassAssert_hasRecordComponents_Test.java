@@ -59,13 +59,11 @@ class ClassAssert_hasRecordComponents_Test {
 
   @Test
   void should_pass_if_record_has_expected_component() {
-    // WHEN/THEN
     assertThat(MyRecord.class).hasRecordComponents("componentOne");
   }
 
   @Test
   void should_pass_if_record_has_expected_components() {
-    // WHEN/THEN
     assertThat(MyRecord.class).hasRecordComponents("componentOne", "componentTwo");
   }
 

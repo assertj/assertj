@@ -16,7 +16,6 @@
 package org.assertj.tests.core.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.fail;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
@@ -40,16 +39,14 @@ class Assertions_useRepresentation_Test {
 
   @Test
   void should_use_default_representation_in_assertion_error_messages_after_calling_useDefaultRepresentation() {
+    // GIVEN
     Assertions.useRepresentation(customRepresentation);
     Assertions.useDefaultRepresentation();
-    try {
-      assertThat("foo").startsWith("bar");
-    } catch (AssertionError e) {
-      assertThat(e.getMessage()).doesNotContain("$foo$")
-                                .doesNotContain("bar$");
-      return;
-    }
-    fail("AssertionError expected");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat("foo").startsWith("bar"));
+    // THEN
+    then(assertionError.getMessage()).doesNotContain("$foo$")
+                                     .doesNotContain("bar$");
   }
 
   private static class Example {
