@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.api.list;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.util.stream.DoubleStream;
 import java.util.stream.IntStream;
@@ -30,7 +30,7 @@ class ListAssert_isEmpty_Test {
     // GIVEN
     IntStream actual = IntStream.empty();
     // WHEN/THEN
-    assertThat(actual).isEmpty();
+    then(actual).isEmpty();
   }
 
   @Test
@@ -38,7 +38,7 @@ class ListAssert_isEmpty_Test {
     // GIVEN
     LongStream actual = LongStream.empty();
     // WHEN/THEN
-    assertThat(actual).isEmpty();
+    then(actual).isEmpty();
   }
 
   @Test
@@ -46,7 +46,7 @@ class ListAssert_isEmpty_Test {
     // GIVEN
     DoubleStream actual = DoubleStream.empty();
     // WHEN/THEN
-    assertThat(actual).isEmpty();
+    then(actual).isEmpty();
   }
 
 }

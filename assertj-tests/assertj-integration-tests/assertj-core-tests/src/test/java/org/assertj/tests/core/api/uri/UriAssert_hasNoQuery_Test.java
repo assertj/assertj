@@ -42,7 +42,7 @@ class UriAssert_hasNoQuery_Test {
     // GIVEN
     URI uri = URI.create("http://www.helloworld.org/index.html");
     // WHEN/THEN
-    assertThat(uri).hasNoQuery();
+    then(uri).hasNoQuery();
   }
 
   @Test

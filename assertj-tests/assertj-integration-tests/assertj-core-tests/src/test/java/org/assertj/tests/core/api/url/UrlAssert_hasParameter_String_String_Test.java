@@ -47,7 +47,7 @@ class UrlAssert_hasParameter_String_String_Test {
     // GIVEN
     URL actual = URI.create("http://example.com?article=10").toURL();
     // WHEN/THEN
-    assertThat(actual).hasParameter("article", "10");
+    then(actual).hasParameter("article", "10");
   }
 
   @Test
@@ -55,7 +55,7 @@ class UrlAssert_hasParameter_String_String_Test {
     // GIVEN
     URL actual = URI.create("http://example.com?article").toURL();
     // WHEN/THEN
-    assertThat(actual).hasParameter("article", null);
+    then(actual).hasParameter("article", null);
   }
 
   @Test
@@ -135,7 +135,7 @@ class UrlAssert_hasParameter_String_String_Test {
     // GIVEN
     URL actual = URI.create("http://example.com?article=11&article=10&article").toURL();
     // WHEN/THEN
-    assertThat(actual).hasParameter("article", value);
+    then(actual).hasParameter("article", value);
   }
 
 }

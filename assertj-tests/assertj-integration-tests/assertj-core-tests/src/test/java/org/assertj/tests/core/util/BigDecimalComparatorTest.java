@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.util;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.BigDecimalComparator.BIG_DECIMAL_COMPARATOR;
 
 import java.math.BigDecimal;
@@ -32,7 +32,7 @@ class BigDecimalComparatorTest {
     // WHEN
     int result = BIG_DECIMAL_COMPARATOR.compare(bigDecimal1, bigDecimal2);
     // THEN
-    assertThat(result).isNegative();
+    then(result).isNegative();
   }
 
   @Test
@@ -43,7 +43,7 @@ class BigDecimalComparatorTest {
     // WHEN
     int result = BIG_DECIMAL_COMPARATOR.compare(bigDecimal1, bigDecimal2);
     // THEN
-    assertThat(result).isPositive();
+    then(result).isPositive();
   }
 
   @Test
@@ -54,7 +54,7 @@ class BigDecimalComparatorTest {
     // WHEN
     int result = BIG_DECIMAL_COMPARATOR.compare(bigDecimal1, bigDecimal2);
     // THEN
-    assertThat(result).isZero();
+    then(result).isZero();
   }
 
   @Test
@@ -65,7 +65,7 @@ class BigDecimalComparatorTest {
     // WHEN
     int result = BIG_DECIMAL_COMPARATOR.compare(bigDecimal1, bigDecimal2);
     // THEN
-    assertThat(result).isZero();
+    then(result).isZero();
   }
 
 }

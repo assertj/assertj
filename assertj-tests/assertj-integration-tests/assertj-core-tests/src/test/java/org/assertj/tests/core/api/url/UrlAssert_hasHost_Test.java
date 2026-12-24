@@ -43,7 +43,7 @@ class UrlAssert_hasHost_Test {
     // GIVEN
     URL actual = URI.create("http://example.com/pages").toURL();
     // WHEN/THEN
-    assertThat(actual).hasHost("example.com");
+    then(actual).hasHost("example.com");
   }
 
   @Test

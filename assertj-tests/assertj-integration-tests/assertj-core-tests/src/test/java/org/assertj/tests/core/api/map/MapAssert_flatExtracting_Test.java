@@ -83,8 +83,8 @@ class MapAssert_flatExtracting_Test {
     // GIVEN
     map.put("year", 2017);
     // WHEN/THEN
-    assertThat(map).flatExtracting("name", "job", "year")
-                   .containsExactly("Dave", "Jeff", "Plumber", "Builder", 2017);
+    then(map).flatExtracting("name", "job", "year")
+             .containsExactly("Dave", "Jeff", "Plumber", "Builder", 2017);
   }
 
   @Test

@@ -35,7 +35,7 @@ class DurationAssert_hasHours_Test {
     // GIVEN
     Duration duration = Duration.ofHours(4L);
     // WHEN/THEN
-    assertThat(duration).hasHours(4L);
+    then(duration).hasHours(4L);
   }
 
   @Test

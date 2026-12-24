@@ -50,7 +50,7 @@ class ClassAssert_isNotStatic_Test {
     // GIVEN
     Class<?> actual = String.class;
     // WHEN/THEN
-    assertThat(actual).isNotStatic();
+    then(actual).isNotStatic();
   }
 
   private static class StaticClass {

@@ -57,7 +57,7 @@ class IterableAssert_isNotEmpty_Test {
     // GIVEN
     Iterable<?> actual = List.of("element");
     // WHEN/THEN
-    assertThat(actual).isNotEmpty();
+    then(actual).isNotEmpty();
   }
 
 }

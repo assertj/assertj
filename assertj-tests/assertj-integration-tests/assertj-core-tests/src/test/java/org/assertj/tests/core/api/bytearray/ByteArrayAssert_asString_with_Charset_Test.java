@@ -19,6 +19,7 @@ import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assumptions.assumeThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.testkit.Charsets.TURKISH;
 import static org.assertj.tests.core.testkit.ErrorMessagesForTest.shouldBeEqualMessage;
@@ -37,8 +38,8 @@ class ByteArrayAssert_asString_with_Charset_Test {
     String real = "Gerçek";
     byte[] bytes = real.getBytes(TURKISH);
     // WHEN/THEN
-    assertThat(bytes).asString(TURKISH)
-                     .isEqualTo(real);
+    then(bytes).asString(TURKISH)
+               .isEqualTo(real);
   }
 
   @Test
@@ -48,7 +49,7 @@ class ByteArrayAssert_asString_with_Charset_Test {
     // WHEN
     var error = expectAssertionError(() -> assertThat(bytes).asString(TURKISH));
     // THEN
-    assertThat(error).hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
@@ -60,8 +61,8 @@ class ByteArrayAssert_asString_with_Charset_Test {
     var assertionError = expectAssertionError(() -> assertThat(bytes).asString(TURKISH)
                                                                      .isEqualTo("bar"));
     // THEN
-    assertThat(assertionError).hasMessage(shouldBeEqualMessage("\"Gerçek\"", "\"bar\""))
-                              .isExactlyInstanceOf(AssertionFailedError.class);
+    then(assertionError).hasMessage(shouldBeEqualMessage("\"Gerçek\"", "\"bar\""))
+                        .isExactlyInstanceOf(AssertionFailedError.class);
   }
 
   @Test
@@ -88,12 +89,12 @@ class ByteArrayAssert_asString_with_Charset_Test {
           .isBlank();
     var assertionError = expectAssertionError(softly::assertAll);
     // THEN
-    assertThat(assertionError).hasMessageContainingAll("2 assertion errors:",
-                                                       "-- error 1 --",
-                                                       shouldBeEqualMessage("\"Gerçek\"", "\"bar\""),
-                                                       "-- error 2 --",
-                                                       format("Expecting blank but was:%n" +
-                                                              "  \"Gerçek\""));
+    then(assertionError).hasMessageContainingAll("2 assertion errors:",
+                                                 "-- error 1 --",
+                                                 shouldBeEqualMessage("\"Gerçek\"", "\"bar\""),
+                                                 "-- error 2 --",
+                                                 format("Expecting blank but was:%n" +
+                                                        "  \"Gerçek\""));
   }
 
   @Test

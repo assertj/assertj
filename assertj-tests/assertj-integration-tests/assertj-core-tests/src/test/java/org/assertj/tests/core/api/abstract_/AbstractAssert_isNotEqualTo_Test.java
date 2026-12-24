@@ -111,7 +111,7 @@ class AbstractAssert_isNotEqualTo_Test {
     AbstractAssert.throwUnsupportedExceptionOnEquals = false;
     try {
       // WHEN/THEN
-      assertThat(assertion).isNotEqualTo(assertThat("Luke"));
+      then(assertion).isNotEqualTo(assertThat("Luke"));
     } finally {
       AbstractAssert.throwUnsupportedExceptionOnEquals = true;
     }

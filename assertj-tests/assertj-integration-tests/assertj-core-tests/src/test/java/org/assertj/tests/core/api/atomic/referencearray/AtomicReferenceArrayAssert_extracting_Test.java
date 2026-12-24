@@ -81,7 +81,7 @@ class AtomicReferenceArrayAssert_extracting_Test {
     AtomicReferenceArray<Map<String, Object>> maps = new AtomicReferenceArray<>(array(mapOf(entry("key", "value")),
                                                                                       mapOf(entry("key", "other"))));
     // WHEN/THEN
-    assertThat(maps).extracting("unknown").containsOnlyNulls();
+    then(maps).extracting("unknown").containsOnlyNulls();
   }
 
   @Test
@@ -104,7 +104,7 @@ class AtomicReferenceArrayAssert_extracting_Test {
     AtomicReferenceArray<Map<String, Object>> maps = new AtomicReferenceArray<>(array(mapOf(entry("key", "value")),
                                                                                       mapOf(entry("key", "other"))));
     // WHEN/THEN
-    assertThat(maps).extracting("key", "unknown").containsExactly(tuple("value", null), tuple("other", null));
+    then(maps).extracting("key", "unknown").containsExactly(tuple("value", null), tuple("other", null));
   }
 
   @Test

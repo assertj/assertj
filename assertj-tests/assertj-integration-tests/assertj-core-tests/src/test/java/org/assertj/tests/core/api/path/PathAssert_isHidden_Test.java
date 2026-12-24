@@ -69,7 +69,7 @@ class PathAssert_isHidden_Test {
       // GIVEN
       Path actual = PathFactory.Unix.createHiddenPath(tempDir);
       // WHEN/THEN
-      assertThat(actual).isHidden();
+      then(actual).isHidden();
     }
 
     @Test
@@ -87,7 +87,7 @@ class PathAssert_isHidden_Test {
       // GIVEN
       Path actual = PathFactory.Unix.createHiddenFile(tempDir);
       // WHEN/THEN
-      assertThat(actual).isHidden();
+      then(actual).isHidden();
     }
 
   }
@@ -122,7 +122,7 @@ class PathAssert_isHidden_Test {
       // GIVEN
       Path actual = PathFactory.Windows.createHiddenFile(tempDir);
       // WHEN/THEN
-      assertThat(actual).isHidden();
+      then(actual).isHidden();
     }
 
   }

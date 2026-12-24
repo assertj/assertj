@@ -53,7 +53,7 @@ class ClassAssert_isNotInterface_Test {
     // GIVEN
     Class<?> actual = String.class;
     // WHEN/THEN
-    assertThat(actual).isNotInterface();
+    then(actual).isNotInterface();
   }
 
 }

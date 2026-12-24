@@ -68,7 +68,7 @@ class InputStreamAssert_isEmpty_Test {
     // GIVEN
     InputStream actual = new ByteArrayInputStream(new byte[0]);
     // WHEN/THEN
-    assertThat(actual).isEmpty();
+    then(actual).isEmpty();
   }
 
   @Test

@@ -183,8 +183,8 @@ class RecursiveComparisonAssert_isEqualTo_Test extends WithComparingFieldsIntros
     Person expected = new Person("Fred");
     expected.dateOfBirth = new Timestamp(1000L);
     // THEN
-    assertThat(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
-                      .isEqualTo(expected);
+    then(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
+                .isEqualTo(expected);
   }
 
   @Test
@@ -255,8 +255,8 @@ class RecursiveComparisonAssert_isEqualTo_Test extends WithComparingFieldsIntros
     actual.neighbour = expected;
 
     // THEN
-    assertThat(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
-                      .isEqualTo(expected);
+    then(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
+                .isEqualTo(expected);
   }
 
   @Test
@@ -284,8 +284,8 @@ class RecursiveComparisonAssert_isEqualTo_Test extends WithComparingFieldsIntros
     expected.friends.add(actual);
 
     // THEN
-    assertThat(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
-                      .isEqualTo(expected);
+    then(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
+                .isEqualTo(expected);
   }
 
   @Test
@@ -324,8 +324,8 @@ class RecursiveComparisonAssert_isEqualTo_Test extends WithComparingFieldsIntros
     expected.otherFriends.add(actual);
 
     // THEN
-    assertThat(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
-                      .isEqualTo(expected);
+    then(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
+                .isEqualTo(expected);
   }
 
   @Test

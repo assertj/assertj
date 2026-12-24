@@ -15,8 +15,8 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import org.assertj.core.api.Condition;
 import org.junit.jupiter.api.Test;
@@ -29,7 +29,7 @@ class Condition_constructor_with_predicate_Test {
     Condition<String> fairyTale = new Condition<>(s -> s.startsWith("Once upon a time"), "a %s tale", "fairy");
     String littleRedCap = "Once upon a time there was a dear little girl ...";
     // THEN
-    assertThat(littleRedCap).is(fairyTale);
+    then(littleRedCap).is(fairyTale);
   }
 
   @Test

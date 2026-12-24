@@ -462,10 +462,10 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                                 .usingComparatorForType(ALWAYS_EQUALS_TUPLE, Tuple.class)
                                                                 .contains(tuple("YODA", null), tuple("Luke", "Skywalker"));
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(Tuple.class)).isSameAs(ALWAYS_EQUALS_TUPLE);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(Tuple.class)).isSameAs(ALWAYS_EQUALS_TUPLE);
   }
 
   @Test
@@ -479,10 +479,10 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                                 .usingComparatorForType(ALWAYS_EQUALS_STRING, String.class)
                                                                 .contains("YODA", "Luke");
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
   }
 
   @Test
@@ -496,10 +496,10 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                                 .usingComparatorForType(ALWAYS_EQUALS_STRING, String.class)
                                                                 .contains("YODA", "Luke");
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
   }
 
   @Test
@@ -513,10 +513,10 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                                 .usingComparatorForType(ALWAYS_EQUALS_TUPLE, Tuple.class)
                                                                 .contains(tuple("YODA", null), tuple("Luke", "Skywalker"));
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(Tuple.class)).isSameAs(ALWAYS_EQUALS_TUPLE);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(Tuple.class)).isSameAs(ALWAYS_EQUALS_TUPLE);
   }
 
   @Test
@@ -530,10 +530,10 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                                 .usingComparatorForType(ALWAYS_EQUALS_STRING, String.class)
                                                                 .contains("YODA", "Luke");
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
   }
 
   @Test
@@ -547,10 +547,10 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                                 .usingComparatorForType(ALWAYS_EQUALS_STRING, String.class)
                                                                 .contains("YODA", "Luke");
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
   }
 
   @Test
@@ -561,8 +561,8 @@ class IterableAssert_extracting_with_SortedSet_Test {
     sortedSet.add(new Data("2"));
     sortedSet.add(new Data("3"));
     // THEN
-    assertThat(sortedSet).extracting(Data::getValue)
-                         .containsOnly("1", "2", "3");
+    then(sortedSet).extracting(Data::getValue)
+                   .containsOnly("1", "2", "3");
   }
 
   @Test
@@ -574,7 +574,7 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                            .extracting(Data::getValue)
                                                            .containsOnly("1", "2", "3"));
     // THEN
-    assertThat(error).isInstanceOf(ClassCastException.class);
+    then(error).isInstanceOf(ClassCastException.class);
   }
 
   private static class Data {

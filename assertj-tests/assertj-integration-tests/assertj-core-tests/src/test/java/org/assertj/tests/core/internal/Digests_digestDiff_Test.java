@@ -16,8 +16,8 @@
 package org.assertj.tests.core.internal;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.internal.Digests.digestDiff;
 
 import java.io.ByteArrayInputStream;
@@ -75,7 +75,7 @@ class Digests_digestDiff_Test {
     // WHEN
     DigestDiff diff = digestDiff(stream, digest, expectedDigest);
     // THEN
-    assertThat(diff.digestsDiffer()).isFalse();
+    then(diff.digestsDiffer()).isFalse();
   }
 
   @Test
@@ -85,7 +85,7 @@ class Digests_digestDiff_Test {
     // WHEN
     DigestDiff diff = digestDiff(inputStream, MessageDigest.getInstance("MD5"), EXPECTED_MD5_DIGEST);
     // THEN
-    assertThat(diff.digestsDiffer()).isFalse();
+    then(diff.digestsDiffer()).isFalse();
   }
 
   @Test
@@ -97,6 +97,6 @@ class Digests_digestDiff_Test {
     // WHEN
     DigestDiff diff = digestDiff(inputStream, digest, EXPECTED_MD5_DIGEST);
     // THEN
-    assertThat(diff.digestsDiffer()).isFalse();
+    then(diff.digestsDiffer()).isFalse();
   }
 }

@@ -115,7 +115,7 @@ class ObjectArrayAssert_extracting_Test {
     // GIVEN
     Map<String, Object>[] maps = array(mapOf(entry("key", "value")), mapOf(entry("key", "other")));
     // WHEN/THEN
-    assertThat(maps).extracting("unknown").containsOnlyNulls();
+    then(maps).extracting("unknown").containsOnlyNulls();
   }
 
   @Test
@@ -136,7 +136,7 @@ class ObjectArrayAssert_extracting_Test {
     // GIVEN
     Map<String, Object>[] maps = array(mapOf(entry("key", "value")), mapOf(entry("key", "other")));
     // WHEN/THEN
-    assertThat(maps).extracting("key", "unknown").containsExactly(tuple("value", null), tuple("other", null));
+    then(maps).extracting("key", "unknown").containsExactly(tuple("value", null), tuple("other", null));
   }
 
   @Test

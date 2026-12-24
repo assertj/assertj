@@ -43,7 +43,7 @@ class UrlAssert_hasQuery_Test {
     // GIVEN
     URL actual = URI.create("http://example.com?name=value").toURL();
     // WHEN/THEN
-    assertThat(actual).hasQuery("name=value");
+    then(actual).hasQuery("name=value");
   }
 
   @Test

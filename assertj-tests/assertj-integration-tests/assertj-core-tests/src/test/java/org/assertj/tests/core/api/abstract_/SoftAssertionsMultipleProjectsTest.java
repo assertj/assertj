@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.api.abstract_; // Make sure that package-private access is lost
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.testkit.ErrorMessagesForTest.shouldBeEqualMessage;
 
 import java.util.List;
@@ -103,8 +103,8 @@ class SoftAssertionsMultipleProjectsTest {
     // WHEN
     List<Throwable> errorsCollected = softly.errorsCollected();
     // THEN
-    assertThat(errorsCollected).isEqualTo(softly.assertionErrorsCollected())
-                               .isEmpty();
+    then(errorsCollected).isEqualTo(softly.assertionErrorsCollected())
+                         .isEmpty();
   }
 
   @Test
@@ -117,10 +117,10 @@ class SoftAssertionsMultipleProjectsTest {
     // WHEN
     List<Throwable> errorsCollected = softly.errorsCollected();
     // THEN
-    assertThat(errorsCollected).isEqualTo(softly.assertionErrorsCollected())
-                               .hasSize(3);
-    assertThat(errorsCollected.get(0)).as("0").hasMessage("Sorry I'm not classy!");
-    assertThat(errorsCollected.get(1)).as("1").hasMessage("Hey I'm classy!");
-    assertThat(errorsCollected.get(2)).as("2").hasMessage(shouldBeEqualMessage("\"String\"", "\"Strung\""));
+    then(errorsCollected).isEqualTo(softly.assertionErrorsCollected())
+                         .hasSize(3);
+    then(errorsCollected.get(0)).as("0").hasMessage("Sorry I'm not classy!");
+    then(errorsCollected.get(1)).as("1").hasMessage("Hey I'm classy!");
+    then(errorsCollected.get(2)).as("2").hasMessage(shouldBeEqualMessage("\"String\"", "\"Strung\""));
   }
 }

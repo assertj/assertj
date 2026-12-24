@@ -53,8 +53,8 @@ class RecursiveComparisonAssert_isEqualTo_with_iterables_Test extends WithLegacy
     WithCollection<Author> actual = new WithCollection<>(authors1);
     WithCollection<Author> expected = new WithCollection<>(authors2);
     // THEN
-    assertThat(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
-                      .isEqualTo(expected);
+    then(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
+                .isEqualTo(expected);
   }
 
   static Stream<Arguments> should_pass_when_comparing_same_collection_fields() {

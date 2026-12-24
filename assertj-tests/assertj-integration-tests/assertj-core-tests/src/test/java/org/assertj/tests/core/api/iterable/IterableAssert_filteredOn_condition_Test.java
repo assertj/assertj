@@ -19,6 +19,7 @@ import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.not;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
 
 import org.assertj.core.api.Condition;
@@ -74,9 +75,9 @@ class IterableAssert_filteredOn_condition_Test extends IterableAssert_filtered_b
                                                                             .withRepresentation(representation)
                                                                             .filteredOn(nameStartingWithFro);
     // THEN
-    assertThat(filteredAssertion.info.descriptionText()).isEqualTo(description);
-    assertThat(filteredAssertion.info.overridingErrorMessage()).isEqualTo(errorMessage);
-    assertThat(filteredAssertion.info.representation()).isEqualTo(representation);
+    then(filteredAssertion.info.descriptionText()).isEqualTo(description);
+    then(filteredAssertion.info.overridingErrorMessage()).isEqualTo(errorMessage);
+    then(filteredAssertion.info.representation()).isEqualTo(representation);
   }
 
   @Test
@@ -91,8 +92,8 @@ class IterableAssert_filteredOn_condition_Test extends IterableAssert_filtered_b
                                                         .filteredOn(new Condition<>(string -> string.length() == 4, "4 letters"))
                                                         .containsExactly("JOHN", "JANE");
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
   }
 }

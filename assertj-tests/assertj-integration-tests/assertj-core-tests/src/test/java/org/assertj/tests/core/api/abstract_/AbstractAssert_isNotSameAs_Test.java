@@ -47,7 +47,7 @@ class AbstractAssert_isNotSameAs_Test {
     // GIVEN
     Object actual = null;
     // WHEN/THEN
-    assertThat(actual).isNotSameAs("Yoda");
+    then(actual).isNotSameAs("Yoda");
   }
 
   @Test
@@ -56,7 +56,7 @@ class AbstractAssert_isNotSameAs_Test {
     List<String> other = new ArrayList<>();
     List<? extends String> actual = new ArrayList<>();
     // WHEN/THEN
-    assertThat(actual).isNotSameAs(other);
+    then(actual).isNotSameAs(other);
   }
 
   @Test
@@ -65,7 +65,7 @@ class AbstractAssert_isNotSameAs_Test {
     List<? extends String> other = new ArrayList<>();
     List<? extends String> actual = new ArrayList<>();
     // WHEN/THEN
-    assertThat(actual).isNotSameAs(other);
+    then(actual).isNotSameAs(other);
   }
 
   @Test

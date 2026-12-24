@@ -73,9 +73,9 @@ class IterableAssert_filteredOn_function_Test extends IterableAssert_filtered_ba
                                                       .filteredOn(Name::getFirst, "Manu")
                                                       .containsExactly(name("Whoever", "Ginobili"));
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
   }
 
   @Test

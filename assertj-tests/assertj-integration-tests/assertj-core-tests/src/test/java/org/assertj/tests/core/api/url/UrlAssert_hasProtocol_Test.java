@@ -43,7 +43,7 @@ class UrlAssert_hasProtocol_Test {
     // GIVEN
     URL actual = URI.create("https://example.com").toURL();
     // WHEN/THEN
-    assertThat(actual).hasProtocol("https");
+    then(actual).hasProtocol("https");
   }
 
   @Test

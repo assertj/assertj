@@ -16,7 +16,6 @@
 package org.assertj.tests.core.internal.inputstreams;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.internal.inputstreams.Diff_diff_InputStream_Test.stream;
 
@@ -52,7 +51,7 @@ class Diff_diff_InputStream_String_Test {
     // WHEN
     List<Delta<String>> diffs = diff.diff(actual, expected);
     // THEN
-    assertThat(diffs).isEmpty();
+    then(diffs).isEmpty();
   }
 
   @Test
@@ -63,14 +62,14 @@ class Diff_diff_InputStream_String_Test {
     // WHEN
     List<Delta<String>> diffs = diff.diff(actual, expected);
     // THEN
-    assertThat(diffs).hasSize(1)
-                     .first().hasToString(format("Changed content at line 2:%n"
-                                                 + "expecting:%n"
-                                                 + "  [\"line0\",%n"
-                                                 + "   \"line1\"]%n"
-                                                 + "but was:%n"
-                                                 + "  [\"line_0\",%n"
-                                                 + "   \"line_1\"]%n"));
+    then(diffs).hasSize(1)
+               .first().hasToString(format("Changed content at line 2:%n"
+                                           + "expecting:%n"
+                                           + "  [\"line0\",%n"
+                                           + "   \"line1\"]%n"
+                                           + "but was:%n"
+                                           + "  [\"line_0\",%n"
+                                           + "   \"line_1\"]%n"));
   }
 
   @Test
@@ -81,17 +80,17 @@ class Diff_diff_InputStream_String_Test {
     // WHEN
     List<Delta<String>> diffs = diff.diff(actual, expected);
     // THEN
-    assertThat(diffs).hasSize(2);
-    assertThat(diffs.get(0)).hasToString(format("Changed content at line 2:%n"
-                                                + "expecting:%n"
-                                                + "  [\"line0\"]%n"
-                                                + "but was:%n"
-                                                + "  [\"line_0\"]%n"));
-    assertThat(diffs.get(1)).hasToString(format("Changed content at line 4:%n"
-                                                + "expecting:%n"
-                                                + "  [\"line2\"]%n"
-                                                + "but was:%n"
-                                                + "  [\"line_2\"]%n"));
+    then(diffs).hasSize(2);
+    then(diffs.get(0)).hasToString(format("Changed content at line 2:%n"
+                                          + "expecting:%n"
+                                          + "  [\"line0\"]%n"
+                                          + "but was:%n"
+                                          + "  [\"line_0\"]%n"));
+    then(diffs.get(1)).hasToString(format("Changed content at line 4:%n"
+                                          + "expecting:%n"
+                                          + "  [\"line2\"]%n"
+                                          + "but was:%n"
+                                          + "  [\"line_2\"]%n"));
   }
 
   @Test
@@ -102,9 +101,9 @@ class Diff_diff_InputStream_String_Test {
     // WHEN
     List<Delta<String>> diffs = diff.diff(actual, expected);
     // THEN
-    assertThat(diffs).hasSize(1);
-    assertThat(diffs.getFirst()).hasToString(format("Missing content at line 3:%n"
-                                                    + "  [\"line_1\"]%n"));
+    then(diffs).hasSize(1);
+    then(diffs.getFirst()).hasToString(format("Missing content at line 3:%n"
+                                              + "  [\"line_1\"]%n"));
   }
 
   @Test
@@ -115,9 +114,9 @@ class Diff_diff_InputStream_String_Test {
     // WHEN
     List<Delta<String>> diffs = diff.diff(actual, expected);
     // THEN
-    assertThat(diffs).hasSize(1);
-    assertThat(diffs.getFirst()).hasToString(format("Extra content at line 3:%n"
-                                                    + "  [\"line_1\"]%n"));
+    then(diffs).hasSize(1);
+    then(diffs.getFirst()).hasToString(format("Extra content at line 3:%n"
+                                              + "  [\"line_1\"]%n"));
   }
 
   @Test
@@ -128,9 +127,9 @@ class Diff_diff_InputStream_String_Test {
     // WHEN
     List<Delta<String>> diffs = diff.diff(actual, expected);
     // THEN
-    assertThat(diffs).hasSize(1);
-    assertThat(diffs.getFirst()).hasToString(format("Extra content at line 1:%n"
-                                                    + "  [\"\"]%n"));
+    then(diffs).hasSize(1);
+    then(diffs.getFirst()).hasToString(format("Extra content at line 1:%n"
+                                              + "  [\"\"]%n"));
   }
 
   @ParameterizedTest

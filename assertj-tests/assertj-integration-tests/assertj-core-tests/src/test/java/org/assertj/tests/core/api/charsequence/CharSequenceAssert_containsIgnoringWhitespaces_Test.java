@@ -45,7 +45,7 @@ class CharSequenceAssert_containsIgnoringWhitespaces_Test {
     // GIVEN
     String actual = "Yoda and Luke";
     // WHEN / THEN
-    assertThat(actual).containsIgnoringWhitespaces(value);
+    then(actual).containsIgnoringWhitespaces(value);
   }
 
   @Test
@@ -54,7 +54,7 @@ class CharSequenceAssert_containsIgnoringWhitespaces_Test {
     String actual = "Yoda and Luke";
     String[] values = array("Yo", "da", "a n d", "L u k    e");
     // WHEN / THEN
-    assertThat(actual).containsIgnoringWhitespaces(values);
+    then(actual).containsIgnoringWhitespaces(values);
   }
 
   @Test
@@ -132,8 +132,8 @@ class CharSequenceAssert_containsIgnoringWhitespaces_Test {
     // GIVEN
     String actual = "Yoda and Luke";
     // WHEN / THEN
-    assertThat(actual).usingComparator(CaseInsensitiveStringComparator.INSTANCE)
-                      .containsIgnoringWhitespaces(value);
+    then(actual).usingComparator(CaseInsensitiveStringComparator.INSTANCE)
+                .containsIgnoringWhitespaces(value);
   }
 
   @Test
@@ -142,8 +142,8 @@ class CharSequenceAssert_containsIgnoringWhitespaces_Test {
     String actual = "Yoda and Luke";
     String[] values = array("YO", "dA", "Aa", " n d l");
     // WHEN / THEN
-    assertThat(actual).usingComparator(CaseInsensitiveStringComparator.INSTANCE)
-                      .containsIgnoringWhitespaces(values);
+    then(actual).usingComparator(CaseInsensitiveStringComparator.INSTANCE)
+                .containsIgnoringWhitespaces(values);
   }
 
   @Test

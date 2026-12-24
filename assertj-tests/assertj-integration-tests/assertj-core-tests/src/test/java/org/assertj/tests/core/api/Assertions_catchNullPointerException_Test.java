@@ -15,7 +15,6 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.testkit.ThrowingCallableFactory.codeThrowing;
@@ -33,7 +32,7 @@ class Assertions_catchNullPointerException_Test {
     // WHEN
     var assertionError = expectAssertionError(code);
     // THEN
-    assertThat(assertionError).hasMessageContainingAll(Exception.class.getName(), NullPointerException.class.getName());
+    then(assertionError).hasMessageContainingAll(Exception.class.getName(), NullPointerException.class.getName());
   }
 
   @Test

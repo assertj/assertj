@@ -43,7 +43,7 @@ class UrlAssert_hasNoAnchor_Test {
     // GIVEN
     URL actual = URI.create("http://example.com").toURL();
     // WHEN/THEN
-    assertThat(actual).hasNoAnchor();
+    then(actual).hasNoAnchor();
   }
 
   @Test

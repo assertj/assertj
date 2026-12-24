@@ -52,7 +52,7 @@ class ClassAssert_isAbstract_Test {
     // GIVEN
     Class<?> actual = AbstractCollection.class;
     // WHEN/THEN
-    assertThat(actual).isAbstract();
+    then(actual).isAbstract();
   }
 
 }

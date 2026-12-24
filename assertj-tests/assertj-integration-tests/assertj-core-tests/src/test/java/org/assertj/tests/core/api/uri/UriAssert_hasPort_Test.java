@@ -44,7 +44,7 @@ class UriAssert_hasPort_Test {
     URI uri = URI.create("http://helloworld.org:8080");
     int expectedPort = 8080;
     // WHEN/THEN
-    assertThat(uri).hasPort(expectedPort);
+    then(uri).hasPort(expectedPort);
   }
 
   @Test

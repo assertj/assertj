@@ -39,7 +39,7 @@ class OffsetDateTimeAssert_isEqualToIgnoringTimezone_Test {
     // GIVEN
     OffsetDateTime offsetDateTime = of(2000, 1, 5, 12, 0, 0, 0, UTC);
     // THEN
-    assertThat(actual).isEqualToIgnoringTimezone(offsetDateTime);
+    then(actual).isEqualToIgnoringTimezone(offsetDateTime);
   }
 
   @Test

@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.internal;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.util.Comparator;
 
@@ -38,7 +38,7 @@ class TypeComparators_hasComparator_Test {
     // WHEN
     boolean comparatorFound = typeComparators.hasComparatorForType(Foo.class);
     // THEN
-    assertThat(comparatorFound).isTrue();
+    then(comparatorFound).isTrue();
   }
 
   @Test
@@ -47,7 +47,7 @@ class TypeComparators_hasComparator_Test {
     // WHEN
     boolean comparatorFound = typeComparators.hasComparatorForType(Foo.class);
     // THEN
-    assertThat(comparatorFound).isTrue();
+    then(comparatorFound).isTrue();
   }
 
   @Test
@@ -62,7 +62,7 @@ class TypeComparators_hasComparator_Test {
     // WHEN
     boolean comparatorFound = typeComparators.hasComparatorForType(I5.class);
     // THEN
-    assertThat(comparatorFound).isFalse();
+    then(comparatorFound).isFalse();
   }
 
   private static <T> Comparator<T> newComparator() {

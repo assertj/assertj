@@ -15,7 +15,6 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchIllegalArgumentException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.testkit.ThrowingCallableFactory.codeThrowing;
@@ -33,7 +32,7 @@ class Assertions_catchIllegalArgumentException_Test {
     // WHEN
     var assertionError = expectAssertionError(code);
     // THEN
-    assertThat(assertionError).hasMessageContainingAll(Exception.class.getName(), IllegalArgumentException.class.getName());
+    then(assertionError).hasMessageContainingAll(Exception.class.getName(), IllegalArgumentException.class.getName());
   }
 
   @Test

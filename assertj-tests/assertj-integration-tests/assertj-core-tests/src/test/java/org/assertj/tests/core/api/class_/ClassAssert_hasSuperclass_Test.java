@@ -56,7 +56,7 @@ class ClassAssert_hasSuperclass_Test {
     Class<?> actual = Integer.class;
     Class<?> superclass = Number.class;
     // WHEN/THEN
-    assertThat(actual).hasSuperclass(superclass);
+    then(actual).hasSuperclass(superclass);
   }
 
   @ParameterizedTest
@@ -75,7 +75,7 @@ class ClassAssert_hasSuperclass_Test {
     // GIVEN
     Class<?> actual = Integer[].class;
     // WHEN/THEN
-    assertThat(actual).hasSuperclass(Object.class);
+    then(actual).hasSuperclass(Object.class);
   }
 
 }

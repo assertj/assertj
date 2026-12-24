@@ -70,7 +70,7 @@ class UriAssert_hasParameter_String_Test {
     // GIVEN
     URI uri = URI.create("http://assertj.org/news?foo%3Dbar=baz");
     // WHEN/THEN
-    assertThat(uri).hasParameter("foo=bar");
+    then(uri).hasParameter("foo=bar");
   }
 
 }

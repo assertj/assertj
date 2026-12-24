@@ -16,6 +16,7 @@
 package org.assertj.tests.core.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Lists.list;
 
 import org.assertj.core.api.SoftAssertions;
@@ -43,7 +44,7 @@ class SoftAssertions_assertAlso_Test extends BaseAssertionsTest {
     softly.assertAlso(delegate);
     softly.assertAll();
     // THEN
-    assertThat(softly.wasSuccess()).isTrue();
+    then(softly.wasSuccess()).isTrue();
   }
 
   @Test
@@ -62,8 +63,8 @@ class SoftAssertions_assertAlso_Test extends BaseAssertionsTest {
     // WHEN
     softly.assertAlso(other);
     // THEN
-    assertThat(softly.wasSuccess()).isFalse();
-    assertThat(softly.errorsCollected()).hasSize(3);
+    then(softly.wasSuccess()).isFalse();
+    then(softly.errorsCollected()).hasSize(3);
   }
 
 }

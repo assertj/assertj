@@ -35,7 +35,7 @@ class DurationAssert_hasDays_Test {
     // GIVEN
     Duration duration = Duration.ofDays(4L);
     // WHEN/THEN
-    assertThat(duration).hasDays(4L);
+    then(duration).hasDays(4L);
   }
 
   @Test

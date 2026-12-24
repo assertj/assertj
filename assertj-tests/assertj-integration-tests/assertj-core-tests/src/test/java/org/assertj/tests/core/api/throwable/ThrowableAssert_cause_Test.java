@@ -16,6 +16,7 @@
 package org.assertj.tests.core.api.throwable;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveCause.shouldHaveCause;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
@@ -34,8 +35,8 @@ class ThrowableAssert_cause_Test implements NavigationMethodWithComparatorBaseTe
     // GIVEN
     Throwable throwable = new Throwable(cause);
     // WHEN/THEN
-    assertThat(throwable).cause()
-                         .isSameAs(cause);
+    then(throwable).cause()
+                   .isSameAs(cause);
   }
 
   @Test
@@ -45,7 +46,7 @@ class ThrowableAssert_cause_Test implements NavigationMethodWithComparatorBaseTe
     // WHEN
     var error = expectAssertionError(() -> assertThat(actual).cause());
     // THEN
-    assertThat(error).hasMessage(shouldHaveCause(actual).create());
+    then(error).hasMessage(shouldHaveCause(actual).create());
   }
 
   @Test
@@ -55,7 +56,7 @@ class ThrowableAssert_cause_Test implements NavigationMethodWithComparatorBaseTe
     // WHEN
     var error = expectAssertionError(() -> assertThat(actual).cause());
     // THEN
-    assertThat(error).hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Override

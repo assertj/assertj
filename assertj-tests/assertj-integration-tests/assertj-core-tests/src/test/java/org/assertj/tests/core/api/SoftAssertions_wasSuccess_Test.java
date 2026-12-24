@@ -16,6 +16,7 @@
 package org.assertj.tests.core.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.SoftAssertions;
@@ -80,9 +81,9 @@ class SoftAssertions_wasSuccess_Test extends BaseAssertionsTest {
     // WHEN
     softly.fail(failureMessage);
     // THEN
-    assertThat(softly.wasSuccess()).isFalse();
-    assertThat(softly.errorsCollected()).hasSize(1);
-    assertThat(softly.errorsCollected().get(0)).hasMessageStartingWith(failureMessage);
+    then(softly.wasSuccess()).isFalse();
+    then(softly.errorsCollected()).hasSize(1);
+    then(softly.errorsCollected().get(0)).hasMessageStartingWith(failureMessage);
   }
 
   @Test
@@ -92,7 +93,7 @@ class SoftAssertions_wasSuccess_Test extends BaseAssertionsTest {
     // WHEN
     softly.fail(failureMessage, "here", "here");
     // THEN
-    assertThat(softly.wasSuccess()).isFalse();
+    then(softly.wasSuccess()).isFalse();
   }
 
   @Test
@@ -103,7 +104,7 @@ class SoftAssertions_wasSuccess_Test extends BaseAssertionsTest {
     // WHEN
     softly.fail(failureMessage, realCause);
     // THEN
-    assertThat(softly.wasSuccess()).isFalse();
+    then(softly.wasSuccess()).isFalse();
   }
 
   @Test
@@ -111,6 +112,6 @@ class SoftAssertions_wasSuccess_Test extends BaseAssertionsTest {
     // WHEN
     softly.shouldHaveThrown(IllegalArgumentException.class);
     // THEN
-    assertThat(softly.wasSuccess()).isFalse();
+    then(softly.wasSuccess()).isFalse();
   }
 }

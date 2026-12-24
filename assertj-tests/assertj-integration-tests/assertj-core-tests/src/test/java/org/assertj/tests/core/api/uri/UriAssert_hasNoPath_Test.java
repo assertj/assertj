@@ -42,7 +42,7 @@ class UriAssert_hasNoPath_Test {
     // GIVEN
     URI uri = URI.create("mailto:java-net@java.sun.com");
     // WHEN/THEN
-    assertThat(uri).hasNoPath();
+    then(uri).hasNoPath();
   }
 
   @Test

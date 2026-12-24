@@ -179,7 +179,7 @@ class IterableAssert_flatExtracting_Test {
     // GIVEN
     List<CartoonCharacter> cartoonCharacters = list(homer, fred);
     // WHEN/THEN
-    assertThat(cartoonCharacters).flatExtracting(ThrowingFunction.of(cartoonCharacter -> {
+    then(cartoonCharacters).flatExtracting(ThrowingFunction.of(cartoonCharacter -> {
       if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
       return cartoonCharacter.getChildren();
     })).containsOnly(bart, lisa, maggie, pebbles);
@@ -190,7 +190,7 @@ class IterableAssert_flatExtracting_Test {
     // GIVEN
     List<CartoonCharacter> cartoonCharacters = list(homer, fred);
     // WHEN/THEN
-    assertThat(cartoonCharacters).flatExtracting(new ThrowingFunction<CartoonCharacter, List<CartoonCharacter>>() {
+    then(cartoonCharacters).flatExtracting(new ThrowingFunction<CartoonCharacter, List<CartoonCharacter>>() {
       @Override
       public List<CartoonCharacter> applyWithException(CartoonCharacter cartoonCharacter) throws Exception {
         if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");

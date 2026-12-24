@@ -35,7 +35,7 @@ class DurationAssert_hasMillis_Test {
     // GIVEN
     Duration duration = Duration.ofMillis(32893L);
     // WHEN/THEN
-    assertThat(duration).hasMillis(32893L);
+    then(duration).hasMillis(32893L);
   }
 
   @Test

@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.api.recursive.comparison.configuration;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Lists.list;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
@@ -50,7 +50,7 @@ class RecursiveComparisonConfiguration_shouldIgnoreCollectionOrder_Test {
     // WHEN
     boolean ignored = recursiveComparisonConfiguration.shouldIgnoreCollectionOrder(fieldLocation);
     // THEN
-    assertThat(ignored).as("%s collection order should be ignored", fieldLocation).isTrue();
+    then(ignored).as("%s collection order should be ignored", fieldLocation).isTrue();
   }
 
   private static Stream<FieldLocation> should_ignore_collection_order() {
@@ -69,7 +69,7 @@ class RecursiveComparisonConfiguration_shouldIgnoreCollectionOrder_Test {
     // WHEN
     Set<String> fields = recursiveComparisonConfiguration.getIgnoredCollectionOrderInFields();
     // THEN
-    assertThat(fields).containsExactly("foo", "bar", "foo.bar");
+    then(fields).containsExactly("foo", "bar", "foo.bar");
   }
 
   @ParameterizedTest(name = "{0} collection order should be ignored with these fields {1}")
@@ -80,8 +80,8 @@ class RecursiveComparisonConfiguration_shouldIgnoreCollectionOrder_Test {
     // WHEN
     boolean ignored = recursiveComparisonConfiguration.shouldIgnoreCollectionOrder(fieldLocation);
     // THEN
-    assertThat(ignored).as("%s collection order should be ignored with these fields %s", fieldLocation, ignoredFields)
-                       .isTrue();
+    then(ignored).as("%s collection order should be ignored with these fields %s", fieldLocation, ignoredFields)
+                 .isTrue();
   }
 
   private static Stream<Arguments> should_ignore_collection_order_in_specified_fields() {
@@ -98,8 +98,8 @@ class RecursiveComparisonConfiguration_shouldIgnoreCollectionOrder_Test {
     recursiveComparisonConfiguration.ignoreCollectionOrderInFieldsMatchingRegexes("bar", "baz");
     // THEN
     List<Pattern> regexes = recursiveComparisonConfiguration.getIgnoredCollectionOrderInFieldsMatchingRegexes();
-    assertThat(regexes).extracting(Pattern::pattern)
-                       .containsExactlyInAnyOrder("foo", "bar", "baz");
+    then(regexes).extracting(Pattern::pattern)
+                 .containsExactlyInAnyOrder("foo", "bar", "baz");
   }
 
   @ParameterizedTest(name = "{0} collection order should be ignored with these regexes {1}")
@@ -110,8 +110,8 @@ class RecursiveComparisonConfiguration_shouldIgnoreCollectionOrder_Test {
     // WHEN
     boolean ignored = recursiveComparisonConfiguration.shouldIgnoreCollectionOrder(fieldLocation);
     // THEN
-    assertThat(ignored).as("%s collection order should be ignored with these regexes %s", fieldLocation, regexes)
-                       .isTrue();
+    then(ignored).as("%s collection order should be ignored with these regexes %s", fieldLocation, regexes)
+                 .isTrue();
   }
 
   private static Stream<Arguments> should_ignore_collection_order_in_fields_matching_specified_regexes() {
@@ -132,8 +132,8 @@ class RecursiveComparisonConfiguration_shouldIgnoreCollectionOrder_Test {
     // WHEN
     boolean ignored = recursiveComparisonConfiguration.shouldIgnoreCollectionOrder(fieldLocation);
     // THEN
-    assertThat(ignored).as("%s collection order should be ignored", fieldLocation)
-                       .isTrue();
+    then(ignored).as("%s collection order should be ignored", fieldLocation)
+                 .isTrue();
   }
 
   private static Stream<Arguments> should_ignore_collection_order_in_fields() {

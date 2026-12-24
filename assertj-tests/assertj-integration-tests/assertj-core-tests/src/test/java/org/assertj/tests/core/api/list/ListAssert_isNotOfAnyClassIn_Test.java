@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.api.list;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import org.assertj.tests.core.testkit.StringStream;
 import org.junit.jupiter.api.Test;
@@ -27,7 +27,7 @@ class ListAssert_isNotOfAnyClassIn_Test {
     // GIVEN
     StringStream actual = new StringStream();
     // WHEN/THEN
-    assertThat(actual).isNotOfAnyClassIn(Long.class, String.class);
+    then(actual).isNotOfAnyClassIn(Long.class, String.class);
   }
 
 }

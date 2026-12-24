@@ -61,9 +61,9 @@ class IterableAssert_filteredOnAssertions_consumer_Test extends IterableAssert_f
                                                         .filteredOnAssertions(string -> assertThat(string.length()).isEqualTo(4))
                                                         .containsExactly("JOHN", "JANE");
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
   }
 
   @Test

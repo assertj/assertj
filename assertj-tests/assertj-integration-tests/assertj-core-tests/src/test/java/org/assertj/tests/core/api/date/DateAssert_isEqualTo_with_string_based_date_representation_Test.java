@@ -245,16 +245,16 @@ class DateAssert_isEqualTo_with_string_based_date_representation_Test {
 
     // register the expected custom formats, they are used in the order they have been registered.
     registerCustomDateFormat("yyyy/MM/dd");
-    assertThat(date).isEqualTo("2003/04/26");
+    then(date).isEqualTo("2003/04/26");
     // another to register a DateFormat
     registerCustomDateFormat(new SimpleDateFormat("yyyy/MM/dd'T'HH:mm:ss.SSS"));
     // the assertion uses the last custom date format registered.
-    assertThat(date).isEqualTo("2003/04/26T00:00:00.000");
+    then(date).isEqualTo("2003/04/26T00:00:00.000");
 
     useDefaultDateFormatsOnly();
-    assertThat(date).isEqualTo("2003-04-26");
-    assertThat(date).isEqualTo("2003-04-26T00:00:00");
-    assertThat(date).isEqualTo("2003-04-26T00:00:00.000");
+    then(date).isEqualTo("2003-04-26");
+    then(date).isEqualTo("2003-04-26T00:00:00");
+    then(date).isEqualTo("2003-04-26T00:00:00.000");
   }
 
   @Test
@@ -269,40 +269,40 @@ class DateAssert_isEqualTo_with_string_based_date_representation_Test {
     var error = expectAssertionError(() -> assertThat(date).isEqualTo("2003/04/26"));
 
     // THEN
-    assertThat(error).hasMessage(format("Failed to parse 2003/04/26 with any of these date formats:%n" +
-                                        "   [yyyy-MM-dd'T'HH:mm:ss.SSSX,%n" +
-                                        "    yyyy-MM-dd'T'HH:mm:ss.SSS,%n" +
-                                        "    yyyy-MM-dd HH:mm:ss.SSS,%n" +
-                                        "    yyyy-MM-dd'T'HH:mm:ssX,%n" +
-                                        "    yyyy-MM-dd'T'HH:mm:ss,%n" +
-                                        "    yyyy-MM-dd HH:mm:ss,%n" +
-                                        "    yyyy-MM-dd]"));
+    then(error).hasMessage(format("Failed to parse 2003/04/26 with any of these date formats:%n" +
+                                  "   [yyyy-MM-dd'T'HH:mm:ss.SSSX,%n" +
+                                  "    yyyy-MM-dd'T'HH:mm:ss.SSS,%n" +
+                                  "    yyyy-MM-dd HH:mm:ss.SSS,%n" +
+                                  "    yyyy-MM-dd'T'HH:mm:ssX,%n" +
+                                  "    yyyy-MM-dd'T'HH:mm:ss,%n" +
+                                  "    yyyy-MM-dd HH:mm:ss,%n" +
+                                  "    yyyy-MM-dd]"));
 
     // registering a custom date format to make the assertion pass
     registerCustomDateFormat("yyyy/MM/dd");
-    assertThat(date).isEqualTo("2003/04/26");
+    then(date).isEqualTo("2003/04/26");
     // the default formats are still available and should work
-    assertThat(date).isEqualTo("2003-04-26");
-    assertThat(date).isEqualTo("2003-04-26T00:00:00");
+    then(date).isEqualTo("2003-04-26");
+    then(date).isEqualTo("2003-04-26T00:00:00");
 
     // WHEN
     // but if not format at all matches, it fails.
     error = expectAssertionError(() -> assertThat(date).isEqualTo("2003 04 26"));
 
     // THEN
-    assertThat(error).hasMessage(format("Failed to parse 2003 04 26 with any of these date formats:%n" +
-                                        "   [yyyy/MM/dd,%n" +
-                                        "    yyyy-MM-dd'T'HH:mm:ss.SSSX,%n" +
-                                        "    yyyy-MM-dd'T'HH:mm:ss.SSS,%n" +
-                                        "    yyyy-MM-dd HH:mm:ss.SSS,%n" +
-                                        "    yyyy-MM-dd'T'HH:mm:ssX,%n" +
-                                        "    yyyy-MM-dd'T'HH:mm:ss,%n" +
-                                        "    yyyy-MM-dd HH:mm:ss,%n" +
-                                        "    yyyy-MM-dd]"));
+    then(error).hasMessage(format("Failed to parse 2003 04 26 with any of these date formats:%n" +
+                                  "   [yyyy/MM/dd,%n" +
+                                  "    yyyy-MM-dd'T'HH:mm:ss.SSSX,%n" +
+                                  "    yyyy-MM-dd'T'HH:mm:ss.SSS,%n" +
+                                  "    yyyy-MM-dd HH:mm:ss.SSS,%n" +
+                                  "    yyyy-MM-dd'T'HH:mm:ssX,%n" +
+                                  "    yyyy-MM-dd'T'HH:mm:ss,%n" +
+                                  "    yyyy-MM-dd HH:mm:ss,%n" +
+                                  "    yyyy-MM-dd]"));
 
     // register a new custom format should work
     registerCustomDateFormat("yyyy MM dd");
-    assertThat(date).isEqualTo("2003 04 26");
+    then(date).isEqualTo("2003 04 26");
   }
 
   @Test

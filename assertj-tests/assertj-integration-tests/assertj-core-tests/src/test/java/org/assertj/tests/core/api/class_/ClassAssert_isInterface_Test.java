@@ -53,7 +53,7 @@ class ClassAssert_isInterface_Test {
     // GIVEN
     Class<?> actual = CharSequence.class;
     // WHEN/THEN
-    assertThat(actual).isInterface();
+    then(actual).isInterface();
   }
 
 }

@@ -143,7 +143,7 @@ class AbstractAssert_isEqualTo_Test {
     AbstractAssert.throwUnsupportedExceptionOnEquals = false;
     try {
       // WHEN/THEN
-      assertThat(assertion).isEqualTo(assertion);
+      then(assertion).isEqualTo(assertion);
     } finally {
       AbstractAssert.throwUnsupportedExceptionOnEquals = true;
     }

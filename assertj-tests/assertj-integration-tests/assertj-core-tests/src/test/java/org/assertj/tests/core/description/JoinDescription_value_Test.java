@@ -16,7 +16,7 @@
 package org.assertj.tests.core.description;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Lists.list;
 
 import org.assertj.core.description.Description;
@@ -36,7 +36,7 @@ class JoinDescription_value_Test {
     // WHEN
     String actual = joinDescription.value();
     // THEN
-    assertThat(actual).isEqualTo("all of:[]");
+    then(actual).isEqualTo("all of:[]");
   }
 
   @Test
@@ -46,10 +46,10 @@ class JoinDescription_value_Test {
     // WHEN
     String actual = joinDescription.value();
     // THEN
-    assertThat(actual).isEqualTo(format("all of:[%n" +
-                                        "   1,%n" +
-                                        "   2%n" +
-                                        "]"));
+    then(actual).isEqualTo(format("all of:[%n" +
+                                  "   1,%n" +
+                                  "   2%n" +
+                                  "]"));
   }
 
   @Test
@@ -63,20 +63,20 @@ class JoinDescription_value_Test {
     // WHEN
     String actual = joinDescription.value();
     // THEN
-    assertThat(actual).isEqualTo(format("all of:[%n" +
-                                        "   1,%n" +
-                                        "   any of:[%n" +
-                                        "      all of:[%n" +
-                                        "         2,%n" +
-                                        "         any of:[%n" +
-                                        "            3a,%n" +
-                                        "            3b%n" +
-                                        "         ]%n" +
-                                        "      ],%n" +
-                                        "      4,%n" +
-                                        "      5%n" +
-                                        "   ]%n" +
-                                        "]"));
+    then(actual).isEqualTo(format("all of:[%n" +
+                                  "   1,%n" +
+                                  "   any of:[%n" +
+                                  "      all of:[%n" +
+                                  "         2,%n" +
+                                  "         any of:[%n" +
+                                  "            3a,%n" +
+                                  "            3b%n" +
+                                  "         ]%n" +
+                                  "      ],%n" +
+                                  "      4,%n" +
+                                  "      5%n" +
+                                  "   ]%n" +
+                                  "]"));
   }
 
   private static Description description(String desc) {

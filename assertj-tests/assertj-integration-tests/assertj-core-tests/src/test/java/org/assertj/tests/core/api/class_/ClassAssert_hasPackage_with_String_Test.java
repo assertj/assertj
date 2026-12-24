@@ -69,7 +69,7 @@ class ClassAssert_hasPackage_with_String_Test {
     Class<?> actual = Object.class;
     String expected = "java.lang";
     // WHEN/THEN
-    assertThat(actual).hasPackage(expected);
+    then(actual).hasPackage(expected);
   }
 
 }

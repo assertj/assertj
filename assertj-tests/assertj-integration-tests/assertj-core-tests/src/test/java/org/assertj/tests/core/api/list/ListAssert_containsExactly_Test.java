@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.api.list;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.util.stream.DoubleStream;
 import java.util.stream.IntStream;
@@ -31,8 +31,8 @@ class ListAssert_containsExactly_Test {
     // GIVEN
     Stream<String> actual = Stream.of("Luke", "Leia");
     // WHEN/THEN
-    assertThat(actual).containsExactly("Luke", "Leia")
-                      .containsExactly("Luke", "Leia");
+    then(actual).containsExactly("Luke", "Leia")
+                .containsExactly("Luke", "Leia");
   }
 
   @Test
@@ -40,8 +40,8 @@ class ListAssert_containsExactly_Test {
     // GIVEN
     IntStream actual = IntStream.of(823952, 1947230585);
     // WHEN/THEN
-    assertThat(actual).containsExactly(823952, 1947230585)
-                      .containsExactly(823952, 1947230585);
+    then(actual).containsExactly(823952, 1947230585)
+                .containsExactly(823952, 1947230585);
   }
 
   @Test
@@ -49,8 +49,8 @@ class ListAssert_containsExactly_Test {
     // GIVEN
     LongStream actual = LongStream.of(823952L, 1947230585L);
     // WHEN/THEN
-    assertThat(actual).containsExactly(823952L, 1947230585L)
-                      .containsExactly(823952L, 1947230585L);
+    then(actual).containsExactly(823952L, 1947230585L)
+                .containsExactly(823952L, 1947230585L);
   }
 
   @Test
@@ -58,8 +58,8 @@ class ListAssert_containsExactly_Test {
     // GIVEN
     DoubleStream actual = DoubleStream.of(823952.8, 1947230585.9);
     // WHEN/THEN
-    assertThat(actual).containsExactly(823952.8, 1947230585.9)
-                      .containsExactly(823952.8, 1947230585.9);
+    then(actual).containsExactly(823952.8, 1947230585.9)
+                .containsExactly(823952.8, 1947230585.9);
   }
 
 }

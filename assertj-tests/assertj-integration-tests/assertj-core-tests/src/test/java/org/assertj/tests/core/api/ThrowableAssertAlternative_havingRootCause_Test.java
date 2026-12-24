@@ -15,7 +15,6 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveRootCause.shouldHaveRootCause;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
@@ -48,7 +47,7 @@ class ThrowableAssertAlternative_havingRootCause_Test {
     // WHEN
     var error = expectAssertionError(taa::havingRootCause);
     // THEN
-    assertThat(error).hasMessage(shouldHaveRootCause(throwable).create());
+    then(error).hasMessage(shouldHaveRootCause(throwable).create());
   }
 
   @Test
@@ -58,7 +57,7 @@ class ThrowableAssertAlternative_havingRootCause_Test {
     // WHEN
     var error = expectAssertionError(taa::havingRootCause);
     // THEN
-    assertThat(error).hasMessage(shouldNotBeNull().create());
+    then(error).hasMessage(shouldNotBeNull().create());
   }
 
   @Test

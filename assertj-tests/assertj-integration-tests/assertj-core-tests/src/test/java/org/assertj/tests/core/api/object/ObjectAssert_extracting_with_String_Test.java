@@ -108,7 +108,7 @@ class ObjectAssert_extracting_with_String_Test implements NavigationMethodWithCo
     // GIVEN
     Map<String, Object> map = mapOf(entry("key", "value"));
     // WHEN/THEN
-    assertThat((Object) map).extracting("unknown").isNull();
+    then((Object) map).extracting("unknown").isNull();
   }
 
   @Test

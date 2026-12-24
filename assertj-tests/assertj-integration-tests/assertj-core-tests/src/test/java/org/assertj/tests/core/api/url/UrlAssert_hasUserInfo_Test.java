@@ -43,7 +43,7 @@ class UrlAssert_hasUserInfo_Test {
     // GIVEN
     URL actual = URI.create("http://user:password@example.com").toURL();
     // WHEN/THEN
-    assertThat(actual).hasUserInfo("user:password");
+    then(actual).hasUserInfo("user:password");
   }
 
   @Test

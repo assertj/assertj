@@ -44,7 +44,7 @@ class UriAssert_hasFragment_Test {
     URI uri = URI.create("http://helloworld.org:8080/index.html#print");
     String expectedFragment = "print";
     // WHEN/THEN
-    assertThat(uri).hasFragment(expectedFragment);
+    then(uri).hasFragment(expectedFragment);
   }
 
   @Test

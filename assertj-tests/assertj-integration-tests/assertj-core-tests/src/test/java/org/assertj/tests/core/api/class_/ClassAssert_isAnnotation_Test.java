@@ -53,7 +53,7 @@ class ClassAssert_isAnnotation_Test {
     // GIVEN
     Class<?> actual = Override.class;
     // WHEN/THEN
-    assertThat(actual).isAnnotation();
+    then(actual).isAnnotation();
   }
 
 }

@@ -46,8 +46,8 @@ class ListAssert_startsWith_Test {
     // GIVEN
     Stream<String> actual = Stream.of("Luke", "Leia");
     // WHEN/THEN
-    assertThat(actual).startsWith(array("Luke", "Leia"))
-                      .endsWith("Leia");
+    then(actual).startsWith(array("Luke", "Leia"))
+                .endsWith("Leia");
   }
 
   @Test
@@ -62,7 +62,7 @@ class ListAssert_startsWith_Test {
     // GIVEN
     Stream<Object> actual = Stream.of();
     // WHEN/THEN
-    assertThat(actual).startsWith(emptyArray());
+    then(actual).startsWith(emptyArray());
   }
 
   @Test
@@ -115,7 +115,7 @@ class ListAssert_startsWith_Test {
     // GIVEN
     Stream<String> actual = Stream.of("Luke", "Leia", "Yoda");
     // WHEN/THEN
-    assertThat(actual).startsWith(array("Luke", "Leia"));
+    then(actual).startsWith(array("Luke", "Leia"));
   }
 
   @Test
@@ -123,7 +123,7 @@ class ListAssert_startsWith_Test {
     // GIVEN
     Stream<String> actual = Stream.of("Luke", "Leia");
     // WHEN/THEN
-    assertThat(actual).startsWith(array("Luke", "Leia"));
+    then(actual).startsWith(array("Luke", "Leia"));
   }
 
   @Test
@@ -152,8 +152,8 @@ class ListAssert_startsWith_Test {
     Stream<String> actual = Stream.of("Luke", "Leia");
     String[] sequence = { "LUKE" };
     // WHEN/THEN
-    assertThat(actual).usingElementComparator(CaseInsensitiveStringComparator.INSTANCE)
-                      .startsWith(sequence);
+    then(actual).usingElementComparator(CaseInsensitiveStringComparator.INSTANCE)
+                .startsWith(sequence);
   }
 
   @Test
@@ -162,8 +162,8 @@ class ListAssert_startsWith_Test {
     Stream<String> actual = Stream.of("Luke", "Leia");
     String[] sequence = { "LUKE", "lEIA" };
     // WHEN/THEN
-    assertThat(actual).usingElementComparator(CaseInsensitiveStringComparator.INSTANCE)
-                      .startsWith(sequence);
+    then(actual).usingElementComparator(CaseInsensitiveStringComparator.INSTANCE)
+                .startsWith(sequence);
   }
 
 }

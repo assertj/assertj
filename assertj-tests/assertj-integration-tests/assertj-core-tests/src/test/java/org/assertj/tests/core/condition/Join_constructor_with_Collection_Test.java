@@ -15,8 +15,8 @@
  */
 package org.assertj.tests.core.condition;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Lists.list;
 
 import java.util.Collection;
@@ -58,6 +58,6 @@ class Join_constructor_with_Collection_Test {
     // WHEN
     Join<Object> join = new ConcreteJoin(conditions);
     // THEN
-    assertThat(join.conditions()).containsExactlyElementsOf(conditions);
+    then(join.conditions()).containsExactlyElementsOf(conditions);
   }
 }

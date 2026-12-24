@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.api.recursive.comparison.configuration;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -32,7 +32,7 @@ class RecursiveComparisonConfiguration_shouldIgnoreArrayOrder_Test {
     // WHEN
     boolean ignored = recursiveComparisonConfiguration.shouldIgnoreArrayOrder();
     // THEN
-    assertThat(ignored).as("array order should be ignored").isEqualTo(ignoreArrayOrder);
+    then(ignored).as("array order should be ignored").isEqualTo(ignoreArrayOrder);
   }
 
 }

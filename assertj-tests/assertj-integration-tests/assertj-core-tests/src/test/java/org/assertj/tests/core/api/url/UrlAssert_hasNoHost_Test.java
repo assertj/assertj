@@ -43,7 +43,7 @@ class UrlAssert_hasNoHost_Test {
     // GIVEN
     URL actual = URI.create("file:///home/test.txt").toURL();
     // WHEN/THEN
-    assertThat(actual).hasNoHost();
+    then(actual).hasNoHost();
   }
 
   @Test

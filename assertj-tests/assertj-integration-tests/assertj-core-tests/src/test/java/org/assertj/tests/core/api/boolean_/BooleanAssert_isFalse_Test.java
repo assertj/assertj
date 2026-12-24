@@ -40,7 +40,7 @@ class BooleanAssert_isFalse_Test {
     // GIVEN
     boolean actual = false;
     // WHEN/THEN
-    assertThat(actual).isFalse();
+    then(actual).isFalse();
   }
 
   @Test
@@ -48,7 +48,7 @@ class BooleanAssert_isFalse_Test {
     // GIVEN
     Boolean actual = false;
     // WHEN/THEN
-    assertThat(actual).isFalse();
+    then(actual).isFalse();
   }
 
   @Test

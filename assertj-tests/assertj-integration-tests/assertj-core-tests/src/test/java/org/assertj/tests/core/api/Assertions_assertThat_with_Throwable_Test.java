@@ -51,7 +51,7 @@ class Assertions_assertThat_with_Throwable_Test {
     // WHEN
     var assertionError = expectAssertionError(code);
     // THEN
-    assertThat(assertionError).hasMessageContaining("[Test code]");
+    then(assertionError).hasMessageContaining("[Test code]");
   }
 
   @Test
@@ -79,9 +79,9 @@ class Assertions_assertThat_with_Throwable_Test {
     // WHEN
     var assertionError = expectAssertionError(() -> catchThrowableOfType(IOException.class, codeThrowingException));
     // THEN
-    assertThat(assertionError).hasMessageContainingAll(IOException.class.getName(),
-                                                       Exception.class.getName(),
-                                                       STANDARD_REPRESENTATION.toStringOf(exception));
+    then(assertionError).hasMessageContainingAll(IOException.class.getName(),
+                                                 Exception.class.getName(),
+                                                 STANDARD_REPRESENTATION.toStringOf(exception));
   }
 
   @Test
@@ -91,7 +91,7 @@ class Assertions_assertThat_with_Throwable_Test {
     // WHEN
     Exception exception = catchThrowableOfType(Exception.class, codeThrowing(expected));
     // THEN
-    assertThat(exception).isSameAs(expected);
+    then(exception).isSameAs(expected);
   }
 
   @Test

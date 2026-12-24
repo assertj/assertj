@@ -15,8 +15,8 @@
  */
 package org.assertj.tests.core.api.junit.jupiter;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.lang.reflect.Executable;
 import java.lang.reflect.Parameter;
@@ -57,7 +57,7 @@ class SoftAssertionsExtensionUnitTest {
     // WHEN
     boolean supportsParameter = extension.supportsParameter(parameterContext, extensionContext);
     // THEN
-    assertThat(supportsParameter).isTrue();
+    then(supportsParameter).isTrue();
   }
 
   @Test
@@ -68,7 +68,7 @@ class SoftAssertionsExtensionUnitTest {
     // WHEN
     boolean supportsParameter = extension.supportsParameter(parameterContext, extensionContext);
     // THEN
-    assertThat(supportsParameter).isTrue();
+    then(supportsParameter).isTrue();
   }
 
   @Test
@@ -79,7 +79,7 @@ class SoftAssertionsExtensionUnitTest {
     // WHEN
     boolean supportsParameter = extension.supportsParameter(parameterContext, extensionContext);
     // THEN
-    assertThat(supportsParameter).isTrue();
+    then(supportsParameter).isTrue();
   }
 
   @Test
@@ -90,7 +90,7 @@ class SoftAssertionsExtensionUnitTest {
     // WHEN
     boolean supportsParameter = extension.supportsParameter(parameterContext, extensionContext);
     // THEN
-    assertThat(supportsParameter).isFalse();
+    then(supportsParameter).isFalse();
   }
 
   @Test
@@ -101,9 +101,9 @@ class SoftAssertionsExtensionUnitTest {
     // WHEN
     Throwable exception = catchThrowable(() -> extension.supportsParameter(parameterContext, extensionContext));
     // THEN
-    assertThat(exception).isInstanceOf(ParameterResolutionException.class)
-                         .hasMessageStartingWith("Configuration error: the resolved SoftAssertionsProvider implementation [%s] is abstract and cannot be instantiated",
-                                                 executable);
+    then(exception).isInstanceOf(ParameterResolutionException.class)
+                   .hasMessageStartingWith("Configuration error: the resolved SoftAssertionsProvider implementation [%s] is abstract and cannot be instantiated",
+                                           executable);
   }
 
   @Test
@@ -115,9 +115,9 @@ class SoftAssertionsExtensionUnitTest {
     // WHEN
     Throwable exception = catchThrowable(() -> extension.supportsParameter(parameterContext, extensionContext));
     // THEN
-    assertThat(exception).isInstanceOf(ParameterResolutionException.class)
-                         .hasMessageStartingWith("Configuration error: the resolved SoftAssertionsProvider implementation [%s] has no default constructor and cannot be instantiated",
-                                                 executable);
+    then(exception).isInstanceOf(ParameterResolutionException.class)
+                   .hasMessageStartingWith("Configuration error: the resolved SoftAssertionsProvider implementation [%s] has no default constructor and cannot be instantiated",
+                                           executable);
   }
 
   @Test
@@ -128,8 +128,8 @@ class SoftAssertionsExtensionUnitTest {
     // WHEN
     Throwable exception = catchThrowable(() -> extension.supportsParameter(parameterContext, extensionContext));
     // THEN
-    assertThat(exception).isInstanceOf(ParameterResolutionException.class)
-                         .hasMessageStartingWith("Configuration error: cannot resolve SoftAssertionsProvider instances for");
+    then(exception).isInstanceOf(ParameterResolutionException.class)
+                   .hasMessageStartingWith("Configuration error: cannot resolve SoftAssertionsProvider instances for");
   }
 
   @Test
@@ -140,9 +140,9 @@ class SoftAssertionsExtensionUnitTest {
     // WHEN
     Throwable exception = catchThrowable(() -> extension.supportsParameter(parameterContext, extensionContext));
     // THEN
-    assertThat(exception).isInstanceOf(ParameterResolutionException.class)
-                         .hasMessageStartingWith("Configuration error: cannot resolve SoftAssertionsProvider instances for")
-                         .hasMessageContaining("beforeEach");
+    then(exception).isInstanceOf(ParameterResolutionException.class)
+                   .hasMessageStartingWith("Configuration error: cannot resolve SoftAssertionsProvider instances for")
+                   .hasMessageContaining("beforeEach");
   }
 
   private record FirstParameterContext(Executable executable) implements ParameterContext {

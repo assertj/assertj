@@ -36,7 +36,7 @@ class AbstractAssert_isSameAs_Test {
     // GIVEN
     Person actual = new Person("Yoda");
     // WHEN/THEN
-    assertThat(actual).isSameAs(actual);
+    then(actual).isSameAs(actual);
   }
 
   @Test
@@ -44,7 +44,7 @@ class AbstractAssert_isSameAs_Test {
     // GIVEN
     Object actual = null;
     // WHEN/THEN
-    assertThat(actual).isSameAs(null);
+    then(actual).isSameAs(null);
   }
 
   @Test
@@ -53,7 +53,7 @@ class AbstractAssert_isSameAs_Test {
     List<String> expected = new ArrayList<>();
     List<? extends String> actual = expected;
     // WHEN/THEN
-    assertThat(actual).isSameAs(expected);
+    then(actual).isSameAs(expected);
   }
 
   @Test
@@ -62,7 +62,7 @@ class AbstractAssert_isSameAs_Test {
     List<? extends String> expected = new ArrayList<>();
     List<? extends String> actual = expected;
     // WHEN/THEN
-    assertThat(actual).isSameAs(expected);
+    then(actual).isSameAs(expected);
   }
 
   @Test

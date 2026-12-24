@@ -53,7 +53,7 @@ class ClassAssert_isNotFinal_Test {
     // GIVEN
     Class<?> actual = Object.class;
     // WHEN/THEN
-    assertThat(actual).isNotFinal();
+    then(actual).isNotFinal();
   }
 
 }

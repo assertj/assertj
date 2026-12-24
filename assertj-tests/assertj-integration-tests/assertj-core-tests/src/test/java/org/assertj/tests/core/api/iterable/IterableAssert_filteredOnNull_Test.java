@@ -18,6 +18,7 @@ package org.assertj.tests.core.api.iterable;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
 import static org.assertj.tests.core.testkit.AlwaysEqualComparator.alwaysEqual;
 import static org.assertj.tests.core.testkit.Name.name;
@@ -60,9 +61,9 @@ class IterableAssert_filteredOnNull_Test extends IterableAssert_filtered_baseTes
                                                                   .hasSize(1)
                                                                   .contains(name("Can be", "anybody"));
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
   }
 
   protected static Iterable<TolkienCharacter> hobbitsWithoutNames() {
