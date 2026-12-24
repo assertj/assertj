@@ -37,7 +37,7 @@ class IterableAssert_filteredOn_condition_Test extends IterableAssert_filtered_b
 
   @Override
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     super.setUp();
     oldEmployees = new Condition<>(employee -> employee.getAge() > 100, "old employees");
     nameStartingWithFro = new Condition<>(hobbit -> hobbit.getName().startsWith("Fro"), "name starts with Fro");

@@ -34,7 +34,7 @@ class ShouldExist_create_Test {
   private TestDescription description;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     description = new TestDescription("Test");
   }
 

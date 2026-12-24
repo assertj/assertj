@@ -40,12 +40,12 @@ class StandardRepresentation_MultipleAssertionsError_format_Test {
   private int initialMaxStackTraceElementsDisplayedValue;
 
   @BeforeEach
-  public void beforeTest() {
+  void beforeTest() {
     initialMaxStackTraceElementsDisplayedValue = StandardRepresentation.getMaxStackTraceElementsDisplayed();
   }
 
   @AfterEach
-  public void afterTest() {
+  void afterTest() {
     StandardRepresentation.setMaxStackTraceElementsDisplayed(initialMaxStackTraceElementsDisplayedValue);
   }
 

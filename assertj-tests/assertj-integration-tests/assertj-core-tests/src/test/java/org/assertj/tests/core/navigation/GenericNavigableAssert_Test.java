@@ -35,7 +35,7 @@ abstract class GenericNavigableAssert_Test<T extends Iterable<Vehicle>, ASSERT e
 
   @SuppressWarnings("unchecked")
   @BeforeEach
-  public void init() {
+  void init() {
     vehicleFactory = new VehicleFactory();
     expectedVehicles = (T) vehicleFactory.getVehicles();
     vehiclesAssert = buildNavigableAssert();

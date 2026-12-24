@@ -34,7 +34,7 @@ class Not_matches_Test {
   private Condition<Object> not;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     condition = new TestCondition<>();
     not = not(condition);
   }

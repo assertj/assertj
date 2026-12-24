@@ -39,7 +39,7 @@ class FieldsOrPropertiesExtractor_extract_tuples_Test {
   private List<Employee> employees;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     Employee yoda = new Employee(1L, new Name("Yoda"), 800);
     yoda.surname = new Name("Master", "Jedi");
     Employee luke = new Employee(2L, new Name("Luke", "Skywalker"), 26);

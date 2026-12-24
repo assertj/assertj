@@ -37,7 +37,7 @@ class MethodSupport_methodResultFor_Test {
   private SuperHero batman;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     bruceWayne = new Person("Bruce Wayne");
     joker = new Person("Joker");
     batman = new SuperHero("Batman", bruceWayne, joker);

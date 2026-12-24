@@ -41,7 +41,7 @@ class ShouldNotContainAtIndex_create_Test {
   private ErrorMessageFactory factory;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     factory = shouldNotContainAtIndex(list("Yoda", "Luke"), "Luke", atIndex(1));
   }
 

@@ -36,7 +36,7 @@ class ConditionBuiltWithPredicateTest implements WithAssertions {
   private static final String JEDI = "jedi";
 
   @BeforeEach
-  public void setup() {
+  void setup() {
     Predicate<String> jediPredicate = s -> jedis.contains(s);
     jedi = new Condition<>(jediPredicate, "a %s", JEDI);
     jediPower = new Condition<>(jediPredicate, "%s power", JEDI);

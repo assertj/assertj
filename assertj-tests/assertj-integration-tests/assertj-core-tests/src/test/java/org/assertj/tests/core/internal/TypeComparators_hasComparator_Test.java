@@ -28,7 +28,7 @@ class TypeComparators_hasComparator_Test {
   private TypeComparators typeComparators;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     typeComparators = new TypeComparators();
   }
 

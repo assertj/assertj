@@ -34,7 +34,7 @@ class DoesNotHave_toString_Test {
   private Condition<Object> doesNotHave;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     condition = new TestCondition<>("JediPower");
     doesNotHave = doesNotHave(condition);
   }

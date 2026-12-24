@@ -46,7 +46,7 @@ class ObjectArrayAssert_extractingResultOf_Test {
   private FluentJedi[] jedis;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     FluentJedi yoda = new FluentJedi(new Name("Yoda"), 800, false);
     FluentJedi vader = new FluentJedi(new Name("Darth Vader"), 50, true);
     jedis = array(yoda, vader);

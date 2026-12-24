@@ -38,7 +38,7 @@ class ShouldHaveDigest_create_Test {
   private DigestDiff diff;
 
   @BeforeEach
-  public void setup() throws Exception {
+  void setup() throws Exception {
     diff = new DigestDiff("actualHex", "actualHex", MessageDigest.getInstance("MD5"));
   }
 

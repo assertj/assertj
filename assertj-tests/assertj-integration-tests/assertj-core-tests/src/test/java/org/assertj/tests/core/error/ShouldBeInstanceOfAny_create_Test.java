@@ -38,7 +38,7 @@ import org.junit.jupiter.api.Test;
 class ShouldBeInstanceOfAny_create_Test {
 
   @BeforeEach
-  public void setUp() {}
+  void setUp() {}
 
   @Test
   void should_create_error_message() {

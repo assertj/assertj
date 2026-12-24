@@ -30,7 +30,7 @@ public class WithPlayerData {
   protected static List<Player> players;
 
   @BeforeAll
-  public static void setUpOnce() {
+  static void setUpOnce() {
     jordan = new Player(new Name("Michael", "Jordan"), "Chicago Bulls");
     jordan.setAssistsPerGame(8);
     jordan.setPointsPerGame(30);

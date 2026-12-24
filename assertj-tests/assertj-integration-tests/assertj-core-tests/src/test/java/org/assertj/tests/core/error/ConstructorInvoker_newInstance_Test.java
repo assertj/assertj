@@ -32,7 +32,7 @@ class ConstructorInvoker_newInstance_Test {
   private ConstructorInvoker invoker;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     invoker = new ConstructorInvoker();
   }
 

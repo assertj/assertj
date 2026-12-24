@@ -35,7 +35,7 @@ class AnyOf_matches_Test {
   private Condition<Object> anyOf;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     condition1 = new TestCondition<>();
     condition2 = new TestCondition<>();
     anyOf = anyOf(condition1, condition2);

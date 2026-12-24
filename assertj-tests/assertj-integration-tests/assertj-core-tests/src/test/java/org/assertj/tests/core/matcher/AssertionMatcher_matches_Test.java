@@ -42,7 +42,7 @@ class AssertionMatcher_matches_Test {
    * {@link this#matcher_should_fill_description_when_assertion_fails()}.
    */
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     AssertionErrorCreator.instance().setRemoveAssertJRelatedElementsFromStackTrace(false);
   }
 

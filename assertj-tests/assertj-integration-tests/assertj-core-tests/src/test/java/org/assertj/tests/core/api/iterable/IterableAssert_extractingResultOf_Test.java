@@ -50,7 +50,7 @@ class IterableAssert_extractingResultOf_Test {
   private static Iterable<FluentJedi> jedis;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     jedis = list(new FluentJedi(new Name("Yoda"), 800, false), new FluentJedi(new Name("Darth Vader"), 50, true));
   }
 
