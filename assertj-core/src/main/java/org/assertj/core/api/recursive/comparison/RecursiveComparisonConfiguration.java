@@ -58,6 +58,7 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
 
   private static final boolean DEFAULT_IGNORE_ALL_OVERRIDDEN_EQUALS = true;
   private static final boolean DEFAULT_TREAT_NULL_AND_EMPTY_COLLECTIONS_AS_EQUAL = false;
+  private static final String VALUE_FIELD_NAME = "value";
   /** Indentation used for second-level configuration descriptions. */
   public static final String INDENT_LEVEL_2 = "  -";
   private final Representation representation;
@@ -1485,6 +1486,14 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
         return Optional.empty();
       }
       if (isContainer(node)) {
+        if (node instanceof Optional || node instanceof AtomicReference) {
+          // the recursive comparison registers the wrapped value under a 'value' field, ex: optionalField.value.name
+          String valueNodeNameElement = comparedFieldLocation.getDecomposedPath().get(nestingLevel);
+          if (!VALUE_FIELD_NAME.equals(valueNodeNameElement)) {
+            return Optional.of(entry(comparedFieldLocation, valueNodeNameElement));
+          }
+          nestingLevel++;
+        }
         node = unwrapContainer(node);
         continue;
       }
