@@ -15,17 +15,11 @@
  */
 package org.assertj.tests.core.testkit;
 
-import static org.junit.platform.commons.support.ResourceSupport.findAllResourcesInModule;
-
 import java.io.File;
-import java.net.MalformedURLException;
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Path;
-import java.util.List;
-
-import org.junit.platform.commons.io.Resource;
-import org.junit.platform.commons.io.ResourceFilter;
 
 public class ClasspathResources {
 
@@ -37,19 +31,19 @@ public class ClasspathResources {
     return Path.of(resourceURI(resourceName));
   }
 
-  public static URL resourceURL(String resourceName) {
+  public static URI resourceURI(String resourceName) {
     try {
-      return resourceURI(resourceName).toURL();
-    } catch (MalformedURLException e) {
+      return resourceURL(resourceName).toURI();
+    } catch (URISyntaxException e) {
       throw new RuntimeException(e);
     }
   }
 
-  public static URI resourceURI(String resourceName) {
-    ResourceFilter filter = ResourceFilter.of(resource -> resource.getName().equals(resourceName));
-    List<Resource> resources = findAllResourcesInModule(ClasspathResources.class.getModule().getName(), filter);
-    if (resources.size() != 1) throw new IllegalStateException("Unique resource not found: " + resources);
-    return resources.getFirst().getUri();
+  public static URL resourceURL(String resourceName) {
+    // works on both the module path and the classpath, the latter being used by mutation testing
+    URL resource = ClasspathResources.class.getResource("/" + resourceName);
+    if (resource == null) throw new IllegalStateException("Resource not found: " + resourceName);
+    return resource;
   }
 
 }

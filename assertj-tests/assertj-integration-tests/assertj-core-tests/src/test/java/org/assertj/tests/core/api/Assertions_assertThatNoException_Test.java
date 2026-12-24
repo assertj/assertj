@@ -61,7 +61,7 @@ class Assertions_assertThatNoException_Test {
     var assertionError = expectAssertionError(() -> assertThatNoException().isThrownBy(boom));
     // THEN
     then(assertionError).hasMessageContainingAll("java.lang.Exception: boom",
-                                                 "at org.assertj.tests.core/org.assertj.tests.core.api.Assertions_assertThatNoException_Test.should_fail_if_exception_is_thrown_and_error_message_contains_stacktrace");
+                                                 "org.assertj.tests.core.api.Assertions_assertThatNoException_Test.should_fail_if_exception_is_thrown_and_error_message_contains_stacktrace");
   }
 
 }

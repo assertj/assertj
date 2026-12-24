@@ -36,7 +36,9 @@ class Throwables_getFirstStackTraceElementFromTest_Test {
     // WHEN
     StackTraceElement firstStackTraceElementFromTest = getFirstStackTraceElementFromTest(stackTraceElements);
     // THEN
-    then(firstStackTraceElementFromTest).hasToString("org.assertj.tests.core/org.example.test.Throwables_getFirstStackTraceElementFromTest_Test.should_return_first_stack_trace_element_from_test(Throwables_getFirstStackTraceElementFromTest_Test.java:35)");
+    then(firstStackTraceElementFromTest).extracting(StackTraceElement::getClassName, StackTraceElement::getMethodName)
+                                        .containsExactly("org.example.test.Throwables_getFirstStackTraceElementFromTest_Test",
+                                                         "should_return_first_stack_trace_element_from_test");
   }
 
   @ParameterizedTest
