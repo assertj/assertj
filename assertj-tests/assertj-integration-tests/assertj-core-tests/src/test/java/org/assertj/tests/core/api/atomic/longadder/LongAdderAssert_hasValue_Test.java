@@ -16,9 +16,10 @@
 package org.assertj.tests.core.api.atomic.longadder;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveValue.shouldHaveValue;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.LongAdder;
 
@@ -36,20 +37,25 @@ class LongAdderAssert_hasValue_Test {
 
   @Test
   void should_fail_when_actual_does_not_have_the_expected_value() {
+    // GIVEN
     long initialValue = 123L;
     LongAdder actual = new LongAdder();
     actual.add(initialValue);
     long expectedValue = 1234L;
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(actual).hasValue(expectedValue))
-                                                   .withMessage(shouldHaveValue(actual, expectedValue).create());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasValue(expectedValue));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveValue(actual, expectedValue).create());
   }
 
   @Test
   void should_fail_when_actual_is_null() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> {
-      LongAdder actual = null;
-      assertThat(actual).hasValue(1234L);
-    }).withMessage(actualIsNull());
+    // GIVEN
+    LongAdder actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasValue(1234L));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
 }

@@ -19,9 +19,11 @@ import static java.util.Comparator.comparing;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
 import static org.assertj.tests.core.testkit.AlwaysEqualComparator.alwaysEqual;
 import static org.assertj.tests.core.testkit.GroupAssertTestHelper.comparatorsByTypeOf;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.List;
 import java.util.SortedSet;
@@ -165,53 +167,65 @@ class IterableAssert_flatExtracting_with_SortedSet_Test {
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_using_extractor() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(newSortedSet(homer)).as("expected description")
-                                                                                                    .flatExtracting(childrenExtractor)
-                                                                                                    .isEmpty())
-                                                   .withMessageContaining("[expected description]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(newSortedSet(homer)).as("expected description")
+                                                                                   .flatExtracting(childrenExtractor)
+                                                                                   .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[expected description]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_using_function() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(newSortedSet(homer)).as("expected description")
-                                                                                                    .flatExtracting(children)
-                                                                                                    .isEmpty())
-                                                   .withMessageContaining("[expected description]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(newSortedSet(homer)).as("expected description")
+                                                                                   .flatExtracting(children)
+                                                                                   .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[expected description]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_using_single_field_name() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(newSortedSet(homer)).as("expected description")
-                                                                                                    .flatExtracting("children")
-                                                                                                    .isEmpty())
-                                                   .withMessageContaining("[expected description]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(newSortedSet(homer)).as("expected description")
+                                                                                   .flatExtracting("children")
+                                                                                   .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[expected description]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_using_multiple_field_names() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(newSortedSet(homer)).as("expected description")
-                                                                                                    .flatExtracting("children",
-                                                                                                                    "name")
-                                                                                                    .isEmpty())
-                                                   .withMessageContaining("[expected description]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(newSortedSet(homer)).as("expected description")
+                                                                                   .flatExtracting("children",
+                                                                                                   "name")
+                                                                                   .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[expected description]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_using_multiple_function_varargs() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(newSortedSet(homer)).as("expected description")
-                                                                                                    .flatExtracting(children,
-                                                                                                                    children)
-                                                                                                    .isEmpty())
-                                                   .withMessageContaining("[expected description]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(newSortedSet(homer)).as("expected description")
+                                                                                   .flatExtracting(children,
+                                                                                                   children)
+                                                                                   .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[expected description]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_using_multiple_throwing_extractors_varargs() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(newSortedSet(homer)).as("expected description")
-                                                                                                    .flatExtracting(throwingExtractor,
-                                                                                                                    throwingExtractor)
-                                                                                                    .isEmpty())
-                                                   .withMessageContaining("[expected description]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(newSortedSet(homer)).as("expected description")
+                                                                                   .flatExtracting(throwingExtractor,
+                                                                                                   throwingExtractor)
+                                                                                   .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[expected description]");
   }
 
   @SuppressWarnings("deprecation")

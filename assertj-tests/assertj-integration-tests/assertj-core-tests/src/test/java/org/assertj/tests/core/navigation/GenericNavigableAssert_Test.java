@@ -15,7 +15,8 @@
  */
 package org.assertj.tests.core.navigation;
 
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.AbstractIterableAssert;
 import org.assertj.core.util.Streams;
@@ -66,27 +67,35 @@ abstract class GenericNavigableAssert_Test<T extends Iterable<Vehicle>, ASSERT e
 
   @Test
   void element_navigating_failing_test_index_greater_size() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> vehiclesAssert.element(10)
-                                                                                   .isEqualTo(getVehicle(0)))
-                                                   .withMessageContaining("VehicleFactory.vehicles check index");
+    // WHEN
+    var assertionError = expectAssertionError(() -> vehiclesAssert.element(10)
+                                                                  .isEqualTo(getVehicle(0)));
+    // THEN
+    then(assertionError).hasMessageContaining("VehicleFactory.vehicles check index");
   }
 
   @Test
   void element_navigating_failing_test_actual_not_equal_to_given() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> vehiclesAssert.element(1).isEqualTo(getVehicle(2)))
-                                                   .withMessageContaining("VehicleFactory.vehicles element at index 1");
+    // WHEN
+    var assertionError = expectAssertionError(() -> vehiclesAssert.element(1).isEqualTo(getVehicle(2)));
+    // THEN
+    then(assertionError).hasMessageContaining("VehicleFactory.vehicles element at index 1");
   }
 
   @Test
   void first_element_navigating_failing_test() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> vehiclesAssert.first().isEqualTo(getVehicle(1)))
-                                                   .withMessageContaining("VehicleFactory.vehicles check first element");
+    // WHEN
+    var assertionError = expectAssertionError(() -> vehiclesAssert.first().isEqualTo(getVehicle(1)));
+    // THEN
+    then(assertionError).hasMessageContaining("VehicleFactory.vehicles check first element");
   }
 
   @Test
   void last_element_navigating_failing_test() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> vehiclesAssert.last().isEqualTo(getVehicle(1)))
-                                                   .withMessageContaining("VehicleFactory.vehicles check last element");
+    // WHEN
+    var assertionError = expectAssertionError(() -> vehiclesAssert.last().isEqualTo(getVehicle(1)));
+    // THEN
+    then(assertionError).hasMessageContaining("VehicleFactory.vehicles check last element");
   }
 
 }

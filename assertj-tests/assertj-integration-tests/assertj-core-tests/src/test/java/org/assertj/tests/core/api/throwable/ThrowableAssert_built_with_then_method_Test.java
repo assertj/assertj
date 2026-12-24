@@ -15,8 +15,9 @@
  */
 package org.assertj.tests.core.api.throwable;
 
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.BDDAssertions.thenThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
@@ -47,14 +48,15 @@ class ThrowableAssert_built_with_then_method_Test {
 
   @Test
   void should_fail_if_nothing_is_thrown_by_callable_code() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> {
-      thenThrownBy(new ThrowingCallable() {
-        @Override
-        public void call() {
-          // no exception
-        }
-      });
-    }).withMessage("Expecting code to raise a Throwable");
+    // WHEN
+    var assertionError = expectAssertionError(() -> thenThrownBy(new ThrowingCallable() {
+      @Override
+      public void call() {
+        // no exception
+      }
+    }));
+    // THEN
+    then(assertionError).hasMessage("Expecting code to raise a Throwable");
   }
 
 }

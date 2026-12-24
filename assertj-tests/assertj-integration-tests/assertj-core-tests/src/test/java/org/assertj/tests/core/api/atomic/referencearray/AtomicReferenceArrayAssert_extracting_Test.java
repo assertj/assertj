@@ -22,6 +22,7 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.MapEntry.entry;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.tests.core.testkit.Maps.mapOf;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReferenceArray;
@@ -113,45 +114,57 @@ class AtomicReferenceArrayAssert_extracting_Test {
 
   @Test
   void should_use_property_field_names_as_description_when_extracting_simple_value_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(employees).extracting("name.first").isEmpty())
-                                                   .withMessageContaining("[Extracted: name.first]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(employees).extracting("name.first").isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[Extracted: name.first]");
   }
 
   @Test
   void should_use_property_field_names_as_description_when_extracting_typed_simple_value_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(employees).extracting("name.first", String.class)
-                                                                                          .isEmpty())
-                                                   .withMessageContaining("[Extracted: name.first]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(employees).extracting("name.first", String.class)
+                                                                         .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[Extracted: name.first]");
   }
 
   @Test
   void should_use_property_field_names_as_description_when_extracting_tuples_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(employees).extracting("name.first", "name.last")
-                                                                                          .isEmpty())
-                                                   .withMessageContaining("[Extracted: name.first, name.last]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(employees).extracting("name.first", "name.last")
+                                                                         .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[Extracted: name.first, name.last]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_typed_simple_value_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(employees).as("check employees first name")
-                                                                                          .extracting("name.first", String.class)
-                                                                                          .isEmpty())
-                                                   .withMessageContaining("[check employees first name]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(employees).as("check employees first name")
+                                                                         .extracting("name.first", String.class)
+                                                                         .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[check employees first name]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_tuples_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(employees).as("check employees name")
-                                                                                          .extracting("name.first", "name.last")
-                                                                                          .isEmpty())
-                                                   .withMessageContaining("[check employees name]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(employees).as("check employees name")
+                                                                         .extracting("name.first", "name.last")
+                                                                         .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[check employees name]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_simple_value_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(employees).as("check employees first name")
-                                                                                          .extracting("name.first").isEmpty())
-                                                   .withMessageContaining("[check employees first name]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(employees).as("check employees first name")
+                                                                         .extracting("name.first").isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[check employees first name]");
   }
 
   @Test

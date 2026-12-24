@@ -16,9 +16,10 @@
 package org.assertj.tests.core.api.abstract_;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.testkit.ErrorMessagesForTest.shouldBeEqualMessage;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.presentation.StandardRepresentation;
 import org.junit.jupiter.api.Test;
@@ -33,16 +34,20 @@ class AbstractAssert_withRepresentation_Test {
 
   @Test
   void should_be_able_to_use_a_custom_representation_for_error_messages() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> {
-      assertThat(new Example()).withRepresentation(new CustomRepresentation()).isNull();
-    }).withMessage(shouldBeEqualMessage("Example", "null"));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(new Example()).withRepresentation(new CustomRepresentation())
+                                                                             .isNull());
+    // THEN
+    then(assertionError).hasMessage(shouldBeEqualMessage("Example", "null"));
   }
 
   @Test
   void should_be_able_to_override_an_existing_representation() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat("foo").withRepresentation(new CustomRepresentation())
-                                                                                      .startsWith("bar"))
-                                                   .withMessageContaining("$foo$").withMessageContaining("$bar$");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat("foo").withRepresentation(new CustomRepresentation())
+                                                                     .startsWith("bar"));
+    // THEN
+    then(assertionError).hasMessageContaining("$foo$").hasMessageContaining("$bar$");
   }
 
   private class Example {

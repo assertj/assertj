@@ -16,10 +16,11 @@
 package org.assertj.tests.core.api.atomic;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveValue.shouldHaveValue;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 
@@ -37,9 +38,11 @@ class AtomicIntegerFieldUpdater_hasValue_Test {
 
   @Test
   void should_fail_when_atomicIntegerFieldUpdater_is_null() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat((AtomicIntegerFieldUpdater<Person>) null).hasValue(25,
-                                                                                                                                   person))
-                                                   .withMessage(actualIsNull());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat((AtomicIntegerFieldUpdater<Person>) null).hasValue(25,
+                                                                                                                  person));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
   @Test
@@ -51,10 +54,12 @@ class AtomicIntegerFieldUpdater_hasValue_Test {
 
   @Test
   void should_fail_if_atomicIntegerFieldUpdater_does_not_contain_expected_value() {
+    // GIVEN
     AtomicIntegerFieldUpdater<Person> fieldUpdater = AtomicIntegerFieldUpdater.newUpdater(Person.class, "age");
-
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(fieldUpdater).hasValue(25, person))
-                                                   .withMessage(shouldHaveValue(fieldUpdater, person.age, 25, person).create());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(fieldUpdater).hasValue(25, person));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveValue(fieldUpdater, person.age, 25, person).create());
   }
 
   @Test

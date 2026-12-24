@@ -16,6 +16,8 @@
 package org.assertj.tests.core.condition;
 
 import static java.lang.String.format;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.WithAssertions;
 import org.assertj.tests.core.testkit.Jedi;
@@ -43,33 +45,37 @@ class MatchPredicateTest implements WithAssertions {
 
   @Test
   void should_fail_if_object_does_not_match_predicate() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(yoda).matches(x -> x.lightSaberColor.equals("Red")))
-                                                   .withMessage(format("%n" +
-                                                                       "Expecting actual:%n" +
-                                                                       "  Yoda the Jedi%n" +
-                                                                       "to match given predicate.%n" +
-                                                                       "%n" +
-                                                                       "You can use 'matches(Predicate p, String description)' to have a better error message%n"
-                                                                       +
-                                                                       "For example:%n" +
-                                                                       "  assertThat(player).matches(p -> p.isRookie(), \"is rookie\");%n"
-                                                                       +
-                                                                       "will give an error message looking like:%n" +
-                                                                       "%n" +
-                                                                       "Expecting actual:%n" +
-                                                                       "  player%n" +
-                                                                       "to match 'is rookie' predicate"));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(yoda).matches(x -> x.lightSaberColor.equals("Red")));
+    // THEN
+    then(assertionError).hasMessage(format("%n" +
+                                           "Expecting actual:%n" +
+                                           "  Yoda the Jedi%n" +
+                                           "to match given predicate.%n" +
+                                           "%n" +
+                                           "You can use 'matches(Predicate p, String description)' to have a better error message%n"
+                                           +
+                                           "For example:%n" +
+                                           "  assertThat(player).matches(p -> p.isRookie(), \"is rookie\");%n"
+                                           +
+                                           "will give an error message looking like:%n" +
+                                           "%n" +
+                                           "Expecting actual:%n" +
+                                           "  player%n" +
+                                           "to match 'is rookie' predicate"));
   }
 
   @Test
   void should_fail_if_object_does_not_match_predicate_and_use_predicate_description_in_error_message() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(yoda).as("check light saber")
-                                                                                     .matches(x -> x.lightSaberColor.equals("Red"),
-                                                                                              "has red light saber"))
-                                                   .withMessage(format("[check light saber] %n" +
-                                                                       "Expecting actual:%n" +
-                                                                       "  Yoda the Jedi%n" +
-                                                                       "to match 'has red light saber' predicate."));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(yoda).as("check light saber")
+                                                                    .matches(x -> x.lightSaberColor.equals("Red"),
+                                                                             "has red light saber"));
+    // THEN
+    then(assertionError).hasMessage(format("[check light saber] %n" +
+                                           "Expecting actual:%n" +
+                                           "  Yoda the Jedi%n" +
+                                           "to match 'has red light saber' predicate."));
   }
 
   @Test

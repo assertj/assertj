@@ -17,9 +17,10 @@ package org.assertj.tests.core.api.zoneddatetime;
 
 import static java.time.ZoneOffset.UTC;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.fail;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.ZonedDateTime;
 
@@ -43,10 +44,12 @@ class ZonedDateTimeAssert_isIn_errors_Test extends ZonedDateTimeAssertBaseTest {
 
   @Test
   void test_isIn_assertion_error_message() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> {
-      assertThat(ZonedDateTime.of(2000, 1, 5, 3, 0, 5, 0, UTC)).isIn(ZonedDateTime.of(2012, 1, 1, 3, 3, 3, 0, UTC)
-                                                                                  .toString());
-    }).withMessage("%nExpecting actual:%n  2000-01-05T03:00:05Z (java.time.ZonedDateTime)%nto be in:%n  [2012-01-01T03:03:03Z (java.time.ZonedDateTime)]%nwhen comparing values using 'ChronoZonedDateTime.timeLineOrder()'".formatted());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(ZonedDateTime.of(2000, 1, 5, 3, 0, 5, 0,
+                                                                                UTC)).isIn(ZonedDateTime.of(2012, 1, 1, 3, 3, 3, 0, UTC)
+                                                                                                        .toString()));
+    // THEN
+    then(assertionError).hasMessage("%nExpecting actual:%n  2000-01-05T03:00:05Z (java.time.ZonedDateTime)%nto be in:%n  [2012-01-01T03:03:03Z (java.time.ZonedDateTime)]%nwhen comparing values using 'ChronoZonedDateTime.timeLineOrder()'".formatted());
   }
 
   @Test

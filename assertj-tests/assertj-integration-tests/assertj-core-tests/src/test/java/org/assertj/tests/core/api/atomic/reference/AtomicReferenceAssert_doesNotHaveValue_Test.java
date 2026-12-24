@@ -16,9 +16,10 @@
 package org.assertj.tests.core.api.atomic.reference;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotContainValue.shouldNotContainValue;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -34,18 +35,23 @@ class AtomicReferenceAssert_doesNotHaveValue_Test {
 
   @Test
   void should_fail_when_actual_has_the_expected_value() {
+    // GIVEN
     String value = "foo";
     AtomicReference<String> actual = new AtomicReference<>(value);
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(actual).doesNotHaveValue(value))
-                                                   .withMessage(shouldNotContainValue(actual, value).create());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).doesNotHaveValue(value));
+    // THEN
+    then(assertionError).hasMessage(shouldNotContainValue(actual, value).create());
   }
 
   @Test
   void should_fail_when_actual_is_null() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> {
-      AtomicReference<String> actual = null;
-      assertThat(actual).doesNotHaveValue("foo");
-    }).withMessage(actualIsNull());
+    // GIVEN
+    AtomicReference<String> actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).doesNotHaveValue("foo"));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
 }

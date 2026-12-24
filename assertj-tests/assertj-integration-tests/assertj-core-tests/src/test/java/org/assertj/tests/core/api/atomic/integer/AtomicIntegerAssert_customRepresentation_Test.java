@@ -16,7 +16,8 @@
 package org.assertj.tests.core.api.atomic.integer;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -27,9 +28,11 @@ class AtomicIntegerAssert_customRepresentation_Test {
 
   @Test
   void should_honor_customRepresentation() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(new AtomicInteger(0)).withRepresentation(new CustomRepresentation())
-                                                                                                     .isEqualTo(-1))
-                                                   .withMessageContaining("@0@");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(new AtomicInteger(0)).withRepresentation(new CustomRepresentation())
+                                                                                    .isEqualTo(-1));
+    // THEN
+    then(assertionError).hasMessageContaining("@0@");
   }
 
   private class CustomRepresentation extends StandardRepresentation {

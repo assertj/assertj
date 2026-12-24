@@ -16,9 +16,10 @@
 package org.assertj.tests.core.api.optionallong;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.OptionalShouldBeEmpty.shouldBeEmpty;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.OptionalLong;
 
@@ -33,15 +34,19 @@ class OptionalLongAssert_isEmpty_Test {
 
   @Test
   void should_fail_when_OptionalLong_is_null() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat((OptionalLong) null).isEmpty())
-                                                   .withMessage(actualIsNull());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat((OptionalLong) null).isEmpty());
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
   @Test
   void should_fail_if_OptionalLong_is_present() {
+    // GIVEN
     OptionalLong actual = OptionalLong.of(10L);
-
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(actual).isEmpty())
-                                                   .withMessage(shouldBeEmpty(actual).create());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isEmpty());
+    // THEN
+    then(assertionError).hasMessage(shouldBeEmpty(actual).create());
   }
 }

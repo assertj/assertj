@@ -169,7 +169,7 @@ class WithAssertions_delegation_Test implements WithAssertions {
    */
   @Test
   void withAssertions_fail_Test() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> fail("Failed"));
+    expectAssertionError(() -> fail("Failed"));
   }
 
   /**
@@ -177,7 +177,7 @@ class WithAssertions_delegation_Test implements WithAssertions {
    */
   @Test
   void withAssertions_fail_with_throwable_Test() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> fail("Failed", new RuntimeException("expected")));
+    expectAssertionError(() -> fail("Failed", new RuntimeException("expected")));
   }
 
   /**
@@ -772,7 +772,7 @@ class WithAssertions_delegation_Test implements WithAssertions {
    */
   @Test
   void withAssertions_failBecauseExceptionWasNotThrown_Test() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> failBecauseExceptionWasNotThrown(Throwable.class));
+    expectAssertionError(() -> failBecauseExceptionWasNotThrown(Throwable.class));
   }
 
   /**

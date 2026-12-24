@@ -16,7 +16,8 @@
 package org.assertj.tests.core.api.atomic.reference;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -27,11 +28,13 @@ class AtomicReferenceAssert_customRepresentation_Test {
 
   @Test
   void should_honor_customRepresentation() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> {
-      AtomicReference<String> actual = new AtomicReference<>("foo");
-      assertThat(actual).withRepresentation(new CustomRepresentation())
-                        .isEqualTo("bar");
-    }).withMessageContaining("*foo*");
+    // GIVEN
+    AtomicReference<String> actual = new AtomicReference<>("foo");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).withRepresentation(new CustomRepresentation())
+                                                                      .isEqualTo("bar"));
+    // THEN
+    then(assertionError).hasMessageContaining("*foo*");
   }
 
   private class CustomRepresentation extends StandardRepresentation {
