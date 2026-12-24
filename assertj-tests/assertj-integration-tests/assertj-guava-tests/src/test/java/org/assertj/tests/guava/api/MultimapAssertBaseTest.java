@@ -22,16 +22,12 @@ import org.junit.jupiter.api.BeforeEach;
 import com.google.common.collect.LinkedListMultimap;
 import com.google.common.collect.Multimap;
 
-public class MultimapAssertBaseTest {
+class MultimapAssertBaseTest {
 
   protected Multimap<String, String> actual;
 
-  public MultimapAssertBaseTest() {
-    super();
-  }
-
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     actual = LinkedListMultimap.create();
     actual.putAll("Lakers", List.of("Kobe Bryant", "Magic Johnson", "Kareem Abdul Jabbar"));
     actual.putAll("Bulls", List.of("Michael Jordan", "Scottie Pippen", "Derrick Rose"));

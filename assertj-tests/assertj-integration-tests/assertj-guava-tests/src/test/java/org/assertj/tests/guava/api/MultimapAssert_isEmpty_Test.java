@@ -16,11 +16,10 @@
 package org.assertj.tests.guava.api;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
@@ -37,26 +36,20 @@ class MultimapAssert_isEmpty_Test extends MultimapAssertBaseTest {
     // GIVEN
     actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).isEmpty());
+    var error = expectAssertionError(() -> assertThat(actual).isEmpty());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
   void should_fail_if_actual_is_not_empty() {
-    try {
-      assertThat(actual).isEmpty();
-    } catch (AssertionError e) {
-      // @format:off
-      assertThat(e).hasMessage(format("%n" +
-                               "Expecting empty but was: {Lakers=[Kobe Bryant, Magic Johnson, Kareem Abdul Jabbar], " +
-                               "Bulls=[Michael Jordan, Scottie Pippen, Derrick Rose], Spurs=[Tony Parker, Tim Duncan," +
-                               " Manu Ginobili]}"));
-      // @format:on
-      return;
-    }
-    fail("Assertion error expected");
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual).isEmpty());
+    // THEN
+    then(error).hasMessage(format("%n" +
+                                  "Expecting empty but was: {Lakers=[Kobe Bryant, Magic Johnson, Kareem Abdul Jabbar], " +
+                                  "Bulls=[Michael Jordan, Scottie Pippen, Derrick Rose], Spurs=[Tony Parker, Tim Duncan," +
+                                  " Manu Ginobili]}"));
   }
 
 }

@@ -15,59 +15,58 @@
  */
 package org.assertj.tests.guava.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveSize.shouldHaveSize;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
 /**
  * @author David Harris
  */
-public class TableAssert_hasSize_Test extends TableAssertBaseTest {
+class TableAssert_hasSize_Test extends TableAssertBaseTest {
 
   @Test
-  public void should_pass_if_actual_has_0_cells() {
+  void should_pass_if_actual_has_0_cells() {
     actual.clear();
     assertThat(actual).hasSize(0);
   }
 
   @Test
-  public void should_pass_if_actual_has_4_cells() {
+  void should_pass_if_actual_has_4_cells() {
     assertThat(actual).hasSize(3);
   }
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasSize(3));
+    var error = expectAssertionError(() -> assertThat(actual).hasSize(3));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_if_expected_is_negative() {
+  void should_fail_if_expected_is_negative() {
     // WHEN
     Throwable throwable = catchThrowable(() -> assertThat(actual).hasSize(-1));
     // THEN
-    assertThat(throwable).isInstanceOf(IllegalArgumentException.class)
-                         .hasMessage("The expected size should not be negative.");
+    then(throwable).isInstanceOf(IllegalArgumentException.class)
+                   .hasMessage("The expected size should not be negative.");
   }
 
   @Test
-  public void should_fail_if_actual_does_not_have_3_cells() {
+  void should_fail_if_actual_does_not_have_3_cells() {
     // GIVEN
     actual.clear();
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasSize(3));
+    var error = expectAssertionError(() -> assertThat(actual).hasSize(3));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(shouldHaveSize(actual, actual.size(), 3).create());
+    then(error).hasMessage(shouldHaveSize(actual, actual.size(), 3).create());
   }
 
 }

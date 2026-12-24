@@ -50,8 +50,7 @@ class RangeSetAssert_hasSize_Test {
     // WHEN
     var error = expectAssertionError(() -> assertThat(actual).hasSize(5));
     // THEN
-    then(error).isInstanceOf(AssertionError.class)
-               .hasMessage(shouldHaveSize(actual, actual.asRanges().size(), 5).create());
+    then(error).hasMessage(shouldHaveSize(actual, actual.asRanges().size(), 5).create());
   }
 
   @Test

@@ -23,12 +23,12 @@ import com.google.common.collect.TreeBasedTable;
 /**
  * @author Jan Gorman
  */
-public class TableAssertBaseTest {
+class TableAssertBaseTest {
 
   protected Table<Integer, Integer, String> actual;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     actual = TreeBasedTable.create();
     actual.put(1, 3, "Millard Fillmore");
     actual.put(1, 4, "Franklin Pierce");

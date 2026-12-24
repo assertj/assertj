@@ -36,10 +36,9 @@ class RangeAssert_contains_Test {
     // GIVEN
     Range<Integer> actual = null;
     // WHEN
-    Throwable thrown = catchThrowable(() -> assertThat(actual).contains(1));
+    var error = expectAssertionError(() -> assertThat(actual).contains(1));
     // THEN
-    then(thrown).isInstanceOf(AssertionError.class)
-                .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
@@ -77,7 +76,7 @@ class RangeAssert_contains_Test {
   void should_fail_when_range_does_not_contain_expected_values() {
     // GIVEN
     final Range<Integer> actual = Range.closedOpen(1, 10);
-    // when
+    // WHEN
     var error = expectAssertionError(() -> assertThat(actual).contains(1, 2, 3, 4, 5, 6, 7, 8, 9, 10));
     // THEN
     then(error).hasMessage(format("%nExpecting Range:%n" +

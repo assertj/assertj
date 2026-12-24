@@ -16,75 +16,73 @@
 package org.assertj.tests.guava.api;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
-public class MultimapAssert_containsKeys_Test extends MultimapAssertBaseTest {
+class MultimapAssert_containsKeys_Test extends MultimapAssertBaseTest {
 
   @Test
-  public void should_pass_if_actual_contains_given_keys() {
+  void should_pass_if_actual_contains_given_keys() {
     assertThat(actual).containsKeys("Lakers", "Bulls");
   }
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).containsKeys("Nets", "Bulls", "Knicks"));
+    var error = expectAssertionError(() -> assertThat(actual).containsKeys("Nets", "Bulls", "Knicks"));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_if_keys_to_look_for_are_null() {
+  void should_fail_if_keys_to_look_for_are_null() {
     // GIVEN
     String[] keys = null;
     // WHEN
     Throwable throwable = catchThrowable(() -> assertThat(actual).containsKeys(keys));
     // THEN
-    assertThat(throwable).isInstanceOf(IllegalArgumentException.class)
-                         .hasMessage("The keys to look for should not be null");
+    then(throwable).isInstanceOf(IllegalArgumentException.class)
+                   .hasMessage("The keys to look for should not be null");
   }
 
   @Test
-  public void should_fail_if_keys_to_look_for_are_empty() {
+  void should_fail_if_keys_to_look_for_are_empty() {
     // WHEN
     Throwable throwable = catchThrowable(() -> assertThat(actual).containsKeys());
     // THEN
-    assertThat(throwable).isInstanceOf(IllegalArgumentException.class)
-                         .hasMessage("The keys to look for should not be empty");
+    then(throwable).isInstanceOf(IllegalArgumentException.class)
+                   .hasMessage("The keys to look for should not be empty");
   }
 
   @Test
-  public void should_fail_if_actual_does_not_contain_all_given_keys() {
+  void should_fail_if_actual_does_not_contain_all_given_keys() {
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).containsKeys("Nets", "Bulls", "Knicks"));
+    var error = expectAssertionError(() -> assertThat(actual).containsKeys("Nets", "Bulls", "Knicks"));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(format("%nExpecting:%n"
-                                            + "  {Lakers=[Kobe Bryant, Magic Johnson, Kareem Abdul Jabbar], Bulls=[Michael Jordan, Scottie Pippen, Derrick Rose], Spurs=[Tony Parker, Tim Duncan, Manu Ginobili]}%n"
-                                            + "to contain keys:%n"
-                                            + "  [\"Nets\", \"Bulls\", \"Knicks\"]%n"
-                                            + "but could not find:%n"
-                                            + "  [\"Nets\", \"Knicks\"]"));
+    then(error).hasMessage(format("%nExpecting:%n"
+                                  + "  {Lakers=[Kobe Bryant, Magic Johnson, Kareem Abdul Jabbar], Bulls=[Michael Jordan, Scottie Pippen, Derrick Rose], Spurs=[Tony Parker, Tim Duncan, Manu Ginobili]}%n"
+                                  + "to contain keys:%n"
+                                  + "  [\"Nets\", \"Bulls\", \"Knicks\"]%n"
+                                  + "but could not find:%n"
+                                  + "  [\"Nets\", \"Knicks\"]"));
   }
 
   @Test
-  public void should_fail_if_actual_does_not_contain_the_given_key() {
+  void should_fail_if_actual_does_not_contain_the_given_key() {
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).containsKeys("Nets"));
+    var error = expectAssertionError(() -> assertThat(actual).containsKeys("Nets"));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(format("%nExpecting:%n"
-                                            + "  {Lakers=[Kobe Bryant, Magic Johnson, Kareem Abdul Jabbar], Bulls=[Michael Jordan, Scottie Pippen, Derrick Rose], Spurs=[Tony Parker, Tim Duncan, Manu Ginobili]}%n"
-                                            + "to contain key:%n"
-                                            + "  \"Nets\""));
+    then(error).hasMessage(format("%nExpecting:%n"
+                                  + "  {Lakers=[Kobe Bryant, Magic Johnson, Kareem Abdul Jabbar], Bulls=[Michael Jordan, Scottie Pippen, Derrick Rose], Spurs=[Tony Parker, Tim Duncan, Manu Ginobili]}%n"
+                                  + "to contain key:%n"
+                                  + "  \"Nets\""));
   }
 
 }

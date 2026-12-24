@@ -15,10 +15,10 @@
  */
 package org.assertj.tests.guava.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import java.io.IOException;
 
@@ -31,33 +31,32 @@ import com.google.common.io.ByteSource;
  *
  * @author Andrew Gaul
  */
-public class ByteSourceAssert_isEmpty_Test {
+class ByteSourceAssert_isEmpty_Test {
 
   @Test
-  public void should_pass_if_actual_is_empty() throws IOException {
+  void should_pass_if_actual_is_empty() throws IOException {
     ByteSource actual = ByteSource.empty();
     assertThat(actual).isEmpty();
   }
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     ByteSource actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).isEmpty());
+    var error = expectAssertionError(() -> assertThat(actual).isEmpty());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_if_actual_is_not_empty() {
+  void should_fail_if_actual_is_not_empty() {
     // GIVEN
     ByteSource actual = ByteSource.wrap(new byte[1]);
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).isEmpty());
+    var error = expectAssertionError(() -> assertThat(actual).isEmpty());
     // THEN
-    assertThat(throwable).hasMessage("%nExpecting empty but was: ByteSource.wrap(00)".formatted());
+    then(error).hasMessage("%nExpecting empty but was: ByteSource.wrap(00)".formatted());
   }
 
 }

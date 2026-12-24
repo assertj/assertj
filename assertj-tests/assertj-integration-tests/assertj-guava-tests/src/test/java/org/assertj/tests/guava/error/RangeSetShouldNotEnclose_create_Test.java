@@ -19,7 +19,7 @@ import static com.google.common.collect.ImmutableRangeSet.of;
 import static com.google.common.collect.Range.closed;
 import static com.google.common.collect.Range.open;
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.IterableUtil.iterable;
 import static org.assertj.guava.error.RangeSetShouldNotEnclose.shouldNotEnclose;
@@ -36,7 +36,7 @@ import org.junit.jupiter.api.Test;
  *
  * @author Ilya_Koshaleu
  */
-public class RangeSetShouldNotEnclose_create_Test {
+class RangeSetShouldNotEnclose_create_Test {
 
   @Test
   void should_create_error_message() {
@@ -47,12 +47,12 @@ public class RangeSetShouldNotEnclose_create_Test {
     // WHEN
     String message = factory.create(new TextDescription("Test"), StandardRepresentation.STANDARD_REPRESENTATION);
     // THEN
-    assertThat(message).isEqualTo(format("[Test] %n" +
-                                         "Expecting:%n" +
-                                         "  [[0..10]]%n" +
-                                         "not to enclose%n" +
-                                         "  [[2..5], (-5..5)]%n" +
-                                         "but it encloses%n" +
-                                         "  [[2..5]]%n"));
+    then(message).isEqualTo(format("[Test] %n" +
+                                   "Expecting:%n" +
+                                   "  [[0..10]]%n" +
+                                   "not to enclose%n" +
+                                   "  [[2..5], (-5..5)]%n" +
+                                   "but it encloses%n" +
+                                   "  [[2..5]]%n"));
   }
 }

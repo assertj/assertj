@@ -18,7 +18,6 @@ package org.assertj.tests.guava.api;
 import static com.google.common.collect.Range.closed;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptySet;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
@@ -69,8 +68,8 @@ class RangeSetAssert_doesNotContainAll_Test {
     // WHEN
     Throwable thrown = catchThrowable(() -> assertThat(actual).doesNotContainAll(values));
     // THEN
-    assertThat(thrown).isInstanceOf(IllegalArgumentException.class)
-                      .hasMessage("Expecting values not to be empty");
+    then(thrown).isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Expecting values not to be empty");
   }
 
   @Test

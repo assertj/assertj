@@ -16,10 +16,10 @@
 package org.assertj.tests.guava.api;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
@@ -28,37 +28,35 @@ import com.google.common.collect.Range;
 /**
  * @author Marcin Kwaczyński
  */
-public class RangeAssert_hasClosedLowerBound_Test {
+class RangeAssert_hasClosedLowerBound_Test {
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     Range<Integer> actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasClosedLowerBound());
+    var error = expectAssertionError(() -> assertThat(actual).hasClosedLowerBound());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_when_range_has_opened_lower_bound() {
+  void should_fail_when_range_has_opened_lower_bound() {
     // GIVEN
     final Range<Integer> actual = Range.openClosed(1, 10);
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasClosedLowerBound());
+    var error = expectAssertionError(() -> assertThat(actual).hasClosedLowerBound());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(format("%nExpecting:%n" +
-                                            "  (1..10]%n" +
-                                            "to be closed in the lower bound but was opened"));
+    then(error).hasMessage(format("%nExpecting:%n" +
+                                  "  (1..10]%n" +
+                                  "to be closed in the lower bound but was opened"));
   }
 
   @Test
-  public void should_pass_if_range_has_closed_lower_bound() throws Exception {
+  void should_pass_if_range_has_closed_lower_bound() throws Exception {
     // GIVEN
     final Range<Integer> actual = Range.closed(1, 10);
-    // THEN
+    // WHEN/THEN
     assertThat(actual).hasClosedLowerBound();
   }
 }

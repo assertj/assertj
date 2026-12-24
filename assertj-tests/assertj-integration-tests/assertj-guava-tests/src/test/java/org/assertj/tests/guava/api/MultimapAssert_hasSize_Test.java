@@ -16,10 +16,10 @@
 package org.assertj.tests.guava.api;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
@@ -30,7 +30,6 @@ class MultimapAssert_hasSize_Test extends MultimapAssertBaseTest {
 
   @Test
   void should_pass_if_size_of_actual_is_equal_to_expected_size() {
-    // WHEN/THEN
     assertThat(actual).hasSize(9);
   }
 
@@ -39,22 +38,20 @@ class MultimapAssert_hasSize_Test extends MultimapAssertBaseTest {
     // GIVEN
     actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasSize(2));
+    var error = expectAssertionError(() -> assertThat(actual).hasSize(2));
     // THEN
-    then(throwable).isInstanceOf(AssertionError.class)
-                   .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
   void should_fail_if_size_of_actual_is_not_equal_to_expected_size() {
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasSize(3));
+    var error = expectAssertionError(() -> assertThat(actual).hasSize(3));
     // THEN
-    then(throwable).isInstanceOf(AssertionError.class)
-                   .hasMessage(format("%n" +
-                                      "Expected size: 3 but was: 9 in:%n" +
-                                      "{Lakers=[Kobe Bryant, Magic Johnson, Kareem Abdul Jabbar], Bulls=[Michael Jordan, " +
-                                      "Scottie Pippen, Derrick Rose], Spurs=[Tony Parker, Tim Duncan, Manu Ginobili]}"));
+    then(error).hasMessage(format("%n" +
+                                  "Expected size: 3 but was: 9 in:%n" +
+                                  "{Lakers=[Kobe Bryant, Magic Johnson, Kareem Abdul Jabbar], Bulls=[Michael Jordan, " +
+                                  "Scottie Pippen, Derrick Rose], Spurs=[Tony Parker, Tim Duncan, Manu Ginobili]}"));
   }
 
 }

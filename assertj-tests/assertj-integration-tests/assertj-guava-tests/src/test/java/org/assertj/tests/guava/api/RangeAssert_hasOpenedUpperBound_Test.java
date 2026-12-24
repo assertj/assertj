@@ -16,10 +16,10 @@
 package org.assertj.tests.guava.api;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
@@ -28,38 +28,36 @@ import com.google.common.collect.Range;
 /**
  * @author Marcin Kwaczyński
  */
-public class RangeAssert_hasOpenedUpperBound_Test {
+class RangeAssert_hasOpenedUpperBound_Test {
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     Range<Integer> actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasOpenedUpperBound());
+    var error = expectAssertionError(() -> assertThat(actual).hasOpenedUpperBound());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_when_range_has_closed_upper_bound() {
+  void should_fail_when_range_has_closed_upper_bound() {
     // GIVEN
     final Range<Integer> actual = Range.openClosed(1, 10);
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasOpenedUpperBound());
+    var error = expectAssertionError(() -> assertThat(actual).hasOpenedUpperBound());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(format("%n" +
-                                            "Expecting:%n" +
-                                            "  (1..10]%n" +
-                                            "to be opened in the upper bound but was closed"));
+    then(error).hasMessage(format("%n" +
+                                  "Expecting:%n" +
+                                  "  (1..10]%n" +
+                                  "to be opened in the upper bound but was closed"));
   }
 
   @Test
-  public void should_pass_if_range_has_opened_upper_bound() throws Exception {
+  void should_pass_if_range_has_opened_upper_bound() throws Exception {
     // GIVEN
     final Range<Integer> actual = Range.closedOpen(1, 10);
-    // THEN
+    // WHEN/THEN
     assertThat(actual).hasOpenedUpperBound();
   }
 }

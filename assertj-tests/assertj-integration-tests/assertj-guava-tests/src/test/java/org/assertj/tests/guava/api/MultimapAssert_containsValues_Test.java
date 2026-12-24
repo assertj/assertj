@@ -16,11 +16,11 @@
 package org.assertj.tests.guava.api;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
@@ -37,10 +37,9 @@ class MultimapAssert_containsValues_Test extends MultimapAssertBaseTest {
     // GIVEN
     actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).containsValues("Manu Ginobili", "Derrick Rose"));
+    var error = expectAssertionError(() -> assertThat(actual).containsValues("Manu Ginobili", "Derrick Rose"));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
@@ -50,8 +49,8 @@ class MultimapAssert_containsValues_Test extends MultimapAssertBaseTest {
     // WHEN
     Throwable throwable = catchThrowable(() -> assertThat(actual).containsValues(values));
     // THEN
-    assertThat(throwable).isInstanceOf(IllegalArgumentException.class)
-                         .hasMessage("The values to look for should not be null");
+    then(throwable).isInstanceOf(IllegalArgumentException.class)
+                   .hasMessage("The values to look for should not be null");
   }
 
   @Test
@@ -59,39 +58,33 @@ class MultimapAssert_containsValues_Test extends MultimapAssertBaseTest {
     // WHEN
     Throwable throwable = catchThrowable(() -> assertThat(actual).containsValues());
     // THEN
-    assertThat(throwable).isInstanceOf(IllegalArgumentException.class)
-                         .hasMessage("The values to look for should not be empty");
+    then(throwable).isInstanceOf(IllegalArgumentException.class)
+                   .hasMessage("The values to look for should not be empty");
   }
 
   @Test
   void should_fail_if_actual_does_not_contain_all_given_values() {
-    try {
-      assertThat(actual).containsValues("Magic Johnson", "Lebron James");
-    } catch (AssertionError e) {
-      assertThat(e).hasMessage(format("%nExpecting:%n"
-                                      + "  {Lakers=[Kobe Bryant, Magic Johnson, Kareem Abdul Jabbar], Bulls=[Michael Jordan, Scottie Pippen, Derrick Rose], Spurs=[Tony Parker, Tim Duncan, Manu Ginobili]}%n"
-                                      + "to contain values:%n"
-                                      + "  [\"Magic Johnson\", \"Lebron James\"]%n"
-                                      + "but could not find:%n"
-                                      + "  [\"Lebron James\"]"));
-      return;
-    }
-    fail("Assertion error expected");
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual).containsValues("Magic Johnson", "Lebron James"));
+    // THEN
+    then(error).hasMessage(format("%nExpecting:%n"
+                                  + "  {Lakers=[Kobe Bryant, Magic Johnson, Kareem Abdul Jabbar], Bulls=[Michael Jordan, Scottie Pippen, Derrick Rose], Spurs=[Tony Parker, Tim Duncan, Manu Ginobili]}%n"
+                                  + "to contain values:%n"
+                                  + "  [\"Magic Johnson\", \"Lebron James\"]%n"
+                                  + "but could not find:%n"
+                                  + "  [\"Lebron James\"]"));
   }
 
   @Test
   void should_fail_if_actual_does_not_contain_the_given_value() {
-    try {
-      assertThat(actual).containsValues("Lebron James");
-    } catch (AssertionError e) {
-      // error message shows that we were looking for a unique value (not many)
-      assertThat(e).hasMessage(format("%nExpecting:%n"
-                                      + "  {Lakers=[Kobe Bryant, Magic Johnson, Kareem Abdul Jabbar], Bulls=[Michael Jordan, Scottie Pippen, Derrick Rose], Spurs=[Tony Parker, Tim Duncan, Manu Ginobili]}%n"
-                                      + "to contain value:%n"
-                                      + "  \"Lebron James\""));
-      return;
-    }
-    fail("Assertion error expected");
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual).containsValues("Lebron James"));
+    // THEN
+    // error message shows that we were looking for a unique value (not many)
+    then(error).hasMessage(format("%nExpecting:%n"
+                                  + "  {Lakers=[Kobe Bryant, Magic Johnson, Kareem Abdul Jabbar], Bulls=[Michael Jordan, Scottie Pippen, Derrick Rose], Spurs=[Tony Parker, Tim Duncan, Manu Ginobili]}%n"
+                                  + "to contain value:%n"
+                                  + "  \"Lebron James\""));
   }
 
 }

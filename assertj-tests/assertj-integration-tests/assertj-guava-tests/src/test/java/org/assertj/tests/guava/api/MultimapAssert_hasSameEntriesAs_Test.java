@@ -40,7 +40,7 @@ class MultimapAssert_hasSameEntriesAs_Test extends MultimapAssertBaseTest {
     other.putAll("Lakers", List.of("Kobe Bryant", "Magic Johnson", "Kareem Abdul Jabbar"));
     other.putAll("Bulls", List.of("Michael Jordan", "Scottie Pippen", "Derrick Rose"));
     other.putAll("Spurs", List.of("Tony Parker", "Tim Duncan", "Manu Ginobili"));
-    // THEN
+    // WHEN/THEN
     assertThat(actual).hasSameEntriesAs(other);
     assertThat(other).hasSameEntriesAs(actual);
   }
@@ -52,7 +52,7 @@ class MultimapAssert_hasSameEntriesAs_Test extends MultimapAssertBaseTest {
     other.putAll("Lakers", List.of("Kobe Bryant", "Magic Johnson", "Kareem Abdul Jabbar"));
     other.putAll("Bulls", List.of("Michael Jordan", "Scottie Pippen", "Derrick Rose"));
     other.putAll("Spurs", List.of("Tony Parker", "Tim Duncan", "Manu Ginobili"));
-    // THEN
+    // WHEN/THEN
     assertThat(other).hasSameEntriesAs(actual);
   }
 
@@ -60,7 +60,7 @@ class MultimapAssert_hasSameEntriesAs_Test extends MultimapAssertBaseTest {
   void should_pass_if_both_multimaps_are_empty() {
     // GIVEN
     actual.clear();
-    // THEN
+    // WHEN/THEN
     assertThat(actual).hasSameEntriesAs(other);
   }
 
@@ -69,10 +69,9 @@ class MultimapAssert_hasSameEntriesAs_Test extends MultimapAssertBaseTest {
     // GIVEN
     actual = null;
     // WHEN
-    Throwable thrown = catchThrowable(() -> assertThat(actual).hasSameEntriesAs(other));
+    var error = expectAssertionError(() -> assertThat(actual).hasSameEntriesAs(other));
     // THEN
-    then(thrown).isInstanceOf(AssertionError.class)
-                .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test

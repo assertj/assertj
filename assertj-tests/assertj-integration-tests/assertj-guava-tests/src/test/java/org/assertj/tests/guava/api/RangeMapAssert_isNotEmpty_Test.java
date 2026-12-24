@@ -15,40 +15,38 @@
  */
 package org.assertj.tests.guava.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
-public class RangeMapAssert_isNotEmpty_Test extends RangeMapAssertBaseTest {
+class RangeMapAssert_isNotEmpty_Test extends RangeMapAssertBaseTest {
 
   @Test
-  public void should_pass_if_actual_is_not_empty() {
+  void should_pass_if_actual_is_not_empty() {
     assertThat(actual).isNotEmpty();
   }
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).isNotEmpty());
+    var error = expectAssertionError(() -> assertThat(actual).isNotEmpty());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_if_actual_is_empty() {
+  void should_fail_if_actual_is_empty() {
     // GIVEN
     actual.clear();
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).isNotEmpty());
+    var error = expectAssertionError(() -> assertThat(actual).isNotEmpty());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage("%nExpecting actual not to be empty".formatted());
+    then(error).hasMessage("%nExpecting actual not to be empty".formatted());
   }
 
 }
