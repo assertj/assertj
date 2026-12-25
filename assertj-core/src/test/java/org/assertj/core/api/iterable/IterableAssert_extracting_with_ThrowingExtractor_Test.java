@@ -36,7 +36,7 @@ import org.assertj.core.testkit.Employee;
 import org.assertj.core.testkit.Name;
 import org.junit.jupiter.api.Test;
 
-class IterableAssert_extracting_with_throwing_extractor_Test {
+class IterableAssert_extracting_with_ThrowingExtractor_Test {
 
   private Iterable<Employee> jedis = list(new Employee(1L, new Name("Yoda"), 800),
                                           new Employee(2L, new Name("Luke", "Skywalker"), 26));

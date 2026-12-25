@@ -2285,7 +2285,7 @@ class SoftAssertionsTest extends BaseAssertionsTest {
     softly.assertThat(names)
           .as("unicode")
           .withRepresentation(UNICODE_REPRESENTATION)
-          .extracting(throwingFirstNameFunction)
+          .extracting(firstNameFunction)
           .contains("ó");
     // THEN
     then(softly.errorsCollected()).singleElement(as(THROWABLE))
