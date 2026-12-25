@@ -94,6 +94,58 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
     return myself;
   }
 
+  /// Verifies that the actual value is the same instance as the given one, comparing **references** and not values.
+  ///
+  /// Primitive values are boxed before being compared.
+  /// Boxing the same value twice is only guaranteed to give the same instance for values between -128 and 127,
+  /// so the result depends on the value under test.
+  ///
+  /// Example:
+  /// ```java
+  /// // fails: same value but different references
+  /// assertThat(128L).isSameAs(128L);
+  ///
+  /// // passes: compares the values
+  /// assertThat(128L).isEqualTo(128L);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual and given values do not refer to the same instance.
+  /// @deprecated use [#isEqualTo(long)] to compare values.
+  ///             If you really need to compare [Long] references, use [Assertions#assertThatObject(Object)].
+  @Override
+  @Deprecated
+  public SELF isSameAs(Object expected) {
+    return super.isSameAs(expected);
+  }
+
+  /// Verifies that the actual value is not the same instance as the given one, comparing **references** and not values.
+  ///
+  /// Primitive values are boxed before being compared.
+  /// Boxing the same value twice is only guaranteed to give the same instance for values between -128 and 127,
+  /// so the result depends on the value under test.
+  ///
+  /// Example:
+  /// ```java
+  /// // passes although the values are equal: different references
+  /// assertThat(128L).isNotSameAs(128L);
+  ///
+  /// // fails as expected: compares the values
+  /// assertThat(128L).isNotEqualTo(128L);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual and given values refer to the same instance.
+  /// @deprecated use [#isNotEqualTo(long)] to compare values.
+  ///             If you really need to compare [Long] references, use [Assertions#assertThatObject(Object)].
+  @Override
+  @Deprecated
+  public SELF isNotSameAs(Object other) {
+    return super.isNotSameAs(other);
+  }
+
   /** {@inheritDoc} */
   @Override
   public SELF isZero() {

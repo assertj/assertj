@@ -649,6 +649,54 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
     return super.isNotEqualTo(other);
   }
 
+  /// Verifies that the actual value is the same instance as the given one, comparing **references** and not values.
+  ///
+  /// Primitive values are boxed before being compared: boxing the same value twice is not guaranteed to give the same instance.
+  ///
+  /// Example:
+  /// ```java
+  /// // fails: same value but different references
+  /// assertThat(1.0f).isSameAs(1.0f);
+  ///
+  /// // passes: compares the values
+  /// assertThat(1.0f).isEqualTo(1.0f);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual and given values do not refer to the same instance.
+  /// @deprecated use [#isEqualTo(float)] to compare values.
+  ///             If you really need to compare [Float] references, use [Assertions#assertThatObject(Object)].
+  @Override
+  @Deprecated
+  public SELF isSameAs(Object expected) {
+    return super.isSameAs(expected);
+  }
+
+  /// Verifies that the actual value is not the same instance as the given one, comparing **references** and not values.
+  ///
+  /// Primitive values are boxed before being compared: boxing the same value twice is not guaranteed to give the same instance.
+  ///
+  /// Example:
+  /// ```java
+  /// // passes although the values are equal: different references
+  /// assertThat(1.0f).isNotSameAs(1.0f);
+  ///
+  /// // fails as expected: compares the values
+  /// assertThat(1.0f).isNotEqualTo(1.0f);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual and given values refer to the same instance.
+  /// @deprecated use [#isNotEqualTo(float)] to compare values.
+  ///             If you really need to compare [Float] references, use [Assertions#assertThatObject(Object)].
+  @Override
+  @Deprecated
+  public SELF isNotSameAs(Object other) {
+    return super.isNotSameAs(other);
+  }
+
   /**
    * Verifies that the actual value is less than the given one.
    * <p>

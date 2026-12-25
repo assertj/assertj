@@ -94,6 +94,60 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
     return myself;
   }
 
+  /// Verifies that the actual value is the same instance as the given one, comparing **references** and not values.
+  ///
+  /// Primitive values are boxed before being compared.
+  /// All `byte` values are cached when boxed,
+  /// so for primitives this assertion adds nothing over an equality check,
+  /// while explicitly created [Byte] instances holding the same value are not the same.
+  ///
+  /// Example:
+  /// ```java
+  /// // fails: same value but different references
+  /// assertThat(new Byte((byte) 1)).isSameAs((byte) 1);
+  ///
+  /// // passes: compares the values
+  /// assertThat((byte) 1).isEqualTo((byte) 1);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual and given values do not refer to the same instance.
+  /// @deprecated use [#isEqualTo(byte)] to compare values.
+  ///             If you really need to compare [Byte] references, use [Assertions#assertThatObject(Object)].
+  @Override
+  @Deprecated
+  public SELF isSameAs(Object expected) {
+    return super.isSameAs(expected);
+  }
+
+  /// Verifies that the actual value is not the same instance as the given one, comparing **references** and not values.
+  ///
+  /// Primitive values are boxed before being compared.
+  /// All `byte` values are cached when boxed,
+  /// so for primitives this assertion adds nothing over an equality check,
+  /// while explicitly created [Byte] instances holding the same value are not the same.
+  ///
+  /// Example:
+  /// ```java
+  /// // passes although the values are equal: different references
+  /// assertThat(new Byte((byte) 1)).isNotSameAs((byte) 1);
+  ///
+  /// // fails as expected: compares the values
+  /// assertThat((byte) 1).isNotEqualTo((byte) 1);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual and given values refer to the same instance.
+  /// @deprecated use [#isNotEqualTo(byte)] to compare values.
+  ///             If you really need to compare [Byte] references, use [Assertions#assertThatObject(Object)].
+  @Override
+  @Deprecated
+  public SELF isNotSameAs(Object other) {
+    return super.isNotSameAs(other);
+  }
+
   /** {@inheritDoc} */
   @Override
   public SELF isZero() {
