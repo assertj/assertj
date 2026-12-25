@@ -70,6 +70,39 @@ public abstract class AbstractShortAssert<SELF extends AbstractShortAssert<SELF>
     return myself;
   }
 
+  /// Verifies that the actual value is equal to the given long.
+  /// If the long value is not in the `short` range, the assertion simply fails.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((short) 1).isEqualTo(1);
+  /// assertThat((short) 1).isEqualTo(1L);
+  ///
+  /// // assertions will fail:
+  /// assertThat((short) 1).isEqualTo(2);
+  /// // 65536 is out of the short range, even though casting it to short gives 0
+  /// assertThat((short) 0).isEqualTo(65536);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not equal to the given one.
+  /// @since 3.28.0
+  public SELF isEqualTo(long expected) {
+    if (canBeCastToShort(expected)) {
+      shorts.assertEqual(info, actual, (short) expected);
+    } else {
+      shorts.assertEqual(info, actual, expected);
+    }
+    return myself;
+  }
+
+  private static boolean canBeCastToShort(long value) {
+    return value >= Short.MIN_VALUE && value <= Short.MAX_VALUE;
+  }
+
   /**
    * Verifies that the actual value is not equal to the given one.
    * <p>
@@ -87,6 +120,35 @@ public abstract class AbstractShortAssert<SELF extends AbstractShortAssert<SELF>
    */
   public SELF isNotEqualTo(short other) {
     shorts.assertNotEqual(info, actual, other);
+    return myself;
+  }
+
+  /// Verifies that the actual value is not equal to the given long.
+  /// If the long value is not in the `short` range, the assertion passes for any non-null actual value.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((short) 1).isNotEqualTo(2);
+  /// // 65536 is out of the short range, even though casting it to short gives 0
+  /// assertThat((short) 0).isNotEqualTo(65536);
+  ///
+  /// // assertions will fail:
+  /// assertThat((short) 1).isNotEqualTo(1);
+  /// assertThat((short) 1).isNotEqualTo(1L);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to the given one.
+  /// @since 3.28.0
+  public SELF isNotEqualTo(long other) {
+    if (canBeCastToShort(other)) {
+      shorts.assertNotEqual(info, actual, (short) other);
+    } else {
+      shorts.assertNotEqual(info, actual, other);
+    }
     return myself;
   }
 

@@ -73,25 +73,27 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
     return myself;
   }
 
-  /**
-   * Verifies that the actual value is equal to the given long.
-   * If the long value is not in [{@link Integer#MIN_VALUE}, {@link Integer#MAX_VALUE}], the assertion simply fails.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(1).isEqualTo(1L);
-   * assertThat(-1).isEqualTo(-1L);
-   *
-   * // assertions will fail:
-   * assertThat(1).isEqualTo(2L);
-   * assertThat(1).isEqualTo(-1L);</code></pre>
-   *
-   * @param expected the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not equal to the given one.
-   * @since 3.10.0
-   */
+  /// Verifies that the actual value is equal to the given long.
+  /// If the long value is not in the `int` range, the assertion simply fails.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(1).isEqualTo(1L);
+  /// assertThat(-1).isEqualTo(-1L);
+  ///
+  /// // assertions will fail:
+  /// assertThat(1).isEqualTo(2L);
+  /// assertThat(1).isEqualTo(-1L);
+  /// // 4294967296L is out of the int range, even though casting it to int gives 0
+  /// assertThat(0).isEqualTo(4294967296L);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not equal to the given one.
+  /// @since 3.10.0
   public SELF isEqualTo(long expected) {
     if (canBeCastToInt(expected)) {
       integers.assertEqual(info, actual, (int) expected);
@@ -123,6 +125,34 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    */
   public SELF isNotEqualTo(int other) {
     integers.assertNotEqual(info, actual, other);
+    return myself;
+  }
+
+  /// Verifies that the actual value is not equal to the given long.
+  /// If the long value is not in the `int` range, the assertion passes for any non-null actual value.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(1).isNotEqualTo(2L);
+  /// // 4294967296L is out of the int range, even though casting it to int gives 0
+  /// assertThat(0).isNotEqualTo(4294967296L);
+  ///
+  /// // assertion will fail:
+  /// assertThat(1).isNotEqualTo(1L);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to the given one.
+  /// @since 3.28.0
+  public SELF isNotEqualTo(long other) {
+    if (canBeCastToInt(other)) {
+      integers.assertNotEqual(info, actual, (int) other);
+    } else {
+      integers.assertNotEqual(info, actual, other);
+    }
     return myself;
   }
 

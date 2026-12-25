@@ -72,6 +72,39 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
     return myself;
   }
 
+  /// Verifies that the actual value is equal to the given long.
+  /// If the long value is not in the `byte` range, the assertion simply fails.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((byte) 1).isEqualTo(1);
+  /// assertThat((byte) 1).isEqualTo(1L);
+  ///
+  /// // assertions will fail:
+  /// assertThat((byte) 1).isEqualTo(2);
+  /// // 256 is out of the byte range, even though casting it to byte gives 0
+  /// assertThat((byte) 0).isEqualTo(256);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not equal to the given one.
+  /// @since 3.28.0
+  public SELF isEqualTo(long expected) {
+    if (canBeCastToByte(expected)) {
+      bytes.assertEqual(info, actual, (byte) expected);
+    } else {
+      bytes.assertEqual(info, actual, expected);
+    }
+    return myself;
+  }
+
+  private static boolean canBeCastToByte(long value) {
+    return value >= Byte.MIN_VALUE && value <= Byte.MAX_VALUE;
+  }
+
   /**
    * Verifies that the actual value is not equal to the given one.
    * <p>
@@ -91,6 +124,35 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   public SELF isNotEqualTo(byte other) {
     bytes.assertNotEqual(info, actual, other);
+    return myself;
+  }
+
+  /// Verifies that the actual value is not equal to the given long.
+  /// If the long value is not in the `byte` range, the assertion passes for any non-null actual value.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((byte) 1).isNotEqualTo(2);
+  /// // 256 is out of the byte range, even though casting it to byte gives 0
+  /// assertThat((byte) 0).isNotEqualTo(256);
+  ///
+  /// // assertions will fail:
+  /// assertThat((byte) 1).isNotEqualTo(1);
+  /// assertThat((byte) 1).isNotEqualTo(1L);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to the given one.
+  /// @since 3.28.0
+  public SELF isNotEqualTo(long other) {
+    if (canBeCastToByte(other)) {
+      bytes.assertNotEqual(info, actual, (byte) other);
+    } else {
+      bytes.assertNotEqual(info, actual, other);
+    }
     return myself;
   }
 
