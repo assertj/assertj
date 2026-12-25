@@ -50,6 +50,7 @@ import static org.assertj.core.error.ShouldContainSubsequence.actualDoesNotHaveE
 import static org.assertj.core.error.ShouldContainSubsequence.shouldContainSubsequence;
 import static org.assertj.core.error.ShouldContainsOnlyOnce.shouldContainsOnlyOnce;
 import static org.assertj.core.error.ShouldEndWith.shouldEndWith;
+import static org.assertj.core.error.ShouldHaveAllElementsEqual.shouldHaveAllElementsEqual;
 import static org.assertj.core.error.ShouldNotBeEmpty.shouldNotBeEmpty;
 import static org.assertj.core.error.ShouldNotContain.shouldNotContain;
 import static org.assertj.core.error.ShouldNotContainNull.shouldNotContainNull;
@@ -608,6 +609,31 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   @Override
   public SELF doesNotHaveDuplicates() {
     return executeAssertion(() -> assertDoesNotHaveDuplicates());
+  }
+
+  /// Verifies that all the elements of the actual iterable are equal to each other, using the [Object#equals(Object)]
+  /// implementation of the elements (or the comparator set with [#usingElementComparator(java.util.Comparator)]).
+  ///
+  /// This is convenient when the reference element cannot easily be extracted from the iterable, for example when the
+  /// iterable is produced by a chain of `filteredOn`/`extracting` calls.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions succeed
+  /// assertThat(List.of("a", "a", "a")).allElementsAreEqual();
+  /// assertThat(List.of("a")).allElementsAreEqual();
+  /// assertThat(List.of()).allElementsAreEqual();
+  ///
+  /// // assertion fails
+  /// assertThat(List.of("a", "a", "b")).allElementsAreEqual();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual iterable is `null`.
+  /// @throws AssertionError if the actual iterable contains at least two elements that are not equal.
+  /// @since 4.0.0
+  public SELF allElementsAreEqual() {
+    return executeAssertion(() -> assertAllElementsAreEqual());
   }
 
   @Override
@@ -3863,6 +3889,20 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     Iterable<?> duplicates = elementComparisonStrategy.duplicatesFrom(actual);
     if (!IterableUtil.isNullOrEmpty(duplicates))
       throw assertionError(shouldNotHaveDuplicates(actual, duplicates, elementComparisonStrategy));
+  }
+
+  private void assertAllElementsAreEqual() {
+    isNotNull();
+    Iterator<? extends ELEMENT> iterator = actual.iterator();
+    if (!iterator.hasNext()) return;
+    ELEMENT first = iterator.next();
+    List<Object> notEqualElements = new ArrayList<>();
+    while (iterator.hasNext()) {
+      ELEMENT element = iterator.next();
+      if (!areEqual(first, element)) notEqualElements.add(element);
+    }
+    if (!notEqualElements.isEmpty())
+      throw assertionError(shouldHaveAllElementsEqual(actual, first, notEqualElements, elementComparisonStrategy));
   }
 
   private void assertIterableStartsWith(Object[] sequence) {
