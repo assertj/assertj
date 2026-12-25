@@ -39,9 +39,9 @@ class ObjectArray_special_assertion_methods_in_assumptions_Test extends BaseAssu
     return Stream.of(
                      // extracting methods
                      assumptionRunner(array(frodo, sam),
-                                      value -> assumeThat(value).extracting(throwingNameExtractor)
+                                      value -> assumeThat(value).extracting(throwingNameFunction)
                                                                 .contains("Frodo"),
-                                      value -> assumeThat(value).extracting(throwingNameExtractor)
+                                      value -> assumeThat(value).extracting(throwingNameFunction)
                                                                 .contains("Gandalf")),
                      assumptionRunner(array(frodo, sam),
                                       value -> assumeThat(value).extracting(nameExtractor)

@@ -27,7 +27,7 @@ import static org.assertj.core.api.GroupAssertTestHelper.comparatorForElementFie
 import static org.assertj.core.api.GroupAssertTestHelper.comparatorsByTypeOf;
 import static org.assertj.core.api.GroupAssertTestHelper.firstNameFunction;
 import static org.assertj.core.api.GroupAssertTestHelper.lastNameFunction;
-import static org.assertj.core.api.GroupAssertTestHelper.throwingFirstNameExtractor;
+import static org.assertj.core.api.GroupAssertTestHelper.throwingFirstNameFunction;
 import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
 import static org.assertj.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_STRING;
@@ -51,6 +51,7 @@ import org.assertj.core.groups.Tuple;
 import org.assertj.core.testkit.Employee;
 import org.assertj.core.testkit.Name;
 import org.assertj.core.testkit.TolkienCharacter;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.core.util.introspection.IntrospectionError;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -72,12 +73,9 @@ class IterableAssert_extracting_with_SortedSet_Test {
 
   private static final Function<Employee, Integer> age = Employee::getAge;
 
-  private static final ThrowingExtractor<Employee, Object, Exception> throwingExtractor = new ThrowingExtractor<Employee, Object, Exception>() {
-    @Override
-    public Object extractThrows(Employee employee) throws Exception {
-      if (employee.getAge() < 20) throw new Exception("age < 20");
-      return employee.getName().getFirst();
-    }
+  private static final ThrowingFunction<Employee, Object> throwingFunction = employee -> {
+    if (employee.getAge() < 20) throw new Exception("age < 20");
+    return employee.getName().getFirst();
   };
 
   @BeforeEach
@@ -425,9 +423,9 @@ class IterableAssert_extracting_with_SortedSet_Test {
   }
 
   @Test
-  void should_keep_existing_description_if_set_when_extracting_using_throwing_extractor() {
+  void should_keep_existing_description_if_set_when_extracting_using_throwing_function() {
     assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(jedis).as("expected exception")
-                                                                                      .extracting(throwingExtractor)
+                                                                                      .extracting(throwingFunction)
                                                                                       .containsOnly("Luke"))
                                                    .withMessageContaining("[expected exception]");
   }
@@ -554,7 +552,7 @@ class IterableAssert_extracting_with_SortedSet_Test {
   }
 
   @Test
-  void extracting_by_throwing_extractor_should_keep_assertion_state() {
+  void extracting_by_throwing_function_should_keep_assertion_state() {
     // WHEN
     // not all comparators are used but we want to test that they are passed correctly after extracting
     AbstractListAssert<?, ?, ?, ?> assertion = assertThat(jedis).as("test description")
@@ -564,7 +562,7 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                                                                           "foo")
                                                                 .usingComparatorForElementFieldsWithType(ALWAYS_EQUALS_TIMESTAMP,
                                                                                                          Timestamp.class)
-                                                                .extracting(throwingFirstNameExtractor)
+                                                                .extracting(throwingFirstNameFunction)
                                                                 .usingComparatorForType(ALWAYS_EQUALS_STRING, String.class)
                                                                 .contains("YODA", "Luke");
     // THEN

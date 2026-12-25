@@ -22,7 +22,7 @@ import static org.assertj.core.api.GroupAssertTestHelper.comparatorForElementFie
 import static org.assertj.core.api.GroupAssertTestHelper.comparatorsByTypeOf;
 import static org.assertj.core.api.GroupAssertTestHelper.firstNameFunction;
 import static org.assertj.core.api.GroupAssertTestHelper.lastNameFunction;
-import static org.assertj.core.api.GroupAssertTestHelper.throwingFirstNameExtractor;
+import static org.assertj.core.api.GroupAssertTestHelper.throwingFirstNameFunction;
 import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
 import static org.assertj.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_STRING;
@@ -169,7 +169,7 @@ class ListAssert_assertionState_propagation_with_extracting_Test {
   }
 
   @Test
-  void extracting_by_throwing_extractor_should_keep_assertion_state() {
+  void extracting_by_throwing_function_should_keep_assertion_state() {
     // WHEN
     // not all comparators are used but we want to test that they are passed correctly after extracting
     AbstractListAssert<?, ?, ?, ?> assertion = assertThat(jedis).as("test description")
@@ -180,7 +180,7 @@ class ListAssert_assertionState_propagation_with_extracting_Test {
                                                                 .usingComparatorForElementFieldsWithType(ALWAYS_EQUALS_TIMESTAMP,
                                                                                                          Timestamp.class)
                                                                 .usingComparatorForType(ALWAYS_EQUALS_STRING, String.class)
-                                                                .extracting(throwingFirstNameExtractor)
+                                                                .extracting(throwingFirstNameFunction)
                                                                 .contains("YODA", "Luke");
     // THEN
     assertThat(assertion.descriptionText()).isEqualTo("test description");

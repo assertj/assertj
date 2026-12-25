@@ -27,6 +27,7 @@ import java.util.List;
 
 import org.assertj.core.testkit.TolkienCharacter;
 import org.assertj.core.testkit.TolkienCharacter.Race;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -34,7 +35,8 @@ class IterableAssert_map_with_throwing_extractor_Test {
 
   private final List<TolkienCharacter> hobbits = new ArrayList<>();
   private final ThrowingExtractor<TolkienCharacter, String, Exception> nameThrowingExtractor = TolkienCharacter::getName;
-  private final ThrowingExtractor<TolkienCharacter, Race, Exception> raceThrowingExtractor = TolkienCharacter::getRace;
+  private final ThrowingFunction<TolkienCharacter, String> nameThrowingFunction = TolkienCharacter::getName;
+  private final ThrowingFunction<TolkienCharacter, Race> raceThrowingFunction = TolkienCharacter::getRace;
 
   @BeforeEach
   void setUp() {
@@ -50,8 +52,8 @@ class IterableAssert_map_with_throwing_extractor_Test {
   }
 
   @Test
-  void should_allow_assertions_on_tuple_values_extracted_by_given_throwing_extractors() {
-    then(hobbits).map(nameThrowingExtractor, raceThrowingExtractor)
+  void should_allow_assertions_on_tuple_values_extracted_by_given_throwing_functions() {
+    then(hobbits).map(nameThrowingFunction, raceThrowingFunction)
                  .containsExactly(tuple("Frodo", HOBBIT),
                                   tuple("Sam", HOBBIT),
                                   tuple("Pippin", HOBBIT));
@@ -68,12 +70,12 @@ class IterableAssert_map_with_throwing_extractor_Test {
   }
 
   @Test
-  void should_throw_assertion_error_if_actual_is_null_when_passing_multiple_throwing_extractors() {
+  void should_throw_assertion_error_if_actual_is_null_when_passing_multiple_throwing_functions() {
     // GIVEN
     List<TolkienCharacter> elves = null;
     // WHEN
-    AssertionError assertionError = expectAssertionError(() -> assertThat(elves).map(nameThrowingExtractor,
-                                                                                     raceThrowingExtractor));
+    AssertionError assertionError = expectAssertionError(() -> assertThat(elves).map(nameThrowingFunction,
+                                                                                     raceThrowingFunction));
     // THEN
     then(assertionError).hasMessage(actualIsNull());
   }

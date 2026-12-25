@@ -40,6 +40,7 @@ import java.util.function.Function;
 import org.assertj.core.api.AbstractListAssert;
 import org.assertj.core.testkit.CaseInsensitiveStringComparator;
 import org.assertj.core.testkit.TolkienCharacter;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -50,8 +51,8 @@ class IterableAssert_flatExtracting_with_multiple_extractors_Test {
   @SuppressWarnings("deprecation")
   private static final Extractor<TolkienCharacter, String> name = TolkienCharacter::getName;
   private static final Function<TolkienCharacter, Integer> age = TolkienCharacter::getAge;
-  private static final ThrowingExtractor<TolkienCharacter, String, Exception> nameThrowingExtractor = TolkienCharacter::getName;
-  private static final ThrowingExtractor<TolkienCharacter, Integer, Exception> ageThrowingExtractor = TolkienCharacter::getAge;
+  private static final ThrowingFunction<TolkienCharacter, String> nameThrowingFunction = TolkienCharacter::getName;
+  private static final ThrowingFunction<TolkienCharacter, Integer> ageThrowingFunction = TolkienCharacter::getAge;
 
   @BeforeEach
   void setUp() {
@@ -158,7 +159,7 @@ class IterableAssert_flatExtracting_with_multiple_extractors_Test {
 
   @SuppressWarnings("deprecation")
   @Test
-  void flatExtracting_with_multiple_ThrowingExtractors_should_keep_assertion_state() {
+  void flatExtracting_with_multiple_throwing_functions_should_keep_assertion_state() {
     // WHEN
     // not all comparators are used but we want to test that they are passed correctly after extracting
     // @format:off
@@ -169,7 +170,7 @@ class IterableAssert_flatExtracting_with_multiple_extractors_Test {
       .usingComparatorForElementFieldsWithNames(ALWAYS_EQUALS_STRING, "foo")
       .usingComparatorForElementFieldsWithType(ALWAYS_EQUALS_TIMESTAMP, Timestamp.class)
       .usingComparatorForType(CaseInsensitiveStringComparator.INSTANCE, String.class)
-      .flatExtracting(ageThrowingExtractor, nameThrowingExtractor)
+      .flatExtracting(ageThrowingFunction, nameThrowingFunction)
       .contains(33, "frodo", 38, "SAM");
     // @format:on
     // THEN

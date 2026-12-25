@@ -21,6 +21,7 @@ import java.util.function.Function;
 import org.assertj.core.api.iterable.ThrowingExtractor;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.testkit.Employee;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.assertj.core.util.introspection.PropertyOrFieldSupport;
 
 public class GroupAssertTestHelper {
@@ -39,7 +40,8 @@ public class GroupAssertTestHelper {
 
   public static final Function<Employee, String> lastNameFunction = employee -> employee.name.getLast();
   public static final Function<Employee, String> firstNameFunction = employee -> employee.name.first;
+  public static final ThrowingFunction<Employee, String> throwingFirstNameFunction = employee -> employee.name.first;
+  public static final ThrowingFunction<Employee, String> throwingLastNameFunction = employee -> employee.name.getLast();
   public static final ThrowingExtractor<Employee, String, Exception> throwingFirstNameExtractor = employee -> employee.name.first;
-  public static final ThrowingExtractor<Employee, String, Exception> throwingLastNameExtractor = employee -> employee.name.getLast();
 
 }

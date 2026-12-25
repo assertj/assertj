@@ -27,6 +27,7 @@ import java.util.function.Function;
 
 import org.assertj.core.api.AbstractIterableAssert;
 import org.assertj.core.testkit.CartoonCharacter;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -44,7 +45,7 @@ class IterableAssert_flatMap_Test {
   private CartoonCharacter pebbles;
   private CartoonCharacter fred;
 
-  private static final ThrowingExtractor<CartoonCharacter, List<CartoonCharacter>, Exception> childrenThrowingExtractor = CartoonCharacter::getChildren;
+  private static final ThrowingFunction<CartoonCharacter, List<CartoonCharacter>> childrenThrowingFunction = CartoonCharacter::getChildren;
 
   private static final Function<CartoonCharacter, List<CartoonCharacter>> children = CartoonCharacter::getChildren;
 
@@ -167,13 +168,13 @@ class IterableAssert_flatMap_Test {
   }
 
   @Test
-  void should_keep_existing_description_if_set_when_extracting_using_multiple_throwing_extractors_varargs() {
+  void should_keep_existing_description_if_set_when_extracting_using_multiple_throwing_functions_varargs() {
     // GIVEN
     List<CartoonCharacter> cartoonCharacters = list(homer);
     // WHEN
     AssertionError assertionError = expectAssertionError(() -> assertThat(cartoonCharacters).as("expected description")
-                                                                                            .flatMap(childrenThrowingExtractor,
-                                                                                                     childrenThrowingExtractor)
+                                                                                            .flatMap(childrenThrowingFunction,
+                                                                                                     childrenThrowingFunction)
                                                                                             .isEmpty());
     // THEN
     then(assertionError).hasMessageContaining("[expected description]");

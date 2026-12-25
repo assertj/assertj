@@ -21,7 +21,8 @@ import static org.assertj.core.api.Assertions.tuple;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.GroupAssertTestHelper.comparatorsByTypeOf;
 import static org.assertj.core.api.GroupAssertTestHelper.throwingFirstNameExtractor;
-import static org.assertj.core.api.GroupAssertTestHelper.throwingLastNameExtractor;
+import static org.assertj.core.api.GroupAssertTestHelper.throwingFirstNameFunction;
+import static org.assertj.core.api.GroupAssertTestHelper.throwingLastNameFunction;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
 import static org.assertj.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_STRING;
 import static org.assertj.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_TUPLE;
@@ -53,8 +54,8 @@ class IterableAssert_extracting_with_throwing_extractor_Test {
   }
 
   @Test
-  void should_extract_tuples_according_to_given_throwing_extractors() {
-    assertThat(jedis).extracting(throwingFirstNameExtractor, throwingLastNameExtractor)
+  void should_extract_tuples_according_to_given_throwing_functions() {
+    assertThat(jedis).extracting(throwingFirstNameFunction, throwingLastNameFunction)
                      .contains(tuple("Yoda", null), tuple("Luke", "Skywalker"));
   }
 
@@ -118,14 +119,14 @@ class IterableAssert_extracting_with_throwing_extractor_Test {
   }
 
   @Test
-  void extracting_by_several_throwing_extractors_should_keep_assertion_state() {
+  void extracting_by_several_throwing_functions_should_keep_assertion_state() {
     // WHEN
     // not all comparators are used but we want to test that they are passed correctly after extracting
     AbstractListAssert<?, ?, ?, ?> assertion = assertThat(jedis).as("test description")
                                                                 .withFailMessage("error message")
                                                                 .withRepresentation(UNICODE_REPRESENTATION)
                                                                 .usingComparatorForType(ALWAYS_EQUALS_TUPLE, Tuple.class)
-                                                                .extracting(throwingFirstNameExtractor, throwingLastNameExtractor)
+                                                                .extracting(throwingFirstNameFunction, throwingLastNameFunction)
                                                                 .contains(tuple("YODA", null), tuple("Luke", "Skywalker"));
     // THEN
     then(assertion.descriptionText()).isEqualTo("test description");

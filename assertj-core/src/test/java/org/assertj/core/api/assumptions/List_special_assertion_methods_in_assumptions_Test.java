@@ -40,14 +40,14 @@ class List_special_assertion_methods_in_assumptions_Test extends BaseAssumptions
     return Stream.of(
                      // extracting methods
                      assumptionRunner(asList(frodo, sam),
-                                      value -> assumeThat(value).extracting(throwingNameExtractor)
+                                      value -> assumeThat(value).extracting(throwingNameFunction)
                                                                 .contains("Frodo"),
-                                      value -> assumeThat(value).extracting(throwingNameExtractor)
+                                      value -> assumeThat(value).extracting(throwingNameFunction)
                                                                 .contains("Gandalf")),
                      assumptionRunner(asList(frodo, sam),
-                                      value -> assumeThat(value).map(throwingNameExtractor)
+                                      value -> assumeThat(value).map(throwingNameFunction)
                                                                 .contains("Frodo"),
-                                      value -> assumeThat(value).map(throwingNameExtractor)
+                                      value -> assumeThat(value).map(throwingNameFunction)
                                                                 .contains("Gandalf")),
                      assumptionRunner(asList(frodo, sam),
                                       value -> assumeThat(value).extracting(nameExtractor)
@@ -117,9 +117,9 @@ class List_special_assertion_methods_in_assumptions_Test extends BaseAssumptions
                                       value -> assumeThat(value).flatExtracting(CartoonCharacter::getChildren)
                                                                 .containsAnyOf(homer, fred)),
                      assumptionRunner(asList(frodo, sam),
-                                      value -> assumeThat(value).flatExtracting(throwingNameExtractor, throwingAgeExtractor)
+                                      value -> assumeThat(value).flatExtracting(throwingNameFunction, throwingAgeFunction)
                                                                 .contains("Frodo", 33),
-                                      value -> assumeThat(value).flatExtracting(throwingNameExtractor, throwingAgeExtractor)
+                                      value -> assumeThat(value).flatExtracting(throwingNameFunction, throwingAgeFunction)
                                                                 .contains("Gandalf", 1000)),
                      assumptionRunner(asList(frodo, sam),
                                       value -> assumeThat(value).flatExtracting(nameExtractor, ageExtractor)
@@ -132,9 +132,9 @@ class List_special_assertion_methods_in_assumptions_Test extends BaseAssumptions
                                       value -> assumeThat(value).flatMap(CartoonCharacter::getChildren)
                                                                 .containsAnyOf(homer, fred)),
                      assumptionRunner(asList(frodo, sam),
-                                      value -> assumeThat(value).flatMap(throwingNameExtractor, throwingAgeExtractor)
+                                      value -> assumeThat(value).flatMap(throwingNameFunction, throwingAgeFunction)
                                                                 .contains("Frodo", 33),
-                                      value -> assumeThat(value).flatMap(throwingNameExtractor, throwingAgeExtractor)
+                                      value -> assumeThat(value).flatMap(throwingNameFunction, throwingAgeFunction)
                                                                 .contains("Gandalf", 1000)),
                      assumptionRunner(asList(frodo, sam),
                                       value -> assumeThat(value).flatMap(nameExtractor, ageExtractor)

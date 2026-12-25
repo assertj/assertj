@@ -36,6 +36,7 @@ import org.assertj.core.api.iterable.Extractor;
 import org.assertj.core.api.iterable.ThrowingExtractor;
 import org.assertj.core.testkit.AlwaysEqualComparator;
 import org.assertj.core.testkit.CartoonCharacter;
+import org.assertj.core.util.function.ThrowingFunction;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -48,7 +49,7 @@ class ObjectArrayAssert_flatExtracting_Test {
   private CartoonCharacter pebbles;
   private CartoonCharacter fred;
 
-  private static final ThrowingExtractor<CartoonCharacter, List<CartoonCharacter>, Exception> childrenThrowingExtractor = CartoonCharacter::getChildren;
+  private static final ThrowingFunction<CartoonCharacter, List<CartoonCharacter>> childrenThrowingFunction = CartoonCharacter::getChildren;
 
   private static final Function<CartoonCharacter, List<CartoonCharacter>> children = CartoonCharacter::getChildren;
 
@@ -211,7 +212,7 @@ class ObjectArrayAssert_flatExtracting_Test {
   }
 
   @Test
-  void flatExtracting_with_ThrowingExtractor_should_keep_assertion_state() {
+  void flatExtracting_with_throwing_function_should_keep_assertion_state() {
     // GIVEN
     AlwaysEqualComparator<CartoonCharacter> cartoonCharacterAlwaysEqualComparator = alwaysEqual();
     // WHEN
@@ -224,7 +225,7 @@ class ObjectArrayAssert_flatExtracting_Test {
                                             .usingComparatorForElementFieldsWithNames(ALWAYS_EQUALS_STRING, "foo")
                                             .usingComparatorForElementFieldsWithType(ALWAYS_EQUALS_TIMESTAMP, Timestamp.class)
                                             .usingComparatorForType(cartoonCharacterAlwaysEqualComparator, CartoonCharacter.class)
-                                            .flatExtracting(childrenThrowingExtractor)
+                                            .flatExtracting(childrenThrowingFunction)
                                             .contains(bart, lisa, new CartoonCharacter("Unknown"));
     // @format:on
     // THEN
