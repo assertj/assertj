@@ -1926,7 +1926,7 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
   ///
   /// Example:
   /// ```java
-  /// Map&lt;String, Object&gt; map = new HashMap&lt;&gt;();
+  /// Map<String, Object> map = new HashMap<>();
   /// map.put("name", "kawhi");
   /// map.put("age", 25);
   ///
@@ -1975,7 +1975,7 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
   ///
   /// Example:
   /// ```java
-  /// Map&lt;String, Object&gt; map = new HashMap&lt;&gt;();
+  /// Map<String, Object> map = new HashMap<>();
   /// map.put("name", "kawhi");
   ///
   /// assertThat(map).extractingByKey("name")
