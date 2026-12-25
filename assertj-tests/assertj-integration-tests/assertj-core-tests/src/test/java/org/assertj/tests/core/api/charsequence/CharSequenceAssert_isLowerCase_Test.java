@@ -37,6 +37,14 @@ class CharSequenceAssert_isLowerCase_Test {
   }
 
   @Test
+  void should_pass_if_actual_is_a_lowercase_char_sequence_other_than_string() {
+    // GIVEN
+    CharSequence actual = new StringBuilder("lego");
+    // WHEN/THEN
+    then(actual).isLowerCase();
+  }
+
+  @Test
   void should_fail_if_actual_is_not_fully_lowercase() {
     // GIVEN
     String actual = "Lego";

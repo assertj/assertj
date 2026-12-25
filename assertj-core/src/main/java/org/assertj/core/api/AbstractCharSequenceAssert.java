@@ -2755,7 +2755,8 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
   }
 
   private static boolean isAllLowerCase(CharSequence text) {
-    return text.equals(text.toString().toLowerCase());
+    String string = text.toString();
+    return string.equals(string.toLowerCase());
   }
 
   private void assertUpperCase() {
@@ -2764,7 +2765,8 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
   }
 
   private static boolean isAllUpperCase(CharSequence text) {
-    return text.equals(text.toString().toUpperCase());
+    String string = text.toString();
+    return string.equals(string.toUpperCase());
   }
 
   private void assertMixedCase() {
