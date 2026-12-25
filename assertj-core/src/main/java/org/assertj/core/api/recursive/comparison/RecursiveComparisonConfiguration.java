@@ -437,6 +437,10 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return !comparedFields.isEmpty();
   }
 
+  boolean someIgnoredFieldsWereSpecified() {
+    return !getIgnoredFields().isEmpty();
+  }
+
   /**
    * Checks whether a location is a compared field or its child.
    *
@@ -1460,23 +1464,25 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return new Builder();
   }
 
-  void checkComparedFieldsExist(Object actual) {
+  void checkComparedAndIgnoredFieldsExist(Object actual) {
     if (ignoreNonExistentComparedFields) return;
-    Map<FieldLocation, String> unknownComparedFields = new TreeMap<>();
+    Map<FieldLocation, String> unknownFields = new TreeMap<>();
     for (FieldLocation comparedField : comparedFields) {
-      checkComparedFieldExists(actual,
-                               comparedField).ifPresent(entry -> unknownComparedFields.put(entry.getKey(), entry.getValue()));
+      checkFieldExists(actual, comparedField).ifPresent(entry -> unknownFields.put(entry.getKey(), entry.getValue()));
     }
-    if (!unknownComparedFields.isEmpty()) {
+    for (String ignoredField : getIgnoredFields()) {
+      checkFieldExists(actual, new FieldLocation(ignoredField)).ifPresent(entry -> unknownFields.put(entry.getKey(),
+                                                                                                       entry.getValue()));
+    }
+    if (!unknownFields.isEmpty()) {
       StringBuilder errorMessageBuilder = new StringBuilder("The following fields don't exist: ");
-      unknownComparedFields.forEach((fieldLocation,
-                                     nodeName) -> errorMessageBuilder.append(formatUnknownComparedField(fieldLocation,
-                                                                                                        nodeName)));
+      unknownFields.forEach((fieldLocation,
+                             nodeName) -> errorMessageBuilder.append(formatUnknownField(fieldLocation, nodeName)));
       throw new IllegalArgumentException(errorMessageBuilder.toString());
     }
   }
 
-  private Optional<Entry<FieldLocation, String>> checkComparedFieldExists(Object actual, FieldLocation comparedFieldLocation) {
+  private Optional<Entry<FieldLocation, String>> checkFieldExists(Object actual, FieldLocation comparedFieldLocation) {
     Object node = actual;
     int nestingLevel = 0;
     while (nestingLevel < comparedFieldLocation.getDecomposedPath().size()) {
@@ -1517,7 +1523,7 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return null;
   }
 
-  private static String formatUnknownComparedField(FieldLocation fieldLocation, String unknownNodeNameElement) {
+  private static String formatUnknownField(FieldLocation fieldLocation, String unknownNodeNameElement) {
     return fieldLocation.isTopLevelField()
         ? "{%s}".formatted(unknownNodeNameElement)
         : "{%s in %s}".formatted(unknownNodeNameElement, fieldLocation);

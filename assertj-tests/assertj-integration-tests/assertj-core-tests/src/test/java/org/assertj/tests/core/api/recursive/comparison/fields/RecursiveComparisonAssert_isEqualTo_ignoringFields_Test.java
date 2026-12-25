@@ -17,6 +17,7 @@ package org.assertj.tests.core.api.recursive.comparison.fields;
 
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchIllegalArgumentException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.MapEntry.entry;
 import static org.assertj.core.util.Arrays.array;
@@ -792,6 +793,93 @@ class RecursiveComparisonAssert_isEqualTo_ignoringFields_Test extends WithCompar
     // WHEN/THEN
     then(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
                 .ignoringFields("foo")
+                .isEqualTo(expected);
+  }
+
+  @Test
+  void should_fail_when_ignored_field_does_not_exist() {
+    // GIVEN
+    Person actual = new Person("John");
+    Person expected = new Person("John");
+    // WHEN
+    var iae = catchIllegalArgumentException(() -> assertThat(actual).usingRecursiveComparison()
+                                                                    .ignoringFields("nme")
+                                                                    .isEqualTo(expected));
+    // THEN
+    then(iae).hasMessage("The following fields don't exist: {nme}");
+  }
+
+  @Test
+  void should_fail_when_nested_ignored_field_does_not_exist() {
+    // GIVEN
+    Person actual = new Person("John");
+    Person expected = new Person("John");
+    // WHEN
+    var iae = catchIllegalArgumentException(() -> assertThat(actual).usingRecursiveComparison()
+                                                                    .ignoringFields("home.address.stret")
+                                                                    .isEqualTo(expected));
+    // THEN
+    then(iae).hasMessage("The following fields don't exist: {stret in <home.address.stret>}");
+  }
+
+  @Test
+  void should_pass_when_ignored_field_does_not_exist_and_ignoringNonExistentComparedFields_is_enabled() {
+    // GIVEN
+    Person actual = new Person("John");
+    Person expected = new Person("John");
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .ignoringFields("nme")
+                .ignoringNonExistentComparedFields()
+                .isEqualTo(expected);
+  }
+
+  static class BaseClass {
+    final String common = "same";
+  }
+
+  static class SubType1 extends BaseClass {
+    // No 'inSubType2' field
+    final String inSubType1 = "type1";
+  }
+
+  static class SubType2 extends SubType1 {
+    final String inSubType2 = "type2";
+  }
+
+  @Test
+  void should_pass_when_ignored_field_only_exists_in_another_subtype_and_ignoringNonExistentComparedFields_is_enabled() {
+    // GIVEN
+    BaseClass actual = new SubType1();
+    BaseClass expected = new SubType1();
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .ignoringFields("inSubType1", "inSubType2")
+                .ignoringNonExistentComparedFields()
+                .isEqualTo(expected);
+  }
+
+  @Test
+  void should_pass_when_ignored_field_exists_in_collection_elements() {
+    // GIVEN
+    List<Person> actual = list(new Person("John"));
+    List<Person> expected = list(new Person("Jack"));
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .ignoringFields("name")
+                .isEqualTo(expected);
+  }
+
+  @Test
+  void should_pass_when_ignored_nested_field_cannot_be_checked_because_parent_is_null() {
+    // GIVEN
+    Person actual = new Person("John");
+    actual.home = null;
+    Person expected = new Person("John");
+    expected.home = null;
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .ignoringFields("home.address.street")
                 .isEqualTo(expected);
   }
 

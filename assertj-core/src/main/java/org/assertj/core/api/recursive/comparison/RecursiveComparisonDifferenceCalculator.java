@@ -158,11 +158,13 @@ public class RecursiveComparisonDifferenceCalculator {
     }
 
     private void initDualValuesToCompare(DualValue dualValue) {
-      // We must check compared fields existence only once and at the root level, if we don't as we use the recursive
-      // comparison to compare unordered collection elements, we would check the compared fields at the wrong level.
-      if (dualValue.fieldLocation.isRoot() && recursiveComparisonConfiguration.someComparedFieldsWereSpecified()
+      // We must check compared and ignored fields existence only once and at the root level, if we don't as we use the
+      // recursive comparison to compare unordered collection elements, we would check the fields at the wrong level.
+      if (dualValue.fieldLocation.isRoot()
+          && (recursiveComparisonConfiguration.someComparedFieldsWereSpecified()
+              || recursiveComparisonConfiguration.someIgnoredFieldsWereSpecified())
           && !dualValue.isKeyMapDualValue()) {
-        recursiveComparisonConfiguration.checkComparedFieldsExist(dualValue.actual);
+        recursiveComparisonConfiguration.checkComparedAndIgnoredFieldsExist(dualValue.actual);
       }
       if (recursiveComparisonConfiguration.shouldNotEvaluate(dualValue)) return;
       registerForComparison(dualValue);

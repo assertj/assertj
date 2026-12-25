@@ -671,7 +671,7 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
 
   /**
    * In the recursive comparison, allows to ignore non-existent fields in the object under test when using
-   * {@link #comparingOnlyFields(String...)}.
+   * {@link #comparingOnlyFields(String...)} or {@link #ignoringFields(String...)}.
    * <p>
    * This is useful when comparing polymorphic objects where some fields might not exist in all subtypes.
    * <p>
@@ -761,6 +761,10 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
    * Makes the recursive comparison to ignore the given object under test fields. Nested fields can be specified like this: {@code home.address.street}.
    * <p>
    * The given fieldNamesToIgnore are matched against field names, not field values.
+   * <p>
+   * The given fields must exist in the object under test, otherwise an {@link IllegalArgumentException} is thrown
+   * (this helps catching typos in field names). Use {@link #ignoringNonExistentComparedFields()} to disable this
+   * check, for example when comparing polymorphic objects where some fields might not exist in all subtypes.
    * <p>
    * Example:
    * <pre><code class='java'> class Person {
