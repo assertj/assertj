@@ -13,23 +13,23 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.assertj.tests.core.groovy
+package org.assertj.tests.core.groovy.api
 
 import groovy.transform.CompileStatic
 import org.assertj.core.api.AbstractStringAssert
 import org.junit.jupiter.api.Test
 
-import static org.assertj.core.api.BDDAssertions.then
+import static org.assertj.core.api.Assertions.assertThat
 
 @CompileStatic
-class BDDAssertions_then_Test {
+class Assertions_assertThat_Test {
 
   @Test
   void should_accept_dollar_slashy_strings() {
     // GIVEN
     def actual = $/.*foo.*/$
     // WHEN
-    AbstractStringAssert<?> result = then(actual)
+    AbstractStringAssert<?> result = assertThat(actual)
     // THEN
     result.isEqualTo(".*foo.*")
   }
@@ -39,7 +39,7 @@ class BDDAssertions_then_Test {
     // GIVEN
     def actual = /.*foo.*/
     // WHEN
-    AbstractStringAssert<?> result = then(actual)
+    AbstractStringAssert<?> result = assertThat(actual)
     // THEN
     result.isEqualTo(".*foo.*")
   }
@@ -51,7 +51,7 @@ class BDDAssertions_then_Test {
         .*foo.*
         '''.stripIndent()
     // WHEN
-    AbstractStringAssert<?> result = then(actual)
+    AbstractStringAssert<?> result = assertThat(actual)
     // THEN
     result.isEqualTo("\n.*foo.*\n")
   }

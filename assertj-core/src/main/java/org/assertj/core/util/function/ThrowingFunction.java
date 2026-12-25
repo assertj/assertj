@@ -17,7 +17,7 @@ package org.assertj.core.util.function;
 
 import java.util.function.Function;
 
-/// A [Function] that allows invocation of code that throws a checked exception.
+/// A [Function] that allows invocation of code that throws any [Throwable].
 ///
 /// @param <T> the type of the input to the function
 /// @param <R> the type of the result of the function
@@ -25,32 +25,33 @@ import java.util.function.Function;
 @FunctionalInterface
 public interface ThrowingFunction<T, R> extends Function<T, R> {
 
-  /// Applies this function to the given argument, possibly throwing a checked exception.
+  /// Applies this function to the given argument, possibly throwing any [Throwable].
   ///
   /// @param input the function argument
   /// @return the function result
-  /// @throws Exception on error
-  R applyWithException(T input) throws Exception;
+  /// @throws Throwable on error
+  R applyWithThrowable(T input) throws Throwable;
 
-  /// Default [Function#apply(Object)] that wraps any thrown checked exceptions in a [RuntimeException].
+  /// Default [Function#apply(Object)] that rethrows [RuntimeException] and [Error] as they are and wraps any other
+  /// [Throwable] in a [RuntimeException].
   ///
   /// @see Function#apply(Object)
   @Override
   default R apply(T input) {
     try {
-      return applyWithException(input);
-    } catch (RuntimeException e) {
+      return applyWithThrowable(input);
+    } catch (RuntimeException | Error e) {
       throw e;
-    } catch (Exception e) {
+    } catch (Throwable e) {
       throw new RuntimeException(e);
     }
   }
 
   /// Lambda friendly convenience method that can be used to create a [ThrowingFunction] where the [#apply(Object)]
-  /// method wraps any checked exception thrown by the supplied lambda expression or method reference.
+  /// method wraps any checked [Throwable] thrown by the supplied lambda expression or method reference.
   ///
   /// This method can be especially useful when working with method references. It allows you to easily convert
-  /// a method that throws a checked exception into an instance compatible with a regular [Function].
+  /// a method that declares a checked exception, including [Throwable], into an instance compatible with a regular [Function].
   ///
   /// For example:
   ///

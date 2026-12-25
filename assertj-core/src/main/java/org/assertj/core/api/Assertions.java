@@ -2865,16 +2865,16 @@ public class Assertions implements InstanceOfAssertFactories {
     return AllOf.allOf(conditions);
   }
 
-  /**
-   * Create a new <code>{@link ThrowingConsumer}</code> that delegates the evaluation of the
-   * given consumers to {@link AbstractAssert#satisfies(ThrowingConsumer[])}.
-   *
-   * @param <T> the type of object the given consumers accept
-   * @param consumers the consumers to evaluate
-   * @return the {@code ThrowingConsumer} instance
-   *
-   * @since 3.25.0
-   */
+  /// Creates a new [ThrowingConsumer] that delegates the evaluation of the given consumers to
+  /// [AbstractAssert#satisfies(ThrowingConsumer\[\])].
+  ///
+  /// In AssertJ 4.0, this method is planned to use [org.assertj.core.util.function.ThrowingConsumer] instead of the
+  /// deprecated [org.assertj.core.api.ThrowingConsumer] for both its parameter and return type.
+  ///
+  /// @param <T> the type of object the given consumers accept
+  /// @param consumers the consumers to evaluate
+  /// @return the [ThrowingConsumer] instance
+  /// @since 3.25.0
   @SafeVarargs
   public static <T> ThrowingConsumer<T> allOf(ThrowingConsumer<? super T>... consumers) {
     return actual -> assertThat(actual).satisfies(consumers);
@@ -2910,16 +2910,16 @@ public class Assertions implements InstanceOfAssertFactories {
     return AnyOf.anyOf(conditions);
   }
 
-  /**
-   * Create a new <code>{@link ThrowingConsumer}</code> that delegates the evaluation of the
-   * given consumers to {@link AbstractAssert#satisfiesAnyOf(ThrowingConsumer[])}.
-   *
-   * @param <T> the type of object the given consumers accept
-   * @param consumers the consumers to evaluate
-   * @return the {@code ThrowingConsumer} instance
-   *
-   * @since 3.25.0
-   */
+  /// Creates a new [ThrowingConsumer] that delegates the evaluation of the given consumers to
+  /// [AbstractAssert#satisfiesAnyOf(ThrowingConsumer\[\])].
+  ///
+  /// In AssertJ 4.0, this method is planned to use [org.assertj.core.util.function.ThrowingConsumer] instead of the
+  /// deprecated [org.assertj.core.api.ThrowingConsumer] for both its parameter and return type.
+  ///
+  /// @param <T> the type of object the given consumers accept
+  /// @param consumers the consumers to evaluate
+  /// @return the [ThrowingConsumer] instance
+  /// @since 3.25.0
   @SafeVarargs
   public static <T> ThrowingConsumer<T> anyOf(ThrowingConsumer<? super T>... consumers) {
     return actual -> assertThat(actual).satisfiesAnyOf(consumers);
