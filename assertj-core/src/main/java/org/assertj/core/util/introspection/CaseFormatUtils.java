@@ -15,6 +15,7 @@
  */
 package org.assertj.core.util.introspection;
 
+import static java.util.Locale.ROOT;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
@@ -61,11 +62,11 @@ public class CaseFormatUtils {
   private static String adjustWordCase(String s, boolean firstLetterUpperCased) {
     String firstLetter = s.substring(0, 1);
     String trailingLetters = s.substring(1);
-    return (firstLetterUpperCased ? firstLetter.toUpperCase() : firstLetter.toLowerCase()) +
-           (isAllCaps(s) ? trailingLetters.toLowerCase() : trailingLetters);
+    return (firstLetterUpperCased ? firstLetter.toUpperCase(ROOT) : firstLetter.toLowerCase(ROOT)) +
+           (isAllCaps(s) ? trailingLetters.toLowerCase(ROOT) : trailingLetters);
   }
 
   private static boolean isAllCaps(String s) {
-    return s.toUpperCase().equals(s);
+    return s.toUpperCase(ROOT).equals(s);
   }
 }
