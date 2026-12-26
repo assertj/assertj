@@ -1916,33 +1916,36 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
 
   }
 
-  /**
-   * Extract the values of given keys from the map under test into an array, this new array becoming
-   * the object under test.
-   * <p>
-   * For example, if you specify "id", "name" and "email" keys then the array will contain the map values for
-   * these keys, you can then perform array assertions on the extracted values.
-   * <p>
-   * If a given key is not present in the map under test, a null value is extracted.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Map&lt;String, Object&gt; map = new HashMap&lt;&gt;();
-   * map.put("name", "kawhi");
-   * map.put("age", 25);
-   *
-   * assertThat(map).extractingByKeys("name", "age")
-   *                .contains("kawhi", 25);</code></pre>
-   * <p>
-   * Note that:
-   * <ul>
-   *   <li>The order of the extracted key values is consistent with the iteration order of given keys.</li>
-   *   <li>Providing no keys will result in an empty list.</li>
-   * </ul>
-   *
-   * @param keys the keys used to get values from the map under test
-   * @return a new assertion object whose object under test is the array containing the extracted map values
-   * @since 3.14.0
-   */
+  /// Extracts the values for given keys from the map under test into a list, this new list becoming
+  /// the object under test.
+  ///
+  /// For example, if you specify `"id"`, `"name"` and `"email"` keys then the list will contain the corresponding
+  /// map values, which can then be verified with list assertions.
+  ///
+  /// The assertion fails if any given key is not present in the map under test.
+  ///
+  /// Example:
+  /// ```java
+  /// Map<String, Object> map = new HashMap<>();
+  /// map.put("name", "kawhi");
+  /// map.put("age", 25);
+  ///
+  /// assertThat(map).extractingByKeys("name", "age")
+  ///                .contains("kawhi", 25);
+  ///
+  /// // this assertion fails because the map does not contain the "email" key:
+  /// assertThat(map).extractingByKeys("name", "email");
+  /// ```
+  ///
+  /// Note that:
+  /// - The order of the extracted key values is consistent with the iteration order of given keys.
+  /// - Providing no keys will result in an empty list.
+  ///
+  /// @param keys the keys used to get values from the map under test
+  /// @return a new assertion object whose object under test is the list containing the extracted map values
+  /// @throws AssertionError if any of the given keys is not present in the map under test
+  /// @since 3.14.0
+  ///
   @CheckReturnValue
   @SafeVarargs
   public final AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> extractingByKeys(K... keys) {
@@ -1958,35 +1961,42 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
   protected AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> doExtractingByKeys(K[] keys) {
     String extractingByKeysDescription = "extractingByKeys: " + descriptionOf(keys);
     isNotNull(extractingByKeysDescription);
+    if (keys.length > 0) containsKeys(keys);
     List<V> extractedValues = Stream.of(keys).map(actual::get).collect(toList());
     Description description = info.descriptionOrDefault(extractingByKeysDescription);
     return newListAssertInstance(extractedValues).withAssertionState(myself).as(description);
   }
 
-  /**
-   * Extract the value of given key from the map under test, the extracted value becoming the new object under test.
-   * <p>
-   * For example, if you specify "id" key, then the object under test will be the map value for this key.
-   * <p>
-   * If a given key is not present in the map under test, a null value is extracted.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Map&lt;String, Object&gt; map = new HashMap&lt;&gt;();
-   * map.put("name", "kawhi");
-   *
-   * assertThat(map).extractingByKey("name")
-   *                .isEqualTo("kawhi");</code></pre>
-   *
-   * @param key the key used to get value from the map under test
-   * @return a new {@link ObjectAssert} instance whose object under test is the extracted map value
-   * @see #extractingByKey(Object, InstanceOfAssertFactory)
-   * @since 3.14.0
-   */
+  /// Extracts the value of given key from the map under test, the extracted value becoming the new object under test.
+  ///
+  /// For example, if you specify `"id"` key, then the object under test will be the map value for this key.
+  ///
+  /// The assertion fails if the given key is not present in the map under test.
+  ///
+  /// Example:
+  /// ```java
+  /// Map<String, Object> map = new HashMap<>();
+  /// map.put("name", "kawhi");
+  ///
+  /// assertThat(map).extractingByKey("name")
+  ///                .isEqualTo("kawhi");
+  ///
+  /// // this assertion fails because the map does not contain the "email" key:
+  /// assertThat(map).extractingByKey("email");
+  /// ```
+  ///
+  /// @param key the key used to get value from the map under test
+  /// @return a new [ObjectAssert] instance whose object under test is the extracted map value
+  /// @throws AssertionError if the given key is not present in the map under test
+  /// @see #extractingByKey(Object, InstanceOfAssertFactory)
+  /// @since 3.14.0
+  ///
   @CheckReturnValue
   public AbstractObjectAssert<?, V> extractingByKey(K key) {
     return executeAssertionNavigation(() -> {
       String extractingByKeyDescription = "extractingByKey: " + key;
       isNotNull(extractingByKeyDescription);
+      containsKey(key);
       V extractedValue = actual.get(key);
       Description description = info.descriptionOrDefault(extractingByKeyDescription);
       return new ObjectAssert<>(extractedValue).withAssertionState(myself).as(description);

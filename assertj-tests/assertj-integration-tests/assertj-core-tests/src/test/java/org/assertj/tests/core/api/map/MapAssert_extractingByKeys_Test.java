@@ -63,11 +63,19 @@ class MapAssert_extractingByKeys_Test implements NavigationMethodBaseTest<MapAss
   }
 
   @Test
-  void should_extract_null_element_from_unknown_key() {
+  void should_fail_if_a_key_is_unknown() {
     // WHEN
-    AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>> result = assertThat(map).extractingByKeys(NAME, "unknown");
+    var error = expectAssertionError(() -> assertThat(map).extractingByKeys(NAME, "unknown"));
     // THEN
-    result.containsExactly("kawhi", null);
+    then(error).hasMessageContainingAll("[extractingByKeys: name, unknown]", "to contain key:", "unknown");
+  }
+
+  @Test
+  void should_extract_null_element_from_known_key() {
+    // GIVEN
+    map.put(NAME, null);
+    // WHEN/THEN
+    then(map).extractingByKeys(NAME, "age").containsExactly(null, 25);
   }
 
   @Test
