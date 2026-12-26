@@ -192,9 +192,9 @@ class RecursiveComparison_NonExistentFieldInContainers_Test {
       var expected = new TeamWithOptionalPlayer(Optional.of(new Player("Kane")));
       // WHEN & THEN
       thenIllegalArgumentException().isThrownBy(() -> assertThat(actual).usingRecursiveComparison()
-                                                                        .comparingOnlyFields("player.salary")
+                                                                        .comparingOnlyFields("player.value.salary")
                                                                         .isEqualTo(expected))
-                                    .withMessageContaining("player.salary");
+                                    .withMessageContaining("player.value.salary");
     }
   }
 
@@ -209,9 +209,9 @@ class RecursiveComparison_NonExistentFieldInContainers_Test {
       var expected = new TeamWithAtomicReferencePlayer(new AtomicReference<>(new Player("Kane")));
       // WHEN & THEN
       thenIllegalArgumentException().isThrownBy(() -> assertThat(actual).usingRecursiveComparison()
-                                                                        .comparingOnlyFields("player.salary")
+                                                                        .comparingOnlyFields("player.value.salary")
                                                                         .isEqualTo(expected))
-                                    .withMessageContaining("player.salary");
+                                    .withMessageContaining("player.value.salary");
     }
   }
 
