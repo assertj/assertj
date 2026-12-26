@@ -23,13 +23,17 @@ import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Sets.set;
 import static org.assertj.tests.core.api.recursive.data.FriendlyPerson.friend;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import java.time.ZonedDateTime;
 import java.util.Collection;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 
@@ -561,5 +565,81 @@ class RecursiveComparisonAssert_isEqualTo_comparingOnlyFields_Test extends WithC
     then(actual).usingRecursiveComparison()
                 .comparingOnlyFields("value.name")
                 .isEqualTo(expected);
+  }
+
+  @ParameterizedTest
+  @MethodSource
+  void should_ignore_map_entries_that_are_not_compared(Map<?, ?> actualMap, Map<?, ?> expectedMap, String comparedField) {
+    // GIVEN
+    var actual = WithObject.of(actualMap);
+    var expected = WithObject.of(expectedMap);
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .comparingOnlyFields(comparedField)
+                .isEqualTo(expected);
+    then(WithObject.of(new TreeMap<>(actualMap))).usingRecursiveComparison()
+                                                 .comparingOnlyFields(comparedField)
+                                                 .isEqualTo(WithObject.of(new TreeMap<>(expectedMap)));
+  }
+
+  private static Stream<Arguments> should_ignore_map_entries_that_are_not_compared() {
+    var joe = new Person("Joe");
+    var otherJoe = new Person("Joe");
+    return Stream.of(arguments(Map.of("k", joe, "l", "Ann"), Map.of("k", otherJoe, "l", "Bob"), "value.k.name"),
+                     arguments(Map.of("k", joe, "l", "Ann"), Map.of("k", otherJoe, "l", "Bob"), "value.k"),
+                     arguments(Map.of("k", joe, "l", new Person("Ann")), Map.of("k", otherJoe, "l", "Bob"), "value.k.name"),
+                     arguments(Map.of("k", joe, "l", "Ann"), mapOf("k", otherJoe, "l", null), "value.k.name"),
+                     arguments(Map.of("k", joe, "l", "Ann"), Map.of("k", otherJoe), "value.k.name"),
+                     arguments(Map.of("k", joe), Map.of("k", otherJoe, "l", "Ann"), "value.k.name"),
+                     // a is before k
+                     arguments(Map.of("a", "Ann", "k", joe), Map.of("k", otherJoe, "l", "Ann"), "value.k.name"));
+  }
+
+  @ParameterizedTest
+  @MethodSource
+  void should_fail_when_compared_map_entries_differ(Map<?, ?> actualMap, Map<?, ?> expectedMap, String comparedField,
+                                                    String differentField) {
+    // GIVEN
+    var actual = WithObject.of(actualMap);
+    var expected = WithObject.of(expectedMap);
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).usingRecursiveComparison()
+                                                                      .comparingOnlyFields(comparedField)
+                                                                      .isEqualTo(expected));
+    // THEN
+    then(assertionError).hasMessageContaining("field/property '%s' differ".formatted(differentField));
+  }
+
+  private static Stream<Arguments> should_fail_when_compared_map_entries_differ() {
+    var joe = new Person("Joe");
+    var jim = new Person("Jim");
+    return Stream.of(arguments(Map.of("k", joe, "l", "Ann"), Map.of("k", jim, "l", "Ann"), "value.k.name", "value"),
+                     arguments(Map.of("k", joe, "l", "Ann"), Map.of("l", "Ann"), "value.k.name", "value"),
+                     arguments(Map.of("k", joe, "l", "Ann"), Map.of("k", joe, "l", "Bob"), "value", "value"),
+                     arguments(new TreeMap<>(Map.of("k", joe, "l", "Ann")), new TreeMap<>(Map.of("k", jim, "l", "Ann")),
+                               "value.k.name", "value.k.name"),
+                     arguments(new TreeMap<>(Map.of("k", joe, "l", "Ann")), new TreeMap<>(Map.of("l", "Ann")),
+                               "value.k.name", "value"),
+                     // keys are compared as a whole, even if they are maps
+                     arguments(Map.of(Map.of("a", 1), "Ann"), Map.of(Map.of("a", 2), "Ann"), "value.{a=1}", "value"));
+  }
+
+  @Test
+  void should_compare_selected_map_entry_when_expected_key_only_matches_with_registered_equals() {
+    // GIVEN
+    var actual = WithObject.of(Map.of("K", new Person("Joe"), "l", "Ann"));
+    var expected = WithObject.of(Map.of("k", new Person("Joe"), "l", "Bob"));
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .withEqualsForType(String::equalsIgnoreCase, String.class)
+                .comparingOnlyFields("value.K.name")
+                .isEqualTo(expected);
+  }
+
+  private static Map<String, Object> mapOf(String key1, Object value1, String key2, Object value2) {
+    Map<String, Object> map = new HashMap<>();
+    map.put(key1, value1);
+    map.put(key2, value2);
+    return map;
   }
 }

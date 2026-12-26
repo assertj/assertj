@@ -1648,6 +1648,23 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
            || !fieldMessages.isEmpty();
   }
 
+  // true if the location is a compared field, a child of one (thus compared too) or a parent of one, a difference on a parent
+  // like a null value means that the compared field differs or can't be compared.
+  boolean isRelatedToAnyComparedField(FieldLocation fieldLocation) {
+    return comparedFields.stream().anyMatch(matchesComparedField(fieldLocation));
+  }
+
+  // true if the location is a compared field or a child of one, contrary to isRelatedToAnyComparedField parents are excluded.
+  boolean isComparedFieldOrChildOfOne(FieldLocation fieldLocation) {
+    return comparedFields.stream().anyMatch(comparedField -> fieldLocation.exactlyMatches(comparedField)
+                                                             || fieldLocation.hasParent(comparedField));
+  }
+
+  // true if the given field of dualValue is ignored because of its location, type or value.
+  boolean shouldIgnoreField(DualValue dualValue, String fieldName) {
+    return shouldIgnore(dualValueForField(dualValue, fieldName));
+  }
+
   boolean isNotAComparedField(DualValue dualValue) {
     return comparedFields.stream().noneMatch(comparedField -> comparedField.exactlyMatches(dualValue.fieldLocation));
   }

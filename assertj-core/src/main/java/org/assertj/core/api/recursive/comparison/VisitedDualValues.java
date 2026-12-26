@@ -35,6 +35,15 @@ class VisitedDualValues {
     visitedDualValues.add(new VisitedDualValue(dualValue));
   }
 
+  int size() {
+    return visitedDualValues.size();
+  }
+
+  // forgets the dual values registered since the given size was read
+  void restoreSize(int size) {
+    visitedDualValues.subList(size, visitedDualValues.size()).clear();
+  }
+
   void registerComparisonDifference(DualValue dualValue, ComparisonDifference comparisonDifference,
                                     boolean fieldLocationMatters) {
     registerComparisonDifferences(dualValue, list(comparisonDifference), fieldLocationMatters);

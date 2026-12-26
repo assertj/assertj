@@ -620,6 +620,11 @@ assertThat(team).usingRecursiveComparison()
 +
 Fields of java types compared as a whole, like `birthDate.year` for a `LocalDate`, are rejected too, specify `birthDate` instead.
 See xref:assertions-guide/recursive-comparison.adoc#recursive-comparison-comparing-only-fields[Comparing only some fields] for the paths to use.
+* Combining `comparingOnlyFields` and `comparingOnlyFieldsOfTypes` now reports all the differences on the compared fields.
+In 3.x, some were ignored, for example comparing `person.name` passed when `person` was null on one side only.
+* `comparingOnlyFieldsOfTypes` now reports the values of the compared types that are missing or different in maps, collections and arrays.
+In 3.x, some were ignored, for example comparing only `Person` fields passed when a `Set` or a `HashMap` had an additional `Person` on one side only.
+Elements of ordered collections and arrays are compared by index, use `ignoringCollectionOrder()` or `ignoringArrayOrder()` if their position does not matter.
 * `withStrictTypeChecking()` now requires actual and expected values to have the same type.
 In 3.x, an expected value whose type was a subtype of the actual value type was accepted.
 * Throwables are now compared by message, cause and suppressed exceptions, so two different exceptions of the same type with the same message are equal.
