@@ -1111,7 +1111,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
   /**
    * Enable using a recursive field by field comparison strategy when calling the chained {@link RecursiveComparisonAssert#isEqualTo(Object) isEqualTo} assertion.
    * <p>
-   * The detailed documentation is available here: <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>.
+   * The detailed documentation is available here: <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>.
    * <p>
    * Example:
    * <pre><code class='java'> public class Person {
@@ -1168,7 +1168,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    *   <li>Forcing recursive comparison on classes that have redefined equals (by default overridden equals are used)</li>
    * </ul>
    * <p>
-   * Please consult the detailed documentation available here: <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
+   * Please consult the detailed documentation available here: <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>
    *
    * @return a new {@link RecursiveComparisonAssert} instance
    */
