@@ -1111,7 +1111,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
   /**
    * Enable using a recursive field by field comparison strategy when calling the chained {@link RecursiveComparisonAssert#isEqualTo(Object) isEqualTo} assertion.
    * <p>
-   * The detailed documentation is available here: <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>.
+   * See {@link RecursiveComparisonAssert#isEqualTo(Object)} for recursive comparison details.
    * <p>
    * Example:
    * <pre><code class='java'> public class Person {
@@ -1149,26 +1149,25 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    * <p>
    * The recursive comparison is performed according to the default {@link RecursiveComparisonConfiguration} that is:
    * <ul>
-   * <li>actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call {@link RecursiveComparisonAssert#withStrictTypeChecking() withStrictTypeChecking()} to change that behavior). </li>
-   * <li>overridden equals methods were used in the comparison (unless stated otherwise)</li>
-   * <li>these types were compared with the following comparators:
-   *   <ul>
-   *   <li>java.lang.Double -&gt; DoubleComparator[precision=1.0E-15] </li>
-   *   <li>java.lang.Float -&gt; FloatComparator[precision=1.0E-6] </li>
-   *   <li>any comparators previously registered with {@link AbstractObjectAssert#usingComparatorForType(Comparator, Class)} </li>
-   *   </ul>
+   *   <li>actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call {@link RecursiveComparisonAssert#withStrictTypeChecking() withStrictTypeChecking()} to change that behavior).</li>
+   *   <li>overridden equals methods are ignored by default except for Java types; use {@link RecursiveComparisonAssert#usingOverriddenEquals()} to enable them</li>
+   *   <li>these types were compared with the following comparators:
+   *     <ul>
+   *       <li>java.lang.Double -&gt; DoubleComparator[precision=1.0E-15]</li>
+   *       <li>java.lang.Float -&gt; FloatComparator[precision=1.0E-6]</li>
+   *       <li>any comparators previously registered with {@link AbstractObjectAssert#usingComparatorForType(Comparator, Class)}</li>
+   *     </ul>
    * </li>
    * </ul>
    * <p>
    * It is possible to change the comparison behavior, among things what you can is:
    * <ul>
-   *   <li>Choosing a strict or lenient recursive comparison (lenient being the default which allows to compare different types like {@code Book} and {@code BookDto} </li>
-   *   <li>Ignoring fields in the comparison </li>
+   *   <li>Choosing a strict or lenient recursive comparison (lenient is the default and allows comparing different types like {@code Book} and {@code BookDto})</li>
+   *   <li>Ignoring fields in the comparison</li>
    *   <li>Specifying comparators to use in the comparison per fields and types</li>
-   *   <li>Forcing recursive comparison on classes that have redefined equals (by default overridden equals are used)</li>
+   *   <li>Using overridden equals methods instead of recursive comparison</li>
    * </ul>
    * <p>
-   * Please consult the detailed documentation available here: <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>
    *
    * @return a new {@link RecursiveComparisonAssert} instance
    */

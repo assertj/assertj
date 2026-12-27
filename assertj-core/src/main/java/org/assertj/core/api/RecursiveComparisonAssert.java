@@ -49,63 +49,74 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
   }
 
   /**
-   * Asserts that the object under test (actual) is equal to the given object when compared field by field recursively (including
-   * inherited fields are included in the comparison). If the comparison fails it will report all the differences found and which
-   * effective {@link RecursiveComparisonConfiguration} was used to help users understand the failure.
+   * Asserts that the object under test (actual) is equal to the given object when compared field by field recursively,
+   * including inherited fields. On failure, reports the differences and the effective
+   * {@link RecursiveComparisonConfiguration}.
    * <p>
    * This is typically useful when actual's {@code equals} was not overridden.
    * <p>
    * The comparison is <b>not symmetrical</b> since it is <b>limited to actual's fields</b>, the algorithm gather all actual's fields
-   * and then compare them to the corresponding expected's fields.<br>
-   * It is then possible for the expected object to have more fields than actual which is handy when comparing a base type to a subtype.
+   * and then compare them to the corresponding expected's fields.
    * <p>
-   * <strong>Strict/lenient recursive comparison</strong>
+   * It is then possible for the expected object to have more fields than actual which is handy when comparing a base
+   * type to a subtype.
+   * The default introspection strategy discovers fields on the actual object. For each field it resolves the value using
+   * a getter first, then the field, and finally a matching map key when applicable. Bare-name property methods can be
+   * enabled with {@link Assertions#setExtractBareNamePropertyMethods(boolean)}. Use
+   * {@link #withIntrospectionStrategy(RecursiveComparisonIntrospectionStrategy)} to customize discovery and value
+   * resolution.
+   * <b>Strict/lenient recursive comparison</b>
    * <p>
    * By default, the objects to compare can be of different types but must have the same properties/fields. For example if object under test has a {@code work} field of type {@code Address},
    * the expected object to compare the object under test to must also have one, but it can of a different type like {@code AddressDto}.
    * <p>
-   * It is possible to enforce strict type checking by calling {@link #withStrictTypeChecking()} and make the comparison fail whenever the compared objects or their fields are not compatible.<br>
-   * Compatible means that the expected object/field types are the same or a subtype of actual/field types, for example if actual is an {@code Animal} and expected a {@code Dog}, they will be compared field by field in strict type checking mode.
+   * It is possible to enforce strict type checking by calling {@link #withStrictTypeChecking()} and make the comparison
+   * fail whenever the compared objects or their fields are not compatible.
    * <p>
-   * <strong>Ignoring null fields in the recursive comparison</strong>
+   * Compatible means that the expected object/field types are the same or a subtype of actual/field types, for example
+   * if actual is an {@code Animal} and expected a {@code Dog}, they will be compared field by field in strict type
+   * checking mode.
+   * <b>Ignoring null fields in the recursive comparison</b>
    * <p>
    * When an object is partially populated, it can still be interesting to see if its populated values are correct against a fully populated object.
    * <p>
-   * This possible by calling {@link #ignoringActualNullFields()} before {@link #isEqualTo(Object) isEqualTo}
-   * but bear in mind that <b>only actual null fields are ignored</b>, said otherwise the expected object null fields are used in the comparison.
+   * Call {@link #ignoringActualNullFields()} to ignore actual null fields, or {@link #ignoringExpectedNullFields()} to
+   * ignore expected null fields. {@link #ignoringActualEmptyOptionalFields()} ignores empty actual optionals, including
+   * primitive optionals; it does not ignore empty expected optionals. Fields can also be excluded by
+   * {@link #ignoringFields(String...) name}, {@link #ignoringFieldsMatchingRegexes(String...) pattern} or
+   * {@link #ignoringFieldsOfTypes(Class...) type}.
    * <p>
-   * <strong>Recursive comparison use of overridden {@code equals} methods</strong>
+   * <b>Recursive comparison use of overridden `equals` methods</b>
    * <p>
-   * By default, the recursive comparison is <b>not</b> applied on fields whose classes have overridden the {@code equals} method,
-   * concretely it means {@code equals} is used to compare these fields instead of keeping on applying the recursive comparison.
-   * The rationale is that if a class has redefined {@code equals} then it should be used to compare instances unless having a good reason.
+   * By default, fields are compared recursively even when their classes override {@code equals}. Java types are compared
+   * using their equals methods. Call {@link #usingOverriddenEquals()} before the assertion to use overridden equals
+   * methods for other types as well. After enabling them, {@link #ignoringOverriddenEqualsForTypes(Class...)},
+   * {@link #ignoringOverriddenEqualsForFields(String...)} and
+   * {@link #ignoringOverriddenEqualsForFieldsMatchingRegexes(String...)} can restore recursive comparison for specific
+   * types or fields; {@link #ignoringAllOverriddenEquals()} restores the default.
    * <p>
-   * It is possible though to change this behavior and force recursive comparison by calling any of these methods (but before calling {@code isEqualTo} otherwise this has no effect!):
-   * <ol>
-   * <li> {@link #ignoringOverriddenEqualsForTypes(Class...)} Any fields of these classes are compared recursively</li>
-   * <li> {@link #ignoringOverriddenEqualsForFields(String...)} Any given fields are compared recursively</li>
-   * <li> {@link #ignoringOverriddenEqualsForFieldsMatchingRegexes(String...)} Any fields matching one of these regexes are compared recursively</li>
-   * <li> {@link #ignoringAllOverriddenEquals()} except for java types, all fields are compared field by field recursively.</li>
-   * </ol>
-   * <strong>Recursive comparison and cycles</strong>
+   * <b>Recursive comparison and cycles</b>
    * <p>
    * The recursive comparison handles cycles.
    * <p>
-   * <strong>Comparator used in the recursive comparison</strong>
+   * <b>Comparator used in the recursive comparison</b>
    * <p>
    * By default {@code floats} are compared with a precision of 1.0E-6 and {@code doubles} with 1.0E-15.
    * <p>
-   * You can specify a custom comparator or equals BiPredicate per (nested) fields or type with the methods below (but before calling {@code isEqualTo} otherwise this has no effect!):
-   * <ol>
-   * <li> {@link #withEqualsForType(BiPredicate, Class)} for a given type</li>
-   * <li> {@link #withEqualsForFields(BiPredicate, String...)} for one or multiple fields</li>
-   * <li> {@link #withComparatorForType(Comparator, Class)} for a given type</li>
-   * <li> {@link #withComparatorForFields(Comparator, String...)} for one or multiple fields</li>
-   * </ol>
+   * You can specify a custom comparator or equals BiPredicate per (nested) fields or type with the methods below (but
+   * before calling {@code isEqualTo} otherwise this has no effect!):
+   * <ul>
+   *   <li>{@link #withEqualsForType(BiPredicate, Class)} for a given type</li>
+   *   <li>{@link #withEqualsForFields(BiPredicate, String...)} for one or multiple fields</li>
+   *   <li>{@link #withComparatorForType(Comparator, Class)} for a given type</li>
+   *   <li>{@link #withComparatorForFields(Comparator, String...)} for one or multiple fields</li>
+   * </ul>
    * <p>
-   * Note that field comparators always take precedence over type comparators.
+   * Note that field comparators always take precedence over type comparators. Failure messages can likewise be
+   * customized by {@link #withErrorMessageForFields(String, String...) field} or
+   * {@link #withErrorMessageForType(String, Class) type}; field messages take precedence.
    * <p>
-   * <strong>Example</strong>
+   * <b>Example</b>
    * <p>
    * Here is a basic example with a default {@link RecursiveComparisonConfiguration}, you can find other examples for each of the methods changing the recursive comparison behavior
    * like {@link #ignoringFields(String...)}.

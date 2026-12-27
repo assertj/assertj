@@ -34,6 +34,14 @@ import org.assertj.core.presentation.Representation;
 
 /**
  * All configuration settings for AssertJ Core.
+ * To configure AssertJ before tests run, subclass this class and override the settings to change. Register the
+ * subclass as a {@link java.util.ServiceLoader} provider by putting its fully qualified name in
+ * {@code META-INF/services/org.assertj.core.configuration.Configuration} on the runtime classpath, for example under
+ * {@code src/test/resources}. AssertJ discovers and applies it on first initialization. The provider must be public
+ * and have a public no-argument constructor. If multiple configuration providers are found, AssertJ uses the default
+ * configuration instead.
+ * Alternatively, create a configuration, change its settings and call {@link #apply()} or {@link #applyAndDisplay()}
+ * before running assertions.
  *
  * @since 3.13.0
  */
