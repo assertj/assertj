@@ -21,6 +21,10 @@ import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toSet;
+import static org.assertj.core.api.recursive.comparison.ComparisonScope.COMPARED;
+import static org.assertj.core.api.recursive.comparison.ComparisonScope.IGNORED;
+import static org.assertj.core.api.recursive.comparison.ComparisonScope.ON_PATH;
+import static org.assertj.core.api.recursive.comparison.ComparisonScope.TRAVERSED_ONLY;
 import static org.assertj.core.api.recursive.comparison.DualValue.isContainer;
 import static org.assertj.core.api.recursive.comparison.DualValue.isJavaType;
 import static org.assertj.core.api.recursive.comparison.UnknownComparedField.unknownField;
@@ -986,9 +990,8 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
    * @return whether evaluation should be skipped
    */
   public boolean shouldNotEvaluate(DualValue dualValue) {
-    // if we have some compared types, we can't discard any values since they could have fields we need to compare.
-    if (hasComparedTypes()) return false;
-    return shouldIgnore(dualValue);
+    // don't use the scope of the value: it is only determined once whereas this configuration can change between two calls
+    return shouldIgnore(dualValue) || dualValue.hasAncestor(this::shouldIgnore);
   }
 
   /**
@@ -1003,10 +1006,8 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
   }
 
   private boolean shouldBeCompared(DualValue dualValue) {
-    // no comparedFields nor comparedTypes <=> no restriction on compared fields => everything must be compared
-    if (comparedFields.isEmpty() && comparedTypes.isEmpty()) return true;
-    // if we have compared types, we can't ignore any values since they could have fields of types to compare
-    if (hasComparedTypes()) return true;
+    // no restriction on compared fields => everything must be compared
+    if (comparedFields.isEmpty()) return true;
     return comparedFields.stream().anyMatch(matchesComparedField(dualValue.fieldLocation));
   }
 
@@ -1029,10 +1030,18 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
   public Set<String> getActualChildrenNodeNamesToCompare(DualValue dualValue) {
     Set<String> actualChildrenNodeNames = getChildrenNodeNamesOf(dualValue.actual);
     // if we have some compared types, we can't discard any fields since they could have fields we need to compare.
-    // we could evaluate the whole graphs to figure that but that would be bad performance wise so add everything
-    // and exclude later on any differences that were on fields not to compare
+    // we could evaluate the whole graphs to figure that but that would be bad performance wise so add everything but the
+    // ignored fields, differences on fields not to compare are dropped later on according to their scope.
     if (hasComparedTypes()) {
-      return actualChildrenNodeNames;
+      // only read the field values if needed: expected might not have all the actual fields, in that case they are not compared
+      // and reading them could fail, ex: a getter of an entity throwing an exception when the entity is compared to a DTO.
+      boolean valuesMatter = hasIgnoredFieldValuesRules();
+      return actualChildrenNodeNames.stream()
+                                    .filter(fieldName -> !shouldIgnoreFieldBasedOnFieldLocation(dualValue.fieldLocation.field(fieldName)))
+                                    .filter(fieldName -> !valuesMatter
+                                                         || !shouldIgnoreFieldBasedOnFieldValue(dualValueForField(dualValue,
+                                                                                                                  fieldName)))
+                                    .collect(toSet());
     }
     // we are doing the same as shouldIgnore(DualValue dualValue) but in two steps for performance reasons:
     // - we filter first ignored nodes by names that don't need building DualValues
@@ -1065,6 +1074,12 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return matchesAnIgnoredNullField(dualValue)
            || matchesAnIgnoredFieldType(dualValue)
            || matchesAnIgnoredEmptyOptionalField(dualValue);
+  }
+
+  // true if we need the value of a field to know whether it is ignored
+  private boolean hasIgnoredFieldValuesRules() {
+    return ignoreAllActualNullFields || ignoreAllExpectedNullFields || ignoreAllActualEmptyOptionalFields
+           || !getIgnoredTypes().isEmpty() || !getIgnoredTypesRegexes().isEmpty();
   }
 
   private boolean shouldIgnoreFieldBasedOnFieldLocation(FieldLocation fieldLocation) {
@@ -1628,8 +1643,30 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return null;
   }
 
-  boolean resolveToAnyComparedTypes(DualValue dualValue) {
-    return dualValue.hasAncestorOrIsOfTypeIn(comparedTypes);
+  /// Determines what to do with the given value from the scope of its parent, its location and its type.
+  ///
+  /// Use [DualValue#scope(RecursiveComparisonConfiguration)] to get the scope of a value, it only calls this method once.
+  ComparisonScope determineScopeOf(DualValue dualValue) {
+    ComparisonScope parentScope = dualValue.parent() == null ? null : dualValue.parent().scope(this);
+    // ignored fields and types win over compared ones
+    if (parentScope == IGNORED || shouldIgnore(dualValue)) return IGNORED;
+    // everything in a compared value is compared
+    if (parentScope == COMPARED) return COMPARED;
+    if (!hasComparedTypes()) {
+      // the location is enough to know if a field is compared, the ones that are not were discarded before getting here
+      return isParentOfAnyComparedField(dualValue.fieldLocation) ? ON_PATH : COMPARED;
+    }
+    if (isComparedFieldOrChildOfOne(dualValue.fieldLocation) || dualValue.isOfTypeIn(comparedTypes)) return COMPARED;
+    if (dualValue.isKeyMapDualValue()) {
+      // Map keys are compared as a whole to find out which values to compare, whether their type is compared or not.
+      // If they are equal we already know which values to compare, the fields not used in their equals method are thus only
+      // relevant if they are compared. For example, let's say that Key has a name and an id, but Key.equals only uses the name:
+      // - Key("k", id=1) and Key("other", id=1) are different: they are COMPARED and so are their names and ids
+      // - Key("k", id=1) and Key("k", id=2) are equal: they are TRAVERSED_ONLY, thus the different ids are not reported
+      boolean areDifferentKeys = dualValue.isMapKeyItself() && !java.util.Objects.equals(dualValue.actual, dualValue.expected);
+      return areDifferentKeys ? COMPARED : TRAVERSED_ONLY;
+    }
+    return isParentOfAnyComparedField(dualValue.fieldLocation) ? ON_PATH : TRAVERSED_ONLY;
   }
 
   boolean hasComparedTypes() {
@@ -1654,15 +1691,13 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return comparedFields.stream().anyMatch(matchesComparedField(fieldLocation));
   }
 
-  // true if the location is a compared field or a child of one, contrary to isRelatedToAnyComparedField parents are excluded.
-  boolean isComparedFieldOrChildOfOne(FieldLocation fieldLocation) {
+  private boolean isComparedFieldOrChildOfOne(FieldLocation fieldLocation) {
     return comparedFields.stream().anyMatch(comparedField -> fieldLocation.exactlyMatches(comparedField)
                                                              || fieldLocation.hasParent(comparedField));
   }
 
-  // true if the given field of dualValue is ignored because of its location, type or value.
-  boolean shouldIgnoreField(DualValue dualValue, String fieldName) {
-    return shouldIgnore(dualValueForField(dualValue, fieldName));
+  private boolean isParentOfAnyComparedField(FieldLocation fieldLocation) {
+    return !isComparedFieldOrChildOfOne(fieldLocation) && isRelatedToAnyComparedField(fieldLocation);
   }
 
   boolean isNotAComparedField(DualValue dualValue) {

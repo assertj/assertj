@@ -42,6 +42,7 @@ class DualValue_Test {
                   .withNonnullFields("fieldLocation")
                   .withIgnoredFields("hashCode")
                   .withIgnoredFields("parentDualValue")
+                  .withIgnoredFields("scope")
                   .verify();
   }
 

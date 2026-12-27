@@ -21,6 +21,9 @@ import static java.util.stream.Collectors.groupingBy;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.StreamSupport.stream;
+import static org.assertj.core.api.recursive.comparison.ComparisonScope.COMPARED;
+import static org.assertj.core.api.recursive.comparison.ComparisonScope.ON_PATH;
+import static org.assertj.core.api.recursive.comparison.ComparisonScope.TRAVERSED_ONLY;
 import static org.assertj.core.api.recursive.comparison.DualValue.DEFAULT_ORDERED_COLLECTION_TYPES;
 import static org.assertj.core.api.recursive.comparison.DualValue.rootDualValue;
 import static org.assertj.core.util.IterableUtil.isNullOrEmpty;
@@ -120,43 +123,18 @@ public class RecursiveComparisonDifferenceCalculator {
       // and decide afterward if differences were relevant, for example if we compare only the Employee type, and we
       // come across a Company having a list of Employee, we should evaluate the Company but ignore any of its
       // differences unless the ones on Employees.
-      if (recursiveComparisonConfiguration.hasComparedTypes()) {
-        if (!isRelevantWhenComparingTypes(dualValue)) return;
-        // must be checked for map keys too: ignored fields are not discarded beforehand when there are compared types, so
-        // keys differing only on an ignored field would not match and their entries would be reported as missing.
-        if (shouldIgnoreValueOrAncestor(dualValue)) return;
-      }
-      addDifferenceIgnoringComparedTypes(dualValue, description);
+      if (scopeOf(dualValue) == TRAVERSED_ONLY) return;
+      registerDifference(dualValue, description);
     }
 
-    private boolean isRelevantWhenComparingTypes(DualValue dualValue) {
-      if (dualValue.isKeyMapDualValue()) {
-        // map keys are compared as a whole to find out which values to compare, whether their type is compared or not.
-        if (!dualValue.isOrIsNestedInEqualMapKeys()) return true;
-        // equal keys already tell which values to compare, the fields not used in their equals method are thus only relevant
-        // if they are compared, ex: with keys equal by name, a different id is not relevant when we only compare Person.
-        return recursiveComparisonConfiguration.isComparedFieldOrChildOfOne(dualValue.fieldLocation)
-               || recursiveComparisonConfiguration.resolveToAnyComparedTypes(dualValue);
-      }
-      // the comparison includes the union of fields of compared types, child of compared types and compared fields,
-      // if the difference is on a field whose type is not resolved from compared types, we should ignore the
-      // difference unless it was on a field from the set of compared fields or one of their children or parents.
-      return recursiveComparisonConfiguration.isRelatedToAnyComparedField(dualValue.fieldLocation)
-             || recursiveComparisonConfiguration.resolveToAnyComparedTypes(dualValue);
-    }
-
-    // adds a difference caused by the elements or entries to compare of a container, it is relevant even if the container
-    // itself is not of a compared type, ex: a missing Employee in a Set when we compare only the Employee type.
+    // Adds a difference caused by the elements or entries to compare of a container, it is relevant even if the container
+    // itself is TRAVERSED_ONLY, ex: a missing Employee in a Set when we compare only the Employee type.
     void addContainerDifference(DualValue dualValue, String description) {
-      if (recursiveComparisonConfiguration.hasComparedTypes() && shouldIgnoreValueOrAncestor(dualValue)) return;
-      addDifferenceIgnoringComparedTypes(dualValue, description);
+      registerDifference(dualValue, description);
     }
 
-    // check if the value was meant to be ignored, if it is the case simply skip the difference
-    // a difference on a descendant of an ignored value must be skipped too
-    private boolean shouldIgnoreValueOrAncestor(DualValue dualValue) {
-      return recursiveComparisonConfiguration.shouldIgnore(dualValue)
-             || dualValue.hasAncestor(recursiveComparisonConfiguration::shouldIgnore);
+    private ComparisonScope scopeOf(DualValue dualValue) {
+      return dualValue.scope(recursiveComparisonConfiguration);
     }
 
     /// Returns true if we only go through the given collection or array to find elements of the compared types, false if the
@@ -177,9 +155,7 @@ public class RecursiveComparisonDifferenceCalculator {
     /// `ann` as differences on an `Integer` are ignored, hiding that `ann` is missing. Elements of the compared types must thus
     /// be matched first.
     boolean comparesOnlySomeElementsOf(DualValue container) {
-      return recursiveComparisonConfiguration.hasComparedTypes()
-             && !recursiveComparisonConfiguration.isRelatedToAnyComparedField(container.fieldLocation)
-             && !recursiveComparisonConfiguration.resolveToAnyComparedTypes(container);
+      return scopeOf(container) == TRAVERSED_ONLY;
     }
 
     /// Returns true if the given element of a collection or array has to be compared because of its type.
@@ -196,8 +172,7 @@ public class RecursiveComparisonDifferenceCalculator {
     boolean isOfComparedType(Object element, DualValue container) {
       // the rules apply to a pair of values but we only have one, use it for both as a null could be ignored by some rules
       DualValue elementDualValue = new DualValue(container.fieldLocation, element, element, container);
-      return recursiveComparisonConfiguration.resolveToAnyComparedTypes(elementDualValue)
-             && !recursiveComparisonConfiguration.shouldIgnore(elementDualValue);
+      return scopeOf(elementDualValue) == COMPARED;
     }
 
     /// Returns true if the given value leads back to itself and following the cycle again is pointless.
@@ -226,19 +201,19 @@ public class RecursiveComparisonDifferenceCalculator {
     boolean isInUntrackedCycle(DualValue dualValue) {
       if (!recursiveComparisonConfiguration.hasComparedFields() || !recursiveComparisonConfiguration.hasComparedTypes())
         return false;
-      FieldLocation fieldLocation = dualValue.fieldLocation;
+      ComparisonScope scope = scopeOf(dualValue);
       return dualValue.hasAncestor(ancestor -> ancestor.sameValues(dualValue)
+                                               // a compared value must be visited again if it was not compared the first time
+                                               && (scope != COMPARED || scopeOf(ancestor) == COMPARED)
                                                // following the cycle can still lead to a compared field, ex: neighbour.neighbour
                                                // can be the root object when comparing neighbour.neighbour.name. This stops at
                                                // some point as the location gets longer, unless it is the same as the ancestor's
                                                // one (indexes are not part of it), ex: a list containing itself.
-                                               && (ancestor.fieldLocation.exactlyMatches(fieldLocation)
-                                                   || !recursiveComparisonConfiguration.isRelatedToAnyComparedField(fieldLocation))
-                                               // the value was not compared the first time if it was not in a compared type
-                                               && recursiveComparisonConfiguration.resolveToAnyComparedTypes(ancestor) == recursiveComparisonConfiguration.resolveToAnyComparedTypes(dualValue));
+                                               && (ancestor.fieldLocation.exactlyMatches(dualValue.fieldLocation)
+                                                   || !recursiveComparisonConfiguration.isRelatedToAnyComparedField(dualValue.fieldLocation)));
     }
 
-    void addDifferenceIgnoringComparedTypes(DualValue dualValue, String description) {
+    private void registerDifference(DualValue dualValue, String description) {
       String customErrorMessage = getCustomErrorMessage(dualValue);
       ComparisonDifference comparisonDifference = new ComparisonDifference(dualValue, description, customErrorMessage);
       differences.add(comparisonDifference);
@@ -270,7 +245,7 @@ public class RecursiveComparisonDifferenceCalculator {
           && !dualValue.isKeyMapDualValue()) {
         recursiveComparisonConfiguration.checkComparedFieldsExist(dualValue.actual);
       }
-      if (recursiveComparisonConfiguration.shouldNotEvaluate(dualValue)) return;
+      // ignored values are not registered
       registerForComparison(dualValue);
     }
 
@@ -577,13 +552,11 @@ public class RecursiveComparisonDifferenceCalculator {
         if (!expectedChildrenNodesNamesToCompare.containsAll(actualChildrenNodeNamesToCompare)) {
           Set<String> actualNodesNamesNotInExpected = removeAll(actualChildrenNodeNamesToCompare,
                                                                 expectedChildrenNodesNamesToCompare);
-          if (recursiveComparisonConfiguration.hasComparedTypes()) {
-            // with compared types, getActualChildrenNodeNamesToCompare returns all the actual fields including the ignored ones
-            actualNodesNamesNotInExpected.removeIf(name -> recursiveComparisonConfiguration.shouldIgnoreField(dualValue, name));
-            if (!recursiveComparisonConfiguration.resolveToAnyComparedTypes(dualValue)) {
-              // for the same reason, actual fields were not restricted to the compared ones, only report these
-              actualNodesNamesNotInExpected.removeIf(name -> !recursiveComparisonConfiguration.isRelatedToAnyComparedField(dualValue.fieldLocation.field(name)));
-            }
+          if (recursiveComparisonConfiguration.hasComparedTypes() && comparisonState.scopeOf(dualValue) == ON_PATH) {
+            // With compared types, we get all the actual fields and not only the compared ones since any of them can contain a
+            // compared type. Don't report the ones that are not compared, ex: when comparing team.name and the Person type, a
+            // team.size field missing in expected is not a difference.
+            actualNodesNamesNotInExpected.removeIf(name -> !recursiveComparisonConfiguration.isRelatedToAnyComparedField(dualValue.fieldLocation.field(name)));
           }
           if (!actualNodesNamesNotInExpected.isEmpty()) {
             comparisonState.addDifference(dualValue, EXTRA_ACTUAL_FIELDS.formatted(actualNodesNamesNotInExpected));
@@ -1356,10 +1329,8 @@ public class RecursiveComparisonDifferenceCalculator {
     if (!configuration.hasComparedTypes()) return false;
     var keyDualValue = new DualValue(dualValue.fieldLocation, actual.key(), expected.key(), dualValue, true);
     var valueDualValue = new DualValue(actualLocation, actual.value(), expected.value(), dualValue);
-    // ignored types win over compared types: if a type is both, the entry is not to compare, its absence is not a difference.
     return Stream.of(keyDualValue, valueDualValue)
-                 .anyMatch(entryDualValue -> configuration.resolveToAnyComparedTypes(entryDualValue)
-                                             && !configuration.shouldIgnore(entryDualValue));
+                 .anyMatch(entryDualValue -> entryDualValue.scope(configuration) == COMPARED);
   }
 
   private static Map<?, ?> excludeIgnoredFields(Map<?, ?> map, DualValue dualValue,

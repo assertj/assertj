@@ -62,6 +62,19 @@ class RecursiveComparisonConfiguration_shouldNotEvaluate_Test {
     then(ignored).isFalse();
   }
 
+  @Test
+  void should_take_into_account_configuration_changes_between_calls() {
+    // GIVEN
+    DualValue dualValue = dualValueWithPath("name");
+    boolean ignoredBeforeChange = recursiveComparisonConfiguration.shouldNotEvaluate(dualValue);
+    recursiveComparisonConfiguration.ignoreFields("name");
+    // WHEN
+    boolean ignoredAfterChange = recursiveComparisonConfiguration.shouldNotEvaluate(dualValue);
+    // THEN
+    then(ignoredBeforeChange).isFalse();
+    then(ignoredAfterChange).isTrue();
+  }
+
   @ParameterizedTest(name = "{0} should be not be evaluated")
   @MethodSource
   void should_not_evaluate_actual_null_fields(DualValue dualValue) {

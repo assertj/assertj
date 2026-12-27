@@ -37,6 +37,7 @@ import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 
+import org.assertj.core.api.recursive.comparison.ComparingProperties;
 import org.assertj.core.api.recursive.comparison.ComparisonDifference;
 import org.assertj.tests.core.api.recursive.data.Giant;
 import org.assertj.tests.core.api.recursive.data.Home;
@@ -1015,6 +1016,106 @@ class RecursiveComparisonAssert_isEqualTo_comparingOnlyFieldsOfTypes_Test
     return node;
   }
 
+  @Test
+  void should_pass_when_set_keys_differ_and_neither_keys_nor_values_are_of_compared_types() {
+    // GIVEN
+    // the keys are different even if they contain the same strings, the values are thus not compared with each other
+    var actual = Map.of(Set.of("name", 1), new Dog(new Breed("Akita")));
+    var expected = Map.of(Set.of("name"), new Dog(new Breed("Boxer")));
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .comparingOnlyFieldsOfTypes(String.class)
+                .isEqualTo(expected);
+  }
+
+  @Test
+  void should_fail_when_set_keys_differ_and_values_are_of_compared_types() {
+    // GIVEN
+    // the values are the same but not their keys, even if they contain the same strings
+    var actual = Map.of(Set.of("name", 1), "Akita");
+    var expected = Map.of(Set.of("name"), "Akita");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).usingRecursiveComparison()
+                                                                      .comparingOnlyFieldsOfTypes(String.class)
+                                                                      .isEqualTo(expected));
+    // THEN
+    then(assertionError).hasMessageContaining("The following expected entries were not matched in the actual");
+  }
+
+  @Test
+  void should_not_read_actual_properties_missing_in_expected() {
+    // GIVEN
+    var actual = new PersonEntity("John");
+    var expected = new PersonDto("John");
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .withIntrospectionStrategy(new ComparingProperties())
+                .comparingOnlyFieldsOfTypes(String.class)
+                .isEqualTo(expected);
+  }
+
+  @Test
+  void should_not_read_ignored_properties() {
+    // GIVEN
+    var actual = new PersonEntity("John");
+    var expected = new PersonEntity("John");
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .withIntrospectionStrategy(new ComparingProperties())
+                .comparingOnlyFieldsOfTypes(String.class)
+                .ignoringFields("orders")
+                .isEqualTo(expected);
+  }
+
+  @Test
+  void should_not_report_ignored_field_missing_in_expected() {
+    // GIVEN
+    var actual = new Box(new Giant("Goliath", 3.0));
+    var expected = new Box(new Person("Goliath"));
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .comparingOnlyFieldsOfTypes(Giant.class)
+                .ignoringFields("content.height")
+                .isEqualTo(expected);
+  }
+
+  @Test
+  void should_not_report_field_missing_in_expected_when_ignoring_expected_null_fields() {
+    // GIVEN
+    var actual = new Box(new Giant("Goliath", 3.0));
+    var expected = new Box(new Person("Goliath"));
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .comparingOnlyFieldsOfTypes(Giant.class)
+                .ignoringExpectedNullFields()
+                .isEqualTo(expected);
+  }
+
+  @Test
+  void should_not_report_type_difference_of_ignored_field_in_strict_type_checking_mode() {
+    // GIVEN
+    var actual = new Box(new Person("Goliath"));
+    var expected = new Box(new Giant("Goliath", 3.0));
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .comparingOnlyFieldsOfTypes(String.class)
+                .ignoringFields("content")
+                .withStrictTypeChecking()
+                .isEqualTo(expected);
+  }
+
+  @Test
+  void should_not_report_map_key_difference_in_ignored_type() {
+    // GIVEN
+    var actual = new Box(new Box(new TreeMap<>()));
+    var expected = new Box(new Box(new TreeMap<>(Map.of("key", "value"))));
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .comparingOnlyFieldsOfTypes(String.class)
+                .ignoringFieldsOfTypes(Box.class)
+                .isEqualTo(expected);
+  }
+
   static class Node {
     String name;
     Object links;
@@ -1115,6 +1216,29 @@ class RecursiveComparisonAssert_isEqualTo_comparingOnlyFieldsOfTypes_Test
 
     Breed(String name) {
       this.name = name;
+    }
+  }
+
+  public static class PersonDto {
+    private final String name;
+
+    PersonDto(String name) {
+      this.name = name;
+    }
+
+    public String getName() {
+      return name;
+    }
+  }
+
+  public static class PersonEntity extends PersonDto {
+
+    PersonEntity(String name) {
+      super(name);
+    }
+
+    public List<String> getOrders() {
+      throw new IllegalStateException("orders are not loaded");
     }
   }
 

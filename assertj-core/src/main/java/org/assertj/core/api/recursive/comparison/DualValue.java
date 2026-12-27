@@ -26,7 +26,6 @@ import java.nio.file.Path;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
@@ -58,6 +57,8 @@ public final class DualValue {
   private final boolean isKeyMapDualValue;
   private final DualValue parentDualValue;
   private final int hashCode;
+  // determined the first time it is needed as it depends on the configuration, it never changes afterwards
+  private ComparisonScope scope;
 
   static DualValue rootDualValue(Object actual, Object expected) {
     return new DualValue(rootFieldLocation(), actual, expected, null);
@@ -647,6 +648,23 @@ public final class DualValue {
     return !canonicalName.startsWith("java.lang");
   }
 
+  /// Returns what to do with this value, see [ComparisonScope].
+  ComparisonScope scope(RecursiveComparisonConfiguration configuration) {
+    if (scope == null) scope = configuration.determineScopeOf(this);
+    return scope;
+  }
+
+  DualValue parent() {
+    return parentDualValue;
+  }
+
+  /// Returns true if this is a map key, false for the values found inside a key contrary to [#isKeyMapDualValue()].
+  ///
+  /// For example, with `{ Key("k", id=1) : "Ann" }` it returns true for `Key("k", id=1)` and false for `"k"`, `1` and `"Ann"`.
+  boolean isMapKeyItself() {
+    return isKeyMapDualValue && (parentDualValue == null || !parentDualValue.isKeyMapDualValue);
+  }
+
   boolean hasAncestor(DualValue dualValue) {
     DualValue ancestorDualValue = parentDualValue;
     while (ancestorDualValue != null) {
@@ -665,34 +683,10 @@ public final class DualValue {
     return false;
   }
 
-  // Returns true if actual and expected are map keys that are equal, or if they are values found inside such keys.
-  //
-  // Example: Key has a name and an id, but Key.equals only uses the name. We compare these maps:
-  // - actual : { Key("k", id=1) : "Ann" }
-  // - expected: { Key("k", id=2) : "Ann" }
-  // The result is:
-  // - true for the keys, Key("k", id=1) and Key("k", id=2), as they are equal
-  // - true for their ids, 1 and 2: they differ, but they are inside equal keys
-  // - false for the map values, "Ann" and "Ann", as they are not in a key
-  // If expected had Key("other", id=1) instead, the result would be false for the keys, their names and their ids.
-  boolean isOrIsNestedInEqualMapKeys() {
-    if (!isKeyMapDualValue) return false;
-    // all the values of a key are flagged as key values, the key itself is the last flagged one when going up
-    DualValue key = this;
-    while (key.parentDualValue != null && key.parentDualValue.isKeyMapDualValue) {
-      key = key.parentDualValue;
-    }
-    return Objects.equals(key.actual, key.expected);
-  }
-
-  boolean hasAncestorOrIsOfTypeIn(Set<Class<?>> types) {
-    DualValue dualValue = this;
-    while (dualValue != null) {
-      Object value = dualValue.actual != null ? dualValue.actual : dualValue.expected;
-      if (value != null && types.contains(value.getClass())) return true;
-      dualValue = dualValue.parentDualValue;
-    }
-    return false;
+  // the type is the one of actual, or of expected if actual is null
+  boolean isOfTypeIn(Set<Class<?>> types) {
+    Object value = actual != null ? actual : expected;
+    return value != null && types.contains(value.getClass());
   }
 
   /**
