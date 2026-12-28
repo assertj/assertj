@@ -57,7 +57,7 @@ class ShouldNotBeInstanceOfAny_create_Test {
     String message = shouldNotBeInstanceOfAny(throwable, types).create();
     // THEN
     then(message).isEqualTo(format("%nExpecting actual:%n" +
-                                   "  \"" + getStackTrace(throwable) + "\"%n" +
+                                   "  " + getStackTrace(throwable) + "%n" +
                                    "not to be an instance of any of these types:%n" +
                                    "  [java.lang.NullPointerException, java.lang.IllegalArgumentException]"));
   }

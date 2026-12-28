@@ -15,8 +15,6 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.util.Throwables.getStackTrace;
-
 /**
  * Creates an error message indicating that an assertion that verifies that an object is not an instance of some type failed.
  * 
@@ -40,6 +38,6 @@ public class ShouldNotBeInstance extends BasicErrorMessageFactory {
   }
 
   private ShouldNotBeInstance(Throwable throwable, Class<?> type) {
-    super("%nExpecting actual:%n  %s%nnot to be an instance of: %s", getStackTrace(throwable), type);
+    super("%nExpecting actual:%n  %s%nnot to be an instance of: %s", stackTraceOf(throwable), type);
   }
 }

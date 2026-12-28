@@ -15,8 +15,6 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.util.Throwables.getStackTrace;
-
 /** Creates errors for unexpected throwables. */
 public class ShouldNotHaveThrown extends BasicErrorMessageFactory {
   /**
@@ -30,6 +28,6 @@ public class ShouldNotHaveThrown extends BasicErrorMessageFactory {
   }
 
   private ShouldNotHaveThrown(Throwable throwable) {
-    super("%nExpecting code not to raise a throwable but caught%n  %s", getStackTrace(throwable));
+    super("%nExpecting code not to raise a throwable but caught%n  %s", stackTraceOf(throwable));
   }
 }

@@ -54,7 +54,7 @@ class ShouldNotBeInstance_create_Test {
     String message = shouldNotBeInstance(throwable, IllegalArgumentException.class).create();
     // THEN
     then(message).isEqualTo(format("%nExpecting actual:%n" +
-                                   "  \"" + getStackTrace(throwable) + "\"%n" +
+                                   "  " + getStackTrace(throwable) + "%n" +
                                    "not to be an instance of: java.lang.IllegalArgumentException"));
   }
 }
