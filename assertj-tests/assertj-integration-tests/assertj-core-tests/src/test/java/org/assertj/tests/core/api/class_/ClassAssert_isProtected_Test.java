@@ -50,7 +50,7 @@ class ClassAssert_isProtected_Test {
     // GIVEN
     Class<?> actual = ProtectedClass.class;
     // WHEN/THEN
-    assertThat(actual).isProtected();
+    then(actual).isProtected();
   }
 
   protected static class ProtectedClass {

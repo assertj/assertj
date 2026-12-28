@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.util.diff.myers;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import org.assertj.core.util.diff.myers.Snake;
 import org.junit.jupiter.api.Test;
@@ -29,6 +29,6 @@ class SnakeTest {
     // WHEN
     boolean isSnake = snake.isSnake();
     // THEN
-    assertThat(isSnake).isTrue();
+    then(isSnake).isTrue();
   }
 }

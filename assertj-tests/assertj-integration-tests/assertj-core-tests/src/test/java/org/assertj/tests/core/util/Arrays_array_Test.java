@@ -16,6 +16,7 @@
 package org.assertj.tests.core.util;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Arrays.array;
 
 import java.util.concurrent.atomic.AtomicIntegerArray;
@@ -40,7 +41,7 @@ class Arrays_array_Test {
     // WHEN
     int[] actual = array(atomicIntegerArray);
     // THEN
-    assertThat(actual).isEqualTo(expected);
+    then(actual).isEqualTo(expected);
   }
 
   @Test
@@ -50,7 +51,7 @@ class Arrays_array_Test {
     // WHEN
     int[] actual = array(atomicIntegerArray);
     // THEN
-    assertThat(actual).isNull();
+    then(actual).isNull();
   }
 
   @Test
@@ -61,7 +62,7 @@ class Arrays_array_Test {
     // WHEN
     long[] actual = array(atomicLongArray);
     // THEN
-    assertThat(actual).isEqualTo(expected);
+    then(actual).isEqualTo(expected);
   }
 
   @Test
@@ -71,6 +72,6 @@ class Arrays_array_Test {
     // WHEN
     long[] actual = array(atomicLongArray);
     // THEN
-    assertThat(actual).isNull();
+    then(actual).isNull();
   }
 }

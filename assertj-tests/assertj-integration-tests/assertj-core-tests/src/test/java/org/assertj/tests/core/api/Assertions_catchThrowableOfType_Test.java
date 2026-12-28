@@ -20,7 +20,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
 import static org.assertj.tests.core.testkit.ThrowingCallableFactory.codeThrowing;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.mock;
 
 import java.io.IOException;
 
@@ -69,9 +68,14 @@ class Assertions_catchThrowableOfType_Test {
   }
 
   @Test
-  void should_catch_mocked_throwable() {
+  void should_catch_throwable_with_null_stack_trace() {
     // GIVEN
-    Throwable throwable = mock();
+    Throwable throwable = new Throwable() {
+      @Override
+      public StackTraceElement[] getStackTrace() {
+        return null;
+      }
+    };
     // WHEN
     Throwable actual = catchThrowableOfType(Throwable.class, codeThrowing(throwable));
     // THEN

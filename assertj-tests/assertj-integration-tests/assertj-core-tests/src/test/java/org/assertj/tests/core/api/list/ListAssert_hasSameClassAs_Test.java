@@ -38,7 +38,7 @@ class ListAssert_hasSameClassAs_Test {
     StringStream actual = new StringStream();
     StringStream other = new StringStream();
     // WHEN/THEN
-    assertThat(actual).hasSameClassAs(other);
+    then(actual).hasSameClassAs(other);
   }
 
   @Test
@@ -47,7 +47,7 @@ class ListAssert_hasSameClassAs_Test {
     Stream<String> actual = Stream.of("Luke", "Yoda");
     Stream<String> other = Stream.of("Leia");
     // WHEN/THEN
-    assertThat(actual).hasSameClassAs(other);
+    then(actual).hasSameClassAs(other);
   }
 
   @Test
@@ -89,7 +89,7 @@ class ListAssert_hasSameClassAs_Test {
     List<String> actual = new ArrayList<>(List.of("Luke"));
     List<String> other = new ArrayList<>();
     // WHEN/THEN
-    assertThat(actual).hasSameClassAs(other);
+    then(actual).hasSameClassAs(other);
   }
 
   @Test

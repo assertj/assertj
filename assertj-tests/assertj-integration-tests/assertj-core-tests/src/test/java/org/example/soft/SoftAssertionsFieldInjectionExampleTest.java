@@ -30,7 +30,7 @@ class SoftAssertionsFieldInjectionExampleTest {
   private SoftAssertions soft;
 
   @Test
-  public void chained_soft_assertions_example() {
+  void chained_soft_assertions_example() {
     String name = "Michael Jordan - Bulls";
     soft.assertThat(name)
         .startsWith("Mi")
@@ -43,7 +43,7 @@ class SoftAssertionsFieldInjectionExampleTest {
   class NestedExample {
 
     @Test
-    public void football_assertions_example() {
+    void football_assertions_example() {
       String kylian = "Kylian Mbappé";
       soft.assertThat(kylian)
           .startsWith("Ky")

@@ -35,7 +35,7 @@ class Delta_equals_hashCode_Test {
   private Delta<String> delta;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     chunk = new Chunk<>(1, Collections.emptyList());
     delta = new ChangeDelta<>(chunk, chunk);
   }

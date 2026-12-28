@@ -43,7 +43,7 @@ class UrlAssert_hasNoQuery_Test {
     // GIVEN
     URL actual = URI.create("http://example.com").toURL();
     // WHEN/THEN
-    assertThat(actual).hasNoQuery();
+    then(actual).hasNoQuery();
   }
 
   @Test

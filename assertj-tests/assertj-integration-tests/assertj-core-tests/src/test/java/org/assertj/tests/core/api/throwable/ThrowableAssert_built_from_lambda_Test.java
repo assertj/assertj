@@ -15,8 +15,9 @@
  */
 package org.assertj.tests.core.api.throwable;
 
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.tests.core.testkit.Jedi;
 import org.junit.jupiter.api.Test;
@@ -43,8 +44,10 @@ class ThrowableAssert_built_from_lambda_Test {
 
   @Test
   void should_fail_if_nothing_is_thrown_by_lambda() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThatThrownBy(() -> {}))
-                                                   .withMessage("Expecting code to raise a Throwable");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThatThrownBy(() -> {}));
+    // THEN
+    then(assertionError).hasMessage("Expecting code to raise a Throwable");
   }
 
 }

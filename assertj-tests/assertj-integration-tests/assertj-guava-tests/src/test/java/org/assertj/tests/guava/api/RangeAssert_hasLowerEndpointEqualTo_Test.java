@@ -16,10 +16,10 @@
 package org.assertj.tests.guava.api;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
@@ -28,41 +28,39 @@ import com.google.common.collect.Range;
 /**
  * @author Marcin Kwaczyński
  */
-public class RangeAssert_hasLowerEndpointEqualTo_Test {
+class RangeAssert_hasLowerEndpointEqualTo_Test {
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     Range<Integer> actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasLowerEndpointEqualTo(1));
+    var error = expectAssertionError(() -> assertThat(actual).hasLowerEndpointEqualTo(1));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_when_range_has_lower_endpoint_not_equal_to() {
+  void should_fail_when_range_has_lower_endpoint_not_equal_to() {
     // GIVEN
     final Range<Integer> actual = Range.closed(1, 10);
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasLowerEndpointEqualTo(2));
+    var error = expectAssertionError(() -> assertThat(actual).hasLowerEndpointEqualTo(2));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(format("%n" +
-                                            "Expecting:%n" +
-                                            "  [1..10]%n" +
-                                            "to have lower endpoint equal to:%n" +
-                                            "  2%n" +
-                                            "but was:%n" +
-                                            "  1"));
+    then(error).hasMessage(format("%n" +
+                                  "Expecting:%n" +
+                                  "  [1..10]%n" +
+                                  "to have lower endpoint equal to:%n" +
+                                  "  2%n" +
+                                  "but was:%n" +
+                                  "  1"));
   }
 
   @Test
-  public void should_pass_if_range_has_lower_endpoint_equal_to() throws Exception {
+  void should_pass_if_range_has_lower_endpoint_equal_to() throws Exception {
     // GIVEN
     final Range<Integer> actual = Range.closedOpen(1, 10);
-    // THEN
+    // WHEN/THEN
     assertThat(actual).hasLowerEndpointEqualTo(1);
   }
 }

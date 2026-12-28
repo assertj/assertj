@@ -20,7 +20,6 @@ import static java.util.Arrays.stream;
 import static java.util.Objects.deepEquals;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toList;
-import static org.assertj.core.description.Description.mostRelevantDescription;
 import static org.assertj.core.error.ShouldContainOnly.shouldContainOnly;
 import static org.assertj.core.error.ShouldHaveAllNullFields.shouldHaveAllNullFields;
 import static org.assertj.core.error.ShouldHaveFields.shouldHaveDeclaredFields;
@@ -438,8 +437,8 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
       // report non-existent ignored fields with a dedicated description, keeping the user's one as a prefix
       WritableAssertionInfo amendedInfo = new WritableAssertionInfo(info.representation());
       String newDescription = info.description() == null ? "" : info.description().value() + " - ";
-      amendedInfo.description(newDescription + "ignored fields existence check");
-      if (info.overridingErrorMessage() != null) amendedInfo.overridingErrorMessage(info.overridingErrorMessage());
+      amendedInfo.description("%s", newDescription + "ignored fields existence check");
+      if (info.overridingErrorMessage() != null) amendedInfo.formattedOverridingErrorMessage(info.overridingErrorMessage());
       throw AssertionErrorCreator.instance().assertionError(amendedInfo,
                                                             shouldHaveDeclaredFields(actual.getClass(),
                                                                                      newLinkedHashSet(propertiesOrFieldsToIgnore),
@@ -561,7 +560,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
       String extractedDescription = extractedDescriptionOf(propertiesOrFields);
       isNotNull(extractedDescription);
       Tuple values = byName(propertiesOrFields).apply(actual);
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstance(values.toList()).withAssertionState(myself).as(description);
     }, ListAssert::nullListAssert);
   }

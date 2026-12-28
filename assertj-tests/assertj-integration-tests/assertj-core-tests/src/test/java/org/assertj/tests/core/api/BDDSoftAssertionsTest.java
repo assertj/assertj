@@ -183,14 +183,14 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
     softly.then(map).contains(MapEntry.entry("1", "2")).isEmpty();
     // THEN
     List<Throwable> errors = softly.errorsCollected();
-    assertThat(errors).hasSize(2);
-    assertThat(errors.get(0)).hasMessageContaining(format("Expecting map:%n"
-                                                          + "  {\"54\"=\"55\"}%n"
-                                                          + "to contain entries:%n"
-                                                          + "  [\"1\"=\"2\"]%n"
-                                                          + "but could not find the following map keys:%n"
-                                                          + "  [\"1\"]"));
-    assertThat(errors.get(1)).hasMessageContaining("Expecting empty but was: {\"54\"=\"55\"}");
+    then(errors).hasSize(2);
+    then(errors.get(0)).hasMessageContaining(format("Expecting map:%n"
+                                                    + "  {\"54\"=\"55\"}%n"
+                                                    + "to contain entries:%n"
+                                                    + "  [\"1\"=\"2\"]%n"
+                                                    + "but could not find the following map keys:%n"
+                                                    + "  [\"1\"]"));
+    then(errors.get(1)).hasMessageContaining("Expecting empty but was: {\"54\"=\"55\"}");
   }
 
   @SuppressWarnings({ "deprecation" })
@@ -289,92 +289,92 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
     var error = catchThrowableOfType(MultipleAssertionsError.class, () -> softly.assertAll());
     // THEN
     List<String> errors = error.getErrors().stream().map(Object::toString).toList();
-    assertThat(errors).hasSize(61);
-    assertThat(errors.get(0)).contains(shouldBeEqualMessage("0", "1"));
-    assertThat(errors.get(1)).contains("%nExpecting value to be true but was false".formatted());
-    assertThat(errors.get(2)).contains("%nExpecting value to be true but was false".formatted());
-    assertThat(errors.get(3)).contains(shouldBeEqualMessage("[false]", "[true]"));
-    assertThat(errors.get(4)).contains(shouldBeEqualMessage("0", "1"));
-    assertThat(errors.get(5)).contains(shouldBeEqualMessage("0x02", "0x03"));
-    assertThat(errors.get(6)).contains(shouldBeEqualMessage("[4]", "[5]"));
-    assertThat(errors.get(7)).contains(shouldBeEqualMessage("'A'", "'B'"));
-    assertThat(errors.get(8)).contains(shouldBeEqualMessage("'C'", "'D'"));
-    assertThat(errors.get(9)).contains(shouldBeEqualMessage("['E']", "['F']"));
-    assertThat(errors.get(10)).contains(shouldBeEqualMessage("\"a\"", "\"b\""));
-    assertThat(errors.get(11)).contains(shouldBeEqualMessage("java.lang.Object", "java.lang.String"));
-    assertThat(errors.get(12)).contains(shouldBeEqualMessage("1999-12-31T23:59:59.000 (java.util.Date)",
-                                                             "2000-01-01T00:00:01.000 (java.util.Date)"));
-    assertThat(errors.get(13)).contains(shouldBeEqualMessage("6.0", "7.0"));
-    assertThat(errors.get(14)).contains(shouldBeEqualMessage("8.0", "9.0"));
-    assertThat(errors.get(15)).contains(shouldBeEqualMessage("[10.0]", "[11.0]"));
-    assertThat(errors.get(16)).contains(shouldBeEqualMessage("File(a)", "File(b)"));
-    assertThat(errors.get(17)).contains(shouldBeEqualMessage("12.0f", "13.0f"));
-    assertThat(errors.get(18)).contains(shouldBeEqualMessage("14.0f", "15.0f"));
-    assertThat(errors.get(19)).contains(shouldBeEqualMessage("[16.0f]", "[17.0f]"));
-    assertThat(errors.get(20)).contains(format("%nInputStreams do not have same content:%n%n"
-                                               + "Changed content at line 1:%n"
-                                               + "expecting:%n"
-                                               + "  [\"B\"]%n"
-                                               + "but was:%n"
-                                               + "  [\"A\"]%n"));
-    assertThat(errors.get(21)).contains(shouldBeEqualMessage("20", "21"));
-    assertThat(errors.get(22)).contains(shouldBeEqualMessage("22", "23"));
-    assertThat(errors.get(23)).contains(shouldBeEqualMessage("[24]", "[25]"));
-    assertThat(errors.get(24)).contains(shouldBeEqualMessage("[\"26\"]", "[\"27\"]"));
-    assertThat(errors.get(25)).contains("Expecting the iterator under test to be exhausted".formatted());
-    assertThat(errors.get(26)).contains(shouldBeEqualMessage("[\"30\"]", "[\"31\"]"));
-    assertThat(errors.get(27)).contains(shouldBeEqualMessage("32L", "33L"));
-    assertThat(errors.get(28)).contains(shouldBeEqualMessage("34L", "35L"));
-    assertThat(errors.get(29)).contains(shouldBeEqualMessage("[36L]", "[37L]"));
-    assertThat(errors.get(30)).contains(shouldBeEqualMessage("{\"38\"=\"39\"}", "{\"40\"=\"41\"}"));
-    assertThat(errors.get(31)).contains(shouldBeEqualMessage("42", "43"));
-    assertThat(errors.get(32)).contains(shouldBeEqualMessage("44", "45"));
-    assertThat(errors.get(33)).contains(shouldBeEqualMessage("[46]", "[47]"));
-    assertThat(errors.get(34)).contains(shouldBeEqualMessage("\"48\"", "\"49\""));
-    assertThat(errors.get(35)).contains(shouldBeEqualMessage("50", "51"));
-    assertThat(errors.get(36)).contains(shouldBeEqualMessage("[52]", "[53]"));
-    assertThat(errors.get(37)).contains(format("%nExpecting message to be:%n"
-                                               + "  \"NullPointerException message\"%n"
-                                               + "but was:%n"
-                                               + "  \"IllegalArgumentException message\""));
-    assertThat(errors.get(38)).contains(format("%nExpecting message to be:%n"
-                                               + "  \"something was good\"%n"
-                                               + "but was:%n"
-                                               + "  \"something was wrong\""));
-    assertThat(errors.get(39)).contains(format("%nExpecting map:%n"
-                                               + "  {\"54\"=\"55\"}%n"
-                                               + "to contain entries:%n"
-                                               + "  [\"1\"=\"2\"]%n"
-                                               + "but could not find the following map keys:%n"
-                                               + "  [\"1\"]"));
-    assertThat(errors.get(40)).contains(shouldBeEqualMessage("12:00", "13:00"));
-    assertThat(errors.get(41)).contains(shouldBeEqualMessage("12:00Z", "13:00Z"));
-    assertThat(errors.get(42)).contains(shouldBeEqualMessage("Optional[not empty]", "\"empty\""));
-    assertThat(errors.get(43)).contains(shouldBeEqualMessage("OptionalInt[0]", "1"));
-    assertThat(errors.get(44)).contains(shouldBeEqualMessage("OptionalDouble[0.0]", "1.0"));
-    assertThat(errors.get(45)).contains(shouldBeEqualMessage("OptionalLong[0]", "1L"));
-    assertThat(errors.get(46)).contains("Expecting port of");
-    assertThat(errors.get(47)).contains(format("%nExpecting actual:%n  given predicate%n"
-                                               + "to accept \"something else\" but it did not."));
-    assertThat(errors.get(48)).contains(format("%nExpecting actual:%n  given predicate%n"
-                                               + "to accept 2 but it did not."));
-    assertThat(errors.get(49)).contains(format("%nExpecting actual:%n  given predicate%n"
-                                               + "to accept 2L but it did not."));
-    assertThat(errors.get(50)).contains(format("%nExpecting actual:%n  given predicate%n"
-                                               + "to accept 2.0 but it did not."));
-    assertThat(errors.get(51)).contains(format("%nExpecting actual:%n"
-                                               + "  <http://assertj.org:80>%n"
-                                               + "not to have a port but had:%n"
-                                               + "  <80>"));
-    assertThat(errors.get(52)).contains("does-not-exist");
-    assertThat(errors.get(53)).contains("2000");
-    assertThat(errors.get(54)).contains("duration check");
-    assertThat(errors.get(55)).contains("instant check");
-    assertThat(errors.get(56)).contains("ZonedDateTime check");
-    assertThat(errors.get(57)).contains("LocalDateTime check");
-    assertThat(errors.get(58)).contains("LocalDate check");
-    assertThat(errors.get(59)).contains("Spliterator check");
-    assertThat(errors.get(60)).contains("LongAdder check");
+    then(errors).hasSize(61);
+    then(errors.get(0)).contains(shouldBeEqualMessage("0", "1"));
+    then(errors.get(1)).contains("%nExpecting value to be true but was false".formatted());
+    then(errors.get(2)).contains("%nExpecting value to be true but was false".formatted());
+    then(errors.get(3)).contains(shouldBeEqualMessage("[false]", "[true]"));
+    then(errors.get(4)).contains(shouldBeEqualMessage("0", "1"));
+    then(errors.get(5)).contains(shouldBeEqualMessage("0x02", "0x03"));
+    then(errors.get(6)).contains(shouldBeEqualMessage("[4]", "[5]"));
+    then(errors.get(7)).contains(shouldBeEqualMessage("'A'", "'B'"));
+    then(errors.get(8)).contains(shouldBeEqualMessage("'C'", "'D'"));
+    then(errors.get(9)).contains(shouldBeEqualMessage("['E']", "['F']"));
+    then(errors.get(10)).contains(shouldBeEqualMessage("\"a\"", "\"b\""));
+    then(errors.get(11)).contains(shouldBeEqualMessage("java.lang.Object", "java.lang.String"));
+    then(errors.get(12)).contains(shouldBeEqualMessage("1999-12-31T23:59:59.000 (java.util.Date)",
+                                                       "2000-01-01T00:00:01.000 (java.util.Date)"));
+    then(errors.get(13)).contains(shouldBeEqualMessage("6.0", "7.0"));
+    then(errors.get(14)).contains(shouldBeEqualMessage("8.0", "9.0"));
+    then(errors.get(15)).contains(shouldBeEqualMessage("[10.0]", "[11.0]"));
+    then(errors.get(16)).contains(shouldBeEqualMessage("File(a)", "File(b)"));
+    then(errors.get(17)).contains(shouldBeEqualMessage("12.0f", "13.0f"));
+    then(errors.get(18)).contains(shouldBeEqualMessage("14.0f", "15.0f"));
+    then(errors.get(19)).contains(shouldBeEqualMessage("[16.0f]", "[17.0f]"));
+    then(errors.get(20)).contains(format("%nInputStreams do not have same content:%n%n"
+                                         + "Changed content at line 1:%n"
+                                         + "expecting:%n"
+                                         + "  [\"B\"]%n"
+                                         + "but was:%n"
+                                         + "  [\"A\"]%n"));
+    then(errors.get(21)).contains(shouldBeEqualMessage("20", "21"));
+    then(errors.get(22)).contains(shouldBeEqualMessage("22", "23"));
+    then(errors.get(23)).contains(shouldBeEqualMessage("[24]", "[25]"));
+    then(errors.get(24)).contains(shouldBeEqualMessage("[\"26\"]", "[\"27\"]"));
+    then(errors.get(25)).contains("Expecting the iterator under test to be exhausted".formatted());
+    then(errors.get(26)).contains(shouldBeEqualMessage("[\"30\"]", "[\"31\"]"));
+    then(errors.get(27)).contains(shouldBeEqualMessage("32L", "33L"));
+    then(errors.get(28)).contains(shouldBeEqualMessage("34L", "35L"));
+    then(errors.get(29)).contains(shouldBeEqualMessage("[36L]", "[37L]"));
+    then(errors.get(30)).contains(shouldBeEqualMessage("{\"38\"=\"39\"}", "{\"40\"=\"41\"}"));
+    then(errors.get(31)).contains(shouldBeEqualMessage("42", "43"));
+    then(errors.get(32)).contains(shouldBeEqualMessage("44", "45"));
+    then(errors.get(33)).contains(shouldBeEqualMessage("[46]", "[47]"));
+    then(errors.get(34)).contains(shouldBeEqualMessage("\"48\"", "\"49\""));
+    then(errors.get(35)).contains(shouldBeEqualMessage("50", "51"));
+    then(errors.get(36)).contains(shouldBeEqualMessage("[52]", "[53]"));
+    then(errors.get(37)).contains(format("%nExpecting message to be:%n"
+                                         + "  \"NullPointerException message\"%n"
+                                         + "but was:%n"
+                                         + "  \"IllegalArgumentException message\""));
+    then(errors.get(38)).contains(format("%nExpecting message to be:%n"
+                                         + "  \"something was good\"%n"
+                                         + "but was:%n"
+                                         + "  \"something was wrong\""));
+    then(errors.get(39)).contains(format("%nExpecting map:%n"
+                                         + "  {\"54\"=\"55\"}%n"
+                                         + "to contain entries:%n"
+                                         + "  [\"1\"=\"2\"]%n"
+                                         + "but could not find the following map keys:%n"
+                                         + "  [\"1\"]"));
+    then(errors.get(40)).contains(shouldBeEqualMessage("12:00", "13:00"));
+    then(errors.get(41)).contains(shouldBeEqualMessage("12:00Z", "13:00Z"));
+    then(errors.get(42)).contains(shouldBeEqualMessage("Optional[not empty]", "\"empty\""));
+    then(errors.get(43)).contains(shouldBeEqualMessage("OptionalInt[0]", "1"));
+    then(errors.get(44)).contains(shouldBeEqualMessage("OptionalDouble[0.0]", "1.0"));
+    then(errors.get(45)).contains(shouldBeEqualMessage("OptionalLong[0]", "1L"));
+    then(errors.get(46)).contains("Expecting port of");
+    then(errors.get(47)).contains(format("%nExpecting actual:%n  given predicate%n"
+                                         + "to accept \"something else\" but it did not."));
+    then(errors.get(48)).contains(format("%nExpecting actual:%n  given predicate%n"
+                                         + "to accept 2 but it did not."));
+    then(errors.get(49)).contains(format("%nExpecting actual:%n  given predicate%n"
+                                         + "to accept 2L but it did not."));
+    then(errors.get(50)).contains(format("%nExpecting actual:%n  given predicate%n"
+                                         + "to accept 2.0 but it did not."));
+    then(errors.get(51)).contains(format("%nExpecting actual:%n"
+                                         + "  <http://assertj.org:80>%n"
+                                         + "not to have a port but had:%n"
+                                         + "  <80>"));
+    then(errors.get(52)).contains("does-not-exist");
+    then(errors.get(53)).contains("2000");
+    then(errors.get(54)).contains("duration check");
+    then(errors.get(55)).contains("instant check");
+    then(errors.get(56)).contains("ZonedDateTime check");
+    then(errors.get(57)).contains("LocalDateTime check");
+    then(errors.get(58)).contains("LocalDate check");
+    then(errors.get(59)).contains("Spliterator check");
+    then(errors.get(60)).contains("LongAdder check");
   }
 
   @Test
@@ -392,7 +392,7 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .extracting(Name::getFirst)
           .isEqualTo("John");
     // THEN
-    assertThat(softly.errorsCollected()).isEmpty();
+    then(softly.errorsCollected()).isEmpty();
   }
 
   @Test
@@ -443,14 +443,14 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .contains("Foo6");
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(6);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("Foo1");
-    assertThat(errorsCollected.get(1)).hasMessageContaining("Foo2");
-    assertThat(errorsCollected.get(2)).hasMessageContaining("Foo3");
-    assertThat(errorsCollected.get(3)).hasMessageContaining("Foo")
-                                      .hasMessageContaining("4");
-    assertThat(errorsCollected.get(4)).hasMessageContaining("Foo5");
-    assertThat(errorsCollected.get(5)).hasMessageContaining("Foo6");
+    then(errorsCollected).hasSize(6);
+    then(errorsCollected.get(0)).hasMessageContaining("Foo1");
+    then(errorsCollected.get(1)).hasMessageContaining("Foo2");
+    then(errorsCollected.get(2)).hasMessageContaining("Foo3");
+    then(errorsCollected.get(3)).hasMessageContaining("Foo")
+                                .hasMessageContaining("4");
+    then(errorsCollected.get(4)).hasMessageContaining("Foo5");
+    then(errorsCollected.get(5)).hasMessageContaining("Foo6");
   }
 
   @Test
@@ -559,11 +559,11 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .hasSize(456);
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(4);
-    assertThat(errorsCollected.get(0)).hasMessageContaining(homer.toString());
-    assertThat(errorsCollected.get(1)).hasMessageContaining("123");
-    assertThat(errorsCollected.get(2)).hasMessageContaining(fred.toString());
-    assertThat(errorsCollected.get(3)).hasMessageContaining("456");
+    then(errorsCollected).hasSize(4);
+    then(errorsCollected.get(0)).hasMessageContaining(homer.toString());
+    then(errorsCollected.get(1)).hasMessageContaining("123");
+    then(errorsCollected.get(2)).hasMessageContaining(fred.toString());
+    then(errorsCollected.get(3)).hasMessageContaining("456");
   }
 
   @Test
@@ -582,10 +582,10 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .overridingErrorMessage("error 3")
           .isEmpty();
     // THEN
-    assertThat(softly.errorsCollected()).extracting(Throwable::getMessage)
-                                        .containsExactly("[Extracted: first] error 1",
-                                                         "[Extracted: first] error 2",
-                                                         "[Extracted: last] error 3");
+    then(softly.errorsCollected()).extracting(Throwable::getMessage)
+                                  .containsExactly("[Extracted: first] error 1",
+                                                   "[Extracted: first] error 2",
+                                                   "[Extracted: last] error 3");
   }
 
   @Test
@@ -600,8 +600,8 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .overridingErrorMessage("error 2")
           .isEmpty();
     // THEN
-    assertThat(softly.errorsCollected()).extracting(Throwable::getMessage)
-                                        .containsExactly("[flatExtracting] error 1", "[flatExtracting] error 2");
+    then(softly.errorsCollected()).extracting(Throwable::getMessage)
+                                  .containsExactly("[flatExtracting] error 1", "[flatExtracting] error 2");
   }
 
   @Test
@@ -615,9 +615,9 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .isEmpty();
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(2);
-    assertThat(errorsCollected.get(0)).hasMessageStartingWith("%nExpected size: 10 but was: 1 in:%n[CartoonCharacter [name=Homer Simpson]]".formatted());
-    assertThat(errorsCollected.get(1)).hasMessageStartingWith("%nExpecting empty but was: [CartoonCharacter [name=Homer Simpson]]".formatted());
+    then(errorsCollected).hasSize(2);
+    then(errorsCollected.get(0)).hasMessageStartingWith("%nExpected size: 10 but was: 1 in:%n[CartoonCharacter [name=Homer Simpson]]".formatted());
+    then(errorsCollected.get(1)).hasMessageStartingWith("%nExpecting empty but was: [CartoonCharacter [name=Homer Simpson]]".formatted());
   }
 
   @Test
@@ -631,9 +631,9 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .isEmpty();
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(2);
-    assertThat(errorsCollected.get(0)).hasMessageStartingWith("%nExpected size: 10 but was: 1 in:%n[CartoonCharacter [name=Homer Simpson]]".formatted());
-    assertThat(errorsCollected.get(1)).hasMessageStartingWith("%nExpecting empty but was: [CartoonCharacter [name=Homer Simpson]]".formatted());
+    then(errorsCollected).hasSize(2);
+    then(errorsCollected.get(0)).hasMessageStartingWith("%nExpected size: 10 but was: 1 in:%n[CartoonCharacter [name=Homer Simpson]]".formatted());
+    then(errorsCollected.get(1)).hasMessageStartingWith("%nExpecting empty but was: [CartoonCharacter [name=Homer Simpson]]".formatted());
   }
 
   @Test
@@ -647,8 +647,8 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
     softly.then(example1).isEqualByComparingTo(example3);
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(1);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("123");
+    then(errorsCollected).hasSize(1);
+    then(errorsCollected.get(0)).hasMessageContaining("123");
   }
 
   @Test
@@ -660,11 +660,11 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
     softly.then(DoubleStream.of(1, 2, 3)).contains(10.0, 20.0, 30.0);
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(4);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("foo");
-    assertThat(errorsCollected.get(1)).hasMessageContaining("6");
-    assertThat(errorsCollected.get(2)).hasMessageContaining("-3");
-    assertThat(errorsCollected.get(3)).hasMessageContaining("30.0");
+    then(errorsCollected).hasSize(4);
+    then(errorsCollected.get(0)).hasMessageContaining("foo");
+    then(errorsCollected.get(1)).hasMessageContaining("6");
+    then(errorsCollected.get(2)).hasMessageContaining("-3");
+    then(errorsCollected.get(3)).hasMessageContaining("30.0");
   }
 
   @Test
@@ -675,8 +675,8 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
     softly.then(lowercasePredicate).accepts("a", "b", "c");
     softly.then(lowercasePredicate).accepts("a", "b", "C");
     // THEN
-    assertThat(softly.errorsCollected()).hasSize(1);
-    assertThat(softly.errorsCollected().get(0)).hasMessageContaining("C");
+    then(softly.errorsCollected()).hasSize(1);
+    then(softly.errorsCollected().get(0)).hasMessageContaining("C");
   }
 
   @Test
@@ -714,7 +714,7 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .map(String::length)
           .contains(1);
     // THEN
-    assertThat(softly.errorsCollected()).hasSize(2);
+    then(softly.errorsCollected()).hasSize(2);
   }
 
   @Test
@@ -728,7 +728,7 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .flatMap(s -> Optional.of(s.length()))
           .contains(1);
     // THEN
-    assertThat(softly.errorsCollected()).hasSize(2);
+    then(softly.errorsCollected()).hasSize(2);
   }
 
   @Test
@@ -780,7 +780,7 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
     softly.then(frodo).hasAge(10); // Expect assertionError - age will be 0 due to not being initialized.
     softly.then(samnullGamgee).hasAge(11); // Expect assertionError - argument is null.
     // THEN
-    assertThat(softly.errorsCollected()).hasSize(2);
+    then(softly.errorsCollected()).hasSize(2);
   }
 
   public static class TolkienHeroesAssert extends AbstractAssert<TolkienHeroesAssert, TolkienHero> {
@@ -894,8 +894,8 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
     softly.shouldHaveThrown(IllegalArgumentException.class);
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(1);
-    assertThat(errorsCollected.get(0)).hasMessageStartingWith("IllegalArgumentException should have been thrown");
+    then(errorsCollected).hasSize(1);
+    then(errorsCollected.get(0)).hasMessageStartingWith("IllegalArgumentException should have been thrown");
   }
 
   @Test
@@ -923,14 +923,14 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
     softly.then(new AtomicReferenceArray<>(array("a", "b", "c"))).containsExactly("a", "b", "c").contains("123");
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(7);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("false");
-    assertThat(errorsCollected.get(1)).hasMessageContaining("0");
-    assertThat(errorsCollected.get(2)).hasMessageContaining("0L");
-    assertThat(errorsCollected.get(3)).hasMessageContaining("def");
-    assertThat(errorsCollected.get(4)).hasMessageContaining("empty");
-    assertThat(errorsCollected.get(5)).hasMessageContaining("0");
-    assertThat(errorsCollected.get(6)).hasMessageContaining("123");
+    then(errorsCollected).hasSize(7);
+    then(errorsCollected.get(0)).hasMessageContaining("false");
+    then(errorsCollected.get(1)).hasMessageContaining("0");
+    then(errorsCollected.get(2)).hasMessageContaining("0L");
+    then(errorsCollected.get(3)).hasMessageContaining("def");
+    then(errorsCollected.get(4)).hasMessageContaining("empty");
+    then(errorsCollected.get(5)).hasMessageContaining("0");
+    then(errorsCollected.get(6)).hasMessageContaining("123");
   }
 
   @Test
@@ -982,14 +982,14 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .isNull();
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(7);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("10");
-    assertThat(errorsCollected.get(1)).hasMessageContaining("22");
-    assertThat(errorsCollected.get(2)).hasMessageContaining("empty");
-    assertThat(errorsCollected.get(3)).hasMessageContaining("first element");
-    assertThat(errorsCollected.get(4)).hasMessageContaining("element(0)");
-    assertThat(errorsCollected.get(5)).hasMessageContaining("last element");
-    assertThat(errorsCollected.get(6)).hasMessage("[elements(0, 1)] error message");
+    then(errorsCollected).hasSize(7);
+    then(errorsCollected.get(0)).hasMessageContaining("10");
+    then(errorsCollected.get(1)).hasMessageContaining("22");
+    then(errorsCollected.get(2)).hasMessageContaining("empty");
+    then(errorsCollected.get(3)).hasMessageContaining("first element");
+    then(errorsCollected.get(4)).hasMessageContaining("element(0)");
+    then(errorsCollected.get(5)).hasMessageContaining("last element");
+    then(errorsCollected.get(6)).hasMessage("[elements(0, 1)] error message");
   }
 
   @Test
@@ -1024,14 +1024,14 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .isNull();
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(7);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("10");
-    assertThat(errorsCollected.get(1)).hasMessageContaining("22");
-    assertThat(errorsCollected.get(2)).hasMessageContaining("empty");
-    assertThat(errorsCollected.get(3)).hasMessageContaining("first element");
-    assertThat(errorsCollected.get(4)).hasMessageContaining("element(0)");
-    assertThat(errorsCollected.get(5)).hasMessageContaining("last element");
-    assertThat(errorsCollected.get(5)).hasMessageContaining("last element");
+    then(errorsCollected).hasSize(7);
+    then(errorsCollected.get(0)).hasMessageContaining("10");
+    then(errorsCollected.get(1)).hasMessageContaining("22");
+    then(errorsCollected.get(2)).hasMessageContaining("empty");
+    then(errorsCollected.get(3)).hasMessageContaining("first element");
+    then(errorsCollected.get(4)).hasMessageContaining("element(0)");
+    then(errorsCollected.get(5)).hasMessageContaining("last element");
+    then(errorsCollected.get(5)).hasMessageContaining("last element");
   }
 
   @Test
@@ -1049,8 +1049,8 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .isNull();
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).singleElement(as(THROWABLE))
-                               .hasMessageContaining("single element");
+    then(errorsCollected).singleElement(as(THROWABLE))
+                         .hasMessageContaining("single element");
   }
 
   @Test
@@ -1094,8 +1094,8 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .isNull();
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).singleElement(as(THROWABLE))
-                               .hasMessageContaining("single element");
+    then(errorsCollected).singleElement(as(THROWABLE))
+                         .hasMessageContaining("single element");
   }
 
   // the test would fail if any method was not proxyable as the assertion error would not be softly caught
@@ -1255,51 +1255,51 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .satisfiesOnlyOnce(name -> assertThat(name).isNull());
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(43);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("gandalf");
-    assertThat(errorsCollected.get(1)).hasMessageContaining("frodo");
-    assertThat(errorsCollected.get(2)).hasMessageContaining("foo")
-                                      .hasMessageContaining("bar");
-    assertThat(errorsCollected.get(3)).hasMessageContaining("size");
-    assertThat(errorsCollected.get(4)).hasMessageContaining(fred.toString());
-    assertThat(errorsCollected.get(5)).hasMessageContaining(homer.toString());
-    assertThat(errorsCollected.get(6)).hasMessageContaining(bart.toString());
-    assertThat(errorsCollected.get(7)).hasMessageContaining(maggie.toString());
-    assertThat(errorsCollected.get(8)).hasMessageContaining(bart.toString());
-    assertThat(errorsCollected.get(9)).hasMessageContaining(maggie.toString());
-    assertThat(errorsCollected.get(10)).hasMessageContaining(homer.toString());
-    assertThat(errorsCollected.get(11)).hasMessageContaining(fred.toString());
-    assertThat(errorsCollected.get(12)).hasMessageContaining(homer.toString());
-    assertThat(errorsCollected.get(13)).hasMessageContaining(bart.toString());
-    assertThat(errorsCollected.get(14)).hasMessageContaining(fred.toString());
-    assertThat(errorsCollected.get(15)).hasMessageContaining(bart.toString());
-    assertThat(errorsCollected.get(16)).hasMessageContaining("Baggins");
-    assertThat(errorsCollected.get(17)).hasMessageContaining("Bilbo");
-    assertThat(errorsCollected.get(18)).hasMessageContaining("sam");
-    assertThat(errorsCollected.get(19)).hasMessageContaining("Aragorn");
-    assertThat(errorsCollected.get(20)).hasMessageContaining("123");
-    assertThat(errorsCollected.get(21)).hasMessageContaining("Sauron");
-    assertThat(errorsCollected.get(22)).hasMessageContaining("flatExtracting with multiple Extractors");
-    assertThat(errorsCollected.get(23)).hasMessageContaining("flatExtracting with multiple ThrowingFunctions");
-    assertThat(errorsCollected.get(24)).hasMessageContaining("Sam");
-    assertThat(errorsCollected.get(25)).hasMessageContaining("Ronaldo");
-    assertThat(errorsCollected.get(26)).hasMessageContaining("filteredOn with condition");
-    assertThat(errorsCollected.get(27)).hasMessageContaining("filteredOn firstName in {John, Frodo}");
-    assertThat(errorsCollected.get(28)).hasMessageContaining("filteredOn firstName = John");
-    assertThat(errorsCollected.get(29)).hasMessageContaining("filteredOn firstName = null");
-    assertThat(errorsCollected.get(30)).hasMessageContaining("using flatExtracting(String... fieldOrPropertyNames)");
-    assertThat(errorsCollected.get(31)).hasMessageContaining("using flatExtracting(String fieldOrPropertyName)");
-    assertThat(errorsCollected.get(32)).hasMessageContaining("filteredOn with consumer");
-    assertThat(errorsCollected.get(33)).hasMessageContaining("using flatMap on Iterable");
-    assertThat(errorsCollected.get(34)).hasMessageContaining("using flatMap on Iterable with exception");
-    assertThat(errorsCollected.get(35)).hasMessageContaining("flatMap with multiple Extractors");
-    assertThat(errorsCollected.get(36)).hasMessageContaining("flatMap with multiple ThrowingFunctions");
-    assertThat(errorsCollected.get(37)).hasMessageContaining("map with ThrowingFunction");
-    assertThat(errorsCollected.get(38)).hasMessageContaining("map with function");
-    assertThat(errorsCollected.get(39)).hasMessageContaining("map with multiple functions");
-    assertThat(errorsCollected.get(40)).hasMessageContaining("satisfiesExactly");
-    assertThat(errorsCollected.get(41)).hasMessageContaining("satisfiesExactlyInAnyOrder");
-    assertThat(errorsCollected.get(42)).hasMessageContaining("satisfiesOnlyOnce");
+    then(errorsCollected).hasSize(43);
+    then(errorsCollected.get(0)).hasMessageContaining("gandalf");
+    then(errorsCollected.get(1)).hasMessageContaining("frodo");
+    then(errorsCollected.get(2)).hasMessageContaining("foo")
+                                .hasMessageContaining("bar");
+    then(errorsCollected.get(3)).hasMessageContaining("size");
+    then(errorsCollected.get(4)).hasMessageContaining(fred.toString());
+    then(errorsCollected.get(5)).hasMessageContaining(homer.toString());
+    then(errorsCollected.get(6)).hasMessageContaining(bart.toString());
+    then(errorsCollected.get(7)).hasMessageContaining(maggie.toString());
+    then(errorsCollected.get(8)).hasMessageContaining(bart.toString());
+    then(errorsCollected.get(9)).hasMessageContaining(maggie.toString());
+    then(errorsCollected.get(10)).hasMessageContaining(homer.toString());
+    then(errorsCollected.get(11)).hasMessageContaining(fred.toString());
+    then(errorsCollected.get(12)).hasMessageContaining(homer.toString());
+    then(errorsCollected.get(13)).hasMessageContaining(bart.toString());
+    then(errorsCollected.get(14)).hasMessageContaining(fred.toString());
+    then(errorsCollected.get(15)).hasMessageContaining(bart.toString());
+    then(errorsCollected.get(16)).hasMessageContaining("Baggins");
+    then(errorsCollected.get(17)).hasMessageContaining("Bilbo");
+    then(errorsCollected.get(18)).hasMessageContaining("sam");
+    then(errorsCollected.get(19)).hasMessageContaining("Aragorn");
+    then(errorsCollected.get(20)).hasMessageContaining("123");
+    then(errorsCollected.get(21)).hasMessageContaining("Sauron");
+    then(errorsCollected.get(22)).hasMessageContaining("flatExtracting with multiple Extractors");
+    then(errorsCollected.get(23)).hasMessageContaining("flatExtracting with multiple ThrowingFunctions");
+    then(errorsCollected.get(24)).hasMessageContaining("Sam");
+    then(errorsCollected.get(25)).hasMessageContaining("Ronaldo");
+    then(errorsCollected.get(26)).hasMessageContaining("filteredOn with condition");
+    then(errorsCollected.get(27)).hasMessageContaining("filteredOn firstName in {John, Frodo}");
+    then(errorsCollected.get(28)).hasMessageContaining("filteredOn firstName = John");
+    then(errorsCollected.get(29)).hasMessageContaining("filteredOn firstName = null");
+    then(errorsCollected.get(30)).hasMessageContaining("using flatExtracting(String... fieldOrPropertyNames)");
+    then(errorsCollected.get(31)).hasMessageContaining("using flatExtracting(String fieldOrPropertyName)");
+    then(errorsCollected.get(32)).hasMessageContaining("filteredOn with consumer");
+    then(errorsCollected.get(33)).hasMessageContaining("using flatMap on Iterable");
+    then(errorsCollected.get(34)).hasMessageContaining("using flatMap on Iterable with exception");
+    then(errorsCollected.get(35)).hasMessageContaining("flatMap with multiple Extractors");
+    then(errorsCollected.get(36)).hasMessageContaining("flatMap with multiple ThrowingFunctions");
+    then(errorsCollected.get(37)).hasMessageContaining("map with ThrowingFunction");
+    then(errorsCollected.get(38)).hasMessageContaining("map with function");
+    then(errorsCollected.get(39)).hasMessageContaining("map with multiple functions");
+    then(errorsCollected.get(40)).hasMessageContaining("satisfiesExactly");
+    then(errorsCollected.get(41)).hasMessageContaining("satisfiesExactlyInAnyOrder");
+    then(errorsCollected.get(42)).hasMessageContaining("satisfiesOnlyOnce");
   }
 
   // the test would fail if any method was not proxyable as the assertion error would not be softly caught
@@ -1460,51 +1460,51 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .satisfiesOnlyOnce(name -> assertThat(name).isNull());
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(43);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("gandalf");
-    assertThat(errorsCollected.get(1)).hasMessageContaining("frodo");
-    assertThat(errorsCollected.get(2)).hasMessageContaining("foo")
-                                      .hasMessageContaining("bar");
-    assertThat(errorsCollected.get(3)).hasMessageContaining("size");
-    assertThat(errorsCollected.get(4)).hasMessageContaining(fred.toString());
-    assertThat(errorsCollected.get(5)).hasMessageContaining(homer.toString());
-    assertThat(errorsCollected.get(6)).hasMessageContaining(bart.toString());
-    assertThat(errorsCollected.get(7)).hasMessageContaining(maggie.toString());
-    assertThat(errorsCollected.get(8)).hasMessageContaining(bart.toString());
-    assertThat(errorsCollected.get(9)).hasMessageContaining(maggie.toString());
-    assertThat(errorsCollected.get(10)).hasMessageContaining(homer.toString());
-    assertThat(errorsCollected.get(11)).hasMessageContaining(fred.toString());
-    assertThat(errorsCollected.get(12)).hasMessageContaining(homer.toString());
-    assertThat(errorsCollected.get(13)).hasMessageContaining(bart.toString());
-    assertThat(errorsCollected.get(14)).hasMessageContaining(fred.toString());
-    assertThat(errorsCollected.get(15)).hasMessageContaining(bart.toString());
-    assertThat(errorsCollected.get(16)).hasMessageContaining("Baggins");
-    assertThat(errorsCollected.get(17)).hasMessageContaining("Bilbo");
-    assertThat(errorsCollected.get(18)).hasMessageContaining("sam");
-    assertThat(errorsCollected.get(19)).hasMessageContaining("Aragorn");
-    assertThat(errorsCollected.get(20)).hasMessageContaining("123");
-    assertThat(errorsCollected.get(21)).hasMessageContaining("Sauron");
-    assertThat(errorsCollected.get(22)).hasMessageContaining("flatExtracting with multiple Extractors");
-    assertThat(errorsCollected.get(23)).hasMessageContaining("flatExtracting with multiple ThrowingFunctions");
-    assertThat(errorsCollected.get(24)).hasMessageContaining("Sam");
-    assertThat(errorsCollected.get(25)).hasMessageContaining("Ronaldo");
-    assertThat(errorsCollected.get(26)).hasMessageContaining("filteredOn with condition");
-    assertThat(errorsCollected.get(27)).hasMessageContaining("filteredOn firstName in {John, Frodo}");
-    assertThat(errorsCollected.get(28)).hasMessageContaining("filteredOn firstName = John");
-    assertThat(errorsCollected.get(29)).hasMessageContaining("filteredOn firstName = null");
-    assertThat(errorsCollected.get(30)).hasMessageContaining("using flatExtracting(String... fieldOrPropertyNames)");
-    assertThat(errorsCollected.get(31)).hasMessageContaining("using flatExtracting(String fieldOrPropertyName)");
-    assertThat(errorsCollected.get(32)).hasMessageContaining("filteredOn with consumer");
-    assertThat(errorsCollected.get(33)).hasMessageContaining("flatMap with multiple Extractors");
-    assertThat(errorsCollected.get(34)).hasMessageContaining("flatMap with multiple ThrowingFunctions");
-    assertThat(errorsCollected.get(35)).hasMessageContaining("using flatMap on Iterable");
-    assertThat(errorsCollected.get(36)).hasMessageContaining("using flatMap on Iterable with exception");
-    assertThat(errorsCollected.get(37)).hasMessageContaining("using map with ThrowingFunction");
-    assertThat(errorsCollected.get(38)).hasMessageContaining("map with function");
-    assertThat(errorsCollected.get(39)).hasMessageContaining("map with multiple functions");
-    assertThat(errorsCollected.get(40)).hasMessageContaining("satisfiesExactly");
-    assertThat(errorsCollected.get(41)).hasMessageContaining("satisfiesExactlyInAnyOrder");
-    assertThat(errorsCollected.get(42)).hasMessageContaining("satisfiesOnlyOnce");
+    then(errorsCollected).hasSize(43);
+    then(errorsCollected.get(0)).hasMessageContaining("gandalf");
+    then(errorsCollected.get(1)).hasMessageContaining("frodo");
+    then(errorsCollected.get(2)).hasMessageContaining("foo")
+                                .hasMessageContaining("bar");
+    then(errorsCollected.get(3)).hasMessageContaining("size");
+    then(errorsCollected.get(4)).hasMessageContaining(fred.toString());
+    then(errorsCollected.get(5)).hasMessageContaining(homer.toString());
+    then(errorsCollected.get(6)).hasMessageContaining(bart.toString());
+    then(errorsCollected.get(7)).hasMessageContaining(maggie.toString());
+    then(errorsCollected.get(8)).hasMessageContaining(bart.toString());
+    then(errorsCollected.get(9)).hasMessageContaining(maggie.toString());
+    then(errorsCollected.get(10)).hasMessageContaining(homer.toString());
+    then(errorsCollected.get(11)).hasMessageContaining(fred.toString());
+    then(errorsCollected.get(12)).hasMessageContaining(homer.toString());
+    then(errorsCollected.get(13)).hasMessageContaining(bart.toString());
+    then(errorsCollected.get(14)).hasMessageContaining(fred.toString());
+    then(errorsCollected.get(15)).hasMessageContaining(bart.toString());
+    then(errorsCollected.get(16)).hasMessageContaining("Baggins");
+    then(errorsCollected.get(17)).hasMessageContaining("Bilbo");
+    then(errorsCollected.get(18)).hasMessageContaining("sam");
+    then(errorsCollected.get(19)).hasMessageContaining("Aragorn");
+    then(errorsCollected.get(20)).hasMessageContaining("123");
+    then(errorsCollected.get(21)).hasMessageContaining("Sauron");
+    then(errorsCollected.get(22)).hasMessageContaining("flatExtracting with multiple Extractors");
+    then(errorsCollected.get(23)).hasMessageContaining("flatExtracting with multiple ThrowingFunctions");
+    then(errorsCollected.get(24)).hasMessageContaining("Sam");
+    then(errorsCollected.get(25)).hasMessageContaining("Ronaldo");
+    then(errorsCollected.get(26)).hasMessageContaining("filteredOn with condition");
+    then(errorsCollected.get(27)).hasMessageContaining("filteredOn firstName in {John, Frodo}");
+    then(errorsCollected.get(28)).hasMessageContaining("filteredOn firstName = John");
+    then(errorsCollected.get(29)).hasMessageContaining("filteredOn firstName = null");
+    then(errorsCollected.get(30)).hasMessageContaining("using flatExtracting(String... fieldOrPropertyNames)");
+    then(errorsCollected.get(31)).hasMessageContaining("using flatExtracting(String fieldOrPropertyName)");
+    then(errorsCollected.get(32)).hasMessageContaining("filteredOn with consumer");
+    then(errorsCollected.get(33)).hasMessageContaining("flatMap with multiple Extractors");
+    then(errorsCollected.get(34)).hasMessageContaining("flatMap with multiple ThrowingFunctions");
+    then(errorsCollected.get(35)).hasMessageContaining("using flatMap on Iterable");
+    then(errorsCollected.get(36)).hasMessageContaining("using flatMap on Iterable with exception");
+    then(errorsCollected.get(37)).hasMessageContaining("using map with ThrowingFunction");
+    then(errorsCollected.get(38)).hasMessageContaining("map with function");
+    then(errorsCollected.get(39)).hasMessageContaining("map with multiple functions");
+    then(errorsCollected.get(40)).hasMessageContaining("satisfiesExactly");
+    then(errorsCollected.get(41)).hasMessageContaining("satisfiesExactlyInAnyOrder");
+    then(errorsCollected.get(42)).hasMessageContaining("satisfiesOnlyOnce");
   }
 
   // the test would fail if any method was not proxyable as the assertion error would not be softly caught
@@ -1608,38 +1608,38 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .hasSize(5);
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(30);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("gandalf");
-    assertThat(errorsCollected.get(1)).hasMessageContaining("frodo");
-    assertThat(errorsCollected.get(2)).hasMessageContaining("foo")
-                                      .hasMessageContaining("bar");
-    assertThat(errorsCollected.get(3)).hasMessageContaining("size");
-    assertThat(errorsCollected.get(4)).hasMessageContaining(fred.toString());
-    assertThat(errorsCollected.get(5)).hasMessageContaining(homer.toString());
-    assertThat(errorsCollected.get(6)).hasMessageContaining(bart.toString());
-    assertThat(errorsCollected.get(7)).hasMessageContaining(maggie.toString());
-    assertThat(errorsCollected.get(8)).hasMessageContaining(bart.toString());
-    assertThat(errorsCollected.get(9)).hasMessageContaining(maggie.toString());
-    assertThat(errorsCollected.get(10)).hasMessageContaining(homer.toString());
-    assertThat(errorsCollected.get(11)).hasMessageContaining(fred.toString());
-    assertThat(errorsCollected.get(12)).hasMessageContaining(homer.toString());
-    assertThat(errorsCollected.get(13)).hasMessageContaining(bart.toString());
-    assertThat(errorsCollected.get(14)).hasMessageContaining(fred.toString());
-    assertThat(errorsCollected.get(15)).hasMessageContaining(bart.toString());
-    assertThat(errorsCollected.get(16)).hasMessageContaining("Baggins");
-    assertThat(errorsCollected.get(17)).hasMessageContaining("Bilbo");
-    assertThat(errorsCollected.get(18)).hasMessageContaining("sam");
-    assertThat(errorsCollected.get(19)).hasMessageContaining("Aragorn");
-    assertThat(errorsCollected.get(20)).hasMessageContaining("123");
-    assertThat(errorsCollected.get(21)).hasMessageContaining("Sauron");
-    assertThat(errorsCollected.get(22)).hasMessageContaining("Sam");
-    assertThat(errorsCollected.get(23)).hasMessageContaining("Ronaldo");
-    assertThat(errorsCollected.get(24)).hasMessageContaining("filteredOn with condition");
-    assertThat(errorsCollected.get(25)).hasMessageContaining("filteredOn firstName in {John, Frodo}");
-    assertThat(errorsCollected.get(26)).hasMessageContaining("filteredOn firstName = John");
-    assertThat(errorsCollected.get(27)).hasMessageContaining("filteredOn firstName = null");
-    assertThat(errorsCollected.get(28)).hasMessageContaining("using flatExtracting(String fieldOrPropertyName)");
-    assertThat(errorsCollected.get(29)).hasMessageContaining("filteredOn with consumer");
+    then(errorsCollected).hasSize(30);
+    then(errorsCollected.get(0)).hasMessageContaining("gandalf");
+    then(errorsCollected.get(1)).hasMessageContaining("frodo");
+    then(errorsCollected.get(2)).hasMessageContaining("foo")
+                                .hasMessageContaining("bar");
+    then(errorsCollected.get(3)).hasMessageContaining("size");
+    then(errorsCollected.get(4)).hasMessageContaining(fred.toString());
+    then(errorsCollected.get(5)).hasMessageContaining(homer.toString());
+    then(errorsCollected.get(6)).hasMessageContaining(bart.toString());
+    then(errorsCollected.get(7)).hasMessageContaining(maggie.toString());
+    then(errorsCollected.get(8)).hasMessageContaining(bart.toString());
+    then(errorsCollected.get(9)).hasMessageContaining(maggie.toString());
+    then(errorsCollected.get(10)).hasMessageContaining(homer.toString());
+    then(errorsCollected.get(11)).hasMessageContaining(fred.toString());
+    then(errorsCollected.get(12)).hasMessageContaining(homer.toString());
+    then(errorsCollected.get(13)).hasMessageContaining(bart.toString());
+    then(errorsCollected.get(14)).hasMessageContaining(fred.toString());
+    then(errorsCollected.get(15)).hasMessageContaining(bart.toString());
+    then(errorsCollected.get(16)).hasMessageContaining("Baggins");
+    then(errorsCollected.get(17)).hasMessageContaining("Bilbo");
+    then(errorsCollected.get(18)).hasMessageContaining("sam");
+    then(errorsCollected.get(19)).hasMessageContaining("Aragorn");
+    then(errorsCollected.get(20)).hasMessageContaining("123");
+    then(errorsCollected.get(21)).hasMessageContaining("Sauron");
+    then(errorsCollected.get(22)).hasMessageContaining("Sam");
+    then(errorsCollected.get(23)).hasMessageContaining("Ronaldo");
+    then(errorsCollected.get(24)).hasMessageContaining("filteredOn with condition");
+    then(errorsCollected.get(25)).hasMessageContaining("filteredOn firstName in {John, Frodo}");
+    then(errorsCollected.get(26)).hasMessageContaining("filteredOn firstName = John");
+    then(errorsCollected.get(27)).hasMessageContaining("filteredOn firstName = null");
+    then(errorsCollected.get(28)).hasMessageContaining("using flatExtracting(String fieldOrPropertyName)");
+    then(errorsCollected.get(29)).hasMessageContaining("filteredOn with consumer");
   }
 
   // the test would fail if any method was not proxyable as the assertion error would not be softly caught
@@ -1688,12 +1688,12 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .isEqualTo("Jack");
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(5);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("gandalf");
-    assertThat(errorsCollected.get(1)).hasMessageContaining("frodo");
-    assertThat(errorsCollected.get(2)).hasMessageContaining("123");
-    assertThat(errorsCollected.get(3)).hasMessage("[extracting(Name::getFirst)] error message");
-    assertThat(errorsCollected.get(4)).hasMessage("[extracting(first)] error message");
+    then(errorsCollected).hasSize(5);
+    then(errorsCollected.get(0)).hasMessageContaining("gandalf");
+    then(errorsCollected.get(1)).hasMessageContaining("frodo");
+    then(errorsCollected.get(2)).hasMessageContaining("123");
+    then(errorsCollected.get(3)).hasMessage("[extracting(Name::getFirst)] error message");
+    then(errorsCollected.get(4)).hasMessage("[extracting(first)] error message");
   }
 
   // the test would fail if any method was not proxyable as the assertion error would not be softly caught
@@ -1729,24 +1729,24 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .isEqualTo("456");
     // THEN
     List<Throwable> errors = softly.errorsCollected();
-    assertThat(errors).hasSize(16);
-    assertThat(errors.get(0)).hasMessageContaining("\"abc\"=\"ABC\"");
-    assertThat(errors.get(1)).hasMessageContaining("empty");
-    assertThat(errors.get(2)).hasMessageContaining("gh")
-                             .hasMessageContaining("IJ");
-    assertThat(errors.get(3)).hasMessageContaining("\"a\"=\"1\"");
-    assertThat(errors.get(4)).hasMessageContaining("K2");
-    assertThat(errors.get(5)).hasMessageContaining("OP");
-    assertThat(errors.get(6)).hasMessageContaining("K4");
-    assertThat(errors.get(7)).hasMessageContaining("V2");
-    assertThat(errors.get(8)).hasMessageContaining("ABC");
-    assertThat(errors.get(9)).hasMessageContaining("b");
-    assertThat(errors.get(10)).hasMessageContaining("456");
-    assertThat(errors.get(11)).hasMessageContaining("Unexpected");
-    assertThat(errors.get(12)).hasMessage("[size()] error message");
-    assertThat(errors.get(13)).hasMessageContaining("\"a\"=\"1\"");
-    assertThat(errors.get(14)).hasMessageContaining("to contain only");
-    assertThat(errors.get(15)).hasMessage("[extracting(\"a\")] error message");
+    then(errors).hasSize(16);
+    then(errors.get(0)).hasMessageContaining("\"abc\"=\"ABC\"");
+    then(errors.get(1)).hasMessageContaining("empty");
+    then(errors.get(2)).hasMessageContaining("gh")
+                       .hasMessageContaining("IJ");
+    then(errors.get(3)).hasMessageContaining("\"a\"=\"1\"");
+    then(errors.get(4)).hasMessageContaining("K2");
+    then(errors.get(5)).hasMessageContaining("OP");
+    then(errors.get(6)).hasMessageContaining("K4");
+    then(errors.get(7)).hasMessageContaining("V2");
+    then(errors.get(8)).hasMessageContaining("ABC");
+    then(errors.get(9)).hasMessageContaining("b");
+    then(errors.get(10)).hasMessageContaining("456");
+    then(errors.get(11)).hasMessageContaining("Unexpected");
+    then(errors.get(12)).hasMessage("[size()] error message");
+    then(errors.get(13)).hasMessageContaining("\"a\"=\"1\"");
+    then(errors.get(14)).hasMessageContaining("to contain only");
+    then(errors.get(15)).hasMessage("[extracting(\"a\")] error message");
   }
 
   @Test
@@ -1773,11 +1773,11 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .isLessThan(2);
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(4);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("10");
-    assertThat(errorsCollected.get(1)).hasMessageContaining("returnToMap");
-    assertThat(errorsCollected.get(2)).hasMessageContaining("nope");
-    assertThat(errorsCollected.get(3)).hasMessageContaining("check size after navigating back");
+    then(errorsCollected).hasSize(4);
+    then(errorsCollected.get(0)).hasMessageContaining("10");
+    then(errorsCollected.get(1)).hasMessageContaining("returnToMap");
+    then(errorsCollected.get(2)).hasMessageContaining("nope");
+    then(errorsCollected.get(3)).hasMessageContaining("check size after navigating back");
   }
 
   @Test
@@ -1790,9 +1790,9 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .rejects(entry("sport", "football"), entry("sport", "basketball"));
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(2);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("boxing");
-    assertThat(errorsCollected.get(1)).hasMessageContaining("basketball");
+    then(errorsCollected).hasSize(2);
+    then(errorsCollected.get(0)).hasMessageContaining("boxing");
+    then(errorsCollected.get(1)).hasMessageContaining("basketball");
   }
 
   @Test
@@ -1807,11 +1807,11 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .satisfiesAnyOf(isHobbit, isMan);
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(1);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("[satisfiesAnyOf] ")
-                                      .hasMessageContaining("HOBBIT")
-                                      .hasMessageContaining("ELF")
-                                      .hasMessageContaining("MAN");
+    then(errorsCollected).hasSize(1);
+    then(errorsCollected.get(0)).hasMessageContaining("[satisfiesAnyOf] ")
+                                .hasMessageContaining("HOBBIT")
+                                .hasMessageContaining("ELF")
+                                .hasMessageContaining("MAN");
   }
 
   @Test
@@ -1825,10 +1825,10 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
     softly.then(legolas).as("satisfies").satisfies(isHobbit, isElf, isMan);
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(1);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("[satisfies] ")
-                                      .hasMessageContaining("HOBBIT")
-                                      .hasMessageContaining("MAN");
+    then(errorsCollected).hasSize(1);
+    then(errorsCollected.get(0)).hasMessageContaining("[satisfies] ")
+                                .hasMessageContaining("HOBBIT")
+                                .hasMessageContaining("MAN");
   }
 
   @Test
@@ -1846,11 +1846,11 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .satisfiesAnyOf(isFirstHobbit, isFirstMan);
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(1);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("[assertThatObject#satisfiesAnyOf] ")
-                                      .hasMessageContaining("HOBBIT")
-                                      .hasMessageContaining("ELF")
-                                      .hasMessageContaining("MAN");
+    then(errorsCollected).hasSize(1);
+    then(errorsCollected.get(0)).hasMessageContaining("[assertThatObject#satisfiesAnyOf] ")
+                                .hasMessageContaining("HOBBIT")
+                                .hasMessageContaining("ELF")
+                                .hasMessageContaining("MAN");
   }
 
   @Test
@@ -1864,8 +1864,8 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .startsWith("b");
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(1);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("[startsWith]");
+    then(errorsCollected).hasSize(1);
+    then(errorsCollected.get(0)).hasMessageContaining("[startsWith]");
   }
 
   @Nested
@@ -1911,10 +1911,10 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
 
       // THEN
       List<Throwable> errorsCollected = softly.errorsCollected();
-      assertThat(errorsCollected).hasSize(3);
-      assertThat(errorsCollected.get(0)).hasMessageFindingMatch("not found:.*stranger.*not expected:.*david");
-      assertThat(errorsCollected.get(1)).hasMessage("[extractingFromEntries] overridingErrorMessage with extractingFromEntries");
-      assertThat(errorsCollected.get(2)).hasMessageFindingMatch("not found:.*10.*not expected:.*1");
+      then(errorsCollected).hasSize(3);
+      then(errorsCollected.get(0)).hasMessageFindingMatch("not found:.*stranger.*not expected:.*david");
+      then(errorsCollected.get(1)).hasMessage("[extractingFromEntries] overridingErrorMessage with extractingFromEntries");
+      then(errorsCollected.get(2)).hasMessageFindingMatch("not found:.*10.*not expected:.*1");
     }
   }
 
@@ -2017,8 +2017,8 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .overridingErrorMessage("endsWith")
           .endsWith("?");
     // THEN
-    assertThat(softly.errorsCollected()).extracting(Throwable::getMessage)
-                                        .containsExactly("startsWith", "endsWith");
+    then(softly.errorsCollected()).extracting(Throwable::getMessage)
+                                  .containsExactly("startsWith", "endsWith");
   }
 
   @Test
@@ -2033,8 +2033,8 @@ class BDDSoftAssertionsTest extends BaseAssertionsTest {
           .overridingErrorMessage("isLessThan")
           .isLessThan(4);
     // THEN
-    assertThat(softly.errorsCollected()).extracting(Throwable::getMessage)
-                                        .containsExactly("isGreaterThan", "isLessThan");
+    then(softly.errorsCollected()).extracting(Throwable::getMessage)
+                                  .containsExactly("isGreaterThan", "isLessThan");
   }
 
   @Test

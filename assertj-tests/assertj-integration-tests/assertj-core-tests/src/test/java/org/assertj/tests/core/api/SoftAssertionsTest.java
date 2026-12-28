@@ -2751,8 +2751,8 @@ class SoftAssertionsTest extends BaseAssertionsTest {
           .overridingErrorMessage("endsWith")
           .endsWith("?");
     // THEN
-    assertThat(softly.errorsCollected()).extracting(Throwable::getMessage)
-                                        .containsExactly("startsWith", "endsWith");
+    then(softly.errorsCollected()).extracting(Throwable::getMessage)
+                                  .containsExactly("startsWith", "endsWith");
   }
 
   @Test

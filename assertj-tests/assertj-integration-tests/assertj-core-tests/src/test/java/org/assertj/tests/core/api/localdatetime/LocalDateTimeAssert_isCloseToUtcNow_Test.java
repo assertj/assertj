@@ -21,6 +21,7 @@ import static java.time.temporal.ChronoUnit.SECONDS;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 import static org.assertj.core.api.Assertions.within;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
@@ -38,7 +39,7 @@ class LocalDateTimeAssert_isCloseToUtcNow_Test extends LocalDateTimeAssertBaseTe
     // GIVEN
     LocalDateTime now = now(systemUTC());
     // THEN
-    assertThat(now).isCloseToUtcNow(within(1, SECONDS));
+    then(now).isCloseToUtcNow(within(1, SECONDS));
   }
 
   @Test
@@ -48,7 +49,7 @@ class LocalDateTimeAssert_isCloseToUtcNow_Test extends LocalDateTimeAssertBaseTe
     // WHEN
     var error = expectAssertionError(() -> assertThat(now).isCloseToUtcNow(within(1, SECONDS)));
     // THEN
-    assertThat(error).hasMessageContaining("within 1 Seconds but difference was 2 Seconds");
+    then(error).hasMessageContaining("within 1 Seconds but difference was 2 Seconds");
   }
 
   @Test
@@ -58,7 +59,7 @@ class LocalDateTimeAssert_isCloseToUtcNow_Test extends LocalDateTimeAssertBaseTe
     // WHEN
     var error = expectAssertionError(() -> assertThat(actual).isCloseToUtcNow(within(1, SECONDS)));
     // THEN
-    assertThat(error).hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test

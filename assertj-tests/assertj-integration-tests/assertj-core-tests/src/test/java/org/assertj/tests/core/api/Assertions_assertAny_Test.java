@@ -31,7 +31,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-public class Assertions_assertAny_Test {
+class Assertions_assertAny_Test {
   public static Stream<Arguments> should_throw_IllegalArgumentException_if_one_or_more_of_the_executables_are_null() {
     return Stream.of(Arguments.of((Object) new Executable[] { null, () -> {}, () -> {} }),
                      Arguments.of((Object) new Executable[] { null, null, () -> {} }),

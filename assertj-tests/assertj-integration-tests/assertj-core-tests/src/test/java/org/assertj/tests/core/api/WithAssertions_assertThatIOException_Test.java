@@ -19,8 +19,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
 import static org.assertj.tests.core.testkit.ThrowingCallableFactory.codeThrowing;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Answers.CALLS_REAL_METHODS;
-import static org.mockito.Mockito.mock;
 
 import java.io.IOException;
 
@@ -30,7 +28,7 @@ import org.junit.jupiter.api.Test;
 
 class WithAssertions_assertThatIOException_Test {
 
-  static WithAssertions withAssertions = mock(CALLS_REAL_METHODS);
+  static WithAssertions withAssertions = new WithAssertions() {};
 
   @Test
   void should_pass_if_IOException_is_thrown() {

@@ -46,7 +46,7 @@ class MapAssert_isNullOrEmpty_Test {
     // GIVEN
     Map<String, String> actual = null;
     // WHEN/THEN
-    assertThat(actual).isNullOrEmpty();
+    then(actual).isNullOrEmpty();
   }
 
   @Test

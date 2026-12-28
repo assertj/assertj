@@ -34,7 +34,7 @@ class DoesNotHave_matches_Test {
   private Condition<Object> doesNotHave;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     condition = new TestCondition<>();
     doesNotHave = doesNotHave(condition);
   }

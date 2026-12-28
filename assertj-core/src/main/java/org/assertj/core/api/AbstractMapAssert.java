@@ -21,7 +21,6 @@ import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.Assertions.entry;
 import static org.assertj.core.api.MapSizeAssert.nullMapSizeAssert;
-import static org.assertj.core.description.Description.mostRelevantDescription;
 import static org.assertj.core.error.ElementsShouldBe.elementsShouldBe;
 import static org.assertj.core.error.ElementsShouldSatisfy.elementsShouldSatisfy;
 import static org.assertj.core.error.ElementsShouldSatisfy.elementsShouldSatisfyAny;
@@ -1960,7 +1959,7 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     String extractingByKeysDescription = "extractingByKeys: " + descriptionOf(keys);
     isNotNull(extractingByKeysDescription);
     List<V> extractedValues = Stream.of(keys).map(actual::get).collect(toList());
-    String description = mostRelevantDescription(info.description(), extractingByKeysDescription);
+    Description description = info.descriptionOrDefault(extractingByKeysDescription);
     return newListAssertInstance(extractedValues).withAssertionState(myself).as(description);
   }
 
@@ -1989,7 +1988,7 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
       String extractingByKeyDescription = "extractingByKey: " + key;
       isNotNull(extractingByKeyDescription);
       V extractedValue = actual.get(key);
-      String description = mostRelevantDescription(info.description(), extractingByKeyDescription);
+      Description description = info.descriptionOrDefault(extractingByKeyDescription);
       return new ObjectAssert<>(extractedValue).withAssertionState(myself).as(description);
     }, ObjectAssert::nullObjectAssert);
   }
@@ -2170,7 +2169,7 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
       isNotNull("flatExtracting: " + extractedPropertiesOrFieldsDescription);
       Tuple values = byName(keys).apply(actual);
       List<Object> valuesFlattened = flatten(values.toList());
-      String description = mostRelevantDescription(info.description(), extractedPropertiesOrFieldsDescription);
+      Description description = info.descriptionOrDefault(extractedPropertiesOrFieldsDescription);
       return newListAssertInstance(valuesFlattened).withAssertionState(myself).as(description);
     }, ListAssert::nullListAssert);
   }

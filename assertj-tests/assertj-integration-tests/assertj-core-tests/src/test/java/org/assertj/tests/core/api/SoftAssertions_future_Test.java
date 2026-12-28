@@ -167,8 +167,8 @@ class SoftAssertions_future_Test extends BaseAssertionsTest {
     // WHEN
     var assertionError = expectAssertionError(() -> softly.assertThat(future).succeedsWithin(10, HOURS));
     // THEN
-    assertThat(softly.errorsCollected()).isEmpty();
-    assertThat(assertionError).hasMessageContaining("Cancelled");
+    then(softly.errorsCollected()).isEmpty();
+    then(assertionError).hasMessageContaining("Cancelled");
   }
 
   @Test
@@ -179,8 +179,8 @@ class SoftAssertions_future_Test extends BaseAssertionsTest {
     // WHEN
     var assertionError = expectAssertionError(() -> softly.assertThat(future).succeedsWithin(10, HOURS, as(STRING)));
     // THEN
-    assertThat(softly.errorsCollected()).isEmpty();
-    assertThat(assertionError).hasMessageContaining("Cancelled");
+    then(softly.errorsCollected()).isEmpty();
+    then(assertionError).hasMessageContaining("Cancelled");
   }
 
   @Test
@@ -191,8 +191,8 @@ class SoftAssertions_future_Test extends BaseAssertionsTest {
     // WHEN
     var assertionError = expectAssertionError(() -> softly.assertThat(future).succeedsWithin(TEN_MILLIS));
     // THEN
-    assertThat(softly.errorsCollected()).isEmpty();
-    assertThat(assertionError).hasMessageContaining("Cancelled");
+    then(softly.errorsCollected()).isEmpty();
+    then(assertionError).hasMessageContaining("Cancelled");
   }
 
   @Test
@@ -203,8 +203,8 @@ class SoftAssertions_future_Test extends BaseAssertionsTest {
     // WHEN
     var assertionError = expectAssertionError(() -> softly.assertThat(future).succeedsWithin(TEN_MILLIS, as(STRING)));
     // THEN
-    assertThat(softly.errorsCollected()).isEmpty();
-    assertThat(assertionError).hasMessageContaining("Cancelled");
+    then(softly.errorsCollected()).isEmpty();
+    then(assertionError).hasMessageContaining("Cancelled");
   }
 
   @Test
@@ -251,15 +251,15 @@ class SoftAssertions_future_Test extends BaseAssertionsTest {
           .contains("not 10ms")
           .containsIgnoringCase("NOT 10ms");
     // THEN
-    assertThat(softly.errorsCollected()).hasSize(8);
-    assertThat(softly.errorsCollected().get(0)).hasMessageContaining("not done 20ms");
-    assertThat(softly.errorsCollected().get(1)).hasMessageContaining("not ok 20ms");
-    assertThat(softly.errorsCollected().get(2)).hasMessageContaining("not 20ms");
-    assertThat(softly.errorsCollected().get(3)).hasMessageContaining("NOT 20ms");
-    assertThat(softly.errorsCollected().get(4)).hasMessageContaining("not done 10ms");
-    assertThat(softly.errorsCollected().get(5)).hasMessageContaining("not ok 10ms");
-    assertThat(softly.errorsCollected().get(6)).hasMessageContaining("not 10ms");
-    assertThat(softly.errorsCollected().get(7)).hasMessageContaining("NOT 10ms");
+    then(softly.errorsCollected()).hasSize(8);
+    then(softly.errorsCollected().get(0)).hasMessageContaining("not done 20ms");
+    then(softly.errorsCollected().get(1)).hasMessageContaining("not ok 20ms");
+    then(softly.errorsCollected().get(2)).hasMessageContaining("not 20ms");
+    then(softly.errorsCollected().get(3)).hasMessageContaining("NOT 20ms");
+    then(softly.errorsCollected().get(4)).hasMessageContaining("not done 10ms");
+    then(softly.errorsCollected().get(5)).hasMessageContaining("not ok 10ms");
+    then(softly.errorsCollected().get(6)).hasMessageContaining("not 10ms");
+    then(softly.errorsCollected().get(7)).hasMessageContaining("NOT 10ms");
   }
 
   @Test
@@ -288,15 +288,15 @@ class SoftAssertions_future_Test extends BaseAssertionsTest {
           .contains("not 10ms")
           .containsIgnoringCase("NOT 10ms");
     // THEN
-    assertThat(softly.errorsCollected()).hasSize(8);
-    assertThat(softly.errorsCollected().get(0)).hasMessageStartingWith("[custom 20ms]").hasMessageContaining("not done 20ms");
-    assertThat(softly.errorsCollected().get(1)).hasMessageStartingWith("[custom 20ms]").hasMessageContaining("not ok 20ms");
-    assertThat(softly.errorsCollected().get(2)).hasMessageStartingWith("[custom 20ms asString]").hasMessageContaining("not 20ms");
-    assertThat(softly.errorsCollected().get(3)).hasMessageStartingWith("[custom 20ms asString]").hasMessageContaining("NOT 20ms");
-    assertThat(softly.errorsCollected().get(4)).hasMessageStartingWith("[custom 10ms]").hasMessageContaining("not done 10ms");
-    assertThat(softly.errorsCollected().get(5)).hasMessageStartingWith("[custom 10ms]").hasMessageContaining("not ok 10ms");
-    assertThat(softly.errorsCollected().get(6)).hasMessageStartingWith("[custom 10ms asString]").hasMessageContaining("not 10ms");
-    assertThat(softly.errorsCollected().get(7)).hasMessageStartingWith("[custom 10ms asString]").hasMessageContaining("NOT 10ms");
+    then(softly.errorsCollected()).hasSize(8);
+    then(softly.errorsCollected().get(0)).hasMessageStartingWith("[custom 20ms]").hasMessageContaining("not done 20ms");
+    then(softly.errorsCollected().get(1)).hasMessageStartingWith("[custom 20ms]").hasMessageContaining("not ok 20ms");
+    then(softly.errorsCollected().get(2)).hasMessageStartingWith("[custom 20ms asString]").hasMessageContaining("not 20ms");
+    then(softly.errorsCollected().get(3)).hasMessageStartingWith("[custom 20ms asString]").hasMessageContaining("NOT 20ms");
+    then(softly.errorsCollected().get(4)).hasMessageStartingWith("[custom 10ms]").hasMessageContaining("not done 10ms");
+    then(softly.errorsCollected().get(5)).hasMessageStartingWith("[custom 10ms]").hasMessageContaining("not ok 10ms");
+    then(softly.errorsCollected().get(6)).hasMessageStartingWith("[custom 10ms asString]").hasMessageContaining("not 10ms");
+    then(softly.errorsCollected().get(7)).hasMessageStartingWith("[custom 10ms asString]").hasMessageContaining("NOT 10ms");
   }
 
   @Test
@@ -325,15 +325,15 @@ class SoftAssertions_future_Test extends BaseAssertionsTest {
           .contains("not 10ms")
           .containsIgnoringCase("NOT 10ms");
     // THEN
-    assertThat(softly.errorsCollected()).hasSize(8);
-    assertThat(softly.errorsCollected().get(0)).hasMessage("custom 20ms");
-    assertThat(softly.errorsCollected().get(1)).hasMessage("custom 20ms");
-    assertThat(softly.errorsCollected().get(2)).hasMessage("custom 20ms asString");
-    assertThat(softly.errorsCollected().get(3)).hasMessage("custom 20ms asString");
-    assertThat(softly.errorsCollected().get(4)).hasMessage("custom 10ms");
-    assertThat(softly.errorsCollected().get(5)).hasMessage("custom 10ms");
-    assertThat(softly.errorsCollected().get(6)).hasMessage("custom 10ms asString");
-    assertThat(softly.errorsCollected().get(7)).hasMessage("custom 10ms asString");
+    then(softly.errorsCollected()).hasSize(8);
+    then(softly.errorsCollected().get(0)).hasMessage("custom 20ms");
+    then(softly.errorsCollected().get(1)).hasMessage("custom 20ms");
+    then(softly.errorsCollected().get(2)).hasMessage("custom 20ms asString");
+    then(softly.errorsCollected().get(3)).hasMessage("custom 20ms asString");
+    then(softly.errorsCollected().get(4)).hasMessage("custom 10ms");
+    then(softly.errorsCollected().get(5)).hasMessage("custom 10ms");
+    then(softly.errorsCollected().get(6)).hasMessage("custom 10ms asString");
+    then(softly.errorsCollected().get(7)).hasMessage("custom 10ms asString");
   }
 
   @Test
@@ -345,9 +345,9 @@ class SoftAssertions_future_Test extends BaseAssertionsTest {
           .isCompletedWithValueMatchingWithin(Predicate.isEqual("test"), TEN_MILLIS)
           .isEqualTo("not done 20ms");
     // THEN
-    assertThat(softly.errorsCollected()).hasSize(2);
-    assertThat(softly.errorsCollected().get(0)).hasMessageContaining("to match given predicate");
-    assertThat(softly.errorsCollected().get(1)).hasMessageContaining("not done 20ms");
+    then(softly.errorsCollected()).hasSize(2);
+    then(softly.errorsCollected().get(0)).hasMessageContaining("to match given predicate");
+    then(softly.errorsCollected().get(1)).hasMessageContaining("not done 20ms");
   }
 
   @Test
@@ -372,15 +372,15 @@ class SoftAssertions_future_Test extends BaseAssertionsTest {
           .contains("not 10ms")
           .containsIgnoringCase("NOT 10ms");
     // THEN
-    assertThat(softly.errorsCollected()).hasSize(8);
-    assertThat(softly.errorsCollected().get(0)).hasMessageContaining("not done 20ms");
-    assertThat(softly.errorsCollected().get(1)).hasMessageContaining("not ok 20ms");
-    assertThat(softly.errorsCollected().get(2)).hasMessageContaining("not 20ms");
-    assertThat(softly.errorsCollected().get(3)).hasMessageContaining("NOT 20ms");
-    assertThat(softly.errorsCollected().get(4)).hasMessageContaining("not done 10ms");
-    assertThat(softly.errorsCollected().get(5)).hasMessageContaining("not ok 10ms");
-    assertThat(softly.errorsCollected().get(6)).hasMessageContaining("not 10ms");
-    assertThat(softly.errorsCollected().get(7)).hasMessageContaining("NOT 10ms");
+    then(softly.errorsCollected()).hasSize(8);
+    then(softly.errorsCollected().get(0)).hasMessageContaining("not done 20ms");
+    then(softly.errorsCollected().get(1)).hasMessageContaining("not ok 20ms");
+    then(softly.errorsCollected().get(2)).hasMessageContaining("not 20ms");
+    then(softly.errorsCollected().get(3)).hasMessageContaining("NOT 20ms");
+    then(softly.errorsCollected().get(4)).hasMessageContaining("not done 10ms");
+    then(softly.errorsCollected().get(5)).hasMessageContaining("not ok 10ms");
+    then(softly.errorsCollected().get(6)).hasMessageContaining("not 10ms");
+    then(softly.errorsCollected().get(7)).hasMessageContaining("NOT 10ms");
   }
 
   @Test

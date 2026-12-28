@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.api.abstract_; // Make sure that package-private access is lost
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Lists.list;
 
 import java.util.List;
@@ -45,7 +45,7 @@ class SoftAssertions_setAfterAssertionErrorCollected_Test {
     softly.assertThat("foo").isNull();
     softly.assertThat("foo").contains("a").contains("b");
     // THEN
-    assertThat(assertionErrorRecorder.recordedErrors).hasSize(3)
-                                                     .containsExactlyElementsOf(softly.assertionErrorsCollected());
+    then(assertionErrorRecorder.recordedErrors).hasSize(3)
+                                               .containsExactlyElementsOf(softly.assertionErrorsCollected());
   }
 }

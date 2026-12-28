@@ -722,7 +722,7 @@ class RecursiveComparisonAssert_isEqualTo_ignoringFields_Test extends WithLegacy
   }
 
   @Test
-  public void should_honor_ignored_fields_in_nested_map() {
+  void should_honor_ignored_fields_in_nested_map() {
     // GIVEN
     Map<String, Object> mapA = Map.of("foo", "bar",
                                       "description", "foobar",

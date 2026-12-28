@@ -33,7 +33,7 @@ class RecursiveAssertionDriver_JavaClassLibraryRecursionTest extends AbstractRec
     RecursiveAssertionDriver objectUnderTest = testSubjectWithDefaultConfiguration();
     Object testObject = jclReferencingObject();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("jclField"));
   }
@@ -47,7 +47,7 @@ class RecursiveAssertionDriver_JavaClassLibraryRecursionTest extends AbstractRec
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = jclReferencingObject();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).hasSizeGreaterThanOrEqualTo(3)
                       .contains(rootFieldLocation().field("jclField"),

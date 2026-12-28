@@ -13,7 +13,7 @@
   <name>AssertJ Core Integration Tests (Groovy)</name>
 
   <properties>
-    <groovy.version>6.0.1</groovy.version>
+    <groovy.version>6.0.2</groovy.version>
   </properties>
 
   <dependencies>
@@ -32,11 +32,6 @@
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.mockito</groupId>
-      <artifactId>mockito-core</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>

@@ -45,7 +45,7 @@ class UrlAssert_hasPath_Test {
     // GIVEN
     URL actual = URI.create("http://example.com/pages").toURL();
     // WHEN/THEN
-    assertThat(actual).hasPath("/pages");
+    then(actual).hasPath("/pages");
   }
 
   @Test

@@ -54,7 +54,7 @@ class IteratorAssert_isExhausted_Test {
     // GIVEN
     Iterator<?> actual = emptyIterator();
     // WHEN/THEN
-    assertThat(actual).isExhausted();
+    then(actual).isExhausted();
   }
 
 }

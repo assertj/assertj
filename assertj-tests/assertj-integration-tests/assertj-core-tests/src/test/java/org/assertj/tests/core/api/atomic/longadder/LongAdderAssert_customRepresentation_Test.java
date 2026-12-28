@@ -16,7 +16,8 @@
 package org.assertj.tests.core.api.atomic.longadder;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.LongAdder;
 
@@ -27,9 +28,11 @@ class LongAdderAssert_customRepresentation_Test {
 
   @Test
   void should_honor_custom_representation() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(new LongAdder()).withRepresentation(new CustomRepresentation())
-                                                                                                .isEqualTo(-1))
-                                                   .withMessageContaining("@0L@");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(new LongAdder()).withRepresentation(new CustomRepresentation())
+                                                                               .isEqualTo(-1));
+    // THEN
+    then(assertionError).hasMessageContaining("@0L@");
   }
 
   private class CustomRepresentation extends StandardRepresentation {

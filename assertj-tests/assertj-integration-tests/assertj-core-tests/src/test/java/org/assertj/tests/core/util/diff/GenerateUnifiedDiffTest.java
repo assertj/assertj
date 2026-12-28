@@ -34,7 +34,7 @@ class GenerateUnifiedDiffTest {
   }
 
   @Test
-  void testGenerateUnified() {
+  void test_generate_unified() {
     List<String> origLines = fileToLines("original.txt");
     List<String> revLines = fileToLines("revised.txt");
 
@@ -42,7 +42,7 @@ class GenerateUnifiedDiffTest {
   }
 
   @Test
-  void testGenerateUnifiedWithOneDelta() {
+  void test_generate_unified_with_one_delta() {
     List<String> origLines = fileToLines("one_delta_test_original.txt");
     List<String> revLines = fileToLines("one_delta_test_revised.txt");
 
@@ -50,7 +50,7 @@ class GenerateUnifiedDiffTest {
   }
 
   @Test
-  void testGenerateUnifiedDiffWithoutAnyDeltas() {
+  void test_generate_unified_diff_without_any_deltas() {
     List<String> test = List.of("abc");
 
     Patch<String> patch = DiffUtils.diff(test, test);
@@ -68,7 +68,7 @@ class GenerateUnifiedDiffTest {
   }
 
   @Test
-  void testPatchWithNoDeltas() {
+  void test_patch_with_no_deltas() {
     List<String> lines1 = fileToLines("issue11_1.txt");
     List<String> lines2 = fileToLines("issue11_2.txt");
 
@@ -76,7 +76,7 @@ class GenerateUnifiedDiffTest {
   }
 
   @Test
-  void testDiff5() {
+  void test_diff_5() {
     List<String> lines1 = fileToLines("5A.txt");
     List<String> lines2 = fileToLines("5B.txt");
 
@@ -84,7 +84,7 @@ class GenerateUnifiedDiffTest {
   }
 
   @Test
-  void testDiffWithHeaderLineInText() {
+  void test_diff_with_header_line_in_text() {
     List<String> original = new ArrayList<>();
     List<String> revised = new ArrayList<>();
 

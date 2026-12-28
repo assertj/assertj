@@ -15,59 +15,58 @@
  */
 package org.assertj.tests.guava.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
 import static org.assertj.guava.error.TableShouldHaveColumnCount.tableShouldHaveColumnCount;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
 /**
  * @author David Harris
  */
-public class TableAssert_hasColumnCount_Test extends TableAssertBaseTest {
+class TableAssert_hasColumnCount_Test extends TableAssertBaseTest {
 
   @Test
-  public void should_pass_if_actual_has_0_columns() {
+  void should_pass_if_actual_has_0_columns() {
     actual.clear();
     assertThat(actual).hasColumnCount(0);
   }
 
   @Test
-  public void should_pass_if_actual_has_3_columns() {
+  void should_pass_if_actual_has_3_columns() {
     assertThat(actual).hasColumnCount(3);
   }
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasColumnCount(3));
+    var error = expectAssertionError(() -> assertThat(actual).hasColumnCount(3));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_if_expected_is_negative() {
+  void should_fail_if_expected_is_negative() {
     // WHEN
     Throwable throwable = catchThrowable(() -> assertThat(actual).hasColumnCount(-1));
     // THEN
-    assertThat(throwable).isInstanceOf(IllegalArgumentException.class)
-                         .hasMessage("The expected size should not be negative.");
+    then(throwable).isInstanceOf(IllegalArgumentException.class)
+                   .hasMessage("The expected size should not be negative.");
   }
 
   @Test
-  public void should_fail_if_actual_does_not_have_3_columns() {
+  void should_fail_if_actual_does_not_have_3_columns() {
     // GIVEN
     actual.clear();
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasColumnCount(3));
+    var error = expectAssertionError(() -> assertThat(actual).hasColumnCount(3));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(tableShouldHaveColumnCount(actual, actual.columnKeySet().size(), 3).create());
+    then(error).hasMessage(tableShouldHaveColumnCount(actual, actual.columnKeySet().size(), 3).create());
   }
 
 }

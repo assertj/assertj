@@ -148,8 +148,8 @@ class RecursiveComparisonAssert_isEqualTo_ignoringOverriddenEquals_Test
     recursiveComparisonConfiguration.ignoreOverriddenEqualsForFieldsMatchingRegexes("bar", "baz");
     // THEN
     List<Pattern> ignoredOverriddenEqualsRegexes = recursiveComparisonConfiguration.getIgnoredOverriddenEqualsForFieldsMatchingRegexes();
-    assertThat(ignoredOverriddenEqualsRegexes).extracting(Pattern::pattern)
-                                              .containsExactlyInAnyOrder("foo", "bar", "baz");
+    then(ignoredOverriddenEqualsRegexes).extracting(Pattern::pattern)
+                                        .containsExactlyInAnyOrder("foo", "bar", "baz");
   }
 
   // ignoreOverriddenEqualsForTypes tests
@@ -220,7 +220,7 @@ class RecursiveComparisonAssert_isEqualTo_ignoringOverriddenEquals_Test
     recursiveComparisonConfiguration.ignoreOverriddenEqualsForTypes(String.class);
     recursiveComparisonConfiguration.ignoreOverriddenEqualsForTypes(Date.class);
     // THEN
-    assertThat(recursiveComparisonConfiguration.getIgnoredOverriddenEqualsForTypes()).containsExactly(String.class, Date.class);
+    then(recursiveComparisonConfiguration.getIgnoredOverriddenEqualsForTypes()).containsExactly(String.class, Date.class);
   }
 
   // ignoreOverriddenEqualsForFields tests

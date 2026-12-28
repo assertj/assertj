@@ -16,11 +16,12 @@
 package org.assertj.tests.core.api.offsettime;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.fail;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeAfterOrEqualTo.shouldBeAfterOrEqualTo;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.OffsetTime;
 
@@ -46,16 +47,20 @@ class OffsetTimeAssert_isAfterOrEqualTo_Test extends OffsetTimeAssertBaseTest {
 
   @Test
   void test_isAfterOrEqual_assertion_error_message() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(REFERENCE).isAfterOrEqualTo(AFTER))
-                                                   .withMessage(shouldBeAfterOrEqualTo(REFERENCE, AFTER).create());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(REFERENCE).isAfterOrEqualTo(AFTER));
+    // THEN
+    then(assertionError).hasMessage(shouldBeAfterOrEqualTo(REFERENCE, AFTER).create());
   }
 
   @Test
   void should_fail_if_actual_is_null() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> {
-      OffsetTime actual = null;
-      assertThat(actual).isAfterOrEqualTo(OffsetTime.now());
-    }).withMessage(actualIsNull());
+    // GIVEN
+    OffsetTime actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isAfterOrEqualTo(OffsetTime.now()));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
   @Test

@@ -26,6 +26,7 @@ import java.nio.file.Path;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
@@ -207,7 +208,7 @@ public final class DualValue {
     return isActualJavaType() || isExpectedJavaType();
   }
 
-  private static boolean isJavaType(Object o) {
+  static boolean isJavaType(Object o) {
     if (o == null) return false;
     String className = o.getClass().getName();
     return className.startsWith("java.")
@@ -662,6 +663,26 @@ public final class DualValue {
       ancestorDualValue = ancestorDualValue.parentDualValue;
     }
     return false;
+  }
+
+  // Returns true if actual and expected are map keys that are equal, or if they are values found inside such keys.
+  //
+  // Example: Key has a name and an id, but Key.equals only uses the name. We compare these maps:
+  // - actual : { Key("k", id=1) : "Ann" }
+  // - expected: { Key("k", id=2) : "Ann" }
+  // The result is:
+  // - true for the keys, Key("k", id=1) and Key("k", id=2), as they are equal
+  // - true for their ids, 1 and 2: they differ, but they are inside equal keys
+  // - false for the map values, "Ann" and "Ann", as they are not in a key
+  // If expected had Key("other", id=1) instead, the result would be false for the keys, their names and their ids.
+  boolean isOrIsNestedInEqualMapKeys() {
+    if (!isKeyMapDualValue) return false;
+    // all the values of a key are flagged as key values, the key itself is the last flagged one when going up
+    DualValue key = this;
+    while (key.parentDualValue != null && key.parentDualValue.isKeyMapDualValue) {
+      key = key.parentDualValue;
+    }
+    return Objects.equals(key.actual, key.expected);
   }
 
   boolean hasAncestorOrIsOfTypeIn(Set<Class<?>> types) {

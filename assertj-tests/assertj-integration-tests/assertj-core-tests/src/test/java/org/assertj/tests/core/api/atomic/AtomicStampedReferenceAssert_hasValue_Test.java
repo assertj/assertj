@@ -16,10 +16,11 @@
 package org.assertj.tests.core.api.atomic;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveReference.shouldHaveReference;
 import static org.assertj.core.error.ShouldHaveStamp.shouldHaveStamp;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicStampedReference;
 
@@ -31,25 +32,32 @@ class AtomicStampedReferenceAssert_hasValue_Test {
 
   @Test
   void should_fail_when_atomicStampedReference_is_null() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat((AtomicStampedReference<String>) null).hasReference(expectedValue))
-                                                   .withMessage(actualIsNull());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat((AtomicStampedReference<String>) null).hasReference(expectedValue));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
   @Test
   void should_fail_if_expected_value_is_null_and_does_not_contains_expected_value() {
+    // GIVEN
     AtomicStampedReference<String> actual = new AtomicStampedReference<>("actual", 1234);
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(actual).hasReference(null))
-                                                   .withMessage(shouldHaveReference(actual, actual.getReference(),
-                                                                                    null).create());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasReference(null));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveReference(actual, actual.getReference(),
+                                                        null).create());
   }
 
   @Test
   void should_fail_if_atomicStampedReference_does_not_contain_expected_value() {
+    // GIVEN
     AtomicStampedReference<String> actual = new AtomicStampedReference<>("actual", 1234);
-
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(actual).hasReference(expectedValue))
-                                                   .withMessage(shouldHaveReference(actual, actual.getReference(),
-                                                                                    expectedValue).create());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasReference(expectedValue));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveReference(actual, actual.getReference(),
+                                                        expectedValue).create());
   }
 
   @Test
@@ -65,11 +73,14 @@ class AtomicStampedReferenceAssert_hasValue_Test {
 
   @Test
   void should_fail_if_atomicStampedReference_contains_expected_value_and_hasStamp_does_not() {
+    // GIVEN
     int actualStamp = 1234;
     int expectedStamp = 5678;
     AtomicStampedReference<String> actual = new AtomicStampedReference<>(expectedValue, actualStamp);
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(actual).hasReference(expectedValue)
-                                                                                       .hasStamp(expectedStamp))
-                                                   .withMessage(shouldHaveStamp(actual, expectedStamp).create());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasReference(expectedValue)
+                                                                      .hasStamp(expectedStamp));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveStamp(actual, expectedStamp).create());
   }
 }

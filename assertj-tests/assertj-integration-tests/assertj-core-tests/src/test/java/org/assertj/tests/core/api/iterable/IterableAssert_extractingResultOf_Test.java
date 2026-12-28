@@ -17,7 +17,6 @@ package org.assertj.tests.core.api.iterable;
 
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
@@ -51,7 +50,7 @@ class IterableAssert_extractingResultOf_Test {
   private static Iterable<FluentJedi> jedis;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     jedis = list(new FluentJedi(new Name("Yoda"), 800, false), new FluentJedi(new Name("Darth Vader"), 50, true));
   }
 
@@ -80,17 +79,21 @@ class IterableAssert_extractingResultOf_Test {
 
   @Test
   void should_use_method_name_as_description_when_extracting_result_of_method_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(jedis).extractingResultOf("age")
-                                                                                      .isEmpty())
-                                                   .withMessageContaining("[Extracted: result of age()]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(jedis).extractingResultOf("age")
+                                                                     .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[Extracted: result of age()]");
   }
 
   @Test
   void should_use_method_name_as_description_when_extracting_typed_result_of_method_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(jedis).extractingResultOf("age",
-                                                                                                          Integer.class)
-                                                                                      .isEmpty())
-                                                   .withMessageContaining("[Extracted: result of age()]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(jedis).extractingResultOf("age",
+                                                                                         Integer.class)
+                                                                     .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[Extracted: result of age()]");
   }
 
   @Test
@@ -105,10 +108,10 @@ class IterableAssert_extractingResultOf_Test {
                                                                 .extractingResultOf("toString")
                                                                 .containsOnly("YODA", "darth vader");
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(CaseInsensitiveStringComparator.INSTANCE);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(CaseInsensitiveStringComparator.INSTANCE);
   }
 
   @Test
@@ -133,10 +136,10 @@ class IterableAssert_extractingResultOf_Test {
                                                                 .extractingResultOf("toString", String.class)
                                                                 .containsOnly("YODA", "darth vader");
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(CaseInsensitiveStringComparator.INSTANCE);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(CaseInsensitiveStringComparator.INSTANCE);
   }
 
   @Test
@@ -173,7 +176,7 @@ class IterableAssert_extractingResultOf_Test {
     // GIVEN
     TestAnnotation annotation = AnnotatedType.class.getAnnotation(TestAnnotation.class);
     // WHEN/THEN
-    assertThat(List.of(annotation)).extractingResultOf("value").containsExactly("expected");
+    then(List.of(annotation)).extractingResultOf("value").containsExactly("expected");
   }
 
 }

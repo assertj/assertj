@@ -48,7 +48,6 @@ class ObjectAssert_extracting_with_String_Array_Test implements NavigationMethod
 
   @Test
   void should_allow_assertions_on_array_of_properties_extracted_from_given_object_by_name() {
-    // WHEN/THEN
     assertThat(luke).extracting("id", "name")
                     .hasSize(2)
                     .doesNotContainNull();
@@ -56,7 +55,6 @@ class ObjectAssert_extracting_with_String_Array_Test implements NavigationMethod
 
   @Test
   void should_allow_assertions_on_array_of_nested_properties_extracted_from_given_object_by_name() {
-    // WHEN/THEN
     assertThat(luke).extracting("name.first", "name.last")
                     .hasSize(2)
                     .containsExactly("Luke", "Skywalker");
@@ -64,21 +62,18 @@ class ObjectAssert_extracting_with_String_Array_Test implements NavigationMethod
 
   @Test
   void should_allow_assertion_on_mixed_properties_or_fields_with_nested_map_values() {
-    // WHEN/THEN
     assertThat(luke).extracting("id", "name.last", "attributes.side", "relations.sister", "relations.sister.relations.brother.id")
                     .containsExactly(2L, "Skywalker", "light", leia, 2L);
   }
 
   @Test
   void should_follow_map_get_behavior_for_key_with_null_value() {
-    // WHEN/THEN
     assertThat(luke).extracting("relations.brother", "relations.sister", "relations.sister.name.first")
                     .containsExactly(null, leia, "Leia");
   }
 
   @Test
   void should_return_null_tuple_value_if_nested_map_key_does_not_exist() {
-    // WHEN/THEN
     assertThat(luke).extracting("relations.unknown", "relations.sister")
                     .containsExactly(null, leia);
   }

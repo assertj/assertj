@@ -16,67 +16,66 @@
 package org.assertj.tests.guava.api;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
 /**
  * @author Jan Gorman
  */
-public class TableAssert_containsColumns_Test extends TableAssertBaseTest {
+class TableAssert_containsColumns_Test extends TableAssertBaseTest {
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).containsColumns(1, 2));
+    var error = expectAssertionError(() -> assertThat(actual).containsColumns(1, 2));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_pass_if_actual_contains_columns() {
+  void should_pass_if_actual_contains_columns() {
     assertThat(actual).containsColumns(3, 4);
   }
 
   @Test
-  public void should_fail_if_columns_to_look_for_are_null() {
+  void should_fail_if_columns_to_look_for_are_null() {
     // GIVEN
     Integer[] columns = null;
     // WHEN
     Throwable throwable = catchThrowable(() -> assertThat(actual).containsColumns(columns));
     // THEN
-    assertThat(throwable).isInstanceOf(IllegalArgumentException.class)
-                         .hasMessage("The columns to look for should not be null.");
+    then(throwable).isInstanceOf(IllegalArgumentException.class)
+                   .hasMessage("The columns to look for should not be null.");
   }
 
   @Test
-  public void should_fail_if_columns_to_look_for_are_empty() {
+  void should_fail_if_columns_to_look_for_are_empty() {
     // WHEN
     Throwable throwable = catchThrowable(() -> assertThat(actual).containsColumns());
     // THEN
-    assertThat(throwable).isInstanceOf(IllegalArgumentException.class)
-                         .hasMessage("The columns to look for should not be empty.");
+    then(throwable).isInstanceOf(IllegalArgumentException.class)
+                   .hasMessage("The columns to look for should not be empty.");
   }
 
   @Test
-  public void should_fail_if_actual_does_not_contain_columns() {
+  void should_fail_if_actual_does_not_contain_columns() {
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).containsColumns(9, 6));
+    var error = expectAssertionError(() -> assertThat(actual).containsColumns(9, 6));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(format("%n" +
-                                            "Expecting:%n" +
-                                            "  {1={3=Millard Fillmore, 4=Franklin Pierce}, 2={5=Grover Cleveland}}%n" +
-                                            "to contain columns:%n" +
-                                            "  [9, 6]%n" +
-                                            "but could not find:%n" +
-                                            "  [6, 9]"));
+    then(error).hasMessage(format("%n" +
+                                  "Expecting:%n" +
+                                  "  {1={3=Millard Fillmore, 4=Franklin Pierce}, 2={5=Grover Cleveland}}%n" +
+                                  "to contain columns:%n" +
+                                  "  [9, 6]%n" +
+                                  "but could not find:%n" +
+                                  "  [6, 9]"));
   }
 
 }

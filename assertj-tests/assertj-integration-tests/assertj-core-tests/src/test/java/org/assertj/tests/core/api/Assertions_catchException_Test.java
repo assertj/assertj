@@ -15,12 +15,10 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.testkit.ThrowingCallableFactory.codeThrowing;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.mock;
 
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
@@ -34,7 +32,7 @@ class Assertions_catchException_Test {
     // WHEN
     var assertionError = expectAssertionError(code);
     // THEN
-    assertThat(assertionError).hasMessageContainingAll(Exception.class.getName(), Throwable.class.getName());
+    then(assertionError).hasMessageContainingAll(Exception.class.getName(), Throwable.class.getName());
   }
 
   @Test
@@ -56,9 +54,14 @@ class Assertions_catchException_Test {
   }
 
   @Test
-  void catchException_should_catch_mocked_throwable() {
+  void catchException_should_catch_throwable_with_null_stack_trace() {
     // GIVEN
-    Exception exception = mock();
+    Exception exception = new Exception() {
+      @Override
+      public StackTraceElement[] getStackTrace() {
+        return null;
+      }
+    };
     // WHEN
     Throwable actual = catchException(codeThrowing(exception));
     // THEN

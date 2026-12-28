@@ -51,7 +51,6 @@ class UriAssert_hasParameter_String_String_Test {
       "http://assertj.org/news?article=abc%26page%3D5,  abc&page=5",  // expected escaped
   })
   void should_pass_if_parameter_with_expected_value_is_found(URI uri, String expected) {
-    // WHEN/THEN
     assertThat(uri).hasParameter("article", expected);
   }
 

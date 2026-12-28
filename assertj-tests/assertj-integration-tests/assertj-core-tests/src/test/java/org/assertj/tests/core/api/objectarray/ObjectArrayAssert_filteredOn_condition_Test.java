@@ -30,7 +30,7 @@ class ObjectArrayAssert_filteredOn_condition_Test extends ObjectArrayAssert_filt
 
   @Override
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     super.setUp();
     oldEmployees = new Condition<Employee>("old employees") {
       @Override

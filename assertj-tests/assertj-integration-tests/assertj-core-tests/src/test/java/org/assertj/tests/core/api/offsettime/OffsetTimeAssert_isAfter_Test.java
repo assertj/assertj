@@ -18,10 +18,11 @@ package org.assertj.tests.core.api.offsettime;
 import static java.lang.String.format;
 import static java.time.OffsetTime.parse;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.fail;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.OffsetTime;
 
@@ -41,20 +42,24 @@ class OffsetTimeAssert_isAfter_Test extends OffsetTimeAssertBaseTest {
 
   @Test
   void test_isAfter_assertion_error_message() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(parse("03:00:05.123Z")).isAfter(parse("03:00:05.123456789Z")))
-                                                   .withMessage(format("%n" +
-                                                                       "Expecting actual:%n" +
-                                                                       "  03:00:05.123Z%n" +
-                                                                       "to be strictly after:%n" +
-                                                                       "  03:00:05.123456789Z%n"));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(parse("03:00:05.123Z")).isAfter(parse("03:00:05.123456789Z")));
+    // THEN
+    then(assertionError).hasMessage(format("%n" +
+                                           "Expecting actual:%n" +
+                                           "  03:00:05.123Z%n" +
+                                           "to be strictly after:%n" +
+                                           "  03:00:05.123456789Z%n"));
   }
 
   @Test
   void should_fail_if_actual_is_null() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> {
-      OffsetTime actual = null;
-      assertThat(actual).isAfter(OffsetTime.now());
-    }).withMessage(actualIsNull());
+    // GIVEN
+    OffsetTime actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isAfter(OffsetTime.now()));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
   @Test

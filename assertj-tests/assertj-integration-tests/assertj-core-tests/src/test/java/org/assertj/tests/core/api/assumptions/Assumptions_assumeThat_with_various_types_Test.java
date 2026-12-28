@@ -28,7 +28,6 @@ import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Maps.newHashMap;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssumptionNotMetException;
-import static org.mockito.Mockito.mock;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -44,6 +43,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Spliterator;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Future;
 import java.util.stream.Stream;
 
@@ -286,7 +286,7 @@ class Assumptions_assumeThat_with_various_types_Test {
             assumeThat(actual).hasNoPort();
           }
         },
-        new AssumptionRunner<Future<?>>(mock(Future.class)) {
+        new AssumptionRunner<Future<?>>(new CompletableFuture<>()) {
           @Override
           public void runFailingAssumption() {
             assumeThat(actual).isDone();

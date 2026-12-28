@@ -20,7 +20,6 @@ import static java.util.Arrays.copyOf;
 import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.filter.Filters.filter;
-import static org.assertj.core.description.Description.mostRelevantDescription;
 import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.extractor.Extractors.extractedDescriptionOf;
 import static org.assertj.core.extractor.Extractors.extractedDescriptionOfMethod;
@@ -1977,7 +1976,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
       String extractedDescription = extractedDescriptionOf(fieldOrProperty);
       isNotNull(extractedDescription);
       Object[] values = FieldsOrPropertiesExtractor.extract(actual, byName(fieldOrProperty));
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstance(newArrayList(values)).withAssertionState(myself).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -2034,7 +2033,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
       isNotNull(extractedDescription);
       @SuppressWarnings("unchecked")
       List<P> values = (List<P>) FieldsOrPropertiesExtractor.extract(asList(actual), byName(fieldOrProperty));
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstance(values).withAssertionState(myself).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -2094,7 +2093,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
       String extractedDescription = extractedDescriptionOf(propertiesOrFields);
       isNotNull(extractedDescription);
       List<Tuple> values = FieldsOrPropertiesExtractor.extract(asList(actual), byName(propertiesOrFields));
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstance(values).withAssertionState(myself).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -2391,7 +2390,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
       isNotNull(extractedDescription);
       @SuppressWarnings("unchecked")
       P[] values = (P[]) FieldsOrPropertiesExtractor.extract(actual, resultOf(method));
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstance(newArrayList(values)).withAssertionState(myself).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -3765,7 +3764,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
   }
 
   private ObjectAssert<ELEMENT> toAssert(ELEMENT value, String description) {
-    return new ObjectAssert<>(value).withAssertionState(myself).as(description);
+    return new ObjectAssert<>(value).withAssertionState(myself).as("%s", description);
   }
 
   // lazy init TypeComparators

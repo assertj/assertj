@@ -15,10 +15,10 @@
  */
 package org.assertj.tests.guava.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
@@ -28,35 +28,33 @@ import com.google.common.base.Optional;
  * @author Kornel
  * @author Joel Costigliola
  */
-public class OptionalAssert_isAbsent_Test {
+class OptionalAssert_isAbsent_Test {
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     Optional<String> actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).isAbsent());
+    var error = expectAssertionError(() -> assertThat(actual).isAbsent());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_when_expected_present_optional_is_absent() {
+  void should_fail_when_expected_present_optional_is_absent() {
     // GIVEN
     final Optional<String> actual = Optional.of("X");
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).isAbsent());
+    var error = expectAssertionError(() -> assertThat(actual).isAbsent());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage("Expecting Optional to contain nothing (absent Optional) but contained \"X\"");
+    then(error).hasMessage("Expecting Optional to contain nothing (absent Optional) but contained \"X\"");
   }
 
   @Test
-  public void should_pass_when_optional_is_absent() {
+  void should_pass_when_optional_is_absent() {
     // GIVEN
     final Optional<String> testedOptional = Optional.absent();
-    // THEN
+    // WHEN/THEN
     assertThat(testedOptional).isAbsent();
   }
 

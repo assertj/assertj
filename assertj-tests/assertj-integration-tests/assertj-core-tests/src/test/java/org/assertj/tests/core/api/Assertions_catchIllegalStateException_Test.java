@@ -15,12 +15,10 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchIllegalStateException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.testkit.ThrowingCallableFactory.codeThrowing;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.mock;
 
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
@@ -34,7 +32,7 @@ class Assertions_catchIllegalStateException_Test {
     // WHEN
     var assertionError = expectAssertionError(code);
     // THEN
-    assertThat(assertionError).hasMessageContainingAll(IllegalStateException.class.getName(), Exception.class.getName());
+    then(assertionError).hasMessageContainingAll(IllegalStateException.class.getName(), Exception.class.getName());
   }
 
   @Test
@@ -56,9 +54,14 @@ class Assertions_catchIllegalStateException_Test {
   }
 
   @Test
-  void catchIllegalStateException_should_catch_mocked_throwable() {
+  void catchIllegalStateException_should_catch_throwable_with_null_stack_trace() {
     // GIVEN
-    IllegalStateException illegalStateException = mock();
+    IllegalStateException illegalStateException = new IllegalStateException() {
+      @Override
+      public StackTraceElement[] getStackTrace() {
+        return null;
+      }
+    };
     // WHEN
     Throwable actual = catchIllegalStateException(codeThrowing(illegalStateException));
     // THEN

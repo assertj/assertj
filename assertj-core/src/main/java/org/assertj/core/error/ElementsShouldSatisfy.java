@@ -16,7 +16,7 @@
 package org.assertj.core.error;
 
 import static java.util.stream.Collectors.joining;
-import static org.assertj.core.util.Strings.escapePercent;
+import static org.assertj.core.error.UnsatisfiedRequirement.unquotedErrors;
 
 import java.util.List;
 import java.util.Map;
@@ -85,18 +85,18 @@ public class ElementsShouldSatisfy extends BasicErrorMessageFactory {
 
   private ElementsShouldSatisfy(String message, Object actual, List<UnsatisfiedRequirement> elementsNotSatisfyingRequirements,
                                 AssertionInfo info) {
-    super(message + UnsatisfiedRequirement.describeErrors(elementsNotSatisfyingRequirements, info), actual);
+    super(message + "%s", actual, unquotedErrors(elementsNotSatisfyingRequirements, info));
   }
 
   private ElementsShouldSatisfy(String message, Object actual, Map<Integer, UnsatisfiedRequirement> unsatisfiedRequirements,
                                 AssertionInfo info) {
-    super(message + describeErrors(unsatisfiedRequirements, info), actual);
+    super(message + "%s", actual, describeErrors(unsatisfiedRequirements, info));
   }
 
-  private static String describeErrors(Map<Integer, UnsatisfiedRequirement> unsatisfiedRequirements, AssertionInfo info) {
-    return escapePercent(unsatisfiedRequirements.entrySet().stream()
-                                                .map(requirementAtIndex -> describe(requirementAtIndex, info))
-                                                .collect(joining("%n%n".formatted())));
+  private static CharSequence describeErrors(Map<Integer, UnsatisfiedRequirement> unsatisfiedRequirements, AssertionInfo info) {
+    return unquotedString(unsatisfiedRequirements.entrySet().stream()
+                                                 .map(requirementAtIndex -> describe(requirementAtIndex, info))
+                                                 .collect(joining("%n%n".formatted())));
   }
 
   private static String describe(Entry<Integer, UnsatisfiedRequirement> requirementsAtIndex, AssertionInfo info) {

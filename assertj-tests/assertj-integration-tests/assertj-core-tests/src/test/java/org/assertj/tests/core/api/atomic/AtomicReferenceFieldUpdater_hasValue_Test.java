@@ -16,9 +16,10 @@
 package org.assertj.tests.core.api.atomic;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveValue.shouldHaveValue;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
@@ -36,29 +37,36 @@ class AtomicReferenceFieldUpdater_hasValue_Test {
 
   @Test
   void should_fail_when_atomicReference_is_null() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat((AtomicReferenceFieldUpdater<Person, String>) null).hasValue("Frodo",
-                                                                                                                                             person))
-                                                   .withMessage(actualIsNull());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat((AtomicReferenceFieldUpdater<Person, String>) null).hasValue("Frodo",
+                                                                                                                            person));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
   @Test
   void should_fail_if_expected_value_is_null_and_does_not_contain_expected_value() {
+    // GIVEN
     AtomicReferenceFieldUpdater<Person, String> fieldUpdater = AtomicReferenceFieldUpdater.newUpdater(Person.class, String.class,
                                                                                                       "name");
     fieldUpdater.set(person, "Frodo");
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(fieldUpdater).hasValue(null, person))
-                                                   .withMessage(shouldHaveValue(fieldUpdater, person.name, null,
-                                                                                person).create());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(fieldUpdater).hasValue(null, person));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveValue(fieldUpdater, person.name, null,
+                                                    person).create());
   }
 
   @Test
   void should_fail_if_atomicReferenceFieldUpdater_does_not_contain_expected_value() {
+    // GIVEN
     AtomicReferenceFieldUpdater<Person, String> fieldUpdater = AtomicReferenceFieldUpdater.newUpdater(Person.class, String.class,
                                                                                                       "name");
-
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(fieldUpdater).hasValue("Frodo", person))
-                                                   .withMessage(shouldHaveValue(fieldUpdater, person.name, "Frodo",
-                                                                                person).create());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(fieldUpdater).hasValue("Frodo", person));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveValue(fieldUpdater, person.name, "Frodo",
+                                                    person).create());
   }
 
   @Test

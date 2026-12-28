@@ -15,11 +15,10 @@
  */
 package org.assertj.tests.core.description;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import org.assertj.core.description.Description;
+import org.assertj.tests.core.testkit.TestDescription;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -30,30 +29,9 @@ class Description_toString_Test {
   @Test
   void should_return_value_in_toString() {
     // GIVEN
-    ValueSource valueSource = mock();
-    given(valueSource.value()).willReturn("Yoda");
-    Description underTest = new TestDescription(valueSource);
+    Description underTest = new TestDescription("Yoda");
     // WHEN/THEN
-    assertThat(underTest).hasToString("Yoda");
-  }
-
-  interface ValueSource {
-    String value();
-  }
-
-  private static class TestDescription extends Description {
-
-    private final ValueSource source;
-
-    TestDescription(ValueSource source) {
-      this.source = source;
-    }
-
-    @Override
-    public String value() {
-      return source.value();
-    }
-
+    then(underTest).hasToString("Yoda");
   }
 
 }

@@ -17,6 +17,7 @@ package org.assertj.tests.core.internal.inputstreams;
 
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -65,14 +66,14 @@ class Diff_diff_InputStream_Test {
     // WHEN
     List<Delta<String>> diffs = diff.diff(actual, expected);
     // THEN
-    assertThat(diffs).hasSize(1);
-    assertThat(diffs.get(0)).hasToString(format("Changed content at line 2:%n"
-                                                + "expecting:%n"
-                                                + "  [\"line0\",%n"
-                                                + "   \"line1\"]%n"
-                                                + "but was:%n"
-                                                + "  [\"line_0\",%n"
-                                                + "   \"line_1\"]%n"));
+    then(diffs).hasSize(1);
+    then(diffs.get(0)).hasToString(format("Changed content at line 2:%n"
+                                          + "expecting:%n"
+                                          + "  [\"line0\",%n"
+                                          + "   \"line1\"]%n"
+                                          + "but was:%n"
+                                          + "  [\"line_0\",%n"
+                                          + "   \"line_1\"]%n"));
   }
 
   @Test

@@ -45,7 +45,6 @@ class CharSequenceAssert_containsWhitespaces_Test {
       "a \n\r  b"
   })
   void should_pass_if_actual_contains_whitespaces(String actual) {
-    // WHEN/THEN
     assertThat(actual).containsWhitespaces();
   }
 

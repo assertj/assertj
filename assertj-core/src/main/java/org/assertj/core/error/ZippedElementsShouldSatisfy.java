@@ -16,7 +16,6 @@
 package org.assertj.core.error;
 
 import static java.util.stream.Collectors.toList;
-import static org.assertj.core.util.Strings.escapePercent;
 
 import java.util.List;
 
@@ -44,21 +43,20 @@ public class ZippedElementsShouldSatisfy extends BasicErrorMessageFactory {
 
   private ZippedElementsShouldSatisfy(AssertionInfo info, Iterable<?> actual, Iterable<?> other,
                                       List<ZipSatisfyError> zipSatisfyErrors) {
-    // no use of %s for describe(zipSatisfyErrors) to avoid extra "" but need to make sure there is no extra/unwanted format flag
     super("%n" +
           "Expecting zipped elements of:%n" +
           "  %s%n" +
           "and:%n" +
           "  %s%n" +
-          "to satisfy given requirements but these zipped elements did not:" + describe(info, zipSatisfyErrors),
-          actual, other);
+          "to satisfy given requirements but these zipped elements did not:%s",
+          actual, other, describe(info, zipSatisfyErrors));
   }
 
-  private static String describe(AssertionInfo info, List<ZipSatisfyError> zipSatisfyErrors) {
+  private static CharSequence describe(AssertionInfo info, List<ZipSatisfyError> zipSatisfyErrors) {
     List<String> errorsToStrings = zipSatisfyErrors.stream()
                                                    .map(error -> ZipSatisfyError.describe(info, error))
                                                    .collect(toList());
-    return escapePercent(DELIMITER + String.join(DELIMITER, errorsToStrings));
+    return unquotedString(DELIMITER + String.join(DELIMITER, errorsToStrings));
   }
 
   /** Describes one pair of zipped elements that failed its requirement. */

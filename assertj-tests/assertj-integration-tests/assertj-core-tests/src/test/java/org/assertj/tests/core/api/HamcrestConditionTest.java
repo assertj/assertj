@@ -16,6 +16,7 @@
 package org.assertj.tests.core.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.HamcrestCondition.matching;
 import static org.assertj.core.util.Lists.list;
 import static org.hamcrest.Matchers.empty;
@@ -34,10 +35,10 @@ class HamcrestConditionTest {
     // GIVEN
     Condition<String> aStringContainingA = new HamcrestCondition<>(containsString("a"));
     // THEN
-    assertThat("abc").is(aStringContainingA)
-                     .has(aStringContainingA)
-                     .satisfies(aStringContainingA);
-    assertThat("bc").isNot(aStringContainingA);
+    then("abc").is(aStringContainingA)
+               .has(aStringContainingA)
+               .satisfies(aStringContainingA);
+    then("bc").isNot(aStringContainingA);
   }
 
   @Test
@@ -46,10 +47,10 @@ class HamcrestConditionTest {
     Collection<? extends CharSequence> emptyIterable = list();
     Collection<? extends CharSequence> oneElementIterable = list("item");
     // THEN
-    assertThat(emptyIterable).is(new HamcrestCondition<>(empty()))
-                             .has(new HamcrestCondition<>(empty()))
-                             .satisfies(new HamcrestCondition<>(empty()));
-    assertThat(oneElementIterable).isNot(new HamcrestCondition<>(empty()));
+    then(emptyIterable).is(new HamcrestCondition<>(empty()))
+                       .has(new HamcrestCondition<>(empty()))
+                       .satisfies(new HamcrestCondition<>(empty()));
+    then(oneElementIterable).isNot(new HamcrestCondition<>(empty()));
   }
 
   @Test

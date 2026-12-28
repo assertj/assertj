@@ -54,14 +54,14 @@ public class ShouldHaveSameDimensionsAs extends BasicErrorMessageFactory {
   private ShouldHaveSameDimensionsAs(Object actual, Object expected, Object actualSize, Object expectedSize) {
     // format the sizes in a standard way, otherwise if we use (for ex) an Hexadecimal representation
     // it will format sizes in hexadecimal while we only want actual to be formatted in hexadecimal
-    super(format("%n"
-                 + "Actual and expected should have same dimensions but actual and expected have different number of rows.%n"
-                 + "Actual has %s rows while expected has %s.%n"
-                 + "Actual was:%n"
-                 + "  %s%n"
-                 + "Expected was:%n"
-                 + "  %s", actualSize, expectedSize, "%s", "%s"),
-          actual, expected);
+    super("%n"
+          + "Actual and expected should have same dimensions but actual and expected have different number of rows.%n"
+          + "Actual has %s rows while expected has %s.%n"
+          + "Actual was:%n"
+          + "  %s%n"
+          + "Expected was:%n"
+          + "  %s",
+          unquotedString(String.valueOf(actualSize)), unquotedString(String.valueOf(expectedSize)), actual, expected);
   }
 
   private ShouldHaveSameDimensionsAs(int rowIndex, int actualRowSize, int expectedRowSize, Object actualRow, Object expectedRow,

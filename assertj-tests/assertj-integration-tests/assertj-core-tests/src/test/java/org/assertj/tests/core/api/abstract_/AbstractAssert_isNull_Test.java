@@ -37,7 +37,7 @@ class AbstractAssert_isNull_Test {
     // GIVEN
     Object actual = null;
     // WHEN/THEN
-    assertThat(actual).isNull();
+    then(actual).isNull();
   }
 
   @Test

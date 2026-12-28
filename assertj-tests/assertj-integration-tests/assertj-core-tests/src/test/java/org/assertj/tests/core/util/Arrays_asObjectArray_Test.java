@@ -17,6 +17,7 @@ package org.assertj.tests.core.util;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Arrays.asObjectArray;
 
@@ -47,8 +48,8 @@ class Arrays_asObjectArray_Test {
     // WHEN
     Throwable throwable = arrayValuesCall(notArray);
     // THEN
-    assertThat(throwable).isInstanceOf(IllegalArgumentException.class)
-                         .hasMessage(error);
+    then(throwable).isInstanceOf(IllegalArgumentException.class)
+                   .hasMessage(error);
   }
 
   private static Throwable arrayValuesCall(final Object actual) {

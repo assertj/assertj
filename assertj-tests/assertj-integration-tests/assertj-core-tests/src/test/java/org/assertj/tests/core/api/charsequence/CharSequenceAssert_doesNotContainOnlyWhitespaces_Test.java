@@ -40,7 +40,6 @@ class CharSequenceAssert_doesNotContainOnlyWhitespaces_Test {
       "\u202F"  // non-breaking space
   })
   void should_pass_if_actual_does_not_contain_only_whitespaces(String actual) {
-    // WHEN/THEN
     assertThat(actual).doesNotContainOnlyWhitespaces();
   }
 

@@ -23,7 +23,6 @@ import static java.util.stream.StreamSupport.stream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.IterableSizeAssert.nullIterableSizeAssert;
 import static org.assertj.core.api.filter.Filters.filter;
-import static org.assertj.core.description.Description.mostRelevantDescription;
 import static org.assertj.core.error.ConditionAndGroupGenericParameterTypeShouldBeTheSame.shouldBeSameGenericBetweenIterableAndCondition;
 import static org.assertj.core.error.ElementsShouldBe.elementsShouldBe;
 import static org.assertj.core.error.ElementsShouldBeAtLeast.elementsShouldBeAtLeast;
@@ -1010,7 +1009,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
       String extractedDescription = extractedDescriptionOf(propertyOrField);
       isNotNull(extractedDescription);
       List<Object> values = FieldsOrPropertiesExtractor.extract(actual, byName(propertyOrField));
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstanceForMethodsChangingElementType(values).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -1107,7 +1106,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
       String extractedDescription = extractedDescriptionOfMethod(method);
       isNotNull(extractedDescription);
       List<P> values = (List<P>) FieldsOrPropertiesExtractor.extract(actual, resultOf(method));
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstanceForMethodsChangingElementType(values).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -1200,7 +1199,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
       String extractedDescription = extractedDescriptionOf(propertyOrField);
       isNotNull(extractedDescription);
       List<P> values = (List<P>) FieldsOrPropertiesExtractor.extract(actual, byName(propertyOrField));
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstanceForMethodsChangingElementType(values).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -1295,7 +1294,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
       String extractedDescription = extractedDescriptionOf(propertiesOrFields);
       isNotNull(extractedDescription);
       List<Tuple> values = FieldsOrPropertiesExtractor.extract(actual, byName(propertiesOrFields));
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstanceForMethodsChangingElementType(values).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -1793,7 +1792,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
       List<Object> extractedValues = FieldsOrPropertiesExtractor.extract(actual, byName(fieldOrPropertyNames)).stream()
                                                                 .flatMap(tuple -> tuple.toList().stream())
                                                                 .collect(toList());
-      String description = mostRelevantDescription(info.description(), flatExtractingDescription);
+      Description description = info.descriptionOrDefault(flatExtractingDescription);
       return newListAssertInstanceForMethodsChangingElementType(extractedValues).withAssertionState(myself).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -2977,7 +2976,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   @SuppressWarnings("unchecked")
   private ELEMENT_ASSERT internalElement(int index) {
     isNotEmpty();
-    assertThat(index).describedAs(navigationDescription("check index validity"))
+    assertThat(index).describedAs("%s", navigationDescription("check index validity"))
                      .isBetween(0, IterableUtil.sizeOf(actual) - 1);
     ELEMENT elementAtIndex;
     if (actual instanceof @SuppressWarnings("rawtypes") List list) {
@@ -3098,7 +3097,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
    */
   @SuppressWarnings("unchecked")
   protected ELEMENT_ASSERT toAssert(ELEMENT value, String description) {
-    return toAssert(value).withAssertionState(myself).as(description);
+    return toAssert(value).withAssertionState(myself).as("%s", description);
   }
 
   /**

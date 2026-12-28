@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.util;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Streams.stream;
 
@@ -32,7 +32,7 @@ class Streams_stream_Test {
     // WHEN
     Stream<String> stream = stream(iterable);
     // THEN
-    assertThat(stream).containsExactly("a", "b", "c");
+    then(stream).containsExactly("a", "b", "c");
   }
 
 }

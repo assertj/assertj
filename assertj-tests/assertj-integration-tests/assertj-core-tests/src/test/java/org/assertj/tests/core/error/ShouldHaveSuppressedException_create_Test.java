@@ -21,6 +21,7 @@ import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION
 import static org.assertj.core.error.ShouldHaveSuppressedException.shouldHaveSuppressedException;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
 import static org.assertj.core.util.Arrays.array;
+import static org.assertj.core.util.Throwables.getStackTrace;
 
 import org.assertj.core.description.TextDescription;
 import org.assertj.core.error.ErrorMessageFactory;
@@ -46,8 +47,54 @@ class ShouldHaveSuppressedException_create_Test {
                                    "to have a suppressed exception with the following type and message:%n" +
                                    "  \"java.lang.IllegalArgumentException\" / \"foo\"%n" +
                                    "but could not find any in actual's suppressed exceptions:%n" +
-                                   "  %s",
+                                   "  %s%n" +
+                                   "Throwable that failed the check:%n%s",
                                    STANDARD_REPRESENTATION.toStringOf(actual),
-                                   STANDARD_REPRESENTATION.toStringOf(array(suppressedException1, suppressedException2))));
+                                   STANDARD_REPRESENTATION.toStringOf(array(suppressedException1, suppressedException2)),
+                                   getStackTrace(actual)));
+  }
+
+  @Test
+  void should_create_error_message_when_actual_has_no_suppressed_exceptions() {
+    // GIVEN
+    Throwable actual = new Throwable("boom");
+    ErrorMessageFactory factory = shouldHaveSuppressedException(actual, new IllegalArgumentException("foo"));
+    // WHEN
+    String message = factory.create(new TextDescription("Test"), CONFIGURATION_PROVIDER.representation());
+    // THEN
+    then(message).isEqualTo(format("[Test] %n" +
+                                   "Expecting actual:%n" +
+                                   "  %s%n" +
+                                   "to have a suppressed exception with the following type and message:%n" +
+                                   "  \"java.lang.IllegalArgumentException\" / \"foo\"%n" +
+                                   "but could not find any in actual's suppressed exceptions:%n" +
+                                   "  %s%n" +
+                                   "Throwable that failed the check:%n%s",
+                                   STANDARD_REPRESENTATION.toStringOf(actual),
+                                   STANDARD_REPRESENTATION.toStringOf(array(actual.getSuppressed())),
+                                   getStackTrace(actual)));
+  }
+
+  @Test
+  void should_create_error_message_escaping_percent() {
+    // GIVEN
+    Throwable actual = new Throwable("boom 50%");
+    IllegalArgumentException suppressedException = new IllegalArgumentException("invalid arg %3A");
+    actual.addSuppressed(suppressedException);
+    ErrorMessageFactory factory = shouldHaveSuppressedException(actual, new IllegalArgumentException("foo"));
+    // WHEN
+    String message = factory.create(new TextDescription("Test"), CONFIGURATION_PROVIDER.representation());
+    // THEN
+    then(message).isEqualTo(format("[Test] %n" +
+                                   "Expecting actual:%n" +
+                                   "  %s%n" +
+                                   "to have a suppressed exception with the following type and message:%n" +
+                                   "  \"java.lang.IllegalArgumentException\" / \"foo\"%n" +
+                                   "but could not find any in actual's suppressed exceptions:%n" +
+                                   "  %s%n" +
+                                   "Throwable that failed the check:%n%s",
+                                   STANDARD_REPRESENTATION.toStringOf(actual),
+                                   STANDARD_REPRESENTATION.toStringOf(array(suppressedException)),
+                                   getStackTrace(actual)));
   }
 }

@@ -16,7 +16,8 @@
 package org.assertj.tests.core.api.atomic.long_;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -26,10 +27,13 @@ class AtomicLongAssert_info_Test {
 
   @Test
   void should_honor_info_update() {
+    // GIVEN
     String assertionDescription = "ssss";
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(new AtomicLong(0)).as(assertionDescription)
-                                                                                                  .hasValueLessThan(-1L))
-                                                   .withMessageContaining(assertionDescription);
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(new AtomicLong(0)).as(assertionDescription)
+                                                                                 .hasValueLessThan(-1L));
+    // THEN
+    then(assertionError).hasMessageContaining(assertionDescription);
   }
 
 }

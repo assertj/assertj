@@ -16,11 +16,11 @@
 package org.assertj.tests.core.api.atomic.reference;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicReference;
 
-import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
 
 class AtomicReferenceAssert_overridingErrorMessage_Test {
@@ -31,9 +31,9 @@ class AtomicReferenceAssert_overridingErrorMessage_Test {
     String error = "ssss";
     AtomicReference<String> actual = new AtomicReference<>("foo");
     // WHEN
-    ThrowingCallable code = () -> assertThat(actual).withFailMessage(error).hasValue("bar");
+    var assertionError = expectAssertionError(() -> assertThat(actual).withFailMessage(error).hasValue("bar"));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
   @Test
@@ -42,9 +42,9 @@ class AtomicReferenceAssert_overridingErrorMessage_Test {
     String error = "ssss";
     AtomicReference<String> actual = new AtomicReference<>("foo");
     // WHEN
-    ThrowingCallable code = () -> assertThat(actual).withFailMessage(error).hasValue("bar");
+    var assertionError = expectAssertionError(() -> assertThat(actual).withFailMessage(error).hasValue("bar"));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
   @Test
@@ -53,9 +53,9 @@ class AtomicReferenceAssert_overridingErrorMessage_Test {
     String error = "ssss";
     AtomicReference<String> actual = new AtomicReference<>("foo");
     // WHEN
-    ThrowingCallable code = () -> assertThat(actual).withFailMessage(() -> error).hasValue("bar");
+    var assertionError = expectAssertionError(() -> assertThat(actual).withFailMessage(() -> error).hasValue("bar"));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
   @Test
@@ -64,9 +64,9 @@ class AtomicReferenceAssert_overridingErrorMessage_Test {
     String error = "ssss";
     AtomicReference<String> actual = new AtomicReference<>("foo");
     // WHEN
-    ThrowingCallable code = () -> assertThat(actual).withFailMessage(() -> error).hasValue("bar");
+    var assertionError = expectAssertionError(() -> assertThat(actual).withFailMessage(() -> error).hasValue("bar"));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContaining(error);
+    then(assertionError).hasMessageContaining(error);
   }
 
 }

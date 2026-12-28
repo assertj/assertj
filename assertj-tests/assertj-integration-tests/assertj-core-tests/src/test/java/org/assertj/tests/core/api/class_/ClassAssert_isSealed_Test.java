@@ -51,7 +51,6 @@ class ClassAssert_isSealed_Test {
 
   @Test
   void should_pass_if_actual_is_sealed() {
-    // WHEN/THEN
     assertThat(SealedClass.class).isSealed();
   }
 

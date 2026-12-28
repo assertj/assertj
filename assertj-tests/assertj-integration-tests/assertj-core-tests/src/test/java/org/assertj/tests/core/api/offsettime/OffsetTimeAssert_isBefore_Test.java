@@ -17,10 +17,11 @@ package org.assertj.tests.core.api.offsettime;
 
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.fail;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.OffsetTime;
 import java.time.ZoneOffset;
@@ -46,25 +47,29 @@ class OffsetTimeAssert_isBefore_Test extends OffsetTimeAssertBaseTest {
 
   @Test
   void test_isBefore_assertion_error_message() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(OffsetTime.of(3, 0, 5, 0,
-                                                                                              ZoneOffset.UTC)).isBefore(OffsetTime.of(3,
-                                                                                                                                      0,
-                                                                                                                                      4,
-                                                                                                                                      0,
-                                                                                                                                      ZoneOffset.UTC)))
-                                                   .withMessage(format("%n" +
-                                                                       "Expecting actual:%n" +
-                                                                       "  03:00:05Z%n" +
-                                                                       "to be strictly before:%n" +
-                                                                       "  03:00:04Z%n"));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(OffsetTime.of(3, 0, 5, 0,
+                                                                             ZoneOffset.UTC)).isBefore(OffsetTime.of(3,
+                                                                                                                     0,
+                                                                                                                     4,
+                                                                                                                     0,
+                                                                                                                     ZoneOffset.UTC)));
+    // THEN
+    then(assertionError).hasMessage(format("%n" +
+                                           "Expecting actual:%n" +
+                                           "  03:00:05Z%n" +
+                                           "to be strictly before:%n" +
+                                           "  03:00:04Z%n"));
   }
 
   @Test
   void should_fail_if_actual_is_null() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> {
-      OffsetTime actual = null;
-      assertThat(actual).isBefore(OffsetTime.now());
-    }).withMessage(actualIsNull());
+    // GIVEN
+    OffsetTime actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isBefore(OffsetTime.now()));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
   @Test

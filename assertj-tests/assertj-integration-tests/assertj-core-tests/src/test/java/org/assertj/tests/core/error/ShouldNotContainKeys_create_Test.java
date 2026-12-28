@@ -42,7 +42,7 @@ class ShouldNotContainKeys_create_Test {
   private Map<?, ?> map;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     map = Maps.mapOf(entry("name", "Yoda"), entry("color", "green"));
   }
 

@@ -34,7 +34,7 @@ class ShouldBeEqual_equals_hashCode_Test {
   private static ShouldBeEqual factory;
 
   @BeforeAll
-  public static void setUpOnce() {
+  static void setUpOnce() {
     factory = shouldBeEqual("Yoda", "Luke", new StandardRepresentation());
   }
 

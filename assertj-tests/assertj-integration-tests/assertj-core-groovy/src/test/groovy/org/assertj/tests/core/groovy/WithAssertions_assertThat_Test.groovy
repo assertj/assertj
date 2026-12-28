@@ -20,13 +20,10 @@ import org.assertj.core.api.AbstractStringAssert
 import org.assertj.core.api.WithAssertions
 import org.junit.jupiter.api.Test
 
-import static org.mockito.Answers.CALLS_REAL_METHODS
-import static org.mockito.Mockito.mock
-
 @CompileStatic
 class WithAssertions_assertThat_Test {
 
-  private final WithAssertions underTest = mock(WithAssertions, CALLS_REAL_METHODS)
+  private final WithAssertions underTest = new WithAssertions() {}
 
   @Test
   void should_accept_dollar_slashy_strings() {

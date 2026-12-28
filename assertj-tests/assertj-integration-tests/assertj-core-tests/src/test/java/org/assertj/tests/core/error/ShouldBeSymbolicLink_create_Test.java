@@ -17,7 +17,6 @@ package org.assertj.tests.core.error;
 
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeSymbolicLink.shouldBeSymbolicLink;
-import static org.mockito.Mockito.mock;
 
 import java.nio.file.Path;
 
@@ -29,7 +28,7 @@ class ShouldBeSymbolicLink_create_Test {
   @Test
   void should_create_error_message() {
     // GIVEN
-    final Path actual = mock(Path.class);
+    final Path actual = Path.of("actual");
     // WHEN
     String actualMessage = shouldBeSymbolicLink(actual).create(new TextDescription("Test"));
     // THEN

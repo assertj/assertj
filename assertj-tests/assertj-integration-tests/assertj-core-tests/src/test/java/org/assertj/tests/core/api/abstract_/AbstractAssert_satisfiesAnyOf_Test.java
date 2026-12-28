@@ -129,7 +129,7 @@ class AbstractAssert_satisfiesAnyOf_Test {
     // THEN
     var assertionError = expectAssertionError(failingAssertionCode);
     // THEN
-    assertThat(assertionError).hasMessageContaining("fail empty");
+    then(assertionError).hasMessageContaining("fail empty");
   }
 
   @Test

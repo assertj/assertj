@@ -32,27 +32,27 @@ class Iterable_generics_with_varargs_Test {
 
   @SuppressWarnings({ "unchecked", "rawtypes" })
   @Test
-  void testWithoutGenerics() {
+  void test_without_generics() {
     List strings = asList("a", "b", "c");
     assertThat(strings).contains("a", "b");
   }
 
   @Test
-  void testConcreteType() {
+  void test_concrete_type() {
     List<String> strings = asList("a", "b", "c");
     assertThat(strings).contains("a", "b");
   }
 
   @Test
   @Disabled
-  void testListAssertWithGenerics() {
+  void test_list_assert_with_generics() {
     // List<? extends String> strings = asList("a", "b", "c");
     // does not compile as Java 8 is stricter with generics ...
     // assertThat(strings).contains("a", "b");
   }
 
   @Test
-  void testListAssertWithGenericsAndExtracting() {
+  void test_list_assert_with_generics_and_extracting() {
     List<? extends String> strings = asList("a", "b", "c");
     Function<? super String, String> doubleFunction = new Function<String, String>() {
       @Override

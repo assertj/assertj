@@ -17,7 +17,7 @@ package org.assertj.tests.core.api;
 
 import static java.util.concurrent.CompletableFuture.completedFuture;
 import static java.util.concurrent.atomic.AtomicReferenceFieldUpdater.newUpdater;
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.api.InstanceOfAssertFactories.ARRAY;
 import static org.assertj.core.api.InstanceOfAssertFactories.ATOMIC_BOOLEAN;
 import static org.assertj.core.api.InstanceOfAssertFactories.ATOMIC_INTEGER;
@@ -183,8 +183,8 @@ class SoftAssertions_combined_with_asInstanceOf_Test extends BaseAssertionsTest 
           .startsWith("b");
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(1);
-    assertThat(errorsCollected.get(0)).hasMessageContaining("[startsWith]");
+    then(errorsCollected).hasSize(1);
+    then(errorsCollected.get(0)).hasMessageContaining("[startsWith]");
   }
 
   @ParameterizedTest(name = "with {1}")

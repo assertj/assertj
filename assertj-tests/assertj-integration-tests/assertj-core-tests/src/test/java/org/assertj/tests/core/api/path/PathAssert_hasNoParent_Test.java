@@ -23,11 +23,10 @@ import static org.assertj.core.error.ShouldHaveNoParent.shouldHaveNoParent;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.testkit.PathFactory.tryToCreateSymbolicLink;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 
 import org.junit.jupiter.api.Test;
@@ -49,15 +48,13 @@ class PathAssert_hasNoParent_Test {
   }
 
   @Test
-  void should_rethrow_IOException_as_UncheckedIOException_if_actual_cannot_be_resolved() throws IOException {
+  void should_rethrow_IOException_as_UncheckedIOException_if_actual_cannot_be_resolved() {
     // GIVEN
-    Path actual = mock(Path.class);
-    IOException exception = new IOException("boom!");
-    given(actual.toRealPath()).willThrow(exception);
+    Path actual = tempDir.resolve("non-existent");
     // WHEN
     var uncheckedIOException = catchThrowableOfType(UncheckedIOException.class, () -> assertThat(actual).hasNoParent());
     // THEN
-    then(uncheckedIOException).hasCause(exception);
+    then(uncheckedIOException).hasCauseInstanceOf(NoSuchFileException.class);
   }
 
   @Test

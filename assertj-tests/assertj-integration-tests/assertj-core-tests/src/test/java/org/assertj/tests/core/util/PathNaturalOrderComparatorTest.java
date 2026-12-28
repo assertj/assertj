@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Test;
 class PathNaturalOrderComparatorTest {
 
   @Test
-  public void should_return_a_user_friendly_description() {
+  void should_return_a_user_friendly_description() {
     then(PathNaturalOrderComparator.INSTANCE).hasToString("lexicographic comparator (Path natural order)");
   }
 

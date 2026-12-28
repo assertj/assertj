@@ -15,14 +15,12 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.Assertions.catchThrowableOfType;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
 import static org.assertj.tests.core.testkit.ThrowingCallableFactory.codeThrowing;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.io.IOException;
@@ -52,16 +50,17 @@ class Assertions_assertThat_with_Throwable_Test {
     // WHEN
     var assertionError = expectAssertionError(code);
     // THEN
-    assertThat(assertionError).hasMessageContaining("[Test code]");
+    then(assertionError).hasMessageContaining("[Test code]");
   }
 
   @Test
   void can_capture_exception_and_then_assert_following_AAA_or_BDD_style() {
-    // when
+    // GIVEN
     Exception exception = new Exception("boom!!");
+    // WHEN
     Throwable boom = catchThrowable(codeThrowing(exception));
-    // then
-    assertThat(boom).isSameAs(exception);
+    // THEN
+    then(boom).isSameAs(exception);
   }
 
   @Test
@@ -80,9 +79,9 @@ class Assertions_assertThat_with_Throwable_Test {
     // WHEN
     var assertionError = expectAssertionError(() -> catchThrowableOfType(IOException.class, codeThrowingException));
     // THEN
-    assertThat(assertionError).hasMessageContainingAll(IOException.class.getName(),
-                                                       Exception.class.getName(),
-                                                       STANDARD_REPRESENTATION.toStringOf(exception));
+    then(assertionError).hasMessageContainingAll(IOException.class.getName(),
+                                                 Exception.class.getName(),
+                                                 STANDARD_REPRESENTATION.toStringOf(exception));
   }
 
   @Test
@@ -92,7 +91,7 @@ class Assertions_assertThat_with_Throwable_Test {
     // WHEN
     Exception exception = catchThrowableOfType(Exception.class, codeThrowing(expected));
     // THEN
-    assertThat(exception).isSameAs(expected);
+    then(exception).isSameAs(expected);
   }
 
   @Test
@@ -105,24 +104,24 @@ class Assertions_assertThat_with_Throwable_Test {
 
   @Test
   void should_fail_with_good_message_when_assertion_is_failing() {
-    // GIVEN
-    ThrowingCallable code = () -> assertThatThrownBy(raisingException("boom")).hasMessage("bam");
+    // WHEN
+    var error = expectAssertionError(() -> assertThatThrownBy(raisingException("boom")).hasMessage("bam"));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContainingAll("Expecting message to be:",
-                                                                      "\"bam\"",
-                                                                      "but was:",
-                                                                      "\"boom\"");
+    then(error).hasMessageContainingAll("Expecting message to be:",
+                                        "\"bam\"",
+                                        "but was:",
+                                        "\"boom\"");
   }
 
   @Test
   void should_fail_with_good_message_when_vararg_has_message_containing_assertion_is_failing() {
-    // GIVEN
-    ThrowingCallable code = () -> assertThatThrownBy(raisingException("boom")).hasMessageContaining("bam");
+    // WHEN
+    var error = expectAssertionError(() -> assertThatThrownBy(raisingException("boom")).hasMessageContaining("bam"));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessageContainingAll("Expecting throwable message:",
-                                                                      "\"boom\"",
-                                                                      "to contain",
-                                                                      "\"bam\"");
+    then(error).hasMessageContainingAll("Expecting throwable message:",
+                                        "\"boom\"",
+                                        "to contain",
+                                        "\"bam\"");
   }
 
   private static ThrowingCallable raisingException(final String reason) {

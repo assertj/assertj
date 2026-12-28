@@ -46,7 +46,7 @@ class CharSequenceAssert_doesNotEndWithWhitespaces_Test {
 
   @ParameterizedTest
   @MethodSource
-  protected void should_pass_if_actual_does_not_end_with_whitespaces(String actual) {
+  void should_pass_if_actual_does_not_end_with_whitespaces(String actual) {
     assertThat(actual).doesNotEndWithWhitespaces();
   }
 
@@ -57,7 +57,7 @@ class CharSequenceAssert_doesNotEndWithWhitespaces_Test {
 
   @ParameterizedTest
   @MethodSource
-  protected void should_fail_if_actual_ends_with_whitespaces(String actual) {
+  void should_fail_if_actual_ends_with_whitespaces(String actual) {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(actual).doesNotEndWithWhitespaces());
     // THEN

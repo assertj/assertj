@@ -53,7 +53,7 @@ class ClassAssert_isFinal_Test {
     // GIVEN
     Class<?> actual = String.class;
     // WHEN/THEN
-    assertThat(actual).isFinal();
+    then(actual).isFinal();
   }
 
 }

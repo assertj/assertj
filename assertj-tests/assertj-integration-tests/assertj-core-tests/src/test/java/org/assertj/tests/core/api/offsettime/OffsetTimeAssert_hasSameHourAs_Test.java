@@ -18,9 +18,10 @@ package org.assertj.tests.core.api.offsettime;
 import static java.lang.String.format;
 import static org.assertj.core.api.AbstractOffsetTimeAssert.NULL_OFFSET_TIME_PARAMETER_MESSAGE;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.OffsetTime;
 import java.time.ZoneOffset;
@@ -38,32 +39,38 @@ class OffsetTimeAssert_hasSameHourAs_Test {
 
   @Test
   void should_fail_if_actual_is_not_equal_to_given_offsetTime_with_minute_ignored() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(refOffsetTime).hasSameHourAs(refOffsetTime.minusMinutes(1)))
-                                                   .withMessage(format("%n" +
-                                                                       "Expecting actual:%n" +
-                                                                       "  23:00Z%n" +
-                                                                       "to have same hour as:%n" +
-                                                                       "  22:59Z%n" +
-                                                                       "but had not."));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(refOffsetTime).hasSameHourAs(refOffsetTime.minusMinutes(1)));
+    // THEN
+    then(assertionError).hasMessage(format("%n" +
+                                           "Expecting actual:%n" +
+                                           "  23:00Z%n" +
+                                           "to have same hour as:%n" +
+                                           "  22:59Z%n" +
+                                           "but had not."));
   }
 
   @Test
   void should_fail_as_minutes_fields_are_different_even_if_time_difference_is_less_than_a_minute() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(refOffsetTime).hasSameHourAs(refOffsetTime.minusNanos(1)))
-                                                   .withMessage(format("%n" +
-                                                                       "Expecting actual:%n" +
-                                                                       "  23:00Z%n" +
-                                                                       "to have same hour as:%n" +
-                                                                       "  22:59:59.999999999Z%n" +
-                                                                       "but had not."));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(refOffsetTime).hasSameHourAs(refOffsetTime.minusNanos(1)));
+    // THEN
+    then(assertionError).hasMessage(format("%n" +
+                                           "Expecting actual:%n" +
+                                           "  23:00Z%n" +
+                                           "to have same hour as:%n" +
+                                           "  22:59:59.999999999Z%n" +
+                                           "but had not."));
   }
 
   @Test
   void should_fail_if_actual_is_null() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> {
-      OffsetTime actual = null;
-      assertThat(actual).hasSameHourAs(OffsetTime.now());
-    }).withMessage(actualIsNull());
+    // GIVEN
+    OffsetTime actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasSameHourAs(OffsetTime.now()));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
   @Test

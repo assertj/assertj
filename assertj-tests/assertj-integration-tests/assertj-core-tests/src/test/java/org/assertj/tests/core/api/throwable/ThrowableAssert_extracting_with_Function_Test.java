@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.api.throwable;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import org.junit.jupiter.api.Test;
 
@@ -27,8 +27,8 @@ class ThrowableAssert_extracting_with_Function_Test {
     Exception cause = new Exception("boom!");
     ClassNotFoundException exception = new ClassNotFoundException("message", cause);
     // WHEN/THEN
-    assertThat(exception).extracting(ClassNotFoundException::getException)
-                         .isSameAs(cause);
+    then(exception).extracting(ClassNotFoundException::getException)
+                   .isSameAs(cause);
   }
 
 }

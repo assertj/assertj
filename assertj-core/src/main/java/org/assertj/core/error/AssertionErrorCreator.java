@@ -273,8 +273,7 @@ public class AssertionErrorCreator {
   public AssertionError errorWithOverriddenMessage(AssertionInfo info) {
     String overridingErrorMessage = info.overridingErrorMessage();
     if (isNullOrEmpty(overridingErrorMessage)) return null;
-    String message = MessageFormatter.instance().format(info.description(), info.representation(), overridingErrorMessage);
-    return assertionError(info, message);
+    return assertionError(info, DescriptionFormatter.instance().format(info.description()) + overridingErrorMessage);
   }
 
   /**
@@ -288,7 +287,7 @@ public class AssertionErrorCreator {
     String overridingErrorMessage = info.overridingErrorMessage();
     return isNullOrEmpty(overridingErrorMessage)
         ? messageFactory.create(info.description(), info.representation())
-        : MessageFormatter.instance().format(info.description(), info.representation(), overridingErrorMessage);
+        : DescriptionFormatter.instance().format(info.description()) + overridingErrorMessage;
   }
 
   /**

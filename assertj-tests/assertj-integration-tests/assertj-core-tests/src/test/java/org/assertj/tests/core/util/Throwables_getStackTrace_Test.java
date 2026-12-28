@@ -16,10 +16,7 @@
 package org.assertj.tests.core.util;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.isA;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.io.PrintWriter;
 
@@ -35,9 +32,17 @@ class Throwables_getStackTrace_Test {
 
   @Test
   void calls_printStackTrace_with_temp_PrintWriter() {
-    final Throwable mock = mock(Throwable.class);
-    Throwables.getStackTrace(mock);
-    verify(mock, times(1)).printStackTrace(isA(PrintWriter.class));
+    // GIVEN
+    Throwable throwable = new Throwable() {
+      @Override
+      public void printStackTrace(PrintWriter writer) {
+        writer.print("printed stack trace");
+      }
+    };
+    // WHEN
+    String stackTrace = Throwables.getStackTrace(throwable);
+    // THEN
+    then(stackTrace).isEqualTo("printed stack trace");
   }
 
   @Test

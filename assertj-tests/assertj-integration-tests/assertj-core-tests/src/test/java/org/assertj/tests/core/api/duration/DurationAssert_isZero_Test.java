@@ -58,7 +58,7 @@ class DurationAssert_isZero_Test {
     // GIVEN
     Duration actual = Duration.ZERO;
     // WHEN/THEN
-    assertThat(actual).isZero();
+    then(actual).isZero();
   }
 
 }

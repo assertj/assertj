@@ -52,7 +52,6 @@ class ClassAssert_hasNoSuperclass_Test {
   @ParameterizedTest
   @MethodSource("nullSuperclassTypes")
   void should_pass_if_actual_has_no_superclass(Class<?> actual) {
-    // WHEN/THEN
     assertThat(actual).hasNoSuperclass();
   }
 

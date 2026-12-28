@@ -40,7 +40,7 @@ class ShouldNotHaveDuplicates_create_Test {
   private ErrorMessageFactory factory;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     factory = shouldNotHaveDuplicates(list("Yoda", "Yoda", "Luke"), list("Yoda"));
   }
 

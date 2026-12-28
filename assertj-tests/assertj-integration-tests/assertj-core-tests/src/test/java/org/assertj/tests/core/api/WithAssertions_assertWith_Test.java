@@ -17,8 +17,6 @@ package org.assertj.tests.core.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
-import static org.mockito.Answers.CALLS_REAL_METHODS;
-import static org.mockito.Mockito.mock;
 
 import java.util.function.Consumer;
 
@@ -29,7 +27,7 @@ import org.junit.jupiter.api.Test;
 @SuppressWarnings("unchecked")
 class WithAssertions_assertWith_Test {
 
-  static WithAssertions withAssertions = mock(CALLS_REAL_METHODS);
+  static WithAssertions withAssertions = new WithAssertions() {};
 
   private final Jedi yoda = new Jedi("Yoda", "Green");
 

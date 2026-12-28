@@ -17,8 +17,9 @@ package org.assertj.tests.core.api.localdate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.LocalDate;
 
@@ -38,9 +39,9 @@ class LocalDateAssert_isNotEqualTo_Test extends LocalDateAssertBaseTest {
   @Test
   void should_fail_if_actual_is_equal_to_date_as_string_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(REFERENCE).isNotEqualTo(REFERENCE.toString());
+    var error = expectAssertionError(() -> assertThat(REFERENCE).isNotEqualTo(REFERENCE.toString()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldNotBeEqual(REFERENCE, REFERENCE).create());
+    then(error).hasMessage(shouldNotBeEqual(REFERENCE, REFERENCE).create());
   }
 
   @Test

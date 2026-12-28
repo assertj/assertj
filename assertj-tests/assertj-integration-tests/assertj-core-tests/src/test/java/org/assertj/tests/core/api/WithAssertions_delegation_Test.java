@@ -18,7 +18,6 @@ package org.assertj.tests.core.api;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.mock;
 
 import java.io.BufferedInputStream;
 import java.io.File;
@@ -170,7 +169,7 @@ class WithAssertions_delegation_Test implements WithAssertions {
    */
   @Test
   void withAssertions_fail_Test() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> fail("Failed"));
+    expectAssertionError(() -> fail("Failed"));
   }
 
   /**
@@ -178,7 +177,7 @@ class WithAssertions_delegation_Test implements WithAssertions {
    */
   @Test
   void withAssertions_fail_with_throwable_Test() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> fail("Failed", new RuntimeException("expected")));
+    expectAssertionError(() -> fail("Failed", new RuntimeException("expected")));
   }
 
   /**
@@ -773,7 +772,7 @@ class WithAssertions_delegation_Test implements WithAssertions {
    */
   @Test
   void withAssertions_failBecauseExceptionWasNotThrown_Test() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> failBecauseExceptionWasNotThrown(Throwable.class));
+    expectAssertionError(() -> failBecauseExceptionWasNotThrown(Throwable.class));
   }
 
   /**
@@ -936,7 +935,7 @@ class WithAssertions_delegation_Test implements WithAssertions {
   @Test
   void withAssertions_from_function_Test() {
     // GIVEN
-    Function<?, ?> extractor = mock(Function.class);
+    Function<?, ?> extractor = Function.identity();
     // WHEN
     Function<?, ?> result = from(extractor);
     // THEN
@@ -946,8 +945,8 @@ class WithAssertions_delegation_Test implements WithAssertions {
   @Test
   void withAssertions_as_instanceOfAssertFactory_Test() {
     // GIVEN
-    @SuppressWarnings("unchecked")
-    InstanceOfAssertFactory<?, AbstractAssert<?, ?>> assertFactory = mock(InstanceOfAssertFactory.class);
+    InstanceOfAssertFactory<?, AbstractAssert<?, ?>> assertFactory = new InstanceOfAssertFactory<>(Object.class,
+                                                                                                   this::assertThatObject);
     // WHEN
     InstanceOfAssertFactory<?, AbstractAssert<?, ?>> result = as(assertFactory);
     // THEN

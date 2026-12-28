@@ -47,7 +47,6 @@ class UriAssert_hasUserInfo_Test {
       "http://:pass@www.helloworld.org/index.html,       :pass"
   })
   void should_pass_if_actual_uri_has_the_given_user_info(URI uri, String expectedUserInfo) {
-    // WHEN/THEN
     assertThat(uri).hasUserInfo(expectedUserInfo);
   }
 

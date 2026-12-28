@@ -17,9 +17,10 @@ package org.assertj.tests.core.api.offsettime;
 
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.fail;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.OffsetTime;
 import java.time.ZoneOffset;
@@ -45,13 +46,15 @@ class OffsetTimeAssert_isIn_Test extends OffsetTimeAssertBaseTest {
 
   @Test
   void test_isIn_assertion_error_message() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(OffsetTime.of(3, 0, 5, 0,
-                                                                                              ZoneOffset.UTC)).isIn("03:03:03Z"))
-                                                   .withMessage(format("%n" +
-                                                                       "Expecting actual:%n" +
-                                                                       "  03:00:05Z%n" +
-                                                                       "to be in:%n" +
-                                                                       "  [03:03:03Z]%n"));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(OffsetTime.of(3, 0, 5, 0,
+                                                                             ZoneOffset.UTC)).isIn("03:03:03Z"));
+    // THEN
+    then(assertionError).hasMessage(format("%n" +
+                                           "Expecting actual:%n" +
+                                           "  03:00:05Z%n" +
+                                           "to be in:%n" +
+                                           "  [03:03:03Z]%n"));
   }
 
   @Test

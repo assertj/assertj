@@ -17,6 +17,7 @@ package org.assertj.tests.core.api.iterable;
 
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.BigDecimalComparator.BIG_DECIMAL_COMPARATOR;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.tests.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS_STRING;
@@ -41,11 +42,11 @@ class IterableAssert_usingComparatorForType_Test {
     // GIVEN
     List<Object> list = asList("some", "other", new BigDecimal(42));
     // THEN
-    assertThat(list).usingComparatorForType(ALWAYS_EQUALS_STRING, String.class)
-                    .usingComparatorForType(BIG_DECIMAL_COMPARATOR, BigDecimal.class)
-                    .contains("other", "any", new BigDecimal("42.0"))
-                    .containsOnly("other", "any", new BigDecimal("42.00"))
-                    .containsExactly("other", "any", new BigDecimal("42.000"));
+    then(list).usingComparatorForType(ALWAYS_EQUALS_STRING, String.class)
+              .usingComparatorForType(BIG_DECIMAL_COMPARATOR, BigDecimal.class)
+              .contains("other", "any", new BigDecimal("42.0"))
+              .containsOnly("other", "any", new BigDecimal("42.00"))
+              .containsExactly("other", "any", new BigDecimal("42.000"));
   }
 
   @Test

@@ -250,7 +250,7 @@ class MultipleAssertionsError_getMessage_Test {
   }
 
   @Test
-  public void softAssertions_fail_method_should_show_cause_honoring_maxStackTraceElementsDisplayed_setting() {
+  void softAssertions_fail_method_should_show_cause_honoring_maxStackTraceElementsDisplayed_setting() {
     // GIVEN
     SoftAssertions softly = new SoftAssertions();
     StandardRepresentation.setMaxStackTraceElementsDisplayed(10);

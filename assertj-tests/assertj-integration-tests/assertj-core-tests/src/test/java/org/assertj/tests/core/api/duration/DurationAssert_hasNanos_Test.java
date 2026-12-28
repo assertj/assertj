@@ -35,7 +35,7 @@ class DurationAssert_hasNanos_Test {
     // GIVEN
     Duration duration = Duration.ofNanos(145692L);
     // WHEN/THEN
-    assertThat(duration).hasNanos(145692L);
+    then(duration).hasNanos(145692L);
   }
 
   @Test

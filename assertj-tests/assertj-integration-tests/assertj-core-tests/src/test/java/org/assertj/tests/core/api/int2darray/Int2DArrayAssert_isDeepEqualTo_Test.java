@@ -42,7 +42,7 @@ class Int2DArrayAssert_isDeepEqualTo_Test {
     int[][] actual = null;
     int[][] expected = null;
     // WHEN/THEN
-    assertThat(actual).isDeepEqualTo(expected);
+    then(actual).isDeepEqualTo(expected);
   }
 
   @Test
@@ -51,7 +51,7 @@ class Int2DArrayAssert_isDeepEqualTo_Test {
     int[][] actual = new int[][] { { 1, 2 }, { 3 }, { 4, 5, 6 } };
     int[][] expected = actual;
     // WHEN/THEN
-    assertThat(actual).isDeepEqualTo(expected);
+    then(actual).isDeepEqualTo(expected);
   }
 
   @Test
@@ -60,7 +60,7 @@ class Int2DArrayAssert_isDeepEqualTo_Test {
     int[][] actual = new int[][] { { 1, 2 }, { 3 }, { 4, 5, 6 } };
     int[][] expected = new int[][] { { 1, 2 }, { 3 }, { 4, 5, 6 } };
     // WHEN/THEN
-    assertThat(actual).isDeepEqualTo(expected);
+    then(actual).isDeepEqualTo(expected);
   }
 
   @Test

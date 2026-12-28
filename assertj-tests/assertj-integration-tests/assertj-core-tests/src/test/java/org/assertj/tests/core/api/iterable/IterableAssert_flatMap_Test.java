@@ -138,7 +138,7 @@ class IterableAssert_flatMap_Test {
     // GIVEN
     List<CartoonCharacter> cartoonCharacters = list(homer, fred);
     // WHEN/THEN
-    assertThat(cartoonCharacters).flatMap(ThrowingFunction.of(cartoonCharacter -> {
+    then(cartoonCharacters).flatMap(ThrowingFunction.of(cartoonCharacter -> {
       if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
       return cartoonCharacter.getChildren();
     })).containsOnly(bart, lisa, maggie, pebbles);
@@ -149,7 +149,7 @@ class IterableAssert_flatMap_Test {
     // GIVEN
     List<CartoonCharacter> cartoonCharacters = list(homer, fred);
     // WHEN/THEN
-    assertThat(cartoonCharacters).flatMap(new ThrowingFunction<CartoonCharacter, List<CartoonCharacter>>() {
+    then(cartoonCharacters).flatMap(new ThrowingFunction<CartoonCharacter, List<CartoonCharacter>>() {
       @Override
       public List<CartoonCharacter> applyWithException(CartoonCharacter cartoonCharacter) throws Exception {
         if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");

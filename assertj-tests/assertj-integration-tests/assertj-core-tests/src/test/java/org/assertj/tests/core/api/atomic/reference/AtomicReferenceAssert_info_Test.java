@@ -16,7 +16,8 @@
 package org.assertj.tests.core.api.atomic.reference;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -26,11 +27,13 @@ class AtomicReferenceAssert_info_Test {
 
   @Test
   void should_honor_info_update() {
+    // GIVEN
     String assertionDescription = "ssss";
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> {
-      AtomicReference<String> actual = new AtomicReference<>("foo");
-      assertThat(actual).as(assertionDescription).hasValue("bar");
-    }).withMessageContaining(assertionDescription);
+    AtomicReference<String> actual = new AtomicReference<>("foo");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).as(assertionDescription).hasValue("bar"));
+    // THEN
+    then(assertionError).hasMessageContaining(assertionDescription);
   }
 
 }

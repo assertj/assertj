@@ -32,7 +32,7 @@ class ArrayWrapperList_get_Test {
   private ArrayWrapperList list;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     int[] array = { 6, 8 };
     list = ArrayWrapperList.wrap(array);
   }

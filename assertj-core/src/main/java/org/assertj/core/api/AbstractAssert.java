@@ -18,7 +18,6 @@ package org.assertj.core.api;
 import static java.util.Arrays.stream;
 import static java.util.Objects.requireNonNull;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.description.Description.mostRelevantDescription;
 import static org.assertj.core.error.ShouldBe.shouldBe;
 import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.core.error.ShouldBeEqualToValueOfAnotherType.shouldBeEqualToValueOfAnotherType;
@@ -57,6 +56,7 @@ import static org.assertj.core.internal.CommonValidations.checkTypeIsNotNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Preconditions.checkArgument;
 import static org.assertj.core.util.Strings.formatIfArgs;
+import static org.assertj.core.util.Strings.formatOrPlainText;
 
 import java.lang.reflect.ParameterizedType;
 import java.util.Arrays;
@@ -79,8 +79,8 @@ import org.assertj.core.condition.AllOf;
 import org.assertj.core.configuration.ConfigurationProvider;
 import org.assertj.core.description.Description;
 import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.error.DescriptionFormatter;
 import org.assertj.core.error.ErrorMessageFactory;
-import org.assertj.core.error.MessageFormatter;
 import org.assertj.core.internal.annotation.Contract;
 import org.assertj.core.presentation.PredicateDescription;
 import org.assertj.core.presentation.Representation;
@@ -311,8 +311,8 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     var assertionError = AssertionErrorCreator.instance().errorWithOverriddenMessage(info);
     if (assertionError == null) {
       // error message was not overridden, build it.
-      String description = MessageFormatter.instance().format(info.description(), info.representation(), "");
-      assertionError = assertionErrorCreator.assertionError(info, description + errorMessage.formatted(arguments));
+      String description = DescriptionFormatter.instance().format(info.description());
+      assertionError = assertionErrorCreator.assertionError(info, description + formatOrPlainText(errorMessage, arguments));
     }
     assertionErrorCreator.removeAssertJRelatedElementsFromStackTraceIfNeeded(assertionError);
     removeCustomAssertRelatedElementsFromStackTraceIfNeeded(assertionError);
@@ -379,9 +379,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   protected AssertionError failureWithActualExpected(Object actual, Object expected, String errorMessageFormat,
                                                      Object... arguments) {
     String errorMessage = Optional.ofNullable(info.overridingErrorMessage())
-                                  .orElse(errorMessageFormat.formatted(arguments));
-    String description = MessageFormatter.instance().format(info.description(), info.representation(), errorMessage);
-    AssertionError assertionError = assertionErrorCreator.assertionError(info, description, actual, expected);
+                                  .orElseGet(() -> formatOrPlainText(errorMessageFormat, arguments));
+    String description = DescriptionFormatter.instance().format(info.description());
+    AssertionError assertionError = assertionErrorCreator.assertionError(info, description + errorMessage, actual, expected);
     assertionErrorCreator.removeAssertJRelatedElementsFromStackTraceIfNeeded(assertionError);
     removeCustomAssertRelatedElementsFromStackTraceIfNeeded(assertionError);
     return assertionError;
@@ -581,7 +581,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   protected SELF isNotNull(String description) {
     return executeAssertion(() -> {
       if (!info.hasDescription()) {
-        info.description(description);
+        info.description("%s", description);
       }
       assertNotNull(info, actual);
     });
@@ -876,7 +876,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @CheckReturnValue
   public SELF overridingErrorMessage(String newErrorMessage, Object... args) {
-    info.overridingErrorMessage(formatIfArgs(newErrorMessage, args));
+    info.formattedOverridingErrorMessage(formatIfArgs(newErrorMessage, args));
     return myself;
   }
 
@@ -1356,7 +1356,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   private void propagateAssertionInfoFrom(AbstractAssert<?, ?> assertInstance) {
     this.info.useRepresentation(assertInstance.info.representation());
     this.info.description(assertInstance.info.description());
-    this.info.overridingErrorMessage(assertInstance.info.overridingErrorMessage());
+    this.info.formattedOverridingErrorMessage(assertInstance.info.overridingErrorMessage());
   }
 
   /**
@@ -1437,7 +1437,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
       String extractedDescription = extractedDescriptionOf(propertyOrField);
       isNotNull(extractedDescription);
       Object value = byName(propertyOrField).apply(actual);
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       // noinspection unchecked
       return (ASSERT) assertFactory.createAssert(value).withAssertionState(myself).as(description);
     }, () -> nullValueAssert(assertFactory));

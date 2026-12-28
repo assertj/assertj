@@ -16,11 +16,10 @@
 package org.assertj.tests.core.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import org.assertj.core.api.WritableAssertionInfo;
-import org.assertj.core.description.Description;
+import org.assertj.tests.core.testkit.TestDescription;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -45,9 +44,11 @@ class WritableAssertionInfo_descriptionText_Test {
 
   @Test
   void should_return_text_of_description() {
-    Description description = mock(Description.class);
-    info.description(description);
-    when(description.value()).thenReturn("Yoda");
-    assertThat(info.descriptionText()).isEqualTo("Yoda");
+    // GIVEN
+    info.description(new TestDescription("Yoda"));
+    // WHEN
+    String descriptionText = info.descriptionText();
+    // THEN
+    then(descriptionText).isEqualTo("Yoda");
   }
 }

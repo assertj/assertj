@@ -16,7 +16,9 @@
 package org.assertj.tests.core.condition;
 
 import static java.lang.String.format;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.Set;
 import java.util.function.Predicate;
@@ -34,7 +36,7 @@ class ConditionBuiltWithPredicateTest implements WithAssertions {
   private static final String JEDI = "jedi";
 
   @BeforeEach
-  public void setup() {
+  void setup() {
     Predicate<String> jediPredicate = s -> jedis.contains(s);
     jedi = new Condition<>(jediPredicate, "a %s", JEDI);
     jediPower = new Condition<>(jediPredicate, "%s power", JEDI);
@@ -67,10 +69,12 @@ class ConditionBuiltWithPredicateTest implements WithAssertions {
 
   @Test
   void should_fail_if_condition_is_not_met() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat("Vader").is(jedi))
-                                                   .withMessage(format("%n" +
-                                                                       "Expecting actual:%n" +
-                                                                       "  \"Vader\"%n" +
-                                                                       "to be a jedi"));
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat("Vader").is(jedi));
+    // THEN
+    then(assertionError).hasMessage(format("%n" +
+                                           "Expecting actual:%n" +
+                                           "  \"Vader\"%n" +
+                                           "to be a jedi"));
   }
 }

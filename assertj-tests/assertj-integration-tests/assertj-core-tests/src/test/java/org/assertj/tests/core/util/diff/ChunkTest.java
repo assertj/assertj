@@ -31,7 +31,7 @@ class ChunkTest {
   private Chunk<String> chunk;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     chunk = new Chunk<>(1, emptyList());
   }
 

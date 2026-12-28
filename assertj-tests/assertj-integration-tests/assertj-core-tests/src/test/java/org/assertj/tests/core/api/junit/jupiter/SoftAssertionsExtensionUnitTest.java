@@ -15,13 +15,12 @@
  */
 package org.assertj.tests.core.api.junit.jupiter;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.lang.reflect.Executable;
 import java.lang.reflect.Parameter;
+import java.util.Optional;
 
 import org.assertj.core.api.AbstractSoftAssertions;
 import org.assertj.core.api.BDDSoftAssertions;
@@ -47,74 +46,64 @@ import org.junit.jupiter.api.extension.ParameterResolutionException;
 class SoftAssertionsExtensionUnitTest {
 
   private final SoftAssertionsExtension extension = new SoftAssertionsExtension();
-  private final ParameterContext parameterContext = mock();
-  private final ExtensionContext extensionContext = mock();
+  // not used by SoftAssertionsExtension.supportsParameter
+  private final ExtensionContext extensionContext = null;
 
   @Test
   void supports_soft_assertions() throws Exception {
     // GIVEN
     Executable executable = MyTests.class.getMethod("softAssertions", SoftAssertions.class);
-    Parameter parameter = executable.getParameters()[0];
-    given(parameterContext.getParameter()).willReturn(parameter);
-    given(parameterContext.getDeclaringExecutable()).willReturn(executable);
+    ParameterContext parameterContext = new FirstParameterContext(executable);
     // WHEN
     boolean supportsParameter = extension.supportsParameter(parameterContext, extensionContext);
     // THEN
-    assertThat(supportsParameter).isTrue();
+    then(supportsParameter).isTrue();
   }
 
   @Test
   void supports_bdd_soft_assertions() throws Exception {
     // GIVEN
     Executable executable = MyTests.class.getMethod("bddSoftAssertions", BDDSoftAssertions.class);
-    Parameter parameter = executable.getParameters()[0];
-    given(parameterContext.getParameter()).willReturn(parameter);
-    given(parameterContext.getDeclaringExecutable()).willReturn(executable);
+    ParameterContext parameterContext = new FirstParameterContext(executable);
     // WHEN
     boolean supportsParameter = extension.supportsParameter(parameterContext, extensionContext);
     // THEN
-    assertThat(supportsParameter).isTrue();
+    then(supportsParameter).isTrue();
   }
 
   @Test
   void supports_custom_soft_assertions() throws Exception {
     // GIVEN
     Executable executable = MyTests.class.getMethod("customSoftAssertions", MySoftAssertions.class);
-    Parameter parameter = executable.getParameters()[0];
-    given(parameterContext.getParameter()).willReturn(parameter);
-    given(parameterContext.getDeclaringExecutable()).willReturn(executable);
+    ParameterContext parameterContext = new FirstParameterContext(executable);
     // WHEN
     boolean supportsParameter = extension.supportsParameter(parameterContext, extensionContext);
     // THEN
-    assertThat(supportsParameter).isTrue();
+    then(supportsParameter).isTrue();
   }
 
   @Test
   void does_not_support_string() throws Exception {
     // GIVEN
     Executable executable = MyTests.class.getMethod("string", String.class);
-    Parameter parameter = executable.getParameters()[0];
-    given(parameterContext.getParameter()).willReturn(parameter);
-    given(parameterContext.getDeclaringExecutable()).willReturn(executable);
+    ParameterContext parameterContext = new FirstParameterContext(executable);
     // WHEN
     boolean supportsParameter = extension.supportsParameter(parameterContext, extensionContext);
     // THEN
-    assertThat(supportsParameter).isFalse();
+    then(supportsParameter).isFalse();
   }
 
   @Test
   void does_not_support_abstract_soft_assertions() throws Exception {
     // GIVEN
     Executable executable = MyTests.class.getMethod("abstractCustomSoftAssertions", MyAbstractSoftAssertions.class);
-    Parameter parameter = executable.getParameters()[0];
-    given(parameterContext.getParameter()).willReturn(parameter);
-    given(parameterContext.getDeclaringExecutable()).willReturn(executable);
+    ParameterContext parameterContext = new FirstParameterContext(executable);
     // WHEN
     Throwable exception = catchThrowable(() -> extension.supportsParameter(parameterContext, extensionContext));
     // THEN
-    assertThat(exception).isInstanceOf(ParameterResolutionException.class)
-                         .hasMessageStartingWith("Configuration error: the resolved SoftAssertionsProvider implementation [%s] is abstract and cannot be instantiated",
-                                                 executable);
+    then(exception).isInstanceOf(ParameterResolutionException.class)
+                   .hasMessageStartingWith("Configuration error: the resolved SoftAssertionsProvider implementation [%s] is abstract and cannot be instantiated",
+                                           executable);
   }
 
   @Test
@@ -122,44 +111,57 @@ class SoftAssertionsExtensionUnitTest {
     // GIVEN
     Executable executable = MyTests.class.getMethod("noDefaultConstructorCustomSoftAssertions",
                                                     MyNoDefaultConstructorSoftAssertions.class);
-    Parameter parameter = executable.getParameters()[0];
-    given(parameterContext.getParameter()).willReturn(parameter);
-    given(parameterContext.getDeclaringExecutable()).willReturn(executable);
+    ParameterContext parameterContext = new FirstParameterContext(executable);
     // WHEN
     Throwable exception = catchThrowable(() -> extension.supportsParameter(parameterContext, extensionContext));
     // THEN
-    assertThat(exception).isInstanceOf(ParameterResolutionException.class)
-                         .hasMessageStartingWith("Configuration error: the resolved SoftAssertionsProvider implementation [%s] has no default constructor and cannot be instantiated",
-                                                 executable);
+    then(exception).isInstanceOf(ParameterResolutionException.class)
+                   .hasMessageStartingWith("Configuration error: the resolved SoftAssertionsProvider implementation [%s] has no default constructor and cannot be instantiated",
+                                           executable);
   }
 
   @Test
   void does_not_support_constructor() throws Exception {
     // GIVEN
     Executable executable = MyTests.class.getDeclaredConstructor(SoftAssertions.class);
-    Parameter parameter = executable.getParameters()[0];
-    given(parameterContext.getParameter()).willReturn(parameter);
-    given(parameterContext.getDeclaringExecutable()).willReturn(executable);
+    ParameterContext parameterContext = new FirstParameterContext(executable);
     // WHEN
     Throwable exception = catchThrowable(() -> extension.supportsParameter(parameterContext, extensionContext));
     // THEN
-    assertThat(exception).isInstanceOf(ParameterResolutionException.class)
-                         .hasMessageStartingWith("Configuration error: cannot resolve SoftAssertionsProvider instances for");
+    then(exception).isInstanceOf(ParameterResolutionException.class)
+                   .hasMessageStartingWith("Configuration error: cannot resolve SoftAssertionsProvider instances for");
   }
 
   @Test
   void does_not_support_lifecycle_method() throws Exception {
     // GIVEN
     Executable executable = MyTests.class.getMethod("beforeEach", SoftAssertions.class);
-    Parameter parameter = executable.getParameters()[0];
-    given(parameterContext.getParameter()).willReturn(parameter);
-    given(parameterContext.getDeclaringExecutable()).willReturn(executable);
+    ParameterContext parameterContext = new FirstParameterContext(executable);
     // WHEN
     Throwable exception = catchThrowable(() -> extension.supportsParameter(parameterContext, extensionContext));
     // THEN
-    assertThat(exception).isInstanceOf(ParameterResolutionException.class)
-                         .hasMessageStartingWith("Configuration error: cannot resolve SoftAssertionsProvider instances for")
-                         .hasMessageContaining("beforeEach");
+    then(exception).isInstanceOf(ParameterResolutionException.class)
+                   .hasMessageStartingWith("Configuration error: cannot resolve SoftAssertionsProvider instances for")
+                   .hasMessageContaining("beforeEach");
+  }
+
+  private record FirstParameterContext(Executable executable) implements ParameterContext {
+
+    @Override
+    public Parameter getParameter() {
+      return executable.getParameters()[0];
+    }
+
+    @Override
+    public int getIndex() {
+      return 0;
+    }
+
+    @Override
+    public Optional<Object> getTarget() {
+      return Optional.empty();
+    }
+
   }
 
   private static abstract class MyAbstractSoftAssertions implements SoftAssertionsProvider {

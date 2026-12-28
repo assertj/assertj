@@ -47,7 +47,7 @@ class PropertySupport_propertyValues_Test {
   private Iterable<Employee> employees;
 
   @BeforeEach
-  public void setUpOnce() {
+  void setUpOnce() {
     yoda = new Employee(6000L, new Name("Yoda"), 800);
     luke = new Employee(8000L, new Name("Luke", "Skywalker"), 26);
     employees = newArrayList(yoda, luke);

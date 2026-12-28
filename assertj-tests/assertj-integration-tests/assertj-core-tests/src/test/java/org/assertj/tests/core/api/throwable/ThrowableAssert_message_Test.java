@@ -35,8 +35,8 @@ class ThrowableAssert_message_Test {
     // GIVEN
     Throwable throwable = new Throwable("boom!");
     // WHEN/THEN
-    assertThat(throwable).message()
-                         .isSameAs(throwable.getMessage());
+    then(throwable).message()
+                   .isSameAs(throwable.getMessage());
   }
 
   @Test
@@ -44,7 +44,7 @@ class ThrowableAssert_message_Test {
     // GIVEN
     Throwable throwable = new Throwable();
     // WHEN/THEN
-    assertThat(throwable).message().isNull();
+    then(throwable).message().isNull();
   }
 
   @Test

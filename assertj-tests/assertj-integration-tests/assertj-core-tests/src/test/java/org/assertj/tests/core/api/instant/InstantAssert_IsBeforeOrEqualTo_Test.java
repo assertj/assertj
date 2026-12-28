@@ -17,9 +17,10 @@ package org.assertj.tests.core.api.instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeBeforeOrEqualTo.shouldBeBeforeOrEqualTo;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.Instant;
 
@@ -51,17 +52,17 @@ class InstantAssert_IsBeforeOrEqualTo_Test extends InstantAssertBaseTest {
   @Test
   void should_fail_if_actual_is_after_date_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(AFTER).isBeforeOrEqualTo(REFERENCE);
+    var error = expectAssertionError(() -> assertThat(AFTER).isBeforeOrEqualTo(REFERENCE));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBeforeOrEqualTo(AFTER, REFERENCE).create());
+    then(error).hasMessage(shouldBeBeforeOrEqualTo(AFTER, REFERENCE).create());
   }
 
   @Test
   void should_fail_if_actual_is_after_date_as_string_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(AFTER).isBeforeOrEqualTo(REFERENCE.toString());
+    var error = expectAssertionError(() -> assertThat(AFTER).isBeforeOrEqualTo(REFERENCE.toString()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBeforeOrEqualTo(AFTER, REFERENCE).create());
+    then(error).hasMessage(shouldBeBeforeOrEqualTo(AFTER, REFERENCE).create());
   }
 
   @Test
@@ -69,9 +70,9 @@ class InstantAssert_IsBeforeOrEqualTo_Test extends InstantAssertBaseTest {
     // GIVEN
     Instant instant = null;
     // WHEN
-    ThrowingCallable code = () -> assertThat(instant).isBeforeOrEqualTo(Instant.now());
+    var error = expectAssertionError(() -> assertThat(instant).isBeforeOrEqualTo(Instant.now()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test

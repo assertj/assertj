@@ -16,8 +16,6 @@
 package org.assertj.core.error;
 
 import static org.assertj.core.util.Preconditions.checkArgument;
-import static org.assertj.core.util.Strings.escapePercent;
-import static org.assertj.core.util.Throwables.getStackTrace;
 
 import java.util.Objects;
 
@@ -65,10 +63,9 @@ public class ShouldHaveCause extends BasicErrorMessageFactory {
           "  %s%n" +
           "and message was:%n" +
           "  %s.%n%n" +
-          "Throwable that failed the check:%n" +
-          escapePercent(getStackTrace(actual)),
+          "Throwable that failed the check:%n%s",
           expectedCause.getClass().getName(), expectedCause.getMessage(),
-          actual.getCause().getClass().getName(), actual.getCause().getMessage());
+          actual.getCause().getClass().getName(), actual.getCause().getMessage(), stackTraceOf(actual));
   }
 
   private ShouldHaveCause(Throwable expectedCause) {
@@ -87,9 +84,8 @@ public class ShouldHaveCause extends BasicErrorMessageFactory {
           "  %s%n" +
           "but type was:%n" +
           "  %s.%n%n" +
-          "Throwable that failed the check:%n" +
-          escapePercent(getStackTrace(actual)),
-          expectedCauseClass.getName(), actual.getCause().getClass().getName());
+          "Throwable that failed the check:%n%s",
+          expectedCauseClass.getName(), actual.getCause().getClass().getName(), stackTraceOf(actual));
   }
 
   private ShouldHaveCause(Throwable actual, String expectedCauseMessage) {
@@ -98,8 +94,7 @@ public class ShouldHaveCause extends BasicErrorMessageFactory {
           "  %s%n" +
           "but message was:%n" +
           "  %s.%n%n" +
-          "Throwable that failed the check:%n" +
-          escapePercent(getStackTrace(actual)),
-          expectedCauseMessage, actual.getCause().getMessage());
+          "Throwable that failed the check:%n%s",
+          expectedCauseMessage, actual.getCause().getMessage(), stackTraceOf(actual));
   }
 }

@@ -15,13 +15,14 @@
  */
 package org.assertj.tests.core.api.abstract_;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 import org.assertj.core.api.AbstractAssert;
-import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.assertj.tests.core.testkit.ConcreteAssert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -53,41 +54,45 @@ class AbstractAssert_overridingErrorMessage_Test {
 
   @Test
   void should_fail_with_overridden_error_message() {
-    // GIVEN
-    ThrowingCallable code = () -> assertions.overridingErrorMessage("new error message")
-                                            .isEqualTo(8L);
+    // WHEN
+    var error = expectAssertionError(() -> assertions.overridingErrorMessage("new error message")
+                                                     .isEqualTo(8L));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage("new error message");
+    then(error).hasMessage("new error message");
   }
 
   @Test
   void should_fail_with_overridden_error_message_not_interpreted_with_string_format_feature_as_no_args_are_given() {
-    // GIVEN
-    ThrowingCallable code = () -> assertions.overridingErrorMessage("new error message with special character like (%)")
-                                            .isEqualTo(8L);
+    // WHEN
+    var error = expectAssertionError(() -> assertions.overridingErrorMessage("new error message with special character like (%)")
+                                                     .isEqualTo(8L));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage("new error message with special character like (%%)".formatted());
+    then(error).hasMessage("new error message with special character like (%%)".formatted());
   }
 
   @Test
   void should_fail_with_overridden_error_message_interpreted_with_string_format_feature() {
     // GIVEN
     long expected = 8L;
-    ThrowingCallable code = () -> assertions.overridingErrorMessage("new error message, expected value was : '%s'", expected)
-                                            .isEqualTo(expected);
+    // WHEN
+    var error = expectAssertionError(() -> assertions.overridingErrorMessage("new error message, expected value was : '%s'",
+                                                                             expected)
+                                                     .isEqualTo(expected));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage("new error message, expected value was : '8'");
+    then(error).hasMessage("new error message, expected value was : '8'");
   }
 
   @Test
   void should_fail_with_description_and_overridden_error_message_using_string_format_feature() {
     // GIVEN
     long expected = 8L;
-    ThrowingCallable code = () -> assertions.as("test")
-                                            .overridingErrorMessage("new error message, expected value was : '%s'", expected)
-                                            .isEqualTo(expected);
+    // WHEN
+    var error = expectAssertionError(() -> assertions.as("test")
+                                                     .overridingErrorMessage("new error message, expected value was : '%s'",
+                                                                             expected)
+                                                     .isEqualTo(expected));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage("[test] new error message, expected value was : '8'");
+    then(error).hasMessage("[test] new error message, expected value was : '8'");
   }
 
   @Test
@@ -95,10 +100,10 @@ class AbstractAssert_overridingErrorMessage_Test {
     // GIVEN
     long expected = 8L;
     // WHEN
-    ThrowingCallable code = () -> assertions.overridingErrorMessage(() -> "new error message, expected value was : '%s'".formatted(expected))
-                                            .isEqualTo(expected);
+    var error = expectAssertionError(() -> assertions.overridingErrorMessage(() -> "new error message, expected value was : '%s'".formatted(expected))
+                                                     .isEqualTo(expected));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage("new error message, expected value was : '8'");
+    then(error).hasMessage("new error message, expected value was : '8'");
   }
 
   @Test
@@ -106,11 +111,37 @@ class AbstractAssert_overridingErrorMessage_Test {
     // GIVEN
     long expected = 8L;
     // WHEN
-    ThrowingCallable code = () -> assertions.as("test")
-                                            .overridingErrorMessage(() -> "new error message, expected value was : '%s'".formatted(expected))
-                                            .isEqualTo(expected);
+    var error = expectAssertionError(() -> assertions.as("test")
+                                                     .overridingErrorMessage(() -> "new error message, expected value was : '%s'".formatted(expected))
+                                                     .isEqualTo(expected));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage("[test] new error message, expected value was : '8'");
+    then(error).hasMessage("[test] new error message, expected value was : '8'");
+  }
+
+  @Test
+  void should_not_interpret_format_specifiers_in_args() {
+    // WHEN
+    var error = expectAssertionError(() -> assertions.overridingErrorMessage("got %s", "50%name 10%s").isEqualTo(8L));
+    // THEN
+    then(error).hasMessage("got 50%name 10%s");
+  }
+
+  @Test
+  void should_interpret_new_line_specifier_in_supplied_message() {
+    // WHEN
+    var error = expectAssertionError(() -> assertions.overridingErrorMessage(() -> "100%:%nerror").isEqualTo(8L));
+    // THEN
+    then(error).hasMessage("100%:" + System.lineSeparator() + "error");
+  }
+
+  @Test
+  void should_not_interpret_format_specifiers_in_args_after_navigation() {
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(List.of("a")).overridingErrorMessage("got %s", "50%name")
+                                                                   .first()
+                                                                   .isEqualTo("b"));
+    // THEN
+    then(error).hasMessage("[List check first element] got 50%name");
   }
 
 }

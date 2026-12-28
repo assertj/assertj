@@ -15,7 +15,6 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveCause.shouldHaveCause;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
@@ -48,7 +47,7 @@ class ThrowableAssertAlternative_havingCause_Test {
     // WHEN
     var error = expectAssertionError(taa::havingCause);
     // THEN
-    assertThat(error).hasMessage(shouldHaveCause(throwable).create());
+    then(error).hasMessage(shouldHaveCause(throwable).create());
   }
 
   @Test
@@ -58,7 +57,7 @@ class ThrowableAssertAlternative_havingCause_Test {
     // WHEN
     var error = expectAssertionError(taa::havingCause);
     // THEN
-    assertThat(error).hasMessage(shouldNotBeNull().create());
+    then(error).hasMessage(shouldNotBeNull().create());
   }
 
   @Test

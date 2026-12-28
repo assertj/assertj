@@ -16,9 +16,10 @@
 package org.assertj.tests.core.api.atomic.boolean_;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveValue.shouldHaveValue;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -34,17 +35,22 @@ class AtomicBooleanAssert_isFalse_Test {
 
   @Test
   void should_fail_when_actual_value_is_false() {
+    // GIVEN
     AtomicBoolean actual = new AtomicBoolean(true);
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(actual).isFalse())
-                                                   .withMessage(shouldHaveValue(actual, false).create());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isFalse());
+    // THEN
+    then(assertionError).hasMessage(shouldHaveValue(actual, false).create());
   }
 
   @Test
   void should_fail_when_actual_is_null() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> {
-      AtomicBoolean actual = null;
-      assertThat(actual).isFalse();
-    }).withMessage(actualIsNull());
+    // GIVEN
+    AtomicBoolean actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isFalse());
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
 }

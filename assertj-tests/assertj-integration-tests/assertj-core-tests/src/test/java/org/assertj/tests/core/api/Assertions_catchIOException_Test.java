@@ -15,12 +15,10 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchIOException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.tests.core.testkit.ThrowingCallableFactory.codeThrowing;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.mock;
 
 import java.io.IOException;
 
@@ -36,7 +34,7 @@ class Assertions_catchIOException_Test {
     // WHEN
     var assertionError = expectAssertionError(code);
     // THEN
-    assertThat(assertionError).hasMessageContainingAll(Exception.class.getName(), IOException.class.getName());
+    then(assertionError).hasMessageContainingAll(Exception.class.getName(), IOException.class.getName());
   }
 
   @Test
@@ -58,9 +56,14 @@ class Assertions_catchIOException_Test {
   }
 
   @Test
-  void catchIOException_should_catch_mocked_throwable() {
+  void catchIOException_should_catch_throwable_with_null_stack_trace() {
     // GIVEN
-    IOException exception = mock();
+    IOException exception = new IOException() {
+      @Override
+      public StackTraceElement[] getStackTrace() {
+        return null;
+      }
+    };
     // WHEN
     Throwable actual = catchIOException(codeThrowing(exception));
     // THEN

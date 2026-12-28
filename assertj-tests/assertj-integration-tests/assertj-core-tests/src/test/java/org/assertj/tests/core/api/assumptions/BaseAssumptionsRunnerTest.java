@@ -28,7 +28,7 @@ import org.assertj.tests.core.testkit.TolkienCharacter.Race;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
-public abstract class BaseAssumptionsRunnerTest {
+abstract class BaseAssumptionsRunnerTest {
 
   {
     Assertions.setRemoveAssertJRelatedElementsFromStackTrace(false);

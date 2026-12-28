@@ -17,6 +17,7 @@ package org.assertj.tests.core.api.atomic.referencearray;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.tests.core.testkit.Name.lastNameComparator;
@@ -66,9 +67,9 @@ class AtomicReferenceArrayAssert_filteredOn_function_Test extends AtomicReferenc
                                                       .filteredOn(Name::getFirst, "Manu")
                                                       .containsExactly(name("Whoever", "Ginobili"));
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
   }
 
 }

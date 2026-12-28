@@ -18,7 +18,7 @@ package org.assertj.tests.core.api.iterable;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
 import static org.assertj.core.util.Sets.newTreeSet;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.Comparator;
 import java.util.Set;
@@ -51,12 +51,12 @@ class IterableAssert_should_honor_SortedSet_comparator_Test {
     assertThat(actual).containsSequence(newLinkedHashSet("foo"));
     assertThat(actual).containsSubsequence("foo");
     assertThat(actual).containsSubsequence(newLinkedHashSet("foo"));
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(actual).doesNotContain("foo", "FOO"));
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(actual).doesNotContainAnyElementsOf(newLinkedHashSet("foo", "FOO")));
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(actual).doesNotContainSequence("foo"));
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(actual).doesNotContainSequence(newLinkedHashSet("foo")));
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(actual).doesNotContainSubsequence("foo"));
-    assertThatAssertionErrorIsThrownBy(() -> assertThat(actual).doesNotContainSubsequence(newLinkedHashSet("foo")));
+    expectAssertionError(() -> assertThat(actual).doesNotContain("foo", "FOO"));
+    expectAssertionError(() -> assertThat(actual).doesNotContainAnyElementsOf(newLinkedHashSet("foo", "FOO")));
+    expectAssertionError(() -> assertThat(actual).doesNotContainSequence("foo"));
+    expectAssertionError(() -> assertThat(actual).doesNotContainSequence(newLinkedHashSet("foo")));
+    expectAssertionError(() -> assertThat(actual).doesNotContainSubsequence("foo"));
+    expectAssertionError(() -> assertThat(actual).doesNotContainSubsequence(newLinkedHashSet("foo")));
   }
 
   private static Stream<Set<String>> sets() {

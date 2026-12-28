@@ -36,7 +36,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-public class RecursiveComparisonAssert_isEqualTo_usingOverriddenEquals_Test
+class RecursiveComparisonAssert_isEqualTo_usingOverriddenEquals_Test
     extends WithLegacyIntrospectionStrategyBaseTest {
 
   @ParameterizedTest(name = "{2}: actual={0} / expected={1}")

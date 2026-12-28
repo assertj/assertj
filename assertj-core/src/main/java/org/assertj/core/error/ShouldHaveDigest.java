@@ -60,19 +60,20 @@ public class ShouldHaveDigest extends BasicErrorMessageFactory {
   }
 
   private ShouldHaveDigest(Path actualSource, DigestDiff diff) {
-    super(errorMessage("Path", diff), actualSource, diff.getExpected(), diff.getActual());
+    super(errorMessage("Path"), actualSource, unquotedString(diff.getDigestAlgorithm()), diff.getExpected(), diff.getActual());
   }
 
   private ShouldHaveDigest(File actualSource, DigestDiff diff) {
-    super(errorMessage("File", diff), actualSource, diff.getExpected(), diff.getActual());
+    super(errorMessage("File"), actualSource, unquotedString(diff.getDigestAlgorithm()), diff.getExpected(), diff.getActual());
   }
 
   private ShouldHaveDigest(InputStream actualSource, DigestDiff diff) {
-    super(errorMessage("InputStream", diff), actualSource, diff.getExpected(), diff.getActual());
+    super(errorMessage("InputStream"), actualSource, unquotedString(diff.getDigestAlgorithm()), diff.getExpected(),
+          diff.getActual());
   }
 
-  private static String errorMessage(String actualType, DigestDiff diff) {
-    return "%nExpecting " + actualType + " %s " + diff.getDigestAlgorithm() + " digest to be:%n" +
+  private static String errorMessage(String actualType) {
+    return "%nExpecting " + actualType + " %s %s digest to be:%n" +
            "  %s%n" +
            "but was:%n" +
            "  %s";

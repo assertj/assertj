@@ -18,7 +18,7 @@ assertThat(actual).isEqualTo(expected);
 
 There are several ways to perform the conversion :
 
-* Automatically, with the provided xref:migration.adoc#scripts[migration scripts].
+* Automatically, with the provided xref:migration.adoc#scripts[migration script] for JUnit 5.
 * Automatically, with xref:migration.adoc#openrewrite[OpenRewrite].
 * Manually, with the regexes described in this xref:migration.adoc#regexes[section].
 * With IntelliJ IDEA, using these plugins:
@@ -26,30 +26,26 @@ There are several ways to perform the conversion :
 ** https://plugins.jetbrains.com/plugin/12195-concise-assertj-optimizing-nitpicker-cajon-[Concise AssertJ Optimizing Nitpicker (Cajon)] plugin.
 * With IntelliJ IDEA, using the Structural Search and Replace (SSR) feature.
 
-The preferred approach is to use the provided migration scripts or OpenRewrite recipes as they are type safe and cover more assertions than the other ones.
+The preferred approach is to use the provided migration script or OpenRewrite recipes as they are type safe and cover more assertions than the other ones.
 
 [[scripts]]
-== Migration Scripts
+== Migration Script
 
-It is as simple as running one of the following scripts depending on which test framework you are using:
+If you are using JUnit 5, it is as simple as running the {current-branch}/scripts/convert-junit5-assertions-to-assertj.sh[JUnit 5 to AssertJ migration script].
 
-* {current-branch}/scripts/convert-junit-assertions-to-assertj.sh[JUnit 3/4 to AssertJ migration script]
-* {current-branch}/scripts/convert-junit5-assertions-to-assertj.sh[JUnit 5 to AssertJ migration script]
-* {current-branch}/scripts/convert-testng-assertions-to-assertj.sh[TestNG to AssertJ migration script]
-
-Each shell script is based on the sed stream editor and regexps. It *recursively* looks at all `*Test.java` files and
+The shell script is based on the sed stream editor and regexps. It *recursively* looks at all `*Test.java` files and
 performs search and replace to convert assertions to AssertJ ones.
 
 The script handles the cases where you use an assertion description, for example:
 
 [source,java]
 ----
-assertEquals("test context", "a", "a");
+assertTrue(condition, "test context");
 ----
 will be replaced by:
 [source,java]
 ----
-assertThat("a").as("test context").isEqualTo("a");
+assertThat(condition).as("test context").isTrue();
 ----
 
 
@@ -64,14 +60,14 @@ Execute the script in the base directory containing the test files:
 [source,bash]
 ----
 cd ./src/test/java
-./convert-junit-assertions-to-assertj.sh
+./convert-junit5-assertions-to-assertj.sh
 ----
 
 If the `*Test.java` file pattern does not suit you, just specify another as an argument:
 [source,bash]
 ----
 # enclose your pattern with double quotes "" to avoid it to be expanded by your shell prematurely
-./convert-junit-assertions-to-assertj.sh "*IT.java"
+./convert-junit5-assertions-to-assertj.sh "*IT.java"
 ----
 
 After executing it, you will need to :

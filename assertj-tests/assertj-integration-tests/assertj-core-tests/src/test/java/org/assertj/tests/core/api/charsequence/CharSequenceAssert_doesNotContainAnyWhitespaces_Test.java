@@ -37,7 +37,6 @@ class CharSequenceAssert_doesNotContainAnyWhitespaces_Test {
       "bc"
   })
   void should_pass_if_actual_does_not_contain_any_whitespaces(String actual) {
-    // WHEN/THEN
     assertThat(actual).doesNotContainAnyWhitespaces();
   }
 

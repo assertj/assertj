@@ -17,7 +17,7 @@ package org.assertj.tests.core.util.diff;
 
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.util.Collections;
 import java.util.List;
@@ -31,35 +31,31 @@ class ChangeDeltaTest {
   private static List<String> EMPTY_LIST = Collections.emptyList();
 
   @Test
-  void testGetType() {
-    // given
+  void test_get_type() {
+    // GIVEN
     Chunk<String> chunk = new Chunk<>(1, EMPTY_LIST);
     Delta<String> delta = new ChangeDelta<>(chunk, chunk);
-
-    // when
+    // WHEN
     Delta.TYPE type = delta.getType();
-
-    // then
-    assertThat(type).isEqualTo(Delta.TYPE.CHANGE);
+    // THEN
+    then(type).isEqualTo(Delta.TYPE.CHANGE);
   }
 
   @Test
-  void testToString() {
-    // given
+  void test_to_string() {
+    // GIVEN
     Chunk<String> chunk1 = new Chunk<>(0, asList("LINE1", "LINE2"));
     Chunk<String> chunk2 = new Chunk<>(1, asList("line1", "line2"));
     Delta<String> delta = new ChangeDelta<>(chunk1, chunk2);
-
-    // when
+    // WHEN
     String desc = delta.toString();
-
-    // then
-    assertThat(desc).isEqualTo(format("Changed content at line 1:%n"
-                                      + "expecting:%n"
-                                      + "  [\"LINE1\",%n"
-                                      + "   \"LINE2\"]%n"
-                                      + "but was:%n"
-                                      + "  [\"line1\",%n"
-                                      + "   \"line2\"]%n"));
+    // THEN
+    then(desc).isEqualTo(format("Changed content at line 1:%n"
+                                + "expecting:%n"
+                                + "  [\"LINE1\",%n"
+                                + "   \"LINE2\"]%n"
+                                + "but was:%n"
+                                + "  [\"line1\",%n"
+                                + "   \"line2\"]%n"));
   }
 }

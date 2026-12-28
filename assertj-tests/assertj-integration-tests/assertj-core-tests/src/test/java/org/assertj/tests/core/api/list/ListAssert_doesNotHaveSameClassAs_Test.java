@@ -38,7 +38,7 @@ class ListAssert_doesNotHaveSameClassAs_Test {
     StringStream actual = new StringStream();
     IntStream other = IntStream.of(1, 2);
     // WHEN/THEN
-    assertThat(actual).doesNotHaveSameClassAs(other);
+    then(actual).doesNotHaveSameClassAs(other);
   }
 
   @Test
@@ -80,7 +80,7 @@ class ListAssert_doesNotHaveSameClassAs_Test {
     List<String> actual = new ArrayList<>(List.of("Luke"));
     List<String> other = new LinkedList<>();
     // WHEN/THEN
-    assertThat(actual).doesNotHaveSameClassAs(other);
+    then(actual).doesNotHaveSameClassAs(other);
   }
 
   @Test

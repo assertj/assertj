@@ -43,7 +43,7 @@ class FieldSupport_fieldValues_Test {
   private FieldSupport fieldSupport = FieldSupport.extraction();
 
   @BeforeEach
-  public void setUpOnce() {
+  void setUpOnce() {
     yoda = new Employee(1L, new Name("Yoda"), 800);
     luke = new Employee(2L, new Name("Luke", "Skywalker"), 26);
     employees = newArrayList(yoda, luke);

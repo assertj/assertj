@@ -16,7 +16,6 @@
 package org.assertj.tests.core.api;
 
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.mockito.Mockito.mock;
 
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -41,7 +40,8 @@ class EntryPointAssertions_as_with_InstanceOfAssertFactory_Test extends EntryPoi
   @MethodSource("asInstanceOfAssertFactoryFactories")
   void should_return_the_given_assert_factory(Function<InstanceOfAssertFactory<?, AbstractAssert<?, ?>>, InstanceOfAssertFactory<?, AbstractAssert<?, ?>>> asInstanceOfAssertFactory) {
     // GIVEN
-    InstanceOfAssertFactory<?, AbstractAssert<?, ?>> assertFactory = mock(InstanceOfAssertFactory.class);
+    InstanceOfAssertFactory<?, AbstractAssert<?, ?>> assertFactory = new InstanceOfAssertFactory<>(Object.class,
+                                                                                                   Assertions::assertThatObject);
     // WHEN
     InstanceOfAssertFactory<?, AbstractAssert<?, ?>> result = asInstanceOfAssertFactory.apply(assertFactory);
     // THEN

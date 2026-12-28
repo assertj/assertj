@@ -19,7 +19,7 @@ import static java.time.Instant.parse;
 import static java.time.ZoneId.systemDefault;
 import static java.util.stream.IntStream.range;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
@@ -49,7 +49,6 @@ class DateAssert_isEqualTo_Test {
     @ParameterizedTest
     @MethodSource
     void should_pass(Date actual, Object expected) {
-      // WHEN/THEN
       assertThat(actual).isEqualTo(expected);
     }
 
@@ -63,7 +62,7 @@ class DateAssert_isEqualTo_Test {
     @ParameterizedTest
     @MethodSource
     void should_fail(Date actual, Object expected) {
-      assertThatAssertionErrorIsThrownBy(() -> assertThat(actual).isEqualTo(expected));
+      expectAssertionError(() -> assertThat(actual).isEqualTo(expected));
     }
 
     Stream<Arguments> should_fail() {
@@ -82,7 +81,6 @@ class DateAssert_isEqualTo_Test {
     @ParameterizedTest
     @MethodSource
     void should_pass(Date actual, Instant expected) {
-      // WHEN/THEN
       assertThat(actual).isEqualTo(expected);
     }
 
@@ -102,7 +100,6 @@ class DateAssert_isEqualTo_Test {
     @ParameterizedTest
     @MethodSource
     void should_pass(Date actual, String expected) {
-      // WHEN/THEN
       assertThat(actual).isEqualTo(expected);
     }
 
@@ -114,7 +111,7 @@ class DateAssert_isEqualTo_Test {
     @ParameterizedTest
     @MethodSource
     void should_fail(Date actual, String expected) {
-      assertThatAssertionErrorIsThrownBy(() -> assertThat(actual).isEqualTo(expected));
+      expectAssertionError(() -> assertThat(actual).isEqualTo(expected));
     }
 
     Stream<Arguments> should_fail() {

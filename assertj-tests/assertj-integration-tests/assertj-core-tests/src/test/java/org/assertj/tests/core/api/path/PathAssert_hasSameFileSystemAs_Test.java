@@ -21,23 +21,28 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveSameFileSystemAs.shouldHaveSameFileSystemAs;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.withSettings;
 
+import java.io.IOException;
 import java.nio.file.FileSystem;
+import java.nio.file.FileSystems;
 import java.nio.file.Path;
+import java.util.Map;
 
+import org.assertj.tests.core.testkit.PathWithNullFileSystem;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.opentest4j.AssertionFailedError;
 
 class PathAssert_hasSameFileSystemAs_Test {
+
+  @TempDir
+  Path tempDir;
 
   @Test
   void should_fail_if_actual_path_is_null() {
     // GIVEN
     Path actualPath = null;
-    Path expectedPath = mock(Path.class, withSettings().stubOnly());
+    Path expectedPath = Path.of("expected");
     // WHEN
     var error = expectAssertionError(() -> assertThat(actualPath).hasSameFileSystemAs(expectedPath));
     // THEN
@@ -47,7 +52,7 @@ class PathAssert_hasSameFileSystemAs_Test {
   @Test
   void should_fail_if_expected_path_is_null() {
     // GIVEN
-    Path actualPath = mock(Path.class, withSettings().stubOnly());
+    Path actualPath = Path.of("actual");
     // WHEN
     Throwable error = catchThrowable(() -> assertThat(actualPath).hasSameFileSystemAs(null));
     // THEN
@@ -58,11 +63,8 @@ class PathAssert_hasSameFileSystemAs_Test {
   @Test
   void should_fail_if_expected_filesystem_is_null() {
     // GIVEN
-    Path actualPath = mock(Path.class, withSettings().stubOnly());
-    FileSystem actualFileSystem = mock(FileSystem.class, withSettings().stubOnly());
-    given(actualPath.getFileSystem()).willReturn(actualFileSystem);
-    Path expectedPath = mock(Path.class, withSettings().stubOnly());
-    given(expectedPath.getFileSystem()).willReturn(null);
+    Path actualPath = Path.of("actual");
+    Path expectedPath = new PathWithNullFileSystem();
     // WHEN
     Throwable error = catchThrowable(() -> assertThat(actualPath).hasSameFileSystemAs(expectedPath));
     // THEN
@@ -73,11 +75,8 @@ class PathAssert_hasSameFileSystemAs_Test {
   @Test
   void should_fail_if_actual_filesystem_is_null() {
     // GIVEN
-    Path actualPath = mock(Path.class, withSettings().stubOnly());
-    given(actualPath.getFileSystem()).willReturn(null);
-    Path expectedPath = mock(Path.class, withSettings().stubOnly());
-    FileSystem expectedFileSystem = mock(FileSystem.class, withSettings().stubOnly());
-    given(expectedPath.getFileSystem()).willReturn(expectedFileSystem);
+    Path actualPath = new PathWithNullFileSystem();
+    Path expectedPath = Path.of("expected");
     // WHEN
     Throwable error = catchThrowable(() -> assertThat(actualPath).hasSameFileSystemAs(expectedPath));
     // THEN
@@ -86,34 +85,33 @@ class PathAssert_hasSameFileSystemAs_Test {
   }
 
   @Test
-  void should_fail_if_file_systems_differ() {
+  void should_fail_if_file_systems_differ() throws IOException {
     // GIVEN
-    Path actualPath = mock(Path.class, withSettings().stubOnly());
-    FileSystem actualFileSystem = mock(FileSystem.class, withSettings().stubOnly());
-    given(actualPath.getFileSystem()).willReturn(actualFileSystem);
-    Path expectedPath = mock(Path.class, withSettings().stubOnly());
-    FileSystem expectedFileSystem = mock(FileSystem.class, withSettings().stubOnly());
-    given(expectedPath.getFileSystem()).willReturn(expectedFileSystem);
-    // WHEN
-    var error = expectAssertionError(() -> assertThat(actualPath).hasSameFileSystemAs(expectedPath));
-    // THEN
-    then(error).hasMessage(shouldHaveSameFileSystemAs(actualPath, expectedPath).create())
-               .isInstanceOf(AssertionFailedError.class)
-               .extracting(AssertionFailedError.class::cast)
-               .satisfies(failure -> then(failure.getActual().getEphemeralValue()).isSameAs(actualFileSystem))
-               .satisfies(failure -> then(failure.getExpected().getEphemeralValue()).isSameAs(expectedFileSystem));
+    Path actualPath = Path.of("actual");
+    try (FileSystem expectedFileSystem = newZipFileSystem()) {
+      Path expectedPath = expectedFileSystem.getPath("expected");
+      // WHEN
+      var error = expectAssertionError(() -> assertThat(actualPath).hasSameFileSystemAs(expectedPath));
+      // THEN
+      then(error).hasMessage(shouldHaveSameFileSystemAs(actualPath, expectedPath).create())
+                 .isInstanceOf(AssertionFailedError.class)
+                 .extracting(AssertionFailedError.class::cast)
+                 .satisfies(failure -> then(failure.getActual().getEphemeralValue()).isSameAs(actualPath.getFileSystem()))
+                 .satisfies(failure -> then(failure.getExpected().getEphemeralValue()).isSameAs(expectedFileSystem));
+    }
   }
 
   @Test
   void should_pass_if_file_systems_are_same() {
     // GIVEN
-    Path actualPath = mock(Path.class, withSettings().stubOnly());
-    FileSystem actualFileSystem = mock(FileSystem.class, withSettings().stubOnly());
-    given(actualPath.getFileSystem()).willReturn(actualFileSystem);
-    Path expectedPath = mock(Path.class, withSettings().stubOnly());
-    given(expectedPath.getFileSystem()).willReturn(actualFileSystem);
+    Path actualPath = Path.of("actual");
+    Path expectedPath = Path.of("expected");
     // WHEN/THEN
     then(actualPath).hasSameFileSystemAs(expectedPath);
+  }
+
+  private FileSystem newZipFileSystem() throws IOException {
+    return FileSystems.newFileSystem(tempDir.resolve("test.zip"), Map.of("create", "true"));
   }
 
 }

@@ -25,9 +25,6 @@ import static org.assertj.core.error.ShouldHaveDigest.shouldHaveDigest;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.internal.Digests.toHex;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -94,12 +91,10 @@ class InputStreamAssert_hasDigest_Test {
     @Test
     void should_rethrow_IOException() throws Exception {
       // GIVEN
-      @SuppressWarnings("resource")
-      InputStream actual = mock();
       MessageDigest algorithm = getInstance("MD5");
       byte[] digest = new byte[16];
       IOException cause = new IOException();
-      given(actual.read(any())).willThrow(cause);
+      InputStream actual = new ThrowingInputStream(cause);
       // WHEN
       Exception exception = catchException(() -> assertThat(actual).hasDigest(algorithm, digest));
       // THEN
@@ -191,12 +186,10 @@ class InputStreamAssert_hasDigest_Test {
     @Test
     void should_rethrow_IOException() throws Exception {
       // GIVEN
-      @SuppressWarnings("resource")
-      InputStream actual = mock();
       MessageDigest algorithm = getInstance("MD5");
       String digest = "00000000000000000000000000000000";
       IOException cause = new IOException();
-      given(actual.read(any())).willThrow(cause);
+      InputStream actual = new ThrowingInputStream(cause);
       // WHEN
       Exception exception = catchException(() -> assertThat(actual).hasDigest(algorithm, digest));
       // THEN
@@ -299,14 +292,12 @@ class InputStreamAssert_hasDigest_Test {
     }
 
     @Test
-    void should_rethrow_IOException() throws Exception {
+    void should_rethrow_IOException() {
       // GIVEN
-      @SuppressWarnings("resource")
-      InputStream actual = mock();
       String algorithm = "MD5";
       byte[] digest = new byte[16];
       IOException cause = new IOException();
-      given(actual.read(any())).willThrow(cause);
+      InputStream actual = new ThrowingInputStream(cause);
       // WHEN
       Exception exception = catchException(() -> assertThat(actual).hasDigest(algorithm, digest));
       // THEN
@@ -410,14 +401,12 @@ class InputStreamAssert_hasDigest_Test {
     }
 
     @Test
-    void should_rethrow_IOException() throws Exception {
+    void should_rethrow_IOException() {
       // GIVEN
-      @SuppressWarnings("resource")
-      InputStream actual = mock();
       String algorithm = "MD5";
       String digest = "00000000000000000000000000000000";
       IOException cause = new IOException();
-      given(actual.read(any())).willThrow(cause);
+      InputStream actual = new ThrowingInputStream(cause);
       // WHEN
       Exception exception = catchException(() -> assertThat(actual).hasDigest(algorithm, digest));
       // THEN

@@ -15,7 +15,8 @@
  */
 package org.assertj.tests.core.api.abstract_;
 
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.tests.core.testkit.ConcreteAssert;
@@ -30,8 +31,10 @@ class AbstractAssert_get_writable_info_Test {
 
   @Test
   void should_keep_specific_error_message_and_description_set_by_user() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> new ConcreteAssert(6L).as("user description").checkNull())
-                                                   .withMessage("[user description] specific error message");
+    // WHEN
+    var assertionError = expectAssertionError(() -> new ConcreteAssert(6L).as("user description").checkNull());
+    // THEN
+    then(assertionError).hasMessage("[user description] specific error message");
   }
 
 }

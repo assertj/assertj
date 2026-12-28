@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.api.abstract_; // Make sure that package-private access is lost
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import org.assertj.core.api.SoftAssertions;
 import org.assertj.core.api.StandardSoftAssertionsProvider;
@@ -35,8 +35,8 @@ class SoftAssertionsErrorsCollectedTest {
     // WHEN
     softly.assertThat(objectToTest).isNull();
     // THEN
-    assertThat(softly.errorsCollected()).isEmpty();
-    assertThat(softly.errorsCollected()).isEqualTo(softly.assertionErrorsCollected());
+    then(softly.errorsCollected()).isEmpty();
+    then(softly.errorsCollected()).isEqualTo(softly.assertionErrorsCollected());
   }
 
   @Test
@@ -46,7 +46,7 @@ class SoftAssertionsErrorsCollectedTest {
     // WHEN
     softly.assertThat(objectToTest).isNotNull(); // This should allow something to be collected
     // THEN
-    assertThat(softly.errorsCollected()).hasAtLeastOneElementOfType(AssertionError.class)
-                                        .isEqualTo(softly.assertionErrorsCollected());
+    then(softly.errorsCollected()).hasAtLeastOneElementOfType(AssertionError.class)
+                                  .isEqualTo(softly.assertionErrorsCollected());
   }
 }

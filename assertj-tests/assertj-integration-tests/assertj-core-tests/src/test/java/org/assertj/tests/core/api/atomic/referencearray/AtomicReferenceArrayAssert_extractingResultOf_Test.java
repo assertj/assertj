@@ -16,10 +16,10 @@
 package org.assertj.tests.core.api.atomic.referencearray;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Arrays.array;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
@@ -67,17 +67,21 @@ class AtomicReferenceArrayAssert_extractingResultOf_Test {
 
   @Test
   void should_use_method_name_as_description_when_extracting_result_of_method_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(jedis).extractingResultOf("age")
-                                                                                      .isEmpty())
-                                                   .withMessageContaining("[Extracted: result of age()]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(jedis).extractingResultOf("age")
+                                                                     .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[Extracted: result of age()]");
   }
 
   @Test
   void should_use_method_name_as_description_when_extracting_typed_result_of_method_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(jedis).extractingResultOf("age",
-                                                                                                          Integer.class)
-                                                                                      .isEmpty())
-                                                   .withMessageContaining("[Extracted: result of age()]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(jedis).extractingResultOf("age",
+                                                                                         Integer.class)
+                                                                     .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[Extracted: result of age()]");
   }
 
   @Test

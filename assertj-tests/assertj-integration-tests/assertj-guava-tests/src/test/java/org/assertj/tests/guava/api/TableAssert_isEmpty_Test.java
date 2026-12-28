@@ -15,20 +15,20 @@
  */
 package org.assertj.tests.guava.api;
 
-import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
 /**
  * @author Jan Gorman
  */
-public class TableAssert_isEmpty_Test extends TableAssertBaseTest {
+class TableAssert_isEmpty_Test extends TableAssertBaseTest {
 
   @Test
-  public void should_pass_if_actual_is_empty() {
+  void should_pass_if_actual_is_empty() {
     // GIVEN
     actual.clear();
     // WHEN/THEN
@@ -36,23 +36,21 @@ public class TableAssert_isEmpty_Test extends TableAssertBaseTest {
   }
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     actual = null;
     // WHEN
-    Throwable thrown = catchThrowable(() -> assertThat(actual).isEmpty());
+    var error = expectAssertionError(() -> assertThat(actual).isEmpty());
     // THEN
-    then(thrown).isInstanceOf(AssertionError.class)
-                .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_if_actual_is_not_empty() {
+  void should_fail_if_actual_is_not_empty() {
     // WHEN
-    Throwable thrown = catchThrowable(() -> assertThat(actual).isEmpty());
+    var error = expectAssertionError(() -> assertThat(actual).isEmpty());
     // THEN
-    then(thrown).isInstanceOf(AssertionError.class)
-                .hasMessage("%nExpecting empty but was: {1={3=Millard Fillmore, 4=Franklin Pierce}, 2={5=Grover Cleveland}}".formatted());
+    then(error).hasMessage("%nExpecting empty but was: {1={3=Millard Fillmore, 4=Franklin Pierce}, 2={5=Grover Cleveland}}".formatted());
   }
 
 }

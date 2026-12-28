@@ -16,10 +16,11 @@
 package org.assertj.tests.core.api.atomic.referencearray;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveSameSizeAs.shouldHaveSameSizeAs;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
@@ -41,25 +42,32 @@ class AtomicReferenceArrayAssert_hasSameSizeAs_with_Arrays_Test {
 
   @Test
   void should_fail_if_actual_is_null() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> {
-      final String[] actual = null;
-      assertThat(actual).hasSameSizeAs(new String[] { "1" });
-    }).withMessage(actualIsNull());
+    // GIVEN
+    final String[] actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasSameSizeAs(new String[] { "1" }));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
   }
 
   @Test
   void should_fail_if_other_is_not_an_array() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(new AtomicReferenceArray<>(new Byte[] { 1,
-        2 })).hasSameSizeAs("a string"))
-                                                   .withMessage("%nExpecting an array but was: \"a string\"".formatted());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(new AtomicReferenceArray<>(new Byte[] { 1,
+        2 })).hasSameSizeAs("a string"));
+    // THEN
+    then(assertionError).hasMessage("%nExpecting an array but was: \"a string\"".formatted());
   }
 
   @Test
   void should_fail_if_size_of_actual_has_same_as_other_array() {
+    // GIVEN
     final String[] actual = array("Luke", "Yoda");
     final String[] other = array("Yoda");
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(actual).hasSameSizeAs(other))
-                                                   .withMessage(shouldHaveSameSizeAs(actual, other, actual.length,
-                                                                                     other.length).create());
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasSameSizeAs(other));
+    // THEN
+    then(assertionError).hasMessage(shouldHaveSameSizeAs(actual, other, actual.length,
+                                                         other.length).create());
   }
 }

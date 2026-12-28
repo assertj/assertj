@@ -15,13 +15,10 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import org.assertj.core.api.WritableAssertionInfo;
-import org.assertj.core.description.Description;
-import org.junit.jupiter.api.BeforeEach;
+import org.assertj.tests.core.testkit.TestDescription;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -31,22 +28,13 @@ import org.junit.jupiter.api.Test;
  */
 class WritableAssertionInfo_toString_Test {
 
-  private Description description;
-  private String overridingErrorMessage;
-  private WritableAssertionInfo info;
-
-  @BeforeEach
-  void setUp() {
-    description = mock(Description.class);
-    overridingErrorMessage = "Jedi";
-    info = new WritableAssertionInfo();
-    info.description(description);
-    info.overridingErrorMessage(overridingErrorMessage);
-  }
-
   @Test
   void should_implement_toString() {
-    when(description.value()).thenReturn("Yoda");
-    assertThat(info).hasToString("WritableAssertionInfo[overridingErrorMessage='Jedi', description='Yoda', representation=StandardRepresentation]");
+    // GIVEN
+    WritableAssertionInfo info = new WritableAssertionInfo();
+    info.description(new TestDescription("Yoda"));
+    info.overridingErrorMessage("Jedi");
+    // WHEN/THEN
+    then(info).hasToString("WritableAssertionInfo[overridingErrorMessage='Jedi', description='Yoda', representation=StandardRepresentation]");
   }
 }

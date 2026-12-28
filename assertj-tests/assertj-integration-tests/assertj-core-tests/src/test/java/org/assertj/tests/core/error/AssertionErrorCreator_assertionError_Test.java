@@ -18,10 +18,6 @@ package org.assertj.tests.core.error;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -51,9 +47,8 @@ class AssertionErrorCreator_assertionError_Test {
     String actual = "actual";
     String expected = "expected";
     String message = "error message";
-    Representation representation = mock(Representation.class);
     // WHEN
-    AssertionError assertionError = assertionErrorCreator.assertionError(message, actual, expected, representation);
+    AssertionError assertionError = assertionErrorCreator.assertionError(message, actual, expected, STANDARD_REPRESENTATION);
     // THEN
     then(assertionError).isInstanceOf(AssertionFailedError.class)
                         .hasMessage(message);
@@ -65,13 +60,16 @@ class AssertionErrorCreator_assertionError_Test {
   @Test
   void should_create_AssertionError_when_an_AssertionFailedError_could_not_be_created() throws Exception {
     // GIVEN
-    ConstructorInvoker constructorInvoker = mock(ConstructorInvoker.class);
+    ConstructorInvoker constructorInvoker = new ConstructorInvoker() {
+      @Override
+      public Object newInstance(String className, Class<?>[] parameterTypes, Object... parameterValues) throws Exception {
+        throw new Exception();
+      }
+    };
     AssertionErrorCreator underTest = newAssertionErrorCreator(constructorInvoker);
-    given(constructorInvoker.newInstance(anyString(), any(Class[].class), any())).willThrow(new Exception());
     String message = "error message";
-    Representation representation = mock(Representation.class);
     // WHEN
-    AssertionError assertionError = underTest.assertionError(message, "actual", "expected", representation);
+    AssertionError assertionError = underTest.assertionError(message, "actual", "expected", STANDARD_REPRESENTATION);
     // THEN
     then(assertionError).isNotInstanceOf(AssertionFailedError.class)
                         .hasMessage(message);

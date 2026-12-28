@@ -16,80 +16,78 @@
 package org.assertj.tests.guava.api;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
 import com.google.common.collect.TreeRangeMap;
 
-public class RangeMapAssert_containsKeys_Test extends RangeMapAssertBaseTest {
+class RangeMapAssert_containsKeys_Test extends RangeMapAssertBaseTest {
 
   @Test
-  public void should_pass_if_actual_contains_given_keys() throws Exception {
+  void should_pass_if_actual_contains_given_keys() throws Exception {
     assertThat(actual).containsKeys(500, 600, 700);
   }
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     TreeRangeMap<Integer, String> actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).containsKeys(500, 600, 700));
+    var error = expectAssertionError(() -> assertThat(actual).containsKeys(500, 600, 700));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_if_keys_to_look_for_are_null() {
+  void should_fail_if_keys_to_look_for_are_null() {
     // GIVEN
     Integer[] keys = null;
     // WHEN
     Throwable throwable = catchThrowable(() -> assertThat(actual).containsKeys(keys));
     // THEN
-    assertThat(throwable).isInstanceOf(IllegalArgumentException.class)
-                         .hasMessage("The keys to look for should not be null");
+    then(throwable).isInstanceOf(IllegalArgumentException.class)
+                   .hasMessage("The keys to look for should not be null");
   }
 
   @Test
-  public void should_fail_if_keys_to_look_for_are_empty() {
+  void should_fail_if_keys_to_look_for_are_empty() {
     // WHEN
     Throwable throwable = catchThrowable(() -> assertThat(actual).containsKeys());
     // THEN
-    assertThat(throwable).isInstanceOf(IllegalArgumentException.class)
-                         .hasMessage("The keys to look for should not be empty");
+    then(throwable).isInstanceOf(IllegalArgumentException.class)
+                   .hasMessage("The keys to look for should not be empty");
   }
 
   @Test
-  public void should_fail_if_actual_does_not_contain_all_given_keys() {
+  void should_fail_if_actual_does_not_contain_all_given_keys() {
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).containsKeys(100, 200, 900));
+    var error = expectAssertionError(() -> assertThat(actual).containsKeys(100, 200, 900));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(format("%n" +
-                                            "Expecting:%n" +
-                                            "  [[380..450)=violet, [450..495)=blue, [495..570)=green, [570..590)" +
-                                            "=yellow, [590..620)=orange, [620..750)=red]%n" +
-                                            "to contain keys:%n" +
-                                            "  [100, 200, 900]%n" +
-                                            "but could not find:%n" +
-                                            "  [100, 200, 900]"));
+    then(error).hasMessage(format("%n" +
+                                  "Expecting:%n" +
+                                  "  [[380..450)=violet, [450..495)=blue, [495..570)=green, [570..590)" +
+                                  "=yellow, [590..620)=orange, [620..750)=red]%n" +
+                                  "to contain keys:%n" +
+                                  "  [100, 200, 900]%n" +
+                                  "but could not find:%n" +
+                                  "  [100, 200, 900]"));
   }
 
   @Test
-  public void should_fail_if_actual_does_not_contain_the_given_key() {
+  void should_fail_if_actual_does_not_contain_the_given_key() {
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).containsKeys(100));
+    var error = expectAssertionError(() -> assertThat(actual).containsKeys(100));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(format("%n" +
-                                            "Expecting:%n" +
-                                            "  [[380..450)=violet, [450..495)=blue, [495..570)=green, [570..590)=yellow," +
-                                            " [590..620)=orange, [620..750)=red]%n" +
-                                            "to contain key:%n" +
-                                            "  100"));
+    then(error).hasMessage(format("%n" +
+                                  "Expecting:%n" +
+                                  "  [[380..450)=violet, [450..495)=blue, [495..570)=green, [570..590)=yellow," +
+                                  " [590..620)=orange, [620..750)=red]%n" +
+                                  "to contain key:%n" +
+                                  "  100"));
   }
 }

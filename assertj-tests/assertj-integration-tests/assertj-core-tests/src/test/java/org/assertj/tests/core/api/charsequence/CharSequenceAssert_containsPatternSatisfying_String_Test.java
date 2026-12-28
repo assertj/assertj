@@ -65,7 +65,7 @@ class CharSequenceAssert_containsPatternSatisfying_String_Test {
   }
 
   @Test
-  public void should_work_with_soft_assertions() {
+  void should_work_with_soft_assertions() {
     // GIVEN
     SoftAssertions softly = new SoftAssertions();
     String pattern = ".(a.)";

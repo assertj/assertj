@@ -23,6 +23,7 @@ import static org.assertj.core.util.Lists.list;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalDouble;
@@ -154,6 +155,61 @@ class RecursiveComparisonExample {
                           .ignoringActualNullFields()
                           .isEqualTo(moriarty);
       // end::ignoring_fields[]
+    }
+  }
+
+  static class ComparingOnlyFields {
+
+    // tag::comparing_only_fields_classes[]
+    public class Person {
+      String name;
+      int age;
+      // end::comparing_only_fields_classes[]
+
+      Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+      }
+      // tag::comparing_only_fields_classes[]
+    }
+
+    public class Team {
+      Person captain;
+      Optional<Person> coach;
+      List<Person> players;
+      Map<String, Person> playersByRole;
+    }
+    // end::comparing_only_fields_classes[]
+
+    @Test
+    void comparing_only_fields() {
+      // tag::comparing_only_fields[]
+      Team team = new Team();
+      team.captain = new Person("Son", 33);
+      team.coach = Optional.of(new Person("Thomas", 52));
+      team.players = List.of(new Person("Son", 33), new Person("Vicario", 29));
+      team.playersByRole = Map.of("striker", new Person("Son", 33));
+
+      // same names but different ages
+      Team lastYearTeam = new Team();
+      lastYearTeam.captain = new Person("Son", 32);
+      lastYearTeam.coach = Optional.of(new Person("Thomas", 51));
+      lastYearTeam.players = List.of(new Person("Son", 32), new Person("Vicario", 28));
+      lastYearTeam.playersByRole = Map.of("striker", new Person("Son", 32));
+
+      // assertion succeeds as only names are compared
+      assertThat(team).usingRecursiveComparison()
+                      .comparingOnlyFields("captain.name",
+                                           "coach.value.name",
+                                           "players.name",
+                                           "playersByRole.striker.name")
+                      .isEqualTo(lastYearTeam);
+
+      // assertion fails as all the captain fields are compared and the ages differ
+      assertThat(team).usingRecursiveComparison()
+                      .comparingOnlyFields("captain")
+                      .isEqualTo(lastYearTeam);
+      // end::comparing_only_fields[]
     }
   }
 

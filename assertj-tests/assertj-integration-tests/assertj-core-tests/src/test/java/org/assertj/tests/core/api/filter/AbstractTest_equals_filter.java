@@ -26,10 +26,10 @@ import org.assertj.tests.core.testkit.Player;
 import org.assertj.tests.core.testkit.WithPlayerData;
 import org.junit.jupiter.api.Test;
 
-public abstract class AbstractTest_equals_filter extends WithPlayerData {
+abstract class AbstractTest_equals_filter extends WithPlayerData {
 
   @Test
-  public void should_filter_iterable_elements_with_property_equals_to_given_value() {
+  void should_filter_iterable_elements_with_property_equals_to_given_value() {
     Iterable<Player> bullsPlayers = filterIterable(players, "team", "Chicago Bulls");
     assertThat(bullsPlayers).containsOnly(jordan);
     // players is not modified
@@ -42,7 +42,7 @@ public abstract class AbstractTest_equals_filter extends WithPlayerData {
   }
 
   @Test
-  public void should_filter_iterable_elements_with_field_equals_to_given_value() {
+  void should_filter_iterable_elements_with_field_equals_to_given_value() {
     setAllowExtractingPrivateFields(true);
     Iterable<Player> bullsPlayers = filterIterable(players, "highestScore", 69);
     assertThat(bullsPlayers).containsOnly(jordan);
@@ -53,13 +53,13 @@ public abstract class AbstractTest_equals_filter extends WithPlayerData {
   protected abstract Iterable<Player> filterIterable(Iterable<Player> players, String propertyName, Object propertyValue);
 
   @Test
-  public void should_fail_if_property_to_filter_on_is_null() {
+  void should_fail_if_property_to_filter_on_is_null() {
     assertThatIllegalArgumentException().isThrownBy(() -> filterIterable(players, null, 6000L))
                                         .withMessage("The property/field name to filter on should not be null or empty");
   }
 
   @Test
-  public void should_fail_if_elements_to_filter_do_not_have_property_used_by_filter() {
+  void should_fail_if_elements_to_filter_do_not_have_property_used_by_filter() {
     assertThatExceptionOfType(IntrospectionError.class).isThrownBy(() -> filterIterable(players, "country", "France"))
                                                        .withMessageContaining("Can't find any field or property with name 'country'");
   }

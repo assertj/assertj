@@ -16,6 +16,7 @@
 package org.assertj.tests.core.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.util.Comparator;
 
@@ -50,7 +51,7 @@ class ComparatorBasedComparisonStrategy_toString_Test extends AbstractTest_Compa
       }
     }, "Mr. Comparator");
     // THEN
-    assertThat(namedAnonymousComparator).hasToString("'Mr. Comparator'");
+    then(namedAnonymousComparator).hasToString("'Mr. Comparator'");
   }
 
   @Test

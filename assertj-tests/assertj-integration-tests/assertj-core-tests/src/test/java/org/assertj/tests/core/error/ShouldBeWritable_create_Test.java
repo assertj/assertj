@@ -19,7 +19,6 @@ import static java.lang.String.format;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeWritable.shouldBeWritable;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
-import static org.mockito.Mockito.mock;
 
 import java.nio.file.Path;
 
@@ -49,7 +48,7 @@ class ShouldBeWritable_create_Test {
   @Test
   void should_create_error_message_for_Path() {
     // GIVEN
-    final Path path = mock(Path.class);
+    final Path path = Path.of("xyz");
     // WHEN
     String message = shouldBeWritable(path).create(TEST_DESCRIPTION, STANDARD_REPRESENTATION);
     // THEN

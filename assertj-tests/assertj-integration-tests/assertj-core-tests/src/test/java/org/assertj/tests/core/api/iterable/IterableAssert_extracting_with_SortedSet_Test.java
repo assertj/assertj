@@ -22,6 +22,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.Assertions.setRemoveAssertJRelatedElementsFromStackTrace;
 import static org.assertj.core.api.Assertions.tuple;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.presentation.UnicodeRepresentation.UNICODE_REPRESENTATION;
 import static org.assertj.core.util.Lists.list;
@@ -36,6 +37,7 @@ import static org.assertj.tests.core.testkit.TolkienCharacter.Race.ELF;
 import static org.assertj.tests.core.testkit.TolkienCharacter.Race.HOBBIT;
 import static org.assertj.tests.core.testkit.TolkienCharacter.Race.MAIA;
 import static org.assertj.tests.core.testkit.TolkienCharacter.Race.MAN;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.SortedSet;
 import java.util.TreeSet;
@@ -360,71 +362,87 @@ class IterableAssert_extracting_with_SortedSet_Test {
 
   @Test
   void should_use_property_field_names_as_description_when_extracting_simple_value_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(jedis).extracting("name.first").isEmpty())
-                                                   .withMessageContaining("[Extracted: name.first]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(jedis).extracting("name.first").isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[Extracted: name.first]");
   }
 
   @Test
   void should_use_property_field_names_as_description_when_extracting_typed_simple_value_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(jedis).extracting("name.first", String.class)
-                                                                                      .isEmpty())
-                                                   .withMessageContaining("[Extracted: name.first]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(jedis).extracting("name.first", String.class)
+                                                                     .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[Extracted: name.first]");
   }
 
   @Test
   void should_use_property_field_names_as_description_when_extracting_tuples_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(jedis).extracting("name.first",
-                                                                                                  "name.last")
-                                                                                      .isEmpty())
-                                                   .withMessageContaining("[Extracted: name.first, name.last]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(jedis).extracting("name.first",
+                                                                                 "name.last")
+                                                                     .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[Extracted: name.first, name.last]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_typed_simple_value_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(jedis).as("check employees first name")
-                                                                                      .extracting("name.first",
-                                                                                                  String.class)
-                                                                                      .isEmpty())
-                                                   .withMessageContaining("[check employees first name]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(jedis).as("check employees first name")
+                                                                     .extracting("name.first",
+                                                                                 String.class)
+                                                                     .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[check employees first name]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_tuples_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(jedis).as("check employees name")
-                                                                                      .extracting("name.first",
-                                                                                                  "name.last")
-                                                                                      .isEmpty())
-                                                   .withMessageContaining("[check employees name]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(jedis).as("check employees name")
+                                                                     .extracting("name.first",
+                                                                                 "name.last")
+                                                                     .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[check employees name]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_simple_value_list() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(jedis).as("check employees first name")
-                                                                                      .extracting("name.first")
-                                                                                      .isEmpty())
-                                                   .withMessageContaining("[check employees first name]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(jedis).as("check employees first name")
+                                                                     .extracting("name.first")
+                                                                     .isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[check employees first name]");
   }
 
   @SuppressWarnings("deprecation")
   @Test
   void should_keep_existing_description_if_set_when_extracting_using_extractor() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(jedis).as("check employees first name")
-                                                                                      .extracting(new Function<Employee, String>() {
-                                                                                        @Override
-                                                                                        public String apply(Employee input) {
-                                                                                          return input.getName()
-                                                                                                      .getFirst();
-                                                                                        }
-                                                                                      }).isEmpty())
-                                                   .withMessageContaining("[check employees first name]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(jedis).as("check employees first name")
+                                                                     .extracting(new Function<Employee, String>() {
+                                                                       @Override
+                                                                       public String apply(Employee input) {
+                                                                         return input.getName()
+                                                                                     .getFirst();
+                                                                       }
+                                                                     }).isEmpty());
+    // THEN
+    then(assertionError).hasMessageContaining("[check employees first name]");
   }
 
   @Test
   void should_keep_existing_description_if_set_when_extracting_using_throwing_extractor() {
-    assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> assertThat(jedis).as("expected exception")
-                                                                                      .extracting(throwingExtractor)
-                                                                                      .containsOnly("Luke"))
-                                                   .withMessageContaining("[expected exception]");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(jedis).as("expected exception")
+                                                                     .extracting(throwingExtractor)
+                                                                     .containsOnly("Luke"));
+    // THEN
+    then(assertionError).hasMessageContaining("[expected exception]");
   }
 
   @Test
@@ -444,10 +462,10 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                                 .usingComparatorForType(ALWAYS_EQUALS_TUPLE, Tuple.class)
                                                                 .contains(tuple("YODA", null), tuple("Luke", "Skywalker"));
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(Tuple.class)).isSameAs(ALWAYS_EQUALS_TUPLE);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(Tuple.class)).isSameAs(ALWAYS_EQUALS_TUPLE);
   }
 
   @Test
@@ -461,10 +479,10 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                                 .usingComparatorForType(ALWAYS_EQUALS_STRING, String.class)
                                                                 .contains("YODA", "Luke");
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
   }
 
   @Test
@@ -478,10 +496,10 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                                 .usingComparatorForType(ALWAYS_EQUALS_STRING, String.class)
                                                                 .contains("YODA", "Luke");
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
   }
 
   @Test
@@ -495,10 +513,10 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                                 .usingComparatorForType(ALWAYS_EQUALS_TUPLE, Tuple.class)
                                                                 .contains(tuple("YODA", null), tuple("Luke", "Skywalker"));
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(Tuple.class)).isSameAs(ALWAYS_EQUALS_TUPLE);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(Tuple.class)).isSameAs(ALWAYS_EQUALS_TUPLE);
   }
 
   @Test
@@ -512,10 +530,10 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                                 .usingComparatorForType(ALWAYS_EQUALS_STRING, String.class)
                                                                 .contains("YODA", "Luke");
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
   }
 
   @Test
@@ -529,10 +547,10 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                                 .usingComparatorForType(ALWAYS_EQUALS_STRING, String.class)
                                                                 .contains("YODA", "Luke");
     // THEN
-    assertThat(assertion.descriptionText()).isEqualTo("test description");
-    assertThat(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
-    assertThat(assertion.info.overridingErrorMessage()).isEqualTo("error message");
-    assertThat(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
+    then(assertion.descriptionText()).isEqualTo("test description");
+    then(assertion.info.representation()).isEqualTo(UNICODE_REPRESENTATION);
+    then(assertion.info.overridingErrorMessage()).isEqualTo("error message");
+    then(comparatorsByTypeOf(assertion).getComparatorForType(String.class)).isSameAs(ALWAYS_EQUALS_STRING);
   }
 
   @Test
@@ -543,8 +561,8 @@ class IterableAssert_extracting_with_SortedSet_Test {
     sortedSet.add(new Data("2"));
     sortedSet.add(new Data("3"));
     // THEN
-    assertThat(sortedSet).extracting(Data::getValue)
-                         .containsOnly("1", "2", "3");
+    then(sortedSet).extracting(Data::getValue)
+                   .containsOnly("1", "2", "3");
   }
 
   @Test
@@ -556,7 +574,7 @@ class IterableAssert_extracting_with_SortedSet_Test {
                                                            .extracting(Data::getValue)
                                                            .containsOnly("1", "2", "3"));
     // THEN
-    assertThat(error).isInstanceOf(ClassCastException.class);
+    then(error).isInstanceOf(ClassCastException.class);
   }
 
   private static class Data {

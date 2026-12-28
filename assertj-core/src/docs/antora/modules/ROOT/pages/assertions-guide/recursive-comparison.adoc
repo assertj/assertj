@@ -4,6 +4,7 @@ AssertJ Core provides a fluent recursive comparison API for `Object` assertions 
 
 * xref:assertions-guide/recursive-comparison.adoc#recursive-comparison-strict[Choosing a strict or lenient recursive comparison]
 * xref:assertions-guide/recursive-comparison.adoc#recursive-comparison-ignoring-fields[Ignoring fields in the comparison]
+* xref:assertions-guide/recursive-comparison.adoc#recursive-comparison-comparing-only-fields[Comparing only some fields]
 * xref:assertions-guide/recursive-comparison.adoc#recursive-comparison-comparators[Specifying how to compare specific types or fields in the comparison]
 * xref:assertions-guide/recursive-comparison.adoc#using-overridden-equals[Use overridden `equals` instead of a recursive comparison]
 * xref:assertions-guide/recursive-comparison.adoc#recursive-comparison-ignoring-all-expected-null-fields[Ignoring all expected null fields]
@@ -107,6 +108,60 @@ Examples
 ----
 include::example$java/example/core/RecursiveComparisonExample.java[tags=ignoring_fields,indent=0]
 ----
+
+[[recursive-comparison-comparing-only-fields]]
+== Comparing only some fields
+
+It is possible to restrict the comparison to some fields of the object under test with `comparingOnlyFields(String... fieldNamesToCompare)`.
+
+Specifying a field also compares all its subfields, nested fields can be specified like this: `home.address.street`.
+
+Some types require a specific path to select what they hold:
+
+[cols="2,2,3"]
+|===
+|Type |What to add to the path |Example
+
+|Iterables and arrays
+|nothing, use the element field directly
+|`friends.name` selects the name of all friends
+
+|`Optional`, `AtomicReference`, `AtomicBoolean`, `AtomicInteger` and `AtomicLong`
+|`value`
+|`coach.value.name`
+
+|`AtomicReferenceArray`, `AtomicIntegerArray` and `AtomicLongArray`
+|`array[index]`
+|`players.array[0].name` only selects the name of the first player
+
+|Maps
+|the key
+|`playersByRole.striker.name`
+|===
+
+Other java types like `LocalDate` or `OptionalInt` are compared as a whole: you can specify `birthDate` but not `birthDate.year`.
+
+Examples:
+
+[source,java]
+----
+include::example$java/example/core/RecursiveComparisonExample.java[tags=comparing_only_fields_classes,indent=0]
+
+include::example$java/example/core/RecursiveComparisonExample.java[tags=comparing_only_fields,indent=0]
+----
+
+To catch typos, the comparison throws an `IllegalArgumentException` if some of the specified fields don't exist in the object under test.
+The error explains which path to use when the parent field is one of the types above, for example comparing only `coach.name` gives:
+
+[source,text]
+----
+The following fields don't exist: {name in <coach.name>}
+- <coach> is a java.util.Optional, use <coach.value> to select its value
+----
+
+Fields can't be checked below a `null` value or an empty container, and only the first element of iterables and arrays is checked.
+
+Use `ignoringNonExistentComparedFields()` to disable this check, for example to compare objects of different subtypes that don't all have the specified fields.
 
 [[using-overridden-equals]]
 == Using overridden equals

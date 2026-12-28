@@ -15,10 +15,10 @@
  */
 package org.assertj.tests.guava.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
@@ -28,35 +28,33 @@ import com.google.common.base.Optional;
  * @author Kornel
  * @author Joel Costigliola
  */
-public class OptionalAssert_isPresent_Test {
+class OptionalAssert_isPresent_Test {
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     Optional<String> actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).isPresent());
+    var error = expectAssertionError(() -> assertThat(actual).isPresent());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_when_expecting_absent_optional_to_be_present() {
+  void should_fail_when_expecting_absent_optional_to_be_present() {
     // GIVEN
     final Optional<Object> actual = Optional.absent();
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).isPresent());
+    var error = expectAssertionError(() -> assertThat(actual).isPresent());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage("Expecting Optional to contain a non-null instance but contained nothing (absent Optional)");
+    then(error).hasMessage("Expecting Optional to contain a non-null instance but contained nothing (absent Optional)");
   }
 
   @Test
-  public void should_pass_when_optional_is_present() {
+  void should_pass_when_optional_is_present() {
     // GIVEN
     final Optional<Object> testedOptional = Optional.of(new Object());
-    // THEN
+    // WHEN/THEN
     assertThat(testedOptional).isPresent();
   }
 

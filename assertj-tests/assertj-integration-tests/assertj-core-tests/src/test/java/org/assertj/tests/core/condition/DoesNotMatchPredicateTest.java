@@ -31,7 +31,7 @@ class DoesNotMatchPredicateTest implements WithAssertions {
   private Jedi yoda;
 
   @BeforeEach
-  public void setup() {
+  void setup() {
     yoda = new Jedi("Yoda", "Green");
   }
 

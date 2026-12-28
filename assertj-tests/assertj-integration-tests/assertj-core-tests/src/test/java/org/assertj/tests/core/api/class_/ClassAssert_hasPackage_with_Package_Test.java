@@ -71,7 +71,7 @@ class ClassAssert_hasPackage_with_Package_Test {
     Class<?> actual = Object.class;
     Package expected = Object.class.getPackage();
     // WHEN/THEN
-    assertThat(actual).hasPackage(expected);
+    then(actual).hasPackage(expected);
   }
 
 }

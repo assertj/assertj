@@ -23,12 +23,18 @@ import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Sets.set;
 import static org.assertj.tests.core.api.recursive.data.FriendlyPerson.friend;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import java.time.ZonedDateTime;
 import java.util.Collection;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 
 import org.assertj.core.api.recursive.comparison.ComparisonDifference;
@@ -210,7 +216,7 @@ class RecursiveComparisonAssert_isEqualTo_comparingOnlyFields_Test extends WithC
   }
 
   @Test
-  public void should_fail_when_actual_differs_from_expected_on_compared_fields_independent_of_object_order() {
+  void should_fail_when_actual_differs_from_expected_on_compared_fields_independent_of_object_order() {
     // GIVEN
     Staff staff = new Staff();
     StaffWithLessFields staffWithLessFields = new StaffWithLessFields();
@@ -244,7 +250,7 @@ class RecursiveComparisonAssert_isEqualTo_comparingOnlyFields_Test extends WithC
   }
 
   @Test
-  public void should_fix_2610() {
+  void should_fix_2610() {
     // GIVEN
     A1 actual = new A1(1, 2);
     A2 expected = new A2(2);
@@ -310,7 +316,18 @@ class RecursiveComparisonAssert_isEqualTo_comparingOnlyFields_Test extends WithC
     drWatson.friends.add(mollyHooper);
     drWatson.friends.add(sherlockHolmes);
 
+    PersonWrappers wrappedJohn = new PersonWrappers(john);
+    PersonWrappers wrappedAlice = new PersonWrappers(alice);
+
     return Stream.of(arguments(john, alice, array("naame"), "{naame}"),
+                     arguments(wrappedJohn, wrappedAlice, array("optionalPerson.name"),
+                               "{name in <optionalPerson.name>}%n- <optionalPerson> is a java.util.Optional, use <optionalPerson.value> to select its value".formatted()),
+                     arguments(wrappedJohn, wrappedAlice, array("personReference.name"),
+                               "{name in <personReference.name>}%n- <personReference> is a java.util.concurrent.atomic.AtomicReference, use <personReference.value> to select its value".formatted()),
+                     arguments(wrappedJohn, wrappedAlice, array("optionalPerson.value.naame"),
+                               "{naame in <optionalPerson.value.naame>}"),
+                     arguments(wrappedJohn, wrappedAlice, array("personReference.value.naame"),
+                               "{naame in <personReference.value.naame>}"),
                      arguments(john, alice, array("name", "neighbour", "number"), "{number}"),
                      arguments(john, alice, array("neighbor"), "{neighbor}"),
                      arguments(john, alice, array("neighbour.neighbor.name"), "{neighbor in <neighbour.neighbor.name>}"),
@@ -451,6 +468,43 @@ class RecursiveComparisonAssert_isEqualTo_comparingOnlyFields_Test extends WithC
                    .isEqualTo(sherlock2);
   }
 
+  @Test
+  void should_only_compare_given_fields_of_optional_and_atomic_reference_values() {
+    // GIVEN
+    Person john = new Person("John");
+    john.home.address.number = 1;
+    Person otherJohn = new Person("John");
+    otherJohn.home.address.number = 2;
+    var actual = new PersonWrappers(john);
+    var expected = new PersonWrappers(otherJohn);
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison(recursiveComparisonConfiguration)
+                .comparingOnlyFields("optionalPerson.value.name", "personReference.value.name")
+                .isEqualTo(expected);
+  }
+
+  @Test
+  void should_fail_when_actual_differs_from_expected_on_compared_fields_of_optional_and_atomic_reference_values() {
+    // GIVEN
+    var actual = new PersonWrappers(new Person("John"));
+    var expected = new PersonWrappers(new Person("Jack"));
+    recursiveComparisonConfiguration.compareOnlyFields("optionalPerson.value.name", "personReference.value.name");
+    // WHEN/THEN
+    ComparisonDifference difference1 = javaTypeDiff("optionalPerson.value.name", "John", "Jack");
+    ComparisonDifference difference2 = javaTypeDiff("personReference.value.name", "John", "Jack");
+    compareRecursivelyFailsWithDifferences(actual, expected, difference1, difference2);
+  }
+
+  static class PersonWrappers {
+    final Optional<Person> optionalPerson;
+    final AtomicReference<Person> personReference;
+
+    PersonWrappers(Person person) {
+      this.optionalPerson = Optional.of(person);
+      this.personReference = new AtomicReference<>(person);
+    }
+  }
+
   static class BaseClass {
     final String common = "same";
   }
@@ -511,5 +565,81 @@ class RecursiveComparisonAssert_isEqualTo_comparingOnlyFields_Test extends WithC
     then(actual).usingRecursiveComparison()
                 .comparingOnlyFields("value.name")
                 .isEqualTo(expected);
+  }
+
+  @ParameterizedTest
+  @MethodSource
+  void should_ignore_map_entries_that_are_not_compared(Map<?, ?> actualMap, Map<?, ?> expectedMap, String comparedField) {
+    // GIVEN
+    var actual = WithObject.of(actualMap);
+    var expected = WithObject.of(expectedMap);
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .comparingOnlyFields(comparedField)
+                .isEqualTo(expected);
+    then(WithObject.of(new TreeMap<>(actualMap))).usingRecursiveComparison()
+                                                 .comparingOnlyFields(comparedField)
+                                                 .isEqualTo(WithObject.of(new TreeMap<>(expectedMap)));
+  }
+
+  private static Stream<Arguments> should_ignore_map_entries_that_are_not_compared() {
+    var joe = new Person("Joe");
+    var otherJoe = new Person("Joe");
+    return Stream.of(arguments(Map.of("k", joe, "l", "Ann"), Map.of("k", otherJoe, "l", "Bob"), "value.k.name"),
+                     arguments(Map.of("k", joe, "l", "Ann"), Map.of("k", otherJoe, "l", "Bob"), "value.k"),
+                     arguments(Map.of("k", joe, "l", new Person("Ann")), Map.of("k", otherJoe, "l", "Bob"), "value.k.name"),
+                     arguments(Map.of("k", joe, "l", "Ann"), mapOf("k", otherJoe, "l", null), "value.k.name"),
+                     arguments(Map.of("k", joe, "l", "Ann"), Map.of("k", otherJoe), "value.k.name"),
+                     arguments(Map.of("k", joe), Map.of("k", otherJoe, "l", "Ann"), "value.k.name"),
+                     // a is before k
+                     arguments(Map.of("a", "Ann", "k", joe), Map.of("k", otherJoe, "l", "Ann"), "value.k.name"));
+  }
+
+  @ParameterizedTest
+  @MethodSource
+  void should_fail_when_compared_map_entries_differ(Map<?, ?> actualMap, Map<?, ?> expectedMap, String comparedField,
+                                                    String differentField) {
+    // GIVEN
+    var actual = WithObject.of(actualMap);
+    var expected = WithObject.of(expectedMap);
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).usingRecursiveComparison()
+                                                                      .comparingOnlyFields(comparedField)
+                                                                      .isEqualTo(expected));
+    // THEN
+    then(assertionError).hasMessageContaining("field/property '%s' differ".formatted(differentField));
+  }
+
+  private static Stream<Arguments> should_fail_when_compared_map_entries_differ() {
+    var joe = new Person("Joe");
+    var jim = new Person("Jim");
+    return Stream.of(arguments(Map.of("k", joe, "l", "Ann"), Map.of("k", jim, "l", "Ann"), "value.k.name", "value"),
+                     arguments(Map.of("k", joe, "l", "Ann"), Map.of("l", "Ann"), "value.k.name", "value"),
+                     arguments(Map.of("k", joe, "l", "Ann"), Map.of("k", joe, "l", "Bob"), "value", "value"),
+                     arguments(new TreeMap<>(Map.of("k", joe, "l", "Ann")), new TreeMap<>(Map.of("k", jim, "l", "Ann")),
+                               "value.k.name", "value.k.name"),
+                     arguments(new TreeMap<>(Map.of("k", joe, "l", "Ann")), new TreeMap<>(Map.of("l", "Ann")),
+                               "value.k.name", "value"),
+                     // keys are compared as a whole, even if they are maps
+                     arguments(Map.of(Map.of("a", 1), "Ann"), Map.of(Map.of("a", 2), "Ann"), "value.{a=1}", "value"));
+  }
+
+  @Test
+  void should_compare_selected_map_entry_when_expected_key_only_matches_with_registered_equals() {
+    // GIVEN
+    var actual = WithObject.of(Map.of("K", new Person("Joe"), "l", "Ann"));
+    var expected = WithObject.of(Map.of("k", new Person("Joe"), "l", "Bob"));
+    // WHEN/THEN
+    then(actual).usingRecursiveComparison()
+                .withEqualsForType(String::equalsIgnoreCase, String.class)
+                .comparingOnlyFields("value.K.name")
+                .isEqualTo(expected);
+  }
+
+  private static Map<String, Object> mapOf(String key1, Object value1, String key2, Object value2) {
+    Map<String, Object> map = new HashMap<>();
+    map.put(key1, value1);
+    map.put(key2, value2);
+    return map;
   }
 }

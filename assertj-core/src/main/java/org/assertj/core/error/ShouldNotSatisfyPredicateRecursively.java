@@ -47,7 +47,7 @@ public class ShouldNotSatisfyPredicateRecursively extends BasicErrorMessageFacto
   }
 
   private ShouldNotSatisfyPredicateRecursively(String message) {
-    super(message);
+    super("%s", unquotedString(message));
   }
 
 }

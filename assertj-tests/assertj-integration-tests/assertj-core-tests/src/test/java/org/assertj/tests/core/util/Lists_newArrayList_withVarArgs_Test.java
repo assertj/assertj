@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.util;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Lists.newArrayList;
 
@@ -33,8 +33,8 @@ class Lists_newArrayList_withVarArgs_Test {
     // GIVEN
     String[] expected = { "One", "Two" };
     // THEN
-    assertThat(newArrayList(expected).toArray()).isEqualTo(expected);
-    assertThat(list(expected).toArray()).isEqualTo(expected);
+    then(newArrayList(expected).toArray()).isEqualTo(expected);
+    then(list(expected).toArray()).isEqualTo(expected);
   }
 
   @Test
@@ -42,8 +42,8 @@ class Lists_newArrayList_withVarArgs_Test {
     // GIVEN
     Object[] elements = null;
     // THEN
-    assertThat(newArrayList(elements)).isNull();
-    assertThat(list(elements)).isNull();
+    then(newArrayList(elements)).isNull();
+    then(list(elements)).isNull();
   }
 
   @Test
@@ -51,7 +51,7 @@ class Lists_newArrayList_withVarArgs_Test {
     // GIVEN
     Object[] elements = new Object[0];
     // THEN
-    assertThat(newArrayList(elements)).isEmpty();
-    assertThat(list(elements)).isEmpty();
+    then(newArrayList(elements)).isEmpty();
+    then(list(elements)).isEmpty();
   }
 }

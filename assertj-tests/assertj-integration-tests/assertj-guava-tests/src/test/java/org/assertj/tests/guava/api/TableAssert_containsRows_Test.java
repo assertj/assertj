@@ -16,70 +16,66 @@
 package org.assertj.tests.guava.api;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
-import static org.assertj.core.api.Assertions.fail;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
 /**
  * @author Jan Gorman
  */
-public class TableAssert_containsRows_Test extends TableAssertBaseTest {
+class TableAssert_containsRows_Test extends TableAssertBaseTest {
 
   @Test
-  public void should_pass_if_actual_contains_rows() {
+  void should_pass_if_actual_contains_rows() {
     assertThat(actual).containsRows(1, 2);
   }
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).containsRows(1, 2));
+    var error = expectAssertionError(() -> assertThat(actual).containsRows(1, 2));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_if_rows_to_look_for_are_null() {
+  void should_fail_if_rows_to_look_for_are_null() {
     // GIVEN
     Integer[] rows = null;
     // WHEN
     Throwable throwable = catchThrowable(() -> assertThat(actual).containsRows(rows));
     // THEN
-    assertThat(throwable).isInstanceOf(IllegalArgumentException.class)
-                         .hasMessage("The rows to look for should not be null.");
+    then(throwable).isInstanceOf(IllegalArgumentException.class)
+                   .hasMessage("The rows to look for should not be null.");
   }
 
   @Test
-  public void should_fail_if_rows_to_look_for_are_empty() {
+  void should_fail_if_rows_to_look_for_are_empty() {
     // WHEN
     Throwable throwable = catchThrowable(() -> assertThat(actual).containsRows());
     // THEN
-    assertThat(throwable).isInstanceOf(IllegalArgumentException.class)
-                         .hasMessage("The rows to look for should not be empty.");
+    then(throwable).isInstanceOf(IllegalArgumentException.class)
+                   .hasMessage("The rows to look for should not be empty.");
   }
 
   @Test
-  public void should_fail_if_actual_does_not_contain_rows() {
-    try {
-      assertThat(actual).containsRows(3, 4);
-    } catch (AssertionError e) {
-      assertThat(e).hasMessage(format("%n" +
-                                      "Expecting:%n" +
-                                      "  {1={3=Millard Fillmore, 4=Franklin Pierce}, 2={5=Grover Cleveland}}%n" +
-                                      "to contain rows:%n" +
-                                      "  [3, 4]%n" +
-                                      "but could not find:%n" +
-                                      "  [3, 4]"));
-      return;
-    }
-    fail("Assertion error expected.");
+  void should_fail_if_actual_does_not_contain_rows() {
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual).containsRows(3, 4));
+    // THEN
+    then(error).hasMessage(format("%n" +
+                                  "Expecting:%n" +
+                                  "  {1={3=Millard Fillmore, 4=Franklin Pierce}, 2={5=Grover Cleveland}}%n" +
+                                  "to contain rows:%n" +
+                                  "  [3, 4]%n" +
+                                  "but could not find:%n" +
+                                  "  [3, 4]"));
   }
 
 }

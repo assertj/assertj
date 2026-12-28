@@ -15,8 +15,8 @@
  */
 package org.assertj.tests.core.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.io.IOException;
 import java.util.List;
@@ -49,8 +49,8 @@ class SoftAssertions_check_Test {
     softly.check(() -> MyProjectAssertions.assertThat(custom).hasValue("bar"));
     // THEN
     List<Throwable> errorsCollected = softly.errorsCollected();
-    assertThat(errorsCollected).hasSize(2);
-    assertThat(errorsCollected.get(1)).hasMessageContainingAll("foo", "bar");
+    then(errorsCollected).hasSize(2);
+    then(errorsCollected.get(1)).hasMessageContainingAll("foo", "bar");
   }
 
   @Test
@@ -60,8 +60,8 @@ class SoftAssertions_check_Test {
     // WHEN
     Throwable throwable = catchThrowable(() -> softly.check(() -> MyProjectAssertions.assertThat(custom).hasValue(null)));
     // THEN
-    assertThat(throwable).isInstanceOf(RuntimeException.class)
-                         .hasCauseInstanceOf(IOException.class);
+    then(throwable).isInstanceOf(RuntimeException.class)
+                   .hasCauseInstanceOf(IOException.class);
   }
 
   @Test
@@ -71,8 +71,8 @@ class SoftAssertions_check_Test {
     // WHEN
     Throwable throwable = catchThrowable(() -> softly.check(() -> MyProjectAssertions.assertThat(custom).hasValue("")));
     // THEN
-    assertThat(throwable).isInstanceOf(NullPointerException.class)
-                         .hasNoCause();
+    then(throwable).isInstanceOf(NullPointerException.class)
+                   .hasNoCause();
   }
 
 }
