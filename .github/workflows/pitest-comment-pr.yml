@@ -53,4 +53,5 @@ jobs:
             exit 0
           fi
           export PR_NUMBER
-          ./mvnw $MAVEN_ARGS pitest-github:github -DrepoToken="$GH_TOKEN"
+          ./mvnw $MAVEN_ARGS pitest-github:github -DrepoToken="$GH_TOKEN" \
+            -DtrailingText="Surviving mutants are shown as warnings in the [changed files](https://github.com/$GITHUB_REPOSITORY/pull/$PR_NUMBER/files)."
