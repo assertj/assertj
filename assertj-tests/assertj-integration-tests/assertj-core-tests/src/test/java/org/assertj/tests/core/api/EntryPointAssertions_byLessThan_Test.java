@@ -22,6 +22,7 @@ import static org.assertj.core.data.Offset.strictOffset;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.time.Duration;
+import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.time.temporal.TemporalUnit;
 import java.util.function.BiFunction;
@@ -198,5 +199,16 @@ class EntryPointAssertions_byLessThan_Test extends EntryPointAssertionsBaseTest 
 
   private static Stream<Function<Short, Offset<Short>>> shortOffsetFactories() {
     return Stream.of(Assertions::byLessThan, BDDAssertions::byLessThan, withAssertions::byLessThan);
+  }
+
+  @org.junit.jupiter.api.Test
+  void should_handle_overflowing_temporal_difference_in_byLessThan() {
+    // GIVEN - difference exceeds Long.MAX_VALUE nanoseconds (> 292 years)
+    Instant t1 = Instant.parse("1970-01-01T00:00:00Z");
+    Instant t2 = Instant.parse("2300-01-01T00:00:00Z");
+    TemporalUnitLessThanOffset offset = new TemporalUnitLessThanOffset(1, ChronoUnit.NANOS);
+    // WHEN / THEN
+    then(offset.isBeyondOffset(t1, t2)).isTrue();
+    then(new TemporalUnitLessThanOffset(400 * 365L, ChronoUnit.DAYS).isBeyondOffset(t1, t2)).isFalse();
   }
 }
