@@ -328,39 +328,37 @@ public abstract class AbstractOptionalAssert<SELF extends AbstractOptionalAssert
     return myself;
   }
 
-  /**
-   * Use field/property by field/property comparison (including inherited fields/properties) instead of relying on
-   * actual type A <code>equals</code> method to compare the {@link Optional} value's object for incoming assertion
-   * checks. Private fields are included but this can be disabled using {@link Assertions#setAllowExtractingPrivateFields(boolean)}.
-   * <p>
-   * This can be handy if <code>equals</code> method of the {@link Optional} value's object to compare does not suit
-   * you.
-   * </p>
-   * Note that the comparison is <b>not</b> recursive, if one of the fields/properties is an Object, it will be
-   * compared to the other field/property using its <code>equals</code> method.
-   * <p>
-   * Example:
-   *
-   * <pre><code class='java'> TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
-   * TolkienCharacter frodoClone = new TolkienCharacter("Frodo", 33, HOBBIT);
-   *
-   * // Fail if equals has not been overridden in TolkienCharacter as equals default implementation only compares references
-   * assertThat(Optional.of(frodo)).contains(frodoClone);
-   *
-   * // frodo and frodoClone are equals when doing a field by field comparison.
-   * assertThat(Optional.of(frodo)).usingFieldByFieldValueComparator().contains(frodoClone);</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @deprecated This method is deprecated because it performs a <b>shallow</b> field by field comparison, i.e. elements are compared
-   * field by field but the fields are compared with equals, use {@link #get()} chained with {@link AbstractObjectAssert#usingRecursiveComparison()} instead.
-   * <pre><code class='java'> TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
-   * TolkienCharacter frodoClone = new TolkienCharacter("Frodo", 33, HOBBIT);
-   *
-   * // frodo and frodoClone are equals when doing a field by field comparison.
-   * assertThat(Optional.of(frodo)).get().usingRecursiveComparison()
-   *                               .isEqualTo(frodoClone);</code></pre>
-   * <br>See <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>
-   */
+  /// Use field/property by field/property comparison (including inherited fields/properties) instead of relying on
+  /// actual type A `equals` method to compare the [Optional] value's object for incoming assertion
+  /// checks. Private fields are included but this can be disabled using [Assertions#setAllowExtractingPrivateFields(boolean)].
+  ///
+  /// This can be handy if `equals` method of the [Optional] value's object to compare does not suit
+  /// you. Note that the comparison is **not** recursive, if one of the fields/properties is an Object, it will be
+  /// compared to the other field/property using its `equals` method.
+  ///
+  /// Example:
+  ///
+  /// ```java
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
+  /// TolkienCharacter frodoClone = new TolkienCharacter("Frodo", 33, HOBBIT);
+  ///
+  /// // Fail if equals has not been overridden in TolkienCharacter as equals default implementation only compares references
+  /// assertThat(Optional.of(frodo)).contains(frodoClone);
+  ///
+  /// // frodo and frodoClone are equals when doing a field by field comparison.
+  /// assertThat(Optional.of(frodo)).usingFieldByFieldValueComparator().contains(frodoClone);
+  /// ```
+  /// The recursive alternative is:
+  ///
+  /// ```java
+  /// assertThat(Optional.of(frodo)).get().usingRecursiveComparison()
+  ///                               .isEqualTo(frodoClone);
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @deprecated This method is deprecated because it performs a **shallow** field by field comparison, i.e. elements are compared
+  ///             field by field but the fields are compared with equals, use [#get()] chained with
+  ///             [AbstractObjectAssert#usingRecursiveComparison()] instead.
   @Deprecated
   @CheckReturnValue
   public SELF usingFieldByFieldValueComparator() {
@@ -574,53 +572,50 @@ public abstract class AbstractOptionalAssert<SELF extends AbstractOptionalAssert
     return internalGet().asInstanceOf(assertFactory);
   }
 
-  /**
-   * Enable using a recursive field by field comparison strategy when calling the chained {@link RecursiveComparisonAssert},
-   * <p>
-   * Example:
-   * <pre><code class='java'> public class Person {
-   *   String name;
-   *   boolean hasPhd;
-   * }
-   *
-   * public class Doctor {
-   *  String name;
-   *  boolean hasPhd;
-   * }
-   *
-   * Doctor drSheldon = new Doctor("Sheldon Cooper", true);
-   * Person sheldon = new Person("Sheldon Cooper", true);
-   *
-   * Optional&lt;Doctor&gt; doctor = Optional.of(drSheldon);
-   * Optional&lt;Person&gt; person = Optional.of(sheldon);
-   *
-   * // assertion succeeds as both maps contains equivalent items.
-   * assertThat(doctor).usingRecursiveComparison()
-   *                   .isEqualTo(person);
-   *
-   * // assertion fails because leonard names are different.
-   * drSheldon.setName("Sheldon Kooper");
-   * assertThat(doctor).usingRecursiveComparison()
-   *                   .isEqualTo(person);</code></pre>
-   *
-   * A detailed documentation for the recursive comparison is available here: <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/</a>.
-   * <p>
-   * The default recursive comparison behavior is {@link RecursiveComparisonConfiguration configured} as follows:
-   * <ul>
-   *   <li> different types of iterable can be compared by default as in the example, this can be turned off by calling {@link RecursiveComparisonAssert#withStrictTypeChecking() withStrictTypeChecking}.</li>
-   *   <li>overridden equals methods are used in the comparison (unless stated otherwise - see <a href="https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/#using-overridden-equals">https://docs.assertj.dev/assertj-core/3.28/assertions-guide/recursive-comparison/#using-overridden-equals</a>)</li>
-   *   <li>the following types are compared with these comparators:
-   *     <ul>
-   *       <li>{@code java.lang.Double}: {@code DoubleComparator} with precision of 1.0E-15</li>
-   *       <li>{@code java.lang.Float}: {@code FloatComparator }with precision of 1.0E-6</li>
-   *       <li>any comparators previously registered with {@link AbstractIterableAssert#usingComparatorForType(Comparator, Class)} </li>
-   *     </ul>
-   *   </li>
-   * </ul>
-   *
-   * @return a new {@link RecursiveComparisonAssert} instance
-   * @see RecursiveComparisonConfiguration RecursiveComparisonConfiguration
-   */
+  /// Enable using a recursive field by field comparison strategy when calling the chained [RecursiveComparisonAssert],
+  ///
+  /// Example:
+  ///
+  /// ```java
+  /// public class Person {
+  ///   String name;
+  ///   boolean hasPhd;
+  /// }
+  ///
+  /// public class Doctor {
+  ///   String name;
+  ///   boolean hasPhd;
+  /// }
+  ///
+  /// Doctor drSheldon = new Doctor("Sheldon Cooper", true);
+  /// Person sheldon = new Person("Sheldon Cooper", true);
+  ///
+  /// Optional<Doctor> doctor = Optional.of(drSheldon);
+  /// Optional<Person> person = Optional.of(sheldon);
+  ///
+  /// // assertion succeeds as both maps contains equivalent items.
+  /// assertThat(doctor).usingRecursiveComparison()
+  ///                   .isEqualTo(person);
+  ///
+  /// // assertion fails because leonard names are different.
+  /// drSheldon.setName("Sheldon Kooper");
+  /// assertThat(doctor).usingRecursiveComparison()
+  ///                   .isEqualTo(person);
+  /// ```
+  /// See [RecursiveComparisonAssert#isEqualTo(Object)] for recursive comparison details.
+  ///
+  /// The default recursive comparison behavior is [configured][RecursiveComparisonConfiguration] as follows:
+  ///
+  /// - different types of contained values can be compared by default as in the example, this can be turned off by calling
+  ///   [withStrictTypeChecking][RecursiveComparisonAssert#withStrictTypeChecking()].
+  /// - overridden equals methods are ignored by default except for Java types; use
+  ///   [RecursiveComparisonAssert#usingOverriddenEquals()] to enable them
+  /// - the following types are compared with these comparators:
+  ///   - `java.lang.Double`: `DoubleComparator` with precision of 1.0E-15
+  ///   - `java.lang.Float`: `FloatComparator` with precision of 1.0E-6
+  ///
+  /// @return a new [RecursiveComparisonAssert] instance
+  /// @see RecursiveComparisonConfiguration RecursiveComparisonConfiguration
   @Override
   @Beta
   public RecursiveComparisonAssert<?> usingRecursiveComparison() {
