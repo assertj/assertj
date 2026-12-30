@@ -35,7 +35,6 @@ import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguratio
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonDifferenceCalculator;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonIntrospectionStrategy;
 import org.assertj.core.internal.TypeComparators;
-import org.assertj.core.util.introspection.IntrospectionError;
 
 public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SELF>> extends AbstractAssert<SELF, Object> {
 
@@ -48,114 +47,117 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     this.recursiveComparisonDifferenceCalculator = new RecursiveComparisonDifferenceCalculator();
   }
 
-  /**
-   * Asserts that the object under test (actual) is equal to the given object when compared field by field recursively,
-   * including inherited fields. On failure, reports the differences and the effective
-   * {@link RecursiveComparisonConfiguration}.
-   * <p>
-   * This is typically useful when actual's {@code equals} was not overridden.
-   * <p>
-   * The comparison is <b>not symmetrical</b> since it is <b>limited to actual's fields</b>, the algorithm gather all actual's fields
-   * and then compare them to the corresponding expected's fields.
-   * <p>
-   * It is then possible for the expected object to have more fields than actual which is handy when comparing a base
-   * type to a subtype.
-   * The default introspection strategy discovers fields on the actual object. For each field it resolves the value using
-   * a getter first, then the field, and finally a matching map key when applicable. Bare-name property methods can be
-   * enabled with {@link Assertions#setExtractBareNamePropertyMethods(boolean)}. Use
-   * {@link #withIntrospectionStrategy(RecursiveComparisonIntrospectionStrategy)} to customize discovery and value
-   * resolution.
-   * <b>Strict/lenient recursive comparison</b>
-   * <p>
-   * By default, the objects to compare can be of different types but must have the same properties/fields. For example if object under test has a {@code work} field of type {@code Address},
-   * the expected object to compare the object under test to must also have one, but it can of a different type like {@code AddressDto}.
-   * <p>
-   * It is possible to enforce strict type checking by calling {@link #withStrictTypeChecking()} and make the comparison
-   * fail whenever the compared objects or their fields are not compatible.
-   * <p>
-   * Compatible means that the expected object/field types are the same or a subtype of actual/field types, for example
-   * if actual is an {@code Animal} and expected a {@code Dog}, they will be compared field by field in strict type
-   * checking mode.
-   * <b>Ignoring null fields in the recursive comparison</b>
-   * <p>
-   * When an object is partially populated, it can still be interesting to see if its populated values are correct against a fully populated object.
-   * <p>
-   * Call {@link #ignoringActualNullFields()} to ignore actual null fields, or {@link #ignoringExpectedNullFields()} to
-   * ignore expected null fields. {@link #ignoringActualEmptyOptionalFields()} ignores empty actual optionals, including
-   * primitive optionals; it does not ignore empty expected optionals. Fields can also be excluded by
-   * {@link #ignoringFields(String...) name}, {@link #ignoringFieldsMatchingRegexes(String...) pattern} or
-   * {@link #ignoringFieldsOfTypes(Class...) type}.
-   * <p>
-   * <b>Recursive comparison use of overridden `equals` methods</b>
-   * <p>
-   * By default, fields are compared recursively even when their classes override {@code equals}. Java types are compared
-   * using their equals methods. Call {@link #usingOverriddenEquals()} before the assertion to use overridden equals
-   * methods for other types as well. After enabling them, {@link #ignoringOverriddenEqualsForTypes(Class...)},
-   * {@link #ignoringOverriddenEqualsForFields(String...)} and
-   * {@link #ignoringOverriddenEqualsForFieldsMatchingRegexes(String...)} can restore recursive comparison for specific
-   * types or fields; {@link #ignoringAllOverriddenEquals()} restores the default.
-   * <p>
-   * <b>Recursive comparison and cycles</b>
-   * <p>
-   * The recursive comparison handles cycles.
-   * <p>
-   * <b>Comparator used in the recursive comparison</b>
-   * <p>
-   * By default {@code floats} are compared with a precision of 1.0E-6 and {@code doubles} with 1.0E-15.
-   * <p>
-   * You can specify a custom comparator or equals BiPredicate per (nested) fields or type with the methods below (but
-   * before calling {@code isEqualTo} otherwise this has no effect!):
-   * <ul>
-   *   <li>{@link #withEqualsForType(BiPredicate, Class)} for a given type</li>
-   *   <li>{@link #withEqualsForFields(BiPredicate, String...)} for one or multiple fields</li>
-   *   <li>{@link #withComparatorForType(Comparator, Class)} for a given type</li>
-   *   <li>{@link #withComparatorForFields(Comparator, String...)} for one or multiple fields</li>
-   * </ul>
-   * <p>
-   * Note that field comparators always take precedence over type comparators. Failure messages can likewise be
-   * customized by {@link #withErrorMessageForFields(String, String...) field} or
-   * {@link #withErrorMessageForType(String, Class) type}; field messages take precedence.
-   * <p>
-   * <b>Example</b>
-   * <p>
-   * Here is a basic example with a default {@link RecursiveComparisonConfiguration}, you can find other examples for each of the methods changing the recursive comparison behavior
-   * like {@link #ignoringFields(String...)}.
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   *   Date ownedSince;
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.ownedSince = new Date(123);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person sherlock2 = new Person("Sherlock", 1.80);
-   * sherlock2.home.ownedSince = new Date(123);
-   * sherlock2.home.address.street = "Baker Street";
-   * sherlock2.home.address.number = 221;
-   *
-   * // assertion succeeds as the data of both objects are the same.
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .isEqualTo(sherlock2);</code></pre>
-   *
-   * @param expected the object to compare {@code actual} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual object is {@code null}.
-   * @throws AssertionError if the actual and the given objects are not deeply equal property/field by property/field.
-   * @throws IntrospectionError if one property/field to compare cannot be found.
-   */
+  /// Asserts that the object under test (actual) is equal to the given object when compared field by field recursively,
+  /// including inherited fields. On failure, reports the differences and the effective
+  /// [RecursiveComparisonConfiguration].
+  ///
+  /// This is typically useful when actual's `equals` was not overridden.
+  ///
+  /// The comparison is **not symmetrical** since it is **limited to actual's fields**, the algorithm gather all actual's fields
+  /// and then compare them to the corresponding expected's fields.
+  ///
+  /// It is then possible for the expected object to have more fields than actual which is handy when comparing a base
+  /// type to a subtype.
+  /// The default introspection strategy discovers fields on the actual object. For each field it resolves the value using
+  /// a getter first, then the field, and finally a matching map key when applicable. Bare-name property methods can be
+  /// enabled with [Assertions#setExtractBareNamePropertyMethods(boolean)]. Use
+  /// [#withIntrospectionStrategy(RecursiveComparisonIntrospectionStrategy)] to customize discovery and value
+  /// resolution.
+  /// **Strict/lenient recursive comparison**
+  ///
+  /// By default, the objects to compare can be of different types but must have the same properties/fields. For example if object
+  /// under test has a `work` field of type `Address`,
+  /// the expected object to compare the object under test to must also have one, but it can of a different type like `AddressDto`.
+  ///
+  /// It is possible to enforce strict type checking by calling [#withStrictTypeChecking()] and make the comparison
+  /// fail whenever the compared objects or their fields are not compatible.
+  ///
+  /// Compatible means that the expected object/field types are the same or a subtype of actual/field types, for example
+  /// if actual is an `Animal` and expected a `Dog`, they will be compared field by field in strict type
+  /// checking mode.
+  /// **Ignoring null fields in the recursive comparison**
+  ///
+  /// When an object is partially populated, it can still be interesting to see if its populated values are correct against a fully
+  /// populated object.
+  ///
+  /// Call [#ignoringActualNullFields()] to ignore actual null fields, or [#ignoringExpectedNullFields()] to
+  /// ignore expected null fields. [#ignoringActualEmptyOptionalFields()] ignores empty actual optionals, including
+  /// primitive optionals; it does not ignore empty expected optionals. Fields can also be excluded by
+  /// [name][#ignoringFields(String...)], [pattern][#ignoringFieldsMatchingRegexes(String...)] or
+  /// [type][#ignoringFieldsOfTypes(Class...)].
+  ///
+  /// **Recursive comparison use of overridden `equals` methods**
+  ///
+  /// By default, fields are compared recursively even when their classes override `equals`. Java types are compared
+  /// using their equals methods. Call [#usingOverriddenEquals()] before the assertion to use overridden equals
+  /// methods for other types as well. After enabling them, [#ignoringOverriddenEqualsForTypes(Class...)],
+  /// [#ignoringOverriddenEqualsForFields(String...)] and
+  /// [#ignoringOverriddenEqualsForFieldsMatchingRegexes(String...)] can restore recursive comparison for specific
+  /// types or fields; [#ignoringAllOverriddenEquals()] restores the default.
+  ///
+  /// **Recursive comparison and cycles**
+  ///
+  /// The recursive comparison handles cycles.
+  ///
+  /// **Comparator used in the recursive comparison**
+  ///
+  /// By default `floats` are compared with a precision of 1.0E-6 and `doubles` with 1.0E-15.
+  ///
+  /// You can specify a custom comparator or equals BiPredicate per (nested) fields or type with the methods below (but
+  /// before calling `isEqualTo` otherwise this has no effect!):
+  ///
+  /// - [#withEqualsForType(BiPredicate, Class)] for a given type
+  /// - [#withEqualsForFields(BiPredicate, String...)] for one or multiple fields
+  /// - [#withComparatorForType(Comparator, Class)] for a given type
+  /// - [#withComparatorForFields(Comparator, String...)] for one or multiple fields
+  ///
+  /// Note that field comparators always take precedence over type comparators. Failure messages can likewise be
+  /// customized by [field][#withErrorMessageForFields(String, String...)] or
+  /// [type][#withErrorMessageForType(String, Class)]; field messages take precedence.
+  ///
+  /// **Example**
+  ///
+  /// Here is a basic example with a default [RecursiveComparisonConfiguration], you can find other examples for each of the
+  /// methods changing the recursive comparison behavior
+  /// like [#ignoringFields(String...)].
+  ///
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  ///   Date ownedSince;
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.ownedSince = new Date(123);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person sherlock2 = new Person("Sherlock", 1.80);
+  /// sherlock2.home.ownedSince = new Date(123);
+  /// sherlock2.home.address.street = "Baker Street";
+  /// sherlock2.home.address.number = 221;
+  ///
+  /// // assertion succeeds as the data of both objects are the same.
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .isEqualTo(sherlock2);
+  /// ```
+  ///
+  /// @param expected the object to compare `actual` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual object is `null`.
+  /// @throws AssertionError if the actual and the given objects are not deeply equal property/field by property/field.
+  /// @throws org.assertj.core.util.introspection.IntrospectionError if one property/field to compare cannot be found.
   @Override
   public SELF isEqualTo(Object expected) {
     // deals with both actual and expected being null

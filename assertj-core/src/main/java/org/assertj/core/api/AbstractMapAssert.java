@@ -2038,67 +2038,64 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     return newListAssertInstance(valuesFlattened).as(description);
   }
 
-  /**
-   * Enable using a recursive field by field comparison strategy when calling the chained {@link RecursiveComparisonAssert},
-   * <p>
-   * Example:
-   * <pre><code class='java'> public class Person {
-   *   String name;
-   *   boolean hasPhd;
-   * }
-   *
-   * public class Doctor {
-   *  String name;
-   *  boolean hasPhd;
-   * }
-   *
-   * Doctor drSheldon = new Doctor("Sheldon Cooper", true);
-   * Doctor drLeonard = new Doctor("Leonard Hofstadter", true);
-   * Doctor drRaj = new Doctor("Raj Koothrappali", true);
-   *
-   * Person sheldon = new Person("Sheldon Cooper", true);
-   * Person leonard = new Person("Leonard Hofstadter", true);
-   * Person raj = new Person("Raj Koothrappali", true);
-   *
-   * Map&lt;String, Doctor&gt; doctors = mapOf(entry(drSheldon.name, drSheldon),
-   *                                           entry(drLeonard.name, drLeonard),
-   *                                           entry(drRaj.name, drRaj));
-   * Map&lt;String, Person&gt; people = mapOf(entry(sheldon.name, sheldon),
-   *                                          entry(leonard.name, leonard),
-   *                                          entry(raj.name, raj));
-   *
-   * // assertion succeeds as both maps contains equivalent items.
-   * assertThat(doctors).usingRecursiveComparison()
-   *                    .isEqualTo(people);
-   *
-   * // assertion fails because leonard names are different.
-   * leonard.setName("Leonard Ofstater");
-   * assertThat(doctors).usingRecursiveComparison()
-   *                    .isEqualTo(people);</code></pre>
-   * See {@link RecursiveComparisonAssert#isEqualTo(Object)} for recursive comparison details.
-   *
-   * <p>
-   * The default recursive comparison behavior is {@link RecursiveComparisonConfiguration configured} as follows:
-   * <ul>
-   *   <li>different types of map can be compared by default, this allows to compare for example an
-   * {@code HashMap<Person>} and a {@code LinkedHashMap<PersonDto>}.
-   * This behavior can be turned off by calling
-   * {@link RecursiveComparisonAssert#withStrictTypeChecking() withStrictTypeChecking}.</li>
-   *   <li>overridden equals methods are ignored by default except for Java types; use {@link RecursiveComparisonAssert#usingOverriddenEquals()} to enable them</li>
-   *   <li>the following types are compared with these comparators:
-   *     <ul>
-   *       <li>{@code java.lang.Double}: {@code DoubleComparator} with precision of 1.0E-15</li>
-   *       <li>{@code java.lang.Float}: {@code FloatComparator }with precision of 1.0E-6</li>
-   *     </ul>
-   *   </li>
-   * </ul>
-   * <p>
-   * Both {@link RecursiveComparisonAssert#isEqualTo(Object) isEqualTo} and
-   * {@link RecursiveComparisonAssert#isNotEqualTo(Object) isNotEqualTo} are available.
-   *
-   * @return a new {@link RecursiveComparisonAssert} instance
-   * @see RecursiveComparisonConfiguration RecursiveComparisonConfiguration
-   */
+  /// Enable using a recursive field by field comparison strategy when calling the chained [RecursiveComparisonAssert],
+  ///
+  /// Example:
+  ///
+  /// ```java
+  /// public class Person {
+  ///   String name;
+  ///   boolean hasPhd;
+  /// }
+  ///
+  /// public class Doctor {
+  ///   String name;
+  ///   boolean hasPhd;
+  /// }
+  ///
+  /// Doctor drSheldon = new Doctor("Sheldon Cooper", true);
+  /// Doctor drLeonard = new Doctor("Leonard Hofstadter", true);
+  /// Doctor drRaj = new Doctor("Raj Koothrappali", true);
+  ///
+  /// Person sheldon = new Person("Sheldon Cooper", true);
+  /// Person leonard = new Person("Leonard Hofstadter", true);
+  /// Person raj = new Person("Raj Koothrappali", true);
+  ///
+  /// Map<String, Doctor> doctors = mapOf(entry(drSheldon.name, drSheldon),
+  ///                                     entry(drLeonard.name, drLeonard),
+  ///                                     entry(drRaj.name, drRaj));
+  /// Map<String, Person> people = mapOf(entry(sheldon.name, sheldon),
+  ///                                    entry(leonard.name, leonard),
+  ///                                    entry(raj.name, raj));
+  ///
+  /// // assertion succeeds as both maps contains equivalent items.
+  /// assertThat(doctors).usingRecursiveComparison()
+  ///                    .isEqualTo(people);
+  ///
+  /// // assertion fails because leonard names are different.
+  /// leonard.setName("Leonard Ofstater");
+  /// assertThat(doctors).usingRecursiveComparison()
+  ///                    .isEqualTo(people);
+  /// ```
+  /// See [RecursiveComparisonAssert#isEqualTo(Object)] for recursive comparison details.
+  ///
+  /// The default recursive comparison behavior is [configured][RecursiveComparisonConfiguration] as follows:
+  ///
+  /// - different types of map can be compared by default, this allows to compare for example an
+  ///   `HashMap<Person>` and a `LinkedHashMap<PersonDto>`.
+  ///   This behavior can be turned off by calling
+  ///   [withStrictTypeChecking][RecursiveComparisonAssert#withStrictTypeChecking()].
+  /// - overridden equals methods are ignored by default except for Java types; use
+  ///   [RecursiveComparisonAssert#usingOverriddenEquals()] to enable them
+  /// - the following types are compared with these comparators:
+  ///   - `java.lang.Double`: `DoubleComparator` with precision of 1.0E-15
+  ///   - `java.lang.Float`: `FloatComparator` with precision of 1.0E-6
+  ///
+  /// Both [isEqualTo][RecursiveComparisonAssert#isEqualTo(Object)] and
+  /// [isNotEqualTo][RecursiveComparisonAssert#isNotEqualTo(Object)] are available.
+  ///
+  /// @return a new [RecursiveComparisonAssert] instance
+  /// @see RecursiveComparisonConfiguration RecursiveComparisonConfiguration
   @Override
   @Beta
   public RecursiveComparisonAssert<?> usingRecursiveComparison() {

@@ -1108,69 +1108,69 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     return objects;
   }
 
-  /**
-   * Enable using a recursive field by field comparison strategy when calling the chained {@link RecursiveComparisonAssert#isEqualTo(Object) isEqualTo} assertion.
-   * <p>
-   * See {@link RecursiveComparisonAssert#isEqualTo(Object)} for recursive comparison details.
-   * <p>
-   * Example:
-   * <pre><code class='java'> public class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * public class Home {
-   *   Address address = new Address();
-   *   Date ownedSince;
-   * }
-   *
-   * public static class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.ownedSince = new Date(123);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person sherlock2 = new Person("Sherlock", 1.80);
-   * sherlock2.home.ownedSince = new Date(123);
-   * sherlock2.home.address.street = "Baker Street";
-   * sherlock2.home.address.number = 221;
-   *
-   * // assertion succeeds as the data of both objects are the same.
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .isEqualTo(sherlock2);
-   *
-   * // assertion fails because sherlock.equals(sherlock2) is false.
-   * assertThat(sherlock).isEqualTo(sherlock2);</code></pre>
-   * <p>
-   * The recursive comparison is performed according to the default {@link RecursiveComparisonConfiguration} that is:
-   * <ul>
-   *   <li>actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call {@link RecursiveComparisonAssert#withStrictTypeChecking() withStrictTypeChecking()} to change that behavior).</li>
-   *   <li>overridden equals methods are ignored by default except for Java types; use {@link RecursiveComparisonAssert#usingOverriddenEquals()} to enable them</li>
-   *   <li>these types were compared with the following comparators:
-   *     <ul>
-   *       <li>java.lang.Double -&gt; DoubleComparator[precision=1.0E-15]</li>
-   *       <li>java.lang.Float -&gt; FloatComparator[precision=1.0E-6]</li>
-   *       <li>any comparators previously registered with {@link AbstractObjectAssert#usingComparatorForType(Comparator, Class)}</li>
-   *     </ul>
-   * </li>
-   * </ul>
-   * <p>
-   * It is possible to change the comparison behavior, among things what you can is:
-   * <ul>
-   *   <li>Choosing a strict or lenient recursive comparison (lenient is the default and allows comparing different types like {@code Book} and {@code BookDto})</li>
-   *   <li>Ignoring fields in the comparison</li>
-   *   <li>Specifying comparators to use in the comparison per fields and types</li>
-   *   <li>Using overridden equals methods instead of recursive comparison</li>
-   * </ul>
-   * <p>
-   *
-   * @return a new {@link RecursiveComparisonAssert} instance
-   */
+  /// Enable using a recursive field by field comparison strategy when calling the chained
+  /// [isEqualTo][RecursiveComparisonAssert#isEqualTo(Object)] assertion.
+  ///
+  /// See [RecursiveComparisonAssert#isEqualTo(Object)] for recursive comparison details.
+  ///
+  /// Example:
+  ///
+  /// ```java
+  /// public class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// public class Home {
+  ///   Address address = new Address();
+  ///   Date ownedSince;
+  /// }
+  ///
+  /// public static class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.ownedSince = new Date(123);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person sherlock2 = new Person("Sherlock", 1.80);
+  /// sherlock2.home.ownedSince = new Date(123);
+  /// sherlock2.home.address.street = "Baker Street";
+  /// sherlock2.home.address.number = 221;
+  ///
+  /// // assertion succeeds as the data of both objects are the same.
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .isEqualTo(sherlock2);
+  ///
+  /// // assertion fails because sherlock.equals(sherlock2) is false.
+  /// assertThat(sherlock).isEqualTo(sherlock2);
+  /// ```
+  ///
+  /// The recursive comparison is performed according to the default [RecursiveComparisonConfiguration] that is:
+  ///
+  /// - actual and expected objects and their fields were compared field by field recursively even if they were not of the same
+  ///   type, this allows for example to compare a Person to a PersonDto (call
+  ///   [withStrictTypeChecking()][RecursiveComparisonAssert#withStrictTypeChecking()] to change that behavior).
+  /// - overridden equals methods are ignored by default except for Java types; use
+  ///   [RecursiveComparisonAssert#usingOverriddenEquals()] to enable them
+  /// - these types were compared with the following comparators:
+  ///   - java.lang.Double -> DoubleComparator[precision=1.0E-15]
+  ///   - java.lang.Float -> FloatComparator[precision=1.0E-6]
+  ///   - any comparators previously registered with [AbstractObjectAssert#usingComparatorForType(Comparator, Class)]
+  ///
+  /// It is possible to change the comparison behavior, among things what you can is:
+  ///
+  /// - Choosing a strict or lenient recursive comparison (lenient is the default and allows comparing different types like `Book`
+  ///   and `BookDto`)
+  /// - Ignoring fields in the comparison
+  /// - Specifying comparators to use in the comparison per fields and types
+  /// - Using overridden equals methods instead of recursive comparison
+  ///
+  /// @return a new [RecursiveComparisonAssert] instance
   @Override
   public RecursiveComparisonAssert<?> usingRecursiveComparison() {
     // overridden for javadoc
