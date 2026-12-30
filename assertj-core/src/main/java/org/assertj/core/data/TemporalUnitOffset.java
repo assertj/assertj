@@ -98,7 +98,7 @@ public abstract class TemporalUnitOffset implements TemporalOffset<Temporal> {
 
   @Override
   public int hashCode() {
-    return Objects.hash(value);
+    return Objects.hash(value, unit);
   }
 
   @Override
@@ -107,7 +107,7 @@ public abstract class TemporalUnitOffset implements TemporalOffset<Temporal> {
     if (obj == null) return false;
     if (getClass() != obj.getClass()) return false;
     TemporalUnitOffset other = (TemporalUnitOffset) obj;
-    return value == other.value;
+    return value == other.value && Objects.equals(unit, other.unit);
   }
 
 }

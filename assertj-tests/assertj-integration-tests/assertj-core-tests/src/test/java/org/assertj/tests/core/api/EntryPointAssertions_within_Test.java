@@ -201,4 +201,17 @@ class EntryPointAssertions_within_Test extends EntryPointAssertionsBaseTest {
   private static Stream<Function<Short, Offset<Short>>> shortOffsetFactories() {
     return Stream.of(Assertions::within, BDDAssertions::within, withAssertions::within);
   }
+
+  @ParameterizedTest
+  @MethodSource("temporalOffsetFactories")
+  void should_differentiate_temporal_offsets_with_different_units(
+      BiFunction<Long, TemporalUnit, TemporalUnitOffset> offsetFactory) {
+    // GIVEN
+    TemporalUnitOffset seconds = offsetFactory.apply(5L, ChronoUnit.SECONDS);
+    TemporalUnitOffset days = offsetFactory.apply(5L, ChronoUnit.DAYS);
+    // THEN
+    then(seconds).isNotEqualTo(days);
+    then(seconds).isEqualTo(offsetFactory.apply(5L, ChronoUnit.SECONDS));
+    then(seconds).hasSameHashCodeAs(offsetFactory.apply(5L, ChronoUnit.SECONDS));
+  }
 }
