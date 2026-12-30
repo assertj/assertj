@@ -54,6 +54,7 @@ import static org.assertj.core.internal.ErrorMessages.keysToLookForIsNull;
 import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsEmpty;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Arrays.asList;
+import static org.assertj.core.util.Arrays.isArray;
 import static org.assertj.core.util.IterableUtil.toArray;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
@@ -487,6 +488,8 @@ public class Maps {
 
   private static <V> boolean containsValue(Map<?, V> actual, V value) {
     try {
+      // Map.containsValue relies on Object.equals which does not compare arrays by content
+      if (isArray(value)) return actual.values().stream().anyMatch(actualValue -> deepEquals(actualValue, value));
       return actual.containsValue(value);
     } catch (NullPointerException e) {
       if (value == null) return false; // null values not permitted
