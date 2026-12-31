@@ -92,8 +92,11 @@ class MapAssert_extractingByKey_with_Key_and_InstanceOfAssertFactory_Test
   }
 
   @Test
-  void should_extract_null_if_key_is_unknown() {
-    assertThat(map).extractingByKey("unknown", as(STRING)).isNull();
+  void should_fail_if_key_is_unknown() {
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(map).extractingByKey("unknown", as(STRING)));
+    // THEN
+    then(error).hasMessageContainingAll("[extractingByKey: unknown]", "to contain key:", "unknown");
   }
 
   @Test

@@ -61,11 +61,19 @@ class MapAssert_extractingByKey_with_Key_Test implements NavigationMethodBaseTes
   }
 
   @Test
-  void should_extract_null_object_from_unknown_key() {
+  void should_fail_if_key_is_unknown() {
     // WHEN
-    AbstractObjectAssert<?, Object> result = assertThat(map).extractingByKey("unknown");
+    var error = expectAssertionError(() -> assertThat(map).extractingByKey("unknown"));
     // THEN
-    result.isNull();
+    then(error).hasMessageContainingAll("[extractingByKey: unknown]", "to contain key:", "unknown");
+  }
+
+  @Test
+  void should_extract_null_object_from_known_key() {
+    // GIVEN
+    map.put(NAME, null);
+    // WHEN/THEN
+    then(map).extractingByKey(NAME).isNull();
   }
 
   @Test
