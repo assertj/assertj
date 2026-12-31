@@ -36,12 +36,10 @@ import org.assertj.core.util.introspection.PropertySupport;
  */
 public class Properties<T> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  final String propertyName;
-  final Class<T> propertyType;
+  private final String propertyName;
+  private final Class<T> propertyType;
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  PropertySupport propertySupport = PropertySupport.instance();
+  private PropertySupport propertySupport = PropertySupport.instance();
 
   /**
    * Creates a new <code>{@link Properties}</code>.
@@ -76,8 +74,7 @@ public class Properties<T> {
     checkArgument(!propertyName.isEmpty(), "The name of the property to read should not be empty");
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Properties(String propertyName, Class<T> propertyType) {
+  private Properties(String propertyName, Class<T> propertyType) {
     this.propertyName = propertyName;
     this.propertyType = propertyType;
   }

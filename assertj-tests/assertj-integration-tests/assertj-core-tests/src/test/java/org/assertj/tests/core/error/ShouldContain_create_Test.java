@@ -21,8 +21,6 @@ import static org.assertj.core.error.ShouldContain.directoryShouldContain;
 import static org.assertj.core.error.ShouldContain.shouldContain;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -294,8 +292,7 @@ class ShouldContain_create_Test {
   @Test
   void should_create_error_message_for_file_directory() {
     // GIVEN
-    File directory = mock(File.class);
-    given(directory.getAbsolutePath()).willReturn("root");
+    File directory = new FakeFile("root");
     List<File> directoryContent = list(new File("root", "foo.txt"), new File("root", "bar.txt"));
     ErrorMessageFactory factory = directoryShouldContain(directory, directoryContent, "glob:**.java");
     // WHEN
@@ -312,8 +309,7 @@ class ShouldContain_create_Test {
   @Test
   void should_create_error_message_for_file_directory_escaping_percent() {
     // GIVEN
-    File directory = mock(File.class);
-    given(directory.getAbsolutePath()).willReturn("root%dir");
+    File directory = new FakeFile("root%dir");
     List<File> directoryContent = list(new File("root%dir", "foo%1.txt"), new File("root%dir", "bar%2.txt"));
     ErrorMessageFactory factory = directoryShouldContain(directory, directoryContent, "glob:**%Test.java");
     // WHEN

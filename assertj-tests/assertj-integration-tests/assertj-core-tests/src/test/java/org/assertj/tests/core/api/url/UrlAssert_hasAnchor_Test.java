@@ -43,7 +43,7 @@ class UrlAssert_hasAnchor_Test {
     // GIVEN
     URL actual = URI.create("http://example.com#section").toURL();
     // WHEN/THEN
-    assertThat(actual).hasAnchor("section");
+    then(actual).hasAnchor("section");
   }
 
   @Test

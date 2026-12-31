@@ -53,7 +53,7 @@ class ClassAssert_isNotAnnotation_Test {
     // GIVEN
     Class<?> actual = Object.class;
     // WHEN/THEN
-    assertThat(actual).isNotAnnotation();
+    then(actual).isNotAnnotation();
   }
 
 }

@@ -16,8 +16,6 @@
 package org.assertj.core.error;
 
 import static org.assertj.core.util.Preconditions.checkArgument;
-import static org.assertj.core.util.Strings.escapePercent;
-import static org.assertj.core.util.Throwables.getStackTrace;
 
 import java.util.Objects;
 
@@ -85,9 +83,9 @@ public class ShouldHaveRootCause extends BasicErrorMessageFactory {
           "  %s." +
           "%n" +
           "Throwable that failed the check:%n" +
-          "%n" + escapePercent(getStackTrace(actual)), // to avoid AssertJ default String formatting
+          "%n%s",
           expectedCause.getClass().getName(), expectedCause.getMessage(),
-          actualCause.getClass().getName(), actualCause.getMessage());
+          actualCause.getClass().getName(), actualCause.getMessage(), stackTraceOf(actual));
   }
 
   private ShouldHaveRootCause(Throwable actual, Throwable expectedCause) {
@@ -99,8 +97,8 @@ public class ShouldHaveRootCause extends BasicErrorMessageFactory {
           "but actual had no root cause." +
           "%n" +
           "Throwable that failed the check:%n" +
-          "%n" + escapePercent(getStackTrace(actual)), // to avoid AssertJ default String formatting
-          expectedCause.getClass().getName(), expectedCause.getMessage());
+          "%n%s",
+          expectedCause.getClass().getName(), expectedCause.getMessage(), stackTraceOf(actual));
   }
 
   private ShouldHaveRootCause(Throwable actual, Throwable actualCause, Class<? extends Throwable> expectedCauseClass) {
@@ -111,8 +109,8 @@ public class ShouldHaveRootCause extends BasicErrorMessageFactory {
           "  %s." +
           "%n" +
           "Throwable that failed the check:%n" +
-          "%n" + escapePercent(getStackTrace(actual)), // to avoid AssertJ default String formatting
-          expectedCauseClass.getName(), actualCause.getClass().getName());
+          "%n%s",
+          expectedCauseClass.getName(), actualCause.getClass().getName(), stackTraceOf(actual));
   }
 
   private ShouldHaveRootCause(Throwable actual, String expectedMessage) {
@@ -122,8 +120,8 @@ public class ShouldHaveRootCause extends BasicErrorMessageFactory {
           "but actual had no root cause." +
           "%n" +
           "Throwable that failed the check:%n" +
-          "%n" + escapePercent(getStackTrace(actual)), // to avoid AssertJ default String formatting
-          expectedMessage);
+          "%n%s",
+          expectedMessage, stackTraceOf(actual));
   }
 
   private ShouldHaveRootCause(Throwable actual, Throwable actualCause, String expectedCauseMessage) {
@@ -134,7 +132,7 @@ public class ShouldHaveRootCause extends BasicErrorMessageFactory {
           "  %s." +
           "%n" +
           "Throwable that failed the check:%n" +
-          "%n" + escapePercent(getStackTrace(actual)), // to avoid AssertJ default String formatting
-          expectedCauseMessage, actualCause.getMessage());
+          "%n%s",
+          expectedCauseMessage, actualCause.getMessage(), stackTraceOf(actual));
   }
 }

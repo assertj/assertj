@@ -92,7 +92,6 @@ public final class Introspection {
     Introspection.bareNamePropertyMethods = bareNamePropertyMethods;
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Returns whether bare-name property methods may be extracted.
    *

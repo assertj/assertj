@@ -62,7 +62,7 @@ abstract class MemberUtils {
    * @param modifiers to test
    * @return true unless package/protected/private modifier detected
    */
-  static boolean isPackageAccess(int modifiers) {
+  private static boolean isPackageAccess(int modifiers) {
     return (modifiers & ACCESS_TEST) == 0;
   }
 }

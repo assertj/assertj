@@ -25,7 +25,6 @@ import java.util.Comparator;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Char2DArrays;
 
 /**
  * Assertion methods for two-dimensional arrays of {@code char}s.
@@ -39,10 +38,6 @@ import org.assertj.core.internal.Char2DArrays;
 public class Char2DArrayAssert extends Abstract2DArrayAssert<Char2DArrayAssert, char[][], Character> {
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  /** Internal assertions for two-dimensional character arrays. */
-  protected Char2DArrays char2dArrays = Char2DArrays.instance();
 
   /**
    * Creates a new two-dimensional character array assertion.
@@ -153,7 +148,7 @@ public class Char2DArrayAssert extends Abstract2DArrayAssert<Char2DArrayAssert, 
    */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> char2dArrays.assertNullOrEmpty(info, actual));
+    executeAssertion(() -> assertNullOrEmpty());
   }
 
   /**
@@ -175,7 +170,7 @@ public class Char2DArrayAssert extends Abstract2DArrayAssert<Char2DArrayAssert, 
    */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> char2dArrays.assertEmpty(info, actual));
+    executeAssertion(() -> assertEmpty());
   }
 
   /**
@@ -199,7 +194,7 @@ public class Char2DArrayAssert extends Abstract2DArrayAssert<Char2DArrayAssert, 
    */
   @Override
   public Char2DArrayAssert isNotEmpty() {
-    return executeAssertion(() -> char2dArrays.assertNotEmpty(info, actual));
+    return executeAssertion(() -> assertNotEmpty());
   }
 
   /**
@@ -221,8 +216,8 @@ public class Char2DArrayAssert extends Abstract2DArrayAssert<Char2DArrayAssert, 
    */
   @Override
   public Char2DArrayAssert hasDimensions(int expectedFirstDimension, int expectedSecondDimension) {
-    return executeAssertion(() -> char2dArrays.assertHasDimensions(info, actual, expectedFirstDimension,
-                                                                   expectedSecondDimension));
+    return executeAssertion(() -> assertHasDimensions(expectedFirstDimension,
+                                                      expectedSecondDimension));
   }
 
   /**
@@ -244,7 +239,7 @@ public class Char2DArrayAssert extends Abstract2DArrayAssert<Char2DArrayAssert, 
    */
   @Override
   public Char2DArrayAssert hasNumberOfRows(int expected) {
-    return executeAssertion(() -> char2dArrays.assertNumberOfRows(info, actual, expected));
+    return executeAssertion(() -> assertNumberOfRows(expected));
   }
 
   /**
@@ -272,7 +267,7 @@ public class Char2DArrayAssert extends Abstract2DArrayAssert<Char2DArrayAssert, 
    */
   @Override
   public Char2DArrayAssert hasSameDimensionsAs(Object array) {
-    return executeAssertion(() -> char2dArrays.assertHasSameDimensionsAs(info, actual, array));
+    return executeAssertion(() -> assertHasSameDimensionsAs(array));
   }
 
   /**
@@ -295,7 +290,7 @@ public class Char2DArrayAssert extends Abstract2DArrayAssert<Char2DArrayAssert, 
    * @throws AssertionError if the actual {@code char[][]} does not contain the given value at the given index.
    */
   public Char2DArrayAssert contains(char[] value, Index index) {
-    return executeAssertion(() -> char2dArrays.assertContains(info, actual, value, index));
+    return executeAssertion(() -> assertContains(value, index));
   }
 
   /**
@@ -316,7 +311,7 @@ public class Char2DArrayAssert extends Abstract2DArrayAssert<Char2DArrayAssert, 
    * @throws AssertionError if the actual {@code char[][]} contains the given value at the given index.
    */
   public Char2DArrayAssert doesNotContain(char[] value, Index index) {
-    return executeAssertion(() -> char2dArrays.assertDoesNotContain(info, actual, value, index));
+    return executeAssertion(() -> assertDoesNotContain(value, index));
   }
 
   /**

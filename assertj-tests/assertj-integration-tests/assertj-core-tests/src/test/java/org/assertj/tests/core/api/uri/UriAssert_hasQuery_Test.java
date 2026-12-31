@@ -44,7 +44,7 @@ class UriAssert_hasQuery_Test {
     URI uri = URI.create("http://www.helloworld.org/index.html?type=test");
     String expectedQuery = "type=test";
     // WHEN/THEN
-    assertThat(uri).hasQuery(expectedQuery);
+    then(uri).hasQuery(expectedQuery);
   }
 
   @Test

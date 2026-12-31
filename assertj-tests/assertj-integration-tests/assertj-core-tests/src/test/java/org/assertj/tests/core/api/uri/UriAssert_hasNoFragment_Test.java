@@ -42,7 +42,7 @@ class UriAssert_hasNoFragment_Test {
     // GIVEN
     URI uri = URI.create("http://www.helloworld.org/index.html");
     // WHEN/THEN
-    assertThat(uri).hasNoFragment();
+    then(uri).hasNoFragment();
   }
 
   @Test

@@ -19,7 +19,9 @@ import static java.lang.String.join;
 import static java.util.Collections.unmodifiableList;
 import static java.util.Objects.requireNonNull;
 import static org.assertj.core.api.recursive.comparison.DualValue.rootDualValue;
+import static org.assertj.core.util.Strings.formatIfArgs;
 
+import java.util.IllegalFormatException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -49,12 +51,12 @@ public class ComparisonDifference implements Comparable<ComparisonDifference> {
                                                 "- actual value  : %s%n" +
                                                 "- expected value: %s%s";
 
-  final List<String> decomposedPath;
+  private final List<String> decomposedPath;
   final String concatenatedPath;
   final Object actual;
   final Object expected;
-  final Optional<String> additionalInformation;
-  final String template;
+  private final Optional<String> additionalInformation;
+  private final String template;
 
   /**
    * Creates a difference from the given dual value.
@@ -153,7 +155,6 @@ public class ComparisonDifference implements Comparable<ComparisonDifference> {
     return decomposedPath;
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Returns the concatenated field path.
    *
@@ -197,10 +198,15 @@ public class ComparisonDifference implements Comparable<ComparisonDifference> {
   public String multiLineDescription(Representation representation) {
     UnambiguousRepresentation unambiguousRepresentation = new UnambiguousRepresentation(representation, actual, expected);
     String additionalInfo = additionalInformation.map(ComparisonDifference::formatOnNewline).orElse("");
-    return getTemplate().formatted(fieldPathDescription(),
-                                   unambiguousRepresentation.getActual(),
-                                   unambiguousRepresentation.getExpected(),
-                                   additionalInfo);
+    try {
+      return getTemplate().formatted(fieldPathDescription(),
+                                     unambiguousRepresentation.getActual(),
+                                     unambiguousRepresentation.getExpected(),
+                                     additionalInfo);
+    } catch (IllegalFormatException e) {
+      // custom messages can be plain text containing % characters, ex: "100% sure"
+      return formatIfArgs(getTemplate());
+    }
   }
 
   // returns a user-friendly path description

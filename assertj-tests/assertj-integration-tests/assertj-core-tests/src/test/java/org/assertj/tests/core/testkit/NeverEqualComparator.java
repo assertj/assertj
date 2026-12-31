@@ -15,8 +15,6 @@
  */
 package org.assertj.tests.core.testkit;
 
-import org.assertj.core.internal.DescribableComparator;
-
 public class NeverEqualComparator<T> extends DescribableComparator<T> {
 
   public static final NeverEqualComparator<Object> NEVER_EQUALS = new NeverEqualComparator<>();

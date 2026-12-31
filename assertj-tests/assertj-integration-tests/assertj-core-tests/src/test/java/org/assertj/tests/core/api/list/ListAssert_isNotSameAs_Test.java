@@ -19,8 +19,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeSame.shouldNotBeSame;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verifyNoInteractions;
 
 import java.util.stream.Stream;
 
@@ -31,12 +29,13 @@ class ListAssert_isNotSameAs_Test {
   @Test
   void should_fail_with_stream_without_consuming_it() {
     // GIVEN
-    Stream<?> actual = mock();
+    Stream<String> actual = Stream.of("Luke", "Leia");
     // WHEN
     AssertionError assertionError = expectAssertionError(() -> assertThat(actual).isNotSameAs(actual));
     // THEN
     then(assertionError).hasMessage(shouldNotBeSame(actual).create());
-    verifyNoInteractions(actual);
+    // toList() would throw an IllegalStateException if the assertion had consumed the stream
+    then(actual.toList()).containsExactly("Luke", "Leia");
   }
 
 }

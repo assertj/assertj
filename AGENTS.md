@@ -2,16 +2,19 @@
 
 This file defines the technical stack, development conventions, and documentation standards for this repository. All AI agents, code generators, and automated review tools must strictly adhere to these rules. If a more specific `AGENTS.md` exists deeper in the tree, follow that file for the narrower scope.
 
+Follow the [project's contribution guidelines](CONTRIBUTING.md).
+
 ## Technical Stack
 * **Build Toolchain**: Use JDK 25 or newer to build the project and generate documentation.
 * **Production Code Compatibility**: Target the language version declared in the `java.version` property of the root POM.
   * Do *not* use preview features or APIs introduced in later Java versions.
 * **Dependency Management**: Maven (always use the wrapper via `./mvnw`).
-* **Testing Ecosystem**: JUnit, Mockito, and AssertJ.
+* **Testing Ecosystem**: JUnit and AssertJ.
 
 ## Code and Testing Conventions
 
 ### Visibility and Structure
+* Write the `assertj-core` tests in the `assertj-tests/assertj-integration-tests/assertj-core-tests` module, under the `org.assertj.tests.core` package (e.g., `org.assertj.tests.core.api.optional`); `assertj-core` itself has no tests.
 * Prefer `package-private` (no modifier) visibility for test classes and methods.
   * `@Nested` test classes, test helper methods, and test constants should also be package-private (or `private` where appropriate).
 * Write exactly one JUnit test class for each assertion method under test in the public API (e.g., `OptionalAssert_containsInstanceOf_Test` tests `OptionalAssert#containsInstanceOf`).
@@ -20,8 +23,8 @@ This file defines the technical stack, development conventions, and documentatio
 * **Variable Declarations**: `var` is permitted for local variables in test methods when the right-hand side type is explicit.
 
 ### Test Architecture (GIVEN/WHEN/THEN)
-* Use explicit `GIVEN`, `WHEN`, and `THEN` comments in every test.
-* **Assertions**: Prefer `BDDAssertions.then` over `Assertions.assertThat` for assertions in the `THEN` step, except for `WHEN/THEN` steps meant to test the `assertThat` entry point directly.
+* Use `GIVEN`, `WHEN`, and `THEN` steps in tests. Steps can be combined or omitted if a separate step does not improve readability; the `WHEN` step, whether separate or combined, must contain the test target.
+* **Assertions**: Prefer `BDDAssertions.then` over `Assertions.assertThat` for assertions in the `THEN` step.
 * **Exception Testing**: Use `AssertionsUtil.expectAssertionError` for tests expecting an `AssertionError`.
 * **Imports**: Use static imports when it improves code readability.
 
@@ -30,7 +33,7 @@ This file defines the technical stack, development conventions, and documentatio
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.OptionalShouldBePresent.shouldBePresent;
-import static org.assertj.core.util.AssertionsUtil.expectAssertionError;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.Optional;
 
@@ -101,7 +104,7 @@ Use the Maven wrapper for the following verification and formatting commands:
   * **Single Test Class**: `./mvnw clean test -Dtest=<test-class-name>` to ensure all tests in a class pass (e.g., `./mvnw clean test -Dtest=OptionalAssert_containsInstanceOf_Test`).
   * **Module Test Suite**: `./mvnw -pl <module-name> -am clean test` to ensure all tests in a module pass (e.g., `./mvnw -pl assertj-core-tests -am clean test`).
   * **Full Test Suite**: `./mvnw clean verify` to ensure all tests and verifications pass.
-* **Documentation**: `./mvnw clean javadoc:javadoc` to generate Javadoc documentation.
+* **Documentation**: `./mvnw clean package javadoc:javadoc -DskipTests` to generate Javadoc documentation.
 
 ## Strict Restrictions (Do Not)
 

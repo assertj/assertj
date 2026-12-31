@@ -1,0 +1,117 @@
+/*
+ * Copyright 2012-2026 the original author or authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.assertj.tests.core.api.localdate;
+
+import static java.util.Comparator.reverseOrder;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchNullPointerException;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.core.error.ShouldBeBetween.shouldBeBetween;
+import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
+
+import java.time.LocalDate;
+import java.util.Comparator;
+
+import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.junit.jupiter.api.Test;
+
+class LocalDateAssert_isBetween_Test {
+
+  private static final LocalDate BEFORE_START = LocalDate.parse("2000-01-01");
+  private static final LocalDate START = LocalDate.parse("2000-01-02");
+  private static final LocalDate MIDDLE = LocalDate.parse("2000-01-03");
+  private static final LocalDate END = LocalDate.parse("2000-01-04");
+  private static final LocalDate AFTER_END = LocalDate.parse("2000-01-05");
+  private static final Comparator<LocalDate> REVERSE_ORDER = reverseOrder();
+  private static final ComparatorBasedComparisonStrategy REVERSE_ORDER_STRATEGY = new ComparatorBasedComparisonStrategy(REVERSE_ORDER);
+
+  @Test
+  void should_pass_if_actual_is_between_start_and_end() {
+    assertThat(MIDDLE).isBetween(START, END);
+  }
+
+  @Test
+  void should_pass_if_actual_is_equal_to_start() {
+    assertThat(START).isBetween(START, END);
+  }
+
+  @Test
+  void should_pass_if_actual_is_equal_to_end() {
+    assertThat(END).isBetween(START, END);
+  }
+
+  @Test
+  void should_pass_if_actual_is_between_start_and_end_according_to_custom_comparison_strategy() {
+    assertThat(MIDDLE).usingComparator(REVERSE_ORDER).isBetween(END, START);
+  }
+
+  @Test
+  void should_fail_if_actual_is_null() {
+    // GIVEN
+    LocalDate actual = null;
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isBetween(START, END));
+    // THEN
+    then(assertionError).hasMessage(actualIsNull());
+  }
+
+  @Test
+  void should_fail_if_start_is_null() {
+    // GIVEN
+    LocalDate start = null;
+    // WHEN
+    var exception = catchNullPointerException(() -> assertThat(MIDDLE).isBetween(start, END));
+    // THEN
+    then(exception).hasMessage("The start range to compare actual with should not be null");
+  }
+
+  @Test
+  void should_fail_if_end_is_null() {
+    // GIVEN
+    LocalDate end = null;
+    // WHEN
+    var exception = catchNullPointerException(() -> assertThat(MIDDLE).isBetween(START, end));
+    // THEN
+    then(exception).hasMessage("The end range to compare actual with should not be null");
+  }
+
+  @Test
+  void should_fail_if_actual_is_before_start() {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(BEFORE_START).isBetween(START, END));
+    // THEN
+    then(assertionError).hasMessage(shouldBeBetween(BEFORE_START, START, END, true, true).create());
+  }
+
+  @Test
+  void should_fail_if_actual_is_after_end() {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(AFTER_END).isBetween(START, END));
+    // THEN
+    then(assertionError).hasMessage(shouldBeBetween(AFTER_END, START, END, true, true).create());
+  }
+
+  @Test
+  void should_fail_if_actual_is_not_between_start_and_end_according_to_custom_comparison_strategy() {
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(BEFORE_START).usingComparator(REVERSE_ORDER).isBetween(END,
+                                                                                                                      START));
+    // THEN
+    then(assertionError).hasMessage(shouldBeBetween(BEFORE_START, END, START, true, true, REVERSE_ORDER_STRATEGY).create());
+  }
+
+}

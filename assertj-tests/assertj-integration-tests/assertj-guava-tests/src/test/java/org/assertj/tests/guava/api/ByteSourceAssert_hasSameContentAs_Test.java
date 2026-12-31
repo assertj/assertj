@@ -49,8 +49,7 @@ class ByteSourceAssert_hasSameContentAs_Test {
     // WHEN
     var error = expectAssertionError(() -> assertThat(actual).hasSameContentAs(other));
     // THEN
-    then(error).isInstanceOf(AssertionError.class)
-               .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test

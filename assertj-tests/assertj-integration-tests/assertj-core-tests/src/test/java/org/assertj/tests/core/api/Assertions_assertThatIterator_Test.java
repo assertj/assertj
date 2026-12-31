@@ -20,10 +20,9 @@ import static org.assertj.core.api.Assertions.assertThatIterator;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verifyNoInteractions;
 
 import java.util.Iterator;
+import java.util.List;
 import java.util.function.Predicate;
 
 import org.assertj.core.api.IteratorAssert;
@@ -44,9 +43,9 @@ class Assertions_assertThatIterator_Test {
   }
 
   @Test
-  void isEqualTo_should_honor_comparing_the_same_mocked_iterator() {
+  void isEqualTo_should_honor_comparing_the_same_iterator() {
     // GIVEN
-    Iterator<?> iterator = mock();
+    Iterator<String> iterator = List.of("Luke", "Leia").iterator();
     // WHEN/THEN
     assertThatIterator(iterator).isEqualTo(iterator);
   }
@@ -54,31 +53,34 @@ class Assertions_assertThatIterator_Test {
   @Test
   void should_not_consume_iterator_when_asserting_non_null() {
     // GIVEN
-    Iterator<?> iterator = mock();
+    Iterator<String> iterator = List.of("Luke", "Leia").iterator();
     // WHEN
     assertThatIterator(iterator).isNotNull();
     // THEN
-    verifyNoInteractions(iterator);
+    // elements would be missing if the assertion had consumed the iterator
+    then(iterator).toIterable().containsExactly("Luke", "Leia");
   }
 
   @Test
   void isInstanceOf_should_check_the_original_iterator_without_consuming_it() {
     // GIVEN
-    Iterator<?> iterator = mock();
+    Iterator<String> iterator = List.of("Luke", "Leia").iterator();
     // WHEN
     assertThatIterator(iterator).isInstanceOf(Iterator.class);
     // THEN
-    verifyNoInteractions(iterator);
+    // elements would be missing if the assertion had consumed the iterator
+    then(iterator).toIterable().containsExactly("Luke", "Leia");
   }
 
   @Test
   void isInstanceOfAny_should_check_the_original_iterator_without_consuming_it() {
     // GIVEN
-    Iterator<?> iterator = mock();
+    Iterator<String> iterator = List.of("Luke", "Leia").iterator();
     // WHEN
     then(iterator).isInstanceOfAny(Iterator.class, String.class);
     // THEN
-    verifyNoInteractions(iterator);
+    // elements would be missing if the assertion had consumed the iterator
+    then(iterator).toIterable().containsExactly("Luke", "Leia");
   }
 
   @Test
@@ -117,21 +119,23 @@ class Assertions_assertThatIterator_Test {
   @Test
   void isSameAs_should_check_the_original_iterator_without_consuming_it() {
     // GIVEN
-    Iterator<?> iterator = mock();
+    Iterator<String> iterator = List.of("Luke", "Leia").iterator();
     // WHEN
     assertThatIterator(iterator).isSameAs(iterator);
     // THEN
-    verifyNoInteractions(iterator);
+    // elements would be missing if the assertion had consumed the iterator
+    then(iterator).toIterable().containsExactly("Luke", "Leia");
   }
 
   @Test
   void isNotSameAs_should_check_the_original_iterator_without_consuming_it() {
     // GIVEN
-    Iterator<?> iterator = mock();
+    Iterator<String> iterator = List.of("Luke", "Leia").iterator();
     // WHEN
     expectAssertionError(() -> assertThatIterator(iterator).isNotSameAs(iterator));
     // THEN
-    verifyNoInteractions(iterator);
+    // elements would be missing if the assertion had consumed the iterator
+    then(iterator).toIterable().containsExactly("Luke", "Leia");
   }
 
   @Test

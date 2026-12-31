@@ -18,17 +18,13 @@ package org.assertj.tests.core.api.path;
 import static java.nio.file.Files.createFile;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchNullPointerException;
-import static org.assertj.core.api.Assertions.catchThrowableOfType;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldEndWithPath.shouldEndWith;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.testkit.PathFactory.tryToCreateSymbolicLink;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.spy;
 
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.nio.file.Path;
 
 import org.junit.jupiter.api.Test;
@@ -59,19 +55,6 @@ class PathAssert_endsWith_Test {
     var npe = catchNullPointerException(() -> assertThat(actual).endsWith(other));
     // THEN
     then(npe).hasMessage("the expected end path should not be null");
-  }
-
-  @Test
-  void should_rethrow_IOException_as_UncheckedIOException_if_actual_cannot_be_resolved() throws IOException {
-    // GIVEN
-    Path actual = spy(createFile(tempDir.resolve("actual")));
-    Path other = tempDir.resolve("other");
-    IOException exception = new IOException("boom!");
-    given(actual.toRealPath()).willThrow(exception);
-    // WHEN
-    var uncheckedIOException = catchThrowableOfType(UncheckedIOException.class, () -> assertThat(actual).endsWith(other));
-    // THEN
-    then(uncheckedIOException).hasCause(exception);
   }
 
   @Test

@@ -21,9 +21,12 @@ import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Index;
 import org.assertj.core.data.Offset;
-import org.assertj.core.internal.FloatArrays;
+import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.internal.ArrayElementsAssertions;
 
 /**
  * Base class for assertions on {@code float} arrays.
@@ -33,9 +36,8 @@ import org.assertj.core.internal.FloatArrays;
 public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAssert<SELF>>
     extends AbstractArrayAssert<SELF, float[], Float> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  /** Internal assertions for {@code float} arrays. */
-  protected FloatArrays arrays = FloatArrays.instance();
+  private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
+  private ComparisonStrategy elementComparisonStrategy = StandardComparisonStrategy.instance();
 
   /**
    * Creates a new {@code float} array assertion.
@@ -50,19 +52,19 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
   /** {@inheritDoc} */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> arrays.assertNullOrEmpty(info, actual));
+    executeAssertion(() -> ArrayElementsAssertions.assertNullOrEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays.assertEmpty(info, actual));
+    executeAssertion(() -> ArrayElementsAssertions.assertEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotEmpty() {
-    return executeAssertion(() -> arrays.assertNotEmpty(info, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertNotEmpty(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -77,7 +79,7 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   @Override
   public SELF hasSize(int expected) {
-    return executeAssertion(() -> arrays.assertHasSize(info, actual, expected));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSize(info, actual, expected));
   }
 
   /**
@@ -97,7 +99,7 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   @Override
   public SELF hasSizeGreaterThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThan(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThan(info, actual, boundary));
   }
 
   /**
@@ -118,7 +120,7 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   @Override
   public SELF hasSizeGreaterThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
   }
 
   /**
@@ -138,7 +140,7 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   @Override
   public SELF hasSizeLessThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThan(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThan(info, actual, boundary));
   }
 
   /**
@@ -159,7 +161,7 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   @Override
   public SELF hasSizeLessThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
   }
 
   /**
@@ -181,7 +183,7 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   @Override
   public SELF hasSizeBetween(int lowerBoundary, int higherBoundary) {
-    return executeAssertion(() -> arrays.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
   }
 
   /**
@@ -196,7 +198,7 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   @Override
   public SELF hasSameSizeAs(Iterable<?> other) {
-    return executeAssertion(() -> arrays.assertHasSameSizeAs(info, actual, other));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, actual, other));
   }
 
   /**
@@ -227,7 +229,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    * @throws AssertionError if the actual array does not contain the given values.
    */
   public SELF contains(float... values) {
-    return executeAssertion(() -> arrays.assertContains(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, values));
   }
 
   /**
@@ -252,7 +255,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   public SELF contains(Float[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContains(info, actual, toPrimitiveFloatArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, toPrimitiveFloatArray(values)));
   }
 
   /**
@@ -339,7 +343,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    *           or none of the given values, or the actual array contains more values than the given ones.
    */
   public SELF containsOnly(float... values) {
-    return executeAssertion(() -> arrays.assertContainsOnly(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
+                                                                             elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -366,7 +371,9 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   public SELF containsOnly(Float[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnly(info, actual, toPrimitiveFloatArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
+                                                                             elementComparisonStrategy, actual,
+                                                                             toPrimitiveFloatArray(values)));
   }
 
   /**
@@ -454,7 +461,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    *           or none of the given values, or the actual group contains more than once these values.
    */
   public SELF containsOnlyOnce(float... values) {
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -480,7 +488,9 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   public SELF containsOnlyOnce(Float[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, actual, toPrimitiveFloatArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual,
+                                                                                 toPrimitiveFloatArray(values)));
   }
 
   /**
@@ -566,7 +576,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    * @throws AssertionError if the actual array does not contain the given sequence.
    */
   public SELF containsSequence(float... sequence) {
-    return executeAssertion(() -> arrays.assertContainsSequence(info, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual, sequence));
   }
 
   /**
@@ -590,7 +601,9 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   public SELF containsSequence(Float[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertContainsSequence(info, actual, toPrimitiveFloatArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual,
+                                                                                 toPrimitiveFloatArray(sequence)));
   }
 
   /**
@@ -680,7 +693,9 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    * @throws AssertionError if the actual array does not contain the given subsequence.
    */
   public SELF containsSubsequence(float... subsequence) {
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, actual, subsequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
+                                                                                    elementComparisonStrategy, actual,
+                                                                                    subsequence));
   }
 
   /**
@@ -704,7 +719,9 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   public SELF containsSubsequence(Float[] subsequence) {
     requireNonNullParameter(subsequence, "subsequence");
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, actual, toPrimitiveFloatArray(subsequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
+                                                                                    elementComparisonStrategy, actual,
+                                                                                    toPrimitiveFloatArray(subsequence)));
   }
 
   /**
@@ -795,7 +812,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    * @throws AssertionError if the actual array does not contain the given value at the given index.
    */
   public SELF contains(float value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, actual, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, value, index));
   }
 
   /**
@@ -854,7 +872,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    * @throws AssertionError if the actual array contains any of the given values.
    */
   public SELF doesNotContain(float... values) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -877,7 +896,9 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   public SELF doesNotContain(Float[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, toPrimitiveFloatArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual,
+                                                                               toPrimitiveFloatArray(values)));
   }
 
   /**
@@ -959,7 +980,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    * @throws AssertionError if the actual array contains the given value at the given index.
    */
   public SELF doesNotContain(float value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual, value, index));
   }
 
   /**
@@ -1010,7 +1032,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    * @throws AssertionError if the actual array contains duplicates.
    */
   public SELF doesNotHaveDuplicates() {
-    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotHaveDuplicates(info, assertionErrorCreator,
+                                                                                      elementComparisonStrategy, actual));
   }
 
   /**
@@ -1061,7 +1084,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    * @throws AssertionError if the actual array does not start with the given sequence.
    */
   public SELF startsWith(float... sequence) {
-    return executeAssertion(() -> arrays.assertStartsWith(info, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                           actual, sequence));
   }
 
   /**
@@ -1086,7 +1110,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   public SELF startsWith(Float[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertStartsWith(info, actual, toPrimitiveFloatArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                           actual, toPrimitiveFloatArray(sequence)));
   }
 
   /**
@@ -1174,7 +1199,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    * @throws AssertionError if the actual array does not end with the given sequence.
    */
   public SELF endsWith(float... sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, sequence));
   }
 
   /**
@@ -1198,7 +1224,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   public SELF endsWith(Float[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertEndsWith(info, actual, toPrimitiveFloatArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, toPrimitiveFloatArray(sequence)));
   }
 
   /**
@@ -1261,20 +1288,22 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
   /** {@inheritDoc} */
   @Override
   public SELF isSorted() {
-    return executeAssertion(() -> arrays.assertIsSorted(info, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSorted(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isSortedAccordingTo(Comparator<? super Float> comparator) {
-    return executeAssertion(() -> arrays.assertIsSortedAccordingToComparator(info, actual, comparator));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSortedAccordingToComparator(info, assertionErrorCreator, actual,
+                                                                                              comparator));
   }
 
   /** {@inheritDoc} */
   @Override
   @CheckReturnValue
   public SELF usingElementComparator(Comparator<? super Float> customComparator) {
-    this.arrays = new FloatArrays(new ComparatorBasedComparisonStrategy(customComparator));
+    this.elementComparisonStrategy = new ComparatorBasedComparisonStrategy(customComparator);
     return myself;
   }
 
@@ -1282,7 +1311,7 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
   @Override
   @CheckReturnValue
   public SELF usingDefaultElementComparator() {
-    this.arrays = FloatArrays.instance();
+    this.elementComparisonStrategy = StandardComparisonStrategy.instance();
     return myself;
   }
 
@@ -1313,7 +1342,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    *           or values are the same but the order is not.
    */
   public SELF containsExactly(float... values) {
-    return executeAssertion(() -> arrays.assertContainsExactly(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator,
+                                                                                elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -1338,7 +1368,9 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   public SELF containsExactly(Float[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactly(info, actual, toPrimitiveFloatArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator,
+                                                                                elementComparisonStrategy, actual,
+                                                                                toPrimitiveFloatArray(values)));
   }
 
   /**
@@ -1425,7 +1457,9 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsExactlyInAnyOrder(float... values) {
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactlyInAnyOrder(info, assertionErrorCreator,
+                                                                                          elementComparisonStrategy, actual,
+                                                                                          values));
   }
 
   /**
@@ -1452,7 +1486,9 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   public SELF containsExactlyInAnyOrder(Float[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, actual, toPrimitiveFloatArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactlyInAnyOrder(info, assertionErrorCreator,
+                                                                                          elementComparisonStrategy, actual,
+                                                                                          toPrimitiveFloatArray(values)));
   }
 
   /**
@@ -1493,7 +1529,8 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    * @since 2.9.0 / 3.9.0
    */
   public SELF containsAnyOf(float... values) {
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAnyOf(info, assertionErrorCreator,
+                                                                              elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -1520,7 +1557,9 @@ public abstract class AbstractFloatArrayAssert<SELF extends AbstractFloatArrayAs
    */
   public SELF containsAnyOf(Float[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, actual, toPrimitiveFloatArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAnyOf(info, assertionErrorCreator,
+                                                                              elementComparisonStrategy, actual,
+                                                                              toPrimitiveFloatArray(values)));
   }
 
   private static float[] toPrimitiveFloatArray(Float[] values) {

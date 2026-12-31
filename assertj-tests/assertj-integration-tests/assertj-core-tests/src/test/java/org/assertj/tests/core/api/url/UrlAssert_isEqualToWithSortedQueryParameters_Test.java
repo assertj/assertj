@@ -47,7 +47,7 @@ class UrlAssert_isEqualToWithSortedQueryParameters_Test {
     URL actual = URI.create("http://example.com?a=1&b=2").toURL();
     URL expected = URI.create("http://example.com?b=2&a=1").toURL();
     // WHEN/THEN
-    assertThat(actual).isEqualToWithSortedQueryParameters(expected);
+    then(actual).isEqualToWithSortedQueryParameters(expected);
   }
 
   @ParameterizedTest
@@ -62,7 +62,7 @@ class UrlAssert_isEqualToWithSortedQueryParameters_Test {
     URL actual = URI.create(actualUrl).toURL();
     URL expected = URI.create(expectedUrl).toURL();
     // WHEN/THEN
-    assertThat(actual).isEqualToWithSortedQueryParameters(expected);
+    then(actual).isEqualToWithSortedQueryParameters(expected);
   }
 
   @ParameterizedTest

@@ -62,7 +62,7 @@ public class AtomicReferenceAssert<V> extends AbstractAssertWithComparator<Atomi
     return executeAssertion(() -> {
       isNotNull();
       V actualValue = actual.get();
-      if (!objects.getComparisonStrategy().areEqual(actualValue, expectedValue)) {
+      if (!comparisonStrategy.areEqual(actualValue, expectedValue)) {
         throw assertionError(shouldHaveValue(actual, expectedValue));
       }
     });
@@ -89,7 +89,7 @@ public class AtomicReferenceAssert<V> extends AbstractAssertWithComparator<Atomi
     return executeAssertion(() -> {
       isNotNull();
       V actualValue = actual.get();
-      if (objects.getComparisonStrategy().areEqual(actualValue, nonExpectedValue)) {
+      if (comparisonStrategy.areEqual(actualValue, nonExpectedValue)) {
         throw assertionError(shouldNotContainValue(actual, nonExpectedValue));
       }
     });

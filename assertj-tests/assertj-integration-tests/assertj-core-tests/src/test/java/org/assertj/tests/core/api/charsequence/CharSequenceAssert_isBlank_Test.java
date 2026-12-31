@@ -40,7 +40,6 @@ class CharSequenceAssert_isBlank_Test {
       " \n\r  "
   })
   void should_pass_if_actual_is_blank(String actual) {
-    // WHEN/THEN
     assertThat(actual).isBlank();
   }
 

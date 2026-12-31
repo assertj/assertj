@@ -27,6 +27,7 @@ import org.assertj.core.api.recursive.assertion.RecursiveAssertionConfiguration;
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionDriver;
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionIntrospectionStrategy;
 import org.assertj.core.api.recursive.comparison.FieldLocation;
+import org.assertj.core.error.AssertionErrorCreator;
 
 /**
  * <p>An assertion that supports asserting a {@link Predicate} over all the fields of an object graph. Cycle avoidance is used,
@@ -129,9 +130,9 @@ public class RecursiveAssertionAssert extends AbstractAssertWithComparator<Recur
 
       List<FieldLocation> failedFields = recursiveAssertionDriver.assertOverObjectGraph(predicate, actual);
       if (!failedFields.isEmpty()) {
-        throw objects.getAssertionErrorCreator().assertionError(info,
-                                                                shouldNotSatisfyRecursively(recursiveAssertionConfiguration,
-                                                                                            failedFields));
+        throw AssertionErrorCreator.instance().assertionError(info,
+                                                              shouldNotSatisfyRecursively(recursiveAssertionConfiguration,
+                                                                                          failedFields));
       }
     });
   }

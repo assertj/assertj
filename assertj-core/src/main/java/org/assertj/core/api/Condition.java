@@ -55,8 +55,7 @@ public class Condition<T> implements Descriptable<Condition<T>> {
     }
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Description description;
+  private Description description;
 
   // might not be used
   private Predicate<T> predicate;
@@ -148,7 +147,7 @@ public class Condition<T> implements Descriptable<Condition<T>> {
    */
   public Description conditionDescriptionWithStatus(T actual) {
     Status status = status(actual);
-    return new TextDescription(status.label + " " + description().value());
+    return new TextDescription("%s %s", status.label, description().value());
   }
 
   /**

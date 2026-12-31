@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.description;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.description.Description.mostRelevantDescription;
 
 import org.assertj.core.description.Description;
@@ -33,7 +33,7 @@ class Description_mostRelevantDescription_Test {
     String mostRelevantDescription = mostRelevantDescription(description, "foo");
 
     // THEN
-    assertThat(mostRelevantDescription).isEqualTo(existing);
+    then(mostRelevantDescription).isEqualTo(existing);
   }
 
   @Test
@@ -46,7 +46,7 @@ class Description_mostRelevantDescription_Test {
     String mostRelevantDescription = mostRelevantDescription(description, other);
 
     // THEN
-    assertThat(mostRelevantDescription).isEqualTo(other);
+    then(mostRelevantDescription).isEqualTo(other);
   }
 
   @Test
@@ -59,7 +59,7 @@ class Description_mostRelevantDescription_Test {
     String mostRelevantDescription = mostRelevantDescription(description, other);
 
     // THEN
-    assertThat(mostRelevantDescription).isEqualTo(other);
+    then(mostRelevantDescription).isEqualTo(other);
   }
 
   @Test
@@ -72,7 +72,7 @@ class Description_mostRelevantDescription_Test {
     String mostRelevantDescription = mostRelevantDescription(description, other);
 
     // THEN
-    assertThat(mostRelevantDescription).isEqualTo(other);
+    then(mostRelevantDescription).isEqualTo(other);
   }
 
 }

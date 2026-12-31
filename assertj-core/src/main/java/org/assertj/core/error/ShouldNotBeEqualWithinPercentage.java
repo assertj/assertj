@@ -37,7 +37,7 @@ public class ShouldNotBeEqualWithinPercentage extends BasicErrorMessageFactory {
    */
   public static <T extends Number> ErrorMessageFactory shouldNotBeEqualWithinPercentage(T actual, T expected,
                                                                                         Percentage percentage,
-                                                                                        T difference) {
+                                                                                        Number difference) {
     double expectedPercentage = difference.doubleValue() / expected.doubleValue() * 100d;
     return new ShouldNotBeEqualWithinPercentage(actual, expected, percentage, expectedPercentage);
   }

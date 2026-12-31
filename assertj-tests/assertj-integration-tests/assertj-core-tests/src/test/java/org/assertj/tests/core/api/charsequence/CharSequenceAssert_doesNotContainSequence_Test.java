@@ -21,8 +21,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.error.ShouldNotContainSequenceOfCharSequence.shouldNotContainSequence;
-import static org.assertj.core.internal.ErrorMessages.arrayOfValuesToLookForIsEmpty;
-import static org.assertj.core.internal.ErrorMessages.arrayOfValuesToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
@@ -53,7 +51,7 @@ class CharSequenceAssert_doesNotContainSequence_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat(ACTUAL).doesNotContainSequence(sequence));
     // THEN
-    then(exception).hasMessage(arrayOfValuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @Test
@@ -63,7 +61,7 @@ class CharSequenceAssert_doesNotContainSequence_Test {
     // WHEN
     var exception = catchIllegalArgumentException(() -> assertThat(ACTUAL).doesNotContainSequence(sequence));
     // THEN
-    then(exception).hasMessage(arrayOfValuesToLookForIsEmpty());
+    then(exception).hasMessage("The array of values to look for should not be empty");
   }
 
   @Test

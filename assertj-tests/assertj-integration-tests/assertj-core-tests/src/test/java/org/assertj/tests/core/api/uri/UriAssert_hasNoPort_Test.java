@@ -42,7 +42,7 @@ class UriAssert_hasNoPort_Test {
     // GIVEN
     URI uri = URI.create("http://helloworld.org");
     // WHEN/THEN
-    assertThat(uri).hasNoPort();
+    then(uri).hasNoPort();
   }
 
   @Test

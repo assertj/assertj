@@ -38,7 +38,7 @@ class ShouldHaveSameSizeAs_create_Test {
   private ErrorMessageFactory factory;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     factory = shouldHaveSameSizeAs(list('a', 'b'), list('a', 'b', 'c', 'd'), 2, 4);
   }
 

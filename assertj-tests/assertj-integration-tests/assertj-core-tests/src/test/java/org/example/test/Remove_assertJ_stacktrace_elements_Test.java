@@ -31,7 +31,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 class Remove_assertJ_stacktrace_elements_Test {
 
   @BeforeEach
-  public void beforeTest() {
+  void beforeTest() {
     setRemoveAssertJRelatedElementsFromStackTrace(true);
   }
 

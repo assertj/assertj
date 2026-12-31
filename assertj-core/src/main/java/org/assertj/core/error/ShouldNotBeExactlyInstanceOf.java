@@ -15,8 +15,6 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.util.Throwables.getStackTrace;
-
 /**
  * Creates an error message indicating that an assertion that verifies that an object is not exactly an instance of some type
  * failed.
@@ -41,6 +39,6 @@ public class ShouldNotBeExactlyInstanceOf extends BasicErrorMessageFactory {
   }
 
   private ShouldNotBeExactlyInstanceOf(Throwable throwable, Class<?> type) {
-    super("%nExpecting%n  %s%nnot to be of exact type:%n  %s", getStackTrace(throwable), type);
+    super("%nExpecting%n  %s%nnot to be of exact type:%n  %s", stackTraceOf(throwable), type);
   }
 }

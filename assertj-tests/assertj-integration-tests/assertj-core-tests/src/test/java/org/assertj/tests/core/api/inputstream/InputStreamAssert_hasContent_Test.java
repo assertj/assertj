@@ -21,10 +21,6 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveSameContent.shouldHaveSameContent;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -65,13 +61,11 @@ class InputStreamAssert_hasContent_Test {
   }
 
   @Test
-  void should_rethrow_IOException() throws Exception {
+  void should_rethrow_IOException() {
     // GIVEN
-    @SuppressWarnings("resource")
-    InputStream actual = mock();
     String expected = "";
     IOException cause = new IOException();
-    given(actual.read(any(), anyInt(), anyInt())).willThrow(cause);
+    InputStream actual = new ThrowingInputStream(cause);
     // WHEN
     Exception exception = catchException(() -> assertThat(actual).hasContent(expected));
     // THEN

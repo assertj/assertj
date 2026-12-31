@@ -20,7 +20,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldContainCharSequenceOnlyOnce.shouldContainOnlyOnce;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.charSequenceToLookForIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
@@ -46,7 +45,7 @@ class CharSequenceAssert_containsOnlyOnce_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat("Yoda").containsOnlyOnce(null));
     // THEN
-    then(exception).hasMessage(charSequenceToLookForIsNull());
+    then(exception).hasMessage("The char sequence to look for should not be null");
   }
 
   @Test

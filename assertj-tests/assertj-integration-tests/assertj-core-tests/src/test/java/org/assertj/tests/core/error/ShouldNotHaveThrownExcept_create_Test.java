@@ -41,6 +41,6 @@ class ShouldNotHaveThrownExcept_create_Test {
                                    "Expecting code not to raise a throwable except%n" +
                                    "  [java.io.IOException, java.lang.IllegalStateException]%n" +
                                    "but caught%n" +
-                                   "  \"%s\"", getStackTrace(exception)));
+                                   "  %s", getStackTrace(exception)));
   }
 }

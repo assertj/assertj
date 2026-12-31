@@ -15,13 +15,34 @@
  */
 package org.assertj.core.api;
 
+import static org.assertj.core.error.ShouldBeEven.shouldBeEven;
+import static org.assertj.core.error.ShouldBeOdd.shouldBeOdd;
+import static org.assertj.core.internal.ComparableAssertions.assertEqual;
+import static org.assertj.core.internal.ComparableAssertions.assertGreaterThan;
+import static org.assertj.core.internal.ComparableAssertions.assertGreaterThanOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertLessThan;
+import static org.assertj.core.internal.ComparableAssertions.assertLessThanOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertNotEqual;
+import static org.assertj.core.internal.NumberAssertions.assertIsCloseTo;
+import static org.assertj.core.internal.NumberAssertions.assertIsCloseToPercentage;
+import static org.assertj.core.internal.NumberAssertions.assertIsNegative;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotCloseTo;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotCloseToPercentage;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotNegative;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotPositive;
+import static org.assertj.core.internal.NumberAssertions.assertIsNotZero;
+import static org.assertj.core.internal.NumberAssertions.assertIsOne;
+import static org.assertj.core.internal.NumberAssertions.assertIsPositive;
+import static org.assertj.core.internal.NumberAssertions.assertIsZero;
+
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
-import org.assertj.core.internal.Longs;
+import org.assertj.core.internal.NumberType;
 
 /**
  * Base class for all implementations of assertions for {@link Long}s.
@@ -42,9 +63,6 @@ import org.assertj.core.internal.Longs;
  */
 public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> extends AbstractComparableAssert<SELF, Long>
     implements NumberAssert<SELF, Long> {
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Longs longs = Longs.instance();
 
   /**
    * Creates a new {@link Long} assertion.
@@ -74,7 +92,7 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    * @throws AssertionError if the actual value is not equal to the given one.
    */
   public SELF isEqualTo(long expected) {
-    return executeAssertion(() -> longs.assertEqual(info, actual, expected));
+    return executeAssertion(() -> assertEqual(info, comparisonStrategy, actual, expected));
   }
 
   /**
@@ -94,49 +112,49 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    * @throws AssertionError if the actual value is equal to the given one.
    */
   public SELF isNotEqualTo(long other) {
-    return executeAssertion(() -> longs.assertNotEqual(info, actual, other));
+    return executeAssertion(() -> assertNotEqual(info, comparisonStrategy, actual, other));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isZero() {
-    return executeAssertion(() -> longs.assertIsZero(info, actual));
+    return executeAssertion(() -> assertIsZero(info, NumberType.LONG, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotZero() {
-    return executeAssertion(() -> longs.assertIsNotZero(info, actual));
+    return executeAssertion(() -> assertIsNotZero(info, NumberType.LONG, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isOne() {
-    return executeAssertion(() -> longs.assertIsOne(info, actual));
+    return executeAssertion(() -> assertIsOne(info, NumberType.LONG, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isPositive() {
-    return executeAssertion(() -> longs.assertIsPositive(info, actual));
+    return executeAssertion(() -> assertIsPositive(info, comparisonStrategy, NumberType.LONG, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNegative() {
-    return executeAssertion(() -> longs.assertIsNegative(info, actual));
+    return executeAssertion(() -> assertIsNegative(info, comparisonStrategy, NumberType.LONG, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotNegative() {
-    return executeAssertion(() -> longs.assertIsNotNegative(info, actual));
+    return executeAssertion(() -> assertIsNotNegative(info, comparisonStrategy, NumberType.LONG, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotPositive() {
-    return executeAssertion(() -> longs.assertIsNotPositive(info, actual));
+    return executeAssertion(() -> assertIsNotPositive(info, comparisonStrategy, NumberType.LONG, actual));
   }
 
   /**
@@ -157,7 +175,10 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    * @since 3.17.0
    */
   public SELF isEven() {
-    return executeAssertion(() -> longs.assertIsEven(info, actual));
+    return executeAssertion(() -> {
+      isNotNull();
+      if (!NumberType.LONG.isEven(actual)) throwAssertionError(shouldBeEven(actual));
+    });
   }
 
   /**
@@ -178,7 +199,10 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    * @since 3.17.0
    */
   public SELF isOdd() {
-    return executeAssertion(() -> longs.assertIsOdd(info, actual));
+    return executeAssertion(() -> {
+      isNotNull();
+      if (NumberType.LONG.isEven(actual)) throwAssertionError(shouldBeOdd(actual));
+    });
   }
 
   /**
@@ -199,7 +223,7 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    * @throws AssertionError if the actual value is equal to or greater than the given one.
    */
   public SELF isLessThan(long other) {
-    return executeAssertion(() -> longs.assertLessThan(info, actual, other));
+    return executeAssertion(() -> assertLessThan(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -221,7 +245,7 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    * @throws AssertionError if the actual value is greater than the given one.
    */
   public SELF isLessThanOrEqualTo(long other) {
-    return executeAssertion(() -> longs.assertLessThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> assertLessThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -242,7 +266,7 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    * @throws AssertionError if the actual value is equal to or less than the given one.
    */
   public SELF isGreaterThan(long other) {
-    return executeAssertion(() -> longs.assertGreaterThan(info, actual, other));
+    return executeAssertion(() -> assertGreaterThan(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -263,7 +287,7 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    * @throws AssertionError if the actual value is less than the given one.
    */
   public SELF isGreaterThanOrEqualTo(long other) {
-    return executeAssertion(() -> longs.assertGreaterThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> assertGreaterThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -281,7 +305,7 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    */
   @Override
   public SELF isBetween(Long start, Long end) {
-    return executeAssertion(() -> longs.assertIsBetween(info, actual, start, end));
+    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, start, end));
   }
 
   /**
@@ -299,7 +323,7 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    */
   @Override
   public SELF isStrictlyBetween(Long start, Long end) {
-    return executeAssertion(() -> longs.assertIsStrictlyBetween(info, actual, start, end));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, start, end));
   }
 
   /**
@@ -336,7 +360,7 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    * @throws AssertionError if the actual value is not close enough to the given one.
    */
   public SELF isCloseTo(long expected, Offset<Long> offset) {
-    return executeAssertion(() -> longs.assertIsCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> assertIsCloseTo(info, NumberType.LONG, actual, expected, offset));
   }
 
   /**
@@ -371,7 +395,7 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    * @since 2.6.0 / 3.6.0
    */
   public SELF isNotCloseTo(long expected, Offset<Long> offset) {
-    return executeAssertion(() -> longs.assertIsNotCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> assertIsNotCloseTo(info, NumberType.LONG, actual, expected, offset));
   }
 
   /**
@@ -409,7 +433,7 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    */
   @Override
   public SELF isCloseTo(Long expected, Offset<Long> offset) {
-    return executeAssertion(() -> longs.assertIsCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> assertIsCloseTo(info, NumberType.LONG, actual, expected, offset));
   }
 
   /**
@@ -445,7 +469,7 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    */
   @Override
   public SELF isNotCloseTo(Long expected, Offset<Long> offset) {
-    return executeAssertion(() -> longs.assertIsNotCloseTo(info, actual, expected, offset));
+    return executeAssertion(() -> assertIsNotCloseTo(info, NumberType.LONG, actual, expected, offset));
   }
 
   /**
@@ -471,7 +495,8 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    */
   @Override
   public SELF isCloseTo(Long expected, Percentage percentage) {
-    return executeAssertion(() -> longs.assertIsCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> assertIsCloseToPercentage(info, NumberType.LONG, actual, expected,
+                                                            percentage));
   }
 
   /**
@@ -496,7 +521,8 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    */
   @Override
   public SELF isNotCloseTo(Long expected, Percentage percentage) {
-    return executeAssertion(() -> longs.assertIsNotCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> assertIsNotCloseToPercentage(info, NumberType.LONG, actual, expected,
+                                                               percentage));
   }
 
   /**
@@ -521,7 +547,8 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    * @throws AssertionError if the actual value is not close to the given one.
    */
   public SELF isCloseTo(long expected, Percentage percentage) {
-    return executeAssertion(() -> longs.assertIsCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> assertIsCloseToPercentage(info, NumberType.LONG, actual, expected,
+                                                            percentage));
   }
 
   /**
@@ -545,7 +572,8 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
    * @since 2.6.0 / 3.6.0
    */
   public SELF isNotCloseTo(long expected, Percentage percentage) {
-    return executeAssertion(() -> longs.assertIsNotCloseToPercentage(info, actual, expected, percentage));
+    return executeAssertion(() -> assertIsNotCloseToPercentage(info, NumberType.LONG, actual, expected,
+                                                               percentage));
   }
 
   @Override
@@ -557,14 +585,12 @@ public abstract class AbstractLongAssert<SELF extends AbstractLongAssert<SELF>> 
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super Long> customComparator, String customComparatorDescription) {
-    longs = new Longs(new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription));
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    longs = Longs.instance();
     return super.usingDefaultComparator();
   }
 }

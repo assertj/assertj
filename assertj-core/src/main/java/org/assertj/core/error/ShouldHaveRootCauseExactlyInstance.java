@@ -15,9 +15,6 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.util.Strings.escapePercent;
-import static org.assertj.core.util.Throwables.getStackTrace;
-
 import org.assertj.core.util.Throwables;
 
 /**
@@ -44,12 +41,12 @@ public class ShouldHaveRootCauseExactlyInstance extends BasicErrorMessageFactory
 
   private ShouldHaveRootCauseExactlyInstance(Throwable actual, Class<? extends Throwable> expectedCauseType) {
     super("%nExpecting a throwable with root cause being exactly an instance of:%n  %s%nbut was an instance of:%n  %s%n" +
-          "%nThrowable that failed the check:%n" + escapePercent(getStackTrace(actual)),
-          expectedCauseType, Throwables.getRootCause(actual).getClass());
+          "%nThrowable that failed the check:%n%s",
+          expectedCauseType, Throwables.getRootCause(actual).getClass(), stackTraceOf(actual));
   }
 
   private ShouldHaveRootCauseExactlyInstance(Class<? extends Throwable> expectedCauseType, Throwable actual) {
     super("%nExpecting a throwable with root cause being exactly an instance of:%n  %s%nbut current throwable has no cause." +
-          "%nThrowable that failed the check:%n" + escapePercent(getStackTrace(actual)), expectedCauseType);
+          "%nThrowable that failed the check:%n%s", expectedCauseType, stackTraceOf(actual));
   }
 }

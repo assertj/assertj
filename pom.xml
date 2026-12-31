@@ -123,14 +123,14 @@
     <!-- Plugin versions -->
     <arcmutate-pitest.version>2.4.1</arcmutate-pitest.version>
     <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
-    <flatten-maven-plugin.version>1.9.0</flatten-maven-plugin.version>
+    <flatten-maven-plugin.version>1.10.1</flatten-maven-plugin.version>
     <license-maven-plugin.version>5.1.2</license-maven-plugin.version>
     <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
     <maven-dependency-plugin.version>3.1.1</maven-dependency-plugin.version>
     <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
     <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
-    <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>
+    <maven-failsafe-plugin.version>3.7.0</maven-failsafe-plugin.version>
     <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
     <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
     <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
@@ -138,11 +138,11 @@
     <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
     <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
     <maven-site-plugin.version>3.22.0</maven-site-plugin.version>
-    <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
-    <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
-    <maven-surefire-report-plugin.version>3.6.1</maven-surefire-report-plugin.version>
+    <maven-source-plugin.version>3.5.0</maven-source-plugin.version>
+    <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+    <maven-surefire-report-plugin.version>3.7.0</maven-surefire-report-plugin.version>
     <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
-    <spotless-maven-plugin.version>3.11.0</spotless-maven-plugin.version>
+    <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
   </properties>
 
   <build>
@@ -171,6 +171,10 @@
                 <include>src/main/java/**/*.java</include>
                 <include>src/test/java/**/*.java</include>
               </includes>
+              <excludes>
+                <!-- documentation examples: the import ordering would strip their AsciiDoc callouts -->
+                <exclude>src/test/java/example/**/*.java</exclude>
+              </excludes>
               <eclipse>
                 <file>${rootDirectory}/eclipse/assertj-eclipse-formatter.xml</file>
               </eclipse>
@@ -282,11 +286,11 @@ limitations under the License.
               <stylesheet>assertj-theme.css</stylesheet>
               <stylesheet>hljs-theme.css</stylesheet>
             </addStylesheets>
-            <!-- Explicitly set Javadoc locale to English -->
-            <locale>en_US</locale>
+            <locale>en_US</locale> <!-- Explicitly set Javadoc locale to English -->
             <excludePackageNames>*.internal</excludePackageNames>
             <failOnWarnings>true</failOnWarnings>
             <nohelp>true</nohelp>
+            <use>false</use> <!-- Reduces the overall Javadoc size by ~15% -->
             <bottom><![CDATA[
               Copyright &#169; {currentYear} {organizationName}. All rights reserved.
               <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -341,7 +345,7 @@ limitations under the License.
         <plugin>
           <groupId>org.pitest</groupId>
           <artifactId>pitest-maven</artifactId>
-          <version>1.30.2</version>
+          <version>1.31.1</version>
           <configuration>
             <features>
               <feature>+auto_threads</feature>

@@ -69,7 +69,7 @@ class PathAssert_isNotHidden_Test {
       // GIVEN
       Path actual = PathFactory.createPath(tempDir);
       // WHEN/THEN
-      assertThat(actual).isNotHidden();
+      then(actual).isNotHidden();
     }
 
     @Test
@@ -87,7 +87,7 @@ class PathAssert_isNotHidden_Test {
       // GIVEN
       Path actual = PathFactory.createFile(tempDir);
       // WHEN/THEN
-      assertThat(actual).isNotHidden();
+      then(actual).isNotHidden();
     }
 
   }
@@ -122,7 +122,7 @@ class PathAssert_isNotHidden_Test {
       // GIVEN
       Path actual = PathFactory.createFile(tempDir);
       // WHEN/THEN
-      assertThat(actual).isNotHidden();
+      then(actual).isNotHidden();
     }
 
   }

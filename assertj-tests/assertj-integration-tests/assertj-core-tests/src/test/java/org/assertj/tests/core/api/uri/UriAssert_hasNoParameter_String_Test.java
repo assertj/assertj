@@ -45,7 +45,7 @@ class UriAssert_hasNoParameter_String_Test {
     // GIVEN
     URI uri = URI.create("http://assertj.org/news");
     // WHEN/THEN
-    assertThat(uri).hasNoParameter("article");
+    then(uri).hasNoParameter("article");
   }
 
   @Test

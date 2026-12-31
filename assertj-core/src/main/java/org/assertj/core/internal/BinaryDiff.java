@@ -23,18 +23,18 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import org.assertj.core.error.BinaryDiffResult;
+
 /**
  * Compares the binary content of two inputStreams/paths.
  * 
  * @author Olivier Michallat
  */
-// TODO reduce the visibility of the fields annotated with @VisibleForTesting
 public class BinaryDiff {
 
   /** Creates a new binary content comparator. */
   public BinaryDiff() {}
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Compares a file with the expected bytes.
    *
@@ -47,7 +47,6 @@ public class BinaryDiff {
     return diff(actual.toPath(), expected);
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Compares a path with the expected bytes.
    *
@@ -62,7 +61,6 @@ public class BinaryDiff {
     }
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Compares an input stream with the expected bytes.
    *
@@ -75,7 +73,6 @@ public class BinaryDiff {
     return diff(actualStream, new ByteArrayInputStream(expected));
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Compares two input streams.
    *

@@ -50,8 +50,8 @@ class DurationAssert_isCloseTo_Test {
     // GIVEN
     Duration actual = Duration.ofMinutes(2);
     // WHEN/THEN
-    assertThat(actual).isCloseTo(expected, allowedDifference)
-                      .isCloseTo(expected, withMarginOf(allowedDifference));
+    then(actual).isCloseTo(expected, allowedDifference)
+                .isCloseTo(expected, withMarginOf(allowedDifference));
   }
 
   @ParameterizedTest(name = "PT2M should not be close to {0} withMarginOf {1}")

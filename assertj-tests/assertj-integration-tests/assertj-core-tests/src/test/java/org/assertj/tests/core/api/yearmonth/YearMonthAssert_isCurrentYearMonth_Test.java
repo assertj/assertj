@@ -16,13 +16,13 @@
 package org.assertj.tests.core.api.yearmonth;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeCurrentYearMonth.shouldBeCurrentYearMonth;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.YearMonth;
 
-import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -37,17 +37,17 @@ class YearMonthAssert_isCurrentYearMonth_Test extends YearMonthAssertBaseTest {
   @Test
   void should_fail_if_actual_is_before_current_year_month() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(BEFORE).isCurrentYearMonth();
+    var error = expectAssertionError(() -> assertThat(BEFORE).isCurrentYearMonth());
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeCurrentYearMonth(BEFORE).create());
+    then(error).hasMessage(shouldBeCurrentYearMonth(BEFORE).create());
   }
 
   @Test
   void should_fail_if_actual_is_after_current_year_month() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(AFTER).isCurrentYearMonth();
+    var error = expectAssertionError(() -> assertThat(AFTER).isCurrentYearMonth());
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeCurrentYearMonth(AFTER).create());
+    then(error).hasMessage(shouldBeCurrentYearMonth(AFTER).create());
   }
 
   @Test
@@ -55,9 +55,9 @@ class YearMonthAssert_isCurrentYearMonth_Test extends YearMonthAssertBaseTest {
     // GIVEN
     YearMonth actual = null;
     // WHEN
-    ThrowingCallable code = () -> assertThat(actual).isCurrentYearMonth();
+    var error = expectAssertionError(() -> assertThat(actual).isCurrentYearMonth());
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
 }

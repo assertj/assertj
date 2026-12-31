@@ -15,7 +15,7 @@
  */
 package org.assertj.tests.core.api.list;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 
 import java.util.stream.DoubleStream;
 import java.util.stream.IntStream;
@@ -31,7 +31,7 @@ class ListAssert_hasSize_Test {
     // GIVEN
     Stream<? extends Number> actual = Stream.of(1, 2, 3);
     // WHEN/THEN
-    assertThat(actual).hasSize(3);
+    then(actual).hasSize(3);
   }
 
   @Test
@@ -39,7 +39,7 @@ class ListAssert_hasSize_Test {
     // GIVEN
     IntStream actual = IntStream.of(123, 5674, 363);
     // WHEN/THEN
-    assertThat(actual).hasSize(3);
+    then(actual).hasSize(3);
   }
 
   @Test
@@ -47,7 +47,7 @@ class ListAssert_hasSize_Test {
     // GIVEN
     LongStream actual = LongStream.of(123L, 5674L, 363L);
     // WHEN/THEN
-    assertThat(actual).hasSize(3);
+    then(actual).hasSize(3);
   }
 
   @Test
@@ -55,7 +55,7 @@ class ListAssert_hasSize_Test {
     // GIVEN
     DoubleStream actual = DoubleStream.of(123.3, 5674.5, 363.4);
     // WHEN/THEN
-    assertThat(actual).hasSize(3);
+    then(actual).hasSize(3);
   }
 
 }

@@ -23,6 +23,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.security.MessageDigest;
 
+import org.assertj.core.error.DigestDiff;
+
 /**
  * Reusable utils for digest processing
  *

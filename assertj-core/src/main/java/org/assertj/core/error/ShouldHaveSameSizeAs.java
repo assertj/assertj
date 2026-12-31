@@ -15,8 +15,6 @@
  */
 package org.assertj.core.error;
 
-import static java.lang.String.format;
-
 /**
  * Creates an error message indicating that an assertion that verifies that a value have certain size failed.
  *
@@ -39,15 +37,15 @@ public class ShouldHaveSameSizeAs extends BasicErrorMessageFactory {
   private ShouldHaveSameSizeAs(Object actual, Object expected, Object actualSize, Object expectedSize) {
     // format the sizes in a standard way, otherwise if we use (for ex) an Hexadecimal representation
     // it will format sizes in hexadecimal while we only want actual to be formatted in hexadecimal
-    super(format("%n"
-                 + "Actual and expected should have same size but actual size is:%n"
-                 + "  %s%n"
-                 + "while expected size is:%n"
-                 + "  %s%n"
-                 + "Actual was:%n"
-                 + "  %s%n"
-                 + "Expected was:%n"
-                 + "  %s", actualSize, expectedSize, "%s", "%s"),
-          actual, expected);
+    super("%n"
+          + "Actual and expected should have same size but actual size is:%n"
+          + "  %s%n"
+          + "while expected size is:%n"
+          + "  %s%n"
+          + "Actual was:%n"
+          + "  %s%n"
+          + "Expected was:%n"
+          + "  %s",
+          unquotedString(String.valueOf(actualSize)), unquotedString(String.valueOf(expectedSize)), actual, expected);
   }
 }

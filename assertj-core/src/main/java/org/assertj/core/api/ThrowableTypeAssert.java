@@ -16,6 +16,7 @@
 package org.assertj.core.api;
 
 import static java.util.Objects.requireNonNull;
+import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
 import static org.assertj.core.util.Throwables.catchThrowable;
 
 import org.assertj.core.annotation.CheckReturnValue;
@@ -23,7 +24,6 @@ import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.assertj.core.description.Description;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.error.BasicErrorMessageFactory;
-import org.assertj.core.internal.Objects;
 
 /**
  * Assertion class checking {@link Throwable} type.
@@ -79,7 +79,8 @@ public class ThrowableTypeAssert<T extends Throwable> implements Descriptable<Th
     }
     var info = new WritableAssertionInfo();
     info.description(description);
-    Objects.instance().assertIsInstanceOf(info, throwable, expectedThrowableType);
+    if (!expectedThrowableType.isInstance(throwable))
+      throw AssertionErrorCreator.instance().assertionError(info, shouldBeInstance(throwable, expectedThrowableType));
     return throwable;
   }
 
@@ -91,16 +92,19 @@ public class ThrowableTypeAssert<T extends Throwable> implements Descriptable<Th
    *
    * @param throwingCallable code will not throw the exception of expected type
    */
-  @SuppressWarnings("CatchMayIgnoreException")
   public void isNotThrownBy(final ThrowingCallable throwingCallable) {
-    try {
-      throwingCallable.call();
-    } catch (Throwable throwable) {
-      if (expectedThrowableType.isInstance(throwable)) {
-        throwAssertionError("Expecting code not to raise a " + expectedThrowableType.getName());
-      }
+    checkThrowableIsNotOfExpectedType(catchThrowable(throwingCallable));
+  }
+
+  /// Fails if the given throwable is an instance of the expected type, nothing thrown (`null`) or another type of throwable
+  /// is fine.
+  ///
+  /// @param throwable the throwable thrown by the code under test, `null` if none was thrown
+  /// @throws AssertionError if the throwable is an instance of the expected type
+  protected void checkThrowableIsNotOfExpectedType(Throwable throwable) {
+    if (expectedThrowableType.isInstance(throwable)) {
+      throwAssertionError("Expecting code not to raise a " + expectedThrowableType.getName());
     }
-    // if nothing was thrown, the assertion succeeds
   }
 
   private void throwAssertionError(String message) {

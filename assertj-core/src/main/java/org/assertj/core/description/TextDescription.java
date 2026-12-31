@@ -34,7 +34,7 @@ public class TextDescription extends Description {
 
   private final String value;
 
-  final Object[] args;
+  private final Object[] args;
 
   /**
    * Creates a new <code>{@link TextDescription}</code>.

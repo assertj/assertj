@@ -21,8 +21,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.error.ShouldNotContainCharSequence.shouldNotContainIgnoringCase;
-import static org.assertj.core.internal.ErrorMessages.arrayOfValuesToLookForIsEmpty;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Sets.set;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
@@ -50,7 +48,7 @@ class CharSequenceAssert_doesNotContainIgnoringCase_CharSequence_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat("Yoda").doesNotContainIgnoringCase(values));
     // THEN
-    then(exception).hasMessage(valuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @Test
@@ -58,7 +56,7 @@ class CharSequenceAssert_doesNotContainIgnoringCase_CharSequence_Test {
     // WHEN
     var exception = catchIllegalArgumentException(() -> assertThat("Yoda").doesNotContainIgnoringCase());
     // THEN
-    then(exception).hasMessage(arrayOfValuesToLookForIsEmpty());
+    then(exception).hasMessage("The array of values to look for should not be empty");
   }
 
   @Test

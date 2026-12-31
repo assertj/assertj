@@ -24,7 +24,6 @@ import java.util.Comparator;
 
 import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Long2DArrays;
 
 /**
  * Assertion methods for two-dimensional arrays of {@code long}s.
@@ -38,10 +37,6 @@ import org.assertj.core.internal.Long2DArrays;
 public class Long2DArrayAssert extends Abstract2DArrayAssert<Long2DArrayAssert, long[][], Long> {
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  /** Assertion implementation for two-dimensional long arrays. */
-  protected Long2DArrays long2dArrays = Long2DArrays.instance();
 
   /**
    * Creates a new two-dimensional long array assertion.
@@ -151,7 +146,7 @@ public class Long2DArrayAssert extends Abstract2DArrayAssert<Long2DArrayAssert, 
    */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> long2dArrays.assertNullOrEmpty(info, actual));
+    executeAssertion(() -> assertNullOrEmpty());
   }
 
   /**
@@ -174,7 +169,7 @@ public class Long2DArrayAssert extends Abstract2DArrayAssert<Long2DArrayAssert, 
    */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> long2dArrays.assertEmpty(info, actual));
+    executeAssertion(() -> assertEmpty());
   }
 
   /**
@@ -198,7 +193,7 @@ public class Long2DArrayAssert extends Abstract2DArrayAssert<Long2DArrayAssert, 
    */
   @Override
   public Long2DArrayAssert isNotEmpty() {
-    return executeAssertion(() -> long2dArrays.assertNotEmpty(info, actual));
+    return executeAssertion(() -> assertNotEmpty());
   }
 
   /**
@@ -220,8 +215,8 @@ public class Long2DArrayAssert extends Abstract2DArrayAssert<Long2DArrayAssert, 
    */
   @Override
   public Long2DArrayAssert hasDimensions(int expectedFirstDimension, int expectedSecondDimension) {
-    return executeAssertion(() -> long2dArrays.assertHasDimensions(info, actual, expectedFirstDimension,
-                                                                   expectedSecondDimension));
+    return executeAssertion(() -> assertHasDimensions(expectedFirstDimension,
+                                                      expectedSecondDimension));
   }
 
   /**
@@ -243,7 +238,7 @@ public class Long2DArrayAssert extends Abstract2DArrayAssert<Long2DArrayAssert, 
    */
   @Override
   public Long2DArrayAssert hasNumberOfRows(int expected) {
-    return executeAssertion(() -> long2dArrays.assertNumberOfRows(info, actual, expected));
+    return executeAssertion(() -> assertNumberOfRows(expected));
   }
 
   /**
@@ -271,7 +266,7 @@ public class Long2DArrayAssert extends Abstract2DArrayAssert<Long2DArrayAssert, 
    */
   @Override
   public Long2DArrayAssert hasSameDimensionsAs(Object array) {
-    return executeAssertion(() -> long2dArrays.assertHasSameDimensionsAs(info, actual, array));
+    return executeAssertion(() -> assertHasSameDimensionsAs(array));
   }
 
   /**
@@ -295,7 +290,7 @@ public class Long2DArrayAssert extends Abstract2DArrayAssert<Long2DArrayAssert, 
    * @throws AssertionError if the actual array does not contain the given value at the given index.
    */
   public Long2DArrayAssert contains(long[] value, Index index) {
-    return executeAssertion(() -> long2dArrays.assertContains(info, actual, value, index));
+    return executeAssertion(() -> assertContains(value, index));
   }
 
   /**
@@ -317,6 +312,6 @@ public class Long2DArrayAssert extends Abstract2DArrayAssert<Long2DArrayAssert, 
    * @throws AssertionError if the actual array contains the given value at the given index.
    */
   public Long2DArrayAssert doesNotContain(long[] value, Index index) {
-    return executeAssertion(() -> long2dArrays.assertDoesNotContain(info, actual, value, index));
+    return executeAssertion(() -> assertDoesNotContain(value, index));
   }
 }

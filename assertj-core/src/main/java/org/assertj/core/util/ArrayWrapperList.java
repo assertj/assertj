@@ -44,11 +44,9 @@ public class ArrayWrapperList extends AbstractList<Object> {
     return new ArrayWrapperList(array);
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  final Object array;
+  private final Object array;
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  ArrayWrapperList(Object array) {
+  private ArrayWrapperList(Object array) {
     this.array = array;
   }
 

@@ -35,7 +35,7 @@ class ZippedElementsShouldSatisfy_create_Test {
   private AssertionInfo info;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     info = TestData.someInfo();
   }
 

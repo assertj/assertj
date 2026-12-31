@@ -16,50 +16,48 @@
 package org.assertj.tests.guava.api;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
 import com.google.common.collect.Range;
 
-public class RangeAssert_hasUpperEndpointEqualTo_Test {
+class RangeAssert_hasUpperEndpointEqualTo_Test {
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     Range<Integer> actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasUpperEndpointEqualTo(1));
+    var error = expectAssertionError(() -> assertThat(actual).hasUpperEndpointEqualTo(1));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_when_range_has_not_the_expected_upper_endpoint() {
+  void should_fail_when_range_has_not_the_expected_upper_endpoint() {
     // GIVEN
     final Range<Integer> actual = Range.closed(1, 10);
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasUpperEndpointEqualTo(2));
+    var error = expectAssertionError(() -> assertThat(actual).hasUpperEndpointEqualTo(2));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(format("%n" +
-                                            "Expecting:%n" +
-                                            "  [1..10]%n" +
-                                            "to have upper endpoint equal to:%n" +
-                                            "  2%n" +
-                                            "but was:%n" +
-                                            "  10"));
+    then(error).hasMessage(format("%n" +
+                                  "Expecting:%n" +
+                                  "  [1..10]%n" +
+                                  "to have upper endpoint equal to:%n" +
+                                  "  2%n" +
+                                  "but was:%n" +
+                                  "  10"));
   }
 
   @Test
-  public void should_pass_if_range_has_expected_upper_endpoint() throws Exception {
+  void should_pass_if_range_has_expected_upper_endpoint() throws Exception {
     // GIVEN
     final Range<Integer> actual = Range.closedOpen(1, 10);
-    // THEN
+    // WHEN/THEN
     assertThat(actual).hasUpperEndpointEqualTo(10);
   }
 

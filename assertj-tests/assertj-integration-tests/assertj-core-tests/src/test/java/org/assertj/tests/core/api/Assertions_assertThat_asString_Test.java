@@ -47,7 +47,7 @@ class Assertions_assertThat_asString_Test {
   }
 
   @Test
-  public void should_keep_existing_description_set_before_calling_asString() {
+  void should_keep_existing_description_set_before_calling_asString() {
     // GIVEN
     String description = "My description";
     // WHEN

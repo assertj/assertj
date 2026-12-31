@@ -24,7 +24,6 @@ import java.util.Comparator;
 
 import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Boolean2DArrays;
 
 /**
  * Assertion methods for two-dimensional arrays of {@code boolean}s.
@@ -38,10 +37,6 @@ import org.assertj.core.internal.Boolean2DArrays;
 public class Boolean2DArrayAssert extends Abstract2DArrayAssert<Boolean2DArrayAssert, boolean[][], Boolean> {
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  /** Internal assertions for two-dimensional boolean arrays. */
-  protected Boolean2DArrays boolean2dArrays = Boolean2DArrays.instance();
 
   /**
    * Creates a new two-dimensional boolean array assertion.
@@ -152,7 +147,7 @@ public class Boolean2DArrayAssert extends Abstract2DArrayAssert<Boolean2DArrayAs
    */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> boolean2dArrays.assertNullOrEmpty(info, actual));
+    executeAssertion(() -> assertNullOrEmpty());
   }
 
   /**
@@ -174,7 +169,7 @@ public class Boolean2DArrayAssert extends Abstract2DArrayAssert<Boolean2DArrayAs
    */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> boolean2dArrays.assertEmpty(info, actual));
+    executeAssertion(() -> assertEmpty());
   }
 
   /**
@@ -198,7 +193,7 @@ public class Boolean2DArrayAssert extends Abstract2DArrayAssert<Boolean2DArrayAs
    */
   @Override
   public Boolean2DArrayAssert isNotEmpty() {
-    return executeAssertion(() -> boolean2dArrays.assertNotEmpty(info, actual));
+    return executeAssertion(() -> assertNotEmpty());
   }
 
   /**
@@ -220,8 +215,8 @@ public class Boolean2DArrayAssert extends Abstract2DArrayAssert<Boolean2DArrayAs
    */
   @Override
   public Boolean2DArrayAssert hasDimensions(int expectedFirstDimension, int expectedSecondDimension) {
-    return executeAssertion(() -> boolean2dArrays.assertHasDimensions(info, actual, expectedFirstDimension,
-                                                                      expectedSecondDimension));
+    return executeAssertion(() -> assertHasDimensions(expectedFirstDimension,
+                                                      expectedSecondDimension));
   }
 
   /**
@@ -243,7 +238,7 @@ public class Boolean2DArrayAssert extends Abstract2DArrayAssert<Boolean2DArrayAs
    */
   @Override
   public Boolean2DArrayAssert hasNumberOfRows(int expected) {
-    return executeAssertion(() -> boolean2dArrays.assertNumberOfRows(info, actual, expected));
+    return executeAssertion(() -> assertNumberOfRows(expected));
   }
 
   /**
@@ -271,7 +266,7 @@ public class Boolean2DArrayAssert extends Abstract2DArrayAssert<Boolean2DArrayAs
    */
   @Override
   public Boolean2DArrayAssert hasSameDimensionsAs(Object array) {
-    return executeAssertion(() -> boolean2dArrays.assertHasSameDimensionsAs(info, actual, array));
+    return executeAssertion(() -> assertHasSameDimensionsAs(array));
   }
 
   /**
@@ -294,7 +289,7 @@ public class Boolean2DArrayAssert extends Abstract2DArrayAssert<Boolean2DArrayAs
    * @throws AssertionError if the actual {@code boolean[][]}does not contain the given value at the given index.
    */
   public Boolean2DArrayAssert contains(boolean[] value, Index index) {
-    return executeAssertion(() -> boolean2dArrays.assertContains(info, actual, value, index));
+    return executeAssertion(() -> assertContains(value, index));
   }
 
   /**
@@ -315,6 +310,6 @@ public class Boolean2DArrayAssert extends Abstract2DArrayAssert<Boolean2DArrayAs
    * @throws AssertionError if the actual {@code boolean[][]}contains the given value at the given index.
    */
   public Boolean2DArrayAssert doesNotContain(boolean[] value, Index index) {
-    return executeAssertion(() -> boolean2dArrays.assertDoesNotContain(info, actual, value, index));
+    return executeAssertion(() -> assertDoesNotContain(value, index));
   }
 }

@@ -15,57 +15,54 @@
  */
 package org.assertj.tests.guava.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import org.junit.jupiter.api.Test;
 
 import com.google.common.base.Optional;
 
-public class OptionalAssert_extractingCharSequence_Test {
+class OptionalAssert_extractingCharSequence_Test {
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     Optional<String> actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).extractingCharSequence());
+    var error = expectAssertionError(() -> assertThat(actual).extractingCharSequence());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_when_optional_contains_nothing() {
+  void should_fail_when_optional_contains_nothing() {
     // GIVEN
     final Optional<String> actual = Optional.absent();
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).extractingCharSequence());
+    var error = expectAssertionError(() -> assertThat(actual).extractingCharSequence());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage("Expecting Optional to contain a non-null instance but contained nothing (absent Optional)");
+    then(error).hasMessage("Expecting Optional to contain a non-null instance but contained nothing (absent Optional)");
   }
 
   @Test
-  public void should_pass_when_actual_contains_a_value() {
+  void should_pass_when_actual_contains_a_value() {
     // GIVEN
     final Optional<String> actual = Optional.of("Test");
-    // THEN
+    // WHEN/THEN
     assertThat(actual).extractingCharSequence().isEqualTo("Test");
   }
 
   @Test
-  public void should_not_pass_when_actual_contains_other_than_charSequence() {
+  void should_not_pass_when_actual_contains_other_than_charSequence() {
     // GIVEN
     final Optional<? extends Number> actual = Optional.of(12L);
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).extractingCharSequence());
+    var error = expectAssertionError(() -> assertThat(actual).extractingCharSequence());
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(shouldBeInstance(12L, CharSequence.class).create());
+    then(error).hasMessage(shouldBeInstance(12L, CharSequence.class).create());
   }
 
 }

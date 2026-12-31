@@ -22,14 +22,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 import static org.assertj.core.api.Assertions.withinPercentage;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.data.Percentage.withPercentage;
 import static org.assertj.core.error.OptionalDoubleShouldHaveValueCloseToPercentage.shouldHaveValueCloseToPercentage;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.util.OptionalDouble;
 
-import org.assertj.core.api.ThrowableAssertAlternative;
 import org.assertj.core.data.Percentage;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -45,8 +45,10 @@ class OptionalDoubleAssert_hasValueCloseToPercentage_Test {
     OptionalDouble actual = null;
     double expectedValue = 10;
     Percentage percentage = withinPercentage(5);
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual).hasValueCloseTo(expectedValue, percentage));
     // THEN
-    hasValueCloseToThrowsAssertionError(actual, expectedValue, percentage).withMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
@@ -55,9 +57,10 @@ class OptionalDoubleAssert_hasValueCloseToPercentage_Test {
     OptionalDouble actual = OptionalDouble.empty();
     double expectedValue = 10;
     Percentage percentage = withinPercentage(5);
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual).hasValueCloseTo(expectedValue, percentage));
     // THEN
-    String errorMessage = shouldHaveValueCloseToPercentage(expectedValue).create();
-    hasValueCloseToThrowsAssertionError(actual, expectedValue, percentage).withMessage(errorMessage);
+    then(error).hasMessage(shouldHaveValueCloseToPercentage(expectedValue).create());
   }
 
   @Test
@@ -120,9 +123,10 @@ class OptionalDoubleAssert_hasValueCloseToPercentage_Test {
     OptionalDouble actual = OptionalDouble.of(1);
     double expectedValue = 10;
     Percentage percentage = withPercentage(10);
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual).hasValueCloseTo(expectedValue, percentage));
     // THEN
-    String errorMessage = shouldHaveValueCloseToPercentage(actual, expectedValue, percentage).create();
-    hasValueCloseToThrowsAssertionError(actual, expectedValue, percentage).withMessage(errorMessage);
+    then(error).hasMessage(shouldHaveValueCloseToPercentage(actual, expectedValue, percentage).create());
   }
 
   @Test
@@ -131,9 +135,10 @@ class OptionalDoubleAssert_hasValueCloseToPercentage_Test {
     OptionalDouble actual = OptionalDouble.of(NaN);
     double expectedValue = 1;
     Percentage percentage = withPercentage(10);
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual).hasValueCloseTo(expectedValue, percentage));
     // THEN
-    String errorMessage = shouldHaveValueCloseToPercentage(actual, expectedValue, percentage).create();
-    hasValueCloseToThrowsAssertionError(actual, expectedValue, percentage).withMessage(errorMessage);
+    then(error).hasMessage(shouldHaveValueCloseToPercentage(actual, expectedValue, percentage).create());
   }
 
   @Test
@@ -147,9 +152,10 @@ class OptionalDoubleAssert_hasValueCloseToPercentage_Test {
     OptionalDouble actual = OptionalDouble.of(POSITIVE_INFINITY);
     double expectedValue = 1;
     Percentage percentage = withPercentage(10);
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual).hasValueCloseTo(expectedValue, percentage));
     // THEN
-    String errorMessage = shouldHaveValueCloseToPercentage(actual, expectedValue, percentage).create();
-    hasValueCloseToThrowsAssertionError(actual, expectedValue, percentage).withMessage(errorMessage);
+    then(error).hasMessage(shouldHaveValueCloseToPercentage(actual, expectedValue, percentage).create());
   }
 
   @Test
@@ -163,9 +169,10 @@ class OptionalDoubleAssert_hasValueCloseToPercentage_Test {
     OptionalDouble actual = OptionalDouble.of(NEGATIVE_INFINITY);
     double expectedValue = 1;
     Percentage percentage = withPercentage(10);
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual).hasValueCloseTo(expectedValue, percentage));
     // THEN
-    String errorMessage = shouldHaveValueCloseToPercentage(actual, expectedValue, percentage).create();
-    hasValueCloseToThrowsAssertionError(actual, expectedValue, percentage).withMessage(errorMessage);
+    then(error).hasMessage(shouldHaveValueCloseToPercentage(actual, expectedValue, percentage).create());
   }
 
   @Test
@@ -179,9 +186,10 @@ class OptionalDoubleAssert_hasValueCloseToPercentage_Test {
     OptionalDouble actual = OptionalDouble.of(POSITIVE_INFINITY);
     double expectedValue = NEGATIVE_INFINITY;
     Percentage percentage = withPercentage(10);
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual).hasValueCloseTo(expectedValue, percentage));
     // THEN
-    String errorMessage = shouldHaveValueCloseToPercentage(actual, expectedValue, percentage).create();
-    hasValueCloseToThrowsAssertionError(actual, expectedValue, percentage).withMessage(errorMessage);
+    then(error).hasMessage(shouldHaveValueCloseToPercentage(actual, expectedValue, percentage).create());
   }
 
   @Test
@@ -190,15 +198,10 @@ class OptionalDoubleAssert_hasValueCloseToPercentage_Test {
     OptionalDouble actual = OptionalDouble.of(NEGATIVE_INFINITY);
     double expectedValue = POSITIVE_INFINITY;
     Percentage percentage = withPercentage(10);
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual).hasValueCloseTo(expectedValue, percentage));
     // THEN
-    String errorMessage = shouldHaveValueCloseToPercentage(actual, expectedValue, percentage).create();
-    hasValueCloseToThrowsAssertionError(actual, expectedValue, percentage).withMessage(errorMessage);
-  }
-
-  private static ThrowableAssertAlternative<AssertionError> hasValueCloseToThrowsAssertionError(OptionalDouble actual,
-                                                                                                double expectedValue,
-                                                                                                Percentage percentage) {
-    return assertThatAssertionErrorIsThrownBy(() -> assertThat(actual).hasValueCloseTo(expectedValue, percentage));
+    then(error).hasMessage(shouldHaveValueCloseToPercentage(actual, expectedValue, percentage).create());
   }
 
 }

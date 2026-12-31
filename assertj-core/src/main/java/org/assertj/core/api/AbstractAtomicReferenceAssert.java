@@ -48,7 +48,7 @@ public abstract class AbstractAtomicReferenceAssert<SELF extends AbstractAtomicR
   public SELF hasReference(VALUE expectedReference) {
     return executeAssertion(() -> {
       isNotNull();
-      if (!this.objects.getComparisonStrategy().areEqual(getReference(), expectedReference)) {
+      if (!comparisonStrategy.areEqual(getReference(), expectedReference)) {
         throwAssertionError(shouldHaveReference(actual, getReference(), expectedReference));
       }
     });

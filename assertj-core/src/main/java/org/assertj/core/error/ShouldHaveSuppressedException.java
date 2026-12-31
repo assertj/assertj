@@ -38,9 +38,10 @@ public class ShouldHaveSuppressedException extends BasicErrorMessageFactory {
           "to have a suppressed exception with the following type and message:%n" +
           "  %s / %s%n" +
           "but could not find any in actual's suppressed exceptions:%n" +
-          "  %s",
+          "  %s%n" +
+          "Throwable that failed the check:%n%s",
           actual, expectedSuppressedException.getClass().getName(), expectedSuppressedException.getMessage(),
-          actual.getSuppressed());
+          actual.getSuppressed(), stackTraceOf(actual));
   }
 
 }

@@ -54,7 +54,7 @@ class IteratorAssert_hasNext_Test {
     // GIVEN
     Iterator<?> actual = singleton(42).iterator();
     // WHEN/THEN
-    assertThat(actual).hasNext();
+    then(actual).hasNext();
   }
 
 }

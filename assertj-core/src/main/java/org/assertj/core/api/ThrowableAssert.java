@@ -180,7 +180,7 @@ public class ThrowableAssert<ACTUAL extends Throwable> extends AbstractThrowable
     }
     // check exception's type
     new ThrowableAssert<>(throwable).as("Checking code thrown Throwable")
-                                    .overridingErrorMessage(shouldBeInstance(throwable, type).create())
+                                    .overridingErrorMessage("%s", shouldBeInstance(throwable, type).create())
                                     .isInstanceOf(type);
     return (THROWABLE) throwable;
   }

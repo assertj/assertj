@@ -50,7 +50,7 @@ class ClassAssert_isPackagePrivate_Test {
     // GIVEN
     Class<?> actual = PackagePrivateClass.class;
     // WHEN/THEN
-    assertThat(actual).isPackagePrivate();
+    then(actual).isPackagePrivate();
   }
 
   static class PackagePrivateClass {

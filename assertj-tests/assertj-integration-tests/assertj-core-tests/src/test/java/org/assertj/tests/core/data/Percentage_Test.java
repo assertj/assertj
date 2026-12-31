@@ -17,7 +17,6 @@ package org.assertj.tests.core.data;
 
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.internal.ErrorMessages.percentageValueIsInRange;
 
 import org.assertj.core.data.Percentage;
 import org.junit.jupiter.api.Test;
@@ -58,7 +57,17 @@ class Percentage_Test {
     Throwable thrown = catchThrowable(() -> Percentage.withPercentage(value));
     // THEN
     then(thrown).isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(percentageValueIsInRange(value));
+                .hasMessage("The percentage value <%s> should be greater than or equal to zero".formatted(value));
+  }
+
+  @ParameterizedTest
+  @ValueSource(doubles = { Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NaN })
+  void withPercentage_should_fail_if_value_is_not_finite(double value) {
+    // WHEN
+    Throwable thrown = catchThrowable(() -> Percentage.withPercentage(value));
+    // THEN
+    then(thrown).isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("The percentage value <%s> should be finite".formatted(value));
   }
 
   @ParameterizedTest

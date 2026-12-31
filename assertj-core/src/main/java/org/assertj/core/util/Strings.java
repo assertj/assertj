@@ -19,6 +19,8 @@ import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.joining;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
+import java.util.IllegalFormatException;
+
 /**
  * Utility methods related to {@code String}s.
  * 
@@ -86,6 +88,23 @@ public final class Strings {
         // => we replace all % to %% except if they are followed by a 'n'.
         ? escapePercentExceptWhenFollowedBy_n(message).formatted()
         : message.formatted(args);
+  }
+
+  /// Formats the given message with [String#format(String, Object...)], a message without args that is not a valid format
+  /// string is considered to be plain text, ex: `100% sure`.
+  ///
+  /// Contrary to [#formatIfArgs(String, Object...)], `%%` is always formatted to `%` in valid format strings.
+  ///
+  /// @param message the string to format
+  /// @param args args used to format the message, can be null or empty
+  /// @return the formatted string
+  public static String formatOrPlainText(String message, Object... args) {
+    if (!Arrays.isNullOrEmpty(args)) return message.formatted(args);
+    try {
+      return message.formatted();
+    } catch (IllegalFormatException e) {
+      return formatIfArgs(message);
+    }
   }
 
   /**

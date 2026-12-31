@@ -21,6 +21,13 @@ import static org.assertj.core.error.ShouldBeAtSameInstant.shouldBeAtSameInstant
 import static org.assertj.core.error.ShouldBeEqualIgnoringTimezone.shouldBeEqualIgnoringTimezone;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBeforeOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.OffsetDateTime;
@@ -28,14 +35,10 @@ import java.time.format.DateTimeParseException;
 import java.time.temporal.TemporalUnit;
 import java.util.Comparator;
 
-import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.data.TemporalUnitOffset;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Comparables;
-import org.assertj.core.internal.Objects;
-import org.assertj.core.internal.OffsetDateTimeByInstantComparator;
 
 /**
  * Assertions for {@link java.time.OffsetDateTime} type from new Date &amp; Time API introduced in Java 8.
@@ -50,6 +53,9 @@ import org.assertj.core.internal.OffsetDateTimeByInstantComparator;
 public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDateTimeAssert<SELF>> extends
     AbstractTemporalAssert<SELF, OffsetDateTime> {
 
+  private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = timeLineComparisonStrategy(OffsetDateTime.timeLineOrder(),
+                                                                                                   "OffsetDateTime.timeLineOrder()");
+
   /** Error message used when the date-time to compare is {@code null}. */
   public static final String NULL_OFFSET_DATE_TIME_PARAMETER_MESSAGE = "The OffsetDateTime to compare actual with should not be null";
 
@@ -61,7 +67,6 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   protected AbstractOffsetDateTimeAssert(OffsetDateTime actual, Class<?> selfType) {
     super(actual, selfType);
-    comparables = buildDefaultComparables();
   }
 
   /**
@@ -94,7 +99,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isBefore(OffsetDateTime other) {
     assertOffsetDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsBefore(info, actual, other));
+    return executeAssertion(() -> assertIsBefore(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -165,7 +170,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isBeforeOrEqualTo(OffsetDateTime other) {
     assertOffsetDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsBeforeOrEqualTo(info, actual, other));
+    return executeAssertion(() -> assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -234,7 +239,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isAfterOrEqualTo(OffsetDateTime other) {
     assertOffsetDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsAfterOrEqualTo(info, actual, other));
+    return executeAssertion(() -> assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -304,7 +309,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isAfter(OffsetDateTime other) {
     assertOffsetDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsAfter(info, actual, other));
+    return executeAssertion(() -> assertIsAfter(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -373,13 +378,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   @Override
   public SELF isEqualTo(Object other) {
-    return executeAssertion(() -> {
-      if (actual == null || other == null) {
-        super.isEqualTo(other);
-      } else {
-        comparables.assertEqual(info, actual, other);
-      }
-    });
+    return super.isEqualTo(other);
   }
 
   /**
@@ -498,13 +497,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   @Override
   public SELF isNotEqualTo(Object other) {
-    return executeAssertion(() -> {
-      if (actual == null || other == null) {
-        super.isNotEqualTo(other);
-      } else {
-        comparables.assertNotEqual(info, actual, other);
-      }
-    });
+    return super.isNotEqualTo(other);
   }
 
   /**
@@ -616,7 +609,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isEqualToIgnoringTimezone(OffsetDateTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertOffsetDateTimeParameterIsNotNull(other);
       if (!areEqualIgnoringTimezone(actual, other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeEqualIgnoringTimezone(actual, other));
@@ -639,7 +632,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isInThePast() {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.isBefore(OffsetDateTime.now(actual.getOffset())))
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeInThePast(actual));
     });
@@ -660,7 +653,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isInTheFuture() {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.isAfter(OffsetDateTime.now(actual.getOffset())))
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeInTheFuture(actual));
     });
@@ -708,7 +701,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    * @since 3.7.1
    */
   public SELF isBetween(OffsetDateTime startInclusive, OffsetDateTime endInclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true));
+    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
   /**
@@ -789,7 +782,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(OffsetDateTime startExclusive, OffsetDateTime endExclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
   /**
@@ -833,18 +826,9 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return isStrictlyBetween(parse(startExclusive), parse(endExclusive));
   }
 
-  /** {@inheritDoc} */
   @Override
-  @CheckReturnValue
-  public SELF usingDefaultComparator() {
-    SELF self = super.usingDefaultComparator();
-    self.comparables = buildDefaultComparables();
-    return self;
-  }
-
-  private Comparables buildDefaultComparables() {
-    OffsetDateTimeByInstantComparator defaultComparator = OffsetDateTimeByInstantComparator.getInstance();
-    return new Comparables(new ComparatorBasedComparisonStrategy(defaultComparator, defaultComparator.description()));
+  ComparisonStrategy defaultComparisonStrategy() {
+    return DEFAULT_COMPARISON_STRATEGY;
   }
 
   /**
@@ -868,7 +852,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
    */
   public SELF isAtSameInstantAs(OffsetDateTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertOffsetDateTimeParameterIsNotNull(other);
       if (!actual.toInstant().equals(other.toInstant()))
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeAtSameInstant(actual, other));

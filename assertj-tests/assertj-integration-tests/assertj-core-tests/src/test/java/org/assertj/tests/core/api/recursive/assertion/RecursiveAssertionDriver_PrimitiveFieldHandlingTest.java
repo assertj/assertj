@@ -33,7 +33,7 @@ class RecursiveAssertionDriver_PrimitiveFieldHandlingTest extends AbstractRecurs
     RecursiveAssertionDriver objectUnderTest = testSubjectWithDefaultConfiguration();
     Object objectToAssertOver = objectToAssertOver();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, objectToAssertOver);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, objectToAssertOver);
     // THEN
     then(failedFields).hasSize(2).contains(rootFieldLocation().field("primitiveField"));
   }
@@ -47,7 +47,7 @@ class RecursiveAssertionDriver_PrimitiveFieldHandlingTest extends AbstractRecurs
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(recursiveAssertionConfiguration);
     Object objectToAssertOver = objectToAssertOver();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, objectToAssertOver);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, objectToAssertOver);
     // THEN
     then(failedFields).doesNotContain(rootFieldLocation().field("primitiveField"));
   }
@@ -58,7 +58,7 @@ class RecursiveAssertionDriver_PrimitiveFieldHandlingTest extends AbstractRecurs
     RecursiveAssertionDriver objectUnderTest = testSubjectWithDefaultConfiguration();
     Object objectToAssertOver = objectHierarchyToAssertOver();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, objectToAssertOver);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, objectToAssertOver);
     // THEN
     then(failedFields).contains(rootFieldLocation().field("primitiveField"),
                                 rootFieldLocation().field("objectField"),

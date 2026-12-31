@@ -50,8 +50,7 @@ public class PropertySupport {
     return INSTANCE;
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  PropertySupport() {}
+  private PropertySupport() {}
 
   /**
    * Returns a <code>{@link List}</code> containing the values of the given property name, from the elements of the

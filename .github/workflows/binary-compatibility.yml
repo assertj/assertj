@@ -57,11 +57,25 @@ jobs:
           java-version: '25'
           cache: 'maven'
 
+      # Report only, as 4.0.0 contains breaking changes compared to the latest milestone.
+      # Restore -Djapicmp.breakBuildOnBinaryIncompatibleModifications=true once 4.0.0 is released.
       - name: Compare with the latest release
-        run: >
-          ./mvnw $MAVEN_ARGS -f assertj-core/pom.xml package japicmp:cmp
-          -Djapicmp.breakBuildOnBinaryIncompatibleModifications=true
+        run: ./mvnw $MAVEN_ARGS -f assertj-core/pom.xml package japicmp:cmp
 
-      - name: Add result to job summary
+      - name: Upload full report
+        id: upload-report
         if: success() || failure()
-        run: cat assertj-core/target/japicmp/default-cli.md >> $GITHUB_STEP_SUMMARY
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: binary-compatibility-with-latest-release
+          path: assertj-core/target/japicmp/default-cli.md
+          if-no-files-found: error
+
+      # The full report can exceed the job summary size limit (1 MiB), only the overview is added
+      - name: Add overview to job summary
+        if: success() || failure()
+        env:
+          REPORT_URL: ${{ steps.upload-report.outputs.artifact-url }}
+        run: |
+          sed '/^## Results$/,$d' assertj-core/target/japicmp/default-cli.md >> $GITHUB_STEP_SUMMARY
+          echo "[Download the full report]($REPORT_URL)" >> $GITHUB_STEP_SUMMARY

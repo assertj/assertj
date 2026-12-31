@@ -45,7 +45,7 @@ class UrlAssert_hasNoParameter_String_Test {
     // GIVEN
     URL actual = URI.create("http://example.com?story=1").toURL();
     // WHEN/THEN
-    assertThat(actual).hasNoParameter("article");
+    then(actual).hasNoParameter("article");
   }
 
   @Test

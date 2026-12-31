@@ -19,8 +19,6 @@ import org.assertj.core.api.AbstractIntArrayAssert
 import org.assertj.core.api.ListAssert
 import org.assertj.core.api.WithAssertions
 import org.junit.jupiter.api.Test
-import org.mockito.Answers.CALLS_REAL_METHODS
-import org.mockito.Mockito.mock
 
 class WithAssertions_assertThat_Test {
 
@@ -55,7 +53,7 @@ class WithAssertions_assertThat_Test {
   }
 
   companion object {
-    val withAssertions: WithAssertions = mock(WithAssertions::class.java, CALLS_REAL_METHODS)
+    val withAssertions: WithAssertions = object : WithAssertions {}
   }
 
 }

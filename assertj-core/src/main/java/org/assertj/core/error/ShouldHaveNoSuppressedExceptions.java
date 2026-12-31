@@ -32,7 +32,6 @@ public class ShouldHaveNoSuppressedExceptions extends BasicErrorMessageFactory {
   private ShouldHaveNoSuppressedExceptions(Throwable actual) {
     super("%nExpecting actual throwable not to have any suppressed exceptions but had:%n" +
           "  %s%n%n" +
-          "actual throwable was:%n" +
-          "  %s", actual.getSuppressed(), actual);
+          "Throwable that failed the check:%n%s", actual.getSuppressed(), stackTraceOf(actual));
   }
 }

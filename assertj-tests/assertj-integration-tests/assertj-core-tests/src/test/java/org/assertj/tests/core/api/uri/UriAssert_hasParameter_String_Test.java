@@ -47,7 +47,6 @@ class UriAssert_hasParameter_String_Test {
       "http://assertj.org/news?article&article=10"
   })
   void should_pass_if_parameter_is_found(URI uri) {
-    // WHEN/THEN
     assertThat(uri).hasParameter("article");
   }
 
@@ -70,7 +69,7 @@ class UriAssert_hasParameter_String_Test {
     // GIVEN
     URI uri = URI.create("http://assertj.org/news?foo%3Dbar=baz");
     // WHEN/THEN
-    assertThat(uri).hasParameter("foo=bar");
+    then(uri).hasParameter("foo=bar");
   }
 
 }

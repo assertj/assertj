@@ -43,8 +43,7 @@ public abstract class Join<T> extends Condition<T> {
   /** Delimiter starting the joined condition description. */
   protected static final String PREFIX_DELIMITER = ":[";
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Collection<Condition<? super T>> conditions;
+  private final Collection<Condition<? super T>> conditions;
 
   /**
    * Creates a new <code>{@link Join}</code>.

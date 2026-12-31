@@ -142,7 +142,7 @@ class RecursiveComparisonAssert_isEqualTo_with_maps_Test extends WithLegacyIntro
   }
 
   @Test
-  public void should_show_key_differences() {
+  void should_show_key_differences() {
     // GIVEN
     Author pratchett = new Author("Terry Pratchett");
     Author georgeMartin = new Author("George Martin");

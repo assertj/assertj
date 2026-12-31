@@ -20,14 +20,13 @@ import static java.util.Arrays.copyOf;
 import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.filter.Filters.filter;
-import static org.assertj.core.description.Description.mostRelevantDescription;
 import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.extractor.Extractors.extractedDescriptionOf;
 import static org.assertj.core.extractor.Extractors.extractedDescriptionOfMethod;
 import static org.assertj.core.extractor.Extractors.resultOf;
 import static org.assertj.core.internal.CommonValidations.checkSequenceIsNotNull;
 import static org.assertj.core.internal.CommonValidations.checkSubsequenceIsNotNull;
-import static org.assertj.core.internal.Iterables.byPassingAssertions;
+import static org.assertj.core.internal.IterableElementsAssertions.byPassingAssertions;
 import static org.assertj.core.internal.TypeComparators.defaultTypeComparators;
 import static org.assertj.core.util.Arrays.isArray;
 import static org.assertj.core.util.IterableUtil.toArray;
@@ -51,23 +50,24 @@ import java.util.stream.Stream;
 import org.assertj.core.annotation.Beta;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.ObjectArrayElementComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.api.filter.FilterOperator;
 import org.assertj.core.api.filter.Filters;
-import org.assertj.core.api.iterable.ThrowingExtractor;
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionConfiguration;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
 import org.assertj.core.condition.Not;
 import org.assertj.core.data.Index;
 import org.assertj.core.description.Description;
+import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.groups.FieldsOrPropertiesExtractor;
 import org.assertj.core.groups.Tuple;
-import org.assertj.core.internal.CommonErrors;
+import org.assertj.core.internal.ArrayElementsAssertions;
+import org.assertj.core.internal.CommonValidations;
 import org.assertj.core.internal.ConfigurableRecursiveFieldByFieldComparator;
 import org.assertj.core.internal.ExtendedByTypesComparator;
-import org.assertj.core.internal.Iterables;
-import org.assertj.core.internal.ObjectArrays;
-import org.assertj.core.internal.Objects;
+import org.assertj.core.internal.IterableElementsAssertions;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.presentation.PredicateDescription;
 import org.assertj.core.util.Strings;
@@ -99,10 +99,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
 
   private static final String ASSERT = "Assert";
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  ObjectArrays arrays = ObjectArrays.instance();
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Iterables iterables = Iterables.instance();
+  private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
+  ComparisonStrategy elementComparisonStrategy = StandardComparisonStrategy.instance();
 
   // not private because AbstractIterableAssert.withAssertionState needs to access them
   TypeComparators comparatorsByType;
@@ -136,7 +134,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> arrays.assertNullOrEmpty(info, actual));
+    executeAssertion(() -> ArrayElementsAssertions.assertNullOrEmpty(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -146,7 +144,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays.assertEmpty(info, actual));
+    executeAssertion(() -> ArrayElementsAssertions.assertEmpty(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -156,7 +154,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF isNotEmpty() {
-    return executeAssertion(() -> arrays.assertNotEmpty(info, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertNotEmpty(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -166,7 +164,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF hasSize(int expected) {
-    return executeAssertion(() -> arrays.assertHasSize(info, actual, expected));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSize(info, actual, expected));
   }
 
   /**
@@ -186,7 +184,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF hasSizeGreaterThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThan(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThan(info, actual, boundary));
   }
 
   /**
@@ -207,7 +205,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF hasSizeGreaterThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
   }
 
   /**
@@ -227,7 +225,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF hasSizeLessThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThan(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThan(info, actual, boundary));
   }
 
   /**
@@ -248,7 +246,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF hasSizeLessThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
   }
 
   /**
@@ -270,7 +268,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF hasSizeBetween(int lowerBoundary, int higherBoundary) {
-    return executeAssertion(() -> arrays.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
   }
 
   /**
@@ -298,7 +296,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
   @Override
   public SELF hasSameSizeAs(Object other) {
     // same implementation as in AbstractArrayAssert, but can't inherit from it due to generics problem ...
-    return executeAssertion(() -> arrays.assertHasSameSizeAs(info, actual, other));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, actual, other));
   }
 
   /**
@@ -322,7 +320,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF hasSameSizeAs(Iterable<?> other) {
-    return executeAssertion(() -> arrays.assertHasSameSizeAs(info, actual, other));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, actual, other));
   }
 
   /**
@@ -358,7 +356,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @param values the expected values
    */
   protected void assertContains(ELEMENT[] values) {
-    arrays.assertContains(info, actual, values);
+    ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy, actual, values);
   }
 
   /**
@@ -405,7 +403,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @param values the expected values
    */
   protected void assertContainsOnly(ELEMENT[] values) {
-    arrays.assertContainsOnly(info, actual, values);
+    ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator, elementComparisonStrategy, actual, values);
   }
 
   /**
@@ -429,7 +427,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF containsOnlyNulls() {
-    return executeAssertion(() -> arrays.assertContainsOnlyNulls(info, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyNulls(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -493,7 +491,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @param values the values expected once
    */
   protected void assertContainsOnlyOnce(ELEMENT[] values) {
-    arrays.assertContainsOnlyOnce(info, actual, values);
+    ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator, elementComparisonStrategy, actual, values);
   }
 
   /**
@@ -537,7 +535,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @param values the expected values
    */
   protected void assertContainsExactly(ELEMENT[] values) {
-    arrays.assertContainsExactly(info, actual, values);
+    ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator, elementComparisonStrategy, actual, values);
   }
 
   /**
@@ -573,7 +571,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @param values the expected values
    */
   protected void assertContainsExactlyInAnyOrder(ELEMENT[] values) {
-    arrays.assertContainsExactlyInAnyOrder(info, actual, values);
+    ArrayElementsAssertions.assertContainsExactlyInAnyOrder(info, assertionErrorCreator, elementComparisonStrategy, actual,
+                                                            values);
   }
 
   /**
@@ -639,7 +638,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @param sequence the expected sequence
    */
   protected void assertContainsSequence(ELEMENT[] sequence) {
-    arrays.assertContainsSequence(info, actual, sequence);
+    ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator, elementComparisonStrategy, actual, sequence);
   }
 
   /**
@@ -705,7 +704,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @param sequence the sequence expected to be absent
    */
   protected void assertDoesNotContainSequence(ELEMENT[] sequence) {
-    arrays.assertDoesNotContainSequence(info, actual, sequence);
+    ArrayElementsAssertions.assertDoesNotContainSequence(info, assertionErrorCreator, elementComparisonStrategy, actual,
+                                                         sequence);
   }
 
   /**
@@ -767,7 +767,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @param subsequence the expected subsequence
    */
   protected void assertContainsSubsequence(ELEMENT[] subsequence) {
-    arrays.assertContainsSubsequence(info, actual, subsequence);
+    ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator, elementComparisonStrategy, actual,
+                                                      subsequence);
   }
 
   /**
@@ -827,7 +828,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @param subsequence the subsequence expected to be absent
    */
   protected void assertDoesNotContainSubsequence(ELEMENT[] subsequence) {
-    arrays.assertDoesNotContainSubsequence(info, actual, subsequence);
+    ArrayElementsAssertions.assertDoesNotContainSubsequence(info, assertionErrorCreator, elementComparisonStrategy, actual,
+                                                            subsequence);
   }
 
   /**
@@ -883,7 +885,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF contains(ELEMENT value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, actual, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, value, index));
   }
 
   /**
@@ -910,7 +913,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF hasOnlyElementsOfTypes(Class<?>... types) {
-    return executeAssertion(() -> arrays.assertHasOnlyElementsOfTypes(info, actual, types));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasOnlyElementsOfTypes(info, assertionErrorCreator, actual,
+                                                                                       types));
   }
 
   /**
@@ -940,7 +944,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF hasExactlyElementsOfTypes(Class<?>... expectedTypes) {
-    return executeAssertion(() -> arrays.assertHasExactlyElementsOfTypes(info, actual, expectedTypes));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasExactlyElementsOfTypes(info, assertionErrorCreator, actual,
+                                                                                          expectedTypes));
   }
 
   /**
@@ -968,7 +973,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF doesNotContain(ELEMENT value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual, value, index));
   }
 
   /**
@@ -1004,7 +1010,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @param values the values expected to be absent
    */
   protected void assertDoesNotContain(ELEMENT[] values) {
-    arrays.assertDoesNotContain(info, actual, values);
+    ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator, elementComparisonStrategy, actual, values);
   }
 
   /**
@@ -1029,7 +1035,9 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF doesNotContainAnyElementsOf(Iterable<? extends ELEMENT> iterable) {
-    return executeAssertion(() -> arrays.assertDoesNotContainAnyElementsOf(info, actual, iterable));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContainAnyElementsOf(info, assertionErrorCreator,
+                                                                                            elementComparisonStrategy, actual,
+                                                                                            iterable));
   }
 
   /**
@@ -1051,7 +1059,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF doesNotHaveDuplicates() {
-    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotHaveDuplicates(info, assertionErrorCreator,
+                                                                                      elementComparisonStrategy, actual));
   }
 
   /**
@@ -1087,7 +1096,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @param sequence the expected starting sequence
    */
   protected void assertStartsWith(ELEMENT[] sequence) {
-    arrays.assertStartsWith(info, actual, sequence);
+    ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy, actual, sequence);
   }
 
   /**
@@ -1113,7 +1122,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF endsWith(ELEMENT[] sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, sequence));
   }
 
   /**
@@ -1150,7 +1160,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @param sequence the remaining expected ending elements
    */
   protected void assertEndsWith(ELEMENT first, ELEMENT[] sequence) {
-    arrays.assertEndsWith(info, actual, first, sequence);
+    ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy, actual, first, sequence);
   }
 
   /**
@@ -1208,7 +1218,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @param values the values that may be present
    */
   protected void assertIsSubsetOf(ELEMENT[] values) {
-    arrays.assertIsSubsetOf(info, actual, asList(values));
+    ArrayElementsAssertions.assertIsSubsetOf(info, assertionErrorCreator, elementComparisonStrategy, actual, asList(values));
   }
 
   /**
@@ -1230,7 +1240,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF containsNull() {
-    return executeAssertion(() -> arrays.assertContainsNull(info, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsNull(info, assertionErrorCreator,
+                                                                             elementComparisonStrategy, actual));
   }
 
   /**
@@ -1252,7 +1263,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF doesNotContainNull() {
-    return executeAssertion(() -> arrays.assertDoesNotContainNull(info, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContainNull(info, assertionErrorCreator,
+                                                                                   elementComparisonStrategy, actual));
   }
 
   /**
@@ -1279,7 +1291,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF are(Condition<? super ELEMENT> condition) {
-    return executeAssertion(() -> arrays.assertAre(info, actual, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertAre(info, assertionErrorCreator, actual, condition));
   }
 
   /**
@@ -1306,7 +1318,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF areNot(Condition<? super ELEMENT> condition) {
-    return executeAssertion(() -> arrays.assertAreNot(info, actual, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertAreNot(info, assertionErrorCreator, actual, condition));
   }
 
   /**
@@ -1333,7 +1345,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF have(Condition<? super ELEMENT> condition) {
-    return executeAssertion(() -> arrays.assertHave(info, actual, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHave(info, assertionErrorCreator, actual, condition));
   }
 
   /**
@@ -1360,7 +1372,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF doNotHave(Condition<? super ELEMENT> condition) {
-    return executeAssertion(() -> arrays.assertDoNotHave(info, actual, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHaveNot(info, assertionErrorCreator, actual, condition));
   }
 
   /**
@@ -1386,7 +1398,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF areAtLeast(int times, Condition<? super ELEMENT> condition) {
-    return executeAssertion(() -> arrays.assertAreAtLeast(info, actual, times, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertAreAtLeast(info, assertionErrorCreator, actual, times,
+                                                                           condition));
   }
 
   /**
@@ -1430,7 +1443,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF areAtMost(int times, Condition<? super ELEMENT> condition) {
-    return executeAssertion(() -> arrays.assertAreAtMost(info, actual, times, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertAreAtMost(info, assertionErrorCreator, actual, times, condition));
   }
 
   /**
@@ -1457,7 +1470,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF areExactly(int times, Condition<? super ELEMENT> condition) {
-    return executeAssertion(() -> arrays.assertAreExactly(info, actual, times, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertAreExactly(info, assertionErrorCreator, actual, times,
+                                                                           condition));
   }
 
   /**
@@ -1496,7 +1510,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF haveAtLeast(int times, Condition<? super ELEMENT> condition) {
-    return executeAssertion(() -> arrays.assertHaveAtLeast(info, actual, times, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHaveAtLeast(info, assertionErrorCreator, actual, times,
+                                                                            condition));
   }
 
   /**
@@ -1518,7 +1533,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF haveAtMost(int times, Condition<? super ELEMENT> condition) {
-    return executeAssertion(() -> arrays.assertHaveAtMost(info, actual, times, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHaveAtMost(info, assertionErrorCreator, actual, times,
+                                                                           condition));
   }
 
   /**
@@ -1540,7 +1556,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF haveExactly(int times, Condition<? super ELEMENT> condition) {
-    return executeAssertion(() -> arrays.assertHaveExactly(info, actual, times, condition));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHaveExactly(info, assertionErrorCreator, actual, times,
+                                                                            condition));
   }
 
   /**
@@ -1548,7 +1565,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF hasAtLeastOneElementOfType(Class<?> type) {
-    return executeAssertion(() -> arrays.assertHasAtLeastOneElementOfType(info, actual, type));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasAtLeastOneElementOfType(info, assertionErrorCreator, actual,
+                                                                                           type));
   }
 
   /**
@@ -1556,7 +1574,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF hasOnlyElementsOfType(Class<?> type) {
-    return executeAssertion(() -> arrays.assertHasOnlyElementsOfType(info, actual, type));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasOnlyElementsOfType(info, assertionErrorCreator, actual, type));
   }
 
   /**
@@ -1564,7 +1582,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF doesNotHaveAnyElementsOfTypes(Class<?>... unexpectedTypes) {
-    return executeAssertion(() -> arrays.assertDoesNotHaveAnyElementsOfTypes(info, actual, unexpectedTypes));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotHaveAnyElementsOfTypes(info, assertionErrorCreator, actual,
+                                                                                              unexpectedTypes));
   }
 
   /**
@@ -1572,7 +1591,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF isSorted() {
-    return executeAssertion(() -> arrays.assertIsSorted(info, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSorted(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual));
   }
 
   /**
@@ -1580,7 +1600,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF isSortedAccordingTo(Comparator<? super ELEMENT> comparator) {
-    return executeAssertion(() -> arrays.assertIsSortedAccordingToComparator(info, actual, comparator));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSortedAccordingToComparator(info, assertionErrorCreator, actual,
+                                                                                              comparator));
   }
 
   /**
@@ -1604,7 +1625,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF containsAll(Iterable<? extends ELEMENT> iterable) {
-    return executeAssertion(() -> arrays.assertContainsAll(info, actual, iterable));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAll(info, assertionErrorCreator,
+                                                                            elementComparisonStrategy, actual, iterable));
   }
 
   /**
@@ -1640,11 +1662,10 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
   @Override
   @CheckReturnValue
   public SELF usingElementComparator(Comparator<? super ELEMENT> elementComparator) {
-    this.arrays = new ObjectArrays(new ComparatorBasedComparisonStrategy(elementComparator));
-    this.iterables = new Iterables(new ComparatorBasedComparisonStrategy(elementComparator));
+    this.elementComparisonStrategy = new ComparatorBasedComparisonStrategy(elementComparator);
     // to have the same semantics on base assertions like isEqualTo, we need to use an iterable comparator comparing
     // elements with elementComparator parameter
-    objects = new Objects(new ObjectArrayElementComparisonStrategy<>(elementComparator));
+    comparisonStrategy = new ObjectArrayElementComparisonStrategy<>(elementComparator);
     return myself;
   }
 
@@ -1654,7 +1675,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
   @Override
   @CheckReturnValue
   public SELF usingDefaultElementComparator() {
-    this.arrays = ObjectArrays.instance();
+    this.elementComparisonStrategy = StandardComparisonStrategy.instance();
     return myself;
   }
 
@@ -1678,7 +1699,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @CheckReturnValue
   public <C> SELF usingComparatorForType(Comparator<C> comparator, Class<C> type) {
-    if (arrays.getComparator() == null) {
+    if (!(elementComparisonStrategy instanceof ComparatorBasedComparisonStrategy)) {
       usingElementComparator(new ExtendedByTypesComparator(getComparatorsByType()));
     }
     getComparatorsForElementPropertyOrFieldTypes().registerComparator(type, comparator);
@@ -1713,7 +1734,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * Person raj = new Person("Raj Koothrappali", true);
    * Person howard = new Person("Howard Wolowitz", true);
    *
-   * Person[] doctors = array(drSheldon, drLeonard, drRaj);
+   * Object[] doctors = array(drSheldon, drLeonard, drRaj);
+   * Person[] people = array(sheldon, leonard, raj);
    *
    * // assertion succeeds as both lists contains equivalent items in order.
    * assertThat(doctors).usingRecursiveFieldByFieldElementComparator()
@@ -1725,6 +1747,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    *                    .contains(misspelledLeonard);
    *
    * // assertion fails because howard is missing and leonard is not expected.
+   * people = array(howard, sheldon, raj);
    * assertThat(doctors).usingRecursiveFieldByFieldElementComparator()
    *                    .containsExactlyInAnyOrderElementsOf(array(howard, sheldon, raj));</code></pre>
    * <p>
@@ -1772,9 +1795,12 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * Person raj = new Person("Raj Koothrappali", false);
    * Person howard = new Person("Howard Wolowitz", false);
    *
-   * Person[] doctors = new Person[] { drSheldon, drLeonard, drRaj };
+   * Object[] doctors = array(drSheldon, drLeonard, drRaj);
+   * Person[] people = array(sheldon, leonard, raj);
    *
-   * var configuration = RecursiveComparisonConfiguration.builder().withIgnoredFields("hasPhd").build();
+   * RecursiveComparisonConfiguration configuration = RecursiveComparisonConfiguration.builder()
+   *                                                                                  .withIgnoredFields("hasPhd")
+   *                                                                                  .build();
    *
    * // assertion succeeds: as both lists contains equivalent items in order since we ignored the hasPhd field
    * assertThat(doctors).usingRecursiveFieldByFieldElementComparator(configuration)
@@ -1786,6 +1812,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    *                    .contains(leonard);
    *
    * // assertion fails because howard is missing and leonard is not expected.
+   * people = array(howard, sheldon, raj);
    * assertThat(doctors).usingRecursiveFieldByFieldElementComparator(configuration)
    *                    .containsExactlyInAnyOrderElementsOf(List.of(howard, sheldon, raj));</code></pre>
    * <p>
@@ -1949,7 +1976,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
       String extractedDescription = extractedDescriptionOf(fieldOrProperty);
       isNotNull(extractedDescription);
       Object[] values = FieldsOrPropertiesExtractor.extract(actual, byName(fieldOrProperty));
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstance(newArrayList(values)).withAssertionState(myself).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -2006,7 +2033,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
       isNotNull(extractedDescription);
       @SuppressWarnings("unchecked")
       List<P> values = (List<P>) FieldsOrPropertiesExtractor.extract(asList(actual), byName(fieldOrProperty));
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstance(values).withAssertionState(myself).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -2066,7 +2093,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
       String extractedDescription = extractedDescriptionOf(propertiesOrFields);
       isNotNull(extractedDescription);
       List<Tuple> values = FieldsOrPropertiesExtractor.extract(asList(actual), byName(propertiesOrFields));
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstance(values).withAssertionState(myself).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -2109,49 +2136,6 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
       List<U> values = FieldsOrPropertiesExtractor.extract(asList(actual), extractor);
       return newListAssertInstance(values).withAssertionState(myself);
     }, ListAssert::nullListAssert);
-  }
-
-  /**
-   * Extract the values from the array's elements by applying an extracting function (which might throw an exception)
-   * on them, the resulting list of extracted values becomes a new object under test.
-   * <p>
-   * Any checked exception raised in the extractor is rethrown wrapped in a {@link RuntimeException}.
-   * <p>
-   * It allows to test values from the elements in safer way than by using {@link #extracting(String)}, as it
-   * doesn't use introspection.
-   * <p>
-   * Let's take a look an example:
-   * <pre><code class='java'> // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
-   * // they can be public field or properties, both can be extracted.
-   * TolkienCharacter[] fellowshipOfTheRing = new TolkienCharacter[] {
-   *   new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT),
-   *   new TolkienCharacter(&quot;Sam&quot;, 38, HOBBIT),
-   *   new TolkienCharacter(&quot;Gandalf&quot;, 2020, MAIA),
-   *   new TolkienCharacter(&quot;Legolas&quot;, 1000, ELF),
-   *   new TolkienCharacter(&quot;Pippin&quot;, 28, HOBBIT),
-   *   new TolkienCharacter(&quot;Gimli&quot;, 139, DWARF),
-   *   new TolkienCharacter(&quot;Aragorn&quot;, 87, MAN,
-   *   new TolkienCharacter(&quot;Boromir&quot;, 37, MAN)
-   * };
-   *
-   * assertThat(fellowshipOfTheRing).extracting(input -&gt; {
-   *   if (input.getAge() &lt; 20) {
-   *     throw new Exception("age &lt; 20");
-   *   }
-   *   return input.getName();
-   * }).contains("Frodo");</code></pre>
-   * <p>
-   * Note that the order of extracted property/field values is consistent with the iteration order of the array under test.
-   *
-   * @param <V>         the type of elements to extract.
-   * @param <EXCEPTION> the exception type of {@link ThrowingExtractor}
-   * @param extractor   the object transforming input object to desired one
-   * @return a new assertion object whose object under test is the list of extracted values
-   * @since 3.7.0
-   */
-  @CheckReturnValue
-  public <V, EXCEPTION extends Exception> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> extracting(ThrowingExtractor<? super ELEMENT, V, EXCEPTION> extractor) {
-    return extracting((Function<? super ELEMENT, V>) extractor);
   }
 
   /**
@@ -2264,48 +2248,6 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
   }
 
   /**
-   * Extract the Iterable values from arrays elements under test by applying an Iterable extracting function (which
-   * might throw an exception) on them and concatenating the result lists into an array which becomes the new object
-   * under test.
-   * <p>
-   * It allows testing the results of extracting values that are represented by Iterables.
-   * <p>
-   * For example:
-   * <pre><code class='java'> CartoonCharacter bart = new CartoonCharacter("Bart Simpson");
-   * CartoonCharacter lisa = new CartoonCharacter("Lisa Simpson");
-   * CartoonCharacter maggie = new CartoonCharacter("Maggie Simpson");
-   * CartoonCharacter homer = new CartoonCharacter("Homer Simpson");
-   * homer.addChildren(bart, lisa, maggie);
-   *
-   * CartoonCharacter pebbles = new CartoonCharacter("Pebbles Flintstone");
-   * CartoonCharacter fred = new CartoonCharacter("Fred Flintstone");
-   * fred.getChildren().add(pebbles);
-   *
-   * CartoonCharacter[] parents = new CartoonCharacter[] { homer, fred };
-   * // check children
-   * assertThat(parents).flatExtracting(input -&gt; {
-   *   if (input.getChildren().size() == 0) {
-   *     throw new Exception("no children");
-   *   }
-   *   return input.getChildren();
-   * }).containsOnly(bart, lisa, maggie, pebbles);</code></pre>
-   * <p>
-   * The order of extracted values is consisted with both the order of the collection itself, and the extracted
-   * collections.
-   *
-   * @param <V>         the type of elements to extract.
-   * @param <C>         the type of collection to flat/extract.
-   * @param <EXCEPTION> the exception type of {@link ThrowingExtractor}
-   * @param extractor   the object transforming input object to an Iterable of desired ones
-   * @return a new assertion object whose object under test is the list of values extracted
-   * @since 3.7.0
-   */
-  @CheckReturnValue
-  public <V, C extends Collection<V>, EXCEPTION extends Exception> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> flatExtracting(ThrowingExtractor<? super ELEMENT, C, EXCEPTION> extractor) {
-    return flatExtracting((Function<? super ELEMENT, C>) extractor);
-  }
-
-  /**
    * Extract from array's elements the Iterable/Array values corresponding to the given property/field name and
    * concatenate them into a single array becoming the new object under test.
    * <p>
@@ -2352,7 +2294,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
             extractedValues.add(value);
           }
         } else {
-          CommonErrors.wrongElementTypeForFlatExtracting(group);
+          CommonValidations.wrongElementTypeForFlatExtracting(group);
         }
       }
       return newListAssertInstance(extractedValues).withAssertionState(myself);
@@ -2448,7 +2390,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
       isNotNull(extractedDescription);
       @SuppressWarnings("unchecked")
       P[] values = (P[]) FieldsOrPropertiesExtractor.extract(actual, resultOf(method));
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstance(newArrayList(values)).withAssertionState(myself).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -2865,8 +2807,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF allMatch(Predicate<? super ELEMENT> predicate, String predicateDescription) {
-    return executeAssertion(() -> iterables.assertAllMatch(info, List.of(actual), predicate,
-                                                           new PredicateDescription(predicateDescription)));
+    return executeAssertion(() -> IterableElementsAssertions.assertAllMatch(info, newArrayList(actual), predicate,
+                                                                            new PredicateDescription(predicateDescription)));
   }
 
   /**
@@ -2874,7 +2816,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF allSatisfy(Consumer<? super ELEMENT> requirements) {
-    return executeAssertion(() -> iterables.assertAllSatisfy(info, newArrayList(actual), requirements));
+    return executeAssertion(() -> IterableElementsAssertions.assertAllSatisfy(info, newArrayList(actual), requirements));
   }
 
   /**
@@ -2972,8 +2914,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF anyMatch(Predicate<? super ELEMENT> predicate, String predicateDescription) {
-    return executeAssertion(() -> iterables.assertAnyMatch(info, List.of(actual), predicate,
-                                                           new PredicateDescription(predicateDescription)));
+    return executeAssertion(() -> IterableElementsAssertions.assertAnyMatch(info, newArrayList(actual), predicate,
+                                                                            new PredicateDescription(predicateDescription)));
   }
 
   /**
@@ -3006,7 +2948,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   public <OTHER_ELEMENT> SELF zipSatisfy(OTHER_ELEMENT[] other,
                                          BiConsumer<? super ELEMENT, OTHER_ELEMENT> zipRequirements) {
-    return executeAssertion(() -> iterables.assertZipSatisfy(info, List.of(actual), List.of(other), zipRequirements));
+    return executeAssertion(() -> IterableElementsAssertions.assertZipSatisfy(info, newArrayList(actual), newArrayList(other),
+                                                                              zipRequirements));
   }
 
   /**
@@ -3014,7 +2957,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF anySatisfy(Consumer<? super ELEMENT> requirements) {
-    return executeAssertion(() -> iterables.assertAnySatisfy(info, newArrayList(actual), requirements));
+    return executeAssertion(() -> IterableElementsAssertions.assertAnySatisfy(info, newArrayList(actual), requirements));
   }
 
   /**
@@ -3060,7 +3003,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF noneSatisfy(Consumer<? super ELEMENT> restrictions) {
-    return executeAssertion(() -> iterables.assertNoneSatisfy(info, newArrayList(actual), restrictions));
+    return executeAssertion(() -> IterableElementsAssertions.assertNoneSatisfy(info, newArrayList(actual), restrictions));
   }
 
   /**
@@ -3154,7 +3097,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @return this assertion object
    */
   protected SELF assertSatisfiesExactly(Consumer<? super ELEMENT>[] requirements) {
-    iterables.assertSatisfiesExactly(info, newArrayList(actual), requirements);
+    IterableElementsAssertions.assertSatisfiesExactly(info, newArrayList(actual), requirements);
     return myself;
   }
 
@@ -3273,7 +3216,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @return this assertion object
    */
   protected SELF assertSatisfiesExactlyInAnyOrder(Consumer<? super ELEMENT>[] requirements) {
-    iterables.assertSatisfiesExactlyInAnyOrder(info, List.of(actual), requirements);
+    IterableElementsAssertions.assertSatisfiesExactlyInAnyOrder(info, newArrayList(actual), requirements);
     return myself;
   }
 
@@ -3359,7 +3302,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF satisfiesOnlyOnce(Consumer<? super ELEMENT> requirements) {
-    return executeAssertion(() -> iterables.assertSatisfiesOnlyOnce(info, newArrayList(actual), requirements));
+    return executeAssertion(() -> IterableElementsAssertions.assertSatisfiesOnlyOnce(info, newArrayList(actual), requirements));
   }
 
   /**
@@ -3429,7 +3372,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    * @return this assertion object
    */
   protected SELF assertContainsAnyOf(ELEMENT[] values) {
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAnyOf(info, assertionErrorCreator,
+                                                                              elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -3517,8 +3461,8 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
    */
   @Override
   public SELF noneMatch(Predicate<? super ELEMENT> predicate, String predicateDescription) {
-    return executeAssertion(() -> iterables.assertNoneMatch(info, List.of(actual), predicate,
-                                                            new PredicateDescription(predicateDescription)));
+    return executeAssertion(() -> IterableElementsAssertions.assertNoneMatch(info, newArrayList(actual), predicate,
+                                                                             new PredicateDescription(predicateDescription)));
   }
 
   /**
@@ -3797,7 +3741,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
   }
 
   private ObjectAssert<ELEMENT> internalSingleElement() {
-    arrays.assertHasSize(info, actual, 1);
+    ArrayElementsAssertions.assertHasSize(info, actual, 1);
     return toAssert(actual[0], navigationDescription("check single element"));
   }
 
@@ -3820,7 +3764,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
   }
 
   private ObjectAssert<ELEMENT> toAssert(ELEMENT value, String description) {
-    return new ObjectAssert<>(value).withAssertionState(myself).as(description);
+    return new ObjectAssert<>(value).withAssertionState(myself).as("%s", description);
   }
 
   // lazy init TypeComparators
@@ -3846,41 +3790,16 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     return comparatorsForElementPropertyOrFieldTypes;
   }
 
-  @SuppressWarnings({ "rawtypes", "unchecked" })
+  @SuppressWarnings({ "rawtypes" })
   @Override
   SELF withAssertionState(AbstractAssert assertInstance) {
+    super.withAssertionState(assertInstance);
     if (assertInstance instanceof AbstractObjectArrayAssert objectArrayAssert) {
-      return (SELF) super.withAssertionState(assertInstance).withIterables(objectArrayAssert.iterables)
-                                                            .withObjectArrays(objectArrayAssert.arrays)
-                                                            .withTypeComparators(objectArrayAssert.comparatorsByType)
-                                                            .withComparatorsForElementPropertyOrFieldNames(objectArrayAssert.comparatorsForElementPropertyOrFieldNames)
-                                                            .withComparatorsForElementPropertyOrFieldTypes(objectArrayAssert.comparatorsForElementPropertyOrFieldTypes);
+      elementComparisonStrategy = objectArrayAssert.elementComparisonStrategy;
+      comparatorsByType = objectArrayAssert.comparatorsByType;
+      comparatorsForElementPropertyOrFieldNames = objectArrayAssert.comparatorsForElementPropertyOrFieldNames;
+      comparatorsForElementPropertyOrFieldTypes = objectArrayAssert.comparatorsForElementPropertyOrFieldTypes;
     }
-    return super.withAssertionState(assertInstance);
-  }
-
-  SELF withIterables(Iterables iterables) {
-    this.iterables = iterables;
-    return myself;
-  }
-
-  SELF withObjectArrays(ObjectArrays arrays) {
-    this.arrays = arrays;
-    return myself;
-  }
-
-  SELF withTypeComparators(TypeComparators comparatorsByType) {
-    this.comparatorsByType = comparatorsByType;
-    return myself;
-  }
-
-  SELF withComparatorsForElementPropertyOrFieldNames(Map<String, Comparator<?>> comparatorsForElementPropertyOrFieldNames) {
-    this.comparatorsForElementPropertyOrFieldNames = comparatorsForElementPropertyOrFieldNames;
-    return myself;
-  }
-
-  SELF withComparatorsForElementPropertyOrFieldTypes(TypeComparators comparatorsForElementPropertyOrFieldTypes) {
-    this.comparatorsForElementPropertyOrFieldTypes = comparatorsForElementPropertyOrFieldTypes;
     return myself;
   }
 

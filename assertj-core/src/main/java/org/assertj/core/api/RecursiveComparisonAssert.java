@@ -17,6 +17,7 @@ package org.assertj.core.api;
 
 import static org.assertj.core.error.ShouldBeEqualByComparingFieldByFieldRecursively.shouldBeEqualByComparingFieldByFieldRecursively;
 import static org.assertj.core.error.ShouldNotBeEqualComparingFieldByFieldRecursively.shouldNotBeEqualComparingFieldByFieldRecursively;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 
 import java.util.Comparator;
 import java.util.List;
@@ -32,6 +33,7 @@ import org.assertj.core.api.recursive.comparison.RecursiveComparator;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonDifferenceCalculator;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonIntrospectionStrategy;
+import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.util.DualClass;
 import org.assertj.core.util.introspection.IntrospectionError;
@@ -163,19 +165,19 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
       if (actual == expected) return;
       if (expected == null) {
         // for the assertion to pass, actual must be null, but this is not the case since actual != expected
-        objects.assertNull(info, actual);
+        assertActualIsNull();
       }
       // at this point expected is not null, which means actual must not be null for the assertion to pass
-      objects.assertNotNull(info, actual);
+      assertNotNull(info, actual);
       // at this point, both actual and expected are not null, we can compare them recursively!
       List<ComparisonDifference> differences = determineDifferencesWith(expected);
       if (!differences.isEmpty())
-        throw objects.getAssertionErrorCreator().assertionError(info,
-                                                                shouldBeEqualByComparingFieldByFieldRecursively(actual,
-                                                                                                                expected,
-                                                                                                                differences,
-                                                                                                                recursiveComparisonConfiguration,
-                                                                                                                info.representation()));
+        throw AssertionErrorCreator.instance().assertionError(info,
+                                                              shouldBeEqualByComparingFieldByFieldRecursively(actual,
+                                                                                                              expected,
+                                                                                                              differences,
+                                                                                                              recursiveComparisonConfiguration,
+                                                                                                              info.representation()));
     });
   }
 
@@ -220,19 +222,19 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
   public SELF isNotEqualTo(Object other) {
     return executeAssertion(() -> {
       if (actual == other)
-        throw objects.getAssertionErrorCreator().assertionError(info,
+        throw AssertionErrorCreator.instance().assertionError(info,
+                                                              shouldNotBeEqualComparingFieldByFieldRecursively(actual,
+                                                                                                               other,
+                                                                                                               recursiveComparisonConfiguration,
+                                                                                                               info.representation()));
+      if (other != null && actual != null) {
+        List<ComparisonDifference> differences = determineDifferencesWith(other);
+        if (differences.isEmpty())
+          throw AssertionErrorCreator.instance().assertionError(info,
                                                                 shouldNotBeEqualComparingFieldByFieldRecursively(actual,
                                                                                                                  other,
                                                                                                                  recursiveComparisonConfiguration,
                                                                                                                  info.representation()));
-      if (other != null && actual != null) {
-        List<ComparisonDifference> differences = determineDifferencesWith(other);
-        if (differences.isEmpty())
-          throw objects.getAssertionErrorCreator().assertionError(info,
-                                                                  shouldNotBeEqualComparingFieldByFieldRecursively(actual,
-                                                                                                                   other,
-                                                                                                                   recursiveComparisonConfiguration,
-                                                                                                                   info.representation()));
       }
       // either actual or other was null (but not both) or there were no differences
     });
@@ -287,7 +289,7 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
   @Override
   public SELF isIn(Object... values) {
     usingRecursiveComparator();
-    return executeAssertion(() -> objects.assertIsIn(info, actual, values));
+    return super.isIn(values);
   }
 
   /**
@@ -338,7 +340,7 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
   @Override
   public SELF isIn(Iterable<?> values) {
     usingRecursiveComparator();
-    return executeAssertion(() -> objects.assertIsIn(info, actual, values));
+    return super.isIn(values);
   }
 
   /**
@@ -390,7 +392,7 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
   @Override
   public SELF isNotIn(Object... values) {
     usingRecursiveComparator();
-    return executeAssertion(() -> objects.assertIsNotIn(info, actual, values));
+    return super.isNotIn(values);
   }
 
   /**
@@ -442,7 +444,7 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
   @Override
   public SELF isNotIn(Iterable<?> values) {
     usingRecursiveComparator();
-    return executeAssertion(() -> objects.assertIsNotIn(info, actual, values));
+    return super.isNotIn(values);
   }
 
   /**
@@ -453,57 +455,72 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     usingComparator(recursiveComparator, recursiveComparator.getDescription());
   }
 
-  /**
-   * Makes the recursive comparison to only compare given actual fields and their subfields (no other fields will be compared).
-   * <p>
-   * Specifying a field will make all its subfields to be compared, for example specifying {@code person} will lead to compare
-   * {@code person.name}, {@code person.address} and all other Person fields.<br>
-   * On the other hand if you specify {@code person.name}, {@code person} won't be compared but {@code person.name} will be.
-   * <p>
-   * The fields are specified by name, not by value, for example you can specify {@code person.name} but not {@code "Jack"}
-   * as {@code "Jack"} is not a field value.
-   * <p>
-   * {@code comparingOnlyFields} can be combined with ignoring fields methods to restrict further the fields actually compared,
-   * the resulting compared fields = {specified compared fields} {@code -} {specified ignored fields}.<br>For example if the specified compared fields = {"foo", "bar", "baz"}
-   * and the ignored fields = {"bar"} then only {"foo", "baz"} fields will be compared.
-   * <p>
-   * Usage example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person moriarty = new Person("Moriarty", 1.80);
-   * moriarty.home.address.street = "Butcher Street";
-   * moriarty.home.address.number = 221;
-   *
-   * // assertion succeeds as name and home.address.street fields are not compared.
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .comparingOnlyFields("height", "home.address.number")
-   *                     .isEqualTo(moriarty);
-   *
-   * // assertion fails as home.address.street fields differ.
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .comparingOnlyFields("height", "home")
-   *                     .isEqualTo(moriarty);</code></pre>
-   *
-   * @param fieldNamesToCompare the fields of the object under test to compare in the comparison.
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to only compare given actual fields and their subfields (no other fields will be compared).
+  ///
+  /// Specifying a field will make all its subfields to be compared, for example specifying `person` will lead to compare
+  /// `person.name`, `person.address` and all other Person fields.
+  /// On the other hand if you specify `person.name`, `person` won't be compared but `person.name` will be.
+  ///
+  /// The fields are specified by name, not by value, for example you can specify `person.name` but not `"Jack"`
+  /// as `"Jack"` is not a field value.
+  ///
+  /// `comparingOnlyFields` can be combined with ignoring fields methods to restrict further the fields actually compared,
+  /// the resulting compared fields = {specified compared fields} `-` {specified ignored fields}.
+  /// For example if the specified compared fields = {"foo", "bar", "baz"} and the ignored fields = {"bar"} then only
+  /// {"foo", "baz"} fields will be compared.
+  ///
+  /// Some types require a specific path to select what they hold:
+  /// - iterables and arrays: use the element field directly, `friends.name` selects the name of all friends.
+  /// - [java.util.Optional], [java.util.concurrent.atomic.AtomicReference] and the other single value atomic types: add `value`,
+  ///   ex: `optionalPerson.value.name`.
+  /// - [java.util.concurrent.atomic.AtomicReferenceArray] and the other atomic arrays: add `array[index]`,
+  ///   ex: `players.array[0].name`, it only selects the element at the given index.
+  /// - maps: add the key, ex: `playersByRole.striker.name`.
+  ///
+  /// Other java types like [java.time.LocalDate] or [java.util.OptionalInt] are compared as a whole, you can specify `birthDate`
+  /// but not `birthDate.year`.
+  ///
+  /// The comparison fails with an [IllegalArgumentException] if some specified fields don't exist in the object under test in
+  /// order to catch typos, use [#ignoringNonExistentComparedFields()] to disable this check.
+  ///
+  /// Usage example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person moriarty = new Person("Moriarty", 1.80);
+  /// moriarty.home.address.street = "Butcher Street";
+  /// moriarty.home.address.number = 221;
+  ///
+  /// // assertion succeeds as name and home.address.street fields are not compared.
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .comparingOnlyFields("height", "home.address.number")
+  ///                     .isEqualTo(moriarty);
+  ///
+  /// // assertion fails as home.address.street fields differ.
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .comparingOnlyFields("height", "home")
+  ///                     .isEqualTo(moriarty);
+  /// ```
+  ///
+  /// @param fieldNamesToCompare the fields of the object under test to compare in the comparison.
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   public SELF comparingOnlyFields(String... fieldNamesToCompare) {
     recursiveComparisonConfiguration.compareOnlyFields(fieldNamesToCompare);
     return myself;

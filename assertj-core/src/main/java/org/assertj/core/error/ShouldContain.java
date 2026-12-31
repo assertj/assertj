@@ -17,7 +17,6 @@ package org.assertj.core.error;
 
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.error.GroupTypeDescription.getGroupTypeDescription;
-import static org.assertj.core.util.Strings.escapePercent;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -64,6 +63,18 @@ public class ShouldContain extends BasicErrorMessageFactory {
                                                   ComparisonStrategy comparisonStrategy) {
     GroupTypeDescription groupTypeDescription = getGroupTypeDescription(clazz);
     return new ShouldContain(actual, expected, notFound, comparisonStrategy, groupTypeDescription);
+  }
+
+  /// Creates a new [ShouldContain] using an explicit group type description.
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be in `actual`.
+  /// @param notFound the values in `expected` not found in `actual`.
+  /// @param groupTypeDescription the description of the actual group and its elements.
+  /// @return the created `ErrorMessageFactory`.
+  public static ErrorMessageFactory shouldContain(Object actual, Object expected, Object notFound,
+                                                  GroupTypeDescription groupTypeDescription) {
+    return new ShouldContain(actual, expected, notFound, StandardComparisonStrategy.instance(), groupTypeDescription);
   }
 
   /**
@@ -125,12 +136,11 @@ public class ShouldContain extends BasicErrorMessageFactory {
   }
 
   private ShouldContain(Object actual, List<String> directoryContent, String filterDescription) {
-    // not passing directoryContent and filterDescription as parameter to avoid AssertJ default String formatting
     super("%nExpecting directory:%n" +
           "  %s%n" +
-          "to contain at least one file matching " + escapePercent(filterDescription) + " but there was none.%n" +
-          "The directory content was:%n  " + escapePercent(directoryContent.toString()),
-          actual);
+          "to contain at least one file matching %s but there was none.%n" +
+          "The directory content was:%n  %s",
+          actual, unquotedString(filterDescription), unquotedString(directoryContent.toString()));
   }
 
 }

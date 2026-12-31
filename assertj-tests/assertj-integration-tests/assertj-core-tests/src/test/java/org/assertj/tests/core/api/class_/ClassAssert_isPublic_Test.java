@@ -50,7 +50,7 @@ class ClassAssert_isPublic_Test {
     // GIVEN
     Class<?> actual = String.class;
     // WHEN/THEN
-    assertThat(actual).isPublic();
+    then(actual).isPublic();
   }
 
   private static class PrivateClass {

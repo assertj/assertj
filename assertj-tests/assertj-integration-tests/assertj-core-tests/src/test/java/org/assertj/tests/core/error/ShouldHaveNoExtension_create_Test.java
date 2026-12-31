@@ -19,7 +19,6 @@ import static java.lang.String.format;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveNoExtension.shouldHaveNoExtension;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
-import static org.mockito.Mockito.mock;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -34,7 +33,7 @@ class ShouldHaveNoExtension_create_Test {
   @Test
   void should_create_error_message_for_path() {
     // GIVEN
-    final Path path = mock(Path.class);
+    final Path path = Path.of("foo.java");
     // WHEN
     String actualMessage = shouldHaveNoExtension(path, "java").create(TEST_DESCRIPTION, STANDARD_REPRESENTATION);
     // THEN

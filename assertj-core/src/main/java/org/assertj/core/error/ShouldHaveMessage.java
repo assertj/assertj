@@ -15,9 +15,6 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.util.Strings.escapePercent;
-import static org.assertj.core.util.Throwables.getStackTrace;
-
 /**
  * Creates an error message indicating that an assertion that verifies that a {@link Throwable} have certain message failed.
  * @author Joel Costigliola
@@ -42,7 +39,7 @@ public class ShouldHaveMessage extends BasicErrorMessageFactory {
           "  %s%n" +
           "%n" +
           "Throwable that failed the check:%n" +
-          "%n" + escapePercent(getStackTrace(actual)), // to avoid AssertJ default String formatting
-          expectedMessage, actual.getMessage());
+          "%n%s",
+          expectedMessage, actual.getMessage(), stackTraceOf(actual));
   }
 }

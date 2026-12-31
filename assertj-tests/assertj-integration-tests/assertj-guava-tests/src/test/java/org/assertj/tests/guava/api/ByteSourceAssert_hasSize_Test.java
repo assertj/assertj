@@ -16,10 +16,10 @@
 package org.assertj.tests.guava.api;
 
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.guava.api.Assertions.assertThat;
+import static org.assertj.tests.guava.testkit.AssertionErrors.expectAssertionError;
 
 import java.io.IOException;
 
@@ -32,34 +32,33 @@ import com.google.common.io.ByteSource;
  *
  * @author Andrew Gaul
  */
-public class ByteSourceAssert_hasSize_Test {
+class ByteSourceAssert_hasSize_Test {
 
   @Test
-  public void should_pass_if_size_of_actual_is_equal_to_expected_size() throws IOException {
+  void should_pass_if_size_of_actual_is_equal_to_expected_size() throws IOException {
     ByteSource actual = ByteSource.wrap(new byte[9]);
     assertThat(actual).hasSize(9);
   }
 
   @Test
-  public void should_fail_if_actual_is_null() {
+  void should_fail_if_actual_is_null() {
     // GIVEN
     ByteSource actual = null;
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasSize(2));
+    var error = expectAssertionError(() -> assertThat(actual).hasSize(2));
     // THEN
-    assertThat(throwable).isInstanceOf(AssertionError.class)
-                         .hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test
-  public void should_fail_if_size_of_actual_is_not_equal_to_expected_size() {
+  void should_fail_if_size_of_actual_is_not_equal_to_expected_size() {
     // GIVEN
     ByteSource actual = ByteSource.wrap(new byte[9]);
     // WHEN
-    Throwable throwable = catchThrowable(() -> assertThat(actual).hasSize(3));
+    var error = expectAssertionError(() -> assertThat(actual).hasSize(3));
     // THEN
-    assertThat(throwable).hasMessage(format("%n" +
-                                            "Expected size: 3 but was: 9 in:%n" +
-                                            "ByteSource.wrap(000000000000000000)"));
+    then(error).hasMessage(format("%n" +
+                                  "Expected size: 3 but was: 9 in:%n" +
+                                  "ByteSource.wrap(000000000000000000)"));
   }
 }

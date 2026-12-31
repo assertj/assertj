@@ -15,7 +15,11 @@
  */
 package org.assertj.core.api;
 
+import static java.util.Objects.requireNonNull;
+import static org.assertj.core.error.ShouldHaveSameClass.shouldHaveSameClass;
+import static org.assertj.core.error.ShouldNotHaveSameClass.shouldNotHaveSameClass;
 import static org.assertj.core.error.ShouldStartWith.shouldStartWith;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.CommonValidations.checkIsNotNull;
 import static org.assertj.core.util.Lists.newArrayList;
 
@@ -173,7 +177,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isInstanceOf(Class<?> type) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsInstanceOf(info, asListFromStream().stream, type);
+        assertIsInstanceOf(asListFromStream().stream, type);
       } else {
         super.isInstanceOf(type);
       }
@@ -184,7 +188,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isInstanceOfAny(Class<?>... types) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsInstanceOfAny(info, asListFromStream().stream, types);
+        assertIsInstanceOfAny(asListFromStream().stream, types);
       } else {
         super.isInstanceOfAny(types);
       }
@@ -195,7 +199,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isOfAnyClassIn(Class<?>... types) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsOfAnyClassIn(info, asListFromStream().stream, types);
+        assertIsOfAnyClassIn(asListFromStream().stream, types);
       } else {
         super.isOfAnyClassIn(types);
       }
@@ -206,7 +210,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isExactlyInstanceOf(Class<?> type) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsExactlyInstanceOf(info, asListFromStream().stream, type);
+        assertIsExactlyInstanceOf(asListFromStream().stream, type);
       } else {
         super.isExactlyInstanceOf(type);
       }
@@ -217,7 +221,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isNotInstanceOf(Class<?> type) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsNotInstanceOf(info, asListFromStream().stream, type);
+        assertIsNotInstanceOf(asListFromStream().stream, type);
       } else {
         super.isNotInstanceOf(type);
       }
@@ -228,7 +232,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isNotInstanceOfAny(Class<?>... types) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsNotInstanceOfAny(info, asListFromStream().stream, types);
+        assertIsNotInstanceOfAny(asListFromStream().stream, types);
       } else {
         super.isNotInstanceOfAny(types);
       }
@@ -239,7 +243,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isNotOfAnyClassIn(Class<?>... types) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsNotOfAnyClassIn(info, asListFromStream().stream, types);
+        assertIsNotOfAnyClassIn(asListFromStream().stream, types);
       } else {
         super.isNotOfAnyClassIn(types);
       }
@@ -250,7 +254,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isNotExactlyInstanceOf(Class<?> type) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertIsNotExactlyInstanceOf(info, asListFromStream().stream, type);
+        assertIsNotExactlyInstanceOf(asListFromStream().stream, type);
       } else {
         super.isNotExactlyInstanceOf(type);
       }
@@ -258,10 +262,39 @@ public class ListAssert<ELEMENT> extends
   }
 
   @Override
+  public ListAssert<ELEMENT> hasSameClassAs(Object other) {
+    return executeAssertion(() -> {
+      if (actual instanceof ListFromStream) {
+        var stream = asListFromStream().stream;
+        if (!streamHasSameClassAs(stream, other)) throw assertionError(shouldHaveSameClass(stream, other));
+      } else {
+        super.hasSameClassAs(other);
+      }
+    });
+  }
+
+  @Override
+  public ListAssert<ELEMENT> doesNotHaveSameClassAs(Object other) {
+    return executeAssertion(() -> {
+      if (actual instanceof ListFromStream) {
+        var stream = asListFromStream().stream;
+        if (streamHasSameClassAs(stream, other)) throw assertionError(shouldNotHaveSameClass(stream, other));
+      } else {
+        super.doesNotHaveSameClassAs(other);
+      }
+    });
+  }
+
+  private static boolean streamHasSameClassAs(BaseStream<?, ?> stream, Object other) {
+    requireNonNull(other, "The given object should not be null");
+    return stream.getClass().equals(other.getClass());
+  }
+
+  @Override
   public ListAssert<ELEMENT> isSameAs(Object expected) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertSame(info, asListFromStream().stream, expected);
+        assertIsSameAs(asListFromStream().stream, expected);
       } else {
         super.isSameAs(expected);
       }
@@ -272,7 +305,7 @@ public class ListAssert<ELEMENT> extends
   public ListAssert<ELEMENT> isNotSameAs(Object expected) {
     return executeAssertion(() -> {
       if (actual instanceof ListFromStream) {
-        objects.assertNotSame(info, asListFromStream().stream, expected);
+        assertIsNotSameAs(asListFromStream().stream, expected);
       } else {
         super.isNotSameAs(expected);
       }
@@ -281,17 +314,17 @@ public class ListAssert<ELEMENT> extends
 
   protected void assertStartsWith(ELEMENT[] sequence) {
     if (!(actual instanceof ListFromStream)) {
-      iterables.assertStartsWith(info, actual, sequence);
+      super.assertStartsWith(sequence);
       return;
     }
-    objects.assertNotNull(info, actual);
+    assertNotNull(info, actual);
     checkIsNotNull(sequence);
     Iterator<? extends ELEMENT> iterator = asListFromStream().stream().iterator();
     if (sequence.length == 0 && iterator.hasNext()) throw AssertionErrorCreator.instance().assertionError("actual is not empty");
     int i = 0;
     while (iterator.hasNext()) {
       if (i >= sequence.length) break;
-      if (iterables.getComparisonStrategy().areEqual(iterator.next(), sequence[i++])) continue;
+      if (getElementComparisonStrategy().areEqual(iterator.next(), sequence[i++])) continue;
       throw actualDoesNotStartWithSequence(info, sequence);
     }
     if (sequence.length > i) {
@@ -301,7 +334,7 @@ public class ListAssert<ELEMENT> extends
 
   private AssertionError actualDoesNotStartWithSequence(AssertionInfo info, Object[] sequence) {
     return AssertionErrorCreator.instance().assertionError(info, shouldStartWith("Stream under test", sequence,
-                                                                                 iterables.getComparisonStrategy()));
+                                                                                 getElementComparisonStrategy()));
   }
 
   @SuppressWarnings("unchecked")
@@ -309,8 +342,7 @@ public class ListAssert<ELEMENT> extends
     return (ListFromStream<ELEMENT, Stream<ELEMENT>>) actual;
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  static class ListFromStream<ELEMENT, STREAM extends BaseStream<ELEMENT, STREAM>> extends AbstractList<ELEMENT> {
+  private static class ListFromStream<ELEMENT, STREAM extends BaseStream<ELEMENT, STREAM>> extends AbstractList<ELEMENT> {
     private final BaseStream<ELEMENT, STREAM> stream;
     private List<ELEMENT> list;
 

@@ -26,7 +26,7 @@ import java.util.Optional;
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.AbstractObjectAssert;
 import org.assertj.core.api.OptionalAssert;
-import org.assertj.tests.core.testkit.NavigationMethodBaseTest;
+import org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
  *
  * @author Filip Hrisafov
  */
-class OptionalAssert_get_Test implements NavigationMethodBaseTest<OptionalAssert<String>> {
+class OptionalAssert_get_Test implements NavigationMethodWithComparatorBaseTest<OptionalAssert<String>> {
 
   private final Optional<String> optional = Optional.of("Frodo");
 

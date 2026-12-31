@@ -24,7 +24,6 @@ import java.util.Comparator;
 
 import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Float2DArrays;
 
 /**
  * Reusable assertions for two-dimensional arrays of {@code float}s.
@@ -33,10 +32,6 @@ import org.assertj.core.internal.Float2DArrays;
  * @since 3.17.0
  */
 public class Float2DArrayAssert extends Abstract2DArrayAssert<Float2DArrayAssert, float[][], Float> {
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  /** Assertion implementation for two-dimensional float arrays. */
-  protected Float2DArrays float2dArrays = Float2DArrays.instance();
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
@@ -148,7 +143,7 @@ public class Float2DArrayAssert extends Abstract2DArrayAssert<Float2DArrayAssert
    */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> float2dArrays.assertNullOrEmpty(info, actual));
+    executeAssertion(() -> assertNullOrEmpty());
   }
 
   /**
@@ -170,7 +165,7 @@ public class Float2DArrayAssert extends Abstract2DArrayAssert<Float2DArrayAssert
    */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> float2dArrays.assertEmpty(info, actual));
+    executeAssertion(() -> assertEmpty());
   }
 
   /**
@@ -194,7 +189,7 @@ public class Float2DArrayAssert extends Abstract2DArrayAssert<Float2DArrayAssert
    */
   @Override
   public Float2DArrayAssert isNotEmpty() {
-    return executeAssertion(() -> float2dArrays.assertNotEmpty(info, actual));
+    return executeAssertion(() -> assertNotEmpty());
   }
 
   /**
@@ -216,8 +211,8 @@ public class Float2DArrayAssert extends Abstract2DArrayAssert<Float2DArrayAssert
    */
   @Override
   public Float2DArrayAssert hasDimensions(int expectedFirstDimension, int expectedSecondDimension) {
-    return executeAssertion(() -> float2dArrays.assertHasDimensions(info, actual, expectedFirstDimension,
-                                                                    expectedSecondDimension));
+    return executeAssertion(() -> assertHasDimensions(expectedFirstDimension,
+                                                      expectedSecondDimension));
   }
 
   /**
@@ -239,7 +234,7 @@ public class Float2DArrayAssert extends Abstract2DArrayAssert<Float2DArrayAssert
    */
   @Override
   public Float2DArrayAssert hasNumberOfRows(int expected) {
-    return executeAssertion(() -> float2dArrays.assertNumberOfRows(info, actual, expected));
+    return executeAssertion(() -> assertNumberOfRows(expected));
   }
 
   /**
@@ -267,7 +262,7 @@ public class Float2DArrayAssert extends Abstract2DArrayAssert<Float2DArrayAssert
    */
   @Override
   public Float2DArrayAssert hasSameDimensionsAs(Object array) {
-    return executeAssertion(() -> float2dArrays.assertHasSameDimensionsAs(info, actual, array));
+    return executeAssertion(() -> assertHasSameDimensionsAs(array));
   }
 
   /**
@@ -294,7 +289,7 @@ public class Float2DArrayAssert extends Abstract2DArrayAssert<Float2DArrayAssert
    * @throws AssertionError if the actual array does not contain the given value at the given index.
    */
   public Float2DArrayAssert contains(float[] value, Index index) {
-    return executeAssertion(() -> float2dArrays.assertContains(info, actual, value, index));
+    return executeAssertion(() -> assertContains(value, index));
   }
 
   /**
@@ -318,7 +313,7 @@ public class Float2DArrayAssert extends Abstract2DArrayAssert<Float2DArrayAssert
    * @throws AssertionError if the actual array contains the given value at the given index.
    */
   public Float2DArrayAssert doesNotContain(float[] value, Index index) {
-    return executeAssertion(() -> float2dArrays.assertDoesNotContain(info, actual, value, index));
+    return executeAssertion(() -> assertDoesNotContain(value, index));
   }
 
 }

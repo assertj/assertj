@@ -116,21 +116,20 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
                                                                                                         .toInstant()),
                                                                                 s -> new Date(Timestamp.valueOf(s).getTime()));
 
-  static final List<String> DEFAULT_DATE_PARSERS_REPRESENTATION = list("yyyy-MM-dd'T'HH:mm:ss.SSSX",
-                                                                       "yyyy-MM-dd'T'HH:mm:ss.SSS",
-                                                                       "yyyy-MM-dd HH:mm:ss.SSS",
-                                                                       "yyyy-MM-dd'T'HH:mm:ssX",
-                                                                       "yyyy-MM-dd'T'HH:mm:ss",
-                                                                       "yyyy-MM-dd HH:mm:ss",
-                                                                       "yyyy-MM-dd");
+  private static final List<String> DEFAULT_DATE_PARSERS_REPRESENTATION = list("yyyy-MM-dd'T'HH:mm:ss.SSSX",
+                                                                               "yyyy-MM-dd'T'HH:mm:ss.SSS",
+                                                                               "yyyy-MM-dd HH:mm:ss.SSS",
+                                                                               "yyyy-MM-dd'T'HH:mm:ssX",
+                                                                               "yyyy-MM-dd'T'HH:mm:ss",
+                                                                               "yyyy-MM-dd HH:mm:ss",
+                                                                               "yyyy-MM-dd");
 
   /**
    * Used in String based Date assertions - like {@link #isAfter(String)} - to convert input date represented as string
    * to Date.<br>
    * It keeps the insertion order, so the first format added will be the first format used.
    */
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  static ThreadLocal<LinkedHashSet<DateFormat>> userDateFormats = ThreadLocal.withInitial(LinkedHashSet::new);
+  private static final ThreadLocal<LinkedHashSet<DateFormat>> userDateFormats = ThreadLocal.withInitial(LinkedHashSet::new);
 
   /**
    * Creates a new {@link Date} assertion.
@@ -2629,8 +2628,7 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
    * @return the corresponding Date, null if dateAsString parameter is null.
    * @throws AssertionError if the string can't be parsed as a Date
    */
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Date parse(String dateAsString) {
+  private Date parse(String dateAsString) {
     if (dateAsString == null) return null;
     // parse with date format specified by user if any, otherwise use default formats
     // no synchronization needed as userCustomDateFormat is thread local

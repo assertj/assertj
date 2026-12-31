@@ -21,8 +21,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldContainCharSequence.shouldContain;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.arrayOfValuesToLookForIsEmpty;
-import static org.assertj.core.internal.ErrorMessages.arrayOfValuesToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
@@ -52,7 +50,7 @@ class CharSequenceAssert_contains_several_String_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat("Yoda").contains(values));
     // THEN
-    then(exception).hasMessage(arrayOfValuesToLookForIsNull());
+    then(exception).hasMessage("The array of values to look for should not be null");
   }
 
   @Test
@@ -62,7 +60,7 @@ class CharSequenceAssert_contains_several_String_Test {
     // WHEN
     var exception = catchIllegalArgumentException(() -> assertThat("Yoda").contains(values));
     // THEN
-    then(exception).hasMessage(arrayOfValuesToLookForIsEmpty());
+    then(exception).hasMessage("The array of values to look for should not be empty");
   }
 
   @Test

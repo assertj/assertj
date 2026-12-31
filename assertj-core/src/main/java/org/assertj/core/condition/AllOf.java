@@ -63,7 +63,7 @@ public class AllOf<T> extends Join<T> {
   /** {@inheritDoc} */
   @Override
   public boolean matches(T value) {
-    return conditions.stream().allMatch(condition -> condition.matches(value));
+    return conditions().stream().allMatch(condition -> condition.matches(value));
   }
 
   @Override

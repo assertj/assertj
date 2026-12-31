@@ -15,6 +15,8 @@
  */
 package org.assertj.core.error;
 
+import static java.lang.System.lineSeparator;
+
 import java.util.List;
 
 /**
@@ -34,14 +36,14 @@ public class AssertionErrorMessagesAggregator {
    * @return the aggregate message
    */
   public static String aggregateErrorMessages(List<String> errors) {
-    StringBuilder msg = new StringBuilder("%nThe following ");
+    StringBuilder msg = new StringBuilder(lineSeparator()).append("The following ");
     countAssertions(errors, msg);
-    msg.append(" failed:%n");
+    msg.append(" failed:").append(lineSeparator());
 
     for (int i = 0; i < errors.size(); i++) {
-      msg.append(i + 1).append(") ").append(errors.get(i)).append("%n");
+      msg.append(i + 1).append(") ").append(errors.get(i)).append(lineSeparator());
     }
-    return MessageFormatter.instance().format(null, null, msg.toString());
+    return msg.toString();
   }
 
   private static void countAssertions(List<String> errors, StringBuilder msg) {

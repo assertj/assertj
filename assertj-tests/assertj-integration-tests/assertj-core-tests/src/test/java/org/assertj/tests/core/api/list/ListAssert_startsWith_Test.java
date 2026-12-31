@@ -18,7 +18,6 @@ package org.assertj.tests.core.api.list;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.assertj.core.internal.ErrorMessages.valuesToLookForIsNull;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.testkit.ObjectArrays.emptyArray;
@@ -47,15 +46,15 @@ class ListAssert_startsWith_Test {
     // GIVEN
     Stream<String> actual = Stream.of("Luke", "Leia");
     // WHEN/THEN
-    assertThat(actual).startsWith(array("Luke", "Leia"))
-                      .endsWith("Leia");
+    then(actual).startsWith(array("Luke", "Leia"))
+                .endsWith("Leia");
   }
 
   @Test
   void should_fail_if_sequence_is_null() {
     // GIVEN/WHEN/THEN
     assertThatNullPointerException().isThrownBy(() -> assertThat(infiniteStream).startsWith((String[]) null))
-                                    .withMessage(valuesToLookForIsNull());
+                                    .withMessage("The array of values to look for should not be null");
   }
 
   @Test
@@ -63,7 +62,7 @@ class ListAssert_startsWith_Test {
     // GIVEN
     Stream<Object> actual = Stream.of();
     // WHEN/THEN
-    assertThat(actual).startsWith(emptyArray());
+    then(actual).startsWith(emptyArray());
   }
 
   @Test
@@ -116,7 +115,7 @@ class ListAssert_startsWith_Test {
     // GIVEN
     Stream<String> actual = Stream.of("Luke", "Leia", "Yoda");
     // WHEN/THEN
-    assertThat(actual).startsWith(array("Luke", "Leia"));
+    then(actual).startsWith(array("Luke", "Leia"));
   }
 
   @Test
@@ -124,7 +123,7 @@ class ListAssert_startsWith_Test {
     // GIVEN
     Stream<String> actual = Stream.of("Luke", "Leia");
     // WHEN/THEN
-    assertThat(actual).startsWith(array("Luke", "Leia"));
+    then(actual).startsWith(array("Luke", "Leia"));
   }
 
   @Test
@@ -153,8 +152,8 @@ class ListAssert_startsWith_Test {
     Stream<String> actual = Stream.of("Luke", "Leia");
     String[] sequence = { "LUKE" };
     // WHEN/THEN
-    assertThat(actual).usingElementComparator(CaseInsensitiveStringComparator.INSTANCE)
-                      .startsWith(sequence);
+    then(actual).usingElementComparator(CaseInsensitiveStringComparator.INSTANCE)
+                .startsWith(sequence);
   }
 
   @Test
@@ -163,8 +162,8 @@ class ListAssert_startsWith_Test {
     Stream<String> actual = Stream.of("Luke", "Leia");
     String[] sequence = { "LUKE", "lEIA" };
     // WHEN/THEN
-    assertThat(actual).usingElementComparator(CaseInsensitiveStringComparator.INSTANCE)
-                      .startsWith(sequence);
+    then(actual).usingElementComparator(CaseInsensitiveStringComparator.INSTANCE)
+                .startsWith(sequence);
   }
 
 }

@@ -31,7 +31,7 @@ public class DualClass<A, E> {
   private final Class<A> actual;
   private final Class<E> expected;
 
-  DualClass(Class<A> actual, Class<E> expected) {
+  private DualClass(Class<A> actual, Class<E> expected) {
     this.actual = actual;
     this.expected = expected;
   }

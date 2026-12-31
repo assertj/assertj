@@ -21,6 +21,13 @@ import static org.assertj.core.error.ShouldBeBefore.shouldBeBefore;
 import static org.assertj.core.error.ShouldBeBeforeOrEqualTo.shouldBeBeforeOrEqualTo;
 import static org.assertj.core.error.ShouldHaveDateField.shouldHaveDateField;
 import static org.assertj.core.error.ShouldHaveSameHourAs.shouldHaveSameHourAs;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBeforeOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.LocalTime;
@@ -29,7 +36,6 @@ import java.util.Arrays;
 
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Objects;
 
 /**
  * Assertions for {@link LocalTime} type from new Date &amp; Time API introduced in Java 8.
@@ -66,8 +72,12 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
    */
   public SELF isBefore(LocalTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertLocalTimeParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        assertIsBefore(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (!actual.isBefore(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeBefore(actual, other));
       }
@@ -111,8 +121,12 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
    */
   public SELF isBeforeOrEqualTo(LocalTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertLocalTimeParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (actual.isAfter(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeBeforeOrEqualTo(actual, other));
       }
@@ -157,8 +171,12 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
    */
   public SELF isAfterOrEqualTo(LocalTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertLocalTimeParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (actual.isBefore(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeAfterOrEqualTo(actual, other));
       }
@@ -202,8 +220,12 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
    */
   public SELF isAfter(LocalTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertLocalTimeParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        assertIsAfter(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (!actual.isAfter(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeAfter(actual, other));
       }
@@ -382,7 +404,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
    */
   public SELF hasSameHourAs(LocalTime other) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       assertLocalTimeParameterIsNotNull(other);
       if (!haveSameHourField(actual, other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveSameHourAs(actual, other));
@@ -417,7 +439,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
    * @since 3.7.1
    */
   public SELF isBetween(LocalTime startInclusive, LocalTime endInclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true));
+    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
   /**
@@ -479,7 +501,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(LocalTime startExclusive, LocalTime endExclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
   /**
@@ -533,7 +555,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
    */
   public SELF hasHour(int hour) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (actual.getHour() != hour) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveDateField(actual, "hour", hour));
       }
@@ -559,7 +581,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
    */
   public SELF hasMinute(int minute) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (actual.getMinute() != minute) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveDateField(actual, "minute", minute));
       }
@@ -585,7 +607,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
    */
   public SELF hasSecond(int second) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (actual.getSecond() != second) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveDateField(actual, "second", second));
       }
@@ -611,7 +633,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
    */
   public SELF hasNano(int nano) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (actual.getNano() != nano) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldHaveDateField(actual, "nano", nano));
       }
@@ -630,17 +652,6 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
   @Override
   protected LocalTime parse(String localTimeAsString) {
     return LocalTime.parse(localTimeAsString);
-  }
-
-  /**
-   * Returns true if both localtime are in the same year, month, day of month, hour and minute, false otherwise.
-   *
-   * @param actual the actual localtime. expected not be null
-   * @param other the other localtime. expected not be null
-   * @return true if both localtime are in the same year, month, day of month, hour and minute, false otherwise.
-   */
-  private static boolean areEqualIgnoringSeconds(LocalTime actual, LocalTime other) {
-    return haveSameHourField(actual, other) && actual.getMinute() == other.getMinute();
   }
 
   private static boolean haveSameHourField(LocalTime actual, LocalTime other) {

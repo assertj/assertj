@@ -15,6 +15,8 @@
  */
 package org.assertj.core.error;
 
+import java.util.Collection;
+
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
@@ -48,8 +50,28 @@ public class ShouldBeIn extends BasicErrorMessageFactory {
     return new ShouldBeIn(actual, values, StandardComparisonStrategy.instance());
   }
 
+  /// Creates a new [ShouldBeIn] for the case where the comparator in use can't compare actual with some of the given
+  /// values because of their types, values of different types being considered not equal.
+  ///
+  /// @param actual the actual value in the failed assertion, not `null`.
+  /// @param values the group of values where actual is expected to be in.
+  /// @param comparisonStrategy the comparison strategy whose comparator can't compare actual with some of the values.
+  /// @param uncomparableTypes the types of the values the comparator can't compare actual with, not empty.
+  /// @return the created `ErrorMessageFactory`.
+  public static ErrorMessageFactory shouldBeIn(Object actual, Object values, ComparisonStrategy comparisonStrategy,
+                                               Collection<Class<?>> uncomparableTypes) {
+    return new ShouldBeIn(actual, values, comparisonStrategy, uncomparableTypes);
+  }
+
   private ShouldBeIn(Object actual, Object values, ComparisonStrategy comparisonStrategy) {
     super("%nExpecting actual:%n  %s%nto be in:%n  %s%n%s", actual, values, comparisonStrategy);
+  }
+
+  private ShouldBeIn(Object actual, Object values, ComparisonStrategy comparisonStrategy,
+                     Collection<Class<?>> uncomparableTypes) {
+    super("%nExpecting actual:%n  %s%nto be in:%n  %s%n%s which can't compare %s with %s, values of different types are not equal",
+          actual, values, comparisonStrategy, actual.getClass(),
+          uncomparableTypes.size() == 1 ? uncomparableTypes.iterator().next() : uncomparableTypes);
   }
 
 }

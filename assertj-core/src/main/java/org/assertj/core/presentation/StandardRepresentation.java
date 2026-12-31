@@ -106,9 +106,9 @@ public class StandardRepresentation implements Representation {
   private static final String DEFAULT_MAX_ELEMENTS_EXCEEDED = "...";
 
   // 4 spaces indentation: 2 space indentation after new line + '<' + '['
-  static final String INDENTATION_AFTER_NEWLINE = "    ";
+  private static final String INDENTATION_AFTER_NEWLINE = "    ";
   // used when formatting iterables to a single line
-  static final String INDENTATION_FOR_SINGLE_LINE = " ";
+  private static final String INDENTATION_FOR_SINGLE_LINE = " ";
 
   /** Separator used between collection elements. */
   public static final String ELEMENT_SEPARATOR = ",";

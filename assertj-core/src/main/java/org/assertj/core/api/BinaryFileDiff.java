@@ -16,6 +16,7 @@
 package org.assertj.core.api;
 
 import static org.assertj.core.error.ShouldHaveBinaryContent.shouldHaveBinaryContent;
+import static org.assertj.core.error.ShouldHaveBinaryContent.shouldHaveSameBinarySize;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -24,7 +25,6 @@ import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Arrays;
 
-import org.assertj.core.error.BasicErrorMessageFactory;
 import org.assertj.core.error.ErrorMessageFactory;
 
 final class BinaryFileDiff {
@@ -42,10 +42,7 @@ final class BinaryFileDiff {
       long expectedSize = expectedAttributes.size();
       if (actualSize != expectedSize && actualAttributes.isRegularFile() && expectedAttributes.isRegularFile()
           && hasStorageCapacity(actual) && hasStorageCapacity(expected)) {
-        return new BasicErrorMessageFactory("%nExpecting%n  %s%nto have the same binary content but sizes differ:%n"
-                                            + "  expected: " + expectedSize + " bytes%n"
-                                            + "  actual: " + actualSize + " bytes",
-                                            actualForMessage);
+        return shouldHaveSameBinarySize(actualForMessage, expectedSize, actualSize);
       }
 
       byte[] expectedBuffer = new byte[BUFFER_SIZE];

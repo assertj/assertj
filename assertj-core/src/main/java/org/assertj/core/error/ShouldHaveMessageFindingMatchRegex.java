@@ -15,9 +15,6 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.util.Strings.escapePercent;
-import static org.assertj.core.util.Throwables.getStackTrace;
-
 /**
  * Creates an error message indicating that an assertion that verifies that a {@code CharSequence} matches given regular
  * expression.
@@ -46,7 +43,7 @@ public class ShouldHaveMessageFindingMatchRegex extends BasicErrorMessageFactory
           "but did not.%n" +
           "%n" +
           "Throwable that failed the check:%n" +
-          "%n" + escapePercent(getStackTrace(actual)), // to avoid AssertJ default String formatting
-          actual.getMessage(), regex);
+          "%n%s",
+          actual.getMessage(), regex, stackTraceOf(actual));
   }
 }

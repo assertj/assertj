@@ -18,6 +18,7 @@ package org.assertj.core.api;
 import static java.util.Objects.requireNonNull;
 import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION_PROVIDER;
 import static org.assertj.core.util.Preconditions.checkState;
+import static org.assertj.core.util.Strings.formatIfArgs;
 import static org.assertj.core.util.Strings.isNullOrEmpty;
 import static org.assertj.core.util.Strings.quote;
 
@@ -69,28 +70,40 @@ public class WritableAssertionInfo implements AssertionInfo {
     return overridingErrorMessageSupplier != null ? overridingErrorMessageSupplier.get() : overridingErrorMessage;
   }
 
-  /**
-   * Sets the message that will replace the default message of an assertion failure.
-   *
-   * @param newErrorMessage the new message. It can be {@code null}.
-   * @throws IllegalStateException if the message has already been overridden with {@link #overridingErrorMessage(Supplier)}.
-   */
+  /// Sets the message that will replace the default message of an assertion failure.
+  ///
+  /// Any `%n` in the message is replaced by a line separator, other `%` characters are kept as is.
+  ///
+  /// @param newErrorMessage the new message. It can be `null`.
+  /// @throws IllegalStateException if the message has already been overridden with [#overridingErrorMessage(Supplier)].
   public void overridingErrorMessage(String newErrorMessage) {
+    formattedOverridingErrorMessage(expandNewLines(newErrorMessage));
+  }
+
+  /// Same as [#overridingErrorMessage(String)] for an already formatted message: it is used as is, including any `%n`.
+  ///
+  /// @param newErrorMessage the new message. It can be `null`.
+  /// @throws IllegalStateException if the message has already been overridden with [#overridingErrorMessage(Supplier)].
+  void formattedOverridingErrorMessage(String newErrorMessage) {
     checkState(overridingErrorMessageSupplier == null,
                "An error message has already been set with overridingErrorMessage(Supplier<String> supplier)");
     overridingErrorMessage = newErrorMessage;
   }
 
-  /**
-   * Sets the lazy fail message that will replace the default message of an assertion failure by using a supplier.
-   *
-   * @param supplier the new message by a supplier. It can be {@code null}.
-   * @throws IllegalStateException if the message has already been overridden with {@link #overridingErrorMessage(String)}.
-   */
+  /// Sets the lazy fail message that will replace the default message of an assertion failure by using a supplier.
+  ///
+  /// Any `%n` in the supplied message is replaced by a line separator, other `%` characters are kept as is.
+  ///
+  /// @param supplier the new message by a supplier. It can be `null`.
+  /// @throws IllegalStateException if the message has already been overridden with [#overridingErrorMessage(String)].
   public void overridingErrorMessage(Supplier<String> supplier) {
     checkState(overridingErrorMessage == null,
                "An error message has already been set with overridingErrorMessage(String newErrorMessage)");
-    overridingErrorMessageSupplier = supplier;
+    overridingErrorMessageSupplier = supplier == null ? null : () -> expandNewLines(supplier.get());
+  }
+
+  private static String expandNewLines(String message) {
+    return message == null ? null : formatIfArgs(message);
   }
 
   /**
@@ -117,6 +130,16 @@ public class WritableAssertionInfo implements AssertionInfo {
    */
   public boolean hasDescription() {
     return description != null && !isNullOrEmpty(description.value());
+  }
+
+  /// Returns the current description if set, otherwise a description made of the given text.
+  ///
+  /// The text is used as is, it is not interpreted as a format string.
+  ///
+  /// @param defaultDescription the text to use if no description was set.
+  /// @return the current description if set, otherwise a description made of the given text.
+  Description descriptionOrDefault(String defaultDescription) {
+    return hasDescription() ? description : new TextDescription("%s", defaultDescription);
   }
 
   /**

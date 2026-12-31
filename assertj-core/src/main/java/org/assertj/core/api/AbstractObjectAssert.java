@@ -15,17 +15,34 @@
  */
 package org.assertj.core.api;
 
+import static java.lang.reflect.Modifier.isStatic;
+import static java.util.Arrays.stream;
+import static java.util.Objects.deepEquals;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toList;
-import static org.assertj.core.description.Description.mostRelevantDescription;
+import static org.assertj.core.error.ShouldContainOnly.shouldContainOnly;
+import static org.assertj.core.error.ShouldHaveAllNullFields.shouldHaveAllNullFields;
+import static org.assertj.core.error.ShouldHaveFields.shouldHaveDeclaredFields;
+import static org.assertj.core.error.ShouldHaveNoNullFields.shouldHaveNoNullFieldsExcept;
+import static org.assertj.core.error.ShouldHavePropertyOrField.shouldHavePropertyOrField;
+import static org.assertj.core.error.ShouldHavePropertyOrFieldWithValue.shouldHavePropertyOrFieldWithValue;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.extractor.Extractors.extractedDescriptionOf;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.internal.TypeComparators.defaultTypeComparators;
+import static org.assertj.core.util.Lists.list;
+import static org.assertj.core.util.Lists.newArrayList;
+import static org.assertj.core.util.Preconditions.checkArgument;
+import static org.assertj.core.util.Sets.newLinkedHashSet;
+import static org.assertj.core.util.introspection.ClassUtils.getDeclaredFieldsIncludingInherited;
 
+import java.lang.reflect.Field;
 import java.util.Comparator;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
@@ -33,13 +50,19 @@ import java.util.stream.Stream;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionConfiguration;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
 import org.assertj.core.description.Description;
+import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.error.GroupTypeDescription;
 import org.assertj.core.groups.Tuple;
-import org.assertj.core.internal.Objects;
 import org.assertj.core.internal.TypeComparators;
+import org.assertj.core.util.introspection.FieldSupport;
 import org.assertj.core.util.introspection.IntrospectionError;
+import org.assertj.core.util.introspection.PropertyOrFieldSupport;
+import org.assertj.core.util.introspection.PropertySupport;
 
 /**
  * Base class for all implementations of assertions for {@link Object}s.
@@ -58,6 +81,9 @@ import org.assertj.core.util.introspection.IntrospectionError;
 // suppression of deprecation works in Eclipse to hide warning for the deprecated classes in the imports
 public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SELF, ACTUAL>, ACTUAL>
     extends AbstractAssertWithComparator<SELF, ACTUAL> {
+
+  private static final GroupTypeDescription FIELDS_GROUP_DESCRIPTION = new GroupTypeDescription("non static/synthetic fields of",
+                                                                                                "fields");
 
   private Map<String, Comparator<?>> comparatorsByPropertyOrField = new TreeMap<>();
   private TypeComparators comparatorsByType;
@@ -109,7 +135,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    * @since 2.5.0 / 3.5.0
    */
   public SELF hasNoNullFieldsOrProperties() {
-    return executeAssertion(() -> objects.assertHasNoNullFieldsOrPropertiesExcept(info, actual));
+    return executeAssertion(() -> assertHasNoNullFieldsOrPropertiesExcept());
   }
 
   /**
@@ -137,7 +163,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    * @since 3.12.0
    */
   public SELF hasAllNullFieldsOrProperties() {
-    return executeAssertion(() -> objects.assertHasAllNullFieldsOrPropertiesExcept(info, actual));
+    return executeAssertion(() -> assertHasAllNullFieldsOrPropertiesExcept());
   }
 
   /**
@@ -167,7 +193,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    * @since 2.5.0 / 3.5.0
    */
   public SELF hasNoNullFieldsOrPropertiesExcept(String... propertiesOrFieldsToIgnore) {
-    return executeAssertion(() -> objects.assertHasNoNullFieldsOrPropertiesExcept(info, actual, propertiesOrFieldsToIgnore));
+    return executeAssertion(() -> assertHasNoNullFieldsOrPropertiesExcept(propertiesOrFieldsToIgnore));
   }
 
   /**
@@ -196,7 +222,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    * @since 3.12.0
    */
   public SELF hasAllNullFieldsOrPropertiesExcept(String... propertiesOrFieldsToIgnore) {
-    return executeAssertion(() -> objects.assertHasAllNullFieldsOrPropertiesExcept(info, actual, propertiesOrFieldsToIgnore));
+    return executeAssertion(() -> assertHasAllNullFieldsOrPropertiesExcept(propertiesOrFieldsToIgnore));
   }
 
   // lazy init TypeComparators
@@ -290,7 +316,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    * @throws AssertionError           if the actual object does not have the given field/property
    */
   public SELF hasFieldOrProperty(String name) {
-    return executeAssertion(() -> objects.assertHasFieldOrProperty(info, actual, name));
+    return executeAssertion(() -> assertHasFieldOrProperty(name));
   }
 
   /**
@@ -350,47 +376,144 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
    * @see AbstractObjectAssert#hasFieldOrProperty(java.lang.String)
    */
   public SELF hasFieldOrPropertyWithValue(String name, Object value) {
-    return executeAssertion(() -> objects.assertHasFieldOrPropertyWithValue(info, actual, name, value));
+    return executeAssertion(() -> assertHasFieldOrPropertyWithValue(name, value));
   }
 
-  /**
-   * Asserts that the actual object has only the specified fields and nothing else.
-   * <p>
-   * The assertion only checks declared fields (inherited fields are not checked) that are not static or synthetic.
-   * <p>
-   * By default, private fields are included in the check, this can be disabled with {@code Assertions.setAllowExtractingPrivateFields(false);}
-   * but be mindful this has a global effect on all field introspection in AssertJ.
-   * <p>
-   * Example:
-   * <pre><code class='java'> public class TolkienCharacter {
-   *
-   *   private String name;
-   *   public int age;
-   *
-   *   public String getName() {
-   *     return this.name;
-   *   }
-   * }
-   *
-   * TolkienCharacter frodo = new TolkienCharacter("Frodo", 33);
-   *
-   * // assertion succeeds:
-   * assertThat(frodo).hasOnlyFields("name", "age");
-   *
-   * // assertions fail:
-   * assertThat(frodo).hasOnlyFields("name");
-   * assertThat(frodo).hasOnlyFields("not_exists");
-   * assertThat(frodo).hasOnlyFields(null);</code></pre>
-   *
-   * @param expectedFieldNames the expected field names actual should have
-   * @return {@code this} assertion object.
-   * @throws AssertionError           if the actual object is {@code null}.
-   * @throws IllegalArgumentException if expectedFieldNames is {@code null}.
-   * @throws AssertionError           if the actual object does not have the expected fields (without extra ones)
-   * @since 3.19.0
-   */
+  /// Asserts that the actual object has only the specified fields and nothing else.
+  ///
+  /// The assertion only checks declared fields (inherited fields are not checked) that are not static or synthetic.
+  ///
+  /// By default, non-public fields are included in the check. They can be excluded with
+  /// `Assertions.setAllowExtractingPrivateFields(false)`, in which case only public fields are checked,
+  /// but be mindful this has a global effect on all field introspection in AssertJ.
+  ///
+  /// Example:
+  /// ```java
+  /// public class TolkienCharacter {
+  ///   private String name;
+  ///   public int age;
+  /// 
+  ///   public String getName() {
+  ///     return this.name;
+  ///   }
+  /// }
+  ///
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 33);
+  ///
+  /// // assertion succeeds:
+  /// assertThat(frodo).hasOnlyFields("name", "age");
+  ///
+  /// // assertions fail:
+  /// assertThat(frodo).hasOnlyFields("name");
+  /// assertThat(frodo).hasOnlyFields("not_exists");
+  /// assertThat(frodo).hasOnlyFields(null);
+  ///
+  /// // with Assertions.setAllowExtractingPrivateFields(false), only the public age field is checked:
+  /// assertThat(frodo).hasOnlyFields("age");
+  /// ```
+  ///
+  /// @param expectedFieldNames the expected field names actual should have
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual object is `null`.
+  /// @throws IllegalArgumentException if expectedFieldNames is `null`.
+  /// @throws AssertionError if the actual object does not have the expected fields (without extra ones)
+  /// @since 3.19.0
   public SELF hasOnlyFields(String... expectedFieldNames) {
-    return executeAssertion(() -> objects.assertHasOnlyFields(info, actual, expectedFieldNames));
+    return executeAssertion(() -> assertHasOnlyFields(expectedFieldNames));
+  }
+
+  private void assertHasNoNullFieldsOrPropertiesExcept(String... propertiesOrFieldsToIgnore) {
+    assertNotNull(info, actual);
+    List<String> nullFieldNames = new LinkedList<>();
+    Set<String> ignoredFields = newLinkedHashSet(propertiesOrFieldsToIgnore);
+    for (Field field : getDeclaredFieldsIncludingInherited(actual.getClass())) {
+      String fieldName = field.getName();
+      if (ignoredFields.remove(fieldName)) continue;
+      // ignore private field if user has decided not to use them in comparison
+      if (!canReadFieldValue(field)) continue;
+      if (getPropertyOrFieldValue(fieldName) == null) nullFieldNames.add(fieldName);
+    }
+    if (!ignoredFields.isEmpty()) {
+      // report non-existent ignored fields with a dedicated description, keeping the user's one as a prefix
+      WritableAssertionInfo amendedInfo = new WritableAssertionInfo(info.representation());
+      String newDescription = info.description() == null ? "" : info.description().value() + " - ";
+      amendedInfo.description("%s", newDescription + "ignored fields existence check");
+      if (info.overridingErrorMessage() != null) amendedInfo.formattedOverridingErrorMessage(info.overridingErrorMessage());
+      throw AssertionErrorCreator.instance().assertionError(amendedInfo,
+                                                            shouldHaveDeclaredFields(actual.getClass(),
+                                                                                     newLinkedHashSet(propertiesOrFieldsToIgnore),
+                                                                                     ignoredFields));
+    }
+    if (!nullFieldNames.isEmpty())
+      throw assertionError(shouldHaveNoNullFieldsExcept(actual, nullFieldNames, newArrayList(propertiesOrFieldsToIgnore)));
+  }
+
+  private void assertHasAllNullFieldsOrPropertiesExcept(String... propertiesOrFieldsToIgnore) {
+    assertNotNull(info, actual);
+    Set<String> ignoredFields = newLinkedHashSet(propertiesOrFieldsToIgnore);
+    List<String> nonNullFieldNames = getDeclaredFieldsIncludingInherited(actual.getClass()).stream()
+                                                                                           .filter(field -> !ignoredFields.contains(field.getName()))
+                                                                                           .filter(this::canReadFieldValue)
+                                                                                           .map(Field::getName)
+                                                                                           .filter(name -> getPropertyOrFieldValue(name) != null)
+                                                                                           .collect(toList());
+    if (!nonNullFieldNames.isEmpty())
+      throw assertionError(shouldHaveAllNullFields(actual, nonNullFieldNames, list(propertiesOrFieldsToIgnore)));
+  }
+
+  private boolean canReadFieldValue(Field field) {
+    return FieldSupport.comparison().isAllowedToRead(field)
+           || PropertySupport.instance().publicGetterExistsFor(field.getName(), actual);
+  }
+
+  private Object getPropertyOrFieldValue(String fieldName) {
+    return PropertyOrFieldSupport.COMPARISON.getValueOf(fieldName, actual);
+  }
+
+  private void assertHasFieldOrProperty(String name) {
+    assertNotNull(info, actual);
+    try {
+      extractPropertyOrField(name);
+    } catch (IntrospectionError error) {
+      // an exception thrown by a getter is a problem of actual, not a missing field or property
+      error.getterInvocationException().ifPresent(AbstractObjectAssert::throwAsRuntime);
+      throw assertionError(shouldHavePropertyOrField(actual, name));
+    }
+  }
+
+  private void assertHasFieldOrPropertyWithValue(String name, Object expectedValue) {
+    assertHasFieldOrProperty(name);
+    Object value = extractPropertyOrField(name);
+    if (!deepEquals(value, expectedValue))
+      throw assertionError(shouldHavePropertyOrFieldWithValue(actual, name, expectedValue, value));
+  }
+
+  private Object extractPropertyOrField(String name) {
+    return PropertyOrFieldSupport.EXTRACTION.getValueOf(name, actual);
+  }
+
+  private static void throwAsRuntime(Throwable throwable) {
+    if (throwable instanceof RuntimeException runtimeException) throw runtimeException;
+    throw new RuntimeException(throwable);
+  }
+
+  private void assertHasOnlyFields(String... names) {
+    assertNotNull(info, actual);
+    checkArgument(names != null, "Given fields/properties are null");
+    List<String> expectedFields = stream(names).sorted().toList();
+    List<String> actualFields = stream(actual.getClass().getDeclaredFields()).filter(field -> !isStatic(field.getModifiers()))
+                                                                             .filter(field -> !field.isSynthetic())
+                                                                             .filter(FieldSupport.extraction()::isAllowedToRead)
+                                                                             .map(Field::getName)
+                                                                             .sorted()
+                                                                             .toList();
+    if (!expectedFields.equals(actualFields)) {
+      List<String> fieldsNotFound = stream(names).filter(name -> !actualFields.contains(name)).collect(toList());
+      List<String> extraFields = actualFields.stream()
+                                             .filter(actualField -> !expectedFields.contains(actualField))
+                                             .collect(toList());
+      throw assertionError(shouldContainOnly(actual, names, fieldsNotFound, extraFields, FIELDS_GROUP_DESCRIPTION));
+    }
   }
 
   /**
@@ -437,7 +560,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
       String extractedDescription = extractedDescriptionOf(propertiesOrFields);
       isNotNull(extractedDescription);
       Tuple values = byName(propertiesOrFields).apply(actual);
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       return newListAssertInstance(values.toList()).withAssertionState(myself).as(description);
     }, ListAssert::nullListAssert);
   }
@@ -689,8 +812,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     requireNonNull(from, "The given getter method/Function must not be null");
     return executeAssertion(() -> {
       isNotNull();
-      Objects objects = getComparatorBasedObjectAssertions(expected);
-      objects.assertEqual(info, from.apply(actual), expected);
+      assertIsEqualTo(from.apply(actual), expected, comparisonStrategyFor(expected));
     });
   }
 
@@ -744,19 +866,19 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     requireNonNull(from, "The given getter method/Function must not be null");
     return executeAssertion(() -> {
       isNotNull();
-      Objects objects = getComparatorBasedObjectAssertions(expected);
-      objects.assertNotEqual(info, from.apply(actual), expected);
+      assertIsNotEqualTo(from.apply(actual), expected, comparisonStrategyFor(expected));
     });
   }
 
-  private Objects getComparatorBasedObjectAssertions(Object value) {
-    if (value == null) return objects;
+  // the comparator set with usingComparator is meant for actual, not for the values returned by a function
+  private ComparisonStrategy comparisonStrategyFor(Object value) {
+    if (value == null) return StandardComparisonStrategy.instance();
     Class<?> type = value.getClass();
     TypeComparators comparatorsByType = getComparatorsByType();
     if (comparatorsByType.hasComparatorForType(type)) {
-      return new Objects(new ComparatorBasedComparisonStrategy(comparatorsByType.getComparatorForType(type)));
+      return new ComparatorBasedComparisonStrategy(comparatorsByType.getComparatorForType(type));
     }
-    return objects;
+    return StandardComparisonStrategy.instance();
   }
 
   /**
@@ -954,20 +1076,11 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
   @SuppressWarnings({ "rawtypes" })
   @Override
   SELF withAssertionState(AbstractAssert assertInstance) {
+    super.withAssertionState(assertInstance);
     if (assertInstance instanceof AbstractObjectAssert objectAssert) {
-      return (SELF) super.withAssertionState(assertInstance).withTypeComparator(objectAssert.comparatorsByType)
-                                                            .withComparatorByPropertyOrField(objectAssert.comparatorsByPropertyOrField);
+      comparatorsByType = objectAssert.comparatorsByType;
+      comparatorsByPropertyOrField = objectAssert.comparatorsByPropertyOrField;
     }
-    return super.withAssertionState(assertInstance);
-  }
-
-  SELF withTypeComparator(TypeComparators comparatorsByType) {
-    this.comparatorsByType = comparatorsByType;
-    return myself;
-  }
-
-  SELF withComparatorByPropertyOrField(Map<String, Comparator<?>> comparatorsToPropagate) {
-    this.comparatorsByPropertyOrField = comparatorsToPropagate;
     return myself;
   }
 

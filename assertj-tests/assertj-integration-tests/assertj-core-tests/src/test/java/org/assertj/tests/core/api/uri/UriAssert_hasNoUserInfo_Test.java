@@ -42,7 +42,7 @@ class UriAssert_hasNoUserInfo_Test {
     // GIVEN
     URI uri = URI.create("http://www.helloworld.org/index.html");
     // WHEN/THEN
-    assertThat(uri).hasNoUserInfo();
+    then(uri).hasNoUserInfo();
   }
 
   @Test

@@ -43,7 +43,7 @@ class UrlAssert_hasPort_Test {
     // GIVEN
     URL actual = URI.create("http://example.com:8080").toURL();
     // WHEN/THEN
-    assertThat(actual).hasPort(8080);
+    then(actual).hasPort(8080);
   }
 
   @Test

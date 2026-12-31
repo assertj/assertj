@@ -32,15 +32,15 @@ import java.util.function.Function;
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.AbstractListAssert;
 import org.assertj.core.api.ObjectAssert;
-import org.assertj.core.internal.Objects;
+import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.util.introspection.PropertyOrFieldSupport;
 import org.assertj.tests.core.testkit.Employee;
 import org.assertj.tests.core.testkit.Name;
-import org.assertj.tests.core.testkit.NavigationMethodBaseTest;
+import org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class ObjectAssert_extracting_with_Function_Array_Test implements NavigationMethodBaseTest<ObjectAssert<Employee>> {
+class ObjectAssert_extracting_with_Function_Array_Test implements NavigationMethodWithComparatorBaseTest<ObjectAssert<Employee>> {
 
   private Employee luke;
 
@@ -157,8 +157,8 @@ class ObjectAssert_extracting_with_Function_Array_Test implements NavigationMeth
     then(comparatorOf(result).getComparator()).isSameAs(ALWAYS_EQUALS);
   }
 
-  private static Objects comparatorOf(AbstractListAssert<?, ?, ?, ?> assertion) {
-    return (Objects) PropertyOrFieldSupport.EXTRACTION.getValueOf("objects", assertion);
+  private static ComparatorBasedComparisonStrategy comparatorOf(AbstractListAssert<?, ?, ?, ?> assertion) {
+    return (ComparatorBasedComparisonStrategy) PropertyOrFieldSupport.EXTRACTION.getValueOf("comparisonStrategy", assertion);
   }
 
   @Override

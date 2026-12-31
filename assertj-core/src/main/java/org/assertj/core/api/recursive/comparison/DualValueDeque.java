@@ -55,17 +55,16 @@ class DualValueDeque extends LinkedList<DualValue> {
     super.addLast(dualValue);
   }
 
-  /**
-   * Decides whether the value needs to evaluated, note that we need to evaluate all values if we have
-   * compared types registered as a value could have fields of type to compare.
-   * <p>
-   * For example if we want to compare Employee in a Company, we need to evaluate company as it holds a list of Employee.
-   *
-   * @param dualValue the value to check
-   * @return true if we want to register the value for evaluation, false otherwise
-   */
+  /// Decides whether the given value must be skipped: only the ignored ones are, the values that are not compared must be
+  /// evaluated if there are compared types as they could contain values of these types.
+  ///
+  /// For example if we want to compare only `Employee` in a `Company`, we need to evaluate the company as it holds a list of
+  /// `Employee`.
+  ///
+  /// @param dualValue the value to check
+  /// @return true if the value must not be registered for evaluation, false otherwise
   private boolean shouldNotEvaluate(DualValue dualValue) {
-    return recursiveComparisonConfiguration.shouldNotEvaluate(dualValue);
+    return dualValue.scope(recursiveComparisonConfiguration) == ComparisonScope.IGNORED;
   }
 
   private boolean shouldAddDualValue(DualValue dualValue) {

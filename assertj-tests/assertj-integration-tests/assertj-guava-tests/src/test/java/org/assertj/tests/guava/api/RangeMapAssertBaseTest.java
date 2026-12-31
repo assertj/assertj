@@ -20,12 +20,12 @@ import org.junit.jupiter.api.BeforeEach;
 import com.google.common.collect.Range;
 import com.google.common.collect.TreeRangeMap;
 
-public class RangeMapAssertBaseTest {
+class RangeMapAssertBaseTest {
 
   protected TreeRangeMap<Integer, String> actual;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     actual = TreeRangeMap.create();
     actual.put(Range.closedOpen(380, 450), "violet");
     actual.put(Range.closedOpen(450, 495), "blue");

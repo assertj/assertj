@@ -55,7 +55,7 @@ public class AssertionErrorCreator {
   /// flag indicating whether or not we remove elements related to AssertJ from assertion error stack trace.
   private boolean removeAssertJRelatedElementsFromStackTrace = Configuration.REMOVE_ASSERTJ_RELATED_ELEMENTS_FROM_STACK_TRACE;
 
-  AssertionErrorCreator(ConstructorInvoker constructorInvoker) {
+  private AssertionErrorCreator(ConstructorInvoker constructorInvoker) {
     this.constructorInvoker = constructorInvoker;
     this.valueWrapperCreateMethod = getValueWrapperCreateMethod();
     this.fileInfoConstructor = getFileInfoConstructor();
@@ -273,8 +273,7 @@ public class AssertionErrorCreator {
   public AssertionError errorWithOverriddenMessage(AssertionInfo info) {
     String overridingErrorMessage = info.overridingErrorMessage();
     if (isNullOrEmpty(overridingErrorMessage)) return null;
-    String message = MessageFormatter.instance().format(info.description(), info.representation(), overridingErrorMessage);
-    return assertionError(info, message);
+    return assertionError(info, DescriptionFormatter.instance().format(info.description()) + overridingErrorMessage);
   }
 
   /**
@@ -288,7 +287,7 @@ public class AssertionErrorCreator {
     String overridingErrorMessage = info.overridingErrorMessage();
     return isNullOrEmpty(overridingErrorMessage)
         ? messageFactory.create(info.description(), info.representation())
-        : MessageFormatter.instance().format(info.description(), info.representation(), overridingErrorMessage);
+        : DescriptionFormatter.instance().format(info.description()) + overridingErrorMessage;
   }
 
   /**

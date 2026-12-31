@@ -17,7 +17,7 @@ package org.assertj.tests.core.configuration;
 
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -70,6 +70,6 @@ class Configuration_apply_Test {
     // THEN
     then(Configuration.DEFAULT_CONFIGURATION.additionalDateFormats()).isEmpty();
     Date date = new SimpleDateFormat("yyyy-MM-dd").parse("2001-02-03");
-    assertThatAssertionErrorIsThrownBy(() -> then(date).isEqualTo("2001_02_03"));
+    expectAssertionError(() -> then(date).isEqualTo("2001_02_03"));
   }
 }

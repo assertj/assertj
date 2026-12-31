@@ -34,7 +34,7 @@ class ShouldContainCharSequenceOnlyOnce_create_Test {
   private ErrorMessageFactory factoryWithNoOccurrence;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     factoryWithSeveralOccurrences = shouldContainOnlyOnce("aaamotifmotifaabbbmotifaaa", "motif", 3);
     factoryWithNoOccurrence = shouldContainOnlyOnce("aaamodifmoifaabbbmotfaaa", "motif", 0);
   }

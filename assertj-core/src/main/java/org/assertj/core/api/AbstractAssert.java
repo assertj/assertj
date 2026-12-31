@@ -18,20 +18,52 @@ package org.assertj.core.api;
 import static java.util.Arrays.stream;
 import static java.util.Objects.requireNonNull;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.description.Description.mostRelevantDescription;
+import static org.assertj.core.error.ShouldBe.shouldBe;
+import static org.assertj.core.error.ShouldBeEqual.shouldBeEqual;
+import static org.assertj.core.error.ShouldBeEqualToValueOfAnotherType.shouldBeEqualToValueOfAnotherType;
+import static org.assertj.core.error.ShouldBeExactlyInstanceOf.shouldBeExactlyInstance;
+import static org.assertj.core.error.ShouldBeIn.shouldBeIn;
+import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
+import static org.assertj.core.error.ShouldBeInstanceOfAny.shouldBeInstanceOfAny;
+import static org.assertj.core.error.ShouldBeOfClassIn.shouldBeOfClassIn;
+import static org.assertj.core.error.ShouldBeSame.shouldBeSame;
+import static org.assertj.core.error.ShouldHave.shouldHave;
+import static org.assertj.core.error.ShouldHaveSameClass.shouldHaveSameClass;
+import static org.assertj.core.error.ShouldHaveSameHashCode.shouldHaveSameHashCode;
+import static org.assertj.core.error.ShouldHaveToString.shouldHaveToString;
 import static org.assertj.core.error.ShouldMatch.shouldMatch;
+import static org.assertj.core.error.ShouldNotBe.shouldNotBe;
+import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
+import static org.assertj.core.error.ShouldNotBeExactlyInstanceOf.shouldNotBeExactlyInstance;
+import static org.assertj.core.error.ShouldNotBeIn.shouldNotBeIn;
+import static org.assertj.core.error.ShouldNotBeInstance.shouldNotBeInstance;
+import static org.assertj.core.error.ShouldNotBeInstanceOfAny.shouldNotBeInstanceOfAny;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
+import static org.assertj.core.error.ShouldNotBeOfClassIn.shouldNotBeOfClassIn;
+import static org.assertj.core.error.ShouldNotBeSame.shouldNotBeSame;
+import static org.assertj.core.error.ShouldNotHave.shouldNotHave;
+import static org.assertj.core.error.ShouldNotHaveSameClass.shouldNotHaveSameClass;
+import static org.assertj.core.error.ShouldNotHaveSameHashCode.shouldNotHaveSameHashCode;
+import static org.assertj.core.error.ShouldNotHaveToString.shouldNotHaveToString;
 import static org.assertj.core.error.ShouldNotMatch.shouldNotMatch;
+import static org.assertj.core.error.ShouldSatisfy.shouldSatisfy;
+import static org.assertj.core.error.ShouldSatisfy.shouldSatisfyAll;
 import static org.assertj.core.extractor.Extractors.byName;
 import static org.assertj.core.extractor.Extractors.extractedDescriptionOf;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
+import static org.assertj.core.internal.CommonValidations.checkConditionIsNotNull;
+import static org.assertj.core.internal.CommonValidations.checkTypeIsNotNull;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Preconditions.checkArgument;
 import static org.assertj.core.util.Strings.formatIfArgs;
+import static org.assertj.core.util.Strings.formatOrPlainText;
 
 import java.lang.reflect.ParameterizedType;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -40,15 +72,15 @@ import java.util.function.Supplier;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.AssertFactory.ValueProvider;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionConfiguration;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
+import org.assertj.core.condition.AllOf;
 import org.assertj.core.configuration.ConfigurationProvider;
 import org.assertj.core.description.Description;
 import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.error.DescriptionFormatter;
 import org.assertj.core.error.ErrorMessageFactory;
-import org.assertj.core.error.MessageFormatter;
-import org.assertj.core.internal.Conditions;
-import org.assertj.core.internal.Objects;
 import org.assertj.core.internal.annotation.Contract;
 import org.assertj.core.presentation.PredicateDescription;
 import org.assertj.core.presentation.Representation;
@@ -75,15 +107,10 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
 
   private static final String ORG_ASSERTJ = "org.assert";
 
-  /**
-   * Objects instance
-   */
-  protected Objects objects = Objects.instance();
+  // the strategy used to compare actual with other values, set by usingComparator or element comparators for groups,
+  // defaultComparisonStrategy() only returns constants so it can be called while this object is being constructed
+  ComparisonStrategy comparisonStrategy = defaultComparisonStrategy();
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Conditions conditions = Conditions.instance();
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * the assertion info
    */
@@ -99,15 +126,12 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   protected final SELF myself;
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   // = ConfigurationProvider.CONFIGURATION_PROVIDER.representation(); ?
-  static Representation customRepresentation = null;
+  private static Representation customRepresentation = null;
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   AssertionErrorCreator assertionErrorCreator;
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  static boolean printAssertionsDescription;
+  private static boolean printAssertionsDescription;
 
   private static Consumer<Description> descriptionConsumer;
 
@@ -119,7 +143,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   // Set by navigation methods (e.g. extracting) when they find actual == null after a failed
   // soft null-guard, so that downstream assertions on the navigated (null) value do not
   // pile up errors they cannot possibly succeed. Propagated by withAssertionState.
-  boolean skipAssertions;
+  private boolean skipAssertions;
 
   // Depth counter for nested soft assertion call detection (replaces stack trace scanning)
   private static final ThreadLocal<Integer> SOFT_CALL_DEPTH = ThreadLocal.withInitial(() -> 0);
@@ -230,7 +254,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    * @return the comparison strategy
    */
   protected ComparisonStrategy getComparisonStrategy() {
-    return objects.getComparisonStrategy();
+    return comparisonStrategy;
   }
 
   /**
@@ -287,8 +311,8 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     var assertionError = AssertionErrorCreator.instance().errorWithOverriddenMessage(info);
     if (assertionError == null) {
       // error message was not overridden, build it.
-      String description = MessageFormatter.instance().format(info.description(), info.representation(), "");
-      assertionError = assertionErrorCreator.assertionError(info, description + errorMessage.formatted(arguments));
+      String description = DescriptionFormatter.instance().format(info.description());
+      assertionError = assertionErrorCreator.assertionError(info, description + formatOrPlainText(errorMessage, arguments));
     }
     assertionErrorCreator.removeAssertJRelatedElementsFromStackTraceIfNeeded(assertionError);
     removeCustomAssertRelatedElementsFromStackTraceIfNeeded(assertionError);
@@ -355,9 +379,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   protected AssertionError failureWithActualExpected(Object actual, Object expected, String errorMessageFormat,
                                                      Object... arguments) {
     String errorMessage = Optional.ofNullable(info.overridingErrorMessage())
-                                  .orElse(errorMessageFormat.formatted(arguments));
-    String description = MessageFormatter.instance().format(info.description(), info.representation(), errorMessage);
-    AssertionError assertionError = assertionErrorCreator.assertionError(info, description, actual, expected);
+                                  .orElseGet(() -> formatOrPlainText(errorMessageFormat, arguments));
+    String description = DescriptionFormatter.instance().format(info.description());
+    AssertionError assertionError = assertionErrorCreator.assertionError(info, description + errorMessage, actual, expected);
     assertionErrorCreator.removeAssertJRelatedElementsFromStackTraceIfNeeded(assertionError);
     removeCustomAssertRelatedElementsFromStackTraceIfNeeded(assertionError);
     return assertionError;
@@ -511,7 +535,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
                                               + "This is not supported. Perhaps you meant 'isSameAs' instead?");
     }
 
-    return executeAssertion(() -> objects.assertEqual(info, actual, expected));
+    return executeAssertion(() -> {
+      if (!isEqualAccordingToComparisonStrategy(expected)) throw actualShouldBeEqualError(expected);
+    });
   }
 
   /**
@@ -524,7 +550,10 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
                                               + "This is not supported. Perhaps you meant 'isNotSameAs' instead?");
     }
 
-    return executeAssertion(() -> objects.assertNotEqual(info, actual, other));
+    return executeAssertion(() -> {
+      if (isEqualAccordingToComparisonStrategy(other))
+        throw assertionError(shouldNotBeEqual(actual, other, comparisonStrategyToReport(other)));
+    });
   }
 
   /**
@@ -532,7 +561,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public void isNull() {
-    executeAssertion(() -> objects.assertNull(info, actual));
+    executeAssertion(this::assertActualIsNull);
   }
 
   /**
@@ -540,7 +569,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotNull() {
-    return executeAssertion(() -> objects.assertNotNull(info, actual));
+    return executeAssertion(() -> assertNotNull(info, actual));
   }
 
   /**
@@ -552,9 +581,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   protected SELF isNotNull(String description) {
     return executeAssertion(() -> {
       if (!info.hasDescription()) {
-        info.description(description);
+        info.description("%s", description);
       }
-      objects.assertNotNull(info, actual);
+      assertNotNull(info, actual);
     });
   }
 
@@ -563,7 +592,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isSameAs(Object expected) {
-    return executeAssertion(() -> objects.assertSame(info, actual, expected));
+    return executeAssertion(() -> assertIsSameAs(actual, expected));
   }
 
   /**
@@ -571,7 +600,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotSameAs(Object other) {
-    return executeAssertion(() -> objects.assertNotSame(info, actual, other));
+    return executeAssertion(() -> assertIsNotSameAs(actual, other));
   }
 
   /**
@@ -579,7 +608,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isIn(Object... values) {
-    return executeAssertion(() -> objects.assertIsIn(info, actual, values));
+    return executeAssertion(() -> assertIsIn(asIterable(values)));
   }
 
   /**
@@ -587,7 +616,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotIn(Object... values) {
-    return executeAssertion(() -> objects.assertIsNotIn(info, actual, values));
+    return executeAssertion(() -> assertIsNotIn(asIterable(values)));
   }
 
   /**
@@ -595,7 +624,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isIn(Iterable<?> values) {
-    return executeAssertion(() -> objects.assertIsIn(info, actual, values));
+    return executeAssertion(() -> assertIsIn(values));
   }
 
   /**
@@ -603,7 +632,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotIn(Iterable<?> values) {
-    return executeAssertion(() -> objects.assertIsNotIn(info, actual, values));
+    return executeAssertion(() -> assertIsNotIn(values));
   }
 
   /**
@@ -611,7 +640,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF is(Condition<? super ACTUAL> condition) {
-    return executeAssertion(() -> conditions.assertIs(info, actual, condition));
+    return executeAssertion(() -> assertIs(actual, condition));
   }
 
   /**
@@ -619,7 +648,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNot(Condition<? super ACTUAL> condition) {
-    return executeAssertion(() -> conditions.assertIsNot(info, actual, condition));
+    return executeAssertion(() -> assertIsNot(condition));
   }
 
   /**
@@ -627,7 +656,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF has(Condition<? super ACTUAL> condition) {
-    return executeAssertion(() -> conditions.assertHas(info, actual, condition));
+    return executeAssertion(() -> assertHas(condition));
   }
 
   /**
@@ -635,7 +664,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF doesNotHave(Condition<? super ACTUAL> condition) {
-    return executeAssertion(() -> conditions.assertDoesNotHave(info, actual, condition));
+    return executeAssertion(() -> assertDoesNotHave(condition));
   }
 
   /**
@@ -643,7 +672,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF satisfies(Condition<? super ACTUAL> condition) {
-    return executeAssertion(() -> conditions.assertSatisfies(info, actual, condition));
+    return executeAssertion(() -> assertSatisfies(condition));
   }
 
   /**
@@ -672,7 +701,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isInstanceOf(Class<?> type) {
-    return executeAssertion(() -> objects.assertIsInstanceOf(info, actual, type));
+    return executeAssertion(() -> assertIsInstanceOf(actual, type));
   }
 
   /**
@@ -682,7 +711,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   @Override
   public <T> SELF isInstanceOfSatisfying(Class<T> type, Consumer<T> requirements) {
     return executeAssertion(() -> {
-      objects.assertIsInstanceOf(info, actual, type);
+      assertIsInstanceOf(actual, type);
       requireNonNull(requirements, "The Consumer<T> expressing the assertions requirements must not be null");
       requirements.accept((T) actual);
     });
@@ -693,7 +722,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isInstanceOfAny(Class<?>... types) {
-    return executeAssertion(() -> objects.assertIsInstanceOfAny(info, actual, types));
+    return executeAssertion(() -> assertIsInstanceOfAny(actual, types));
   }
 
   /**
@@ -701,7 +730,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotInstanceOf(Class<?> type) {
-    return executeAssertion(() -> objects.assertIsNotInstanceOf(info, actual, type));
+    return executeAssertion(() -> assertIsNotInstanceOf(actual, type));
   }
 
   /**
@@ -709,7 +738,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotInstanceOfAny(Class<?>... types) {
-    return executeAssertion(() -> objects.assertIsNotInstanceOfAny(info, actual, types));
+    return executeAssertion(() -> assertIsNotInstanceOfAny(actual, types));
   }
 
   /**
@@ -717,7 +746,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF hasSameClassAs(Object other) {
-    return executeAssertion(() -> objects.assertHasSameClassAs(info, actual, other));
+    return executeAssertion(() -> {
+      if (!actualHasSameClassAs(other)) throw assertionError(shouldHaveSameClass(actual, other));
+    });
   }
 
   /**
@@ -725,7 +756,12 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF hasToString(String expectedToString) {
-    return executeAssertion(() -> objects.assertHasToString(info, actual, expectedToString));
+    return executeAssertion(() -> {
+      assertNotNull(info, actual);
+      String actualToString = actual.toString();
+      if (!java.util.Objects.equals(actualToString, expectedToString))
+        throw assertionError(shouldHaveToString(actualToString, expectedToString), actualToString, expectedToString);
+    });
   }
 
   /**
@@ -742,7 +778,10 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF doesNotHaveToString(String otherToString) {
-    return executeAssertion(() -> objects.assertDoesNotHaveToString(info, actual, otherToString));
+    return executeAssertion(() -> {
+      assertNotNull(info, actual);
+      if (java.util.Objects.equals(actual.toString(), otherToString)) throw assertionError(shouldNotHaveToString(otherToString));
+    });
   }
 
   /**
@@ -759,7 +798,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF doesNotHaveSameClassAs(Object other) {
-    return executeAssertion(() -> objects.assertDoesNotHaveSameClassAs(info, actual, other));
+    return executeAssertion(() -> {
+      if (actualHasSameClassAs(other)) throw assertionError(shouldNotHaveSameClass(actual, other));
+    });
   }
 
   /**
@@ -767,7 +808,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isExactlyInstanceOf(Class<?> type) {
-    return executeAssertion(() -> objects.assertIsExactlyInstanceOf(info, actual, type));
+    return executeAssertion(() -> assertIsExactlyInstanceOf(actual, type));
   }
 
   /**
@@ -775,7 +816,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotExactlyInstanceOf(Class<?> type) {
-    return executeAssertion(() -> objects.assertIsNotExactlyInstanceOf(info, actual, type));
+    return executeAssertion(() -> assertIsNotExactlyInstanceOf(actual, type));
   }
 
   /**
@@ -783,7 +824,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isOfAnyClassIn(Class<?>... types) {
-    return executeAssertion(() -> objects.assertIsOfAnyClassIn(info, actual, types));
+    return executeAssertion(() -> assertIsOfAnyClassIn(actual, types));
   }
 
   /**
@@ -791,7 +832,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF isNotOfAnyClassIn(Class<?>... types) {
-    return executeAssertion(() -> objects.assertIsNotOfAnyClassIn(info, actual, types));
+    return executeAssertion(() -> assertIsNotOfAnyClassIn(actual, types));
   }
 
   /**
@@ -835,7 +876,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @CheckReturnValue
   public SELF overridingErrorMessage(String newErrorMessage, Object... args) {
-    info.overridingErrorMessage(formatIfArgs(newErrorMessage, args));
+    info.formattedOverridingErrorMessage(formatIfArgs(newErrorMessage, args));
     return myself;
   }
 
@@ -1270,7 +1311,11 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF hasSameHashCodeAs(Object other) {
-    return executeAssertion(() -> objects.assertHasSameHashCodeAs(info, actual, other));
+    return executeAssertion(() -> {
+      assertNotNull(info, actual);
+      requireNonNull(other, "The object used to compare actual's hash code with should not be null");
+      if (actual.hashCode() != other.hashCode()) throw assertionError(shouldHaveSameHashCode(actual, other));
+    });
   }
 
   /**
@@ -1278,7 +1323,11 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    */
   @Override
   public SELF doesNotHaveSameHashCodeAs(Object other) {
-    return executeAssertion(() -> objects.assertDoesNotHaveSameHashCodeAs(info, actual, other));
+    return executeAssertion(() -> {
+      assertNotNull(info, actual);
+      requireNonNull(other, "The object used to compare actual's hash code with should not be null");
+      if (actual.hashCode() == other.hashCode()) throw assertionError(shouldNotHaveSameHashCode(actual, other));
+    });
   }
 
   /**
@@ -1295,7 +1344,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   }
 
   SELF withAssertionState(@SuppressWarnings("rawtypes") AbstractAssert assertInstance) {
-    this.objects = assertInstance.objects;
+    // only propagate a comparator set by the user, a type specific default (like the temporal ones) must not replace ours
+    if (assertInstance.comparisonStrategy != assertInstance.defaultComparisonStrategy())
+      this.comparisonStrategy = assertInstance.comparisonStrategy;
     this.assertionErrorHandler = assertInstance.assertionErrorHandler;
     this.skipAssertions = assertInstance.skipAssertions;
     propagateAssertionInfoFrom(assertInstance);
@@ -1305,7 +1356,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   private void propagateAssertionInfoFrom(AbstractAssert<?, ?> assertInstance) {
     this.info.useRepresentation(assertInstance.info.representation());
     this.info.description(assertInstance.info.description());
-    this.info.overridingErrorMessage(assertInstance.info.overridingErrorMessage());
+    this.info.formattedOverridingErrorMessage(assertInstance.info.overridingErrorMessage());
   }
 
   /**
@@ -1386,7 +1437,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
       String extractedDescription = extractedDescriptionOf(propertyOrField);
       isNotNull(extractedDescription);
       Object value = byName(propertyOrField).apply(actual);
-      String description = mostRelevantDescription(info.description(), extractedDescription);
+      Description description = info.descriptionOrDefault(extractedDescription);
       // noinspection unchecked
       return (ASSERT) assertFactory.createAssert(value).withAssertionState(myself).as(description);
     }, () -> nullValueAssert(assertFactory));
@@ -1445,8 +1496,9 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
    * so there is no risk of a runtime cast mismatch.
    */
   private <A extends AbstractAssert<?, ?>> A markAsDeadChain(A deadChain) {
-    deadChain.withAssertionState(myself);
-    deadChain.skipAssertions = true;
+    AbstractAssert<?, ?> navigatedAssert = deadChain;
+    navigatedAssert.withAssertionState(myself);
+    navigatedAssert.skipAssertions = true;
     return deadChain;
   }
 
@@ -1458,4 +1510,191 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return actual;
   }
 
+  // also used by assertions verifying a condition on a value derived from actual (Optional, CompletableFuture)
+  <T> void assertIs(T value, Condition<? super T> condition) {
+    checkConditionIsNotNull(condition);
+    if (!condition.matches(value)) throw assertionError(shouldBe(value, condition));
+  }
+
+  // also used by RecursiveComparisonAssert
+  void assertActualIsNull() {
+    // a custom comparator must not make a non-null actual pass, the error only mentions a comparator set by the user
+    if (actual != null) throw shouldBeEqualError(actual, null, comparisonStrategyToReport(null));
+  }
+
+  // the comparison strategy used when the user has not set a comparator, overridden by assertions with a type specific default
+  ComparisonStrategy defaultComparisonStrategy() {
+    return StandardComparisonStrategy.instance();
+  }
+
+  // The equality assertion helpers take the value and the comparison strategy to use so that AbstractObjectAssert can check
+  // the value returned by a function with the comparator registered for its type
+
+  void assertIsEqualTo(Object value, Object expected, ComparisonStrategy comparisonStrategy) {
+    if (!comparisonStrategy.areEqual(value, expected)) throw shouldBeEqualError(value, expected, comparisonStrategy);
+  }
+
+  private AssertionError shouldBeEqualError(Object value, Object expected, ComparisonStrategy comparisonStrategy) {
+    return AssertionErrorCreator.instance().assertionError(info, shouldBeEqual(value, expected, comparisonStrategy,
+                                                                               info.representation()));
+  }
+
+  void assertIsNotEqualTo(Object value, Object other, ComparisonStrategy comparisonStrategy) {
+    if (comparisonStrategy.areEqual(value, other)) throw assertionError(shouldNotBeEqual(value, other, comparisonStrategy));
+  }
+
+  private static List<Object> asIterable(Object[] values) {
+    requireNonNull(values, "The given array should not be null");
+    return Arrays.asList(values);
+  }
+
+  private void assertIsIn(Iterable<?> values) {
+    if (isActualIn(values)) return;
+    // explain why values the comparator can't compare because of their type were not considered equal
+    Set<Class<?>> uncomparableTypes = new LinkedHashSet<>();
+    for (Object value : values) {
+      if (!canBeComparedWith(value)) uncomparableTypes.add(value.getClass());
+    }
+    throw assertionError(uncomparableTypes.isEmpty()
+        ? shouldBeIn(actual, values, getComparisonStrategy())
+        : shouldBeIn(actual, values, getComparisonStrategy(), uncomparableTypes));
+  }
+
+  private void assertIsNotIn(Iterable<?> values) {
+    if (isActualIn(values)) throw assertionError(shouldNotBeIn(actual, values, getComparisonStrategy()));
+  }
+
+  private boolean isActualIn(Iterable<?> values) {
+    requireNonNull(values, "The given iterable should not be null");
+    for (Object value : values) {
+      if (isEqualAccordingToComparisonStrategy(value)) return true;
+    }
+    return false;
+  }
+
+  // used by isEqualTo, isNotEqualTo, isIn and isNotIn so that they stay consistent, overridden by assertions whose equality
+  // check differs from the comparison strategy one
+  boolean isEqualAccordingToComparisonStrategy(Object other) {
+    return getComparisonStrategy().areEqual(actual, other);
+  }
+
+  // whether the comparison strategy can compare actual with the given value, overridden by assertions considering values
+  // their comparator can't compare as not equal
+  boolean canBeComparedWith(Object other) {
+    return true;
+  }
+
+  // the error for actual not being equal to expected, telling when the comparator could not compare them
+  private AssertionError actualShouldBeEqualError(Object expected) {
+    return canBeComparedWith(expected)
+        ? shouldBeEqualError(actual, expected, comparisonStrategyToReport(expected))
+        : assertionError(shouldBeEqualToValueOfAnotherType(actual, expected, getComparisonStrategy()), actual, expected);
+  }
+
+  // the comparison strategy to mention when comparing actual with the given value: a type specific default comparator
+  // (like the temporal ones) is not mentioned when a null value is involved as it is not what made them differ, unlike a
+  // comparator set by the user which may give a meaning to null values
+  private ComparisonStrategy comparisonStrategyToReport(Object other) {
+    ComparisonStrategy comparisonStrategy = getComparisonStrategy();
+    boolean nullValueInvolved = actual == null || other == null;
+    return nullValueInvolved && comparisonStrategy == defaultComparisonStrategy() ? StandardComparisonStrategy.instance()
+        : comparisonStrategy;
+  }
+
+  // The identity assertion helpers take the value to check so that ListAssert can check the stream under test instead of actual
+
+  void assertIsSameAs(Object value, Object expected) {
+    if (value != expected) throw assertionError(shouldBeSame(value, expected));
+  }
+
+  void assertIsNotSameAs(Object value, Object other) {
+    if (value == other) throw assertionError(shouldNotBeSame(value));
+  }
+
+  // The type assertion helpers take the value to check so that ListAssert can check the stream under test instead of actual
+
+  void assertIsInstanceOf(Object value, Class<?> type) {
+    assertNotNull(info, value);
+    checkTypeIsNotNull(type);
+    if (!type.isInstance(value)) throw assertionError(shouldBeInstance(value, type));
+  }
+
+  void assertIsInstanceOfAny(Object value, Class<?>[] types) {
+    if (!isInstanceOfAny(value, types)) throw assertionError(shouldBeInstanceOfAny(value, types));
+  }
+
+  void assertIsNotInstanceOf(Object value, Class<?> type) {
+    checkTypeIsNotNull(type);
+    if (type.isInstance(value)) throw assertionError(shouldNotBeInstance(value, type));
+  }
+
+  void assertIsNotInstanceOfAny(Object value, Class<?>[] types) {
+    if (value != null && isInstanceOfAny(value, types)) throw assertionError(shouldNotBeInstanceOfAny(value, types));
+  }
+
+  private boolean isInstanceOfAny(Object value, Class<?>[] types) {
+    requireNonNull(types, "The given array of types should not be null");
+    checkArgument(types.length > 0, "The given array of types should not be empty");
+    assertNotNull(info, value);
+    for (Class<?> type : types) {
+      requireNonNull(type, () -> "The given array of types:<%s> should not have null elements".formatted(info.representation()
+                                                                                                             .toStringOf(types)));
+      if (type.isInstance(value)) return true;
+    }
+    return false;
+  }
+
+  void assertIsExactlyInstanceOf(Object value, Class<?> type) {
+    assertNotNull(info, value);
+    checkTypeIsNotNull(type);
+    if (!type.equals(value.getClass())) throw assertionError(shouldBeExactlyInstance(value, type));
+  }
+
+  void assertIsNotExactlyInstanceOf(Object value, Class<?> type) {
+    checkTypeIsNotNull(type);
+    if (value != null && type.equals(value.getClass())) throw assertionError(shouldNotBeExactlyInstance(value, type));
+  }
+
+  void assertIsOfAnyClassIn(Object value, Class<?>[] types) {
+    if (!isOfAnyClassIn(value, types)) throw assertionError(shouldBeOfClassIn(value, types));
+  }
+
+  void assertIsNotOfAnyClassIn(Object value, Class<?>[] types) {
+    if (isOfAnyClassIn(value, types)) throw assertionError(shouldNotBeOfClassIn(value, types));
+  }
+
+  private boolean isOfAnyClassIn(Object value, Class<?>[] types) {
+    assertNotNull(info, value);
+    requireNonNull(types, "The given types should not be null");
+    return stream(types).anyMatch(value.getClass()::equals);
+  }
+
+  private boolean actualHasSameClassAs(Object other) {
+    assertNotNull(info, actual);
+    requireNonNull(other, "The given object should not be null");
+    return actual.getClass().equals(other.getClass());
+  }
+
+  private void assertIsNot(Condition<? super ACTUAL> condition) {
+    checkConditionIsNotNull(condition);
+    if (condition.matches(actual)) throw assertionError(shouldNotBe(actual, condition));
+  }
+
+  private void assertHas(Condition<? super ACTUAL> condition) {
+    checkConditionIsNotNull(condition);
+    if (!condition.matches(actual)) throw assertionError(shouldHave(actual, condition));
+  }
+
+  private void assertDoesNotHave(Condition<? super ACTUAL> condition) {
+    checkConditionIsNotNull(condition);
+    if (condition.matches(actual)) throw assertionError(shouldNotHave(actual, condition));
+  }
+
+  private void assertSatisfies(Condition<? super ACTUAL> condition) {
+    checkConditionIsNotNull(condition);
+    if (condition.matches(actual)) return;
+    if (condition instanceof AllOf)
+      throw assertionError(shouldSatisfyAll(actual, condition.conditionDescriptionWithStatus(actual)));
+    throw assertionError(shouldSatisfy(actual, condition));
+  }
 }

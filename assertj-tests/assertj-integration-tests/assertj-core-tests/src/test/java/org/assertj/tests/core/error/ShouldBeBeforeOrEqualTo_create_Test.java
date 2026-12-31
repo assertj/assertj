@@ -46,7 +46,8 @@ class ShouldBeBeforeOrEqualTo_create_Test {
   @Test
   void should_create_error_message_with_comparison_strategy() {
     // GIVEN
-    ComparatorBasedComparisonStrategy comparisonStrategy = new ComparatorBasedComparisonStrategy(NeverEqualComparator.NEVER_EQUALS);
+    ComparatorBasedComparisonStrategy comparisonStrategy = new ComparatorBasedComparisonStrategy(NeverEqualComparator.NEVER_EQUALS,
+                                                                                                 NeverEqualComparator.NEVER_EQUALS.description());
     ErrorMessageFactory factory = shouldBeBeforeOrEqualTo(Dates.parseDate("2019-01-01"), Dates.parseDate("2012-01-01"),
                                                           comparisonStrategy);
     // WHEN

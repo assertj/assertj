@@ -110,7 +110,7 @@ public class Assumptions {
    * When an assertion fails, the error is converted to an assumption exception (skipping the test).
    */
   @SuppressWarnings("rawtypes")
-  static <T> T assumption(T assertion) {
+  private static <T> T assumption(T assertion) {
     if (assertion instanceof AbstractAssert abstractAssert) {
       abstractAssert.assertionErrorHandler = ASSUMPTION_ERROR_HANDLER;
     }

@@ -25,6 +25,12 @@ import static org.assertj.core.error.ShouldBeNumeric.NumericType.INTEGER;
 import static org.assertj.core.error.ShouldBeNumeric.NumericType.LONG;
 import static org.assertj.core.error.ShouldBeNumeric.NumericType.SHORT;
 import static org.assertj.core.error.ShouldBeNumeric.shouldBeNumeric;
+import static org.assertj.core.internal.ComparableAssertions.assertGreaterThan;
+import static org.assertj.core.internal.ComparableAssertions.assertGreaterThanOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertLessThan;
+import static org.assertj.core.internal.ComparableAssertions.assertLessThanOrEqualTo;
 
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
@@ -32,9 +38,7 @@ import java.util.Base64;
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Comparables;
 
 /**
  * Base class for assertions on {@link String} values.
@@ -43,8 +47,7 @@ import org.assertj.core.internal.Comparables;
  */
 public class AbstractStringAssert<SELF extends AbstractStringAssert<SELF>> extends AbstractCharSequenceAssert<SELF, String> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
+  private AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
   /**
    * Creates a new {@link String} assertion.
@@ -55,9 +58,6 @@ public class AbstractStringAssert<SELF extends AbstractStringAssert<SELF>> exten
   protected AbstractStringAssert(String actual, Class<?> selfType) {
     super(actual, selfType);
   }
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Comparables comparables = new Comparables();
 
   /**
    * Verifies that the actual value is less than the given {@link String} according to {@link String#compareTo(String)}.
@@ -84,7 +84,7 @@ public class AbstractStringAssert<SELF extends AbstractStringAssert<SELF>> exten
    * @since 3.11.0
    */
   public SELF isLessThan(String other) {
-    return executeAssertion(() -> comparables.assertLessThan(info, actual, other));
+    return executeAssertion(() -> assertLessThan(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -112,7 +112,7 @@ public class AbstractStringAssert<SELF extends AbstractStringAssert<SELF>> exten
    * @since 3.11.0
    */
   public SELF isLessThanOrEqualTo(String other) {
-    return executeAssertion(() -> comparables.assertLessThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> assertLessThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -140,7 +140,7 @@ public class AbstractStringAssert<SELF extends AbstractStringAssert<SELF>> exten
    * @since 3.11.0
    */
   public SELF isGreaterThan(String other) {
-    return executeAssertion(() -> comparables.assertGreaterThan(info, actual, other));
+    return executeAssertion(() -> assertGreaterThan(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -168,7 +168,7 @@ public class AbstractStringAssert<SELF extends AbstractStringAssert<SELF>> exten
    * @since 3.11.0
    */
   public SELF isGreaterThanOrEqualTo(String other) {
-    return executeAssertion(() -> comparables.assertGreaterThanOrEqualTo(info, actual, other));
+    return executeAssertion(() -> assertGreaterThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -200,7 +200,7 @@ public class AbstractStringAssert<SELF extends AbstractStringAssert<SELF>> exten
    * @since 3.11.0
    */
   public SELF isBetween(String startInclusive, String endInclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true));
+    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
   /**
@@ -231,7 +231,7 @@ public class AbstractStringAssert<SELF extends AbstractStringAssert<SELF>> exten
    * @since 3.11.0
    */
   public SELF isStrictlyBetween(String startExclusive, String endExclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
   /**
@@ -378,14 +378,12 @@ public class AbstractStringAssert<SELF extends AbstractStringAssert<SELF>> exten
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super String> customComparator, String customComparatorDescription) {
-    this.comparables = new Comparables(new ComparatorBasedComparisonStrategy(customComparator, customComparatorDescription));
     return super.usingComparator(customComparator, customComparatorDescription);
   }
 
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
-    this.comparables = new Comparables();
     return super.usingDefaultComparator();
   }
 

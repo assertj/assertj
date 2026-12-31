@@ -18,9 +18,6 @@ package org.assertj.core.api;
 import java.math.BigDecimal;
 import java.util.Comparator;
 
-import org.assertj.core.internal.Doubles;
-import org.assertj.core.internal.Floats;
-
 /**
  * Creates floating-point comparators with a configured precision.
  */
@@ -44,11 +41,11 @@ public class ComparatorFactory {
 
       @Override
       public int compare(Double double1, Double double2) {
-        if (Doubles.instance().isNanOrInfinite(precision)) {
+        if (!Double.isFinite(precision)) {
           throw new IllegalArgumentException("Precision should not be Nan or Infinity!");
         }
         // handle NAN or Infinity cases with Java Float behavior (and not BigDecimal that are used afterwards)
-        if (Doubles.instance().isNanOrInfinite(double1) || Doubles.instance().isNanOrInfinite(double2)) {
+        if (!Double.isFinite(double1) || !Double.isFinite(double2)) {
           return Double.compare(double1, double2);
         }
         // if floats are close enough they are considered equal, otherwise we compare as BigDecimal which does exact computation.
@@ -74,12 +71,11 @@ public class ComparatorFactory {
 
       @Override
       public int compare(Float float1, Float float2) {
-        Floats floats = Floats.instance();
-        if (floats.isNanOrInfinite(precision)) {
+        if (!Float.isFinite(precision)) {
           throw new IllegalArgumentException("Precision should not be Nan or Infinity!");
         }
         // handle NAN or Infinity cases with Java Float behavior (and not BigDecimal that are used afterwards)
-        if (floats.isNanOrInfinite(float1) || floats.isNanOrInfinite(float2)) {
+        if (!Float.isFinite(float1) || !Float.isFinite(float2)) {
           return Float.compare(float1, float2);
         }
         // if floats are close enough they are considered equal, otherwise we compare as BigDecimal which does exact computation.

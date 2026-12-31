@@ -17,9 +17,10 @@ package org.assertj.tests.core.api.yearmonth;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldBeBefore.shouldBeBefore;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
-import static org.assertj.tests.core.util.AssertionsUtil.assertThatAssertionErrorIsThrownBy;
+import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import java.time.YearMonth;
 
@@ -41,33 +42,33 @@ class YearMonthAssert_isBefore_Test extends YearMonthAssertBaseTest {
   @Test
   void should_fail_if_actual_is_after_year_month_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(AFTER).isBefore(REFERENCE);
+    var error = expectAssertionError(() -> assertThat(AFTER).isBefore(REFERENCE));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBefore(AFTER, REFERENCE).create());
+    then(error).hasMessage(shouldBeBefore(AFTER, REFERENCE).create());
   }
 
   @Test
   void should_fail_if_actual_is_after_year_month_as_string_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(AFTER).isBefore(REFERENCE.toString());
+    var error = expectAssertionError(() -> assertThat(AFTER).isBefore(REFERENCE.toString()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBefore(AFTER, REFERENCE).create());
+    then(error).hasMessage(shouldBeBefore(AFTER, REFERENCE).create());
   }
 
   @Test
   void should_fail_if_actual_is_equal_to_year_month_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(REFERENCE).isBefore(REFERENCE);
+    var error = expectAssertionError(() -> assertThat(REFERENCE).isBefore(REFERENCE));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBefore(REFERENCE, REFERENCE).create());
+    then(error).hasMessage(shouldBeBefore(REFERENCE, REFERENCE).create());
   }
 
   @Test
   void should_fail_if_actual_is_equal_to_year_month_as_string_parameter() {
     // WHEN
-    ThrowingCallable code = () -> assertThat(REFERENCE).isBefore(REFERENCE.toString());
+    var error = expectAssertionError(() -> assertThat(REFERENCE).isBefore(REFERENCE.toString()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(shouldBeBefore(REFERENCE, REFERENCE).create());
+    then(error).hasMessage(shouldBeBefore(REFERENCE, REFERENCE).create());
   }
 
   @Test
@@ -75,9 +76,9 @@ class YearMonthAssert_isBefore_Test extends YearMonthAssertBaseTest {
     // GIVEN
     YearMonth yearMonth = null;
     // WHEN
-    ThrowingCallable code = () -> assertThat(yearMonth).isBefore(YearMonth.now());
+    var error = expectAssertionError(() -> assertThat(yearMonth).isBefore(YearMonth.now()));
     // THEN
-    assertThatAssertionErrorIsThrownBy(code).withMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Test

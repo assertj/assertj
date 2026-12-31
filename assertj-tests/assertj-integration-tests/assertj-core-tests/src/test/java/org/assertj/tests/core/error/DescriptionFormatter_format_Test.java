@@ -38,7 +38,7 @@ class DescriptionFormatter_format_Test {
   private static DescriptionFormatter formatter;
 
   @BeforeAll
-  public static void setUpOnce() {
+  static void setUpOnce() {
     formatter = DescriptionFormatter.instance();
   }
 

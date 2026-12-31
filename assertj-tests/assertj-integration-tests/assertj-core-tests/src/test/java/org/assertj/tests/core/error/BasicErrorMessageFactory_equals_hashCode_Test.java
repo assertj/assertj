@@ -33,7 +33,7 @@ class BasicErrorMessageFactory_equals_hashCode_Test {
   private static BasicErrorMessageFactory factory;
 
   @BeforeAll
-  public static void setUpOnce() {
+  static void setUpOnce() {
     factory = new BasicErrorMessageFactory("Hello %s", "Yoda");
   }
 

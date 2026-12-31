@@ -45,13 +45,11 @@ import org.assertj.core.util.diff.Patch;
  * @author Joel Costigliola
  * @author Stephan Windmüller
  */
-// TODO reduce the visibility of the fields annotated with @VisibleForTesting
 public class Diff {
 
   /** Creates a new text difference calculator. */
   public Diff() {}
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Compares two input streams as text.
    *
@@ -64,7 +62,6 @@ public class Diff {
     return diff(readerFor(actual), readerFor(expected));
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Compares an input stream with expected text.
    *
@@ -77,7 +74,6 @@ public class Diff {
     return diff(readerFor(actual), readerFor(expected));
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Compares two files as text.
    *
@@ -92,7 +88,6 @@ public class Diff {
     return diff(actual.toPath(), actualCharset, expected.toPath(), expectedCharset);
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Compares two paths as text.
    *
@@ -107,7 +102,6 @@ public class Diff {
     return diff(newBufferedReader(actual, actualCharset), newBufferedReader(expected, expectedCharset));
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Compares a file with expected text.
    *
@@ -121,7 +115,6 @@ public class Diff {
     return diff(actual.toPath(), expected, charset);
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Compares a path with expected text.
    *

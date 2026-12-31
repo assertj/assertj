@@ -84,7 +84,6 @@ public enum FieldSupport {
     this.allowUsingPrivateFields = allowUsingPrivateFields;
   }
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
   /**
    * Returns whether private fields may be used.
    *

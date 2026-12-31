@@ -15,14 +15,16 @@
  */
 package org.assertj.core.api;
 
-import java.util.Arrays;
 import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Index;
 import org.assertj.core.data.Offset;
-import org.assertj.core.internal.DoubleArrays;
+import org.assertj.core.error.AssertionErrorCreator;
+import org.assertj.core.internal.ArrayElementsAssertions;
 
 /**
  * Base class for assertions on {@code double} arrays.
@@ -32,9 +34,8 @@ import org.assertj.core.internal.DoubleArrays;
 public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArrayAssert<SELF>>
     extends AbstractArrayAssert<SELF, double[], Double> {
 
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  /** Internal assertions for {@code double} arrays. */
-  protected DoubleArrays arrays = DoubleArrays.instance();
+  private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
+  private ComparisonStrategy elementComparisonStrategy = StandardComparisonStrategy.instance();
 
   /**
    * Creates a new {@code double} array assertion.
@@ -49,19 +50,19 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
   /** {@inheritDoc} */
   @Override
   public void isNullOrEmpty() {
-    executeAssertion(() -> arrays.assertNullOrEmpty(info, actual));
+    executeAssertion(() -> ArrayElementsAssertions.assertNullOrEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public void isEmpty() {
-    executeAssertion(() -> arrays.assertEmpty(info, actual));
+    executeAssertion(() -> ArrayElementsAssertions.assertEmpty(info, assertionErrorCreator, actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isNotEmpty() {
-    return executeAssertion(() -> arrays.assertNotEmpty(info, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertNotEmpty(info, assertionErrorCreator, actual));
   }
 
   /**
@@ -77,7 +78,7 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   @Override
   public SELF hasSize(int expected) {
-    return executeAssertion(() -> arrays.assertHasSize(info, actual, expected));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSize(info, actual, expected));
   }
 
   /**
@@ -97,7 +98,7 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   @Override
   public SELF hasSizeGreaterThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThan(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThan(info, actual, boundary));
   }
 
   /**
@@ -118,7 +119,7 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   @Override
   public SELF hasSizeGreaterThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
   }
 
   /**
@@ -138,7 +139,7 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   @Override
   public SELF hasSizeLessThan(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThan(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThan(info, actual, boundary));
   }
 
   /**
@@ -159,7 +160,7 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   @Override
   public SELF hasSizeLessThanOrEqualTo(int boundary) {
-    return executeAssertion(() -> arrays.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
   }
 
   /**
@@ -181,7 +182,7 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   @Override
   public SELF hasSizeBetween(int lowerBoundary, int higherBoundary) {
-    return executeAssertion(() -> arrays.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
   }
 
   /**
@@ -196,7 +197,7 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   @Override
   public SELF hasSameSizeAs(Iterable<?> other) {
-    return executeAssertion(() -> arrays.assertHasSameSizeAs(info, actual, other));
+    return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, actual, other));
   }
 
   /**
@@ -227,7 +228,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    * @throws AssertionError if the actual array does not contain the given values.
    */
   public SELF contains(double... values) {
-    return executeAssertion(() -> arrays.assertContains(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, values));
   }
 
   /**
@@ -253,7 +255,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   public SELF contains(Double[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContains(info, actual, toPrimitiveDoubleArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, toPrimitiveDoubleArray(values)));
   }
 
   /**
@@ -340,7 +343,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    *           or none of the given values, or the actual array contains more values than the given ones.
    */
   public SELF containsOnly(double... values) {
-    return executeAssertion(() -> arrays.assertContainsOnly(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
+                                                                             elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -367,7 +371,9 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   public SELF containsOnly(Double[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnly(info, actual, toPrimitiveDoubleArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
+                                                                             elementComparisonStrategy, actual,
+                                                                             toPrimitiveDoubleArray(values)));
   }
 
   /**
@@ -455,7 +461,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    *           or none of the given values, or the actual group contains more than once these values.
    */
   public SELF containsOnlyOnce(double... values) {
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -481,7 +488,9 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   public SELF containsOnlyOnce(Double[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsOnlyOnce(info, actual, toPrimitiveDoubleArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual,
+                                                                                 toPrimitiveDoubleArray(values)));
   }
 
   /**
@@ -567,7 +576,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    * @throws AssertionError if the actual array does not contain the given sequence.
    */
   public SELF containsSequence(double... sequence) {
-    return executeAssertion(() -> arrays.assertContainsSequence(info, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual, sequence));
   }
 
   /**
@@ -591,7 +601,9 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   public SELF containsSequence(Double[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertContainsSequence(info, actual, toPrimitiveDoubleArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
+                                                                                 elementComparisonStrategy, actual,
+                                                                                 toPrimitiveDoubleArray(sequence)));
   }
 
   /**
@@ -681,7 +693,9 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    * @throws AssertionError if the actual array does not contain the given subsequence.
    */
   public SELF containsSubsequence(double... subsequence) {
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, actual, subsequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
+                                                                                    elementComparisonStrategy, actual,
+                                                                                    subsequence));
   }
 
   /**
@@ -705,7 +719,9 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   public SELF containsSubsequence(Double[] subsequence) {
     requireNonNullParameter(subsequence, "subsequence");
-    return executeAssertion(() -> arrays.assertContainsSubsequence(info, actual, toPrimitiveDoubleArray(subsequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
+                                                                                    elementComparisonStrategy, actual,
+                                                                                    toPrimitiveDoubleArray(subsequence)));
   }
 
   /**
@@ -796,7 +812,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    * @throws AssertionError if the actual array does not contain the given value at the given index.
    */
   public SELF contains(double value, Index index) {
-    return executeAssertion(() -> arrays.assertContains(info, actual, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, value, index));
   }
 
   /**
@@ -855,7 +872,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    * @throws AssertionError if the actual array contains any of the given values.
    */
   public SELF doesNotContain(double... values) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -878,7 +896,9 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   public SELF doesNotContain(Double[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, toPrimitiveDoubleArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual,
+                                                                               toPrimitiveDoubleArray(values)));
   }
 
   /**
@@ -960,7 +980,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    * @throws AssertionError if the actual array contains the given value at the given index.
    */
   public SELF doesNotContain(double value, Index index) {
-    return executeAssertion(() -> arrays.assertDoesNotContain(info, actual, value, index));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
+                                                                               elementComparisonStrategy, actual, value, index));
   }
 
   /**
@@ -1011,7 +1032,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    * @throws AssertionError if the actual array contains duplicates.
    */
   public SELF doesNotHaveDuplicates() {
-    return executeAssertion(() -> arrays.assertDoesNotHaveDuplicates(info, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotHaveDuplicates(info, assertionErrorCreator,
+                                                                                      elementComparisonStrategy, actual));
   }
 
   /**
@@ -1062,7 +1084,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    * @throws AssertionError if the actual array does not start with the given sequence.
    */
   public SELF startsWith(double... sequence) {
-    return executeAssertion(() -> arrays.assertStartsWith(info, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                           actual, sequence));
   }
 
   /**
@@ -1087,7 +1110,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   public SELF startsWith(Double[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertStartsWith(info, actual, toPrimitiveDoubleArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                           actual, toPrimitiveDoubleArray(sequence)));
   }
 
   /**
@@ -1175,7 +1199,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    * @throws AssertionError if the actual array does not end with the given sequence.
    */
   public SELF endsWith(double... sequence) {
-    return executeAssertion(() -> arrays.assertEndsWith(info, actual, sequence));
+    return executeAssertion(() -> ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, sequence));
   }
 
   /**
@@ -1199,7 +1224,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   public SELF endsWith(Double[] sequence) {
     requireNonNullParameter(sequence, "sequence");
-    return executeAssertion(() -> arrays.assertEndsWith(info, actual, toPrimitiveDoubleArray(sequence)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertEndsWith(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual, toPrimitiveDoubleArray(sequence)));
   }
 
   /**
@@ -1262,20 +1288,22 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
   /** {@inheritDoc} */
   @Override
   public SELF isSorted() {
-    return executeAssertion(() -> arrays.assertIsSorted(info, actual));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSorted(info, assertionErrorCreator, elementComparisonStrategy,
+                                                                         actual));
   }
 
   /** {@inheritDoc} */
   @Override
   public SELF isSortedAccordingTo(Comparator<? super Double> comparator) {
-    return executeAssertion(() -> arrays.assertIsSortedAccordingToComparator(info, actual, comparator));
+    return executeAssertion(() -> ArrayElementsAssertions.assertIsSortedAccordingToComparator(info, assertionErrorCreator, actual,
+                                                                                              comparator));
   }
 
   /** {@inheritDoc} */
   @Override
   @CheckReturnValue
   public SELF usingElementComparator(Comparator<? super Double> customComparator) {
-    this.arrays = new DoubleArrays(new ComparatorBasedComparisonStrategy(customComparator));
+    this.elementComparisonStrategy = new ComparatorBasedComparisonStrategy(customComparator);
     return myself;
   }
 
@@ -1283,7 +1311,7 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
   @Override
   @CheckReturnValue
   public SELF usingDefaultElementComparator() {
-    this.arrays = DoubleArrays.instance();
+    this.elementComparisonStrategy = StandardComparisonStrategy.instance();
     return myself;
   }
 
@@ -1315,7 +1343,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    *           or values are the same but the order is not.
    */
   public SELF containsExactly(double... values) {
-    return executeAssertion(() -> arrays.assertContainsExactly(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator,
+                                                                                elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -1340,7 +1369,9 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   public SELF containsExactly(Double[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactly(info, actual, toPrimitiveDoubleArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator,
+                                                                                elementComparisonStrategy, actual,
+                                                                                toPrimitiveDoubleArray(values)));
   }
 
   /**
@@ -1366,7 +1397,9 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    * @since 2.6.0 / 3.6.0
    */
   public SELF containsExactlyInAnyOrder(double... values) {
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactlyInAnyOrder(info, assertionErrorCreator,
+                                                                                          elementComparisonStrategy, actual,
+                                                                                          values));
   }
 
   /**
@@ -1393,7 +1426,9 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   public SELF containsExactlyInAnyOrder(Double[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsExactlyInAnyOrder(info, actual, toPrimitiveDoubleArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactlyInAnyOrder(info, assertionErrorCreator,
+                                                                                          elementComparisonStrategy, actual,
+                                                                                          toPrimitiveDoubleArray(values)));
   }
 
   /**
@@ -1495,7 +1530,8 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    * @since 2.9.0 / 3.9.0
    */
   public SELF containsAnyOf(double... values) {
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, actual, values));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAnyOf(info, assertionErrorCreator,
+                                                                              elementComparisonStrategy, actual, values));
   }
 
   /**
@@ -1522,11 +1558,13 @@ public abstract class AbstractDoubleArrayAssert<SELF extends AbstractDoubleArray
    */
   public SELF containsAnyOf(Double[] values) {
     requireNonNullParameter(values, "values");
-    return executeAssertion(() -> arrays.assertContainsAnyOf(info, actual, toPrimitiveDoubleArray(values)));
+    return executeAssertion(() -> ArrayElementsAssertions.assertContainsAnyOf(info, assertionErrorCreator,
+                                                                              elementComparisonStrategy, actual,
+                                                                              toPrimitiveDoubleArray(values)));
   }
 
   private static double[] toPrimitiveDoubleArray(Double[] values) {
-    return Arrays.stream(values).mapToDouble(Double::doubleValue).toArray();
+    return java.util.Arrays.stream(values).mapToDouble(Double::doubleValue).toArray();
   }
 
 }

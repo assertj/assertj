@@ -85,9 +85,9 @@ import static org.assertj.core.error.ShouldNotStartWithIgnoringCase.shouldNotSta
 import static org.assertj.core.error.ShouldNotStartWithWhitespaces.shouldNotStartWithWhitespaces;
 import static org.assertj.core.error.ShouldStartWith.shouldStartWith;
 import static org.assertj.core.error.ShouldStartWithIgnoringCase.shouldStartWithIgnoringCase;
-import static org.assertj.core.internal.Arrays.assertIsArray;
-import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsEmpty;
-import static org.assertj.core.internal.CommonErrors.arrayOfValuesToLookForIsNull;
+import static org.assertj.core.internal.ArrayElementsAssertions.assertIsArray;
+import static org.assertj.core.internal.CommonValidations.arrayOfValuesToLookForIsEmpty;
+import static org.assertj.core.internal.CommonValidations.arrayOfValuesToLookForIsNull;
 import static org.assertj.core.internal.CommonValidations.checkLineCounts;
 import static org.assertj.core.internal.CommonValidations.checkSizeBetween;
 import static org.assertj.core.internal.CommonValidations.checkSizes;
@@ -741,31 +741,33 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     return executeAssertion(() -> assertContains(toArray(values, CharSequence.class)));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains the given sequence of values <b>in the given order without any other values between them</b>.
-   * <p>
-   * <b>Breaking change since 2.9.0</b>: in previous versions this assertion behaved like {@link #containsSubsequence(CharSequence...) containsSubsequence}
-   * and allowed other values between the sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> String book = &quot;{ 'title':'A Game of Thrones', 'author':'George Martin'}&quot;;
-   *
-   * // this assertion succeeds
-   * assertThat(book).containsSequence(&quot;'title'&quot;, &quot;:&quot;, &quot;'A Game of Thrones'&quot;);
-   *
-   * // this assertion will fail because there are values between the expected sequence (e.g &quot;'title':'&quot;)
-   * assertThat(book).containsSequence(&quot;{&quot;, &quot;A Game of Thrones&quot;, &quot;George Martin&quot;, &quot;}&quot;);
-   *
-   * // this one fails as &quot;:&quot; must come after &quot;'title'&quot;
-   * assertThat(book).containsSequence(&quot;:&quot;, &quot;'title'&quot;, &quot;'A Game of Thrones'&quot;);</code></pre>
-   *
-   * @param values the sequence of charSequence to look for, in order.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given sequence of charSequence is {@code null}.
-   * @throws IllegalArgumentException if the given sequence of charSequence is empty.
-   * @throws AssertionError           if the given {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the given {@code CharSequence} does not contain the given sequence of values in the given order without any other values between them.
-   */
+  /// Verifies that the actual [CharSequence] contains the given sequence of values **in the given order without any other values
+  /// between them**.
+  ///
+  /// **Breaking change since 2.9.0**: in previous versions this assertion behaved like
+  /// [containsSubsequence][#containsSubsequence(CharSequence...)] and allowed other values between the sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// String book = "{ 'title':'A Game of Thrones', 'author':'George Martin'}";
+  ///
+  /// // this assertion succeeds
+  /// assertThat(book).containsSequence("'title'", ":", "'A Game of Thrones'");
+  ///
+  /// // this assertion fails because there are values between the expected sequence (e.g. "'title':'")
+  /// assertThat(book).containsSequence("{", "A Game of Thrones", "George Martin", "}");
+  ///
+  /// // this one fails as ":" must come after "'title'"
+  /// assertThat(book).containsSequence(":", "'title'", "'A Game of Thrones'");
+  /// ```
+  ///
+  /// @param values the sequence of charSequence to look for, in order.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given sequence of charSequence is `null`.
+  /// @throws IllegalArgumentException if the given sequence of charSequence is empty.
+  /// @throws AssertionError if the actual [CharSequence] is `null`.
+  /// @throws AssertionError if the actual [CharSequence] does not contain the given sequence of values in the given order without
+  ///           any other values between them.
   public SELF containsSequence(CharSequence... values) {
     return executeAssertion(() -> assertContainsSequence(values));
   }
@@ -904,14 +906,14 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     doCommonCheckForCharSequence(values);
     String actualWithoutWhitespace = removeAllWhitespaces(actual);
     Set<CharSequence> notFound = stream(values).map(AbstractCharSequenceAssert::removeAllWhitespaces)
-                                               .filter(value -> !objects.getComparisonStrategy()
-                                                                        .stringContains(actualWithoutWhitespace, value))
+                                               .filter(value -> !comparisonStrategy.stringContains(actualWithoutWhitespace,
+                                                                                                   value))
                                                .collect(toCollection(LinkedHashSet::new));
     if (notFound.isEmpty()) return;
     if (values.length == 1) {
-      throw assertionError(shouldContainIgnoringWhitespaces(actual, values[0], objects.getComparisonStrategy()));
+      throw assertionError(shouldContainIgnoringWhitespaces(actual, values[0], comparisonStrategy));
     }
-    throw assertionError(shouldContainIgnoringWhitespaces(actual, values, notFound, objects.getComparisonStrategy()));
+    throw assertionError(shouldContainIgnoringWhitespaces(actual, values, notFound, comparisonStrategy));
   }
 
   /**
@@ -1405,7 +1407,7 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
    *
    * @param pattern the regular expression to which the actual {@code CharSequence} is to be matched.
    * @return {@code this} assertion object.
-   * @throws  if the given pattern is {@code null}.
+   * @throws NullPointerException if the given pattern is {@code null}.
    * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
    * @throws AssertionError       if the actual {@code CharSequence} does not match the given regular expression.
    */

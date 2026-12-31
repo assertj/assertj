@@ -43,7 +43,7 @@ class UrlAssert_hasAuthority_Test {
     // GIVEN
     URL actual = URI.create("http://example.com:8080").toURL();
     // WHEN/THEN
-    assertThat(actual).hasAuthority("example.com:8080");
+    then(actual).hasAuthority("example.com:8080");
   }
 
   @Test

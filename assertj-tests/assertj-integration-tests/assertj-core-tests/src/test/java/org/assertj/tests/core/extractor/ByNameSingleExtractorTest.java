@@ -1,0 +1,252 @@
+/*
+ * Copyright 2012-2026 the original author or authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.assertj.tests.core.extractor;
+
+import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.core.data.MapEntry.entry;
+import static org.assertj.core.extractor.Extractors.byName;
+import static org.assertj.core.util.introspection.Introspection.setExtractBareNamePropertyMethods;
+import static org.assertj.tests.core.testkit.Maps.mapOf;
+
+import java.util.Map;
+import java.util.OptionalInt;
+import java.util.function.Function;
+
+import org.assertj.core.util.introspection.IntrospectionError;
+import org.assertj.tests.core.testkit.Employee;
+import org.assertj.tests.core.testkit.Name;
+import org.junit.jupiter.api.Test;
+
+class ByNameSingleExtractorTest {
+
+  private static final Employee YODA = new Employee(1L, new Name("Yoda"), 800);
+
+  @Test
+  void should_extract_field_values_even_if_property_does_not_exist() {
+    // GIVEN
+    Function<Object, Object> underTest = byName("id");
+    // WHEN
+    Object result = underTest.apply(YODA);
+    // THEN
+    then(result).isEqualTo(1L);
+  }
+
+  @Test
+  void should_extract_property_values_when_no_public_field_match_given_name() {
+    // GIVEN
+    Function<Object, Object> underTest = byName("age");
+    // WHEN
+    Object result = underTest.apply(YODA);
+    // THEN
+    then(result).isEqualTo(800);
+  }
+
+  @Test
+  void should_extract_pure_property_values() {
+    // GIVEN
+    Function<Object, Object> underTest = byName("adult");
+    // WHEN
+    Object result = underTest.apply(YODA);
+    // THEN
+    then(result).isEqualTo(true);
+  }
+
+  @Test
+  void should_throw_error_when_no_property_nor_public_field_match_given_name() {
+    // GIVEN
+    Function<Object, Object> underTest = byName("unknown");
+    // WHEN
+    Throwable thrown = catchThrowable(() -> underTest.apply(YODA));
+    // THEN
+    then(thrown).isInstanceOf(IntrospectionError.class);
+  }
+
+  @Test
+  void should_throw_exception_when_given_name_is_null() {
+    // GIVEN
+    Function<Object, Object> underTest = byName((String) null);
+    // WHEN
+    Throwable thrown = catchThrowable(() -> underTest.apply(YODA));
+    // THEN
+    then(thrown).isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("The name of the property/field to read should not be null");
+  }
+
+  @Test
+  void should_throw_exception_when_given_name_is_empty() {
+    // GIVEN
+    Function<Object, Object> underTest = byName("");
+    // WHEN
+    Throwable thrown = catchThrowable(() -> underTest.apply(YODA));
+    // THEN
+    then(thrown).isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("The name of the property/field to read should not be empty");
+  }
+
+  @Test
+  void should_fallback_to_field_if_exception_has_been_thrown_on_property_access() {
+    // GIVEN
+    Employee employee = new Employee(1L, new Name("Name"), 0) {
+      @Override
+      public Name getName() {
+        throw new RuntimeException();
+      }
+    };
+    Function<Object, Object> underTest = byName("name");
+    // WHEN
+    Object result = underTest.apply(employee);
+    // THEN
+    then(result).isEqualTo(new Name("Name"));
+  }
+
+  @Test
+  void should_prefer_properties_over_fields() {
+    // GIVEN
+    Employee employee = new Employee(1L, new Name("Name"), 0) {
+      @Override
+      public Name getName() {
+        return new Name("Overridden Name");
+      }
+    };
+    Function<Object, Object> underTest = byName("name");
+    // WHEN
+    Object result = underTest.apply(employee);
+    // THEN
+    then(result).isEqualTo(new Name("Overridden Name"));
+  }
+
+  @Test
+  void should_throw_exception_if_property_cannot_be_extracted_due_to_runtime_exception_during_property_access() {
+    // GIVEN
+    Employee employee = new Employee() {
+      @Override
+      public boolean isAdult() {
+        throw new RuntimeException();
+      }
+    };
+    Function<Object, Object> underTest = byName("adult");
+    // WHEN
+    Throwable thrown = catchThrowable(() -> underTest.apply(employee));
+    // THEN
+    then(thrown).isInstanceOf(IntrospectionError.class);
+  }
+
+  @Test
+  void should_throw_exception_if_no_object_is_given() {
+    // GIVEN
+    Function<Object, Object> underTest = byName("id");
+    // WHEN
+    Throwable thrown = catchThrowable(() -> underTest.apply(null));
+    // THEN
+    then(thrown).isInstanceOf(IllegalArgumentException.class);
+  }
+
+  @Test
+  void should_extract_single_value_from_map_by_key() {
+    // GIVEN
+    Map<String, Employee> map = mapOf(entry("key", YODA));
+    Function<Object, Object> underTest = byName("key");
+    // WHEN
+    Object result = underTest.apply(map);
+    // THEN
+    then(result).isEqualTo(YODA);
+  }
+
+  @Test
+  void should_return_null_from_map_by_non_existing_key() {
+    // GIVEN
+    Map<String, Employee> map = mapOf(entry("key", YODA));
+    Function<Object, Object> underTest = byName("non-existing");
+    // WHEN
+    Object result = underTest.apply(map);
+    // THEN
+    then(result).isNull();
+  }
+
+  @Test
+  void should_extract_null_from_map_by_key_with_null_value() {
+    // GIVEN
+    Map<String, Employee> map = mapOf(entry("key", null));
+    Function<Object, Object> underTest = byName("key");
+    // WHEN
+    Object result = underTest.apply(map);
+    // THEN
+    then(result).isNull();
+  }
+
+  @Test
+  void should_extract_property_field_combinations() {
+    // GIVEN
+    Employee darth = new Employee(1L, new Name("Darth", "Vader"), 100);
+    Employee luke = new Employee(2L, new Name("Luke", "Skywalker"), 26);
+    darth.field = luke;
+    luke.field = darth;
+    luke.surname = new Name("Young", "Padawan");
+    Function<Object, Object> underTest = byName("me.field.me.field.me.field.surname.name");
+    // WHEN
+    Object result = underTest.apply(darth);
+    // THEN
+    then(result).isEqualTo("Young Padawan");
+  }
+
+  @Test
+  void should_extract_property_with_bare_name_method() {
+    // GIVEN
+    setExtractBareNamePropertyMethods(true);
+    BareOptionalIntHolder holder = new BareOptionalIntHolder(42);
+    Function<Object, Object> underTest = byName("value");
+    // WHEN
+    Object result = underTest.apply(holder);
+    // THEN
+    then(result).isEqualTo(OptionalInt.of(42));
+  }
+
+  @Test
+  void should_ignore_property_with_bare_name_method_when_disabled() {
+    // GIVEN
+    setExtractBareNamePropertyMethods(false);
+    BareOptionalIntHolder holder = new BareOptionalIntHolder(42);
+    Function<Object, Object> underTest = byName("value");
+    // WHEN
+    Object result = underTest.apply(holder);
+    // THEN
+    then(result).isEqualTo(42);
+  }
+
+  /** This style of Optional handling is emitted by Immutables code gen library. */
+  static class BareOptionalIntHolder {
+    private final Integer value;
+
+    BareOptionalIntHolder() {
+      value = null;
+    }
+
+    BareOptionalIntHolder(int value) {
+      this.value = value;
+    }
+
+    public OptionalInt value() {
+      return OptionalInt.of(value);
+    }
+
+    // ensure setter-like methods don't distract us
+    public BareOptionalIntHolder value(@SuppressWarnings("unused") int value) {
+      throw new AssertionError("unreached");
+    }
+  }
+
+}

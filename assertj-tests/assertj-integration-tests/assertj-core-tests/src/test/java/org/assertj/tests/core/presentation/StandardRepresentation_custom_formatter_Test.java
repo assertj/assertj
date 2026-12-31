@@ -30,7 +30,7 @@ import org.junit.jupiter.api.Test;
 class StandardRepresentation_custom_formatter_Test {
 
   @AfterEach
-  public void afterTest() {
+  void afterTest() {
     StandardRepresentation.removeAllRegisteredFormatters();
   }
 

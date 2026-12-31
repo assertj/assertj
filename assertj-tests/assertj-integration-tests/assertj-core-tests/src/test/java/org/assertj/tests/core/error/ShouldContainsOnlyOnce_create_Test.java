@@ -40,7 +40,7 @@ class ShouldContainsOnlyOnce_create_Test {
   private ErrorMessageFactory factory;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     factory = shouldContainsOnlyOnce(list("Yoda", "Han", "Han"), list("Luke", "Yoda"),
                                      newLinkedHashSet("Luke"), newLinkedHashSet("Han"));
   }

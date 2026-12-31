@@ -21,15 +21,24 @@ import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toSet;
+import static org.assertj.core.api.recursive.comparison.ComparisonScope.COMPARED;
+import static org.assertj.core.api.recursive.comparison.ComparisonScope.IGNORED;
+import static org.assertj.core.api.recursive.comparison.ComparisonScope.ON_PATH;
+import static org.assertj.core.api.recursive.comparison.ComparisonScope.TRAVERSED_ONLY;
+import static org.assertj.core.api.recursive.comparison.DualValue.isContainer;
+import static org.assertj.core.api.recursive.comparison.DualValue.isJavaType;
+import static org.assertj.core.api.recursive.comparison.UnknownComparedField.unknownField;
+import static org.assertj.core.api.recursive.comparison.UnknownComparedField.unknownFieldInContainer;
+import static org.assertj.core.api.recursive.comparison.UnknownComparedField.unknownFieldInJavaType;
+import static org.assertj.core.api.recursive.comparison.UnknownComparedField.unknownFieldInMap;
 import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION_PROVIDER;
-import static org.assertj.core.data.MapEntry.entry;
-import static org.assertj.core.internal.RecursiveHelper.isContainer;
 import static org.assertj.core.internal.TypeComparators.defaultTypeComparators;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
 import static org.assertj.core.util.Lists.list;
 import static org.assertj.core.util.Sets.newLinkedHashSet;
 
 import java.lang.reflect.Array;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;
@@ -39,10 +48,16 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.Set;
-import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicIntegerArray;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicLongArray;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
@@ -58,6 +73,8 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
 
   private static final boolean DEFAULT_IGNORE_ALL_OVERRIDDEN_EQUALS = true;
   private static final boolean DEFAULT_TREAT_NULL_AND_EMPTY_COLLECTIONS_AS_EQUAL = false;
+  private static final String VALUE_FIELD_NAME = "value";
+  private static final Pattern ATOMIC_ARRAY_ELEMENT = Pattern.compile("array\\[(0|[1-9]\\d{0,8})]");
   /** Indentation used for second-level configuration descriptions. */
   public static final String INDENT_LEVEL_2 = "  -";
   private final Representation representation;
@@ -973,9 +990,8 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
    * @return whether evaluation should be skipped
    */
   public boolean shouldNotEvaluate(DualValue dualValue) {
-    // if we have some compared types, we can't discard any values since they could have fields we need to compare.
-    if (hasComparedTypes()) return false;
-    return shouldIgnore(dualValue);
+    // don't use the scope of the value: it is only determined once whereas this configuration can change between two calls
+    return shouldIgnore(dualValue) || dualValue.hasAncestor(this::shouldIgnore);
   }
 
   /**
@@ -990,10 +1006,8 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
   }
 
   private boolean shouldBeCompared(DualValue dualValue) {
-    // no comparedFields nor comparedTypes <=> no restriction on compared fields => everything must be compared
-    if (comparedFields.isEmpty() && comparedTypes.isEmpty()) return true;
-    // if we have compared types, we can't ignore any values since they could have fields of types to compare
-    if (hasComparedTypes()) return true;
+    // no restriction on compared fields => everything must be compared
+    if (comparedFields.isEmpty()) return true;
     return comparedFields.stream().anyMatch(matchesComparedField(dualValue.fieldLocation));
   }
 
@@ -1016,10 +1030,18 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
   public Set<String> getActualChildrenNodeNamesToCompare(DualValue dualValue) {
     Set<String> actualChildrenNodeNames = getChildrenNodeNamesOf(dualValue.actual);
     // if we have some compared types, we can't discard any fields since they could have fields we need to compare.
-    // we could evaluate the whole graphs to figure that but that would be bad performance wise so add everything
-    // and exclude later on any differences that were on fields not to compare
+    // we could evaluate the whole graphs to figure that but that would be bad performance wise so add everything but the
+    // ignored fields, differences on fields not to compare are dropped later on according to their scope.
     if (hasComparedTypes()) {
-      return actualChildrenNodeNames;
+      // only read the field values if needed: expected might not have all the actual fields, in that case they are not compared
+      // and reading them could fail, ex: a getter of an entity throwing an exception when the entity is compared to a DTO.
+      boolean valuesMatter = hasIgnoredFieldValuesRules();
+      return actualChildrenNodeNames.stream()
+                                    .filter(fieldName -> !shouldIgnoreFieldBasedOnFieldLocation(dualValue.fieldLocation.field(fieldName)))
+                                    .filter(fieldName -> !valuesMatter
+                                                         || !shouldIgnoreFieldBasedOnFieldValue(dualValueForField(dualValue,
+                                                                                                                  fieldName)))
+                                    .collect(toSet());
     }
     // we are doing the same as shouldIgnore(DualValue dualValue) but in two steps for performance reasons:
     // - we filter first ignored nodes by names that don't need building DualValues
@@ -1052,6 +1074,12 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return matchesAnIgnoredNullField(dualValue)
            || matchesAnIgnoredFieldType(dualValue)
            || matchesAnIgnoredEmptyOptionalField(dualValue);
+  }
+
+  // true if we need the value of a field to know whether it is ignored
+  private boolean hasIgnoredFieldValuesRules() {
+    return ignoreAllActualNullFields || ignoreAllExpectedNullFields || ignoreAllActualEmptyOptionalFields
+           || !getIgnoredTypes().isEmpty() || !getIgnoredTypesRegexes().isEmpty();
   }
 
   private boolean shouldIgnoreFieldBasedOnFieldLocation(FieldLocation fieldLocation) {
@@ -1287,7 +1315,7 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return ignoredOverriddenEqualsForTypes.contains(clazz);
   }
 
-  boolean matchesAnIgnoredOverriddenEqualsField(DualValue dualValue) {
+  private boolean matchesAnIgnoredOverriddenEqualsField(DualValue dualValue) {
     FieldLocation fieldLocation = dualValue.fieldLocation;
     return ignoredOverriddenEqualsForFields.stream().anyMatch(fieldLocation::exactlyMatches)
            || matchesAnIgnoredOverriddenEqualsRegex(fieldLocation);
@@ -1438,7 +1466,7 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
 
   private void describeRegisteredErrorMessagesForTypes(StringBuilder description) {
     if (!typeMessages.isEmpty()) {
-      description.append("- these types had overridden error messages:%n");
+      description.append("- these types had overridden error messages:%n".formatted());
       describeErrorMessagesForType(description);
     }
   }
@@ -1462,41 +1490,130 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
 
   void checkComparedFieldsExist(Object actual) {
     if (ignoreNonExistentComparedFields) return;
-    Map<FieldLocation, String> unknownComparedFields = new TreeMap<>();
-    for (FieldLocation comparedField : comparedFields) {
-      checkComparedFieldExists(actual,
-                               comparedField).ifPresent(entry -> unknownComparedFields.put(entry.getKey(), entry.getValue()));
-    }
+    List<UnknownComparedField> unknownComparedFields = comparedFields.stream()
+                                                                     .sorted()
+                                                                     .map(field -> checkComparedFieldExists(actual, field))
+                                                                     .flatMap(Optional::stream)
+                                                                     .toList();
     if (!unknownComparedFields.isEmpty()) {
-      StringBuilder errorMessageBuilder = new StringBuilder("The following fields don't exist: ");
-      unknownComparedFields.forEach((fieldLocation,
-                                     nodeName) -> errorMessageBuilder.append(formatUnknownComparedField(fieldLocation,
-                                                                                                        nodeName)));
-      throw new IllegalArgumentException(errorMessageBuilder.toString());
+      String fields = unknownComparedFields.stream().map(UnknownComparedField::description).collect(joining());
+      String hints = unknownComparedFields.stream().map(UnknownComparedField::hintLine).distinct().collect(joining());
+      throw new IllegalArgumentException("The following fields don't exist: " + fields + hints);
     }
   }
 
-  private Optional<Entry<FieldLocation, String>> checkComparedFieldExists(Object actual, FieldLocation comparedFieldLocation) {
-    Object node = actual;
-    int nestingLevel = 0;
+  private Optional<UnknownComparedField> checkComparedFieldExists(Object actual, FieldLocation comparedFieldLocation) {
+    return checkComparedFieldExists(actual, comparedFieldLocation, 0, false);
+  }
+
+  private Optional<UnknownComparedField> checkComparedFieldExists(Object startNode, FieldLocation comparedFieldLocation,
+                                                                  int startNestingLevel, boolean startsInElement) {
+    Object node = startNode;
+    int nestingLevel = startNestingLevel;
+    boolean inElement = startsInElement;
     while (nestingLevel < comparedFieldLocation.getDecomposedPath().size()) {
       if (node == null) {
         // won't be able to get children nodes, assume the field is known as we can't check it
         return Optional.empty();
       }
+      if (node instanceof Path) {
+        // a Path is an Iterable whose elements are Paths, unwrapping it would never end. It is compared as a whole.
+        return Optional.of(unknownFieldInJavaType(comparedFieldLocation, nestingLevel, Path.class));
+      }
+      if (isAtomicArray(node)) {
+        // the recursive comparison registers elements under an 'array[index]' field, ex: arrayField.array[0].name
+        String elementNodeNameElement = comparedFieldLocation.getDecomposedPath().get(nestingLevel);
+        Matcher elementMatcher = ATOMIC_ARRAY_ELEMENT.matcher(elementNodeNameElement);
+        if (!elementMatcher.matches()) {
+          return Optional.of(unknownFieldInContainer(comparedFieldLocation, nestingLevel, node, "array[0]",
+                                                     "its first element"));
+        }
+        node = getAtomicArrayElement(node, Integer.parseInt(elementMatcher.group(1)));
+        nestingLevel++;
+        continue;
+      }
+      if (node instanceof Map<?, ?> map) {
+        return checkComparedMapEntryExists(map, comparedFieldLocation, nestingLevel, inElement);
+      }
       if (isContainer(node)) {
+        inElement = inElement || node instanceof Iterable || node.getClass().isArray();
+        if (isValueWrapper(node)) {
+          // the recursive comparison registers the wrapped value under a 'value' field, ex: optionalField.value.name
+          String valueNodeNameElement = comparedFieldLocation.getDecomposedPath().get(nestingLevel);
+          if (!VALUE_FIELD_NAME.equals(valueNodeNameElement)) {
+            return Optional.of(unknownFieldInContainer(comparedFieldLocation, nestingLevel, node, VALUE_FIELD_NAME, "its value"));
+          }
+          nestingLevel++;
+        }
         node = unwrapContainer(node);
         continue;
+      }
+      if (isJavaType(node)) {
+        // java types are compared as a whole, they have no fields to select (we can't introspect them since Java 17)
+        return Optional.of(unknownFieldInJavaType(comparedFieldLocation, nestingLevel, node.getClass()));
       }
       String comparedFieldNodeNameElement = comparedFieldLocation.getDecomposedPath().get(nestingLevel);
       Set<String> nodeNames = introspectionStrategy.getChildrenNodeNamesOf(node);
       if (!nodeNames.contains(comparedFieldNodeNameElement)) {
-        return Optional.of(entry(comparedFieldLocation, comparedFieldNodeNameElement));
+        return Optional.of(unknownField(comparedFieldLocation, nestingLevel));
       }
       node = introspectionStrategy.getChildNodeValue(comparedFieldNodeNameElement, node);
       nestingLevel++;
     }
     return Optional.empty();
+  }
+
+  // the recursive comparison registers map values under their key, ex: mapField.key.name
+  private Optional<UnknownComparedField> checkComparedMapEntryExists(Map<?, ?> map, FieldLocation comparedFieldLocation,
+                                                                     int nestingLevel, boolean inElement) {
+    // as for other containers, assume the field is known if there is no element to check it
+    if (map.isEmpty()) return Optional.empty();
+    List<String> decomposedPath = comparedFieldLocation.getDecomposedPath();
+    List<String> remainingPath = decomposedPath.subList(nestingLevel, decomposedPath.size());
+    Optional<UnknownComparedField> unknownFieldInValues = Optional.empty();
+    // several keys can match, ex: "john" and "john.doe" for "john.doe.name", the field is known if it is for one of them
+    for (Entry<?, ?> mapEntry : map.entrySet()) {
+      List<String> keyPath = keyPathToUseInRules(mapEntry.getKey());
+      int commonSize = Math.min(keyPath.size(), remainingPath.size());
+      if (!keyPath.subList(0, commonSize).equals(remainingPath.subList(0, commonSize))) continue;
+      // if the compared field stops within a key containing dots, nestingLevel is past the end and the field is known
+      Optional<UnknownComparedField> unknownFieldInValue = checkComparedFieldExists(mapEntry.getValue(),
+                                                                                    comparedFieldLocation,
+                                                                                    nestingLevel + keyPath.size(),
+                                                                                    inElement);
+      if (unknownFieldInValue.isEmpty()) return Optional.empty();
+      unknownFieldInValues = unknownFieldInValue;
+    }
+    if (unknownFieldInValues.isPresent()) return unknownFieldInValues;
+    // only the first element of iterables and arrays is checked, the key might exist in the maps of the other elements
+    return inElement ? Optional.empty() : Optional.of(unknownFieldInMap(comparedFieldLocation, nestingLevel));
+  }
+
+  private static List<String> keyPathToUseInRules(Object key) {
+    // null keys are not added to the field location and rules ignore the ones starting with '[' (see FieldLocation)
+    if (key == null || key.toString().startsWith("[")) return List.of();
+    // field locations given as strings are split on dots, including the ones in keys
+    return List.of(key.toString().split("\\.", -1));
+  }
+
+  private static boolean isAtomicArray(Object node) {
+    return node instanceof AtomicReferenceArray || node instanceof AtomicIntegerArray || node instanceof AtomicLongArray;
+  }
+
+  // as for other containers, returns null if there is no element so that the compared field is assumed to be known
+  private static Object getAtomicArrayElement(Object atomicArray, int index) {
+    if (atomicArray instanceof AtomicReferenceArray<?> array) return index < array.length() ? array.get(index) : null;
+    if (atomicArray instanceof AtomicIntegerArray array) return index < array.length() ? array.get(index) : null;
+    if (atomicArray instanceof AtomicLongArray array) return index < array.length() ? array.get(index) : null;
+    return null;
+  }
+
+  private static boolean isValueWrapper(Object node) {
+    return node instanceof Optional
+           || node instanceof AtomicReference
+           || node instanceof AtomicBoolean
+           || node instanceof AtomicInteger
+           || node instanceof AtomicLong;
   }
 
   private Object unwrapContainer(Object container) {
@@ -1505,6 +1622,15 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     }
     if (container instanceof AtomicReference) {
       return ((AtomicReference<?>) container).get();
+    }
+    if (container instanceof AtomicBoolean atomicBoolean) {
+      return atomicBoolean.get();
+    }
+    if (container instanceof AtomicInteger atomicInteger) {
+      return atomicInteger.get();
+    }
+    if (container instanceof AtomicLong atomicLong) {
+      return atomicLong.get();
     }
     if (container instanceof Iterable) {
       Iterator<?> iterator = ((Iterable<?>) container).iterator();
@@ -1517,14 +1643,30 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return null;
   }
 
-  private static String formatUnknownComparedField(FieldLocation fieldLocation, String unknownNodeNameElement) {
-    return fieldLocation.isTopLevelField()
-        ? "{%s}".formatted(unknownNodeNameElement)
-        : "{%s in %s}".formatted(unknownNodeNameElement, fieldLocation);
-  }
-
-  boolean resolveToAnyComparedTypes(DualValue dualValue) {
-    return dualValue.hasAncestorOrIsOfTypeIn(comparedTypes);
+  /// Determines what to do with the given value from the scope of its parent, its location and its type.
+  ///
+  /// Use [DualValue#scope(RecursiveComparisonConfiguration)] to get the scope of a value, it only calls this method once.
+  ComparisonScope determineScopeOf(DualValue dualValue) {
+    ComparisonScope parentScope = dualValue.parent() == null ? null : dualValue.parent().scope(this);
+    // ignored fields and types win over compared ones
+    if (parentScope == IGNORED || shouldIgnore(dualValue)) return IGNORED;
+    // everything in a compared value is compared
+    if (parentScope == COMPARED) return COMPARED;
+    if (!hasComparedTypes()) {
+      // the location is enough to know if a field is compared, the ones that are not were discarded before getting here
+      return isParentOfAnyComparedField(dualValue.fieldLocation) ? ON_PATH : COMPARED;
+    }
+    if (isComparedFieldOrChildOfOne(dualValue.fieldLocation) || dualValue.isOfTypeIn(comparedTypes)) return COMPARED;
+    if (dualValue.isKeyMapDualValue()) {
+      // Map keys are compared as a whole to find out which values to compare, whether their type is compared or not.
+      // If they are equal we already know which values to compare, the fields not used in their equals method are thus only
+      // relevant if they are compared. For example, let's say that Key has a name and an id, but Key.equals only uses the name:
+      // - Key("k", id=1) and Key("other", id=1) are different: they are COMPARED and so are their names and ids
+      // - Key("k", id=1) and Key("k", id=2) are equal: they are TRAVERSED_ONLY, thus the different ids are not reported
+      boolean areDifferentKeys = dualValue.isMapKeyItself() && !java.util.Objects.equals(dualValue.actual, dualValue.expected);
+      return areDifferentKeys ? COMPARED : TRAVERSED_ONLY;
+    }
+    return isParentOfAnyComparedField(dualValue.fieldLocation) ? ON_PATH : TRAVERSED_ONLY;
   }
 
   boolean hasComparedTypes() {
@@ -1541,6 +1683,21 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
            || !ignoredCollectionOrderInFieldsMatchingRegexes.isEmpty()
            || !fieldComparators.isEmpty()
            || !fieldMessages.isEmpty();
+  }
+
+  // true if the location is a compared field, a child of one (thus compared too) or a parent of one, a difference on a parent
+  // like a null value means that the compared field differs or can't be compared.
+  boolean isRelatedToAnyComparedField(FieldLocation fieldLocation) {
+    return comparedFields.stream().anyMatch(matchesComparedField(fieldLocation));
+  }
+
+  private boolean isComparedFieldOrChildOfOne(FieldLocation fieldLocation) {
+    return comparedFields.stream().anyMatch(comparedField -> fieldLocation.exactlyMatches(comparedField)
+                                                             || fieldLocation.hasParent(comparedField));
+  }
+
+  private boolean isParentOfAnyComparedField(FieldLocation fieldLocation) {
+    return !isComparedFieldOrChildOfOne(fieldLocation) && isRelatedToAnyComparedField(fieldLocation);
   }
 
   boolean isNotAComparedField(DualValue dualValue) {

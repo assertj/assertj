@@ -64,7 +64,7 @@ public class AnyOf<T> extends Join<T> {
   /** {@inheritDoc} */
   @Override
   public boolean matches(T value) {
-    return conditions.stream().anyMatch(condition -> condition.matches(value));
+    return conditions().stream().anyMatch(condition -> condition.matches(value));
   }
 
   @Override

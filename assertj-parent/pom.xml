@@ -20,17 +20,16 @@
     <!-- Dependency versions -->
     <guava.version>33.8.0-jre</guava.version>
     <junit-framework.version>6.1.3</junit-framework.version>
-    <mockito.version>5.21.0</mockito.version>
     <opentest4j.version>1.3.0</opentest4j.version>
     <hamcrest.version>3.0</hamcrest.version>
     <jackson.version>2.21.2</jackson.version>
     <!-- Plugin versions -->
     <bnd.version>7.5.0</bnd.version>
     <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
-    <japicmp-maven-plugin.version>0.27.0</japicmp-maven-plugin.version>
+    <japicmp-maven-plugin.version>1.0.0</japicmp-maven-plugin.version>
     <maven-project-info-reports-plugin.version>3.9.0</maven-project-info-reports-plugin.version>
     <spotbugs-maven-plugin.version>4.10.5.0</spotbugs-maven-plugin.version>
-    <versions-maven-plugin.version>2.25.2</versions-maven-plugin.version>
+    <versions-maven-plugin.version>2.26.0</versions-maven-plugin.version>
   </properties>
 
   <dependencyManagement>
@@ -49,13 +48,6 @@
         <groupId>org.junit</groupId>
         <artifactId>junit-bom</artifactId>
         <version>${junit-framework.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.mockito</groupId>
-        <artifactId>mockito-bom</artifactId>
-        <version>${mockito.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -227,6 +219,84 @@
   </reporting>
 
   <profiles>
+    <profile>
+      <!-- enables the "antora" lifecycle in modules with docs: ./mvnw -pl <module> antora -->
+      <id>antora</id>
+      <activation>
+        <file>
+          <exists>${basedir}/src/docs/antora/antora.yml</exists>
+        </file>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <!-- sets antora-component.version and antora-component.prerelease from the project version -->
+            <groupId>io.spring.maven.antora</groupId>
+            <artifactId>antora-component-version-maven-plugin</artifactId>
+            <version>0.0.4</version>
+          </plugin>
+          <plugin>
+            <groupId>org.antora</groupId>
+            <artifactId>antora-maven-plugin</artifactId>
+            <version>1.0.0-alpha.5</version>
+            <extensions>true</extensions>
+            <configuration>
+              <!-- pass "-Dnode.executable=..." to avoid the download -->
+              <nodeVersion>v26</nodeVersion>
+              <!-- shared by all modules with docs so that Node.js is installed only once -->
+              <nodeInstallDirectory>${rootDirectory}/target</nodeInstallDirectory>
+              <playbookFile>src/docs/antora/antora-playbook.yml</playbookFile>
+              <options>
+                <option>log-level=info</option>
+              </options>
+            </configuration>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-resources-plugin</artifactId>
+            <executions>
+              <execution>
+                <!-- the Antora plugin only reads package.json from the module's base directory,
+                     so the one next to this POM (kept up to date by Dependabot) is copied there -->
+                <id>antora-package-json</id>
+                <phase>pre-antora</phase>
+                <goals>
+                  <goal>copy-resources</goal>
+                </goals>
+                <configuration>
+                  <outputDirectory>${basedir}</outputDirectory>
+                  <resources>
+                    <resource>
+                      <directory>${rootDirectory}/assertj-parent</directory>
+                      <includes>
+                        <include>package.json</include>
+                      </includes>
+                    </resource>
+                  </resources>
+                </configuration>
+              </execution>
+              <execution>
+                <!-- not bound to a phase: run by the Antora Collector extension (see src/docs/antora/antora.yml)
+                     to overlay the filtered antora.yml onto the component -->
+                <id>antora-resources</id>
+                <goals>
+                  <goal>copy-resources</goal>
+                </goals>
+                <configuration>
+                  <outputDirectory>${project.build.directory}/antora</outputDirectory>
+                  <resources>
+                    <resource>
+                      <directory>src/docs/antora-resources</directory>
+                      <filtering>true</filtering>
+                    </resource>
+                  </resources>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
     <profile>
       <id>publish</id>
       <build>

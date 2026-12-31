@@ -18,7 +18,6 @@ package org.assertj.core.api.recursive.comparison;
 import static java.lang.System.identityHashCode;
 import static java.util.Objects.requireNonNull;
 import static org.assertj.core.api.recursive.comparison.FieldLocation.rootFieldLocation;
-import static org.assertj.core.internal.RecursiveHelper.isContainer;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Arrays.isArray;
 
@@ -58,6 +57,8 @@ public final class DualValue {
   private final boolean isKeyMapDualValue;
   private final DualValue parentDualValue;
   private final int hashCode;
+  // determined the first time it is needed as it depends on the configuration, it never changes afterwards
+  private ComparisonScope scope;
 
   static DualValue rootDualValue(Object actual, Object expected) {
     return new DualValue(rootFieldLocation(), actual, expected, null);
@@ -208,7 +209,7 @@ public final class DualValue {
     return isActualJavaType() || isExpectedJavaType();
   }
 
-  private static boolean isJavaType(Object o) {
+  static boolean isJavaType(Object o) {
     if (o == null) return false;
     String className = o.getClass().getName();
     return className.startsWith("java.")
@@ -570,6 +571,20 @@ public final class DualValue {
     return isContainer(expected);
   }
 
+  static boolean isContainer(Object o) {
+    return o instanceof Iterable ||
+           o instanceof Map ||
+           o instanceof Optional ||
+           o instanceof AtomicReference ||
+           o instanceof AtomicReferenceArray ||
+           o instanceof AtomicBoolean ||
+           o instanceof AtomicInteger ||
+           o instanceof AtomicIntegerArray ||
+           o instanceof AtomicLong ||
+           o instanceof AtomicLongArray ||
+           isArray(o);
+  }
+
   /**
    * Checks whether neither value is {@code null}.
    *
@@ -633,6 +648,23 @@ public final class DualValue {
     return !canonicalName.startsWith("java.lang");
   }
 
+  /// Returns what to do with this value, see [ComparisonScope].
+  ComparisonScope scope(RecursiveComparisonConfiguration configuration) {
+    if (scope == null) scope = configuration.determineScopeOf(this);
+    return scope;
+  }
+
+  DualValue parent() {
+    return parentDualValue;
+  }
+
+  /// Returns true if this is a map key, false for the values found inside a key contrary to [#isKeyMapDualValue()].
+  ///
+  /// For example, with `{ Key("k", id=1) : "Ann" }` it returns true for `Key("k", id=1)` and false for `"k"`, `1` and `"Ann"`.
+  boolean isMapKeyItself() {
+    return isKeyMapDualValue && (parentDualValue == null || !parentDualValue.isKeyMapDualValue);
+  }
+
   boolean hasAncestor(DualValue dualValue) {
     DualValue ancestorDualValue = parentDualValue;
     while (ancestorDualValue != null) {
@@ -651,14 +683,10 @@ public final class DualValue {
     return false;
   }
 
-  boolean hasAncestorOrIsOfTypeIn(Set<Class<?>> types) {
-    DualValue dualValue = this;
-    while (dualValue != null) {
-      Object value = dualValue.actual != null ? dualValue.actual : dualValue.expected;
-      if (value != null && types.contains(value.getClass())) return true;
-      dualValue = dualValue.parentDualValue;
-    }
-    return false;
+  // the type is the one of actual, or of expected if actual is null
+  boolean isOfTypeIn(Set<Class<?>> types) {
+    Object value = actual != null ? actual : expected;
+    return value != null && types.contains(value.getClass());
   }
 
   /**

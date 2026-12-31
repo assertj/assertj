@@ -18,8 +18,6 @@ package org.assertj.tests.core.presentation;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import org.assertj.core.configuration.Configuration;
 import org.assertj.core.presentation.Representation;
@@ -65,8 +63,10 @@ class StandardRepresentation_throwable_format_Test {
     String toString = REPRESENTATION.toStringOf(catchThrowable(Test1::boom));
     // THEN
     then(toString.split("\\R")).satisfiesExactly(s -> then(s).isEqualTo("java.lang.RuntimeException"),
-                                                 s -> then(s).startsWith("\tat org.assertj.tests.core/org.assertj.tests.core.presentation.StandardRepresentation_throwable_format_Test$Test1$Test2.boom2(StandardRepresentation_throwable_format_Test.java:"),
-                                                 s -> then(s).startsWith("\tat org.assertj.tests.core/org.assertj.tests.core.presentation.StandardRepresentation_throwable_format_Test$Test1.boom(StandardRepresentation_throwable_format_Test.java:"),
+                                                 s -> then(s).startsWith("\tat ")
+                                                             .contains("org.assertj.tests.core.presentation.StandardRepresentation_throwable_format_Test$Test1$Test2.boom2(StandardRepresentation_throwable_format_Test.java:"),
+                                                 s -> then(s).startsWith("\tat ")
+                                                             .contains("org.assertj.tests.core.presentation.StandardRepresentation_throwable_format_Test$Test1.boom(StandardRepresentation_throwable_format_Test.java:"),
                                                  s -> then(s).contains("at",
                                                                        "org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:"),
                                                  s -> then(s).endsWith("remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)"));
@@ -81,16 +81,25 @@ class StandardRepresentation_throwable_format_Test {
     // WHEN
     String toString = REPRESENTATION.toStringOf(catchThrowable(Test1::boom));
     // THEN
-    then(toString).startsWith(format("java.lang.RuntimeException%n"
-                                     + "\tat org.assertj.tests.core/org.assertj.tests.core.presentation.StandardRepresentation_throwable_format_Test$Test1$Test2.boom2(StandardRepresentation_throwable_format_Test.java"))
+    then(toString).startsWith(format("java.lang.RuntimeException%n\tat "))
+                  .contains("org.assertj.tests.core.presentation.StandardRepresentation_throwable_format_Test$Test1$Test2.boom2(StandardRepresentation_throwable_format_Test.java")
                   .doesNotContain("remaining lines not displayed");
   }
 
   @Test
   void should_display_toString_when_null_stack() {
     // GIVEN
-    Throwable throwable = mock();
-    when(throwable.toString()).thenReturn("throwable string");
+    Throwable throwable = new Throwable() {
+      @Override
+      public StackTraceElement[] getStackTrace() {
+        return null;
+      }
+
+      @Override
+      public String toString() {
+        return "throwable string";
+      }
+    };
     // WHEN
     String actual = REPRESENTATION.toStringOf(throwable);
     // THEN

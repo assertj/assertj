@@ -19,12 +19,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldNotBeExactlyInstanceOf.shouldNotBeExactlyInstance;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verifyNoInteractions;
 
 import java.util.stream.Stream;
 
-import org.assertj.tests.core.testkit.StringStream;
 import org.junit.jupiter.api.Test;
 
 class ListAssert_isNotExactlyInstanceOf_Test {
@@ -32,22 +29,24 @@ class ListAssert_isNotExactlyInstanceOf_Test {
   @Test
   void should_pass_with_stream_without_consuming_it() {
     // GIVEN
-    StringStream actual = mock();
+    Stream<String> actual = Stream.of("Luke", "Leia");
     // WHEN
     assertThat(actual).isNotExactlyInstanceOf(Stream.class);
     // THEN
-    verifyNoInteractions(actual);
+    // toList() would throw an IllegalStateException if the assertion had consumed the stream
+    then(actual.toList()).containsExactly("Luke", "Leia");
   }
 
   @Test
   void should_fail_with_stream_without_consuming_it() {
     // GIVEN
-    StringStream actual = mock();
+    Stream<String> actual = Stream.of("Luke", "Leia");
     // WHEN
-    AssertionError assertionError = expectAssertionError(() -> assertThat(actual).isNotExactlyInstanceOf(StringStream.class));
+    AssertionError assertionError = expectAssertionError(() -> assertThat(actual).isNotExactlyInstanceOf(actual.getClass()));
     // THEN
-    then(assertionError).hasMessage(shouldNotBeExactlyInstance(actual, StringStream.class).create());
-    verifyNoInteractions(actual);
+    then(assertionError).hasMessage(shouldNotBeExactlyInstance(actual, actual.getClass()).create());
+    // toList() would throw an IllegalStateException if the assertion had consumed the stream
+    then(actual.toList()).containsExactly("Luke", "Leia");
   }
 
 }

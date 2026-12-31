@@ -33,7 +33,7 @@ class TextDescription_equals_hashCode_Test {
   private static TextDescription description;
 
   @BeforeAll
-  public static void setUpOnce() {
+  static void setUpOnce() {
     description = new TextDescription("Yoda");
   }
 

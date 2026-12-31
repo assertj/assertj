@@ -45,7 +45,7 @@ class ShouldBeEqual_newAssertionError_differentiating_expected_and_actual_Test {
   private Description description;
 
   @BeforeEach
-  public void setUp() {
+  void setUp() {
     description = new TestDescription("my test");
   }
 

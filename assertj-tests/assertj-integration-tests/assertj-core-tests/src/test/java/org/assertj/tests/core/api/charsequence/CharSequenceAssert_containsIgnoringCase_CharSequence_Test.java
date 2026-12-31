@@ -20,7 +20,6 @@ import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldContainCharSequence.shouldContainIgnoringCase;
 import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
-import static org.assertj.core.internal.ErrorMessages.charSequenceToLookForIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.tests.core.testkit.CaseInsensitiveStringComparator;
@@ -46,7 +45,7 @@ class CharSequenceAssert_containsIgnoringCase_CharSequence_Test {
     // WHEN
     var exception = catchNullPointerException(() -> assertThat("Yoda").containsIgnoringCase(null));
     // THEN
-    then(exception).hasMessage(charSequenceToLookForIsNull());
+    then(exception).hasMessage("The char sequence to look for should not be null");
   }
 
   @Test
@@ -84,7 +83,7 @@ class CharSequenceAssert_containsIgnoringCase_CharSequence_Test {
     var exception = catchNullPointerException(() -> assertThat("Yoda").usingComparator(CaseInsensitiveStringComparator.INSTANCE)
                                                                       .containsIgnoringCase(null));
     // THEN
-    then(exception).hasMessage(charSequenceToLookForIsNull());
+    then(exception).hasMessage("The char sequence to look for should not be null");
   }
 
   @Test

@@ -42,7 +42,7 @@ class RecursiveAssertionDriver_IterablePolicyTest extends AbstractRecursiveAsser
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = testObjectWithACollection();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("collection"));
   }
@@ -56,7 +56,7 @@ class RecursiveAssertionDriver_IterablePolicyTest extends AbstractRecursiveAsser
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = testObjectWithAnArray();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("array"));
   }
@@ -70,7 +70,7 @@ class RecursiveAssertionDriver_IterablePolicyTest extends AbstractRecursiveAsser
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = testObjectWithAnIterable();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("iterable"));
   }
@@ -84,7 +84,7 @@ class RecursiveAssertionDriver_IterablePolicyTest extends AbstractRecursiveAsser
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = testObjectWithACollection();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("collection").field("[0]"),
                                     rootFieldLocation().field("collection").field("[1]"));
@@ -99,7 +99,7 @@ class RecursiveAssertionDriver_IterablePolicyTest extends AbstractRecursiveAsser
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = testObjectWithAnArray();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("array").field("[0]"),
                                     rootFieldLocation().field("array").field("[1]"));
@@ -114,7 +114,7 @@ class RecursiveAssertionDriver_IterablePolicyTest extends AbstractRecursiveAsser
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = testObjectWithAnIterable();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("iterable").field("[0]"),
                                     rootFieldLocation().field("iterable").field("[1]"));
@@ -129,7 +129,7 @@ class RecursiveAssertionDriver_IterablePolicyTest extends AbstractRecursiveAsser
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = testObjectWithACollection();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("collection"),
                                     rootFieldLocation().field("collection").field("[0]"),
@@ -145,7 +145,7 @@ class RecursiveAssertionDriver_IterablePolicyTest extends AbstractRecursiveAsser
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = testObjectWithAnArray();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("array"),
                                     rootFieldLocation().field("array").field("[0]"),
@@ -161,7 +161,7 @@ class RecursiveAssertionDriver_IterablePolicyTest extends AbstractRecursiveAsser
     RecursiveAssertionDriver objectUnderTest = new RecursiveAssertionDriver(configuration);
     Object testObject = testObjectWithANullIterable();
     // WHEN
-    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingMockPredicate, testObject);
+    List<FieldLocation> failedFields = objectUnderTest.assertOverObjectGraph(failingPredicate, testObject);
     // THEN
     then(failedFields).containsOnly(rootFieldLocation().field("iterable"));
   }

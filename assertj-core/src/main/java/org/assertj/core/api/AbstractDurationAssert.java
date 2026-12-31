@@ -22,13 +22,13 @@ import static org.assertj.core.error.ShouldHaveDuration.shouldHaveMillis;
 import static org.assertj.core.error.ShouldHaveDuration.shouldHaveMinutes;
 import static org.assertj.core.error.ShouldHaveDuration.shouldHaveNanos;
 import static org.assertj.core.error.ShouldHaveDuration.shouldHaveSeconds;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.Duration;
 import java.util.function.Function;
 
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Objects;
 import org.assertj.core.presentation.StandardRepresentation;
 
 /**
@@ -305,7 +305,7 @@ public abstract class AbstractDurationAssert<SELF extends AbstractDurationAssert
    */
   public SELF isCloseTo(Duration expected, Duration allowedDifference) {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       checkArgument(expected != null, "expected duration should not be null");
       checkArgument(allowedDifference != null, "allowed difference duration should not be null");
       checkArgument(!allowedDifference.isNegative(), "allowed difference duration should be >= 0");

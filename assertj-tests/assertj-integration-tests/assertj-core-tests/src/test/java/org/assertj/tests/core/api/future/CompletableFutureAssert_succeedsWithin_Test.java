@@ -38,8 +38,8 @@ class CompletableFutureAssert_succeedsWithin_Test extends AbstractFutureTest {
     String value = "done";
     CompletableFuture<String> future = completedFuture(value);
     // WHEN/THEN
-    assertThat(future).succeedsWithin(1, MILLISECONDS)
-                      .isEqualTo(value);
+    then(future).succeedsWithin(1, MILLISECONDS)
+                .isEqualTo(value);
   }
 
   @Test
@@ -50,8 +50,8 @@ class CompletableFutureAssert_succeedsWithin_Test extends AbstractFutureTest {
     CompletableFuture<String> future = completedFutureAfter(value, sleepDuration, executorService);
     // WHEN/THEN
     // using the same duration would fail depending on when the thread executing the future is started
-    assertThat(future).succeedsWithin(sleepDuration + 100, MILLISECONDS)
-                      .isEqualTo(value);
+    then(future).succeedsWithin(sleepDuration + 100, MILLISECONDS)
+                .isEqualTo(value);
   }
 
   @Test
@@ -60,8 +60,8 @@ class CompletableFutureAssert_succeedsWithin_Test extends AbstractFutureTest {
     String value = "done";
     CompletableFuture<String> future = completedFuture(value);
     // WHEN/THEN
-    assertThat(future).succeedsWithin(1, MILLISECONDS, as(STRING))
-                      .startsWith("don");
+    then(future).succeedsWithin(1, MILLISECONDS, as(STRING))
+                .startsWith("don");
   }
 
   @Test

@@ -39,7 +39,7 @@ class FutureAssert_failsWithin_Test extends AbstractFutureTest {
     // GIVEN
     Future<String> future = futureCompletingAfter(ONE_SECOND, executorService);
     // WHEN/THEN
-    assertThat(future).failsWithin(Duration.ofMillis(50));
+    then(future).failsWithin(Duration.ofMillis(50));
   }
 
   @Test
@@ -47,7 +47,7 @@ class FutureAssert_failsWithin_Test extends AbstractFutureTest {
     // GIVEN
     Future<String> future = futureCompletingAfter(ONE_SECOND, executorService);
     // WHEN/THEN
-    assertThat(future).failsWithin(50, MILLISECONDS);
+    then(future).failsWithin(50, MILLISECONDS);
   }
 
   @Test
@@ -55,9 +55,9 @@ class FutureAssert_failsWithin_Test extends AbstractFutureTest {
     // GIVEN
     Future<String> future = futureCompletingAfter(ONE_SECOND, executorService);
     // WHEN/THEN
-    assertThat(future).failsWithin(Duration.ofMillis(50))
-                      .withThrowableOfType(TimeoutException.class)
-                      .withMessage(null);
+    then(future).failsWithin(Duration.ofMillis(50))
+                .withThrowableOfType(TimeoutException.class)
+                .withMessage(null);
   }
 
   @Test
@@ -65,10 +65,10 @@ class FutureAssert_failsWithin_Test extends AbstractFutureTest {
     // GIVEN
     Future<String> future = futureCompletingAfter(ONE_SECOND, executorService);
     // WHEN/THEN
-    assertThat(future).failsWithin(50, MILLISECONDS)
-                      .withThrowableThat()
-                      .isInstanceOf(TimeoutException.class)
-                      .withMessage(null);
+    then(future).failsWithin(50, MILLISECONDS)
+                .withThrowableThat()
+                .isInstanceOf(TimeoutException.class)
+                .withMessage(null);
   }
 
   @Test

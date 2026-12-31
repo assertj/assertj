@@ -15,17 +15,12 @@
  */
 package org.assertj.core.api.recursive.comparison;
 
-import static java.util.Arrays.stream;
-import static java.util.Objects.requireNonNull;
-import static java.util.stream.Collectors.toCollection;
+import static java.lang.reflect.Modifier.isTransient;
 import static java.util.stream.Collectors.toSet;
-import static org.assertj.core.util.introspection.ClassUtils.isInJavaLangPackage;
+import static org.assertj.core.util.introspection.ClassUtils.getDeclaredFieldsIncludingInherited;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
-import java.util.LinkedHashSet;
 import java.util.Set;
-import java.util.function.Predicate;
 
 /**
  * Base introspection strategy for recursive comparison.
@@ -47,18 +42,6 @@ public abstract class AbstractRecursiveComparisonIntrospectionStrategy implement
     return ignoreTransientFields;
   }
 
-  private Set<Field> getDeclaredFieldsIncludingInherited(Class<?> clazz) {
-    requireNonNull(clazz, "expecting Class parameter not to be null");
-    Set<Field> declaredFields = getDeclaredFields(clazz);
-    // get fields declared in superClass
-    Class<?> superClass = clazz.getSuperclass();
-    while (!isInJavaLangPackage(superClass)) {
-      declaredFields.addAll(getDeclaredFields(superClass));
-      superClass = superClass.getSuperclass();
-    }
-    return declaredFields;
-  }
-
   /**
    * Returns the names of the fields declared by the given class and its superclasses.
    *
@@ -67,18 +50,10 @@ public abstract class AbstractRecursiveComparisonIntrospectionStrategy implement
    */
   protected Set<String> getFieldsNames(Class<?> clazz) {
     return getDeclaredFieldsIncludingInherited(clazz).stream()
+                                                     .filter(field -> !(ignoreTransientFields
+                                                                        && isTransient(field.getModifiers())))
                                                      .map(Field::getName)
                                                      .collect(toSet());
-  }
-
-  private Set<Field> getDeclaredFields(Class<?> clazz) {
-    Field[] declaredFields = clazz.getDeclaredFields();
-    Predicate<Field> fieldPredicate = field -> !(field.isSynthetic() || Modifier.isStatic(field.getModifiers()));
-    if (ignoreTransientFields) {
-      fieldPredicate = fieldPredicate.and(field -> !Modifier.isTransient(field.getModifiers()));
-    }
-    return stream(declaredFields).filter(fieldPredicate)
-                                 .collect(toCollection(LinkedHashSet::new));
   }
 
 }

@@ -52,7 +52,6 @@ class ClassAssert_hasNoPackage_Test {
   @ParameterizedTest
   @MethodSource("nullPackageTypes")
   void should_pass_if_actual_has_no_package(Class<?> actual) {
-    // WHEN/THEN
     assertThat(actual).hasNoPackage();
   }
 

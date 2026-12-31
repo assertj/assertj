@@ -17,6 +17,13 @@ package org.assertj.core.api;
 
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
+import static org.assertj.core.internal.CommonValidations.assertNotNull;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBeforeOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.ZonedDateTime;
@@ -26,13 +33,9 @@ import java.time.format.DateTimeParseException;
 import java.time.temporal.TemporalUnit;
 import java.util.Comparator;
 
-import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.ChronoZonedDateTimeByInstantComparator;
-import org.assertj.core.internal.Comparables;
-import org.assertj.core.internal.Objects;
 
 /**
  * Base class for assertions on {@link ZonedDateTime} values.
@@ -41,6 +44,9 @@ import org.assertj.core.internal.Objects;
  */
 public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDateTimeAssert<SELF>> extends
     AbstractTemporalAssert<SELF, ZonedDateTime> {
+
+  private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = timeLineComparisonStrategy(ChronoZonedDateTime.timeLineOrder(),
+                                                                                                   "ChronoZonedDateTime.timeLineOrder()");
 
   /** Error message used when the date-time to compare is {@code null}. */
   public static final String NULL_DATE_TIME_PARAMETER_MESSAGE = "The ZonedDateTime to compare actual with should not be null";
@@ -85,7 +91,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isBefore(ZonedDateTime other) {
     assertDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsBefore(info, actual, other));
+    return executeAssertion(() -> assertIsBefore(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -152,7 +158,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isBeforeOrEqualTo(ZonedDateTime other) {
     assertDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsBeforeOrEqualTo(info, actual, other));
+    return executeAssertion(() -> assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -218,7 +224,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isAfterOrEqualTo(ZonedDateTime other) {
     assertDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsAfterOrEqualTo(info, actual, other));
+    return executeAssertion(() -> assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -285,7 +291,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isAfter(ZonedDateTime other) {
     assertDateTimeParameterIsNotNull(other);
-    return executeAssertion(() -> comparables.assertIsAfter(info, actual, other));
+    return executeAssertion(() -> assertIsAfter(info, comparisonStrategy, actual, other));
   }
 
   /**
@@ -351,13 +357,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   @Override
   public SELF isEqualTo(Object expected) {
-    return executeAssertion(() -> {
-      if (actual == null || expected == null) {
-        super.isEqualTo(expected);
-      } else {
-        comparables.assertEqual(info, actual, expected);
-      }
-    });
+    return super.isEqualTo(expected);
   }
 
   /**
@@ -420,13 +420,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   @Override
   public SELF isNotEqualTo(Object expected) {
-    return executeAssertion(() -> {
-      if (actual == null || expected == null) {
-        super.isNotEqualTo(expected);
-      } else {
-        comparables.assertNotEqual(info, actual, expected);
-      }
-    });
+    return super.isNotEqualTo(expected);
   }
 
   /**
@@ -461,87 +455,87 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return isNotEqualTo(parse(dateTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@link ZonedDateTime} is equal to one of the given {@link ZonedDateTime} <b>in the actual
-   * ZonedDateTime's {@link java.time.ZoneId}</b>.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2000-01-01T00:00:00Z")).isIn(parse("1999-12-31T23:59:59Z"),
-   *                                                parse("2000-01-01T00:00:00Z"));</code></pre>
-   *
-   * @param expected the given {@link ZonedDateTime}s to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is not in the given {@link ZonedDateTime}s.
-   */
+  /// Verifies that the actual [ZonedDateTime] is equal to one of the given [ZonedDateTime]s according to the comparator
+  /// in use, like [#isEqualTo(Object)].
+  ///
+  /// The default comparator compares the instants, so the same instant in another [java.time.ZoneId] is considered
+  /// equal.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isIn(parse("1999-12-31T23:59:59Z"),
+  ///                                                parse("2000-01-01T02:00:00+02:00"));
+  /// ```
+  ///
+  /// @param expected the given [ZonedDateTime]s to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `ZonedDateTime` is not in the given [ZonedDateTime]s.
   public SELF isIn(ZonedDateTime... expected) {
-    return isIn((Object[]) changeToActualTimeZone(expected));
+    return isIn((Object[]) expected);
   }
 
-  /**
-   * Same assertion as {@link #isIn(ZonedDateTime...)} but the {@link ZonedDateTime} are built from given String, which
-   * must follow <a
-   * href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME"
-   * >ISO date-time format</a> to allow calling {@link ZonedDateTime#parse(CharSequence, DateTimeFormatter)} method.
-   * <p>
-   * Note that the {@link ZonedDateTime}s created from the given Strings are built in the {@link java.time.ZoneId} of
-   * the {@link ZonedDateTime} to check.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String based representation of LocalDateTime
-   * assertThat(parse("2000-01-01T00:00:00Z")).isIn("1999-12-31T23:59:59Z",
-   *                                                "2000-01-01T00:00:00Z");</code></pre>
-   *
-   * @param dateTimesAsString String array representing {@link ZonedDateTime}s.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link ZonedDateTime}.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is not in the {@link ZonedDateTime}s built from given
-   *           Strings.
-   */
+  /// Same assertion as [#isIn(ZonedDateTime...)] but the [ZonedDateTime]s are built from the given Strings, which must
+  /// follow the [ISO date-time format][DateTimeFormatter#ISO_DATE_TIME] to allow calling
+  /// [ZonedDateTime#parse(CharSequence, DateTimeFormatter)].
+  ///
+  /// Example:
+  /// ```java
+  /// // use String based representation of ZonedDateTime
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isIn("1999-12-31T23:59:59Z",
+  ///                                                "2000-01-01T00:00:00Z");
+  /// ```
+  ///
+  /// @param dateTimesAsString String array representing [ZonedDateTime]s.
+  /// @return this assertion object.
+  /// @throws IllegalArgumentException if given String array is null or empty, or a String can't be converted to a
+  ///           [ZonedDateTime].
+  /// @throws AssertionError if the actual `ZonedDateTime` is not in the [ZonedDateTime]s built from given Strings.
   public SELF isIn(String... dateTimesAsString) {
     checkIsNotNullAndNotEmpty(dateTimesAsString);
     return isIn(convertToDateTimeArray(dateTimesAsString));
   }
 
-  /**
-   * Verifies that the actual {@link ZonedDateTime} is equal to one of the given {@link ZonedDateTime} <b>in the actual
-   * ZonedDateTime's {@link java.time.ZoneId}</b>.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2000-01-01T00:00:00Z")).isNotIn(parse("1999-12-31T23:59:59Z"),
-   *                                                   parse("2000-01-02T00:00:00Z"));</code></pre>
-   *
-   * @param expected the given {@link ZonedDateTime}s to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is not in the given {@link ZonedDateTime}s.
-   */
+  /// Verifies that the actual [ZonedDateTime] is not equal to any of the given [ZonedDateTime]s according to the
+  /// comparator in use, like [#isNotEqualTo(Object)].
+  ///
+  /// The default comparator compares the instants, so the same instant in another [java.time.ZoneId] is considered
+  /// equal.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isNotIn(parse("1999-12-31T23:59:59Z"),
+  ///                                                   parse("2000-01-02T00:00:00Z"));
+  ///
+  /// // assertion fails as 2000-01-01T02:00:00+02:00 is the same instant
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isNotIn(parse("1999-12-31T23:59:59Z"),
+  ///                                                   parse("2000-01-01T02:00:00+02:00"));
+  /// ```
+  ///
+  /// @param expected the given [ZonedDateTime]s to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `ZonedDateTime` is in the given [ZonedDateTime]s.
   public SELF isNotIn(ZonedDateTime... expected) {
-    return isNotIn((Object[]) changeToActualTimeZone(expected));
+    return isNotIn((Object[]) expected);
   }
 
-  /**
-   * Same assertion as {@link #isNotIn(ZonedDateTime...)} but the {@link ZonedDateTime} is built from given String,
-   * which must follow <a
-   * href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME"
-   * >ISO date-time format</a> to allow calling {@link ZonedDateTime#parse(CharSequence, DateTimeFormatter)} method.
-   * <p>
-   * Note that the {@link ZonedDateTime}s created from the given Strings are built in the {@link java.time.ZoneId} of
-   * the {@link ZonedDateTime} to check.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String based representation of ZonedDateTime
-   * assertThat(parse("2000-01-01T00:00:00Z")).isNotIn("1999-12-31T23:59:59Z",
-   *                                                   "2000-01-02T00:00:00Z");</code></pre>
-   *
-   * @param dateTimesAsString String array representing {@link ZonedDateTime}s.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link ZonedDateTime}.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is not equal to the {@link ZonedDateTime} built from
-   *           given String.
-   */
+  /// Same assertion as [#isNotIn(ZonedDateTime...)] but the [ZonedDateTime]s are built from the given Strings, which
+  /// must follow the [ISO date-time format][DateTimeFormatter#ISO_DATE_TIME] to allow calling
+  /// [ZonedDateTime#parse(CharSequence, DateTimeFormatter)].
+  ///
+  /// Example:
+  /// ```java
+  /// // use String based representation of ZonedDateTime
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isNotIn("1999-12-31T23:59:59Z",
+  ///                                                   "2000-01-02T00:00:00Z");
+  /// ```
+  ///
+  /// @param dateTimesAsString String array representing [ZonedDateTime]s.
+  /// @return this assertion object.
+  /// @throws IllegalArgumentException if given String array is null or empty, or a String can't be converted to a
+  ///           [ZonedDateTime].
+  /// @throws AssertionError if the actual `ZonedDateTime` is in the [ZonedDateTime]s built from given Strings.
   public SELF isNotIn(String... dateTimesAsString) {
     checkIsNotNullAndNotEmpty(dateTimesAsString);
     return isNotIn(convertToDateTimeArray(dateTimesAsString));
@@ -562,7 +556,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isInThePast() {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.isBefore(ZonedDateTime.now(actual.getZone())))
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeInThePast(actual));
     });
@@ -583,7 +577,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   public SELF isInTheFuture() {
     return executeAssertion(() -> {
-      Objects.instance().assertNotNull(info, actual);
+      assertNotNull(info, actual);
       if (!actual.isAfter(ZonedDateTime.now(actual.getZone())))
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeInTheFuture(actual));
     });
@@ -628,7 +622,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    * @since 3.7.1
    */
   public SELF isBetween(ZonedDateTime startInclusive, ZonedDateTime endInclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true));
+    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
   /**
@@ -708,7 +702,7 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(ZonedDateTime startExclusive, ZonedDateTime endExclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
   /**
@@ -778,32 +772,15 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return super.isCloseTo(other, offset);
   }
 
-  /** {@inheritDoc} */
   @Override
-  @CheckReturnValue
-  public SELF usingDefaultComparator() {
-    SELF self = super.usingDefaultComparator();
-    self.comparables = buildDefaultComparables();
-    return self;
-  }
-
-  private Comparables buildDefaultComparables() {
-    ChronoZonedDateTimeByInstantComparator defaultComparator = ChronoZonedDateTimeByInstantComparator.getInstance();
-    return new Comparables(new ComparatorBasedComparisonStrategy(defaultComparator, defaultComparator.description()));
+  ComparisonStrategy defaultComparisonStrategy() {
+    return DEFAULT_COMPARISON_STRATEGY;
   }
 
   private ZonedDateTime[] convertToDateTimeArray(String... dateTimesAsString) {
     ZonedDateTime[] dates = new ZonedDateTime[dateTimesAsString.length];
     for (int i = 0; i < dateTimesAsString.length; i++) {
       dates[i] = parse(dateTimesAsString[i]);
-    }
-    return dates;
-  }
-
-  private ZonedDateTime[] changeToActualTimeZone(ZonedDateTime... dateTimes) {
-    ZonedDateTime[] dates = new ZonedDateTime[dateTimes.length];
-    for (int i = 0; i < dateTimes.length; i++) {
-      dates[i] = sameInstantInActualTimeZone(dateTimes[i]);
     }
     return dates;
   }
@@ -824,12 +801,6 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return ZonedDateTime.parse(dateTimeAsString, DateTimeFormatter.ISO_DATE_TIME);
   }
 
-  private ZonedDateTime sameInstantInActualTimeZone(ZonedDateTime zonedDateTime) {
-    if (zonedDateTime == null) return null; // nothing to convert in actual's TZ
-    if (actual == null) return zonedDateTime; // no actual => let's keep zonedDateTime as it is.
-    return zonedDateTime.withZoneSameInstant(actual.getZone());
-  }
-
   /**
    * Check that the {@link ZonedDateTime} string representation to compare actual {@link ZonedDateTime} to is not null,
    * otherwise throws a {@link IllegalArgumentException} with an explicit message
@@ -843,61 +814,6 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
   }
 
   /**
-   * Returns true if both datetime are in the same year, month, day of month, hour and minute, false otherwise.
-   *
-   * @param actual the actual datetime. expected not be null
-   * @param other the other datetime. expected not be null
-   * @return true if both datetime are in the same year, month, day of month, hour and minute, false otherwise.
-   */
-  private static boolean areEqualIgnoringSeconds(ZonedDateTime actual, ZonedDateTime other) {
-    return areEqualIgnoringMinutes(actual, other) && actual.getMinute() == other.getMinute();
-  }
-
-  /**
-   * Returns true if both datetime are in the same year, month, day of month and hour, false otherwise.
-   *
-   * @param actual the actual datetime. expected not be null
-   * @param other the other datetime. expected not be null
-   * @return true if both datetime are in the same year, month, day of month and hour, false otherwise.
-   */
-  private static boolean areEqualIgnoringMinutes(ZonedDateTime actual, ZonedDateTime other) {
-    return haveSameYearMonthAndDayOfMonth(actual, other) && actual.getHour() == other.getHour();
-  }
-
-  /**
-   * Returns true if both datetime are in the same year, month and day of month, false otherwise.
-   *
-   * @param actual the actual datetime. expected not be null
-   * @param other the other datetime. expected not be null
-   * @return true if both datetime are in the same year, month and day of month, false otherwise
-   */
-  private static boolean haveSameYearMonthAndDayOfMonth(ZonedDateTime actual, ZonedDateTime other) {
-    return haveSameYearAndMonth(actual, other) && actual.getDayOfMonth() == other.getDayOfMonth();
-  }
-
-  /**
-   * Returns true if both datetime are in the same year and month, false otherwise.
-   *
-   * @param actual the actual datetime. expected not be null
-   * @param other the other datetime. expected not be null
-   * @return true if both datetime are in the same year and month, false otherwise
-   */
-  private static boolean haveSameYearAndMonth(ZonedDateTime actual, ZonedDateTime other) {
-    return haveSameYear(actual, other) && actual.getMonth() == other.getMonth();
-  }
-
-  /**
-   * Returns true if both datetime are in the same year, false otherwise.
-   *
-   * @param actual the actual datetime. expected not be null
-   * @param other the other datetime. expected not be null
-   * @return true if both datetime are in the same year, false otherwise
-   */
-  private static boolean haveSameYear(ZonedDateTime actual, ZonedDateTime other) {
-    return actual.getYear() == other.getYear();
-  }
-
-  /**
    * Creates a new {@link ZonedDateTime} assertion.
    *
    * @param actual the actual date-time to verify
@@ -905,7 +821,6 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
    */
   protected AbstractZonedDateTimeAssert(ZonedDateTime actual, Class<?> selfType) {
     super(actual, selfType);
-    comparables = buildDefaultComparables();
   }
 
 }

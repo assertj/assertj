@@ -43,7 +43,7 @@ class UriAssert_hasNoHost_Test {
     // GIVEN
     URI uri = new URI("file", null, "/home/user/Documents/hello-world.txt", null);
     // WHEN/THEN
-    assertThat(uri).hasNoHost();
+    then(uri).hasNoHost();
   }
 
   @Test

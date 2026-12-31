@@ -21,6 +21,8 @@ import static org.assertj.core.util.IterableUtil.sizeOf;
 import java.util.Comparator;
 import java.util.Iterator;
 
+import org.assertj.core.presentation.Representation;
+
 /**
  * Comparison strategy applying a comparator to iterable elements.
  *
@@ -68,7 +70,12 @@ public class IterableElementComparisonStrategy<T> extends StandardComparisonStra
 
   @Override
   public String asText() {
-    return "when comparing elements using %s".formatted(CONFIGURATION_PROVIDER.representation().toStringOf(elementComparator));
+    return asText(CONFIGURATION_PROVIDER.representation());
+  }
+
+  @Override
+  public String asText(Representation representation) {
+    return "when comparing elements using " + representation.toStringOf(elementComparator);
   }
 
   @Override

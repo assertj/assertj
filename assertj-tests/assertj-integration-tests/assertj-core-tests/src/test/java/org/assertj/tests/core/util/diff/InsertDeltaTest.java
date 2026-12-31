@@ -1,0 +1,58 @@
+/*
+ * Copyright 2012-2026 the original author or authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.assertj.tests.core.util.diff;
+
+import static java.lang.String.format;
+import static java.util.Arrays.asList;
+import static org.assertj.core.api.BDDAssertions.then;
+
+import java.util.Collections;
+import java.util.List;
+
+import org.assertj.core.util.diff.Chunk;
+import org.assertj.core.util.diff.Delta;
+import org.assertj.core.util.diff.InsertDelta;
+import org.junit.jupiter.api.Test;
+
+class InsertDeltaTest {
+
+  private static List<String> EMPTY_LIST = Collections.emptyList();
+
+  @Test
+  void test_get_type() {
+    // GIVEN
+    Chunk<String> chunk = new Chunk<>(1, EMPTY_LIST);
+    Delta<String> delta = new InsertDelta<>(chunk, chunk);
+    // WHEN
+    Delta.TYPE type = delta.getType();
+    // THEN
+    then(type).isEqualTo(Delta.TYPE.INSERT);
+  }
+
+  @Test
+  void test_to_string() {
+    // GIVEN
+    Chunk<String> chunk1 = new Chunk<>(0, EMPTY_LIST);
+    Chunk<String> chunk2 = new Chunk<>(1, asList("line1", "line2"));
+    Delta<String> delta = new InsertDelta<>(chunk1, chunk2);
+    // WHEN
+    String desc = delta.toString();
+    // THEN
+    then(desc).isEqualTo(format("Extra content at line 1:%n"
+                                + "  [\"line1\",%n"
+                                + "   \"line2\"]%n"));
+  }
+}

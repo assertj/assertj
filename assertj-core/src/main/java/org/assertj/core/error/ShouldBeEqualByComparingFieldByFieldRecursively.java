@@ -15,46 +15,17 @@
  */
 package org.assertj.core.error;
 
-import static java.lang.String.format;
 import static java.util.stream.Collectors.toList;
-import static org.assertj.core.util.Strings.escapePercent;
 import static org.assertj.core.util.Strings.join;
 
 import java.util.List;
 
 import org.assertj.core.api.recursive.comparison.ComparisonDifference;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
-import org.assertj.core.internal.DeepDifference.Difference;
-import org.assertj.core.internal.UnambiguousRepresentation;
 import org.assertj.core.presentation.Representation;
 
 /** Creates errors for recursive field-by-field comparison failures. */
 public class ShouldBeEqualByComparingFieldByFieldRecursively extends BasicErrorMessageFactory {
-
-  /**
-   * Creates an error from legacy recursive comparison differences.
-   *
-   * @param actual the actual object
-   * @param other the expected object
-   * @param differences the comparison differences
-   * @param representation the value representation
-   * @return the error message factory
-   */
-  public static ErrorMessageFactory shouldBeEqualByComparingFieldByFieldRecursive(Object actual, Object other,
-                                                                                  List<Difference> differences,
-                                                                                  Representation representation) {
-    List<String> descriptionOfDifferences = differences.stream()
-                                                       .map(difference -> describeDifference(difference, representation))
-                                                       .collect(toList());
-    return new ShouldBeEqualByComparingFieldByFieldRecursively("%n" +
-                                                               "Expecting actual:%n" +
-                                                               "  %s%n" +
-                                                               "to be equal to:%n" +
-                                                               "  %s%n" +
-                                                               "when recursively comparing field by field, but found the following difference(s):%n"
-                                                               + join(descriptionOfDifferences).with("%n".formatted()),
-                                                               actual, other);
-  }
 
   /**
    * Creates an error from recursive comparison differences.
@@ -74,7 +45,7 @@ public class ShouldBeEqualByComparingFieldByFieldRecursively extends BasicErrorM
                                                     .map(difference -> difference.multiLineDescription(representation))
                                                     .collect(toList())).with("%n%n".formatted());
     String recursiveComparisonConfigurationDescription = recursiveComparisonConfiguration.multiLineDescription(representation);
-    String differencesCount = differences.size() == 1 ? "difference:%n" : "%s differences:%n";
+    String differencesCount = differences.size() == 1 ? "difference:%n" : differences.size() + " differences:%n";
     // @format:off
     return new ShouldBeEqualByComparingFieldByFieldRecursively("%n" +
                                                                "Expecting actual:%n" +
@@ -83,30 +54,17 @@ public class ShouldBeEqualByComparingFieldByFieldRecursively extends BasicErrorM
                                                                "  %s%n" +
                                                                "when recursively comparing field by field, but found the following " + differencesCount +
                                                                "%n" +
-                                                               escapePercent(differencesDescription) + "%n" +
+                                                               "%s%n" +
                                                                "%n"+
                                                                "The recursive comparison was performed with this configuration:%n" +
-                                                               recursiveComparisonConfigurationDescription, // don't use %s to avoid AssertJ formatting String with ""
-                                                               actual, other, differences.size());
+                                                               "%s",
+                                                               actual, other, unquotedString(differencesDescription),
+                                                               unquotedString(recursiveComparisonConfigurationDescription));
     // @format:on
   }
 
   private ShouldBeEqualByComparingFieldByFieldRecursively(String message, Object... arguments) {
     super(message, arguments);
-  }
-
-  private static String describeDifference(Difference difference, Representation representation) {
-    UnambiguousRepresentation unambiguousRepresentation = new UnambiguousRepresentation(representation, difference.getActual(),
-                                                                                        difference.getOther());
-    String additionalInfo = difference.getDescription()
-                                      .map(desc -> "%n- reason  : %s".formatted(escapePercent(desc)))
-                                      .orElse("");
-    return format("%nPath to difference: <%s>%n" +
-                  "- actual  : %s%n" +
-                  "- expected: %s" + additionalInfo,
-                  join(difference.getPath()).with("."),
-                  escapePercent(unambiguousRepresentation.getActual()),
-                  escapePercent(unambiguousRepresentation.getExpected()));
   }
 
 }

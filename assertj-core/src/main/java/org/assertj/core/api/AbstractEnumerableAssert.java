@@ -15,10 +15,10 @@
  */
 package org.assertj.core.api;
 
-import static org.assertj.core.internal.Arrays.assertIsArray;
+import static org.assertj.core.internal.ArrayElementsAssertions.assertIsArray;
 
 import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.internal.Arrays;
+import org.assertj.core.internal.ArrayElementsAssertions;
 
 /**
  * Base implementation for Enumerable class assertions.
@@ -59,7 +59,7 @@ public abstract class AbstractEnumerableAssert<SELF extends AbstractEnumerableAs
   public SELF hasSameSizeAs(Object other) {
     return executeAssertion(() -> {
       assertIsArray(info, other);
-      new Arrays().assertHasSameSizeAs(info, actual, other);
+      ArrayElementsAssertions.assertHasSameSizeAs(info, actual, other);
     });
   }
 

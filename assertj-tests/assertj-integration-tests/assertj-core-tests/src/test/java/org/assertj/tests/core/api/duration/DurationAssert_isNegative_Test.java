@@ -56,7 +56,7 @@ class DurationAssert_isNegative_Test {
     // GIVEN
     Duration actual = Duration.ofSeconds(-1);
     // WHEN/THEN
-    assertThat(actual).isNegative();
+    then(actual).isNegative();
   }
 
 }

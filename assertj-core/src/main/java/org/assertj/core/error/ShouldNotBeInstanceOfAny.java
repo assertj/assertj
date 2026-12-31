@@ -15,8 +15,6 @@
  */
 package org.assertj.core.error;
 
-import static org.assertj.core.util.Throwables.getStackTrace;
-
 /**
  * Creates an error message indicating that an assertion that verifies that an object is not an instance of one or more types
  * failed.
@@ -41,6 +39,6 @@ public class ShouldNotBeInstanceOfAny extends BasicErrorMessageFactory {
   }
 
   private ShouldNotBeInstanceOfAny(Throwable throwable, Class<?>[] types) {
-    super("%nExpecting actual:%n  %s%nnot to be an instance of any of these types:%n  %s", getStackTrace(throwable), types);
+    super("%nExpecting actual:%n  %s%nnot to be an instance of any of these types:%n  %s", stackTraceOf(throwable), types);
   }
 }

@@ -56,7 +56,7 @@ public abstract class AbstractAtomicFieldUpdaterAssert<SELF extends AbstractAtom
     return executeAssertion(() -> {
       validate(expectedValue);
       VALUE actualValue = getActualValue(obj);
-      if (!objects.getComparisonStrategy().areEqual(actualValue, expectedValue)) {
+      if (!comparisonStrategy.areEqual(actualValue, expectedValue)) {
         throwAssertionError(shouldHaveValue(actual, actualValue, expectedValue, obj));
       }
     });

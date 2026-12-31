@@ -24,6 +24,7 @@ import static org.assertj.core.error.ShouldBeFile.shouldBeFile;
 import static org.assertj.core.error.ShouldHaveBinaryContent.shouldHaveBinaryContent;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
+import static org.junit.jupiter.api.condition.OS.LINUX;
 import static org.junit.jupiter.api.condition.OS.WINDOWS;
 
 import java.io.File;
@@ -33,10 +34,11 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import org.assertj.core.internal.BinaryDiffResult;
+import org.assertj.core.error.BinaryDiffResult;
 import org.assertj.tests.core.testkit.PathFactory;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.DisabledOnOs;
+import org.junit.jupiter.api.condition.EnabledOnOs;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -208,6 +210,16 @@ class FileAssert_hasSameBinaryContentAs_Test {
         then(fileInfo.getContents()).isEqualTo(expectedBytes);
       });
     });
+  }
+
+  @Test
+  @EnabledOnOs(LINUX)
+  void should_compare_the_contents_of_virtual_files_that_report_a_size_of_zero() throws IOException {
+    // GIVEN
+    Path actual = Path.of("/proc/version");
+    Path expected = Files.write(tempDir.resolve("expected"), Files.readAllBytes(actual));
+    // WHEN/THEN
+    then(actual.toFile()).hasSameBinaryContentAs(expected.toFile());
   }
 
   @Test

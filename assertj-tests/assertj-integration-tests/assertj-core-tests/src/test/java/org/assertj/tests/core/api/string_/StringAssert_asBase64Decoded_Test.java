@@ -25,11 +25,11 @@ import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.AbstractByteArrayAssert;
 import org.assertj.core.api.StringAssert;
-import org.assertj.tests.core.testkit.NavigationMethodBaseTest;
+import org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest;
 import org.junit.jupiter.api.Test;
 
 /// @author Stefano Cordio
-class StringAssert_asBase64Decoded_Test implements NavigationMethodBaseTest<StringAssert> {
+class StringAssert_asBase64Decoded_Test implements NavigationMethodWithComparatorBaseTest<StringAssert> {
 
   @Test
   void should_fail_if_actual_is_null() {

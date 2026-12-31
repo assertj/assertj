@@ -65,7 +65,8 @@ class StandardRepresentation_array_format_Test extends AbstractBaseRepresentatio
   }
 
   private static Stream<Arguments> should_format_primitive_array_source() {
-    return Stream.of(Arguments.of(new boolean[] { true, false }, "[true, false]"),
+    return Stream.of(Arguments.of(new int[0], "[]"),
+                     Arguments.of(new boolean[] { true, false }, "[true, false]"),
                      Arguments.of(new char[] { 'a', 'b' }, "['a', 'b']"),
                      Arguments.of(new double[] { 6.8, 8.3 }, "[6.8, 8.3]"),
                      Arguments.of(new float[] { 6.1f, 8.6f }, "[6.1f, 8.6f]"),

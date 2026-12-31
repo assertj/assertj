@@ -49,7 +49,7 @@ class FieldUtils {
    * @throws IllegalArgumentException if the class or field name is null
    * @throws IllegalAccessException if field exists but is not public
    */
-  static Field getField(final Class<?> cls, String fieldName, boolean forceAccess) throws IllegalAccessException {
+  private static Field getField(final Class<?> cls, String fieldName, boolean forceAccess) throws IllegalAccessException {
     checkArgument(cls != null, "The class must not be null");
     checkArgument(fieldName != null, "The field name must not be null");
     // Sun Java 1.3 has a bugged implementation of getField hence we write the

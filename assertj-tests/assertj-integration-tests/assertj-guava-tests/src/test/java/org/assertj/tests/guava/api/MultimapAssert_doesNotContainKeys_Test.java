@@ -41,13 +41,11 @@ class MultimapAssert_doesNotContainKeys_Test extends MultimapAssertBaseTest {
 
   @Test
   void should_pass_if_actual_does_not_contains_given_key() {
-    // WHEN/THEN
     assertThat(actual).doesNotContainKeys("apples");
   }
 
   @Test
   void should_pass_if_actual_does_not_contains_given_keys() {
-    // WHEN/THEN
     assertThat(actual).doesNotContainKeys("apples", "oranges");
   }
 

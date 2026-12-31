@@ -17,11 +17,13 @@ package org.assertj.tests.core.api.object;
 
 import static java.lang.String.CASE_INSENSITIVE_ORDER;
 import static java.lang.String.format;
+import static java.util.Comparator.comparing;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchNullPointerException;
 import static org.assertj.core.api.Assertions.from;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
+import static org.assertj.tests.core.testkit.AlwaysEqualComparator.ALWAYS_EQUALS;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.tests.core.testkit.Jedi;
@@ -99,6 +101,27 @@ class ObjectAssert_returns_Test {
     // WHEN/THEN
     then(yoda).usingComparatorForType(CASE_INSENSITIVE_ORDER, String.class)
               .returns("YODA", from(Jedi::getName));
+  }
+
+  @Test
+  void should_not_use_actual_comparator_to_compare_returned_value() {
+    // GIVEN
+    Jedi yoda = new Jedi("Yoda", "Green");
+    // WHEN/THEN
+    then(yoda).usingComparator(comparing(Jedi::getName))
+              .returns("Yoda", from(Jedi::getName));
+  }
+
+  @Test
+  void should_fail_if_returned_value_is_not_the_expected_value_even_if_actual_comparator_considers_all_values_equal() {
+    // GIVEN
+    Jedi yoda = new Jedi("Yoda", "Green");
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(yoda).usingComparator(ALWAYS_EQUALS)
+                                                                    .returns("Luke", from(Jedi::getName)));
+    // THEN
+    then(assertionError).hasMessage(format("%nexpected: \"Luke\"%n" +
+                                           " but was: \"Yoda\""));
   }
 
 }

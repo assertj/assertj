@@ -74,10 +74,10 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 import org.assertj.core.annotation.CheckReturnValue;
+import org.assertj.core.error.BinaryDiffResult;
+import org.assertj.core.error.DigestDiff;
 import org.assertj.core.internal.BinaryDiff;
-import org.assertj.core.internal.BinaryDiffResult;
 import org.assertj.core.internal.Diff;
-import org.assertj.core.internal.DigestDiff;
 import org.assertj.core.internal.FileContent;
 import org.assertj.core.util.diff.Delta;
 
@@ -1533,8 +1533,7 @@ public abstract class AbstractFileAssert<SELF extends AbstractFileAssert<SELF>> 
     try {
       var mismatch = BinaryFileDiff.compare(actual.toPath(), expected.toPath(), actual);
       if (mismatch != null)
-        throw assertionErrorCreator.assertionError(info, mismatch,
-                                                   FileContent.of(actual), FileContent.of(expected));
+        throw assertionErrorCreator.assertionError(info, mismatch, FileContent.of(actual), FileContent.of(expected));
     } catch (IOException ioe) {
       throw new UncheckedIOException(UNABLE_TO_COMPARE_FILE_CONTENTS.formatted(actual, expected), ioe);
     }

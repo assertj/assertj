@@ -22,7 +22,6 @@ import static org.assertj.core.error.OptionalShouldContain.shouldContain;
 import java.util.OptionalInt;
 
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Integers;
 
 /**
  * Assertions for {@link java.util.OptionalInt}.
@@ -35,9 +34,6 @@ import org.assertj.core.internal.Integers;
  */
 public abstract class AbstractOptionalIntAssert<SELF extends AbstractOptionalIntAssert<SELF>> extends
     AbstractAssertWithComparator<SELF, OptionalInt> {
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Integers integers = Integers.instance();
 
   /**
    * Creates a new {@link OptionalInt} assertion.

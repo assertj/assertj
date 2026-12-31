@@ -55,6 +55,15 @@ public class SoftThrowableTypeAssert<T extends Throwable> extends ThrowableTypeA
   }
 
   @Override
+  protected void checkThrowableIsNotOfExpectedType(Throwable throwable) {
+    try {
+      super.checkThrowableIsNotOfExpectedType(throwable);
+    } catch (AssertionError error) {
+      this.softAssertionsProvider.collectAssertionError(error);
+    }
+  }
+
+  @Override
   @CheckReturnValue
   public SoftThrowableTypeAssert<T> describedAs(Description description) {
     this.description = description;

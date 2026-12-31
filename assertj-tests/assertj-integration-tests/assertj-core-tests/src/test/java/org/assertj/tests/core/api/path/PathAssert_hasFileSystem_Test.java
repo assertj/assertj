@@ -21,23 +21,28 @@ import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveFileSystem.shouldHaveFileSystem;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.withSettings;
 
+import java.io.IOException;
 import java.nio.file.FileSystem;
+import java.nio.file.FileSystems;
 import java.nio.file.Path;
+import java.util.Map;
 
+import org.assertj.tests.core.testkit.PathWithNullFileSystem;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.opentest4j.AssertionFailedError;
 
 class PathAssert_hasFileSystem_Test {
+
+  @TempDir
+  Path tempDir;
 
   @Test
   void should_fail_if_actual_path_is_null() {
     // GIVEN
     Path actual = null;
-    FileSystem expectedFileSystem = mock(FileSystem.class, withSettings().stubOnly());
+    FileSystem expectedFileSystem = FileSystems.getDefault();
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(actual).hasFileSystem(expectedFileSystem));
     // THEN
@@ -47,9 +52,7 @@ class PathAssert_hasFileSystem_Test {
   @Test
   void should_fail_if_expected_filesystem_is_null() {
     // GIVEN
-    Path actual = mock(Path.class, withSettings().stubOnly());
-    FileSystem actualFileSystem = mock(FileSystem.class, withSettings().stubOnly());
-    given(actual.getFileSystem()).willReturn(actualFileSystem);
+    Path actual = Path.of("actual");
     FileSystem expectedFileSystem = null;
     // WHEN
     var npe = catchNullPointerException(() -> assertThat(actual).hasFileSystem(expectedFileSystem));
@@ -60,9 +63,8 @@ class PathAssert_hasFileSystem_Test {
   @Test
   void should_fail_if_actual_filesystem_is_null() {
     // GIVEN
-    Path actual = mock(Path.class, withSettings().stubOnly());
-    given(actual.getFileSystem()).willReturn(null);
-    FileSystem expectedFileSystem = mock(FileSystem.class, withSettings().stubOnly());
+    Path actual = new PathWithNullFileSystem();
+    FileSystem expectedFileSystem = FileSystems.getDefault();
     // WHEN
     var npe = catchNullPointerException(() -> assertThat(actual).hasFileSystem(expectedFileSystem));
     // THEN
@@ -70,30 +72,32 @@ class PathAssert_hasFileSystem_Test {
   }
 
   @Test
-  void should_fail_if_file_systems_differ() {
+  void should_fail_if_file_systems_differ() throws IOException {
     // GIVEN
-    Path actual = mock(Path.class, withSettings().stubOnly());
-    FileSystem actualFileSystem = mock(FileSystem.class, withSettings().stubOnly());
-    given(actual.getFileSystem()).willReturn(actualFileSystem);
-    FileSystem expectedFileSystem = mock(FileSystem.class, withSettings().stubOnly());
-    // WHEN
-    var assertionError = expectAssertionError(() -> assertThat(actual).hasFileSystem(expectedFileSystem));
-    // THEN
-    then(assertionError).hasMessage(shouldHaveFileSystem(actual, expectedFileSystem).create())
-                        .isInstanceOf(AssertionFailedError.class)
-                        .extracting(AssertionFailedError.class::cast)
-                        .satisfies(failure -> then(failure.getActual().getEphemeralValue()).isSameAs(actualFileSystem))
-                        .satisfies(failure -> then(failure.getExpected().getEphemeralValue()).isSameAs(expectedFileSystem));
+    Path actual = Path.of("actual");
+    try (FileSystem expectedFileSystem = newZipFileSystem()) {
+      // WHEN
+      var assertionError = expectAssertionError(() -> assertThat(actual).hasFileSystem(expectedFileSystem));
+      // THEN
+      then(assertionError).hasMessage(shouldHaveFileSystem(actual, expectedFileSystem).create())
+                          .isInstanceOf(AssertionFailedError.class)
+                          .extracting(AssertionFailedError.class::cast)
+                          .satisfies(failure -> then(failure.getActual().getEphemeralValue()).isSameAs(actual.getFileSystem()))
+                          .satisfies(failure -> then(failure.getExpected().getEphemeralValue()).isSameAs(expectedFileSystem));
+    }
   }
 
   @Test
   void should_pass_if_file_systems_are_same() {
     // GIVEN
-    Path actual = mock(Path.class, withSettings().stubOnly());
-    FileSystem actualFileSystem = mock(FileSystem.class, withSettings().stubOnly());
-    given(actual.getFileSystem()).willReturn(actualFileSystem);
+    Path actual = Path.of("actual");
+    FileSystem actualFileSystem = actual.getFileSystem();
     // WHEN/THEN
     then(actual).hasFileSystem(actualFileSystem);
+  }
+
+  private FileSystem newZipFileSystem() throws IOException {
+    return FileSystems.newFileSystem(tempDir.resolve("test.zip"), Map.of("create", "true"));
   }
 
 }

@@ -18,6 +18,7 @@ package org.assertj.tests.core.error;
 import static java.lang.String.format;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldOnlyHaveElementsOfTypes.shouldOnlyHaveElementsOfTypes;
+import static org.assertj.core.presentation.HexadecimalRepresentation.HEXA_REPRESENTATION;
 import static org.assertj.core.util.Arrays.array;
 import static org.assertj.core.util.Lists.list;
 
@@ -47,6 +48,16 @@ class ShouldOnlyHaveElementsOfTypes_create_Test {
                                    "  [java.lang.Number, java.lang.Long]%n" +
                                    "but these elements are not:%n" +
                                    "  [\"Yoda\" (java.lang.String), \"Luke\" (java.lang.String)]"));
+  }
+
+  @Test
+  void should_describe_non_matching_elements_with_given_representation() {
+    // GIVEN
+    ErrorMessageFactory factory = shouldOnlyHaveElementsOfTypes(list(42), array(String.class), list(42));
+    // WHEN
+    String message = factory.create(new TestDescription("Test"), HEXA_REPRESENTATION);
+    // THEN
+    then(message).contains("[0x0000_002A (java.lang.Integer)]");
   }
 
 }

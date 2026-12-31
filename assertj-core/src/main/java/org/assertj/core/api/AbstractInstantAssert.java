@@ -21,6 +21,12 @@ import static org.assertj.core.error.ShouldBeBefore.shouldBeBefore;
 import static org.assertj.core.error.ShouldBeBeforeOrEqualTo.shouldBeBeforeOrEqualTo;
 import static org.assertj.core.error.ShouldBeInTheFuture.shouldBeInTheFuture;
 import static org.assertj.core.error.ShouldBeInThePast.shouldBeInThePast;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfter;
+import static org.assertj.core.internal.ComparableAssertions.assertIsAfterOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBefore;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBeforeOrEqualTo;
+import static org.assertj.core.internal.ComparableAssertions.assertIsBetween;
+import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBetween;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.Instant;
@@ -65,6 +71,10 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     return executeAssertion(() -> {
       isNotNull();
       assertInstantParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        assertIsBefore(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (!actual.isBefore(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeBefore(actual, other));
       }
@@ -113,6 +123,10 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     return executeAssertion(() -> {
       isNotNull();
       assertInstantParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (actual.isAfter(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeBeforeOrEqualTo(actual, other));
       }
@@ -162,6 +176,10 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     return executeAssertion(() -> {
       isNotNull();
       assertInstantParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (actual.isBefore(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeAfterOrEqualTo(actual, other));
       }
@@ -210,6 +228,10 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     return executeAssertion(() -> {
       isNotNull();
       assertInstantParameterIsNotNull(other);
+      if (hasCustomComparator()) {
+        assertIsAfter(info, comparisonStrategy, actual, other);
+        return;
+      }
       if (!actual.isAfter(other)) {
         throw AssertionErrorCreator.instance().assertionError(info, shouldBeAfter(actual, other));
       }
@@ -405,7 +427,7 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
    * @since 3.7.1
    */
   public SELF isBetween(Instant startInclusive, Instant endInclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true));
+    return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
   /**
@@ -468,7 +490,7 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
    * @since 3.7.1
    */
   public SELF isStrictlyBetween(Instant startExclusive, Instant endExclusive) {
-    return executeAssertion(() -> comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false));
+    return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
   /**

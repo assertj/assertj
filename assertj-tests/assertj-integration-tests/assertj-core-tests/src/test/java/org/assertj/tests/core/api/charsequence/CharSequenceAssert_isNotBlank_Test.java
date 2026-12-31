@@ -38,7 +38,6 @@ class CharSequenceAssert_isNotBlank_Test {
       "\u202F"  // non-breaking space
   })
   void should_pass_if_actual_is_not_blank(String actual) {
-    // WHEN/THEN
     assertThat(actual).isNotBlank();
   }
 

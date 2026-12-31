@@ -19,8 +19,6 @@ import java.io.File;
 import java.io.InputStream;
 import java.nio.file.Path;
 
-import org.assertj.core.internal.BinaryDiffResult;
-
 /**
  * Creates an error message indicating that an assertion that verifies that a file/path has a given binary content failed.
  *
@@ -71,6 +69,16 @@ public class ShouldHaveBinaryContent extends BasicErrorMessageFactory {
     return new ShouldHaveBinaryContent(type, actual, offsetForMessage, describe(expectedByte), describe(actualByte));
   }
 
+  /// Creates a new [ShouldHaveBinaryContent] for files of different sizes.
+  ///
+  /// @param actual the actual file or path in the failed assertion.
+  /// @param expectedSize the expected size in bytes.
+  /// @param actualSize the actual size in bytes.
+  /// @return the created [ErrorMessageFactory].
+  public static ErrorMessageFactory shouldHaveSameBinarySize(Object actual, long expectedSize, long actualSize) {
+    return new ShouldHaveBinaryContent(actual, expectedSize, actualSize);
+  }
+
   private ShouldHaveBinaryContent(File actual, BinaryDiffResult diff) {
     this("File", actual, diff.offset, diff.expected, diff.actual);
   }
@@ -80,8 +88,13 @@ public class ShouldHaveBinaryContent extends BasicErrorMessageFactory {
   }
 
   private ShouldHaveBinaryContent(String type, Object actual, Object offset, String expectedByte, String actualByte) {
-    super("%n" + type + ":%n  %s%ndoes not have expected binary content at offset %s, expecting:%n  %s%nbut was:%n  %s",
-          actual, offset, expectedByte, actualByte);
+    super("%n%s:%n  %s%ndoes not have expected binary content at offset %s, expecting:%n  %s%nbut was:%n  %s",
+          unquotedString(type), actual, offset, expectedByte, actualByte);
+  }
+
+  private ShouldHaveBinaryContent(Object actual, long expectedSize, long actualSize) {
+    super("%nExpecting%n  %s%nto have the same binary content but sizes differ:%n  expected: %s bytes%n  actual: %s bytes",
+          actual, unquotedString(Long.toString(expectedSize)), unquotedString(Long.toString(actualSize)));
   }
 
   private static String describe(int value) {

@@ -19,14 +19,14 @@ import static java.lang.String.format;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveDigest.shouldHaveDigest;
 import static org.assertj.core.presentation.StandardRepresentation.STANDARD_REPRESENTATION;
-import static org.mockito.Mockito.mock;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.InputStream;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 
-import org.assertj.core.internal.DigestDiff;
+import org.assertj.core.error.DigestDiff;
 import org.assertj.tests.core.testkit.TestDescription;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -38,7 +38,7 @@ class ShouldHaveDigest_create_Test {
   private DigestDiff diff;
 
   @BeforeEach
-  public void setup() throws Exception {
+  void setup() throws Exception {
     diff = new DigestDiff("actualHex", "actualHex", MessageDigest.getInstance("MD5"));
   }
 
@@ -59,7 +59,7 @@ class ShouldHaveDigest_create_Test {
   @Test
   void should_create_error_message_with_Path() {
     // GIVEN
-    Path actual = mock(Path.class);
+    Path actual = Path.of("actual.png");
     // WHEN
     String message = shouldHaveDigest(actual, diff).create(TEST_DESCRIPTION, STANDARD_REPRESENTATION);
     // THEN
@@ -73,7 +73,7 @@ class ShouldHaveDigest_create_Test {
   @Test
   void should_create_error_message_with_InputStream() {
     // GIVEN
-    InputStream actual = mock(InputStream.class);
+    InputStream actual = new ByteArrayInputStream(new byte[0]);
     // WHEN
     String message = shouldHaveDigest(actual, diff).create(TEST_DESCRIPTION, STANDARD_REPRESENTATION);
     // THEN

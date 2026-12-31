@@ -15,19 +15,20 @@
  */
 package org.assertj.core.api;
 
-import static java.lang.Math.abs;
 import static org.assertj.core.error.OptionalDoubleShouldHaveValueCloseToOffset.shouldHaveValueCloseToOffset;
 import static org.assertj.core.error.OptionalDoubleShouldHaveValueCloseToPercentage.shouldHaveValueCloseToPercentage;
 import static org.assertj.core.error.OptionalShouldBeEmpty.shouldBeEmpty;
 import static org.assertj.core.error.OptionalShouldBePresent.shouldBePresent;
 import static org.assertj.core.error.OptionalShouldContain.shouldContain;
+import static org.assertj.core.internal.NumberAssertions.assertIsCloseTo;
+import static org.assertj.core.internal.NumberAssertions.assertIsCloseToPercentage;
 
 import java.util.OptionalDouble;
 
 import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.internal.Doubles;
+import org.assertj.core.internal.NumberType;
 
 /**
  * Assertions for {@link java.util.OptionalDouble}.
@@ -40,9 +41,6 @@ import org.assertj.core.internal.Doubles;
  */
 public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptionalDoubleAssert<SELF>>
     extends AbstractAssertWithComparator<SELF, OptionalDouble> {
-
-  // TODO reduce the visibility of the fields annotated with @VisibleForTesting
-  Doubles doubles = Doubles.instance();
 
   /**
    * Creates a new {@link OptionalDouble} assertion.
@@ -184,12 +182,13 @@ public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptional
     return executeAssertion(() -> {
       isNotNull();
       if (!actual.isPresent()) throwAssertionError(shouldHaveValueCloseToOffset(expectedValue));
-      // Reuses doubles functionality, catches potential assertion error and throw correct one
+      // Reuses numbers functionality, catches potential assertion error and throw correct one
       try {
-        doubles.assertIsCloseTo(info, actual.getAsDouble(), expectedValue, offset);
+        assertIsCloseTo(info, NumberType.DOUBLE, actual.getAsDouble(), expectedValue, offset);
       } catch (AssertionError assertionError) {
-        throwAssertionError(shouldHaveValueCloseToOffset(actual, expectedValue, offset,
-                                                         abs(expectedValue - actual.getAsDouble())));
+        // report the difference computed as the check did
+        double difference = NumberType.DOUBLE.absDiff(actual.getAsDouble(), expectedValue).doubleValue();
+        throwAssertionError(shouldHaveValueCloseToOffset(actual, expectedValue, offset, difference));
       }
     });
   }
@@ -222,7 +221,7 @@ public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptional
       isNotNull();
       if (!actual.isPresent()) throwAssertionError(shouldHaveValueCloseToPercentage(expectedValue));
       try {
-        doubles.assertIsCloseToPercentage(info, actual.getAsDouble(), expectedValue, percentage);
+        assertIsCloseToPercentage(info, NumberType.DOUBLE, actual.getAsDouble(), expectedValue, percentage);
       } catch (AssertionError assertionError) {
         throwAssertionError(shouldHaveValueCloseToPercentage(actual, expectedValue, percentage));
       }

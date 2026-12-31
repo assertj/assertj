@@ -67,7 +67,7 @@ public abstract class AbstractCollectionAssert<SELF extends AbstractCollectionAs
    */
   @Override
   public <ASSERT extends AbstractAssert<? extends ASSERT, ELEMENT>> AbstractCollectionAssert<?, ACTUAL, ELEMENT, ASSERT> withElementAssert(AssertFactory<ELEMENT, ASSERT> assertFactory) {
-    return new FactoryBasedAssert<>(actual, assertFactory);
+    return new FactoryBasedAssert<>(actual, assertFactory).withAssertionState(myself);
   }
 
   /**

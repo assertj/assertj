@@ -16,16 +16,17 @@
 package org.assertj.tests.core.api.throwable;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.error.ShouldHaveRootCause.shouldHaveRootCause;
 import static org.assertj.core.util.FailureMessages.actualIsNull;
 import static org.assertj.tests.core.util.AssertionsUtil.expectAssertionError;
 
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.ThrowableAssert;
-import org.assertj.tests.core.testkit.NavigationMethodBaseTest;
+import org.assertj.tests.core.testkit.NavigationMethodWithComparatorBaseTest;
 import org.junit.jupiter.api.Test;
 
-class ThrowableAssert_rootCause_Test implements NavigationMethodBaseTest<ThrowableAssert<Throwable>> {
+class ThrowableAssert_rootCause_Test implements NavigationMethodWithComparatorBaseTest<ThrowableAssert<Throwable>> {
 
   private final Throwable rootCause = new NullPointerException();
   private final Throwable cause = new RuntimeException(rootCause);
@@ -35,9 +36,9 @@ class ThrowableAssert_rootCause_Test implements NavigationMethodBaseTest<Throwab
     // GIVEN
     Throwable throwable = new Throwable(cause);
     // WHEN/THEN
-    assertThat(throwable).rootCause()
-                         .isNotSameAs(cause)
-                         .isSameAs(rootCause);
+    then(throwable).rootCause()
+                   .isNotSameAs(cause)
+                   .isSameAs(rootCause);
   }
 
   @Test
@@ -47,7 +48,7 @@ class ThrowableAssert_rootCause_Test implements NavigationMethodBaseTest<Throwab
     // WHEN
     var error = expectAssertionError(() -> assertThat(actual).rootCause());
     // THEN
-    assertThat(error).hasMessage(shouldHaveRootCause(actual).create());
+    then(error).hasMessage(shouldHaveRootCause(actual).create());
   }
 
   @Test
@@ -57,7 +58,7 @@ class ThrowableAssert_rootCause_Test implements NavigationMethodBaseTest<Throwab
     // WHEN
     var error = expectAssertionError(() -> assertThat(actual).rootCause());
     // THEN
-    assertThat(error).hasMessage(actualIsNull());
+    then(error).hasMessage(actualIsNull());
   }
 
   @Override

@@ -1,0 +1,20 @@
+name: assertj-guava
+title: AssertJ Guava
+version: true
+nav:
+  - modules/ROOT/nav.adoc
+ext:
+  collector:
+    - run:
+        - command: ./mvnw -q -pl assertj-guava io.spring.maven.antora:antora-component-version-maven-plugin:antora-component-version resources:copy-resources@antora-resources
+          local: true
+        # The compile phase is required due to https://github.com/apache/maven-javadoc-plugin/issues/1118
+        - command: ./mvnw -q -pl assertj-guava -am compile javadoc:javadoc
+          local: true
+      scan:
+        - dir: assertj-guava/target/antora
+        - dir: assertj-guava/target/reports/apidocs
+          clean: true
+          into: modules/ROOT/attachments/api
+        - dir: assertj-guava/src/test/java/example
+          into: modules/ROOT/examples/java/example
