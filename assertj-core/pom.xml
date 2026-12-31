@@ -75,6 +75,17 @@
           <artifactId>japicmp-maven-plugin</artifactId>
           <configuration>
             <dependencies>
+              <!-- JUnit 4 and Byte Buddy are only referenced by 4.0.0-M1: remove them once a newer release is available -->
+              <dependency>
+                <groupId>junit</groupId>
+                <artifactId>junit</artifactId>
+                <version>4.13.2</version>
+              </dependency>
+              <dependency>
+                <groupId>net.bytebuddy</groupId>
+                <artifactId>byte-buddy</artifactId>
+                <version>1.17.1</version>
+              </dependency>
               <dependency>
                 <groupId>org.hamcrest</groupId>
                 <artifactId>hamcrest</artifactId>
