@@ -48,7 +48,7 @@ class ThrowableAssert_hasMessageStartingWith_Test {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(actual).hasMessageStartingWith("expected start"));
     // THEN
-    then(assertionError).hasMessage(shouldStartWith(actual.getMessage(), "expected start").create());
+    then(assertionError).hasMessage(shouldStartWith(actual, "expected start").create());
   }
 
   @Test
@@ -58,7 +58,7 @@ class ThrowableAssert_hasMessageStartingWith_Test {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(actual).hasMessageStartingWith("expected start"));
     // THEN
-    then(assertionError).hasMessage(shouldStartWith(actual.getMessage(), "expected start").create());
+    then(assertionError).hasMessage(shouldStartWith(actual, "expected start").create());
   }
 
 }

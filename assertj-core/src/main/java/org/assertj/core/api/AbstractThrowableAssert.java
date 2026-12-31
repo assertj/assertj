@@ -1046,7 +1046,7 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
   private void assertHasMessageStartingWith(String description) {
     isNotNull();
     if (actual.getMessage() != null && actual.getMessage().startsWith(description)) return;
-    throw assertionError(shouldStartWith(actual.getMessage(), description));
+    throw assertionError(shouldStartWith(actual, description));
   }
 
   private void assertHasMessageContaining(String description) {
