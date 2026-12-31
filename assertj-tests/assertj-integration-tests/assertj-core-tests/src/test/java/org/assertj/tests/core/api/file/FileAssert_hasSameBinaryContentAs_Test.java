@@ -15,6 +15,7 @@
  */
 package org.assertj.tests.core.api.file;
 
+import static java.nio.file.StandardOpenOption.WRITE;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchIllegalArgumentException;
 import static org.assertj.core.api.Assertions.catchNullPointerException;
@@ -30,6 +31,7 @@ import static org.junit.jupiter.api.condition.OS.WINDOWS;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.io.RandomAccessFile;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -213,6 +215,20 @@ class FileAssert_hasSameBinaryContentAs_Test {
   }
 
   @Test
+  void should_fail_without_file_info_when_the_files_are_too_big_to_attach() throws IOException {
+    // GIVEN
+    int size = 8 * 1024 * 1024 + 1;
+    Path actual = createFileOfSize("actual", size);
+    Path expected = createFileOfSize("expected", size);
+    Files.write(expected, new byte[] { 1 }, WRITE);
+    // WHEN
+    var error = expectAssertionError(() -> assertThat(actual.toFile()).hasSameBinaryContentAs(expected.toFile()));
+    // THEN
+    then(error).isNotInstanceOf(AssertionFailedError.class)
+               .hasMessage(shouldHaveBinaryContent(actual.toFile(), new BinaryDiffResult(0, 1, 0)).create());
+  }
+
+  @Test
   @EnabledOnOs(LINUX)
   void should_compare_the_contents_of_virtual_files_that_report_a_size_of_zero() throws IOException {
     // GIVEN
@@ -230,6 +246,14 @@ class FileAssert_hasSameBinaryContentAs_Test {
     File expected = createFile(content);
     // WHEN/THEN
     then(actual).hasSameBinaryContentAs(expected);
+  }
+
+  private Path createFileOfSize(String name, long size) throws IOException {
+    Path path = tempDir.resolve(name);
+    try (var file = new RandomAccessFile(path.toFile(), "rw")) {
+      file.setLength(size);
+    }
+    return path;
   }
 
   private File createFile(byte[] content) throws IOException {

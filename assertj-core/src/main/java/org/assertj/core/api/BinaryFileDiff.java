@@ -30,6 +30,7 @@ import org.assertj.core.error.ErrorMessageFactory;
 final class BinaryFileDiff {
 
   private static final int BUFFER_SIZE = 8192;
+  private static final long MAX_ATTACHED_SIZE = 8 * 1024 * 1024;
 
   private BinaryFileDiff() {}
 
@@ -61,6 +62,12 @@ final class BinaryFileDiff {
         offset += expectedLength;
       }
     }
+  }
+
+  /// Returns whether both files are small enough to load their contents in an assertion error, where IDEs use them to show
+  /// a file diff.
+  static boolean canAttachContents(Path actual, Path expected) throws IOException {
+    return Files.size(actual) <= MAX_ATTACHED_SIZE && Files.size(expected) <= MAX_ATTACHED_SIZE;
   }
 
   private static boolean hasStorageCapacity(Path path) {

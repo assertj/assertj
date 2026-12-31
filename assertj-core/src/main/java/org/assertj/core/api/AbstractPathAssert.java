@@ -2293,8 +2293,10 @@ public abstract class AbstractPathAssert<SELF extends AbstractPathAssert<SELF>> 
     assertIsReadable();
     try {
       var mismatch = BinaryFileDiff.compare(actual, expected, actual);
-      if (mismatch != null)
+      if (mismatch != null) {
+        if (!BinaryFileDiff.canAttachContents(actual, expected)) throw assertionError(mismatch);
         throw assertionErrorCreator.assertionError(info, mismatch, FileContent.of(actual), FileContent.of(expected));
+      }
     } catch (IOException e) {
       throw new UncheckedIOException(UNABLE_TO_COMPARE_PATH_CONTENTS.formatted(actual, expected), e);
     }

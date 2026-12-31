@@ -1532,8 +1532,10 @@ public abstract class AbstractFileAssert<SELF extends AbstractFileAssert<SELF>> 
     assertIsFile();
     try {
       var mismatch = BinaryFileDiff.compare(actual.toPath(), expected.toPath(), actual);
-      if (mismatch != null)
+      if (mismatch != null) {
+        if (!BinaryFileDiff.canAttachContents(actual.toPath(), expected.toPath())) throw assertionError(mismatch);
         throw assertionErrorCreator.assertionError(info, mismatch, FileContent.of(actual), FileContent.of(expected));
+      }
     } catch (IOException ioe) {
       throw new UncheckedIOException(UNABLE_TO_COMPARE_FILE_CONTENTS.formatted(actual, expected), ioe);
     }
