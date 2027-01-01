@@ -15,18 +15,15 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for arrays of {@code byte}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(byte[])}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for arrays of `byte`s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(byte\[\])].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class ByteArrayAssert extends AbstractByteArrayAssert<ByteArrayAssert> {
 
   /**

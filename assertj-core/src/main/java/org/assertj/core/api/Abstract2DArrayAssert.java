@@ -56,25 +56,25 @@ public abstract class Abstract2DArrayAssert<SELF extends Abstract2DArrayAssert<S
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the actual 2D array is <b>deeply</b> equal to the given one.
-   * <p>
-   * Two arrays are considered deeply equal if both are {@code null}
-   * or if they refer to arrays that contain the same number of elements and
-   * all corresponding pairs of elements in the two arrays are deeply equal.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new int[][] {{1, 2}, {3, 4}}).isDeepEqualTo(new int[][] {{1, 2}, {3, 4}});
-   *
-   * // assertions will fail
-   * assertThat(new int[][] {{1, 2}, {3, 4}}).isDeepEqualTo(new int[][] {{1, 2}, {9, 10}});
-   * assertThat(new int[][] {{1, 2}, {3, 4}}).isDeepEqualTo(new int[][] {{1, 2, 3}, {4}});</code></pre>
-   *
-   * @param expected the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual 2D array is not deeply equal to the given one.
-   */
+  /// Verifies that the actual 2D array is **deeply** equal to the given one.
+  ///
+  /// Two arrays are considered deeply equal if both are `null`
+  /// or if they refer to arrays that contain the same number of elements and
+  /// all corresponding pairs of elements in the two arrays are deeply equal.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new int[][] { { 1, 2 }, { 3, 4 } }).isDeepEqualTo(new int[][] { { 1, 2 }, { 3, 4 } });
+  ///
+  /// // assertions will fail
+  /// assertThat(new int[][] { { 1, 2 }, { 3, 4 } }).isDeepEqualTo(new int[][] { { 1, 2 }, { 9, 10 } });
+  /// assertThat(new int[][] { { 1, 2 }, { 3, 4 } }).isDeepEqualTo(new int[][] { { 1, 2, 3 }, { 4 } });
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual 2D array is not deeply equal to the given one.
   public abstract SELF isDeepEqualTo(ACTUAL expected);
 
   void assertNullOrEmpty() {

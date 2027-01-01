@@ -15,18 +15,15 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for arrays of {@code short}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(short[])}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for arrays of `short`s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(short\[\])].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class ShortArrayAssert extends AbstractShortArrayAssert<ShortArrayAssert> {
 
   /**

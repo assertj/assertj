@@ -76,98 +76,99 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
     return executeAssertion(() -> ArrayElementsAssertions.assertNotEmpty(info, assertionErrorCreator, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).hasSize(3);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3, 4 }).hasSize(3);</code></pre>
-   */
+  /// {@inheritDoc}
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).hasSize(3);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3, 4 }).hasSize(3);
+  /// ```
+  /// 
   @Override
   public SELF hasSize(int expected) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSize(info, actual, expected));
   }
 
-  /**
-   * Verifies that the number of values in the actual array is greater than the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 2, 3 }).hasSizeGreaterThan(1);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 8 }).hasSizeGreaterThan(1);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual array is not greater than the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual array is greater than the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 2, 3 }).hasSizeGreaterThan(1);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 8 }).hasSizeGreaterThan(1);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual array is not greater than the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeGreaterThan(int boundary) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThan(info, actual, boundary));
   }
 
-  /**
-   * Verifies that the number of values in the actual group is greater than or equal to the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 17, 1 }).hasSizeGreaterThanOrEqualTo(1)
-   *                                 .hasSizeGreaterThanOrEqualTo(2);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 3 }).hasSizeGreaterThanOrEqualTo(2);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual array is not greater than or equal to the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual group is greater than or equal to the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 17, 1 }).hasSizeGreaterThanOrEqualTo(1)
+  ///                                 .hasSizeGreaterThanOrEqualTo(2);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 3 }).hasSizeGreaterThanOrEqualTo(2);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual array is not greater than or equal to the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeGreaterThanOrEqualTo(int boundary) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
   }
 
-  /**
-   * Verifies that the number of values in the actual array is less than the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 2, 9 }).hasSizeLessThan(3);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 100, 101 }).hasSizeLessThan(1);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual array is not less than the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual array is less than the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 2, 9 }).hasSizeLessThan(3);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 100, 101 }).hasSizeLessThan(1);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual array is not less than the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeLessThan(int boundary) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThan(info, actual, boundary));
   }
 
-  /**
-   * Verifies that the number of values in the actual array is less than or equal to the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 56, 57 }).hasSizeLessThanOrEqualTo(3)
-   *                                  .hasSizeLessThanOrEqualTo(2);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 42, 43 }).hasSizeLessThanOrEqualTo(1);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual array is not less than or equal to the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual array is less than or equal to the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 56, 57 }).hasSizeLessThanOrEqualTo(3)
+  ///                                  .hasSizeLessThanOrEqualTo(2);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 42, 43 }).hasSizeLessThanOrEqualTo(1);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual array is not less than or equal to the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeLessThanOrEqualTo(int boundary) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
@@ -195,149 +196,150 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
   }
 
-  /**
-   * Verifies that the actual group has the same size as given {@link Iterable}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 95, 96 }).hasSameSizeAs(Arrays.asList(2, 3));
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 126, 127 }).hasSameSizeAs(Arrays.asList(1, 2, 3));</code></pre>
-   */
+  /// Verifies that the actual group has the same size as given [Iterable].
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 95, 96 }).hasSameSizeAs(Arrays.asList(2, 3));
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 126, 127 }).hasSameSizeAs(Arrays.asList(1, 2, 3));
+  /// ```
+  /// 
   @Override
   public SELF hasSameSizeAs(Iterable<?> other) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, actual, other));
   }
 
-  /**
-   * Verifies that the actual array contains the given values, in any order.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).contains((byte) 1, (byte) 2);
-   * assertThat(new byte[] { 1, 2, 3 }).contains((byte) 3, (byte) 1);
-   * assertThat(new byte[] { 1, 2, 3 }).contains((byte) 1, (byte) 3, (byte) 2);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).contains((byte) 1, (byte) 4);
-   * assertThat(new byte[] { 1, 2, 3 }).contains((byte) 4, (byte) 7);</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws AssertionError       if the actual array does not contain the given values.
-   */
+  /// Verifies that the actual array contains the given values, in any order.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).contains((byte) 1, (byte) 2);
+  /// assertThat(new byte[] { 1, 2, 3 }).contains((byte) 3, (byte) 1);
+  /// assertThat(new byte[] { 1, 2, 3 }).contains((byte) 1, (byte) 3, (byte) 2);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).contains((byte) 1, (byte) 4);
+  /// assertThat(new byte[] { 1, 2, 3 }).contains((byte) 4, (byte) 7);
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array does not contain the given values.
   public SELF contains(byte... values) {
     return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
                                                                          actual, values));
   }
 
-  /**
-   * Verifies that the actual array contains the values of the given array, in any order.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).contains(new Byte[] { 1,  2 });
-   * assertThat(new byte[] { 1, 2, 3 }).contains(new Byte[] { 3,  1 });
-   * assertThat(new byte[] { 1, 2, 3 }).contains(new Byte[] { 1,  3,  2 });
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).contains(new Byte[] { 1,  4 });
-   * assertThat(new byte[] { 1, 2, 3 }).contains(new Byte[] { 4,  7 });</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws AssertionError       if the actual array does not contain the given values.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual array contains the values of the given array, in any order.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(new Byte[] { 1, 2 });
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(new Byte[] { 3, 1 });
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(new Byte[] { 1, 3, 2 });
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(new Byte[] { 1, 4 });
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(new Byte[] { 4, 7 });
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array does not contain the given values.
+  /// @since 3.19.0
   public SELF contains(Byte[] values) {
     requireNonNullParameter(values, "values");
     return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
                                                                          actual, toPrimitiveByteArray(values)));
   }
 
-  /**
-   * Verifies that the actual array contains the given values, in any order.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).contains(1, 2);
-   * assertThat(new byte[] { 1, 2, 3 }).contains(3, 1);
-   * assertThat(new byte[] { 1, 2, 3 }).contains(1, 3, 2);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).contains(1, 4);
-   * assertThat(new byte[] { 1, 2, 3 }).contains(4, 7);</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws AssertionError       if the actual array does not contain the given values.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual array contains the given values, in any order.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(1, 2);
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(3, 1);
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(1, 3, 2);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(1, 4);
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(4, 7);
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array does not contain the given values.
+  /// @since 2.6.0 / 3.6.0
   public SELF contains(int... values) {
     return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
                                                                          actual, toByteArray(values)));
   }
 
-  /**
-   * Verifies that the actual array contains only the given values and nothing else, in any order.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnly((byte) 1, (byte) 2, (byte) 3);
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnly((byte) 2, (byte) 3, (byte) 1);
-   * assertThat(new byte[] { 1, 1, 2 }).containsOnly((byte) 1, (byte) 2);
-   *
-   * // assertions will fail
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnly((byte) 1, (byte) 2, (byte) 3, (byte) 4);
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnly((byte) 4, (byte) 7);</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws AssertionError       if the actual array does not contain the given values, i.e. the actual array contains
-   *                              some or none of the given values, or the actual array contains more values than the
-   *                              given ones.
-   */
+  /// Verifies that the actual array contains only the given values and nothing else, in any order.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnly((byte) 1, (byte) 2, (byte) 3);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnly((byte) 2, (byte) 3, (byte) 1);
+  /// assertThat(new byte[] { 1, 1, 2 }).containsOnly((byte) 1, (byte) 2);
+  ///
+  /// // assertions will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnly((byte) 1, (byte) 2, (byte) 3, (byte) 4);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnly((byte) 4, (byte) 7);
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array does not contain the given values, i.e. the actual array contains
+  ///           some or none of the given values, or the actual array contains more values than the
+  ///           given ones.
   public SELF containsOnly(byte... values) {
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
                                                                              elementComparisonStrategy, actual, values));
   }
 
-  /**
-   * Verifies that the actual array contains only the values of the given array and nothing else, in any order.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnly(new Byte[] { 1,  2,  3 });
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnly(new Byte[] { 2,  3,  1 });
-   * assertThat(new byte[] { 1, 1, 2 }).containsOnly(new Byte[] { 1,  2 });
-   *
-   * // assertions will fail
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnly(new Byte[] { 1,  2,  3,  4 });
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnly(new Byte[] { 4,  7 });</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws AssertionError       if the actual array does not contain the given values, i.e. the actual array contains
-   *                              some or none of the given values, or the actual array contains more values than the
-   *                              given ones.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual array contains only the values of the given array and nothing else, in any order.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnly(new Byte[] { 1, 2, 3 });
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnly(new Byte[] { 2, 3, 1 });
+  /// assertThat(new byte[] { 1, 1, 2 }).containsOnly(new Byte[] { 1, 2 });
+  ///
+  /// // assertions will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnly(new Byte[] { 1, 2, 3, 4 });
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnly(new Byte[] { 4, 7 });
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array does not contain the given values, i.e. the actual array contains
+  ///           some or none of the given values, or the actual array contains more values than the
+  ///           given ones.
+  /// @since 3.19.0
   public SELF containsOnly(Byte[] values) {
     requireNonNullParameter(values, "values");
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
@@ -345,83 +347,83 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
                                                                              toPrimitiveByteArray(values)));
   }
 
-  /**
-   * Verifies that the actual array contains only the given values and nothing else, in any order.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnly(1, 2, 3);
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnly(2, 3, 1);
-   * assertThat(new byte[] { 1, 1, 2 }).containsOnly(1, 2);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnly(1, 2, 3, 4);
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnly(4, 7);</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws AssertionError       if the actual array does not contain the given values, i.e. the actual array contains
-   *                              some or none of the given values, or the actual array contains more values than the
-   *                              given ones.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual array contains only the given values and nothing else, in any order.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnly(1, 2, 3);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnly(2, 3, 1);
+  /// assertThat(new byte[] { 1, 1, 2 }).containsOnly(1, 2);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnly(1, 2, 3, 4);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnly(4, 7);
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array does not contain the given values, i.e. the actual array contains
+  ///           some or none of the given values, or the actual array contains more values than the
+  ///           given ones.
+  /// @since 2.6.0 / 3.6.0
   public SELF containsOnly(int... values) {
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnly(info, assertionErrorCreator,
                                                                              elementComparisonStrategy, actual,
                                                                              toByteArray(values)));
   }
 
-  /**
-   * Verifies that the actual array contains the given values only once.
-   * <p>
-   * Examples :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnlyOnce((byte) 1, (byte) 2);
-   *
-   * // assertions will fail
-   * assertThat(new byte[] { 1, 2, 1 }).containsOnlyOnce((byte) 1);
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnlyOnce((byte) 4);
-   * assertThat(new byte[] { 1, 2, 3, 3 }).containsOnlyOnce((byte) 0, (byte) 1, (byte) 2, (byte) 3, (byte) 4, (byte) 5);</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws AssertionError       if the actual group does not contain the given values, i.e. the actual group contains
-   *                              some or none of the given values, or the actual group contains more than once these
-   *                              values.
-   */
+  /// Verifies that the actual array contains the given values only once.
+  ///
+  /// Examples :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnlyOnce((byte) 1, (byte) 2);
+  ///
+  /// // assertions will fail
+  /// assertThat(new byte[] { 1, 2, 1 }).containsOnlyOnce((byte) 1);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnlyOnce((byte) 4);
+  /// assertThat(new byte[] { 1, 2, 3, 3 }).containsOnlyOnce((byte) 0, (byte) 1, (byte) 2, (byte) 3, (byte) 4, (byte) 5);
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual group does not contain the given values, i.e. the actual group contains
+  ///           some or none of the given values, or the actual group contains more than once these
+  ///           values.
   public SELF containsOnlyOnce(byte... values) {
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
                                                                                  elementComparisonStrategy, actual, values));
   }
 
-  /**
-   * Verifies that the actual array contains the values of the given array only once.
-   * <p>
-   * Examples :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnlyOnce(new Byte[] { 1, 2 });
-   *
-   * // assertions will fail
-   * assertThat(new byte[] { 1, 2, 1 }).containsOnlyOnce(new Byte[] { 1 });
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnlyOnce(new Byte[] { 4 });
-   * assertThat(new byte[] { 1, 2, 3, 3 }).containsOnlyOnce(new Byte[] { 0,  1,  2,  3,  4,  5 });</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws AssertionError       if the actual group does not contain the given values, i.e. the actual group contains
-   *                              some or none of the given values, or the actual group contains more than once these
-   *                              values.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual array contains the values of the given array only once.
+  ///
+  /// Examples :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnlyOnce(new Byte[] { 1, 2 });
+  ///
+  /// // assertions will fail
+  /// assertThat(new byte[] { 1, 2, 1 }).containsOnlyOnce(new Byte[] { 1 });
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnlyOnce(new Byte[] { 4 });
+  /// assertThat(new byte[] { 1, 2, 3, 3 }).containsOnlyOnce(new Byte[] { 0, 1, 2, 3, 4, 5 });
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual group does not contain the given values, i.e. the actual group contains
+  ///           some or none of the given values, or the actual group contains more than once these
+  ///           values.
+  /// @since 3.19.0
   public SELF containsOnlyOnce(Byte[] values) {
     requireNonNullParameter(values, "values");
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
@@ -429,80 +431,80 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
                                                                                  toPrimitiveByteArray(values)));
   }
 
-  /**
-   * Verifies that the actual array contains the given values only once.
-   * <p>
-   * Examples :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnlyOnce(1, 2);
-   *
-   * // assertions will fail
-   * assertThat(new byte[] { 1, 2, 1 }).containsOnlyOnce(1);
-   * assertThat(new byte[] { 1, 2, 3 }).containsOnlyOnce(4);
-   * assertThat(new byte[] { 1, 2, 3, 3 }).containsOnlyOnce(0, 1, 2, 3, 4, 5);</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws AssertionError       if the actual group does not contain the given values, i.e. the actual group contains
-   *                              some or none of the given values, or the actual group contains more than once these
-   *                              values.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual array contains the given values only once.
+  ///
+  /// Examples :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnlyOnce(1, 2);
+  ///
+  /// // assertions will fail
+  /// assertThat(new byte[] { 1, 2, 1 }).containsOnlyOnce(1);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsOnlyOnce(4);
+  /// assertThat(new byte[] { 1, 2, 3, 3 }).containsOnlyOnce(0, 1, 2, 3, 4, 5);
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual group does not contain the given values, i.e. the actual group contains
+  ///           some or none of the given values, or the actual group contains more than once these
+  ///           values.
+  /// @since 2.6.0 / 3.6.0
   public SELF containsOnlyOnce(int... values) {
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator,
                                                                                  elementComparisonStrategy, actual,
                                                                                  toByteArray(values)));
   }
 
-  /**
-   * Verifies that the actual array contains the given sequence, without any other values between them.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence((byte) 1, (byte) 2);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence((byte) 1, (byte) 2, (byte) 3);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence((byte) 2, (byte) 3);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence((byte) 1, (byte) 3);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence((byte) 4, (byte) 7);</code></pre>
-   *
-   * @param sequence the sequence of values to look for.
-   * @return myself assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError if the actual array does not contain the given sequence.
-   */
+  /// Verifies that the actual array contains the given sequence, without any other values between them.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence((byte) 1, (byte) 2);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence((byte) 1, (byte) 2, (byte) 3);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence((byte) 2, (byte) 3);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence((byte) 1, (byte) 3);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence((byte) 4, (byte) 7);
+  /// ```
+  ///
+  /// @param sequence the sequence of values to look for.
+  /// @return myself assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array does not contain the given sequence.
   public SELF containsSequence(byte... sequence) {
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
                                                                                  elementComparisonStrategy, actual, sequence));
   }
 
-  /**
-   * Verifies that the actual array contains the given sequence, without any other values between them.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence(new Byte[] { 1,  2 });
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence(new Byte[] { 1,  2,  3 });
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence(new Byte[] { 2,  3 });
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence(new Byte[] { 1,  3 });
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence(new Byte[] { 4,  7 });</code></pre>
-   *
-   * @param sequence the sequence of values to look for.
-   * @return myself assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError if the actual array does not contain the given sequence.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual array contains the given sequence, without any other values between them.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence(new Byte[] { 1, 2 });
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence(new Byte[] { 1, 2, 3 });
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence(new Byte[] { 2, 3 });
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence(new Byte[] { 1, 3 });
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence(new Byte[] { 4, 7 });
+  /// ```
+  ///
+  /// @param sequence the sequence of values to look for.
+  /// @return myself assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array does not contain the given sequence.
+  /// @since 3.19.0
   public SELF containsSequence(Byte[] sequence) {
     requireNonNullParameter(sequence, "sequence");
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
@@ -510,82 +512,82 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
                                                                                  toPrimitiveByteArray(sequence)));
   }
 
-  /**
-   * Verifies that the actual array contains the given sequence, without any other values between them.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence(1, 2);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence(1, 2, 3);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence(2, 3);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence(1, 3);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSequence(4, 7);</code></pre>
-   *
-   * @param sequence the sequence of values to look for.
-   * @return myself assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError if the actual array does not contain the given sequence.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual array contains the given sequence, without any other values between them.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence(1, 2);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence(1, 2, 3);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence(2, 3);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence(1, 3);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSequence(4, 7);
+  /// ```
+  ///
+  /// @param sequence the sequence of values to look for.
+  /// @return myself assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array does not contain the given sequence.
+  /// @since 2.6.0 / 3.6.0
   public SELF containsSequence(int... sequence) {
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator,
                                                                                  elementComparisonStrategy, actual,
                                                                                  toByteArray(sequence)));
   }
 
-  /**
-   * Verifies that the actual array contains the given subsequence (possibly with other values between them).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence((byte) 1, (byte) 2, (byte) 3);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence((byte) 1, (byte) 2);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence((byte) 1, (byte) 3);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence((byte) 2, (byte) 3);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence((byte) 2, (byte) 1);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence((byte) 4, (byte) 7);</code></pre>
-   *
-   * @param subsequence the subsequence of values to look for.
-   * @return myself assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError if the actual array does not contain the given subsequence.
-   */
+  /// Verifies that the actual array contains the given subsequence (possibly with other values between them).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence((byte) 1, (byte) 2, (byte) 3);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence((byte) 1, (byte) 2);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence((byte) 1, (byte) 3);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence((byte) 2, (byte) 3);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence((byte) 2, (byte) 1);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence((byte) 4, (byte) 7);
+  /// ```
+  ///
+  /// @param subsequence the subsequence of values to look for.
+  /// @return myself assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array does not contain the given subsequence.
   public SELF containsSubsequence(byte... subsequence) {
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
                                                                                     elementComparisonStrategy, actual,
                                                                                     subsequence));
   }
 
-  /**
-   * Verifies that the actual array contains the given subsequence (possibly with other values between them).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(new Byte[] { 1,  2,  3 });
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(new Byte[] { 1,  2 });
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(new Byte[] { 1,  3 });
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(new Byte[] { 2,  3 });
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(new Byte[] { 2,  1 });
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(new Byte[] { 4,  7 });</code></pre>
-   *
-   * @param subsequence the subsequence of values to look for.
-   * @return myself assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError if the actual array does not contain the given subsequence.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual array contains the given subsequence (possibly with other values between them).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(new Byte[] { 1, 2, 3 });
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(new Byte[] { 1, 2 });
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(new Byte[] { 1, 3 });
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(new Byte[] { 2, 3 });
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(new Byte[] { 2, 1 });
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(new Byte[] { 4, 7 });
+  /// ```
+  ///
+  /// @param subsequence the subsequence of values to look for.
+  /// @return myself assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array does not contain the given subsequence.
+  /// @since 3.19.0
   public SELF containsSubsequence(Byte[] subsequence) {
     requireNonNullParameter(subsequence, "subsequence");
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
@@ -593,127 +595,127 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
                                                                                     toPrimitiveByteArray(subsequence)));
   }
 
-  /**
-   * Verifies that the actual array contains the given subsequence (possibly with other values between them).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(1, 2, 3);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(1, 2);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(1, 3);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(2, 3);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(2, 1);
-   * assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(4, 7);</code></pre>
-   *
-   * @param subsequence the subsequence of values to look for.
-   * @return myself assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError if the actual array does not contain the given subsequence.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual array contains the given subsequence (possibly with other values between them).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(1, 2, 3);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(1, 2);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(1, 3);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(2, 3);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(2, 1);
+  /// assertThat(new byte[] { 1, 2, 3 }).containsSubsequence(4, 7);
+  /// ```
+  ///
+  /// @param subsequence the subsequence of values to look for.
+  /// @return myself assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array does not contain the given subsequence.
+  /// @since 2.6.0 / 3.6.0
   public SELF containsSubsequence(int... subsequence) {
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator,
                                                                                     elementComparisonStrategy, actual,
                                                                                     toByteArray(subsequence)));
   }
 
-  /**
-   * Verifies that the actual array contains the given value at the given index.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).contains((byte) 1, atIndex(O));
-   * assertThat(new byte[] { 1, 2, 3 }).contains((byte) 3, atIndex(2));
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).contains((byte) 1, atIndex(1));
-   * assertThat(new byte[] { 1, 2, 3 }).contains((byte) 4, atIndex(2));</code></pre>
-   *
-   * @param value the value to look for.
-   * @param index the index where the value should be stored in the actual array.
-   * @return myself assertion object.
-   * @throws AssertionError            if the actual array is {@code null} or empty.
-   * @throws NullPointerException      if the given {@code Index} is {@code null}.
-   * @throws IndexOutOfBoundsException if the value of the given {@code Index} is equal to or greater than the size of
-   *                                   the actual array.
-   * @throws AssertionError            if the actual array does not contain the given value at the given index.
-   */
+  /// Verifies that the actual array contains the given value at the given index.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).contains((byte) 1, atIndex(O));
+  /// assertThat(new byte[] { 1, 2, 3 }).contains((byte) 3, atIndex(2));
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).contains((byte) 1, atIndex(1));
+  /// assertThat(new byte[] { 1, 2, 3 }).contains((byte) 4, atIndex(2));
+  /// ```
+  ///
+  /// @param value the value to look for.
+  /// @param index the index where the value should be stored in the actual array.
+  /// @return myself assertion object.
+  /// @throws AssertionError if the actual array is `null` or empty.
+  /// @throws NullPointerException if the given `Index` is `null`.
+  /// @throws IndexOutOfBoundsException if the value of the given `Index` is equal to or greater than the size of
+  ///           the actual array.
+  /// @throws AssertionError if the actual array does not contain the given value at the given index.
   public SELF contains(byte value, Index index) {
     return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
                                                                          actual, value, index));
   }
 
-  /**
-   * Verifies that the actual array contains the given value at the given index.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).contains(1, atIndex(O));
-   * assertThat(new byte[] { 1, 2, 3 }).contains(3, atIndex(2));
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).contains(1, atIndex(1));
-   * assertThat(new byte[] { 1, 2, 3 }).contains(4, atIndex(2));</code></pre>
-   *
-   * @param value the value to look for.
-   * @param index the index where the value should be stored in the actual array.
-   * @return myself assertion object.
-   * @throws AssertionError            if the actual array is {@code null} or empty.
-   * @throws NullPointerException      if the given {@code Index} is {@code null}.
-   * @throws IndexOutOfBoundsException if the value of the given {@code Index} is equal to or greater than the size of
-   *                                   the actual array.
-   * @throws AssertionError            if the actual array does not contain the given value at the given index.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual array contains the given value at the given index.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(1, atIndex(O));
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(3, atIndex(2));
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(1, atIndex(1));
+  /// assertThat(new byte[] { 1, 2, 3 }).contains(4, atIndex(2));
+  /// ```
+  ///
+  /// @param value the value to look for.
+  /// @param index the index where the value should be stored in the actual array.
+  /// @return myself assertion object.
+  /// @throws AssertionError if the actual array is `null` or empty.
+  /// @throws NullPointerException if the given `Index` is `null`.
+  /// @throws IndexOutOfBoundsException if the value of the given `Index` is equal to or greater than the size of
+  ///           the actual array.
+  /// @throws AssertionError if the actual array does not contain the given value at the given index.
+  /// @since 2.6.0 / 3.6.0
   public SELF contains(int value, Index index) {
     return executeAssertion(() -> ArrayElementsAssertions.assertContains(info, assertionErrorCreator, elementComparisonStrategy,
                                                                          actual, (byte) value, index));
   }
 
-  /**
-   * Verifies that the actual array does not contain the given values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain((byte) 4);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain((byte) 2);</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given argument is {@code null}.
-   * @throws IllegalArgumentException if the given argument is an empty array.
-   * @throws AssertionError           if the actual array is {@code null}.
-   * @throws AssertionError           if the actual array contains any of the given values.
-   */
+  /// Verifies that the actual array does not contain the given values.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain((byte) 4);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain((byte) 2);
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws IllegalArgumentException if the given argument is an empty array.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array contains any of the given values.
   public SELF doesNotContain(byte... values) {
     return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
                                                                                elementComparisonStrategy, actual, values));
   }
 
-  /**
-   * Verifies that the actual array does not contain the values of the given array.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain(new Byte[] { 4 });
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain(new Byte[] { 2 });</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given argument is {@code null}.
-   * @throws IllegalArgumentException if the given argument is an empty array.
-   * @throws AssertionError           if the actual array is {@code null}.
-   * @throws AssertionError           if the actual array contains any of the given values.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual array does not contain the values of the given array.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain(new Byte[] { 4 });
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain(new Byte[] { 2 });
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws IllegalArgumentException if the given argument is an empty array.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array contains any of the given values.
+  /// @since 3.19.0
   public SELF doesNotContain(Byte[] values) {
     requireNonNullParameter(values, "values");
     return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
@@ -721,169 +723,169 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
                                                                                toPrimitiveByteArray(values)));
   }
 
-  /**
-   * Verifies that the actual array does not contain the given values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain(4);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain(2);</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given argument is {@code null}.
-   * @throws IllegalArgumentException if the given argument is an empty array.
-   * @throws AssertionError           if the actual array is {@code null}.
-   * @throws AssertionError           if the actual array contains any of the given values.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual array does not contain the given values.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain(4);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain(2);
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws IllegalArgumentException if the given argument is an empty array.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array contains any of the given values.
+  /// @since 2.6.0 / 3.6.0
   public SELF doesNotContain(int... values) {
     return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
                                                                                elementComparisonStrategy, actual,
                                                                                toByteArray(values)));
   }
 
-  /**
-   * Verifies that the actual array does not contain the given value at the given index.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain((byte) 1, atIndex(1));
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain((byte) 2, atIndex(0));
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain((byte) 1, atIndex(0));
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain((byte) 2, atIndex(1));</code></pre>
-   *
-   * @param value the value to look for.
-   * @param index the index where the value should be stored in the actual array.
-   * @return myself assertion object.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws NullPointerException if the given {@code Index} is {@code null}.
-   * @throws AssertionError       if the actual array contains the given value at the given index.
-   */
+  /// Verifies that the actual array does not contain the given value at the given index.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain((byte) 1, atIndex(1));
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain((byte) 2, atIndex(0));
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain((byte) 1, atIndex(0));
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain((byte) 2, atIndex(1));
+  /// ```
+  ///
+  /// @param value the value to look for.
+  /// @param index the index where the value should be stored in the actual array.
+  /// @return myself assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws NullPointerException if the given `Index` is `null`.
+  /// @throws AssertionError if the actual array contains the given value at the given index.
   public SELF doesNotContain(byte value, Index index) {
     return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
                                                                                elementComparisonStrategy, actual, value, index));
   }
 
-  /**
-   * Verifies that the actual array does not contain the given value at the given index.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain(1, atIndex(1));
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain(2, atIndex(0));
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain(1, atIndex(0));
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotContain(2, atIndex(1));</code></pre>
-   *
-   * @param value the value to look for.
-   * @param index the index where the value should be stored in the actual array.
-   * @return myself assertion object.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws NullPointerException if the given {@code Index} is {@code null}.
-   * @throws AssertionError       if the actual array contains the given value at the given index.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual array does not contain the given value at the given index.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain(1, atIndex(1));
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain(2, atIndex(0));
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain(1, atIndex(0));
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotContain(2, atIndex(1));
+  /// ```
+  ///
+  /// @param value the value to look for.
+  /// @param index the index where the value should be stored in the actual array.
+  /// @return myself assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws NullPointerException if the given `Index` is `null`.
+  /// @throws AssertionError if the actual array contains the given value at the given index.
+  /// @since 2.6.0 / 3.6.0
   public SELF doesNotContain(int value, Index index) {
     return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContain(info, assertionErrorCreator,
                                                                                elementComparisonStrategy, actual, (byte) value,
                                                                                index));
   }
 
-  /**
-   * Verifies that the actual array does not contain duplicates.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).doesNotHaveDuplicates();
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 1, 2, 3 }).doesNotHaveDuplicates();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the actual array contains duplicates.
-   */
+  /// Verifies that the actual array does not contain duplicates.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).doesNotHaveDuplicates();
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 1, 2, 3 }).doesNotHaveDuplicates();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array contains duplicates.
   public SELF doesNotHaveDuplicates() {
     return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotHaveDuplicates(info, assertionErrorCreator,
                                                                                       elementComparisonStrategy, actual));
   }
 
-  /**
-   * Verifies that the actual array starts with the given sequence of values, without any other values between them.
-   * Similar to <code>{@link #containsSequence(byte...)}</code>, but it also verifies that the first element in the
-   * sequence is also first element of the actual array.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).startsWith((byte) 1, (byte) 2);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).startsWith((byte) 2, (byte) 3);</code></pre>
-   *
-   * @param sequence the sequence of values to look for.
-   * @return myself assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws AssertionError       if the actual array does not start with the given sequence.
-   */
+  /// Verifies that the actual array starts with the given sequence of values, without any other values between them.
+  /// Similar to [#containsSequence(byte...)], but it also verifies that the first element in the
+  /// sequence is also first element of the actual array.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).startsWith((byte) 1, (byte) 2);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).startsWith((byte) 2, (byte) 3);
+  /// ```
+  ///
+  /// @param sequence the sequence of values to look for.
+  /// @return myself assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array does not start with the given sequence.
   public SELF startsWith(byte... sequence) {
     return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
                                                                            actual, sequence));
   }
 
-  /**
-   * Verifies that the actual array starts with the given sequence of values, without any other values between them.
-   * Similar to <code>{@link #containsSequence(byte...)}</code>, but it also verifies that the first element in the
-   * sequence is also first element of the actual array.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).startsWith(new Byte[] { 1,  2 });
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).startsWith(new Byte[] { 2,  3 });</code></pre>
-   *
-   * @param sequence the sequence of values to look for.
-   * @return myself assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws AssertionError       if the actual array does not start with the given sequence.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual array starts with the given sequence of values, without any other values between them.
+  /// Similar to [#containsSequence(byte...)], but it also verifies that the first element in the
+  /// sequence is also first element of the actual array.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).startsWith(new Byte[] { 1, 2 });
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).startsWith(new Byte[] { 2, 3 });
+  /// ```
+  ///
+  /// @param sequence the sequence of values to look for.
+  /// @return myself assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array does not start with the given sequence.
+  /// @since 3.19.0
   public SELF startsWith(Byte[] sequence) {
     requireNonNullParameter(sequence, "sequence");
     return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
                                                                            actual, toPrimitiveByteArray(sequence)));
   }
 
-  /**
-   * Verifies that the actual array starts with the given sequence of values, without any other values between them.
-   * Similar to <code>{@link #containsSequence(byte...)}</code>, but it also verifies that the first element in the
-   * sequence is also first element of the actual array.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).startsWith(1, 2);
-   *
-   * // assertion will fail
-   * assertThat(new byte[] { 1, 2, 3 }).startsWith(2, 3);</code></pre>
-   *
-   * @param sequence the sequence of values to look for.
-   * @return myself assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual array is {@code null}.
-   * @throws AssertionError       if the actual array does not start with the given sequence.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual array starts with the given sequence of values, without any other values between them.
+  /// Similar to [#containsSequence(byte...)], but it also verifies that the first element in the
+  /// sequence is also first element of the actual array.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).startsWith(1, 2);
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2, 3 }).startsWith(2, 3);
+  /// ```
+  ///
+  /// @param sequence the sequence of values to look for.
+  /// @return myself assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array does not start with the given sequence.
+  /// @since 2.6.0 / 3.6.0
   public SELF startsWith(int... sequence) {
     return executeAssertion(() -> ArrayElementsAssertions.assertStartsWith(info, assertionErrorCreator, elementComparisonStrategy,
                                                                            actual, toByteArray(sequence)));
@@ -999,61 +1001,61 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
     return myself;
   }
 
-  /**
-   * Verifies that the actual group contains only the given values and nothing else, <b>in order</b>.
-   * <p>
-   * <b>Warning</b>: for performance reason, this assertion compares arrays directly meaning that <b>it does not honor element
-   * comparator</b> set with {@link #usingElementComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsExactly((byte) 1, (byte) 2, (byte) 3);
-   *
-   * // assertion will fail as actual and expected order differ
-   * assertThat(new byte[] { 1, 2, 3 }).containsExactly((byte) 2, (byte) 1, (byte) 3);</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the actual group is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual group does not contain the given values with same order, i.e. the actual
-   *                              group
-   *                              contains some or none of the given values, or the actual group contains more values
-   *                              than the given ones
-   *                              or values are the same but the order is not.
-   */
+  /// Verifies that the actual group contains only the given values and nothing else, **in order**.
+  ///
+  /// **Warning**: for performance reason, this assertion compares arrays directly meaning that **it does not honor
+  /// element comparator** set with [#usingElementComparator(Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsExactly((byte) 1, (byte) 2, (byte) 3);
+  ///
+  /// // assertion will fail as actual and expected order differ
+  /// assertThat(new byte[] { 1, 2, 3 }).containsExactly((byte) 2, (byte) 1, (byte) 3);
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual group does not contain the given values with same order, i.e. the actual
+  ///           group
+  ///           contains some or none of the given values, or the actual group contains more values
+  ///           than the given ones
+  ///           or values are the same but the order is not.
   public SELF containsExactly(byte... values) {
     // unlike other arrays, check equality instead of comparing element by element: the latter gives a better error message
     // but was too slow for large byte arrays (#1801, #1898)
     return isEqualTo(values);
   }
 
-  /**
-   * Verifies that the actual group contains only the values of the given array and nothing else, <b>in order</b>.
-   * <p>
-   * <b>Warning</b>: for performance reason, this assertion compares arrays directly meaning that <b>it does not honor element
-   * comparator</b> set with {@link #usingElementComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsExactly(new Byte[] { 1,  2,  3 });
-   *
-   * // assertion will fail as actual and expected order differ
-   * assertThat(new byte[] { 1, 2, 3 }).containsExactly(new Byte[] { 2,  1,  3 });</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the actual group is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual group does not contain the given values with same order, i.e. the actual
-   *                              group
-   *                              contains some or none of the given values, or the actual group contains more values
-   *                              than the given ones
-   *                              or values are the same but the order is not.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual group contains only the values of the given array and nothing else, **in order**.
+  ///
+  /// **Warning**: for performance reason, this assertion compares arrays directly meaning that **it does not honor
+  /// element comparator** set with [#usingElementComparator(Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsExactly(new Byte[] { 1, 2, 3 });
+  ///
+  /// // assertion will fail as actual and expected order differ
+  /// assertThat(new byte[] { 1, 2, 3 }).containsExactly(new Byte[] { 2, 1, 3 });
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual group does not contain the given values with same order, i.e. the actual
+  ///           group
+  ///           contains some or none of the given values, or the actual group contains more values
+  ///           than the given ones
+  ///           or values are the same but the order is not.
+  /// @since 3.19.0
   public SELF containsExactly(Byte[] values) {
     // unlike other arrays, check equality instead of comparing element by element: the latter gives a better error message
     // but was too slow for large byte arrays (#1801, #1898)
@@ -1061,28 +1063,28 @@ public abstract class AbstractByteArrayAssert<SELF extends AbstractByteArrayAsse
     return isEqualTo(toPrimitiveByteArray(values));
   }
 
-  /**
-   * Verifies that the actual group contains only the given values and nothing else, <b>in order</b>.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new byte[] { 1, 2, 3 }).containsExactly(1, 2, 3);
-   *
-   * // assertion will fail as actual and expected order differ
-   * assertThat(new byte[] { 1, 2, 3 }).containsExactly(2, 1, 3);</code></pre>
-   *
-   * @param values the given values.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given argument is {@code null}.
-   * @throws AssertionError       if the actual group is {@code null}.
-   * @throws AssertionError       if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError       if the actual group does not contain the given values with same order, i.e. the actual
-   *                              group
-   *                              contains some or none of the given values, or the actual group contains more values
-   *                              than the given ones
-   *                              or values are the same but the order is not.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual group contains only the given values and nothing else, **in order**.
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new byte[] { 1, 2, 3 }).containsExactly(1, 2, 3);
+  ///
+  /// // assertion will fail as actual and expected order differ
+  /// assertThat(new byte[] { 1, 2, 3 }).containsExactly(2, 1, 3);
+  /// ```
+  ///
+  /// @param values the given values.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given argument is `null`.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual group does not contain the given values with same order, i.e. the actual
+  ///           group
+  ///           contains some or none of the given values, or the actual group contains more values
+  ///           than the given ones
+  ///           or values are the same but the order is not.
+  /// @since 2.6.0 / 3.6.0
   public SELF containsExactly(int... values) {
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsExactly(info, assertionErrorCreator,
                                                                                 elementComparisonStrategy, actual,

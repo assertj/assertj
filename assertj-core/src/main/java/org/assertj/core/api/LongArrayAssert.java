@@ -19,18 +19,15 @@ import static org.assertj.core.util.Arrays.array;
 
 import java.util.concurrent.atomic.AtomicLongArray;
 
-/**
- * Assertion methods for arrays of {@code long}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(long[])}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for arrays of `long`s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(long\[\])].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class LongArrayAssert extends AbstractLongArrayAssert<LongArrayAssert> {
 
   /**

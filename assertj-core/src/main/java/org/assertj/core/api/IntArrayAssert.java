@@ -19,18 +19,15 @@ import static org.assertj.core.util.Arrays.array;
 
 import java.util.concurrent.atomic.AtomicIntegerArray;
 
-/**
- * Assertion methods for arrays of {@code int}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(int[])}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for arrays of `int`s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(int\[\])].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class IntArrayAssert extends AbstractIntArrayAssert<IntArrayAssert> {
 
   /**
