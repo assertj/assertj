@@ -46,19 +46,21 @@ public abstract class AbstractOptionalLongAssert<SELF extends AbstractOptionalLo
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that there is a value present in the actual {@link java.util.OptionalLong}.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(OptionalLong.of(10)).isPresent();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(OptionalLong.empty()).isPresent();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if actual value is empty.
-   * @throws AssertionError if actual is null.
-   */
+  /// Verifies that there is a value present in the actual [java.util.OptionalLong].
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(OptionalLong.of(10)).isPresent();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(OptionalLong.empty()).isPresent();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if actual value is empty.
+  /// @throws AssertionError if actual is null.
   public SELF isPresent() {
     return executeAssertion(() -> {
       isNotNull();
@@ -66,34 +68,38 @@ public abstract class AbstractOptionalLongAssert<SELF extends AbstractOptionalLo
     });
   }
 
-  /**
-   * Verifies that the actual {@link java.util.OptionalLong} is empty (alias of {@link #isEmpty()}).
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(OptionalLong.empty()).isNotPresent();</code></pre>
-   * 
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(OptionalLong.of(10)).isNotPresent();</code></pre>
-   *
-   * @return this assertion object.
-   */
+  /// Verifies that the actual [java.util.OptionalLong] is empty (alias of [#isEmpty()]).
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(OptionalLong.empty()).isNotPresent();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(OptionalLong.of(10)).isNotPresent();
+  /// ```
+  ///
+  /// @return this assertion object.
   public SELF isNotPresent() {
     return isEmpty();
   }
 
-  /**
-   * Verifies that the actual {@link java.util.OptionalLong} is empty.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(OptionalLong.empty()).isEmpty();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(OptionalLong.of(10)).isEmpty();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if actual value is present.
-   * @throws AssertionError if actual is null.
-   */
+  /// Verifies that the actual [java.util.OptionalLong] is empty.
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(OptionalLong.empty()).isEmpty();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(OptionalLong.of(10)).isEmpty();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if actual value is present.
+  /// @throws AssertionError if actual is null.
   public SELF isEmpty() {
     return executeAssertion(() -> {
       isNotNull();
@@ -101,40 +107,44 @@ public abstract class AbstractOptionalLongAssert<SELF extends AbstractOptionalLo
     });
   }
 
-  /**
-   * Verifies that there is a value present in the actual {@link java.util.OptionalLong}, it's an alias of {@link #isPresent()}.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(OptionalLong.of(10)).isNotEmpty();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(OptionalLong.empty()).isNotEmpty();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if actual value is empty.
-   * @throws AssertionError if actual is null.
-   */
+  /// Verifies that there is a value present in the actual [java.util.OptionalLong], it's an alias of [#isPresent()].
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(OptionalLong.of(10)).isNotEmpty();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(OptionalLong.empty()).isNotEmpty();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if actual value is empty.
+  /// @throws AssertionError if actual is null.
   public SELF isNotEmpty() {
     return isPresent();
   }
 
-  /**
-   * Verifies that the actual {@link java.util.OptionalLong} has the value in argument.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(OptionalLong.of(8)).hasValue(8);
-   * assertThat(OptionalLong.of(8)).hasValue(Integer.valueOf(8));</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(OptionalLong.empty()).hasValue(8);
-   * assertThat(OptionalLong.of(7)).hasValue(8);</code></pre>
-   *
-   * @param expectedValue the expected value inside the {@link java.util.OptionalLong}.
-   * @return this assertion object.
-   * @throws AssertionError if actual value is empty.
-   * @throws AssertionError if actual is null.
-   * @throws AssertionError if actual has not the value as expected.
-   */
+  /// Verifies that the actual [java.util.OptionalLong] has the value in argument.
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(OptionalLong.of(8)).hasValue(8);
+  /// assertThat(OptionalLong.of(8)).hasValue(Integer.valueOf(8));
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(OptionalLong.empty()).hasValue(8);
+  /// assertThat(OptionalLong.of(7)).hasValue(8);
+  /// ```
+  ///
+  /// @param expectedValue the expected value inside the [java.util.OptionalLong].
+  /// @return this assertion object.
+  /// @throws AssertionError if actual value is empty.
+  /// @throws AssertionError if actual is null.
+  /// @throws AssertionError if actual has not the value as expected.
   public SELF hasValue(long expectedValue) {
     return executeAssertion(() -> {
       isNotNull();

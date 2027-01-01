@@ -17,15 +17,12 @@ package org.assertj.core.api;
 
 import java.util.concurrent.Future;
 
-/**
- * Assertion methods for {@link Future}.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Future)}</code>.
- * </p>
- * @param <RESULT> the type contained within the Future
- *
- * @author Ruben Dijkstra
- */
+/// Assertion methods for [Future].
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Future)].
+///
+/// @author Ruben Dijkstra
+/// @param <RESULT> the type contained within the Future
 public class FutureAssert<RESULT> extends AbstractFutureAssert<FutureAssert<RESULT>, Future<RESULT>, RESULT> {
 
   /**

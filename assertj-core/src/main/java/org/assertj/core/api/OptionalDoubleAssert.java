@@ -17,12 +17,10 @@ package org.assertj.core.api;
 
 import java.util.OptionalDouble;
 
-/**
- * Assertions for {@link java.util.OptionalDouble}.
- *
- * @author Jean-Christophe Gay
- * @author Alexander Bischof
- */
+/// Assertions for [java.util.OptionalDouble].
+///
+/// @author Jean-Christophe Gay
+/// @author Alexander Bischof
 public class OptionalDoubleAssert extends AbstractOptionalDoubleAssert<OptionalDoubleAssert> {
 
   /**

@@ -17,16 +17,13 @@ package org.assertj.core.api;
 
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 
-/**
- * Assertion methods for {@link AtomicIntegerFieldUpdater}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(AtomicIntegerFieldUpdater)}</code>.
- * </p>
- *
- * @param <OBJECT> the type of the object holding the updatable field.
- * @author epeee
- * @since 2.7.0 / 3.7.0
- */
+/// Assertion methods for [AtomicIntegerFieldUpdater]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(AtomicIntegerFieldUpdater)].
+///
+/// @author epeee
+/// @param <OBJECT> the type of the object holding the updatable field.
+/// @since 2.7.0 / 3.7.0
 public class AtomicIntegerFieldUpdaterAssert<OBJECT> extends
     AbstractAtomicFieldUpdaterAssert<AtomicIntegerFieldUpdaterAssert<OBJECT>, Integer, AtomicIntegerFieldUpdater<OBJECT>, OBJECT> {
 
@@ -39,26 +36,26 @@ public class AtomicIntegerFieldUpdaterAssert<OBJECT> extends
     super(actual, AtomicIntegerFieldUpdaterAssert.class, false);
   }
 
-  /**
-   * Verifies that the actual atomic field updater contains the given value at the given object.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // person is an instance of a Person class holding a non-private volatile int field (age).
-   * AtomicIntegerFieldUpdater&lt;Person&gt; ageUpdater = AtomicIntegerFieldUpdater.newUpdater(Person.class, "age");
-   * 
-   * // this assertion succeeds:
-   * ageUpdater.set(person, 25);
-   * assertThat(ageUpdater).hasValue(25, person);
-   *
-   * // this assertion fails:
-   * fieldUpdater.set(person, 28);
-   * assertThat(fieldUpdater).hasValue(25, person);</code></pre>
-   *
-   * @param expectedValue the expected value inside the {@code OBJECT}.
-   * @param obj the object holding the updatable field.
-   * @return this assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual atomic field updater contains the given value at the given object.
+  ///
+  /// Example:
+  /// ```java
+  /// // person is an instance of a Person class holding a non-private volatile int field (age).
+  /// AtomicIntegerFieldUpdater<Person> ageUpdater = AtomicIntegerFieldUpdater.newUpdater(Person.class, "age");
+  ///
+  /// // this assertion succeeds:
+  /// ageUpdater.set(person, 25);
+  /// assertThat(ageUpdater).hasValue(25, person);
+  ///
+  /// // this assertion fails:
+  /// fieldUpdater.set(person, 28);
+  /// assertThat(fieldUpdater).hasValue(25, person);
+  /// ```
+  ///
+  /// @param expectedValue the expected value inside the `OBJECT`.
+  /// @param obj the object holding the updatable field.
+  /// @return this assertion object.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public AtomicIntegerFieldUpdaterAssert<OBJECT> hasValue(Integer expectedValue, OBJECT obj) {
     return super.hasValue(expectedValue, obj);

@@ -178,49 +178,50 @@ public abstract class AbstractFutureAssert<SELF extends AbstractFutureAssert<SEL
     return executeAssertion(this::assertIsNotDone);
   }
 
-  /**
-   * Waits if necessary for at most the given time for this future to complete and then returns its result for further assertions.
-   * <p>
-   * If the future's result is not available for any reason an assertion error is thrown.
-   * <p>
-   * <b>WARNING</b>
-   * <p>
-   * {@code succeedsWithin} does not fully integrate with soft assertions, if it fails the test will fail immediately (the error
-   * is not collected as a soft assertion error), if it succeeds the chained assertions are executed and any error will be
-   * collected as a soft assertion error.<br>
-   * The rationale is that if we collected {@code succeedsWithin} error as a soft assertion error, the chained assertions would be
-   * executed against a future value that is actually not available.
-   * <p>
-   * To get assertions for the future result's type use {@link #succeedsWithin(Duration, InstanceOfAssertFactory)} instead.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> ExecutorService executorService = Executors.newSingleThreadExecutor();
-   *
-   * Future&lt;String&gt; future = executorService.submit(() -&gt; {
-   *   Thread.sleep(100);
-   *   return "ook!";
-   * });
-   *
-   * Duration timeout = Duration.ofMillis(200);
-   *
-   * // assertion succeeds
-   * assertThat(future).succeedsWithin(timeout)
-   *                   .isEqualTo("ook!");
-   *
-   * // fails as the future is not done after the given timeout
-   * assertThat(future).succeedsWithin(Duration.ofMillis(50));
-   *
-   * // fails as the future is cancelled
-   * Future&lt;String&gt; future = ... ;
-   * future.cancel(false);
-   * assertThat(future).succeedsWithin(timeout);</code></pre>
-   *
-   * @param timeout the maximum time to wait
-   * @return a new assertion object on the future's result.
-   * @throws AssertionError if the actual {@code CompletableFuture} is {@code null}.
-   * @throws AssertionError if the actual {@code CompletableFuture} does not succeed within the given timeout.
-   * @since 3.17.0
-   */
+  /// Waits if necessary for at most the given time for this future to complete and then returns its result for further
+  /// assertions.
+  ///
+  /// If the future's result is not available for any reason an assertion error is thrown.
+  ///
+  /// **WARNING**
+  ///
+  /// `succeedsWithin` does not fully integrate with soft assertions, if it fails the test will fail immediately (the
+  /// error is not collected as a soft assertion error), if it succeeds the chained assertions are executed and any
+  /// error will be collected as a soft assertion error.
+  /// The rationale is that if we collected `succeedsWithin` error as a soft assertion error, the chained assertions
+  /// would be executed against a future value that is actually not available.
+  ///
+  /// To get assertions for the future result's type use [#succeedsWithin(Duration, InstanceOfAssertFactory)] instead.
+  ///
+  /// Examples:
+  /// ```java
+  /// ExecutorService executorService = Executors.newSingleThreadExecutor();
+  ///
+  /// Future<String> future = executorService.submit(() -> {
+  ///   Thread.sleep(100);
+  ///   return "ook!";
+  /// });
+  ///
+  /// Duration timeout = Duration.ofMillis(200);
+  ///
+  /// // assertion succeeds
+  /// assertThat(future).succeedsWithin(timeout)
+  ///                   .isEqualTo("ook!");
+  ///
+  /// // fails as the future is not done after the given timeout
+  /// assertThat(future).succeedsWithin(Duration.ofMillis(50));
+  ///
+  /// // fails as the future is cancelled
+  /// Future<String> future = ... ;
+  /// future.cancel(false);
+  /// assertThat(future).succeedsWithin(timeout);
+  /// ```
+  ///
+  /// @param timeout the maximum time to wait
+  /// @return a new assertion object on the future's result.
+  /// @throws AssertionError if the actual `CompletableFuture` is `null`.
+  /// @throws AssertionError if the actual `CompletableFuture` does not succeed within the given timeout.
+  /// @since 3.17.0
   public ObjectAssert<RESULT> succeedsWithin(Duration timeout) {
     return internalSucceedsWithin(timeout);
   }
@@ -372,41 +373,42 @@ public abstract class AbstractFutureAssert<SELF extends AbstractFutureAssert<SEL
     return internalSucceedsWithin(timeout, unit).asInstanceOf(assertFactory);
   }
 
-  /**
-   * Checks that the future does not complete within the given time and returns the exception that caused the failure for
-   * further (exception) assertions, the exception can be any of {@link InterruptedException}, {@link ExecutionException},
-   * {@link TimeoutException} or {@link CancellationException} as per {@link Future#get(long, TimeUnit)}.
-   * <p>
-   * <b>WARNING</b>
-   * <p>
-   * {@code failsWithin} does not fully integrate with soft assertions, if the future completes the test will fail immediately (the
-   * error is not collected as a soft assertion error), if the assertion succeeds the chained assertions are executed and any
-   * errors will be collected as a soft assertion errors.<br>
-   * The rationale is that if we collect {@code failsWithin} error as a soft assertion error, the chained assertions would be
-   * executed but that does not make sense since there is no exception to check as the future has completed.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> ExecutorService executorService = Executors.newSingleThreadExecutor();
-   *
-   * Future&lt;String&gt; future = executorService.submit(() -&gt; {
-   *   Thread.sleep(100);
-   *   return "ook!";
-   * });
-   *
-   * // assertion succeeds as the future is not completed after 50ms
-   * assertThat(future).failsWithin(Duration.ofMillis(50))
-   *                   .withThrowableOfType(TimeoutException.class)
-   *                   .withMessage(null);
-   *
-   * // fails as the future is completed after within 200ms
-   * assertThat(future).failsWithin(Duration.ofMillis(200));</code></pre>
-   *
-   * @param timeout the maximum time to wait
-   * @return a new assertion instance on the future's exception.
-   * @throws AssertionError if the actual {@code CompletableFuture} is {@code null}.
-   * @throws AssertionError if the actual {@code CompletableFuture} succeeds within the given timeout.
-   * @since 3.18.0
-   */
+  /// Checks that the future does not complete within the given time and returns the exception that caused the failure
+  /// for further (exception) assertions, the exception can be any of [InterruptedException],
+  /// [java.util.concurrent.ExecutionException], [java.util.concurrent.TimeoutException] or
+  /// [java.util.concurrent.CancellationException] as per [Future#get(long, TimeUnit)].
+  ///
+  /// **WARNING**
+  ///
+  /// `failsWithin` does not fully integrate with soft assertions, if the future completes the test will fail
+  /// immediately (the error is not collected as a soft assertion error), if the assertion succeeds the chained
+  /// assertions are executed and any errors will be collected as a soft assertion errors.
+  /// The rationale is that if we collect `failsWithin` error as a soft assertion error, the chained assertions would be
+  /// executed but that does not make sense since there is no exception to check as the future has completed.
+  ///
+  /// Examples:
+  /// ```java
+  /// ExecutorService executorService = Executors.newSingleThreadExecutor();
+  ///
+  /// Future<String> future = executorService.submit(() -> {
+  ///   Thread.sleep(100);
+  ///   return "ook!";
+  /// });
+  ///
+  /// // assertion succeeds as the future is not completed after 50ms
+  /// assertThat(future).failsWithin(Duration.ofMillis(50))
+  ///                   .withThrowableOfType(TimeoutException.class)
+  ///                   .withMessage(null);
+  ///
+  /// // fails as the future is completed after within 200ms
+  /// assertThat(future).failsWithin(Duration.ofMillis(200));
+  /// ```
+  ///
+  /// @param timeout the maximum time to wait
+  /// @return a new assertion instance on the future's exception.
+  /// @throws AssertionError if the actual `CompletableFuture` is `null`.
+  /// @throws AssertionError if the actual `CompletableFuture` succeeds within the given timeout.
+  /// @since 3.18.0
   public WithThrowable failsWithin(Duration timeout) {
     return internalFailsWithin(timeout);
   }

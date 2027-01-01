@@ -42,22 +42,22 @@ public class AtomicMarkableReferenceAssert<VALUE>
     super(actual, AtomicMarkableReferenceAssert.class);
   }
 
-  /**
-   * Verifies that the actual {@link AtomicMarkableReference} contains the given value.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicMarkableReference&lt;String&gt; ref = new AtomicMarkableReference&lt;&gt;("foo", true);
-   * 
-   * // this assertion succeeds:
-   * assertThat(ref).hasValue("foo");
-   *
-   * // this assertion fails:
-   * assertThat(ref).hasValue("bar");</code></pre>
-   *
-   * @param expectedValue the expected value inside the {@link AtomicMarkableReference}.
-   * @return this assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual [AtomicMarkableReference] contains the given value.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicMarkableReference<String> ref = new AtomicMarkableReference<>("foo", true);
+  ///
+  /// // this assertion succeeds:
+  /// assertThat(ref).hasValue("foo");
+  ///
+  /// // this assertion fails:
+  /// assertThat(ref).hasValue("bar");
+  /// ```
+  ///
+  /// @param expectedValue the expected value inside the [AtomicMarkableReference].
+  /// @return this assertion object.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public AtomicMarkableReferenceAssert<VALUE> hasReference(VALUE expectedValue) {
     return super.hasReference(expectedValue);
@@ -68,19 +68,19 @@ public class AtomicMarkableReferenceAssert<VALUE>
     return actual.getReference();
   }
 
-  /**
-   * Verifies that the actual {@link AtomicMarkableReference} is marked.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // this assertion succeeds:
-   * assertThat(new AtomicMarkableReference&lt;&gt;("actual", true)).isMarked();
-   *
-   * // this assertion fails:
-   * assertThat(new AtomicMarkableReference&lt;&gt;("actual", false)).isMarked();</code></pre>
-   *
-   * @return this assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual [AtomicMarkableReference] is marked.
+  ///
+  /// Examples:
+  /// ```java
+  /// // this assertion succeeds:
+  /// assertThat(new AtomicMarkableReference<>("actual", true)).isMarked();
+  ///
+  /// // this assertion fails:
+  /// assertThat(new AtomicMarkableReference<>("actual", false)).isMarked();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @since 2.7.0 / 3.7.0
   public AtomicMarkableReferenceAssert<VALUE> isMarked() {
     return executeAssertion(() -> {
       boolean marked = actual.isMarked();
@@ -89,19 +89,19 @@ public class AtomicMarkableReferenceAssert<VALUE>
     });
   }
 
-  /**
-   * Verifies that the actual {@link AtomicMarkableReference} is <b>not</b> marked.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // this assertion succeeds:
-   * assertThat(new AtomicMarkableReference&lt;&gt;("actual", false)).isNotMarked();
-   *
-   * // this assertion fails:
-   * assertThat(new AtomicMarkableReference&lt;&gt;("actual", true)).isNotMarked();</code></pre>
-   *
-   * @return this assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual [AtomicMarkableReference] is **not** marked.
+  ///
+  /// Examples:
+  /// ```java
+  /// // this assertion succeeds:
+  /// assertThat(new AtomicMarkableReference<>("actual", false)).isNotMarked();
+  ///
+  /// // this assertion fails:
+  /// assertThat(new AtomicMarkableReference<>("actual", true)).isNotMarked();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @since 2.7.0 / 3.7.0
   public AtomicMarkableReferenceAssert<VALUE> isNotMarked() {
     return executeAssertion(() -> {
       boolean marked = actual.isMarked();

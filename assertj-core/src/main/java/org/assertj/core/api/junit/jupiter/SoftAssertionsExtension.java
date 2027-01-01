@@ -332,23 +332,21 @@ public class SoftAssertionsExtension
                                              ThreadLocalErrorCollector.class);
   }
 
-  /**
-   * Returns the {@link AssertionErrorCollector} for the given extension context, if none exists for the current context then
-   * one is created.
-   * <p>
-   * This method is thread safe - all extensions attempting to access the {@code AssertionErrorCollector} for a given context
-   * through this method will get a reference to the same {@code AssertionErrorCollector} instance, regardless of the order
-   * in which they are called.
-   * <p>
-   * Third-party extensions that wish to provide soft-asserting behavior can use this method to obtain the current
-   * {@code AssertionErrorCollector} instance and record their assertion failures into it by calling
-   * {@link AssertionErrorCollector#collectAssertionError(AssertionError) collectAssertionError(AssertionError)}.<br>
-   * In this way their soft assertions will integrate with the existing AssertJ soft assertions and the assertion failures (both
-   * AssertJ's and the third-party extension's) will be reported in the order that they occurred.
-   *
-   * @param context the {@code ExtensionContext} whose error collector we are attempting to retrieve.
-   * @return The {@code AssertionErrorCollector} for the given context.
-   */
+  /// Returns the [AssertionErrorCollector] for the given extension context, if none exists for the current context then
+  /// one is created.
+  ///
+  /// This method is thread safe - all extensions attempting to access the `AssertionErrorCollector` for a given context
+  /// through this method will get a reference to the same `AssertionErrorCollector` instance, regardless of the order
+  /// in which they are called.
+  ///
+  /// Third-party extensions that wish to provide soft-asserting behavior can use this method to obtain the current
+  /// `AssertionErrorCollector` instance and record their assertion failures into it by calling
+  /// [collectAssertionError(AssertionError)][AssertionErrorCollector#collectAssertionError(AssertionError)].
+  /// In this way their soft assertions will integrate with the existing AssertJ soft assertions and the assertion
+  /// failures (both AssertJ's and the third-party extension's) will be reported in the order that they occurred.
+  ///
+  /// @param context the `ExtensionContext` whose error collector we are attempting to retrieve.
+  /// @return The `AssertionErrorCollector` for the given context.
   @Beta
   public static AssertionErrorCollector getAssertionErrorCollector(ExtensionContext context) {
     return getStore(context).computeIfAbsent(AssertionErrorCollector.class, unused -> new DefaultAssertionErrorCollector(),

@@ -114,21 +114,21 @@ public class AtomicReferenceArrayAssert<T>
     return super.as(description, args);
   }
 
-  /**
-   * Verifies that the AtomicReferenceArray is {@code null} or empty.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(new AtomicReferenceArray&lt;&gt;(new String[0])).isNullOrEmpty();
-   * AtomicReferenceArray array = null;
-   * assertThat(array).isNullOrEmpty();
-   *
-   * // assertion will fail
-   * assertThat(new AtomicReferenceArray&lt;&gt;(new String[] {"a", "b", "c"})).isNullOrEmpty();</code></pre>
-   *
-   * @throws AssertionError if the AtomicReferenceArray is not {@code null} or not empty.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the AtomicReferenceArray is `null` or empty.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(new AtomicReferenceArray<>(new String[0])).isNullOrEmpty();
+  /// AtomicReferenceArray array = null;
+  /// assertThat(array).isNullOrEmpty();
+  ///
+  /// // assertion will fail
+  /// assertThat(new AtomicReferenceArray<>(new String[] { "a", "b", "c" })).isNullOrEmpty();
+  /// ```
+  ///
+  /// @throws AssertionError if the AtomicReferenceArray is not `null` or not empty.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public void isNullOrEmpty() {
     executeAssertion(() -> {
@@ -137,168 +137,168 @@ public class AtomicReferenceArrayAssert<T>
     });
   }
 
-  /**
-   * Verifies that the AtomicReferenceArray is empty.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new AtomicReferenceArray&lt;&gt;(new String[0])).isEmpty();
-   *
-   * // assertion will fail
-   * assertThat(new AtomicReferenceArray&lt;&gt;(new String[]{"a", "b", "c"})).isEmpty();</code></pre>
-   *
-   * @throws AssertionError if the AtomicReferenceArray is not empty.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the AtomicReferenceArray is empty.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new AtomicReferenceArray<>(new String[0])).isEmpty();
+  ///
+  /// // assertion will fail
+  /// assertThat(new AtomicReferenceArray<>(new String[] { "a", "b", "c" })).isEmpty();
+  /// ```
+  ///
+  /// @throws AssertionError if the AtomicReferenceArray is not empty.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public void isEmpty() {
     executeAssertion(() -> ArrayElementsAssertions.assertEmpty(info, assertionErrorCreator, array));
   }
 
-  /**
-   * Verifies that the AtomicReferenceArray is not empty.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new AtomicReferenceArray&lt;&gt;(new String[]{"a", "b", "c"})).isNotEmpty();
-   *
-   * // assertion will fail
-   * assertThat(new AtomicReferenceArray&lt;&gt;(new String[0])).isNotEmpty();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the AtomicReferenceArray is empty.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the AtomicReferenceArray is not empty.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new AtomicReferenceArray<>(new String[] { "a", "b", "c" })).isNotEmpty();
+  ///
+  /// // assertion will fail
+  /// assertThat(new AtomicReferenceArray<>(new String[0])).isNotEmpty();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the AtomicReferenceArray is empty.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public AtomicReferenceArrayAssert<T> isNotEmpty() {
     return executeAssertion(() -> ArrayElementsAssertions.assertNotEmpty(info, assertionErrorCreator, array));
   }
 
-  /**
-   * Verifies that the AtomicReferenceArray has the given array.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;String&gt; atomicArray = new AtomicReferenceArray&lt;&gt;(new String[]{"a", "b", "c"});
-   *
-   * // assertion will pass
-   * assertThat(atomicArray).hasArray(new String[]{"a", "b", "c"});
-   *
-   * // assertion will fail
-   * assertThat(atomicArray).hasArray(new String[]{"a", "b", "c", "d"});</code></pre>
-   *
-   * @param expected the array expected to be in the actual AtomicReferenceArray.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the AtomicReferenceArray does not have the given array.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the AtomicReferenceArray has the given array.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<String> atomicArray = new AtomicReferenceArray<>(new String[] { "a", "b", "c" });
+  ///
+  /// // assertion will pass
+  /// assertThat(atomicArray).hasArray(new String[] { "a", "b", "c" });
+  ///
+  /// // assertion will fail
+  /// assertThat(atomicArray).hasArray(new String[] { "a", "b", "c", "d" });
+  /// ```
+  ///
+  /// @param expected the array expected to be in the actual AtomicReferenceArray.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the AtomicReferenceArray does not have the given array.
+  /// @since 2.7.0 / 3.7.0
   public AtomicReferenceArrayAssert<T> hasArray(T[] expected) {
     return containsExactly(expected);
   }
 
-  /**
-   * Verifies that the number of values in the AtomicReferenceArray is equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;String&gt; atomicArray = new AtomicReferenceArray&lt;&gt;(new String[]{"a", "b", "c"});
-   *
-   * assertThat(atomicArray).hasSize(3);
-   *
-   * // assertion will fail
-   * assertThat(atomicArray).hasSize(1);</code></pre>
-   *
-   * @param expected the expected number of values in the actual AtomicReferenceArray.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the AtomicReferenceArray is not equal to the given one.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the number of values in the AtomicReferenceArray is equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<String> atomicArray = new AtomicReferenceArray<>(new String[] { "a", "b", "c" });
+  ///
+  /// assertThat(atomicArray).hasSize(3);
+  ///
+  /// // assertion will fail
+  /// assertThat(atomicArray).hasSize(1);
+  /// ```
+  ///
+  /// @param expected the expected number of values in the actual AtomicReferenceArray.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the AtomicReferenceArray is not equal to the given one.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public AtomicReferenceArrayAssert<T> hasSize(int expected) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSize(info, array, expected));
   }
 
-  /**
-   * Verifies that the number of values in the actual array is greater than the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray atomicReferenceArray = new AtomicReferenceArray(new String[] { "a", "b", "c" });
-   *
-   * // assertion will pass
-   * assertThat(atomicReferenceArray).hasSizeGreaterThan(1);
-   *
-   * // assertion will fail
-   * assertThat(atomicReferenceArray).hasSizeGreaterThan(3);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual array is not greater than the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual array is greater than the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray atomicReferenceArray = new AtomicReferenceArray(new String[] { "a", "b", "c" });
+  ///
+  /// // assertion will pass
+  /// assertThat(atomicReferenceArray).hasSizeGreaterThan(1);
+  ///
+  /// // assertion will fail
+  /// assertThat(atomicReferenceArray).hasSizeGreaterThan(3);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual array is not greater than the boundary.
+  /// @since 3.12.0
   @Override
   public AtomicReferenceArrayAssert<T> hasSizeGreaterThan(int boundary) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThan(info, array, boundary));
   }
 
-  /**
-   * Verifies that the number of values in the actual array is greater than or equal to the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray atomicReferenceArray = new AtomicReferenceArray(new String[] { "a", "b", "c" });
-   *
-   * // assertion will pass
-   * assertThat(atomicReferenceArray).hasSizeGreaterThanOrEqualTo(3);
-   *
-   * // assertion will fail
-   * assertThat(atomicReferenceArray).hasSizeGreaterThanOrEqualTo(5);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual array is not greater than or equal to the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual array is greater than or equal to the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray atomicReferenceArray = new AtomicReferenceArray(new String[] { "a", "b", "c" });
+  ///
+  /// // assertion will pass
+  /// assertThat(atomicReferenceArray).hasSizeGreaterThanOrEqualTo(3);
+  ///
+  /// // assertion will fail
+  /// assertThat(atomicReferenceArray).hasSizeGreaterThanOrEqualTo(5);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual array is not greater than or equal to the boundary.
+  /// @since 3.12.0
   @Override
   public AtomicReferenceArrayAssert<T> hasSizeGreaterThanOrEqualTo(int boundary) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThanOrEqualTo(info, array, boundary));
   }
 
-  /**
-   * Verifies that the number of values in the actual array is less than the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray atomicReferenceArray = new AtomicReferenceArray(new String[] { "a", "b", "c" });
-   *
-   * // assertion will pass
-   * assertThat(atomicReferenceArray).hasSizeLessThan(4);
-   *
-   * // assertion will fail
-   * assertThat(atomicReferenceArray).hasSizeLessThan(2);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual array is not less than the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual array is less than the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray atomicReferenceArray = new AtomicReferenceArray(new String[] { "a", "b", "c" });
+  ///
+  /// // assertion will pass
+  /// assertThat(atomicReferenceArray).hasSizeLessThan(4);
+  ///
+  /// // assertion will fail
+  /// assertThat(atomicReferenceArray).hasSizeLessThan(2);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual array is not less than the boundary.
+  /// @since 3.12.0
   @Override
   public AtomicReferenceArrayAssert<T> hasSizeLessThan(int boundary) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThan(info, array, boundary));
   }
 
-  /**
-   * Verifies that the number of values in the actual array is less than or equal to the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray atomicReferenceArray = new AtomicReferenceArray(new String[] { "a", "b", "c" });
-   *
-   * // assertion will pass
-   * assertThat(atomicReferenceArray).hasSizeLessThanOrEqualTo(3);
-   *
-   * // assertion will fail
-   * assertThat(atomicReferenceArray).hasSizeLessThanOrEqualTo(2);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual array is not less than or equal to the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual array is less than or equal to the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray atomicReferenceArray = new AtomicReferenceArray(new String[] { "a", "b", "c" });
+  ///
+  /// // assertion will pass
+  /// assertThat(atomicReferenceArray).hasSizeLessThanOrEqualTo(3);
+  ///
+  /// // assertion will fail
+  /// assertThat(atomicReferenceArray).hasSizeLessThanOrEqualTo(2);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual array is not less than or equal to the boundary.
+  /// @since 3.12.0
   @Override
   public AtomicReferenceArrayAssert<T> hasSizeLessThanOrEqualTo(int boundary) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThanOrEqualTo(info, array, boundary));
@@ -327,54 +327,54 @@ public class AtomicReferenceArrayAssert<T>
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeBetween(info, array, lowerBoundary, higherBoundary));
   }
 
-  /**
-   * Verifies that the actual AtomicReferenceArray has the same size as the given array.
-   * <p>
-   * Parameter is declared as Object to accept both {@code Object[]} and primitive arrays (e.g. {@code int[]}).
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;String&gt; abc = new AtomicReferenceArray&lt;&gt;(new String[]{"a", "b", "c"});
-   * int[] fourFiveSix = {4, 5, 6};
-   * int[] sevenEight = {7, 8};
-   *
-   * // assertion will pass
-   * assertThat(abc).hasSameSizeAs(fourFiveSix);
-   *
-   * // assertion will fail
-   * assertThat(abc).hasSameSizeAs(sevenEight);</code></pre>
-   *
-   * @param other the array to compare size with actual AtomicReferenceArray.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual AtomicReferenceArray is {@code null}.
-   * @throws AssertionError if the array parameter is {@code null} or is not a true array.
-   * @throws AssertionError if actual AtomicReferenceArray and given array don't have the same size.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual AtomicReferenceArray has the same size as the given array.
+  ///
+  /// Parameter is declared as Object to accept both `Object[]` and primitive arrays (e.g. `int[]`).
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<String> abc = new AtomicReferenceArray<>(new String[] { "a", "b", "c" });
+  /// int[] fourFiveSix = { 4, 5, 6 };
+  /// int[] sevenEight = { 7, 8 };
+  ///
+  /// // assertion will pass
+  /// assertThat(abc).hasSameSizeAs(fourFiveSix);
+  ///
+  /// // assertion will fail
+  /// assertThat(abc).hasSameSizeAs(sevenEight);
+  /// ```
+  ///
+  /// @param other the array to compare size with actual AtomicReferenceArray.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual AtomicReferenceArray is `null`.
+  /// @throws AssertionError if the array parameter is `null` or is not a true array.
+  /// @throws AssertionError if actual AtomicReferenceArray and given array don't have the same size.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public AtomicReferenceArrayAssert<T> hasSameSizeAs(Object other) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, array, other));
   }
 
-  /**
-   * Verifies that the actual AtomicReferenceArray has the same size as the given {@link Iterable}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;String&gt; abc = new AtomicReferenceArray&lt;&gt;(new String[]{"a", "b", "c"});
-   * Iterable&lt;Ring&gt; elvesRings = List.of(vilya, nenya, narya);
-   *
-   * // assertion will pass
-   * assertThat(abc).hasSameSizeAs(elvesRings);
-   *
-   * // assertion will fail
-   * assertThat(abc).hasSameSizeAs(Arrays.asList("a", "b"));</code></pre>
-   *
-   * @param other the {@code Iterable} to compare size with actual AtomicReferenceArray.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual AtomicReferenceArray is {@code null}.
-   * @throws AssertionError if the other {@code Iterable} is {@code null}.
-   * @throws AssertionError if actual AtomicReferenceArray and given {@code Iterable} don't have the same size.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual AtomicReferenceArray has the same size as the given [Iterable].
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<String> abc = new AtomicReferenceArray<>(new String[] { "a", "b", "c" });
+  /// Iterable<Ring> elvesRings = List.of(vilya, nenya, narya);
+  ///
+  /// // assertion will pass
+  /// assertThat(abc).hasSameSizeAs(elvesRings);
+  ///
+  /// // assertion will fail
+  /// assertThat(abc).hasSameSizeAs(Arrays.asList("a", "b"));
+  /// ```
+  ///
+  /// @param other the `Iterable` to compare size with actual AtomicReferenceArray.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual AtomicReferenceArray is `null`.
+  /// @throws AssertionError if the other `Iterable` is `null`.
+  /// @throws AssertionError if actual AtomicReferenceArray and given `Iterable` don't have the same size.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public AtomicReferenceArrayAssert<T> hasSameSizeAs(Iterable<?> other) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, array, other));
@@ -549,9 +549,7 @@ public class AtomicReferenceArrayAssert<T>
     ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator, elementComparisonStrategy, array, values);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public AtomicReferenceArrayAssert<T> containsOnlyOnceElementsOf(Iterable<? extends T> iterable) {
     return containsOnlyOnce(toArray(iterable));
@@ -658,48 +656,49 @@ public class AtomicReferenceArrayAssert<T>
     return containsExactlyInAnyOrder(toArray(values));
   }
 
-  /**
-   * Same as {@link #containsExactly(Object...)} but handles the {@link Iterable} to array conversion : verifies that
-   * actual contains all elements of the given {@code Iterable} and nothing else <b>in the same order</b>.
-   * <p>
-   * Example :
-   * <pre><code class='java'> AtomicReferenceArray&lt;Ring&gt; elvesRings = new AtomicReferenceArray&lt;&gt;(new Ring[]{vilya, nenya, narya});
-   *
-   * // assertion will pass
-   * assertThat(elvesRings).containsExactlyElementsOf(newLinkedList(vilya, nenya, narya));
-   *
-   * // assertion will fail as actual and expected order differ
-   * assertThat(elvesRings).containsExactlyElementsOf(newLinkedList(nenya, vilya, narya));</code></pre>
-   *
-   * @param iterable the given {@code Iterable} we will get elements from.
-   */
+  /// Same as [#containsExactly(Object...)] but handles the [Iterable] to array conversion : verifies that
+  /// actual contains all elements of the given `Iterable` and nothing else **in the same order**.
+  ///
+  /// Example :
+  /// ```java
+  /// AtomicReferenceArray<Ring> elvesRings = new AtomicReferenceArray<>(new Ring[] { vilya, nenya, narya });
+  ///
+  /// // assertion will pass
+  /// assertThat(elvesRings).containsExactlyElementsOf(newLinkedList(vilya, nenya, narya));
+  ///
+  /// // assertion will fail as actual and expected order differ
+  /// assertThat(elvesRings).containsExactlyElementsOf(newLinkedList(nenya, vilya, narya));
+  /// ```
+  ///
+  /// @param iterable the given `Iterable` we will get elements from.
   @Override
   public AtomicReferenceArrayAssert<T> containsExactlyElementsOf(Iterable<? extends T> iterable) {
     return containsExactly(toArray(iterable));
   }
 
-  /**
-   * Verifies that the actual AtomicReferenceArray contains the given sequence in the correct order and <b>without extra values between the sequence values</b>.
-   * <p>
-   * Use {@link #containsSubsequence(Object...)} to allow values between the expected sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;Ring&gt; elvesRings = new AtomicReferenceArray&lt;&gt;(new Ring[]{vilya, nenya, narya});
-   *
-   * // assertion will pass
-   * assertThat(elvesRings).containsSequence(vilya, nenya)
-   *                       .containsSequence(nenya, narya);
-   *
-   * // assertions will fail, the elements order is correct but there is a value between them (nenya)
-   * assertThat(elvesRings).containsSequence(vilya, narya);
-   * assertThat(elvesRings).containsSequence(nenya, vilya);</code></pre>
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual AtomicReferenceArray is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual AtomicReferenceArray does not contain the given sequence.
-   */
+  /// Verifies that the actual AtomicReferenceArray contains the given sequence in the correct order and **without extra
+  /// values between the sequence values**.
+  ///
+  /// Use [#containsSubsequence(Object...)] to allow values between the expected sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<Ring> elvesRings = new AtomicReferenceArray<>(new Ring[] { vilya, nenya, narya });
+  ///
+  /// // assertion will pass
+  /// assertThat(elvesRings).containsSequence(vilya, nenya)
+  ///                       .containsSequence(nenya, narya);
+  ///
+  /// // assertions will fail, the elements order is correct but there is a value between them (nenya)
+  /// assertThat(elvesRings).containsSequence(vilya, narya);
+  /// assertThat(elvesRings).containsSequence(nenya, vilya);
+  /// ```
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual AtomicReferenceArray is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual AtomicReferenceArray does not contain the given sequence.
   @Override
   @SafeVarargs
   public final AtomicReferenceArrayAssert<T> containsSequence(T... sequence) {
@@ -715,56 +714,59 @@ public class AtomicReferenceArrayAssert<T>
     ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator, elementComparisonStrategy, array, sequence);
   }
 
-  /**
-   * Verifies that the actual AtomicReferenceArray contains the given sequence in the correct order and <b>without extra values between the sequence values</b>.
-   * <p>
-   * Use {@link #containsSubsequence(Object...)} to allow values between the expected sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;Ring&gt; elvesRings = new AtomicReferenceArray&lt;&gt;(new Ring[]{vilya, nenya, narya});
-   *
-   * // assertion will pass
-   * assertThat(elvesRings).containsSequence(newArrayList(vilya, nenya))
-   *                       .containsSequence(newArrayList(nenya, narya));
-   *
-   * // assertions will fail, the elements order is correct but there is a value between them (nenya)
-   * assertThat(elvesRings).containsSequence(newArrayList(vilya, narya));
-   * assertThat(elvesRings).containsSequence(newArrayList(nenya, vilya));</code></pre>
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual AtomicReferenceArray is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual AtomicReferenceArray does not contain the given sequence.
-   */
+  /// Verifies that the actual AtomicReferenceArray contains the given sequence in the correct order and **without extra
+  /// values between the sequence values**.
+  ///
+  /// Use [#containsSubsequence(Object...)] to allow values between the expected sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<Ring> elvesRings = new AtomicReferenceArray<>(new Ring[] { vilya, nenya, narya });
+  ///
+  /// // assertion will pass
+  /// assertThat(elvesRings).containsSequence(newArrayList(vilya, nenya))
+  ///                       .containsSequence(newArrayList(nenya, narya));
+  ///
+  /// // assertions will fail, the elements order is correct but there is a value between them (nenya)
+  /// assertThat(elvesRings).containsSequence(newArrayList(vilya, narya));
+  /// assertThat(elvesRings).containsSequence(newArrayList(nenya, vilya));
+  /// ```
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual AtomicReferenceArray is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual AtomicReferenceArray does not contain the given sequence.
   @Override
   public AtomicReferenceArrayAssert<T> containsSequence(Iterable<? extends T> sequence) {
     checkSequenceIsNotNull(sequence);
     return containsSequence(toArray(sequence));
   }
 
-  /**
-   * Verifies that the actual AtomicReferenceArray contains the given sequence in the given order and <b>without extra values between the sequence values</b>.
-   * <p>
-   * Use {@link #doesNotContainSubsequence(Object...)} to also ensure the sequence does not exist with values between the expected sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;Ring&gt; elvesRings = new AtomicReferenceArray&lt;&gt;(new Ring[]{vilya, nenya, narya});
-   *
-   * // assertion will pass, the elements order is correct but there is a value between them (nenya)
-   * assertThat(elvesRings).containsSequence(vilya, narya);
-   * assertThat(elvesRings).containsSequence(nenya, vilya);
-   *
-   * // assertions will fail
-   * assertThat(elvesRings).containsSequence(vilya, nenya);
-   * assertThat(elvesRings).containsSequence(nenya, narya);</code></pre>
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual AtomicReferenceArray is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual AtomicReferenceArray does not contain the given sequence.
-   */
+  /// Verifies that the actual AtomicReferenceArray contains the given sequence in the given order and **without extra
+  /// values between the sequence values**.
+  ///
+  /// Use [#doesNotContainSubsequence(Object...)] to also ensure the sequence does not exist with values between the
+  /// expected sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<Ring> elvesRings = new AtomicReferenceArray<>(new Ring[] { vilya, nenya, narya });
+  ///
+  /// // assertion will pass, the elements order is correct but there is a value between them (nenya)
+  /// assertThat(elvesRings).containsSequence(vilya, narya);
+  /// assertThat(elvesRings).containsSequence(nenya, vilya);
+  ///
+  /// // assertions will fail
+  /// assertThat(elvesRings).containsSequence(vilya, nenya);
+  /// assertThat(elvesRings).containsSequence(nenya, narya);
+  /// ```
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual AtomicReferenceArray is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual AtomicReferenceArray does not contain the given sequence.
   @Override
   @SafeVarargs
   public final AtomicReferenceArrayAssert<T> doesNotContainSequence(T... sequence) {
@@ -780,53 +782,56 @@ public class AtomicReferenceArrayAssert<T>
     ArrayElementsAssertions.assertDoesNotContainSequence(info, assertionErrorCreator, elementComparisonStrategy, array, sequence);
   }
 
-  /**
-   * Verifies that the actual AtomicReferenceArray contains the given sequence in the given order and <b>without extra values between the sequence values</b>.
-   * <p>
-   * Use {@link #doesNotContainSubsequence(Iterable)} to also ensure the sequence does not exist with values between the expected sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;Ring&gt; elvesRings = new AtomicReferenceArray&lt;&gt;(new Ring[]{vilya, nenya, narya});
-   *
-   * // assertion will pass, the elements order is correct but there is a value between them (nenya)
-   * assertThat(elvesRings).containsSequence(newArrayList(vilya, narya));
-   * assertThat(elvesRings).containsSequence(newArrayList(nenya, vilya));
-   *
-   * // assertions will fail
-   * assertThat(elvesRings).containsSequence(newArrayList(vilya, nenya));
-   * assertThat(elvesRings).containsSequence(newArrayList(nenya, narya));</code></pre>
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual AtomicReferenceArray is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual AtomicReferenceArray does not contain the given sequence.
-   */
+  /// Verifies that the actual AtomicReferenceArray contains the given sequence in the given order and **without extra
+  /// values between the sequence values**.
+  ///
+  /// Use [#doesNotContainSubsequence(Iterable)] to also ensure the sequence does not exist with values between the
+  /// expected sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<Ring> elvesRings = new AtomicReferenceArray<>(new Ring[] { vilya, nenya, narya });
+  ///
+  /// // assertion will pass, the elements order is correct but there is a value between them (nenya)
+  /// assertThat(elvesRings).containsSequence(newArrayList(vilya, narya));
+  /// assertThat(elvesRings).containsSequence(newArrayList(nenya, vilya));
+  ///
+  /// // assertions will fail
+  /// assertThat(elvesRings).containsSequence(newArrayList(vilya, nenya));
+  /// assertThat(elvesRings).containsSequence(newArrayList(nenya, narya));
+  /// ```
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual AtomicReferenceArray is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual AtomicReferenceArray does not contain the given sequence.
   @Override
   public AtomicReferenceArrayAssert<T> doesNotContainSequence(Iterable<? extends T> sequence) {
     checkSequenceIsNotNull(sequence);
     return doesNotContainSequence(toArray(sequence));
   }
 
-  /**
-   * Verifies that the actual AtomicReferenceArray contains the given subsequence in the correct order (possibly with other values between them).
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;Ring&gt; elvesRings = new AtomicReferenceArray&lt;&gt;(new Ring[]{vilya, nenya, narya});
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).containsSubsequence(vilya, nenya)
-   *                       .containsSubsequence(vilya, narya);
-   *
-   * // assertion will fail
-   * assertThat(elvesRings).containsSubsequence(nenya, vilya);</code></pre>
-   *
-   * @param subsequence the subsequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual AtomicReferenceArray is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual AtomicReferenceArray does not contain the given subsequence.
-   */
+  /// Verifies that the actual AtomicReferenceArray contains the given subsequence in the correct order (possibly with
+  /// other values between them).
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<Ring> elvesRings = new AtomicReferenceArray<>(new Ring[] { vilya, nenya, narya });
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).containsSubsequence(vilya, nenya)
+  ///                       .containsSubsequence(vilya, narya);
+  ///
+  /// // assertion will fail
+  /// assertThat(elvesRings).containsSubsequence(nenya, vilya);
+  /// ```
+  ///
+  /// @param subsequence the subsequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual AtomicReferenceArray is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual AtomicReferenceArray does not contain the given subsequence.
   @Override
   @SafeVarargs
   public final AtomicReferenceArrayAssert<T> containsSubsequence(T... subsequence) {
@@ -842,51 +847,52 @@ public class AtomicReferenceArrayAssert<T>
     ArrayElementsAssertions.assertContainsSubsequence(info, assertionErrorCreator, elementComparisonStrategy, array, subsequence);
   }
 
-  /**
-   * Verifies that the actual AtomicReferenceArray contains the given subsequence in the correct order (possibly with other values between them).
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;Ring&gt; elvesRings = new AtomicReferenceArray&lt;&gt;(new Ring[]{vilya, nenya, narya});
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).containsSubsequence(newArrayList(vilya, nenya))
-   *                       .containsSubsequence(newArrayList(vilya, narya));
-   *
-   * // assertion will fail
-   * assertThat(elvesRings).containsSubsequence(newArrayList(nenya, vilya));</code></pre>
-   *
-   * @param subsequence the subsequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual AtomicReferenceArray is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual AtomicReferenceArray does not contain the given subsequence.
-   */
+  /// Verifies that the actual AtomicReferenceArray contains the given subsequence in the correct order (possibly with
+  /// other values between them).
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<Ring> elvesRings = new AtomicReferenceArray<>(new Ring[] { vilya, nenya, narya });
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).containsSubsequence(newArrayList(vilya, nenya))
+  ///                       .containsSubsequence(newArrayList(vilya, narya));
+  ///
+  /// // assertion will fail
+  /// assertThat(elvesRings).containsSubsequence(newArrayList(nenya, vilya));
+  /// ```
+  ///
+  /// @param subsequence the subsequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual AtomicReferenceArray is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual AtomicReferenceArray does not contain the given subsequence.
   @Override
   public AtomicReferenceArrayAssert<T> containsSubsequence(Iterable<? extends T> subsequence) {
     checkSubsequenceIsNotNull(subsequence);
     return containsSubsequence(toArray(subsequence));
   }
 
-  /**
-   * Verifies that the actual AtomicReferenceArray does not contain the given subsequence in the correct order (possibly
-   * with other values between them).
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;Ring&gt; elvesRings = new AtomicReferenceArray&lt;&gt;(new Ring[]{vilya, nenya, narya});
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).doesNotContainSubsequence(nenya, vilya);
-   *
-   * // assertion will fail
-   * assertThat(elvesRings).doesNotContainSubsequence(vilya, nenya);
-   * assertThat(elvesRings).doesNotContainSubsequence(vilya, narya);</code></pre>
-   *
-   * @param subsequence the subsequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual AtomicReferenceArray is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual AtomicReferenceArray contains the given subsequence.
-   */
+  /// Verifies that the actual AtomicReferenceArray does not contain the given subsequence in the correct order
+  /// (possibly with other values between them).
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<Ring> elvesRings = new AtomicReferenceArray<>(new Ring[] { vilya, nenya, narya });
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).doesNotContainSubsequence(nenya, vilya);
+  ///
+  /// // assertion will fail
+  /// assertThat(elvesRings).doesNotContainSubsequence(vilya, nenya);
+  /// assertThat(elvesRings).doesNotContainSubsequence(vilya, narya);
+  /// ```
+  ///
+  /// @param subsequence the subsequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual AtomicReferenceArray is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual AtomicReferenceArray contains the given subsequence.
   @Override
   @SafeVarargs
   public final AtomicReferenceArrayAssert<T> doesNotContainSubsequence(T... subsequence) {
@@ -903,26 +909,26 @@ public class AtomicReferenceArrayAssert<T>
                                                             subsequence);
   }
 
-  /**
-   * Verifies that the actual AtomicReferenceArray does not contain the given subsequence in the correct order (possibly
-   * with other values between them).
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;Ring&gt; elvesRings = new AtomicReferenceArray&lt;&gt;(new Ring[]{vilya, nenya, narya});
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).doesNotContainSubsequence(newArrayList(nenya, vilya));
-   *
-   * // assertion will fail
-   * assertThat(elvesRings).doesNotContainSubsequence(newArrayList(vilya, nenya));
-   * assertThat(elvesRings).doesNotContainSubsequence(newArrayList(vilya, narya));</code></pre>
-   *
-   * @param subsequence the subsequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual AtomicReferenceArray is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual AtomicReferenceArray contains the given subsequence.
-   */
+  /// Verifies that the actual AtomicReferenceArray does not contain the given subsequence in the correct order
+  /// (possibly with other values between them).
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<Ring> elvesRings = new AtomicReferenceArray<>(new Ring[] { vilya, nenya, narya });
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).doesNotContainSubsequence(newArrayList(nenya, vilya));
+  ///
+  /// // assertion will fail
+  /// assertThat(elvesRings).doesNotContainSubsequence(newArrayList(vilya, nenya));
+  /// assertThat(elvesRings).doesNotContainSubsequence(newArrayList(vilya, narya));
+  /// ```
+  ///
+  /// @param subsequence the subsequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual AtomicReferenceArray is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual AtomicReferenceArray contains the given subsequence.
   @Override
   public AtomicReferenceArrayAssert<T> doesNotContainSubsequence(Iterable<? extends T> subsequence) {
     checkSubsequenceIsNotNull(subsequence);
@@ -988,32 +994,33 @@ public class AtomicReferenceArrayAssert<T>
                                                                                        types));
   }
 
-  /**
-   * Verifies that the actual elements are of the given types in the given order, there should be as many expected types as there are actual elements.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;Object&gt; objects = new AtomicReferenceArray&lt;&gt;(new Object[] { 1, "a", 1.00 });
-   *
-   * // assertion succeeds
-   * assertThat(objects).hasExactlyElementsOfTypes(Integer.class, String.class, String.class, Double.class);
-   *
-   * // assertions fail
-   * // missing second String type
-   * assertThat(objects).hasExactlyElementsOfTypes(Integer.class, String.class, Double.class);
-   * // no Float type in actual
-   * assertThat(objects).hasExactlyElementsOfTypes(Float.class, String.class, String.class, Double.class);
-   * // correct types but wrong order
-   * assertThat(objects).hasExactlyElementsOfTypes(String.class, Integer.class, String.class, Double.class);
-   * // actual has more elements than the specified expected types
-   * assertThat(objects).hasExactlyElementsOfTypes(String.class);</code></pre>
-   *
-   * @param expectedTypes the expected types
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given type array is {@code null}.
-   * @throws AssertionError if actual is {@code null}.
-   * @throws AssertionError if the actual elements types don't exactly match the given ones (in the given order).
-   * @since 3.20.0
-   */
+  /// Verifies that the actual elements are of the given types in the given order, there should be as many expected
+  /// types as there are actual elements.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<Object> objects = new AtomicReferenceArray<>(new Object[] { 1, "a", 1.00 });
+  ///
+  /// // assertion succeeds
+  /// assertThat(objects).hasExactlyElementsOfTypes(Integer.class, String.class, String.class, Double.class);
+  ///
+  /// // assertions fail
+  /// // missing second String type
+  /// assertThat(objects).hasExactlyElementsOfTypes(Integer.class, String.class, Double.class);
+  /// // no Float type in actual
+  /// assertThat(objects).hasExactlyElementsOfTypes(Float.class, String.class, String.class, Double.class);
+  /// // correct types but wrong order
+  /// assertThat(objects).hasExactlyElementsOfTypes(String.class, Integer.class, String.class, Double.class);
+  /// // actual has more elements than the specified expected types
+  /// assertThat(objects).hasExactlyElementsOfTypes(String.class);
+  /// ```
+  ///
+  /// @param expectedTypes the expected types
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given type array is `null`.
+  /// @throws AssertionError if actual is `null`.
+  /// @throws AssertionError if the actual elements types don't exactly match the given ones (in the given order).
+  /// @since 3.20.0
   @Override
   public AtomicReferenceArrayAssert<T> hasExactlyElementsOfTypes(Class<?>... expectedTypes) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasExactlyElementsOfTypes(info, assertionErrorCreator, array,
@@ -1112,23 +1119,23 @@ public class AtomicReferenceArrayAssert<T>
                                                                                             iterable));
   }
 
-  /**
-   * Verifies that the actual AtomicReferenceArray does not contain duplicates.
-   * <p>
-   * Example :
-   * <pre><code class='java'> AtomicReferenceArray&lt;String&gt; abc = new AtomicReferenceArray&lt;&gt;(new String[]{"a", "b", "c"});
-   * AtomicReferenceArray&lt;String&gt; aaa = new AtomicReferenceArray&lt;&gt;(new String[]{"a", "a", "a"});
-   *
-   * // assertion will pass
-   * assertThat(abc).doesNotHaveDuplicates();
-   *
-   * // assertion will fail
-   * assertThat(aaa).doesNotHaveDuplicates();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual AtomicReferenceArray is {@code null}.
-   * @throws AssertionError if the actual AtomicReferenceArray contains duplicates.
-   */
+  /// Verifies that the actual AtomicReferenceArray does not contain duplicates.
+  ///
+  /// Example :
+  /// ```java
+  /// AtomicReferenceArray<String> abc = new AtomicReferenceArray<>(new String[] { "a", "b", "c" });
+  /// AtomicReferenceArray<String> aaa = new AtomicReferenceArray<>(new String[] { "a", "a", "a" });
+  ///
+  /// // assertion will pass
+  /// assertThat(abc).doesNotHaveDuplicates();
+  ///
+  /// // assertion will fail
+  /// assertThat(aaa).doesNotHaveDuplicates();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual AtomicReferenceArray is `null`.
+  /// @throws AssertionError if the actual AtomicReferenceArray contains duplicates.
   @Override
   public AtomicReferenceArrayAssert<T> doesNotHaveDuplicates() {
     return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotHaveDuplicates(info, assertionErrorCreator,
@@ -1259,25 +1266,25 @@ public class AtomicReferenceArrayAssert<T>
     return executeAssertion(() -> assertIsSubsetOf(values));
   }
 
-  /**
-   * Verifies that all elements of actual are present in the given values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;Ring&gt; elvesRings = new AtomicReferenceArray&lt;&gt;(new Ring[]{vilya, nenya, narya});
-   *
-   * // assertions will pass:
-   * assertThat(elvesRings).isSubsetOf(vilya, nenya, narya)
-   *                       .isSubsetOf(vilya, nenya, narya, dwarfRing);
-   *
-   * // assertions will fail:
-   * assertThat(elvesRings).isSubsetOf(vilya, nenya);
-   * assertThat(elvesRings).isSubsetOf(vilya, nenya, dwarfRing);</code></pre>
-   *
-   * @param values the values that should be used for checking the elements of actual.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Iterable} is {@code null}.
-   * @throws AssertionError if the actual {@code Iterable} is not subset of the given values.
-   */
+  /// Verifies that all elements of actual are present in the given values.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<Ring> elvesRings = new AtomicReferenceArray<>(new Ring[] { vilya, nenya, narya });
+  ///
+  /// // assertions will pass:
+  /// assertThat(elvesRings).isSubsetOf(vilya, nenya, narya)
+  ///                       .isSubsetOf(vilya, nenya, narya, dwarfRing);
+  ///
+  /// // assertions will fail:
+  /// assertThat(elvesRings).isSubsetOf(vilya, nenya);
+  /// assertThat(elvesRings).isSubsetOf(vilya, nenya, dwarfRing);
+  /// ```
+  ///
+  /// @param values the values that should be used for checking the elements of actual.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Iterable` is `null`.
+  /// @throws AssertionError if the actual `Iterable` is not subset of the given values.
   @Override
   @SafeVarargs
   public final AtomicReferenceArrayAssert<T> isSubsetOf(T... values) {
@@ -1293,46 +1300,46 @@ public class AtomicReferenceArrayAssert<T>
     ArrayElementsAssertions.assertIsSubsetOf(info, assertionErrorCreator, elementComparisonStrategy, array, values);
   }
 
-  /**
-   * Verifies that the actual AtomicReferenceArray contains at least a null element.
-   * <p>
-   * Example :
-   * <pre><code class='java'> AtomicReferenceArray&lt;String&gt; abc = new AtomicReferenceArray&lt;&gt;(new String[]{"a", "b", "c"});
-   * AtomicReferenceArray&lt;String&gt; abNull = new AtomicReferenceArray&lt;&gt;(new String[]{"a", "b", null});
-   *
-   * // assertion will pass
-   * assertThat(abNull).containsNull();
-   *
-   * // assertion will fail
-   * assertThat(abc).containsNull();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual AtomicReferenceArray is {@code null}.
-   * @throws AssertionError if the actual AtomicReferenceArray does not contain a null element.
-   */
+  /// Verifies that the actual AtomicReferenceArray contains at least a null element.
+  ///
+  /// Example :
+  /// ```java
+  /// AtomicReferenceArray<String> abc = new AtomicReferenceArray<>(new String[] { "a", "b", "c" });
+  /// AtomicReferenceArray<String> abNull = new AtomicReferenceArray<>(new String[] { "a", "b", null });
+  ///
+  /// // assertion will pass
+  /// assertThat(abNull).containsNull();
+  ///
+  /// // assertion will fail
+  /// assertThat(abc).containsNull();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual AtomicReferenceArray is `null`.
+  /// @throws AssertionError if the actual AtomicReferenceArray does not contain a null element.
   @Override
   public AtomicReferenceArrayAssert<T> containsNull() {
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsNull(info, assertionErrorCreator,
                                                                              elementComparisonStrategy, array));
   }
 
-  /**
-   * Verifies that the actual AtomicReferenceArray does not contain null elements.
-   * <p>
-   * Example :
-   * <pre><code class='java'> AtomicReferenceArray&lt;String&gt; abc = new AtomicReferenceArray&lt;&gt;(new String[]{"a", "b", "c"});
-   * AtomicReferenceArray&lt;String&gt; abNull = new AtomicReferenceArray&lt;&gt;(new String[]{"a", "b", null});
-   *
-   * // assertion will pass
-   * assertThat(abc).doesNotContainNull();
-   *
-   * // assertion will fail
-   * assertThat(abNull).doesNotContainNull();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual AtomicReferenceArray is {@code null}.
-   * @throws AssertionError if the actual AtomicReferenceArray contains a null element.
-   */
+  /// Verifies that the actual AtomicReferenceArray does not contain null elements.
+  ///
+  /// Example :
+  /// ```java
+  /// AtomicReferenceArray<String> abc = new AtomicReferenceArray<>(new String[] { "a", "b", "c" });
+  /// AtomicReferenceArray<String> abNull = new AtomicReferenceArray<>(new String[] { "a", "b", null });
+  ///
+  /// // assertion will pass
+  /// assertThat(abc).doesNotContainNull();
+  ///
+  /// // assertion will fail
+  /// assertThat(abNull).doesNotContainNull();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual AtomicReferenceArray is `null`.
+  /// @throws AssertionError if the actual AtomicReferenceArray contains a null element.
   @Override
   public AtomicReferenceArrayAssert<T> doesNotContainNull() {
     return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContainNull(info, assertionErrorCreator,
@@ -1473,19 +1480,20 @@ public class AtomicReferenceArrayAssert<T>
     return executeAssertion(() -> ArrayElementsAssertions.assertAreAtLeast(info, assertionErrorCreator, array, times, condition));
   }
 
-  /**
-   * Verifies that there is <b>at least <i>one</i></b> element in the actual AtomicReferenceArray satisfying the given condition.
-   * <p>
-   * This method is an alias for {@code areAtLeast(1, condition)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // jedi is a Condition&lt;String&gt;
-   * AtomicReferenceArray&lt;String&gt; rebels = new AtomicReferenceArray&lt;&gt;(new String[]{"Luke", "Solo", "Leia"});
-   *
-   * assertThat(rebels).areAtLeastOne(jedi);</code></pre>
-   *
-   * @see #haveAtLeast(int, Condition)
-   */
+  /// Verifies that there is **at least _one_** element in the actual AtomicReferenceArray satisfying the given
+  /// condition.
+  ///
+  /// This method is an alias for `areAtLeast(1, condition)`.
+  ///
+  /// Example:
+  /// ```java
+  /// // jedi is a Condition<String>
+  /// AtomicReferenceArray<String> rebels = new AtomicReferenceArray<>(new String[] { "Luke", "Solo", "Leia" });
+  ///
+  /// assertThat(rebels).areAtLeastOne(jedi);
+  /// ```
+  ///
+  /// @see #haveAtLeast(int, Condition)
   @Override
   public AtomicReferenceArrayAssert<T> areAtLeastOne(Condition<? super T> condition) {
     areAtLeast(1, condition);
@@ -1546,19 +1554,20 @@ public class AtomicReferenceArrayAssert<T>
     return executeAssertion(() -> ArrayElementsAssertions.assertAreExactly(info, assertionErrorCreator, array, times, condition));
   }
 
-  /**
-   * Verifies that there is <b>at least <i>one</i></b> element in the actual AtomicReferenceArray satisfying the given condition.
-   * <p>
-   * This method is an alias for {@code haveAtLeast(1, condition)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicReferenceArray&lt;BasketBallPlayer&gt; bullsPlayers = new AtomicReferenceArray&lt;&gt;(new BasketBallPlayer[]{butler, rose});
-   *
-   * // potentialMvp is a Condition&lt;BasketBallPlayer&gt;
-   * assertThat(bullsPlayers).haveAtLeastOne(potentialMvp);</code></pre>
-   *
-   * @see #haveAtLeast(int, Condition)
-   */
+  /// Verifies that there is **at least _one_** element in the actual AtomicReferenceArray satisfying the given
+  /// condition.
+  ///
+  /// This method is an alias for `haveAtLeast(1, condition)`.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicReferenceArray<BasketBallPlayer> bullsPlayers = new AtomicReferenceArray<>(new BasketBallPlayer[] { butler, rose });
+  ///
+  /// // potentialMvp is a Condition<BasketBallPlayer>
+  /// assertThat(bullsPlayers).haveAtLeastOne(potentialMvp);
+  /// ```
+  ///
+  /// @see #haveAtLeast(int, Condition)
   @Override
   public AtomicReferenceArrayAssert<T> haveAtLeastOne(Condition<? super T> condition) {
     return haveAtLeast(1, condition);
@@ -2763,26 +2772,26 @@ public class AtomicReferenceArrayAssert<T>
     return result;
   }
 
-  /**
-   * Filter the array under test into a list composed of the elements matching the given {@link Predicate},
-   * allowing to perform assertions on the filtered list.
-   * <p>
-   * Example : check old employees whose age &gt; 100:
-   *
-   * <pre><code class='java'> Employee yoda   = new Employee(1L, new Name("Yoda"), 800);
-   * Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
-   * Employee luke   = new Employee(3L, new Name("Luke", "Skywalker"), 26);
-   *
-   * AtomicReferenceArray&lt;Employee&gt; employees = new AtomicReferenceArray&lt;&gt;(new Employee[]{ yoda, luke, obiwan, noname });
-   *
-   * assertThat(employees).filteredOn(employee -&gt; employee.getAge() &gt; 100)
-   *                      .containsOnly(yoda, obiwan);</code></pre>
-   *
-   * @param predicate the filter predicate
-   * @return a new assertion object with the filtered array under test
-   * @throws IllegalArgumentException if the given predicate is {@code null}.
-   * @since 3.16.0
-   */
+  /// Filter the array under test into a list composed of the elements matching the given [Predicate],
+  /// allowing to perform assertions on the filtered list.
+  ///
+  /// Example : check old employees whose age > 100:
+  ///
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
+  /// Employee luke = new Employee(3L, new Name("Luke", "Skywalker"), 26);
+  ///
+  /// AtomicReferenceArray<Employee> employees = new AtomicReferenceArray<>(new Employee[] { yoda, luke, obiwan, noname });
+  ///
+  /// assertThat(employees).filteredOn(employee -> employee.getAge() > 100)
+  ///                      .containsOnly(yoda, obiwan);
+  /// ```
+  ///
+  /// @param predicate the filter predicate
+  /// @return a new assertion object with the filtered array under test
+  /// @throws IllegalArgumentException if the given predicate is `null`.
+  /// @since 3.16.0
   public AtomicReferenceArrayAssert<T> filteredOn(Predicate<? super T> predicate) {
     return internalFilteredOn(predicate);
   }
@@ -3105,9 +3114,7 @@ public class AtomicReferenceArrayAssert<T>
     return executeAssertion(() -> assertAnySatisfy(info, newArrayList(array), requirements));
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public AtomicReferenceArrayAssert<T> noneSatisfy(Consumer<? super T> restrictions) {
     return internalNoneSatisfy(restrictions);

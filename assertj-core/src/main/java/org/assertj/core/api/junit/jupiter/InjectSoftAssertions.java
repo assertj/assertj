@@ -21,15 +21,9 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
-import org.assertj.core.api.BDDSoftAssertions;
-import org.assertj.core.api.SoftAssertions;
-import org.assertj.core.api.SoftAssertionsProvider;
-
-/**
- * Annotation used with {@link SoftAssertionsExtension} for specifying which test instance fields should be initialised with
- * a {@link SoftAssertionsProvider} concrete implementation, for example {@link SoftAssertions}, {@link BDDSoftAssertions} or any
- * custom soft assertions class.
- */
+/// Annotation used with [SoftAssertionsExtension] for specifying which test instance fields should be initialised with
+/// a [org.assertj.core.api.SoftAssertionsProvider] concrete implementation, for example
+/// [org.assertj.core.api.SoftAssertions], [org.assertj.core.api.BDDSoftAssertions] or any custom soft assertions class.
 @Retention(RUNTIME)
 @Target(FIELD)
 public @interface InjectSoftAssertions {

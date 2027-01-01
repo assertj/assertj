@@ -18,11 +18,9 @@ package org.assertj.core.api;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 
-/**
- * Assertions for {@link CompletableFuture}.
- *
- * @param <RESULT> type of the value contained in the {@link CompletableFuture}.
- */
+/// Assertions for [CompletableFuture].
+///
+/// @param <RESULT> type of the value contained in the [CompletableFuture].
 public class CompletableFutureAssert<RESULT> extends AbstractCompletableFutureAssert<CompletableFutureAssert<RESULT>, RESULT> {
 
   /**

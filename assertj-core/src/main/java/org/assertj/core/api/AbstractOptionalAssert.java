@@ -205,28 +205,28 @@ public abstract class AbstractOptionalAssert<SELF extends AbstractOptionalAssert
     return hasValueSatisfying((Consumer<VALUE>) requirement);
   }
 
-  /**
-   * Verifies that the actual {@link Optional} contains a value which satisfies the given {@link Condition}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Condition&lt;TolkienCharacter&gt; isAnElf = new Condition&lt;&gt;(character -&gt; character.getRace() == ELF, "an elf");
-   *
-   * TolkienCharacter legolas = new TolkienCharacter("Legolas", 1000, ELF);
-   * TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
-   *
-   * // assertion succeeds
-   * assertThat(Optional.of(legolas)).hasValueSatisfying(isAnElf);
-   *
-   * // assertion fails
-   * assertThat(Optional.of(frodo)).hasValueSatisfying(isAnElf);</code></pre>
-   *
-   * @param condition the given condition.
-   * @return this assertion object.
-   * @throws AssertionError       if the actual {@link Optional} is null or empty.
-   * @throws NullPointerException if the given condition is {@code null}.
-   * @throws AssertionError       if the actual value does not satisfy the given condition.
-   * @since 3.6.0
-   */
+  /// Verifies that the actual [Optional] contains a value which satisfies the given [Condition].
+  ///
+  /// Examples:
+  /// ```java
+  /// Condition<TolkienCharacter> isAnElf = new Condition<>(character -> character.getRace() == ELF, "an elf");
+  ///
+  /// TolkienCharacter legolas = new TolkienCharacter("Legolas", 1000, ELF);
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
+  ///
+  /// // assertion succeeds
+  /// assertThat(Optional.of(legolas)).hasValueSatisfying(isAnElf);
+  ///
+  /// // assertion fails
+  /// assertThat(Optional.of(frodo)).hasValueSatisfying(isAnElf);
+  /// ```
+  ///
+  /// @param condition the given condition.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual [Optional] is null or empty.
+  /// @throws NullPointerException if the given condition is `null`.
+  /// @throws AssertionError if the actual value does not satisfy the given condition.
+  /// @since 3.6.0
   @SuppressWarnings("OptionalGetWithoutIsPresent")
   public SELF hasValueSatisfying(Condition<? super VALUE> condition) {
     return executeAssertion(() -> {
@@ -374,14 +374,12 @@ public abstract class AbstractOptionalAssert<SELF extends AbstractOptionalAssert
     return myself;
   }
 
-  /**
-   * Revert to standard comparison for incoming assertion {@link Optional} value checks.
-   * <p>
-   * This method should be used to disable a custom comparison strategy set by calling
-   * {@link #usingValueComparator(Comparator)}.
-   *
-   * @return {@code this} assertion object.
-   */
+  /// Revert to standard comparison for incoming assertion [Optional] value checks.
+  ///
+  /// This method should be used to disable a custom comparison strategy set by calling
+  /// [#usingValueComparator(Comparator)].
+  ///
+  /// @return `this` assertion object.
   @CheckReturnValue
   public SELF usingDefaultValueComparator() {
     // fall back to default strategy to compare actual with other objects.
@@ -703,26 +701,22 @@ public abstract class AbstractOptionalAssert<SELF extends AbstractOptionalAssert
     return super.usingRecursiveAssertion();
   }
 
-  /**
-   * <p>The same as {@link #usingRecursiveAssertion()}, but this method allows the developer to pass in an explicit recursion
-   * configuration. This configuration gives fine-grained control over what to include in the recursion, such as:</p>
-   *
-   * <ul>
-   *   <li>Exclusion of fields that are null</li>
-   *   <li>Exclusion of fields by path</li>
-   *   <li>Exclusion of fields by type</li>
-   *   <li>Exclusion of primitive fields</li>
-   *   <li>Inclusion of Java Class Library types in the recursive execution</li>
-   *   <li>Treatment of {@link Iterable} and array objects</li>
-   *   <li>Treatment of {@link java.util.Map} objects</li>
-   *   <li>Treatment of Optional and primitive Optional objects</li>
-   * </ul>
-   *
-   * <p>Please refer to the documentation of {@link RecursiveAssertionConfiguration.Builder} for more details.</p>
-   *
-   * @param recursiveAssertionConfiguration The recursion configuration described above.
-   * @return A new instance of {@link RecursiveAssertionAssert} built with a default {@link RecursiveAssertionConfiguration}.
-   */
+  /// The same as [#usingRecursiveAssertion()], but this method allows the developer to pass in an explicit recursion
+  /// configuration. This configuration gives fine-grained control over what to include in the recursion, such as:
+  ///
+  /// - Exclusion of fields that are null
+  /// - Exclusion of fields by path
+  /// - Exclusion of fields by type
+  /// - Exclusion of primitive fields
+  /// - Inclusion of Java Class Library types in the recursive execution
+  /// - Treatment of [Iterable] and array objects
+  /// - Treatment of [java.util.Map] objects
+  /// - Treatment of Optional and primitive Optional objects
+  ///
+  /// Please refer to the documentation of [RecursiveAssertionConfiguration.Builder] for more details.
+  ///
+  /// @param recursiveAssertionConfiguration The recursion configuration described above.
+  /// @return A new instance of [RecursiveAssertionAssert] built with a default [RecursiveAssertionConfiguration].
   @Override
   public RecursiveAssertionAssert usingRecursiveAssertion(RecursiveAssertionConfiguration recursiveAssertionConfiguration) {
     return super.usingRecursiveAssertion(recursiveAssertionConfiguration);
