@@ -25,23 +25,19 @@ import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.ArrayElementsAssertions;
 
-/**
- * Base class for assertions on {@code boolean} arrays.
- *
- * @param <SELF> the "self" type of this assertion class
- */
+/// Base class for assertions on `boolean` arrays.
+///
+/// @param <SELF> the "self" type of this assertion class
 public abstract class AbstractBooleanArrayAssert<SELF extends AbstractBooleanArrayAssert<SELF>>
     extends AbstractArrayAssert<SELF, boolean[], Boolean> {
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
   private ComparisonStrategy elementComparisonStrategy = StandardComparisonStrategy.instance();
 
-  /**
-   * Creates a new {@code boolean} array assertion.
-   *
-   * @param actual the actual array to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new `boolean` array assertion.
+  ///
+  /// @param actual the actual array to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractBooleanArrayAssert(boolean[] actual, Class<?> selfType) {
     super(actual, selfType);
   }

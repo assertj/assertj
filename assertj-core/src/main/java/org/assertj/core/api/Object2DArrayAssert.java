@@ -37,11 +37,9 @@ public class Object2DArrayAssert<ELEMENT> extends
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
-  /**
-   * Creates a new two-dimensional object array assertion.
-   *
-   * @param actual the actual array to verify
-   */
+  /// Creates a new two-dimensional object array assertion.
+  ///
+  /// @param actual the actual array to verify
   public Object2DArrayAssert(ELEMENT[][] actual) {
     super(actual, Object2DArrayAssert.class);
   }

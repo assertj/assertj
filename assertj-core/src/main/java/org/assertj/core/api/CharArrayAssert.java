@@ -26,11 +26,9 @@ package org.assertj.core.api;
 /// @author Nicolas François
 public class CharArrayAssert extends AbstractCharArrayAssert<CharArrayAssert> {
 
-  /**
-   * Creates a new character array assertion.
-   *
-   * @param actual the actual array to verify
-   */
+  /// Creates a new character array assertion.
+  ///
+  /// @param actual the actual array to verify
   public CharArrayAssert(char[] actual) {
     super(actual, CharArrayAssert.class);
   }

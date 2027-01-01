@@ -34,11 +34,9 @@ public class Char2DArrayAssert extends Abstract2DArrayAssert<Char2DArrayAssert, 
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
-  /**
-   * Creates a new two-dimensional character array assertion.
-   *
-   * @param actual the actual array to verify
-   */
+  /// Creates a new two-dimensional character array assertion.
+  ///
+  /// @param actual the actual array to verify
   public Char2DArrayAssert(char[][] actual) {
     super(actual, Char2DArrayAssert.class);
   }

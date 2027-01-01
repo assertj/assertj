@@ -33,11 +33,9 @@ public class Boolean2DArrayAssert extends Abstract2DArrayAssert<Boolean2DArrayAs
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
-  /**
-   * Creates a new two-dimensional boolean array assertion.
-   *
-   * @param actual the actual array to verify
-   */
+  /// Creates a new two-dimensional boolean array assertion.
+  ///
+  /// @param actual the actual array to verify
   public Boolean2DArrayAssert(boolean[][] actual) {
     super(actual, Boolean2DArrayAssert.class);
   }

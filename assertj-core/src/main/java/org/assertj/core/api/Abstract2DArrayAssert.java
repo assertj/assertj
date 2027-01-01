@@ -33,25 +33,20 @@ import java.lang.reflect.Array;
 
 import org.assertj.core.data.Index;
 
-/**
- * Base class for all two-dimensional array assertions.
- *
- * @param <SELF> the "self" type of this assertion class.
- * @param <ACTUAL> the type of the "actual" value which is a two-dimensional Array of ELEMENT.
- * @param <ELEMENT> the type of the "actual" array element.
- *
- * @author Maciej Wajcht
- * @since 3.17.0
- */
+/// Base class for all two-dimensional array assertions.
+///
+/// @author Maciej Wajcht
+/// @param <SELF> the "self" type of this assertion class.
+/// @param <ACTUAL> the type of the "actual" value which is a two-dimensional Array of ELEMENT.
+/// @param <ELEMENT> the type of the "actual" array element.
+/// @since 3.17.0
 public abstract class Abstract2DArrayAssert<SELF extends Abstract2DArrayAssert<SELF, ACTUAL, ELEMENT>, ACTUAL, ELEMENT>
     extends AbstractAssertWithComparator<SELF, ACTUAL> implements Array2DAssert<SELF, ELEMENT> {
 
-  /**
-   * Creates a new two-dimensional array assertion.
-   *
-   * @param actual the actual array to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new two-dimensional array assertion.
+  ///
+  /// @param actual the actual array to verify
+  /// @param selfType the type of the concrete assertion
   protected Abstract2DArrayAssert(final ACTUAL actual, final Class<?> selfType) {
     super(actual, selfType);
   }

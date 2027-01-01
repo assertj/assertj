@@ -33,11 +33,9 @@ public class Short2DArrayAssert extends Abstract2DArrayAssert<Short2DArrayAssert
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
-  /**
-   * Creates a new two-dimensional short array assertion.
-   *
-   * @param actual the actual array to verify
-   */
+  /// Creates a new two-dimensional short array assertion.
+  ///
+  /// @param actual the actual array to verify
   public Short2DArrayAssert(short[][] actual) {
     super(actual, Short2DArrayAssert.class);
   }

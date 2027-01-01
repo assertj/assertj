@@ -31,11 +31,9 @@ public class Float2DArrayAssert extends Abstract2DArrayAssert<Float2DArrayAssert
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
-  /**
-   * Creates a new two-dimensional float array assertion.
-   *
-   * @param actual the actual array to verify
-   */
+  /// Creates a new two-dimensional float array assertion.
+  ///
+  /// @param actual the actual array to verify
   public Float2DArrayAssert(float[][] actual) {
     super(actual, Float2DArrayAssert.class);
   }

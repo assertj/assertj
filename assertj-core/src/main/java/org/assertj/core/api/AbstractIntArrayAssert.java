@@ -26,23 +26,19 @@ import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.ArrayElementsAssertions;
 
-/**
- * Base class for assertions on {@code int} arrays.
- *
- * @param <SELF> the "self" type of this assertion class
- */
+/// Base class for assertions on `int` arrays.
+///
+/// @param <SELF> the "self" type of this assertion class
 public abstract class AbstractIntArrayAssert<SELF extends AbstractIntArrayAssert<SELF>>
     extends AbstractArrayAssert<SELF, int[], Integer> {
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
   private ComparisonStrategy elementComparisonStrategy = StandardComparisonStrategy.instance();
 
-  /**
-   * Creates a new {@code int} array assertion.
-   *
-   * @param actual the actual array to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new `int` array assertion.
+  ///
+  /// @param actual the actual array to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractIntArrayAssert(int[] actual, Class<?> selfType) {
     super(actual, selfType);
   }

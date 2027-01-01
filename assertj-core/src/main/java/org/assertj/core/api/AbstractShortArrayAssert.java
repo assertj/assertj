@@ -27,23 +27,19 @@ import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.ArrayElementsAssertions;
 
-/**
- * Base class for assertions on {@code short} arrays.
- *
- * @param <SELF> the "self" type of this assertion class
- */
+/// Base class for assertions on `short` arrays.
+///
+/// @param <SELF> the "self" type of this assertion class
 public abstract class AbstractShortArrayAssert<SELF extends AbstractShortArrayAssert<SELF>>
     extends AbstractArrayAssert<SELF, short[], Short> {
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
   private ComparisonStrategy elementComparisonStrategy = StandardComparisonStrategy.instance();
 
-  /**
-   * Creates a new {@code short} array assertion.
-   *
-   * @param actual the actual array to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new `short` array assertion.
+  ///
+  /// @param actual the actual array to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractShortArrayAssert(short[] actual, Class<?> selfType) {
     super(actual, selfType);
   }

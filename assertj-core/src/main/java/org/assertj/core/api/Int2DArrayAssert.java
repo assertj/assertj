@@ -33,11 +33,9 @@ public class Int2DArrayAssert extends Abstract2DArrayAssert<Int2DArrayAssert, in
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
-  /**
-   * Creates a new two-dimensional int array assertion.
-   *
-   * @param actual the actual array to verify
-   */
+  /// Creates a new two-dimensional int array assertion.
+  ///
+  /// @param actual the actual array to verify
   public Int2DArrayAssert(int[][] actual) {
     super(actual, Int2DArrayAssert.class);
   }

@@ -33,11 +33,9 @@ public class Double2DArrayAssert extends Abstract2DArrayAssert<Double2DArrayAsse
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
-  /**
-   * Creates a new two-dimensional double array assertion.
-   *
-   * @param actual the actual array to verify
-   */
+  /// Creates a new two-dimensional double array assertion.
+  ///
+  /// @param actual the actual array to verify
   public Double2DArrayAssert(double[][] actual) {
     super(actual, Double2DArrayAssert.class);
   }

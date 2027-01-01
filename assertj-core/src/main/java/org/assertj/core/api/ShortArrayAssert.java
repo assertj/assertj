@@ -26,11 +26,9 @@ package org.assertj.core.api;
 /// @author Nicolas François
 public class ShortArrayAssert extends AbstractShortArrayAssert<ShortArrayAssert> {
 
-  /**
-   * Creates a new short array assertion.
-   *
-   * @param actual the actual array to verify
-   */
+  /// Creates a new short array assertion.
+  ///
+  /// @param actual the actual array to verify
   public ShortArrayAssert(short[] actual) {
     super(actual, ShortArrayAssert.class);
   }

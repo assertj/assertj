@@ -33,11 +33,9 @@ public class Byte2DArrayAssert extends Abstract2DArrayAssert<Byte2DArrayAssert, 
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
-  /**
-   * Creates a new two-dimensional byte array assertion.
-   *
-   * @param actual the actual array to verify
-   */
+  /// Creates a new two-dimensional byte array assertion.
+  ///
+  /// @param actual the actual array to verify
   public Byte2DArrayAssert(byte[][] actual) {
     super(actual, Byte2DArrayAssert.class);
   }

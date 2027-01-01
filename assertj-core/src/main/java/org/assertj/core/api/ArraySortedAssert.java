@@ -17,22 +17,20 @@ package org.assertj.core.api;
 
 import java.util.Comparator;
 
-/**
- * Assertions applicable to primitive arrays or arrays of elements either naturally {@link Comparable} or according to a given
- * {@link Comparator}.
- * <p>
- * Note that the contract defined here is can't be totally applied to List (that's why its name is not SortedAssert), the
- * differences being that we can't check that - for empty List - the list parameter is comparable or compatible with given
- * comparator due to type erasure.
- * 
- * @param <SELF> the "self" type of this assertion class that must be a array type (e.g. arrays, collections).<br>
- *          Please read &quot;<a href="https://bit.ly/1IZIRcY" target="_blank">Emulating 'self types' using Java Generics to
- *          simplify fluent API implementation</a>&quot; for more details.
- * @param <ELEMENT> the array element type.
- * 
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Assertions applicable to primitive arrays or arrays of elements either naturally [Comparable] or according to a
+/// given [Comparator].
+///
+/// Note that the contract defined here is can't be totally applied to List (that's why its name is not SortedAssert),
+/// the differences being that we can't check that - for empty List - the list parameter is comparable or compatible
+/// with given comparator due to type erasure.
+///
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @param <SELF> the "self" type of this assertion class that must be a array type (e.g. arrays, collections).
+///          Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ELEMENT> the array element type.
 public interface ArraySortedAssert<SELF extends ArraySortedAssert<SELF, ELEMENT>, ELEMENT> {
 
   /// Verifies that the actual array is sorted in ascending order according to the natural ordering of its elements.

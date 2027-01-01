@@ -26,11 +26,9 @@ package org.assertj.core.api;
 /// @author Nicolas François
 public class BooleanArrayAssert extends AbstractBooleanArrayAssert<BooleanArrayAssert> {
 
-  /**
-   * Creates a new boolean array assertion.
-   *
-   * @param actual the actual array to verify
-   */
+  /// Creates a new boolean array assertion.
+  ///
+  /// @param actual the actual array to verify
   public BooleanArrayAssert(boolean[] actual) {
     super(actual, BooleanArrayAssert.class);
   }

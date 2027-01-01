@@ -33,11 +33,9 @@ public class Long2DArrayAssert extends Abstract2DArrayAssert<Long2DArrayAssert, 
 
   private final AssertionErrorCreator assertionErrorCreator = AssertionErrorCreator.instance();
 
-  /**
-   * Creates a new two-dimensional long array assertion.
-   *
-   * @param actual the actual array to verify
-   */
+  /// Creates a new two-dimensional long array assertion.
+  ///
+  /// @param actual the actual array to verify
   public Long2DArrayAssert(long[][] actual) {
     super(actual, Long2DArrayAssert.class);
   }
