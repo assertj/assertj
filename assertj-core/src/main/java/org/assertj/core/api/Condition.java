@@ -24,23 +24,21 @@ import java.util.function.Predicate;
 import org.assertj.core.description.Description;
 import org.assertj.core.description.TextDescription;
 
-/**
- * A condition to be met by an object.
- *
- * @param <T> the type of object this condition accepts.
- * @author Yvonne Wang
- * @author Alex Ruiz
- */
+/// A condition to be met by an object.
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @param <T> the type of object this condition accepts.
 public class Condition<T> implements Descriptable<Condition<T>> {
 
   /// Describes the condition status after being evaluated.
   public enum Status {
-    /** The condition matched. */
+    /// The condition matched.
     SUCCESS("[✓]"),
-    /** The condition did not match. */
+    /// The condition did not match.
     FAIL("[✗]");
 
-    /** The status label. */
+    /// The status label.
     public final String label;
 
     Status(String label) {
@@ -139,12 +137,10 @@ public class Condition<T> implements Descriptable<Condition<T>> {
     return new TextDescription("%s %s", status.label, description().value());
   }
 
-  /**
-   * Evaluates this condition and returns its status.
-   *
-   * @param actual the value to evaluate
-   * @return the condition status
-   */
+  /// Evaluates this condition and returns its status.
+  ///
+  /// @param actual the value to evaluate
+  /// @return the condition status
   protected Status status(T actual) {
     return matches(actual) ? SUCCESS : FAIL;
   }

@@ -44,16 +44,14 @@ public class WritableAssertionInfo implements AssertionInfo {
   private Representation representation;
   private boolean printThreadDumpOnError;
 
-  /**
-   * Creates assertion information using the given representation.
-   *
-   * @param customRepresentation the custom representation, or {@code null} for the default
-   */
+  /// Creates assertion information using the given representation.
+  ///
+  /// @param customRepresentation the custom representation, or `null` for the default
   public WritableAssertionInfo(Representation customRepresentation) {
     useRepresentation(customRepresentation == null ? CONFIGURATION_PROVIDER.representation() : customRepresentation);
   }
 
-  /** Creates assertion information using the default representation. */
+  /// Creates assertion information using the default representation.
   public WritableAssertionInfo() {
     useRepresentation(CONFIGURATION_PROVIDER.representation());
   }
@@ -131,13 +129,11 @@ public class WritableAssertionInfo implements AssertionInfo {
     return hasDescription() ? description : new TextDescription("%s", defaultDescription);
   }
 
-  /**
-   * Sets the description of an assertion, if given null an empty {@link Description} is set.
-   *
-   * @param newDescription the new description.
-   * @param args           if {@code newDescription} is a format String, {@code args} is argument of {@link String#format(String, Object...)}
-   * @see #description(Description)
-   */
+  /// Sets the description of an assertion, if given null an empty [Description] is set.
+  ///
+  /// @param newDescription the new description.
+  /// @param args if `newDescription` is a format String, `args` is argument of [String#format(String, Object...)]
+  /// @see #description(Description)
   public void description(String newDescription, Object... args) {
     description = new TextDescription(newDescription, args);
   }
@@ -158,38 +154,34 @@ public class WritableAssertionInfo implements AssertionInfo {
     return representation;
   }
 
-  /** Uses hexadecimal representation for assertion values. */
+  /// Uses hexadecimal representation for assertion values.
   public void useHexadecimalRepresentation() {
     representation = new HexadecimalRepresentation();
   }
 
-  /** Uses Unicode representation for assertion values. */
+  /// Uses Unicode representation for assertion values.
   public void useUnicodeRepresentation() {
     representation = new UnicodeRepresentation();
   }
 
-  /** Uses binary representation for assertion values. */
+  /// Uses binary representation for assertion values.
   public void useBinaryRepresentation() {
     representation = new BinaryRepresentation();
   }
 
-  /**
-   * Uses the given representation for assertion values.
-   *
-   * @param newRepresentation the representation to use
-   */
+  /// Uses the given representation for assertion values.
+  ///
+  /// @param newRepresentation the representation to use
   public void useRepresentation(Representation newRepresentation) {
     requireNonNull(newRepresentation, "The representation to use should not be null.");
     representation = newRepresentation;
   }
 
-  /**
-   * Returns the existing description when available, otherwise the given one.
-   *
-   * @param info assertion information
-   * @param newDescription the fallback description
-   * @return the most relevant description
-   */
+  /// Returns the existing description when available, otherwise the given one.
+  ///
+  /// @param info assertion information
+  /// @param newDescription the fallback description
+  /// @return the most relevant description
   public static String mostRelevantDescriptionIn(WritableAssertionInfo info, String newDescription) {
     return info.hasDescription() ? info.descriptionText() : newDescription;
   }
@@ -202,14 +194,12 @@ public class WritableAssertionInfo implements AssertionInfo {
                             quote(representation()));
   }
 
-  /** Requests a thread dump to be printed when the assertion fails. */
+  /// Requests a thread dump to be printed when the assertion fails.
   public void enablePrintThreadDumpOnError() {
     printThreadDumpOnError = true;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public boolean printThreadDumpOnError() {
     return printThreadDumpOnError;

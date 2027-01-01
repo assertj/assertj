@@ -21,47 +21,39 @@ import static org.assertj.core.util.Streams.stream;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
-import java.util.Set;
 
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Assertion methods for <code>{@link HashSet}</code>, honoring the hash code comparison.
- * <p>
- * The base goal is to follow <code>{@link HashSet#contains(Object)}</code> logic from Java
- * - as soon as <code>hashCode</code> of the element changes, <code>{@link HashSet}</code> doesn't recognize it anymore.
- * <p>
- * Methods checking all the elements (like <code>{@link #areAtLeast(int, Condition)}</code>) or methods requiring further
- * assertions on the elements anyway (like <code>{@link #isSubsetOf(Iterable)}</code>), behave as usual,
- * but e.g. <code>{@link #contains(Object...)}</code>, <code>{@link #doesNotContainSubsequence(Iterable)}</code>, etc.
- * honors the hash code comparison.
- * <p>
- * When more relaxed approach is needed, use <code>{@link #skippingHashCodeComparison()}</code> to start checking the actual
- * <code>{@link Set}</code> elements one by one,  as for ordinary collections and iterables.
- *
- * @param <ELEMENT> the type of elements stored in <code>{@link HashSet}</code>.
- * 
- * @author Mateusz Chrzonstowski
- */
+/// Assertion methods for [HashSet], honoring the hash code comparison.
+///
+/// The base goal is to follow [HashSet#contains(Object)] logic from Java -
+/// as soon as `hashCode` of the element changes, [HashSet] doesn't recognize it anymore.
+///
+/// Methods checking all the elements (like [#areAtLeast(int, Condition)]) or methods requiring further
+/// assertions on the elements anyway (like [#isSubsetOf(Iterable)]), behave as usual,
+/// but e.g. [#contains(Object...)], [#doesNotContainSubsequence(Iterable)], etc.
+/// honors the hash code comparison.
+///
+/// When more relaxed approach is needed, use [#skippingHashCodeComparison()] to start checking the actual
+/// [java.util.Set] elements one by one, as for ordinary collections and iterables.
+///
+/// @author Mateusz Chrzonstowski
+/// @param <ELEMENT> the type of elements stored in [HashSet].
 public class HashSetAssert<ELEMENT>
     extends AbstractCollectionAssert<HashSetAssert<ELEMENT>, HashSet<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> {
 
-  /**
-   * Creates a new hash set assertion.
-   *
-   * @param elements the actual elements to verify
-   */
+  /// Creates a new hash set assertion.
+  ///
+  /// @param elements the actual elements to verify
   public HashSetAssert(HashSet<? extends ELEMENT> elements) {
     super(elements, HashSetAssert.class);
     usingComparisonStrategy(new InHashSetComparisonStrategy(actual));
   }
 
-  /**
-   * Starts to check the actual <code>{@link Set}</code> elements one by one, skipping the hash code comparisons.
-   * Same as using <code>{@link AbstractCollectionAssert}</code>.
-   * 
-   * @return <code>{@link AbstractCollectionAssert}</code> which ignores hash code comparisons.
-   */
+  /// Starts to check the actual [java.util.Set] elements one by one, skipping the hash code comparisons.
+  /// Same as using [AbstractCollectionAssert].
+  ///
+  /// @return [AbstractCollectionAssert] which ignores hash code comparisons.
   public AbstractCollectionAssert<?, Collection<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> skippingHashCodeComparison() {
     CollectionAssert<ELEMENT> collectionAssert = new CollectionAssert<ELEMENT>(actual).withAssertionState(myself);
     // don't keep the hash set element comparison strategy as it is precisely what is skipped

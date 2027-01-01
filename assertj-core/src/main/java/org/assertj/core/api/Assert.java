@@ -15,123 +15,116 @@
  */
 package org.assertj.core.api;
 
-import java.util.Comparator;
 import java.util.Date;
-import java.util.function.BiPredicate;
 import java.util.function.Consumer;
-import java.util.function.Function;
 
 import org.assertj.core.presentation.Representation;
 import org.assertj.core.presentation.StandardRepresentation;
 
-/**
- * Base contract of all assertion objects: the minimum functionality that any assertion object should provide.
- *
- * @param <SELF>   the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *                 target="_blank">Emulating
- *                 'self types' using Java Generics to simplify fluent API implementation</a>&quot; for more details.
- * @param <ACTUAL> the type of the "actual" value.
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Nicolas François
- * @author Mikhail Mazursky
- */
+/// Base contract of all assertion objects: the minimum functionality that any assertion object should provide.
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Nicolas François
+/// @author Mikhail Mazursky
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
 public interface Assert<SELF extends Assert<SELF, ACTUAL>, ACTUAL> extends Descriptable<SELF>, ExtensionPoints<SELF, ACTUAL> {
 
-  /**
-   * Verifies that the actual value is equal to the expected one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(&quot;abc&quot;).isEqualTo(&quot;abc&quot;);
-   * assertThat(new HashMap&lt;String, Integer&gt;()).isEqualTo(new HashMap&lt;String, Integer&gt;());
-   *
-   * // assertions fail
-   * assertThat(&quot;abc&quot;).isEqualTo(&quot;123&quot;);
-   * assertThat(new ArrayList&lt;String&gt;()).isEqualTo(1);</code></pre>
-   *
-   * <b>Note on testing {@link Object#equals(Object) equals} and {@link Object#hashCode() hashCode}
-   * contracts</b>
-   * <p>
-   * {@code isEqualTo} uses a comparison strategy to determine equality and is <b>not</b> designed
-   * to validate the correctness of {@code equals} or {@code hashCode} implementations. By default,
-   * the comparison strategy delegates to the object's {@code equals} method (or performs deep
-   * equality for arrays).
-   * This means {@code isEqualTo} only verifies the <i>outcome</i> of a single equality check;
-   * it does not validate that the full {@code equals} contract (reflexivity, symmetry,
-   * transitivity, consistency, and null-handling) is satisfied.
-   * <p>
-   * If the {@code equals} implementation returns an incorrect result, {@code isEqualTo} will
-   * accept that result without detecting the bug.
-   * <p>
-   * Additionally, the comparison strategy can be customized via
-   * {@link AssertWithComparator#usingComparator(Comparator)} or {@link AssertWithComparator#usingEquals(BiPredicate)}.
-   * In these cases, {@code isEqualTo} bypasses {@code equals} entirely in favor of the provided
-   * logic.
-   * <p>
-   * For comprehensive testing of the {@code equals} and {@code hashCode} contracts, consider using
-   * dedicated libraries such as:
-   *
-   * <ul>
-   * <li><a href="https://jqno.nl/equalsverifier/">EqualsVerifier</a></li>
-   * <li>Guava's <a href="https://javadoc.io/doc/com.google.guava/guava-testlib/latest/com/google/common/testing/EqualsTester.html">EqualsTester</a></li>
-   * </ul>
-   *
-   * To verify that two objects have the same field values without relying on {@code equals}, use
-   * the {@linkplain AbstractObjectAssert#usingRecursiveComparison() recursive comparison}.
-   *
-   * @param expected the expected value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is not equal to the given one.
-   */
+  /// Verifies that the actual value is equal to the expected one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions succeed
+  /// assertThat("abc").isEqualTo("abc");
+  /// assertThat(new HashMap<String, Integer>()).isEqualTo(new HashMap<String, Integer>());
+  ///
+  /// // assertions fail
+  /// assertThat("abc").isEqualTo("123");
+  /// assertThat(new ArrayList<String>()).isEqualTo(1);
+  /// ```
+  ///
+  /// **Note on testing [equals][Object#equals(Object)] and [hashCode][Object#hashCode()]
+  /// contracts**
+  ///
+  /// `isEqualTo` uses a comparison strategy to determine equality and is **not** designed
+  /// to validate the correctness of `equals` or `hashCode` implementations. By default,
+  /// the comparison strategy delegates to the object's `equals` method (or performs deep
+  /// equality for arrays).
+  /// This means `isEqualTo` only verifies the _outcome_ of a single equality check;
+  /// it does not validate that the full `equals` contract (reflexivity, symmetry,
+  /// transitivity, consistency, and null-handling) is satisfied.
+  ///
+  /// If the `equals` implementation returns an incorrect result, `isEqualTo` will
+  /// accept that result without detecting the bug.
+  ///
+  /// Additionally, the comparison strategy can be customized via
+  /// [AssertWithComparator#usingComparator(java.util.Comparator)] or
+  /// [AssertWithComparator#usingEquals(java.util.function.BiPredicate)]. In these cases, `isEqualTo` bypasses `equals`
+  /// entirely in favor of the provided logic.
+  ///
+  /// For comprehensive testing of the `equals` and `hashCode` contracts, consider using
+  /// dedicated libraries such as:
+  ///
+  /// - [EqualsVerifier](https://jqno.nl/equalsverifier/)
+  /// - Guava's
+  ///   [EqualsTester](https://javadoc.io/doc/com.google.guava/guava-testlib/latest/com/google/common/testing/EqualsTester.html)
+  ///
+  /// To verify that two objects have the same field values without relying on `equals`, use
+  /// the [recursive comparison][AbstractObjectAssert#usingRecursiveComparison()].
+  ///
+  /// @param expected the expected value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is not equal to the given one.
   SELF isEqualTo(Object expected);
 
-  /**
-   * Verifies that the actual value is not equal to the expected one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(&quot;abc&quot;).isNotEqualTo(&quot;123&quot;);
-   * assertThat(new ArrayList&lt;String&gt;()).isNotEqualTo(1);
-   *
-   * // assertions fail
-   * assertThat(&quot;abc&quot;).isNotEqualTo(&quot;abc&quot;);
-   * assertThat(new HashMap&lt;String, Integer&gt;()).isNotEqualTo(new HashMap&lt;String, Integer&gt;());</code></pre>
-   *
-   * <b>Note on testing {@link Object#equals(Object) equals} and {@link Object#hashCode() hashCode}
-   * contracts</b>
-   * <p>
-   * {@code isNotEqualTo} uses a comparison strategy to determine equality and is <b>not</b> designed
-   * to validate the correctness of {@code equals} or {@code hashCode} implementations. By default,
-   * the comparison strategy delegates to the object's {@code equals} method (or performs deep
-   * equality for arrays).
-   * This means {@code isNotEqualTo} only verifies the <i>outcome</i> of a single equality check;
-   * it does not validate that the full {@code equals} contract (reflexivity, symmetry,
-   * transitivity, consistency, and null-handling) is satisfied.
-   * <p>
-   * If the {@code equals} implementation returns an incorrect result, {@code isNotEqualTo} will
-   * accept that result without detecting the bug.
-   * <p>
-   * Additionally, the comparison strategy can be customized via
-   * {@link AssertWithComparator#usingComparator(Comparator)} or {@link AssertWithComparator#usingEquals(BiPredicate)}.
-   * In these cases, {@code isNotEqualTo} bypasses {@code equals} entirely in favor of the provided
-   * logic.
-   * <p>
-   * For comprehensive testing of the {@code equals} and {@code hashCode} contracts, consider using
-   * dedicated libraries such as:
-   *
-   * <ul>
-   * <li><a href="https://jqno.nl/equalsverifier/">EqualsVerifier</a></li>
-   * <li>Guava's <a href="https://javadoc.io/doc/com.google.guava/guava-testlib/latest/com/google/common/testing/EqualsTester.html">EqualsTester</a></li>
-   * </ul>
-   *
-   * To verify that two objects do not have the same field values without relying on {@code equals}, use
-   * the {@linkplain AbstractObjectAssert#usingRecursiveComparison() recursive comparison}.
-   *
-   * @param other the expected value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is equal to the given one.
-   */
+  /// Verifies that the actual value is not equal to the expected one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions succeed
+  /// assertThat("abc").isNotEqualTo("123");
+  /// assertThat(new ArrayList<String>()).isNotEqualTo(1);
+  ///
+  /// // assertions fail
+  /// assertThat("abc").isNotEqualTo("abc");
+  /// assertThat(new HashMap<String, Integer>()).isNotEqualTo(new HashMap<String, Integer>());
+  /// ```
+  ///
+  /// **Note on testing [equals][Object#equals(Object)] and [hashCode][Object#hashCode()]
+  /// contracts**
+  ///
+  /// `isNotEqualTo` uses a comparison strategy to determine equality and is **not** designed
+  /// to validate the correctness of `equals` or `hashCode` implementations. By default,
+  /// the comparison strategy delegates to the object's `equals` method (or performs deep
+  /// equality for arrays).
+  /// This means `isNotEqualTo` only verifies the _outcome_ of a single equality check;
+  /// it does not validate that the full `equals` contract (reflexivity, symmetry,
+  /// transitivity, consistency, and null-handling) is satisfied.
+  ///
+  /// If the `equals` implementation returns an incorrect result, `isNotEqualTo` will
+  /// accept that result without detecting the bug.
+  ///
+  /// Additionally, the comparison strategy can be customized via
+  /// [AssertWithComparator#usingComparator(java.util.Comparator)] or
+  /// [AssertWithComparator#usingEquals(java.util.function.BiPredicate)]. In these cases, `isNotEqualTo` bypasses
+  /// `equals` entirely in favor of the provided logic.
+  ///
+  /// For comprehensive testing of the `equals` and `hashCode` contracts, consider using
+  /// dedicated libraries such as:
+  ///
+  /// - [EqualsVerifier](https://jqno.nl/equalsverifier/)
+  /// - Guava's
+  ///   [EqualsTester](https://javadoc.io/doc/com.google.guava/guava-testlib/latest/com/google/common/testing/EqualsTester.html)
+  ///
+  /// To verify that two objects do not have the same field values without relying on `equals`, use
+  /// the [recursive comparison][AbstractObjectAssert#usingRecursiveComparison()].
+  ///
+  /// @param other the expected value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is equal to the given one.
   SELF isNotEqualTo(Object other);
 
   /// Verifies that the actual value is `null`.
@@ -167,50 +160,50 @@ public interface Assert<SELF extends Assert<SELF, ACTUAL>, ACTUAL> extends Descr
   /// @throws AssertionError if the actual value is `null`.
   SELF isNotNull();
 
-  /**
-   * Verifies that the actual value is the same as the given one
-   * (reference equality, not {@link Object#equals(Object) equals}).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Name is a class with first and last fields, two Names are equals if both first and last are equals.
-   * Name tyrion = new Name("Tyrion", "Lannister");
-   * Name alias  = tyrion;
-   * Name clone  = new Name("Tyrion", "Lannister");
-   *
-   * // assertions succeed:
-   * assertThat(tyrion).isSameAs(alias)
-   *                   .isEqualTo(clone);
-   *
-   * // assertion fails:
-   * assertThat(tyrion).isSameAs(clone);</code></pre>
-   *
-   * @param expected the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is not the same as the given one.
-   */
+  /// Verifies that the actual value is the same as the given one
+  /// (reference equality, not [equals][Object#equals(Object)]).
+  ///
+  /// Example:
+  /// ```java
+  /// // Name is a class with first and last fields, two Names are equals if both first and last are equals.
+  /// Name tyrion = new Name("Tyrion", "Lannister");
+  /// Name alias = tyrion;
+  /// Name clone = new Name("Tyrion", "Lannister");
+  ///
+  /// // assertions succeed:
+  /// assertThat(tyrion).isSameAs(alias)
+  ///                   .isEqualTo(clone);
+  ///
+  /// // assertion fails:
+  /// assertThat(tyrion).isSameAs(clone);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is not the same as the given one.
   SELF isSameAs(Object expected);
 
-  /**
-   * Verifies that the actual value is not the same as the given one
-   * (reference equality, not {@link Object#equals(Object) equals}).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Name is a class with first and last fields, two Names are equals if both first and last are equals.
-   * Name tyrion = new Name("Tyrion", "Lannister");
-   * Name alias  = tyrion;
-   * Name clone  = new Name("Tyrion", "Lannister");
-   *
-   * // assertions succeed:
-   * assertThat(clone).isNotSameAs(tyrion)
-   *                  .isEqualTo(tyrion);
-   *
-   * // assertion fails:
-   * assertThat(alias).isNotSameAs(tyrion);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is the same as the given one.
-   */
+  /// Verifies that the actual value is not the same as the given one
+  /// (reference equality, not [equals][Object#equals(Object)]).
+  ///
+  /// Example:
+  /// ```java
+  /// // Name is a class with first and last fields, two Names are equals if both first and last are equals.
+  /// Name tyrion = new Name("Tyrion", "Lannister");
+  /// Name alias = tyrion;
+  /// Name clone = new Name("Tyrion", "Lannister");
+  ///
+  /// // assertions succeed:
+  /// assertThat(clone).isNotSameAs(tyrion)
+  ///                  .isEqualTo(tyrion);
+  ///
+  /// // assertion fails:
+  /// assertThat(alias).isNotSameAs(tyrion);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is the same as the given one.
   SELF isNotSameAs(Object other);
 
   /// Verifies that the actual value is present in the given array of values.
@@ -301,33 +294,33 @@ public interface Assert<SELF extends Assert<SELF, ACTUAL>, ACTUAL> extends Descr
   /// @throws AssertionError if the actual value is present in the given iterable.
   SELF isNotIn(Iterable<?> values);
 
-  /**
-   * Uses an {@link InstanceOfAssertFactory} to verify that the actual value is an instance of a given type and to produce
-   * a new {@link Assert} narrowed to that type (if actual is null, the check succeeds).
-   * <p>
-   * {@link InstanceOfAssertFactories} provides static factories for all the types supported by {@code Assertions#assertThat}.
-   * <p>
-   * Additional factories can be created with custom {@code InstanceOfAssertFactory} instances.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions succeeds
-   * Object string = &quot;abc&quot;;
-   * assertThat(string).asInstanceOf(InstanceOfAssertFactories.STRING).startsWith(&quot;ab&quot;);
-   *
-   * Object integer = 1;
-   * assertThat(integer).asInstanceOf(InstanceOfAssertFactories.INTEGER).isNotZero();
-   *
-   * // assertions fails
-   * assertThat(&quot;abc&quot;).asInstanceOf(InstanceOfAssertFactories.INTEGER);</code></pre>
-   *
-   * @param <ASSERT>                the type of the resulting {@code Assert}.
-   * @param instanceOfAssertFactory the factory which verifies the type and creates the new {@code Assert}.
-   * @return the narrowed {@code Assert} instance.
-   * @throws NullPointerException if the given factory is {@code null}.
-   * @see InstanceOfAssertFactory
-   * @see InstanceOfAssertFactories
-   * @since 3.13.0
-   */
+  /// Uses an [InstanceOfAssertFactory] to verify that the actual value is an instance of a given type and to produce
+  /// a new [Assert] narrowed to that type (if actual is null, the check succeeds).
+  ///
+  /// [InstanceOfAssertFactories] provides static factories for all the types supported by `Assertions#assertThat`.
+  ///
+  /// Additional factories can be created with custom `InstanceOfAssertFactory` instances.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions succeeds
+  /// Object string = "abc";
+  /// assertThat(string).asInstanceOf(InstanceOfAssertFactories.STRING).startsWith("ab");
+  ///
+  /// Object integer = 1;
+  /// assertThat(integer).asInstanceOf(InstanceOfAssertFactories.INTEGER).isNotZero();
+  ///
+  /// // assertions fails
+  /// assertThat("abc").asInstanceOf(InstanceOfAssertFactories.INTEGER);
+  /// ```
+  ///
+  /// @param <ASSERT> the type of the resulting `Assert`.
+  /// @param instanceOfAssertFactory the factory which verifies the type and creates the new `Assert`.
+  /// @return the narrowed `Assert` instance.
+  /// @throws NullPointerException if the given factory is `null`.
+  /// @see InstanceOfAssertFactory
+  /// @see InstanceOfAssertFactories
+  /// @since 3.13.0
   <ASSERT extends AbstractAssert<?, ?>> ASSERT asInstanceOf(InstanceOfAssertFactory<?, ASSERT> instanceOfAssertFactory);
 
   /// Verifies that the actual value is an instance of the given type.
@@ -656,21 +649,21 @@ public interface Assert<SELF extends Assert<SELF, ACTUAL>, ACTUAL> extends Descr
   /// @throws NullPointerException if the given types is null.
   SELF isNotOfAnyClassIn(Class<?>... types);
 
-  /**
-   * Returns a String assertion for the <code>toString()</code> of the actual
-   * value, to allow chaining of String-specific assertions from this call.
-   * <p>
-   * Example :
-   * <pre><code class='java'> Object stringAsObject = "hello world";
-   *
-   * // assertion succeeds
-   * assertThat(stringAsObject).asString().contains("hello");
-   *
-   * // assertions fails
-   * assertThat(stringAsObject).asString().contains("holla");</code></pre>
-   *
-   * @return a string assertion object
-   */
+  /// Returns a String assertion for the `toString()` of the actual
+  /// value, to allow chaining of String-specific assertions from this call.
+  ///
+  /// Example :
+  /// ```java
+  /// Object stringAsObject = "hello world";
+  ///
+  /// // assertion succeeds
+  /// assertThat(stringAsObject).asString().contains("hello");
+  ///
+  /// // assertions fails
+  /// assertThat(stringAsObject).asString().contains("holla");
+  /// ```
+  ///
+  /// @return a string assertion object
   AbstractCharSequenceAssert<?, String> asString();
 
   /// @throws UnsupportedOperationException if this method is called.
@@ -680,51 +673,53 @@ public interface Assert<SELF extends Assert<SELF, ACTUAL>, ACTUAL> extends Descr
   @Deprecated(since = "3")
   boolean equals(Object obj);
 
-  /**
-   * In case of an assertion error, a thread dump will be printed to {@link System#err}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat("Messi").withThreadDumpOnError().isEqualTo("Ronaldo");</code></pre>
-   * <p>
-   * will print a thread dump, something similar to this:
-   * <pre>{@code "JDWP Command Reader"
-   * 	java.lang.Thread.State: RUNNABLE
-   *
-   * "JDWP Event Helper Thread"
-   * 	java.lang.Thread.State: RUNNABLE
-   *
-   * "JDWP Transport Listener: dt_socket"
-   * 	java.lang.Thread.State: RUNNABLE
-   *
-   * "Signal Dispatcher"
-   * 	java.lang.Thread.State: RUNNABLE
-   *
-   * "Finalizer"
-   * 	java.lang.Thread.State: WAITING
-   * 		at java.lang.Object.wait(Native Method)
-   * 		at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:135)
-   * 		at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:151)
-   * 		at java.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:189)
-   *
-   * "Reference Handler"
-   * 	java.lang.Thread.State: WAITING
-   * 		at java.lang.Object.wait(Native Method)
-   * 		at java.lang.Object.wait(Object.java:503)
-   * 		at java.lang.ref.Reference$ReferenceHandler.run(Reference.java:133)
-   *
-   * "main"
-   * 	java.lang.Thread.State: RUNNABLE
-   * 		at sun.management.ThreadImpl.dumpThreads0(Native Method)
-   * 		at sun.management.ThreadImpl.dumpAllThreads(ThreadImpl.java:446)
-   * 		at org.assertj.core.error.AssertionErrorCreator.threadDumpDescription(AssertionErrorCreator.java:193)
-   * 		at org.assertj.core.error.AssertionErrorCreator.printThreadDumpIfNeeded(AssertionErrorCreator.java:141)
-   * 		at org.assertj.core.error.AssertionErrorCreator.assertionError(AssertionErrorCreator.java:91)
-   * 		at org.assertj.core.internal.Objects.assertEqual(Objects.java:314)
-   * 		at org.assertj.core.api.AbstractAssert.isEqualTo(AbstractAssert.java:198)
-   * 		at org.assertj.examples.ThreadDumpOnErrorExample.main(ThreadDumpOnErrorExample.java:28)}</pre>
-   *
-   * @return this assertion object.
-   */
+  /// In case of an assertion error, a thread dump will be printed to [System#err].
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat("Messi").withThreadDumpOnError().isEqualTo("Ronaldo");
+  /// ```
+  ///
+  /// will print a thread dump, something similar to this:
+  /// ```text
+  /// "JDWP Command Reader"
+  /// 	java.lang.Thread.State: RUNNABLE
+  ///
+  /// "JDWP Event Helper Thread"
+  /// 	java.lang.Thread.State: RUNNABLE
+  ///
+  /// "JDWP Transport Listener: dt_socket"
+  /// 	java.lang.Thread.State: RUNNABLE
+  ///
+  /// "Signal Dispatcher"
+  /// 	java.lang.Thread.State: RUNNABLE
+  ///
+  /// "Finalizer"
+  /// 	java.lang.Thread.State: WAITING
+  /// 		at java.lang.Object.wait(Native Method)
+  /// 		at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:135)
+  /// 		at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:151)
+  /// 		at java.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:189)
+  ///
+  /// "Reference Handler"
+  /// 	java.lang.Thread.State: WAITING
+  /// 		at java.lang.Object.wait(Native Method)
+  /// 		at java.lang.Object.wait(Object.java:503)
+  /// 		at java.lang.ref.Reference$ReferenceHandler.run(Reference.java:133)
+  ///
+  /// "main"
+  /// 	java.lang.Thread.State: RUNNABLE
+  /// 		at sun.management.ThreadImpl.dumpThreads0(Native Method)
+  /// 		at sun.management.ThreadImpl.dumpAllThreads(ThreadImpl.java:446)
+  /// 		at org.assertj.core.error.AssertionErrorCreator.threadDumpDescription(AssertionErrorCreator.java:193)
+  /// 		at org.assertj.core.error.AssertionErrorCreator.printThreadDumpIfNeeded(AssertionErrorCreator.java:141)
+  /// 		at org.assertj.core.error.AssertionErrorCreator.assertionError(AssertionErrorCreator.java:91)
+  /// 		at org.assertj.core.internal.Objects.assertEqual(Objects.java:314)
+  /// 		at org.assertj.core.api.AbstractAssert.isEqualTo(AbstractAssert.java:198)
+  /// 		at org.assertj.examples.ThreadDumpOnErrorExample.main(ThreadDumpOnErrorExample.java:28)
+  /// ```
+  ///
+  /// @return this assertion object.
   SELF withThreadDumpOnError();
 
   /**
@@ -821,25 +816,25 @@ public interface Assert<SELF extends Assert<SELF, ACTUAL>, ACTUAL> extends Descr
   /// @since 3.19.0
   SELF doesNotHaveSameHashCodeAs(Object other);
 
-  /**
-   * Returns actual (the object currently under test).
-   * <p>
-   * This can be useful if after chaining assertions, the object under test has changed and you want to get it.
-   * <p>
-   * Examples of method changing actual:
-   * {@link AbstractObjectAssert#extracting(Function) extracting(Function)} or a navigation methods like
-   * {@link AbstractThrowableAssert#rootCause() rootCause()}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> TolkienCharacter frodo = TolkienCharacter.of("Frodo", 33, HOBBIT);
-   *
-   * String newActual = assertThat(frodo).extracting(TolkienCharacter::getName).actual();
-   *
-   * // newActual == frodo.getName()
-   * assertThat(newActual).isSameAs(frodo.name);</code></pre>
-   *
-   * @return actual the object currently under test.
-   * @since 3.27.0 in {@link AbstractAssert} and 4.0.0 in {@link Assert}
-   */
+  /// Returns actual (the object currently under test).
+  ///
+  /// This can be useful if after chaining assertions, the object under test has changed and you want to get it.
+  ///
+  /// Examples of method changing actual:
+  /// [extracting(Function)][AbstractObjectAssert#extracting(java.util.function.Function)] or a navigation methods like
+  /// [rootCause()][AbstractThrowableAssert#rootCause()].
+  ///
+  /// Example:
+  /// ```java
+  /// TolkienCharacter frodo = TolkienCharacter.of("Frodo", 33, HOBBIT);
+  ///
+  /// String newActual = assertThat(frodo).extracting(TolkienCharacter::getName).actual();
+  ///
+  /// // newActual == frodo.getName()
+  /// assertThat(newActual).isSameAs(frodo.name);
+  /// ```
+  ///
+  /// @return actual the object currently under test.
+  /// @since 3.27.0 in [AbstractAssert] and 4.0.0 in [Assert]
   ACTUAL actual();
 }

@@ -39,87 +39,91 @@ public class RecursiveAssertionAssert extends AbstractAssertWithComparator<Recur
   private final RecursiveAssertionConfiguration recursiveAssertionConfiguration;
   private final RecursiveAssertionDriver recursiveAssertionDriver;
 
-  /**
-   * Creates a recursive assertion.
-   *
-   * @param o the object graph root
-   * @param recursiveAssertionConfiguration the recursive assertion configuration
-   */
+  /// Creates a recursive assertion.
+  ///
+  /// @param o the object graph root
+  /// @param recursiveAssertionConfiguration the recursive assertion configuration
   public RecursiveAssertionAssert(Object o, RecursiveAssertionConfiguration recursiveAssertionConfiguration) {
     super(o, RecursiveAssertionAssert.class);
     this.recursiveAssertionConfiguration = recursiveAssertionConfiguration;
     this.recursiveAssertionDriver = new RecursiveAssertionDriver(recursiveAssertionConfiguration);
   }
 
-  /**
-   * <p>Asserts that the given predicate is met for all fields of the object under test <b>recursively</b> (but not the object itself).</p>
-   *
-   * <p>For example if the object under test is an instance of class A, A has a B field and B a C field then the assertion checks A's B field and B's C field and all C's fields.</p>
-   *
-   * <p>The recursive algorithm employs cycle detection, so object graphs with cyclic references can safely be asserted over without causing looping.</p>
-   *
-   * <p>This method enables recursive asserting using default configuration, which means all fields of all objects have the  
-   * {@link java.util.function.Predicate} applied to them (including primitive fields), no fields are excluded, but:
-   * <ul>
-   *   <li>The recursion does not enter into Java Class Library types (java.*, javax.*)</li>
-   *   <li>The {@link java.util.function.Predicate} is applied to {@link Iterable} and array elements (but not the iterable/array itself)</li>
-   *   <li>The {@link java.util.function.Predicate} is applied to {@link java.util.Map} values but not the map itself or its keys</li>
-   *   <li>The {@link java.util.function.Predicate} is applied to {@link java.util.Optional} and primitive optional values</li>
-   * </ul>
-   * <p>You can change how the recursive assertion deals with arrays, iterables, maps and optionals, see:</p>
-   * <ul>
-   *   <li>{@link RecursiveAssertionAssert#withIterableAssertionPolicy(RecursiveAssertionConfiguration.IterableAssertionPolicy)} for iterables and arrays</li>
-   *   <li>{@link RecursiveAssertionAssert#withMapAssertionPolicy(RecursiveAssertionConfiguration.MapAssertionPolicy)} for maps</li>
-   *   <li>{@link RecursiveAssertionAssert#withOptionalAssertionPolicy(RecursiveAssertionConfiguration.OptionalAssertionPolicy)} for optionals</li>
-   * </ul>
-   *
-   * <p>It is possible to assert several predicates over the object graph in a row.</p>
-   *
-   * <p>The classes used in recursive asserting are <em>not</em> thread safe. Care must be taken when running tests in parallel
-   * not to run assertions over object graphs that are being shared between tests.</p>
-   * 
-   * <p>Example:</p>
-   * <pre><code style='java'> class Author {
-   *   String name;
-   *   String email;
-   *   List&lt;Book&gt; books = new ArrayList&lt;&gt;();
-   *
-   *   Author(String name, String email) {
-   *     this.name = name;
-   *     this.email = email;
-   *   }
-   * }
-   *
-   * class Book {
-   *   String title;
-   *   Author[] authors;
-   *
-   *   Book(String title, Author[] authors) {
-   *     this.title = title;
-   *     this.authors = authors;
-   *   }
-   * }
-   *
-   * Author pramodSadalage = new Author("Pramod Sadalage", "p.sadalage@recursive.test");
-   * Author martinFowler = new Author("Martin Fowler", "m.fowler@recursive.test");
-   * Author kentBeck = new Author("Kent Beck", "k.beck@recursive.test");
-   *
-   * Book noSqlDistilled = new Book("NoSql Distilled", new Author[] {pramodSadalage, martinFowler});
-   * pramodSadalage.books.add(noSqlDistilled);
-   * martinFowler.books.add(noSqlDistilled);
-   * 
-   * Book refactoring = new Book("Refactoring", new Author[] {martinFowler, kentBeck});
-   * martinFowler.books.add(refactoring);
-   * kentBeck.books.add(refactoring);
-   *
-   * // assertion succeeds
-   * assertThat(pramodSadalage).usingRecursiveAssertion()
-   *                           .allFieldsSatisfy(field -> field != null); </code></pre>
-   *
-   * @param predicate The predicate that is recursively applied to all the fields in the object tree of which actual is the root.
-   * @return {@code this} assertions object
-   * @throws AssertionError if one or more fields as described above fail the predicate test.
-   */
+  /// Asserts that the given predicate is met for all fields of the object under test **recursively** (but not the
+  /// object itself).
+  ///
+  /// For example if the object under test is an instance of class A, A has a B field and B a C field then the assertion
+  /// checks A's B field and B's C field and all C's fields.
+  ///
+  /// The recursive algorithm employs cycle detection, so object graphs with cyclic references can safely be asserted
+  /// over without causing looping.
+  ///
+  /// This method enables recursive asserting using default configuration, which means all fields of all objects have
+  /// the [java.util.function.Predicate] applied to them (including primitive fields), no fields are excluded, but:
+  ///
+  /// - The recursion does not enter into Java Class Library types (java.\*, javax.\*)
+  /// - The [java.util.function.Predicate] is applied to [Iterable] and array elements (but not the iterable/array
+  ///   itself)
+  /// - The [java.util.function.Predicate] is applied to [java.util.Map] values but not the map itself or its keys
+  /// - The [java.util.function.Predicate] is applied to [java.util.Optional] and primitive optional values
+  ///
+  /// You can change how the recursive assertion deals with arrays, iterables, maps and optionals, see:
+  ///
+  /// - [RecursiveAssertionAssert#withIterableAssertionPolicy(RecursiveAssertionConfiguration.IterableAssertionPolicy)]
+  ///   for iterables and arrays
+  /// - [RecursiveAssertionAssert#withMapAssertionPolicy(RecursiveAssertionConfiguration.MapAssertionPolicy)] for maps
+  /// - [RecursiveAssertionAssert#withOptionalAssertionPolicy(RecursiveAssertionConfiguration.OptionalAssertionPolicy)]
+  ///   for optionals
+  ///
+  /// It is possible to assert several predicates over the object graph in a row.
+  ///
+  /// The classes used in recursive asserting are _not_ thread safe. Care must be taken when running tests in parallel
+  /// not to run assertions over object graphs that are being shared between tests.
+  ///
+  /// Example:
+  /// ```java
+  /// class Author {
+  ///   String name;
+  ///   String email;
+  ///   List<Book> books = new ArrayList<>();
+  ///
+  ///   Author(String name, String email) {
+  ///     this.name = name;
+  ///     this.email = email;
+  ///   }
+  /// }
+  ///
+  /// class Book {
+  ///   String title;
+  ///   Author[] authors;
+  ///
+  ///   Book(String title, Author[] authors) {
+  ///     this.title = title;
+  ///     this.authors = authors;
+  ///   }
+  /// }
+  ///
+  /// Author pramodSadalage = new Author("Pramod Sadalage", "p.sadalage@recursive.test");
+  /// Author martinFowler = new Author("Martin Fowler", "m.fowler@recursive.test");
+  /// Author kentBeck = new Author("Kent Beck", "k.beck@recursive.test");
+  ///
+  /// Book noSqlDistilled = new Book("NoSql Distilled", new Author[] { pramodSadalage, martinFowler });
+  /// pramodSadalage.books.add(noSqlDistilled);
+  /// martinFowler.books.add(noSqlDistilled);
+  ///
+  /// Book refactoring = new Book("Refactoring", new Author[] { martinFowler, kentBeck });
+  /// martinFowler.books.add(refactoring);
+  /// kentBeck.books.add(refactoring);
+  ///
+  /// // assertion succeeds
+  /// assertThat(pramodSadalage).usingRecursiveAssertion()
+  ///                           .allFieldsSatisfy(field -> field != null);
+  /// ```
+  ///
+  /// @param predicate The predicate that is recursively applied to all the fields in the object tree of which actual is
+  ///          the root.
+  /// @return `this` assertions object
+  /// @throws AssertionError if one or more fields as described above fail the predicate test.
   public RecursiveAssertionAssert allFieldsSatisfy(Predicate<Object> predicate) {
     return executeAssertion(() -> {
       // Reset the driver in case this is not the first predicate being run over actual.
@@ -331,33 +335,34 @@ public class RecursiveAssertionAssert extends AbstractAssertWithComparator<Recur
     return this;
   }
 
-  /**
-   * Makes the recursive assertion to ignore all null fields.
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   String occupation;
-   *   Address address;
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", "Detective");
-   * sherlock.address = null;
-   *
-   * // assertion succeeds as address field is ignored
-   * assertThat(noName).usingRecursiveAssertion()
-   *                   .ignoringAllNullFields()
-   *                   .allFieldsSatisfy(field -> field instanceof String);
-   *
-   * // assertion fails as address, address.number and address.street fields are not evaluated as String, street because it's null.
-   * assertThat(sherlock).usingRecursiveAssertion()
-   *                     .allFieldsSatisfy(field -> field instanceof String);</code></pre>
-   *
-   * @return this {@link RecursiveAssertionAssert} to chain other methods.
-   */
+  /// Makes the recursive assertion to ignore all null fields.
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   String occupation;
+  ///   Address address;
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", "Detective");
+  /// sherlock.address = null;
+  ///
+  /// // assertion succeeds as address field is ignored
+  /// assertThat(noName).usingRecursiveAssertion()
+  ///                   .ignoringAllNullFields()
+  ///                   .allFieldsSatisfy(field -> field instanceof String);
+  ///
+  /// // assertion fails as address, address.number and address.street fields are not evaluated as String, street because it's
+  /// // null.
+  /// assertThat(sherlock).usingRecursiveAssertion()
+  ///                     .allFieldsSatisfy(field -> field instanceof String);
+  /// ```
+  ///
+  /// @return this [RecursiveAssertionAssert] to chain other methods.
   public RecursiveAssertionAssert ignoringAllNullFields() {
     recursiveAssertionConfiguration.ignoreAllNullFields(true);
     return this;
@@ -387,15 +392,13 @@ public class RecursiveAssertionAssert extends AbstractAssertWithComparator<Recur
     return this;
   }
 
-  /**
-   * Makes the recursive assertion to use the specified {@link RecursiveAssertionConfiguration.MapAssertionPolicy}.
-   * <p>
-   * See {@link RecursiveAssertionConfiguration.MapAssertionPolicy} for the different possible policies, by default
-   * {@link RecursiveAssertionConfiguration.MapAssertionPolicy#MAP_VALUES_ONLY} is used.
-   *
-   * @param mapAssertionPolicy the {@link RecursiveAssertionConfiguration.MapAssertionPolicy} to use.
-   * @return this {@link RecursiveAssertionAssert} to chain other methods.
-   */
+  /// Makes the recursive assertion to use the specified [RecursiveAssertionConfiguration.MapAssertionPolicy].
+  ///
+  /// See [RecursiveAssertionConfiguration.MapAssertionPolicy] for the different possible policies, by default
+  /// [RecursiveAssertionConfiguration.MapAssertionPolicy#MAP_VALUES_ONLY] is used.
+  ///
+  /// @param mapAssertionPolicy the [RecursiveAssertionConfiguration.MapAssertionPolicy] to use.
+  /// @return this [RecursiveAssertionAssert] to chain other methods.
   public RecursiveAssertionAssert withMapAssertionPolicy(RecursiveAssertionConfiguration.MapAssertionPolicy mapAssertionPolicy) {
     recursiveAssertionConfiguration.setMapAssertionPolicy(mapAssertionPolicy);
     return this;

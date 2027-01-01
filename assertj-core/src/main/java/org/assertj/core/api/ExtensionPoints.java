@@ -15,15 +15,14 @@
  */
 package org.assertj.core.api;
 
-/**
- * Mechanism for extending assertion classes.
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY" target="_blank">Emulating
- *          'self types' using Java Generics to simplify fluent API implementation</a>&quot; for more details.
- * @param <ACTUAL> the type of the "actual" value.
- *
- * @author Alex Ruiz
- * @author Mikhail Mazursky
- */
+/// Mechanism for extending assertion classes.
+///
+/// @author Alex Ruiz
+/// @author Mikhail Mazursky
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
 public interface ExtensionPoints<SELF extends ExtensionPoints<SELF, ACTUAL>, ACTUAL> {
 
   /// Verifies that the actual value satisfies the given condition. This method is an alias for

@@ -15,35 +15,28 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for {@link Object}s.
- * <p>
- * To create a new instance of this class, invoke <code>{@link Assertions#assertThat(Object)}</code>.
- * </p>
- * @param <ACTUAL> the type of the "actual" value.
- *
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Nicolas François
- * @author Mikhail Mazursky
- */
+/// Assertion methods for [Object]s.
+///
+/// To create a new instance of this class, invoke [Assertions#assertThat(Object)].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Nicolas François
+/// @author Mikhail Mazursky
+/// @param <ACTUAL> the type of the "actual" value.
 public class ObjectAssert<ACTUAL> extends AbstractObjectAssert<ObjectAssert<ACTUAL>, ACTUAL> {
 
-  /**
-   * Creates a new object assertion.
-   *
-   * @param actual the actual value to verify
-   */
+  /// Creates a new object assertion.
+  ///
+  /// @param actual the actual value to verify
   public ObjectAssert(ACTUAL actual) {
     super(actual, ObjectAssert.class);
   }
 
-  /**
-   * Creates an object assertion whose actual value is {@code null}.
-   *
-   * @param <ACTUAL> the actual value type
-   * @return a null object assertion
-   */
+  /// Creates an object assertion whose actual value is `null`.
+  ///
+  /// @param <ACTUAL> the actual value type
+  /// @return a null object assertion
   public static <ACTUAL> ObjectAssert<ACTUAL> nullObjectAssert() {
     return new ObjectAssert<>(null);
   }

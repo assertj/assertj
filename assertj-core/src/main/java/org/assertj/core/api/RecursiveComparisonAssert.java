@@ -34,23 +34,19 @@ import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.util.DualClass;
 
-/**
- * Assertions comparing object graphs recursively.
- *
- * @param <SELF> the assertion self type
- */
+/// Assertions comparing object graphs recursively.
+///
+/// @param <SELF> the assertion self type
 public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SELF>>
     extends AbstractAssertWithComparator<SELF, Object> {
 
   private final RecursiveComparisonConfiguration recursiveComparisonConfiguration;
   private final RecursiveComparisonDifferenceCalculator recursiveComparisonDifferenceCalculator;
 
-  /**
-   * Creates a recursive comparison assertion.
-   *
-   * @param actual the actual object graph
-   * @param recursiveComparisonConfiguration the comparison configuration
-   */
+  /// Creates a recursive comparison assertion.
+  ///
+  /// @param actual the actual object graph
+  /// @param recursiveComparisonConfiguration the comparison configuration
   public RecursiveComparisonAssert(Object actual, RecursiveComparisonConfiguration recursiveComparisonConfiguration) {
     super(actual, RecursiveComparisonAssert.class);
     this.recursiveComparisonConfiguration = recursiveComparisonConfiguration;
@@ -251,207 +247,210 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     });
   }
 
-  /**
-   * Verifies that the actual value is present in the given array of values, comparing values with the recursive comparison.
-   * <p>
-   * This assertion always fails if the given array of values is empty.
-   * <p>
-   * <strong>Example</strong>
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   *   Date ownedSince;
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.ownedSince = new Date(123);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person sherlock2 = new Person("Sherlock", 1.80);
-   * sherlock2.home.ownedSince = new Date(123);
-   * sherlock2.home.address.street = "Baker Street";
-   * sherlock2.home.address.number = 221;
-   *
-   * Person moriarty = new Person("Moriarty", 1.80);
-   * moriarty.home.ownedSince = new Date(123);
-   * moriarty.home.address.street = "Butcher Street";
-   * moriarty.home.address.number = 221;
-   *
-   * // assertion succeeds as sherlock and sherlock2 data are the same.
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .isIn(sherlock2, moriarty);</code></pre>
-   *
-   * @param values the given array to search the actual value in.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given array is {@code null}.
-   * @throws AssertionError if the actual value is not present in the given array.
-   */
+  /// Verifies that the actual value is present in the given array of values, comparing values with the recursive
+  /// comparison.
+  ///
+  /// This assertion always fails if the given array of values is empty.
+  ///
+  /// **Example**
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  ///   Date ownedSince;
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.ownedSince = new Date(123);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person sherlock2 = new Person("Sherlock", 1.80);
+  /// sherlock2.home.ownedSince = new Date(123);
+  /// sherlock2.home.address.street = "Baker Street";
+  /// sherlock2.home.address.number = 221;
+  ///
+  /// Person moriarty = new Person("Moriarty", 1.80);
+  /// moriarty.home.ownedSince = new Date(123);
+  /// moriarty.home.address.street = "Butcher Street";
+  /// moriarty.home.address.number = 221;
+  ///
+  /// // assertion succeeds as sherlock and sherlock2 data are the same.
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .isIn(sherlock2, moriarty);
+  /// ```
+  ///
+  /// @param values the given array to search the actual value in.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given array is `null`.
+  /// @throws AssertionError if the actual value is not present in the given array.
   @Override
   public SELF isIn(Object... values) {
     usingRecursiveComparator();
     return super.isIn(values);
   }
 
-  /**
-   * Verifies that the actual value is present in the given iterable, comparing values with the recursive comparison.
-   * <p>
-   * This assertion always fails if the given iterable is empty.
-   * <strong>Example</strong>
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   *   Date ownedSince;
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.ownedSince = new Date(123);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person sherlock2 = new Person("Sherlock", 1.80);
-   * sherlock2.home.ownedSince = new Date(123);
-   * sherlock2.home.address.street = "Baker Street";
-   * sherlock2.home.address.number = 221;
-   *
-   * Person moriarty = new Person("Moriarty", 1.80);
-   * moriarty.home.ownedSince = new Date(123);
-   * moriarty.home.address.street = "Butcher Street";
-   * moriarty.home.address.number = 221;
-   *
-   * // assertion succeeds as sherlock and sherlock2 data are the same.
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .isIn(Arrays.asList(sherlock2, moriarty));</code></pre>
-   *
-   * @param values the given iterable to search the actual value in.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given iterable is {@code null}.
-   * @throws AssertionError if the actual value is not present in the given iterable.
-   */
+  /// Verifies that the actual value is present in the given iterable, comparing values with the recursive comparison.
+  ///
+  /// This assertion always fails if the given iterable is
+  /// empty. **Example**
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  ///   Date ownedSince;
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.ownedSince = new Date(123);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person sherlock2 = new Person("Sherlock", 1.80);
+  /// sherlock2.home.ownedSince = new Date(123);
+  /// sherlock2.home.address.street = "Baker Street";
+  /// sherlock2.home.address.number = 221;
+  ///
+  /// Person moriarty = new Person("Moriarty", 1.80);
+  /// moriarty.home.ownedSince = new Date(123);
+  /// moriarty.home.address.street = "Butcher Street";
+  /// moriarty.home.address.number = 221;
+  ///
+  /// // assertion succeeds as sherlock and sherlock2 data are the same.
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .isIn(Arrays.asList(sherlock2, moriarty));
+  /// ```
+  ///
+  /// @param values the given iterable to search the actual value in.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given iterable is `null`.
+  /// @throws AssertionError if the actual value is not present in the given iterable.
   @Override
   public SELF isIn(Iterable<?> values) {
     usingRecursiveComparator();
     return super.isIn(values);
   }
 
-  /**
-   * Verifies that the actual value is not present in the given array of values, comparing values with the recursive comparison.
-   * <p>
-   * This assertion always succeeds if the given array of values is empty.
-   * <p>
-   * <strong>Example</strong>
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   *   Date ownedSince;
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.ownedSince = new Date(123);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person watson = new Person("Watson", 1.70);
-   * watson.home.ownedSince = new Date(123);
-   * watson.home.address.street = "Baker Street";
-   * watson.home.address.number = 221;
-   *
-   * Person moriarty = new Person("Moriarty", 1.80);
-   * moriarty.home.ownedSince = new Date(123);
-   * moriarty.home.address.street = "Butcher Street";
-   * moriarty.home.address.number = 221;
-   *
-   * // assertion succeeds as sherlock data is different from watson and moriarty
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .isNotIn(watson, moriarty);</code></pre>
-   *
-   * @param values the given array to search the actual value in.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given array is {@code null}.
-   * @throws AssertionError if the actual value is present in the given array.
-   */
+  /// Verifies that the actual value is not present in the given array of values, comparing values with the recursive
+  /// comparison.
+  ///
+  /// This assertion always succeeds if the given array of values is empty.
+  ///
+  /// **Example**
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  ///   Date ownedSince;
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.ownedSince = new Date(123);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person watson = new Person("Watson", 1.70);
+  /// watson.home.ownedSince = new Date(123);
+  /// watson.home.address.street = "Baker Street";
+  /// watson.home.address.number = 221;
+  ///
+  /// Person moriarty = new Person("Moriarty", 1.80);
+  /// moriarty.home.ownedSince = new Date(123);
+  /// moriarty.home.address.street = "Butcher Street";
+  /// moriarty.home.address.number = 221;
+  ///
+  /// // assertion succeeds as sherlock data is different from watson and moriarty
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .isNotIn(watson, moriarty);
+  /// ```
+  ///
+  /// @param values the given array to search the actual value in.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given array is `null`.
+  /// @throws AssertionError if the actual value is present in the given array.
   @Override
   public SELF isNotIn(Object... values) {
     usingRecursiveComparator();
     return super.isNotIn(values);
   }
 
-  /**
-   * Verifies that the actual value is not present in the given iterable, comparing values with the recursive comparison.
-   * <p>
-   * This assertion always succeeds if the given iterable is empty.
-   * <p>
-   * <strong>Example</strong>
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   *   Date ownedSince;
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.ownedSince = new Date(123);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person watson = new Person("Watson", 1.70);
-   * watson.home.ownedSince = new Date(123);
-   * watson.home.address.street = "Baker Street";
-   * watson.home.address.number = 221;
-   *
-   * Person moriarty = new Person("Moriarty", 1.80);
-   * moriarty.home.ownedSince = new Date(123);
-   * moriarty.home.address.street = "Butcher Street";
-   * moriarty.home.address.number = 221;
-   *
-   * // assertion succeeds as sherlock data is different from watson and moriarty
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .isNotIn(Arrays.asList(watson, moriarty));</code></pre>
-   *
-   * @param values the given iterable to search the actual value in.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given iterable is {@code null}.
-   * @throws AssertionError if the actual value is present in the given iterable.
-   */
+  /// Verifies that the actual value is not present in the given iterable, comparing values with the recursive
+  /// comparison.
+  ///
+  /// This assertion always succeeds if the given iterable is empty.
+  ///
+  /// **Example**
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  ///   Date ownedSince;
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.ownedSince = new Date(123);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person watson = new Person("Watson", 1.70);
+  /// watson.home.ownedSince = new Date(123);
+  /// watson.home.address.street = "Baker Street";
+  /// watson.home.address.number = 221;
+  ///
+  /// Person moriarty = new Person("Moriarty", 1.80);
+  /// moriarty.home.ownedSince = new Date(123);
+  /// moriarty.home.address.street = "Butcher Street";
+  /// moriarty.home.address.number = 221;
+  ///
+  /// // assertion succeeds as sherlock data is different from watson and moriarty
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .isNotIn(Arrays.asList(watson, moriarty));
+  /// ```
+  ///
+  /// @param values the given iterable to search the actual value in.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given iterable is `null`.
+  /// @throws AssertionError if the actual value is present in the given iterable.
   @Override
   public SELF isNotIn(Iterable<?> values) {
     usingRecursiveComparator();
@@ -699,88 +698,88 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return myself;
   }
 
-  /**
-   * In the recursive comparison, allows to ignore non-existent fields in the object under test when using
-   * {@link #comparingOnlyFields(String...)}.
-   * <p>
-   * This is useful when comparing polymorphic objects where some fields might not exist in all subtypes.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class BaseClass {
-   *   String commonField = "common";
-   * }
-   *
-   * class SubType1 extends BaseClass {
-   *   // No 'inSubType2' field
-   *   String inSubType1 = "type1";
-   * }
-   *
-   * class SubType2 extends SubType1 {
-   *   String inSubType2 = "type2";
-   * }
-   *
-   * SubType1 actual = new SubType1();
-   * SubType2 expected = new SubType2();
-   *
-   * // this fails due to field existence check with an IllegalArgumentException
-   * // indicating that 'inSubType2' field doesn't exist in SubType1.
-   * assertThat(actual).usingRecursiveComparison()
-   *                   .comparingOnlyFields("common", "inSubType1", "inSubType2")
-   *                   .isEqualTo(expected);
-   *
-   * // Using ignoringNonExistentComparedFields() makes it pass
-   * assertThat(actual).usingRecursiveComparison()
-   *                   .comparingOnlyFields("common", "inSubType1", "inSubType2")
-   *                   .ignoringNonExistentComparedFields()
-   *                   .isEqualTo(expected); </code></pre>
-   *
-   * @return this {@link RecursiveComparisonAssert} to allow fluent chaining.
-   */
+  /// In the recursive comparison, allows to ignore non-existent fields in the object under test when using
+  /// [#comparingOnlyFields(String...)].
+  ///
+  /// This is useful when comparing polymorphic objects where some fields might not exist in all subtypes.
+  ///
+  /// Example:
+  /// ```java
+  /// class BaseClass {
+  ///   String commonField = "common";
+  /// }
+  ///
+  /// class SubType1 extends BaseClass {
+  ///   // No 'inSubType2' field
+  ///   String inSubType1 = "type1";
+  /// }
+  ///
+  /// class SubType2 extends SubType1 {
+  ///   String inSubType2 = "type2";
+  /// }
+  ///
+  /// SubType1 actual = new SubType1();
+  /// SubType2 expected = new SubType2();
+  ///
+  /// // this fails due to field existence check with an IllegalArgumentException
+  /// // indicating that 'inSubType2' field doesn't exist in SubType1.
+  /// assertThat(actual).usingRecursiveComparison()
+  ///                   .comparingOnlyFields("common", "inSubType1", "inSubType2")
+  ///                   .isEqualTo(expected);
+  ///
+  /// // Using ignoringNonExistentComparedFields() makes it pass
+  /// assertThat(actual).usingRecursiveComparison()
+  ///                   .comparingOnlyFields("common", "inSubType1", "inSubType2")
+  ///                   .ignoringNonExistentComparedFields()
+  ///                   .isEqualTo(expected);
+  /// ```
+  ///
+  /// @return this [RecursiveComparisonAssert] to allow fluent chaining.
   @CheckReturnValue
   public SELF ignoringNonExistentComparedFields() {
     recursiveComparisonConfiguration.setIgnoreNonExistentComparedFields(true);
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to ignore all <b>expected null fields</b>.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person noName = new Person(null, 1.80);
-   * noName.home.address.street = null;
-   * noName.home.address.number = 221;
-   *
-   * // assertion succeeds as name and home.address.street fields are ignored in the comparison
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .ignoringExpectedNullFields()
-   *                     .isEqualTo(noName);
-   *
-   * // assertion fails as name and home.address.street fields are populated for sherlock but not for noName.
-   * assertThat(noName).usingRecursiveComparison()
-   *                   .ignoringExpectedNullFields()
-   *                   .isEqualTo(sherlock);</code></pre>
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to ignore all **expected null fields**.
+  ///
+  /// Example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person noName = new Person(null, 1.80);
+  /// noName.home.address.street = null;
+  /// noName.home.address.number = 221;
+  ///
+  /// // assertion succeeds as name and home.address.street fields are ignored in the comparison
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .ignoringExpectedNullFields()
+  ///                     .isEqualTo(noName);
+  ///
+  /// // assertion fails as name and home.address.street fields are populated for sherlock but not for noName.
+  /// assertThat(noName).usingRecursiveComparison()
+  ///                   .ignoringExpectedNullFields()
+  ///                   .isEqualTo(sherlock);
+  /// ```
+  ///
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF ignoringExpectedNullFields() {
     recursiveComparisonConfiguration.setIgnoreAllExpectedNullFields(true);
@@ -995,29 +994,30 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to ignore <a href="https://docs.oracle.com/javase/specs/jvms/se6/html/Concepts.doc.html#18858">transient</a> fields.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   transient double height;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * Person cherlock = new Person("Sherlock", 1.81);
-   *
-   * // assertion succeeds as we ignore the height transient field:
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .ignoreTransientFields()
-   *                     .isEqualTo(cherlock);
-   *
-   * // now this assertion fails as expected because the height field differs:
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .isEqualTo(cherlock);</code></pre>
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to ignore
+  /// [transient](https://docs.oracle.com/javase/specs/jvms/se6/html/Concepts.doc.html#18858) fields.
+  ///
+  /// Example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   transient double height;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// Person cherlock = new Person("Sherlock", 1.81);
+  ///
+  /// // assertion succeeds as we ignore the height transient field:
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .ignoreTransientFields()
+  ///                     .isEqualTo(cherlock);
+  ///
+  /// // now this assertion fails as expected because the height field differs:
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .isEqualTo(cherlock);
+  /// ```
+  ///
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   public RecursiveComparisonAssert<?> ignoringTransientFields() {
     recursiveComparisonConfiguration.ignoreTransientFields();
     return myself;
@@ -1329,124 +1329,127 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to ignore collection order in all fields of the object under test.
-   * <p>
-   * <b>Important:</b> ignoring collection order has a high performance cost because each element of the actual collection must
-   * be compared to each element of the expected collection which is an O(n&sup2;) operation. For example with a collection of 100
-   * elements, the number of comparisons is 100x100 = 10 000!
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   List&lt;Person&gt; friends = new ArrayList&lt;&gt;();
-   * }
-   *
-   * Person sherlock1 = new Person("Sherlock Holmes");
-   * sherlock1.friends.add(new Person("Dr. John Watson"));
-   * sherlock1.friends.add(new Person("Molly Hooper"));
-   *
-   * Person sherlock2 = new Person("Sherlock Holmes");
-   * sherlock2.friends.add(new Person("Molly Hooper"));
-   * sherlock2.friends.add(new Person("Dr. John Watson"));
-   *
-   * // assertion succeeds as all fields collection order is ignored in the comparison
-   * assertThat(sherlock1).usingRecursiveComparison()
-   *                      .ignoringCollectionOrder()
-   *                      .isEqualTo(sherlock2);
-   *
-   * // assertion fails as fields collection order is not ignored in the comparison
-   * assertThat(sherlock1).usingRecursiveComparison()
-   *                      .isEqualTo(sherlock2);</code></pre>
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to ignore collection order in all fields of the object under test.
+  ///
+  /// **Important:** ignoring collection order has a high performance cost because each element of the actual collection
+  /// must be compared to each element of the expected collection which is an O(n²) operation. For example with a
+  /// collection of 100 elements, the number of comparisons is 100x100 = 10 000!
+  ///
+  /// Example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   List<Person> friends = new ArrayList<>();
+  /// }
+  ///
+  /// Person sherlock1 = new Person("Sherlock Holmes");
+  /// sherlock1.friends.add(new Person("Dr. John Watson"));
+  /// sherlock1.friends.add(new Person("Molly Hooper"));
+  ///
+  /// Person sherlock2 = new Person("Sherlock Holmes");
+  /// sherlock2.friends.add(new Person("Molly Hooper"));
+  /// sherlock2.friends.add(new Person("Dr. John Watson"));
+  ///
+  /// // assertion succeeds as all fields collection order is ignored in the comparison
+  /// assertThat(sherlock1).usingRecursiveComparison()
+  ///                      .ignoringCollectionOrder()
+  ///                      .isEqualTo(sherlock2);
+  ///
+  /// // assertion fails as fields collection order is not ignored in the comparison
+  /// assertThat(sherlock1).usingRecursiveComparison()
+  ///                      .isEqualTo(sherlock2);
+  /// ```
+  ///
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF ignoringCollectionOrder() {
     recursiveComparisonConfiguration.ignoreCollectionOrder(true);
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to ignore array order in all fields of the object under test.
-   * <p>
-   * <b>Important:</b> ignoring array order has a high performance cost because each element of the actual array must
-   * be compared to each element of the expected array which is an O(n&sup2;) operation. For example with a array of 100
-   * elements, the number of comparisons is 100x100 = 10 000!
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   Person[] friends = new Person[0];
-   *   void add(FriendlyPerson newFriend) {
-   *     // ... add newFriend to friends array
-   *   }
-   * }
-   *
-   * Person sherlock1 = new Person("Sherlock Holmes");
-   * sherlock1.add(new Person("Dr. John Watson"));
-   * sherlock1.add(new Person("Molly Hooper"));
-   *
-   * Person sherlock2 = new Person("Sherlock Holmes");
-   * sherlock2.add(new Person("Molly Hooper"));
-   * sherlock2.add(new Person("Dr. John Watson"));
-   *
-   * // assertion succeeds as all fields array order is ignored in the comparison
-   * assertThat(sherlock1).usingRecursiveComparison()
-   *                      .ignoringArrayOrder()
-   *                      .isEqualTo(sherlock2);
-   *
-   * // assertion fails as fields array order is not ignored in the comparison
-   * assertThat(sherlock1).usingRecursiveComparison()
-   *                      .isEqualTo(sherlock2);</code></pre>
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to ignore array order in all fields of the object under test.
+  ///
+  /// **Important:** ignoring array order has a high performance cost because each element of the actual array must
+  /// be compared to each element of the expected array which is an O(n²) operation. For example with a array of 100
+  /// elements, the number of comparisons is 100x100 = 10 000!
+  ///
+  /// Example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   Person[] friends = new Person[0];
+  /// 
+  ///   void add(FriendlyPerson newFriend) {
+  ///     // ... add newFriend to friends array
+  ///   }
+  /// }
+  ///
+  /// Person sherlock1 = new Person("Sherlock Holmes");
+  /// sherlock1.add(new Person("Dr. John Watson"));
+  /// sherlock1.add(new Person("Molly Hooper"));
+  ///
+  /// Person sherlock2 = new Person("Sherlock Holmes");
+  /// sherlock2.add(new Person("Molly Hooper"));
+  /// sherlock2.add(new Person("Dr. John Watson"));
+  ///
+  /// // assertion succeeds as all fields array order is ignored in the comparison
+  /// assertThat(sherlock1).usingRecursiveComparison()
+  ///                      .ignoringArrayOrder()
+  ///                      .isEqualTo(sherlock2);
+  ///
+  /// // assertion fails as fields array order is not ignored in the comparison
+  /// assertThat(sherlock1).usingRecursiveComparison()
+  ///                      .isEqualTo(sherlock2);
+  /// ```
+  ///
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF ignoringArrayOrder() {
     recursiveComparisonConfiguration.ignoreArrayOrder(true);
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to ignore collection order in the object under test specified fields. Nested fields can be specified like this: {@code home.address.street}.
-   * <p>
-   * <b>Important:</b> ignoring collection order has a high performance cost because each element of the actual collection must
-   * be compared to each element of the expected collection which is a O(n&sup2;) operation. For example with a collection of 100
-   * elements, the number of comparisons is 100x100 = 10 000!
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   List&lt;Person&gt; friends = new ArrayList&lt;&gt;();
-   *   List&lt;Person&gt; enemies = new ArrayList&lt;&gt;();
-   * }
-   *
-   * Person sherlock1 = new Person("Sherlock Holmes");
-   * sherlock1.friends.add(new Person("Dr. John Watson"));
-   * sherlock1.friends.add(new Person("Molly Hooper"));
-   * sherlock1.enemies.add(new Person("Jim Moriarty"));
-   * sherlock1.enemies.add(new Person("Irene Adler"));
-   *
-   * Person sherlock2 = new Person("Sherlock Holmes");
-   * sherlock2.friends.add(new Person("Molly Hooper"));
-   * sherlock2.friends.add(new Person("Dr. John Watson"));
-   * sherlock2.enemies.add(new Person("Irene Adler"));
-   * sherlock2.enemies.add(new Person("Jim Moriarty"));
-   *
-   * // assertion succeeds as friends and enemies fields collection order is ignored in the comparison
-   * assertThat(sherlock1).usingRecursiveComparison()
-   *                      .ignoringCollectionOrderInFields("friends", "enemies")
-   *                      .isEqualTo(sherlock2);
-   *
-   * // assertion fails as enemies field collection order differ and it is not ignored
-   * assertThat(sherlock1).usingRecursiveComparison()
-   *                      .ignoringCollectionOrderInFields("friends")
-   *                      .isEqualTo(sherlock2);</code></pre>
-   *
-   * @param fieldsToIgnoreCollectionOrder the fields of the object under test to ignore collection order in the comparison.
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to ignore collection order in the object under test specified fields. Nested fields
+  /// can be specified like this: `home.address.street`.
+  ///
+  /// **Important:** ignoring collection order has a high performance cost because each element of the actual collection
+  /// must be compared to each element of the expected collection which is a O(n²) operation. For example with a
+  /// collection of 100 elements, the number of comparisons is 100x100 = 10 000!
+  ///
+  /// Example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   List<Person> friends = new ArrayList<>();
+  ///   List<Person> enemies = new ArrayList<>();
+  /// }
+  ///
+  /// Person sherlock1 = new Person("Sherlock Holmes");
+  /// sherlock1.friends.add(new Person("Dr. John Watson"));
+  /// sherlock1.friends.add(new Person("Molly Hooper"));
+  /// sherlock1.enemies.add(new Person("Jim Moriarty"));
+  /// sherlock1.enemies.add(new Person("Irene Adler"));
+  ///
+  /// Person sherlock2 = new Person("Sherlock Holmes");
+  /// sherlock2.friends.add(new Person("Molly Hooper"));
+  /// sherlock2.friends.add(new Person("Dr. John Watson"));
+  /// sherlock2.enemies.add(new Person("Irene Adler"));
+  /// sherlock2.enemies.add(new Person("Jim Moriarty"));
+  ///
+  /// // assertion succeeds as friends and enemies fields collection order is ignored in the comparison
+  /// assertThat(sherlock1).usingRecursiveComparison()
+  ///                      .ignoringCollectionOrderInFields("friends", "enemies")
+  ///                      .isEqualTo(sherlock2);
+  ///
+  /// // assertion fails as enemies field collection order differ and it is not ignored
+  /// assertThat(sherlock1).usingRecursiveComparison()
+  ///                      .ignoringCollectionOrderInFields("friends")
+  ///                      .isEqualTo(sherlock2);
+  /// ```
+  ///
+  /// @param fieldsToIgnoreCollectionOrder the fields of the object under test to ignore collection order in the
+  ///          comparison.
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF ignoringCollectionOrderInFields(String... fieldsToIgnoreCollectionOrder) {
     recursiveComparisonConfiguration.ignoreCollectionOrderInFields(fieldsToIgnoreCollectionOrder);
@@ -1502,90 +1505,91 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to consider empty and null iterables as equal.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   List&lt;Person&gt; friends;
-   * }
-   *
-   * Person person1 = new Person("John Doe");
-   * person1.friends = null;
-   * Person person2 = new Person("John Doe");
-   * person2.friends = new ArrayList&lt;&gt;();
-   *
-   * // assertion succeeds as the friend field values (null vs empty list) are considered equal
-   * assertThat(person1).usingRecursiveComparison()
-   *                    .treatingNullAndEmptyIterablesAsEqual()
-   *                    .isEqualTo(person2);
-   *
-   * // assertion fails as the friend field values are different (null vs empty list)
-   * assertThat(person1).usingRecursiveComparison()
-   *                    .isEqualTo(person2);</code></pre>
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to consider empty and null iterables as equal.
+  ///
+  /// Example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   List<Person> friends;
+  /// }
+  ///
+  /// Person person1 = new Person("John Doe");
+  /// person1.friends = null;
+  /// Person person2 = new Person("John Doe");
+  /// person2.friends = new ArrayList<>();
+  ///
+  /// // assertion succeeds as the friend field values (null vs empty list) are considered equal
+  /// assertThat(person1).usingRecursiveComparison()
+  ///                    .treatingNullAndEmptyIterablesAsEqual()
+  ///                    .isEqualTo(person2);
+  ///
+  /// // assertion fails as the friend field values are different (null vs empty list)
+  /// assertThat(person1).usingRecursiveComparison()
+  ///                    .isEqualTo(person2);
+  /// ```
+  ///
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF treatingNullAndEmptyIterablesAsEqual() {
     recursiveComparisonConfiguration.treatNullAndEmptyIterablesAsEqual();
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison fail whenever actual and expected have different types (and do the same for each field).
-   * <p>
-   * Examples:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Person bestFriend;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.bestFriend = new Person("Watson", 1.70);
-   *
-   * Person sherlockClone = new Person("Sherlock", 1.80);
-   * sherlockClone.bestFriend = new Person("Watson", 1.70);
-   *
-   * // assertion succeeds as sherlock and sherlockClone have the same data and types
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .withStrictTypeChecking()
-   *                     .isEqualTo(sherlockClone);
-   *
-   * // Let's now define a data structure similar to Person
-   *
-   * public class PersonDTO {
-   *   String name;
-   *   double height;
-   *   PersonDTO bestFriend;
-   * }
-   *
-   * PersonDTO sherlockDto = new PersonDTO("Sherlock", 1.80);
-   * sherlockDto.bestFriend = new PersonDTO("Watson", 1.70);
-   *
-   * // assertion fails as Person and PersonDTO are not compatible even though they have the same data
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .withStrictTypeChecking()
-   *                     .isEqualTo(noName);
-   *
-   * // Let's define a subclass of Person with no additional fields
-   *
-   * public class Detective extends Person {
-   * }
-   *
-   * Detective detectiveSherlock = new Detective("Sherlock", 1.80);
-   * detectiveSherlock.bestFriend = new Person("Watson", 1.70);
-   *
-   * // assertion fails as Detective is not the same type as Person even though
-   * // Detective inherits from Person and has the same fields with the same values.
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .withStrictTypeChecking()
-   *                     .isEqualTo(detectiveSherlock);</code></pre>
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison fail whenever actual and expected have different types (and do the same for each
+  /// field).
+  ///
+  /// Examples:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Person bestFriend;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.bestFriend = new Person("Watson", 1.70);
+  ///
+  /// Person sherlockClone = new Person("Sherlock", 1.80);
+  /// sherlockClone.bestFriend = new Person("Watson", 1.70);
+  ///
+  /// // assertion succeeds as sherlock and sherlockClone have the same data and types
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .withStrictTypeChecking()
+  ///                     .isEqualTo(sherlockClone);
+  ///
+  /// // Let's now define a data structure similar to Person
+  ///
+  /// public class PersonDTO {
+  ///   String name;
+  ///   double height;
+  ///   PersonDTO bestFriend;
+  /// }
+  ///
+  /// PersonDTO sherlockDto = new PersonDTO("Sherlock", 1.80);
+  /// sherlockDto.bestFriend = new PersonDTO("Watson", 1.70);
+  ///
+  /// // assertion fails as Person and PersonDTO are not compatible even though they have the same data
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .withStrictTypeChecking()
+  ///                     .isEqualTo(noName);
+  ///
+  /// // Let's define a subclass of Person with no additional fields
+  ///
+  /// public class Detective extends Person {
+  /// }
+  ///
+  /// Detective detectiveSherlock = new Detective("Sherlock", 1.80);
+  /// detectiveSherlock.bestFriend = new Person("Watson", 1.70);
+  ///
+  /// // assertion fails as Detective is not the same type as Person even though
+  /// // Detective inherits from Person and has the same fields with the same values.
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .withStrictTypeChecking()
+  ///                     .isEqualTo(detectiveSherlock);
+  /// ```
+  ///
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF withStrictTypeChecking() {
     recursiveComparisonConfiguration.strictTypeChecking(true);
@@ -1792,154 +1796,161 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return myself;
   }
 
-  /**
-   * Allows registering a {@link BiPredicate} to compare the fields with the given type.
-   * A typical usage is to compare double/float fields with a given precision.
-   * <p>
-   * BiPredicates registered with this method have less precedence than the one registered  with {@link #withEqualsForTypes(BiPredicate, Class, Class) withEqualsForTypes(BiPredicate, Class, Class)},
-   * {@link #withEqualsForFields(BiPredicate, String...) withEqualsForFields(BiPredicate, String...)}
-   * or comparators registered with {@link #withComparatorForFields(Comparator, String...) withComparatorForFields(Comparator, String...)}.
-   * <p>
-   * Note that registering a {@link BiPredicate} for a given type will override the previously registered BiPredicate/Comparator (if any).
-   * <p>
-   * Example:
-   * <pre><code class='java'> public class TolkienCharacter {
-   *   String name;
-   *   double height;
-   * }
-   *
-   * TolkienCharacter frodo = new TolkienCharacter(&quot;Frodo&quot;, 1.2);
-   * TolkienCharacter tallerFrodo = new TolkienCharacter(&quot;Frodo&quot;, 1.3);
-   * TolkienCharacter reallyTallFrodo = new TolkienCharacter(&quot;Frodo&quot;, 1.9);
-   *
-   * BiPredicate&lt;Double, Double&gt; closeEnough = (d1, d2) -&gt; Math.abs(d1 - d2) &lt;= 0.5;
-   *
-   * // assertion succeeds
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withEqualsForType(closeEnough, Double.class)
-   *                  .isEqualTo(tallerFrodo);
-   *
-   * // assertion fails
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withEqualsForType(closeEnough, Double.class)
-   *                  .isEqualTo(reallyTallFrodo);</code></pre>
-   *
-   * @param <T> the class type to register a BiPredicate for
-   * @param equals the {@link BiPredicate} to use to compare the given fields
-   * @param type the type to be compared with the given comparator.
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   * @throws NullPointerException if the given BiPredicate is null.
-   */
+  /// Allows registering a [BiPredicate] to compare the fields with the given type.
+  /// A typical usage is to compare double/float fields with a given precision.
+  ///
+  /// BiPredicates registered with this method have less precedence than the one registered with
+  /// [withEqualsForTypes(BiPredicate, Class, Class)][#withEqualsForTypes(BiPredicate, Class, Class)],
+  /// [withEqualsForFields(BiPredicate, String...)][#withEqualsForFields(BiPredicate, String...)] or comparators
+  /// registered with [withComparatorForFields(Comparator, String...)][#withComparatorForFields(Comparator, String...)].
+  ///
+  /// Note that registering a [BiPredicate] for a given type will override the previously registered
+  /// BiPredicate/Comparator (if any).
+  ///
+  /// Example:
+  /// ```java
+  /// public class TolkienCharacter {
+  ///   String name;
+  ///   double height;
+  /// }
+  ///
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 1.2);
+  /// TolkienCharacter tallerFrodo = new TolkienCharacter("Frodo", 1.3);
+  /// TolkienCharacter reallyTallFrodo = new TolkienCharacter("Frodo", 1.9);
+  ///
+  /// BiPredicate<Double, Double> closeEnough = (d1, d2) -> Math.abs(d1 - d2) <= 0.5;
+  ///
+  /// // assertion succeeds
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withEqualsForType(closeEnough, Double.class)
+  ///                  .isEqualTo(tallerFrodo);
+  ///
+  /// // assertion fails
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withEqualsForType(closeEnough, Double.class)
+  ///                  .isEqualTo(reallyTallFrodo);
+  /// ```
+  ///
+  /// @param <T> the class type to register a BiPredicate for
+  /// @param equals the [BiPredicate] to use to compare the given fields
+  /// @param type the type to be compared with the given comparator.
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
+  /// @throws NullPointerException if the given BiPredicate is null.
   @CheckReturnValue
   public <T> SELF withEqualsForType(BiPredicate<? super T, ? super T> equals, Class<T> type) {
     recursiveComparisonConfiguration.registerEqualsForType(equals, type);
     return myself;
   }
 
-  /**
-   * Allows to register a {@link BiPredicate} to compare the fields with the given types.
-   * A typical usage is to compare fields belonging to different types.
-   * <p>
-   * BiPredicates registered with this method have less precedence than the one registered  with {@link #withEqualsForFields(BiPredicate, String...) withEqualsForFields(BiPredicate, String...)}
-   * or comparators registered with {@link #withComparatorForFields(Comparator, String...) withComparatorForFields(Comparator, String...)}.
-   * <p>
-   * Note that registering a {@link BiPredicate} for a given type will override the previously registered BiPredicate/Comparator (if any).
-   * <p>
-   * Example:
-   * <pre><code class='java'> public class TolkienCharacter {
-   *   LocalDate birthday;
-   * }
-   * public class TolkienCharacterDto {
-   *    String birthday;
-   * }
-   *
-   * TolkienCharacter frodo = new TolkienCharacter(LocalDate.of(2968, Month.SEPTEMBER, 22));
-   * TolkienCharacterDto frodoDto = new TolkienCharacterDto("2968-09-22");
-   * TolkienCharacterDto bilboDto = new TolkienCharacterDto("2890-09-22");
-   *
-   * BiPredicate&lt;LocalDate, String&gt; sameDate = (d, s) -&gt; LocalDate.parse(s).equals(d);
-   *
-   * // assertion succeeds
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withEqualsForTypes(sameDate, LocalDate.class, String.class)
-   *                  .isEqualTo(frodoDto);
-   *
-   * // assertion fails
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withEqualsForTypes(sameDate, LocalDate.class, String.class)
-   *                  .isEqualTo(bilboDto);</code></pre>
-   *
-   * @param <T> the left element's class type to register a BiPredicate for
-   * @param <U> the right element's class type to register a BiPredicate for
-   * @param equals the {@link BiPredicate} to use to compare the given fields
-   * @param type the type of the left element to be compared with the given comparator.
-   * @param otherType the type of the right element to be compared with the given comparator.
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   * @throws NullPointerException if the given BiPredicate is null.
-   */
+  /// Allows to register a [BiPredicate] to compare the fields with the given types.
+  /// A typical usage is to compare fields belonging to different types.
+  ///
+  /// BiPredicates registered with this method have less precedence than the one registered with
+  /// [withEqualsForFields(BiPredicate, String...)][#withEqualsForFields(BiPredicate, String...)] or comparators
+  /// registered with [withComparatorForFields(Comparator, String...)][#withComparatorForFields(Comparator, String...)].
+  ///
+  /// Note that registering a [BiPredicate] for a given type will override the previously registered
+  /// BiPredicate/Comparator (if any).
+  ///
+  /// Example:
+  /// ```java
+  /// public class TolkienCharacter {
+  ///   LocalDate birthday;
+  /// }
+  /// public class TolkienCharacterDto {
+  ///   String birthday;
+  /// }
+  ///
+  /// TolkienCharacter frodo = new TolkienCharacter(LocalDate.of(2968, Month.SEPTEMBER, 22));
+  /// TolkienCharacterDto frodoDto = new TolkienCharacterDto("2968-09-22");
+  /// TolkienCharacterDto bilboDto = new TolkienCharacterDto("2890-09-22");
+  ///
+  /// BiPredicate<LocalDate, String> sameDate = (d, s) -> LocalDate.parse(s).equals(d);
+  ///
+  /// // assertion succeeds
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withEqualsForTypes(sameDate, LocalDate.class, String.class)
+  ///                  .isEqualTo(frodoDto);
+  ///
+  /// // assertion fails
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withEqualsForTypes(sameDate, LocalDate.class, String.class)
+  ///                  .isEqualTo(bilboDto);
+  /// ```
+  ///
+  /// @param <T> the left element's class type to register a BiPredicate for
+  /// @param <U> the right element's class type to register a BiPredicate for
+  /// @param equals the [BiPredicate] to use to compare the given fields
+  /// @param type the type of the left element to be compared with the given comparator.
+  /// @param otherType the type of the right element to be compared with the given comparator.
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
+  /// @throws NullPointerException if the given BiPredicate is null.
   public <T, U> SELF withEqualsForTypes(BiPredicate<? super T, ? super U> equals, Class<T> type, Class<U> otherType) {
     recursiveComparisonConfiguration.registerEqualsForTypes(equals, type, otherType);
     return myself;
   }
 
-  /**
-   * Overrides an error message which would be shown when differences in the given fields while comparison occurred
-   * with the giving error message.
-   * <p>
-   * The fields must be specified from the root object, for example if {@code Foo} has a {@code Bar} field and both
-   * have an {@code id} field, one can register a message for Foo and Bar's {@code id} by calling:
-   * <pre><code class='java'> withErrorMessageForFields("some message", "foo.id", "foo.bar.id")</code></pre>
-   * <p>
-   * Messages registered with this method have precedence over the ones registered with {@link #withErrorMessageForType(String, Class)}.
-   * <p>
-   * In case of {@code null} as message the default error message will be used (See
-   * {@link ComparisonDifference#DEFAULT_TEMPLATE}).
-   * <p>
-   * Example:
-   * <pre><code class='java'> public class TolkienCharacter {
-   *   String name;
-   *   double height;
-   * }
-   *
-   * TolkienCharacter frodo = new TolkienCharacter(&quot;Frodo&quot;, 1.2);
-   * TolkienCharacter tallerFrodo = new TolkienCharacter(&quot;Frodon&quot;, 1.4);
-   *
-   * String message = &quot;The field 'height' differ.&quot;;
-   *
-   * // assertion fails
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withErrorMessageForFields(message, "height")
-   *                  .isEqualTo(tallerFrodo);</code></pre>
-   * and the error will report the height field with the given overridden message instead of the one computed by AssertJ as with the name error:
-   * <pre><code>
-   * Expecting actual:
-   *   TolkienCharacter [name=Frodo, height=1.2]
-   * to be equal to:
-   *   TolkienCharacter [name=Frodon, height=1.4]
-   * when recursively comparing field by field, but found the following 2 differences:
-   * 
-   * The field 'height' differ.
-   * 
-   * field/property 'name' differ:
-   * - actual value  : "Frodo"
-   * - expected value: "Frodon"
-   * 
-   * The recursive comparison was performed with this configuration:
-   * - no overridden equals methods were used in the comparison (except for java types)
-   * - these types were compared with the following comparators:
-   *   - java.lang.Double -&gt; DoubleComparator[precision=1.0E-15]
-   *   - java.lang.Float -&gt; FloatComparator[precision=1.0E-6]
-   *   - java.nio.file.Path -&gt; lexicographic comparator (Path natural order)
-   * - actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).
-   * - these fields had overridden error messages:
-   *   - height</code></pre>
-   *                                                                                                  
-   * @param message the error message that will be thrown when comparison error occurred.
-   * @param fieldLocations the fields the error message should be used for.
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Overrides an error message which would be shown when differences in the given fields while comparison occurred
+  /// with the giving error message.
+  ///
+  /// The fields must be specified from the root object, for example if `Foo` has a `Bar` field and both
+  /// have an `id` field, one can register a message for Foo and Bar's `id` by calling:
+  /// ```java
+  /// withErrorMessageForFields("some message", "foo.id", "foo.bar.id")
+  /// ```
+  ///
+  /// Messages registered with this method have precedence over the ones registered with
+  /// [#withErrorMessageForType(String, Class)].
+  ///
+  /// In case of `null` as message the default error message will be used (See
+  /// [ComparisonDifference#DEFAULT_TEMPLATE]).
+  ///
+  /// Example:
+  /// ```java
+  /// public class TolkienCharacter {
+  ///   String name;
+  ///   double height;
+  /// }
+  ///
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 1.2);
+  /// TolkienCharacter tallerFrodo = new TolkienCharacter("Frodon", 1.4);
+  ///
+  /// String message = "The field 'height' differ.";
+  ///
+  /// // assertion fails
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withErrorMessageForFields(message, "height")
+  ///                  .isEqualTo(tallerFrodo);
+  /// ```
+  /// and the error will report the height field with the given overridden message instead of the one computed by
+  /// AssertJ as with the name error:
+  /// ```java
+  /// Expecting actual:
+  ///   TolkienCharacter [name=Frodo, height=1.2]
+  /// to be equal to:
+  ///   TolkienCharacter [name=Frodon, height=1.4]
+  /// when recursively comparing field by field, but found the following 2 differences:
+  ///
+  /// The field 'height' differ.
+  ///
+  /// field/property 'name' differ:
+  /// - actual value  : "Frodo"
+  /// - expected value: "Frodon"
+  ///
+  /// The recursive comparison was performed with this configuration:
+  /// - no overridden equals methods were used in the comparison (except for java types)
+  /// - these types were compared with the following comparators:
+  ///   - java.lang.Double -> DoubleComparator[precision=1.0E-15]
+  ///   - java.lang.Float -> FloatComparator[precision=1.0E-6]
+  ///   - java.nio.file.Path -> lexicographic comparator (Path natural order)
+  /// - actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).
+  /// - these fields had overridden error messages:
+  ///   - height
+  /// ```
+  ///
+  /// @param message the error message that will be thrown when comparison error occurred.
+  /// @param fieldLocations the fields the error message should be used for.
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF withErrorMessageForFields(String message, String... fieldLocations) {
     recursiveComparisonConfiguration.registerErrorMessageForFields(message, fieldLocations);
@@ -2007,57 +2018,59 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return myself;
   }
 
-  /**
-   * Defines how objects are introspected in the recursive comparison, that is:
-   * <ul>
-   *  <li>how to traverse the graph of nodes to compare</li>
-   *  <li>how to get a node value</li>
-   *  </ul>
-   * <p>
-   * Default to {@link RecursiveComparisonConfiguration#DEFAULT_RECURSIVE_COMPARISON_INTROSPECTION_STRATEGY} that introspects all fields (including inherited ones).
-   *
-   * @param introspectionStrategy the {@link RecursiveComparisonIntrospectionStrategy} to use
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Defines how objects are introspected in the recursive comparison, that is:
+  ///
+  /// - how to traverse the graph of nodes to compare
+  /// - how to get a node value
+  ///
+  /// Default to [RecursiveComparisonConfiguration#DEFAULT_RECURSIVE_COMPARISON_INTROSPECTION_STRATEGY] that introspects
+  /// all fields (including inherited ones).
+  ///
+  /// @param introspectionStrategy the [RecursiveComparisonIntrospectionStrategy] to use
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF withIntrospectionStrategy(RecursiveComparisonIntrospectionStrategy introspectionStrategy) {
     recursiveComparisonConfiguration.setIntrospectionStrategy(introspectionStrategy);
     return myself;
   }
 
-  /**
-   * Allows the recursive comparison to compare an enum field against a String field and vice versa.
-   * <p>
-   * Example:
-   * <pre><code class='java'> LightString actual = new LightString("GREEN");
-   * Light expected = new Light(GREEN);
-   *
-   * // compares "GREEN" to GREEN
-   * assertThat(actual).usingRecursiveComparison()
-   *                   .withEnumStringComparison()
-   *                   .isEqualTo(expected);
-   *
-   * // compares GREEN to "GREEN"
-   * assertThat(expected).usingRecursiveComparison()
-   *                     .withEnumStringComparison()
-   *                     .isEqualTo(actual);</code></pre>
-   * where {@code Light} and {@code LightString} are defined as:
-   * <pre><code class='java'> class Light {
-   *   Color color;
-   *   Light(Color value) {
-   *     this.color = value;
-   *   }
-   * }
-   * 
-   * class LightString {
-   *   String color;
-   *   LightString(String value) {
-   *     this.color = value;
-   *   }
-   * }</code></pre>
-   *
-   * @return this assertion object
-   */
+  /// Allows the recursive comparison to compare an enum field against a String field and vice versa.
+  ///
+  /// Example:
+  /// ```java
+  /// LightString actual = new LightString("GREEN");
+  /// Light expected = new Light(GREEN);
+  ///
+  /// // compares "GREEN" to GREEN
+  /// assertThat(actual).usingRecursiveComparison()
+  ///                   .withEnumStringComparison()
+  ///                   .isEqualTo(expected);
+  ///
+  /// // compares GREEN to "GREEN"
+  /// assertThat(expected).usingRecursiveComparison()
+  ///                     .withEnumStringComparison()
+  ///                     .isEqualTo(actual);
+  /// ```
+  /// where `Light` and `LightString` are defined as:
+  /// ```java
+  /// class Light {
+  ///   Color color;
+  /// 
+  ///   Light(Color value) {
+  ///     this.color = value;
+  ///   }
+  /// }
+  ///
+  /// class LightString {
+  ///   String color;
+  /// 
+  ///   LightString(String value) {
+  ///     this.color = value;
+  ///   }
+  /// }
+  /// ```
+  ///
+  /// @return this assertion object
   @CheckReturnValue
   public SELF withEnumStringComparison() {
     recursiveComparisonConfiguration.allowComparingEnumAgainstString(true);
@@ -2077,11 +2090,9 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return myself;
   }
 
-  /**
-   * Returns the {@link RecursiveComparisonConfiguration} currently used.
-   *
-   * @return the {@link RecursiveComparisonConfiguration} currently used
-   */
+  /// Returns the [RecursiveComparisonConfiguration] currently used.
+  ///
+  /// @return the [RecursiveComparisonConfiguration] currently used
   public RecursiveComparisonConfiguration getRecursiveComparisonConfiguration() {
     return recursiveComparisonConfiguration;
   }

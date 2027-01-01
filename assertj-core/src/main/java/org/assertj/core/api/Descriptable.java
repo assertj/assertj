@@ -110,20 +110,17 @@ public interface Descriptable<SELF> {
     return describedAs(description);
   }
 
-  /**
-   * Sets the description of the assertion that is going to be called after.
-   * <p>
-   * You must set it <b>before</b> calling the assertion otherwise it is ignored as the failing assertion breaks
-   * the chained call by throwing an AssertionError.
-   * <p>
-   * Alias for <code>{@link #as(String, Object...)}</code> since "as" is a keyword in <a
-   * href="https://groovy-lang.org/" target="_blank">Groovy</a>.
-   *
-   * @param description the new description to set.
-   * @param args optional parameter if description is a format String.
-   * @return {@code this} object.
-   * @throws NullPointerException if the description is {@code null}.
-   */
+  /// Sets the description of the assertion that is going to be called after.
+  ///
+  /// You must set it **before** calling the assertion otherwise it is ignored as the failing assertion breaks
+  /// the chained call by throwing an AssertionError.
+  ///
+  /// Alias for [#as(String, Object...)] since "as" is a keyword in [Groovy](https://groovy-lang.org/).
+  ///
+  /// @param description the new description to set.
+  /// @param args optional parameter if description is a format String.
+  /// @return `this` object.
+  /// @throws NullPointerException if the description is `null`.
   default SELF describedAs(String description, Object... args) {
     return describedAs(new TextDescription(description, args));
   }

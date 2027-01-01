@@ -85,24 +85,20 @@ import org.assertj.core.internal.annotation.Contract;
 import org.assertj.core.presentation.PredicateDescription;
 import org.assertj.core.presentation.Representation;
 
-/**
- * Base class for all assertions.
- *
- * @param <SELF>   the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *                 target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *                 for more details.
- * @param <ACTUAL> the type of the "actual" value.
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Base class for all assertions.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
 public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, ACTUAL> implements Assert<SELF, ACTUAL> {
 
   // https://github.com/assertj/assertj/issues/1128
-  /**
-   * Controls whether invoking {@link #equals(Object)} throws an {@link UnsupportedOperationException}.
-   */
+  /// Controls whether invoking [#equals(Object)] throws an [UnsupportedOperationException].
   public static boolean throwUnsupportedExceptionOnEquals = true;
 
   private static final String ORG_ASSERTJ = "org.assert";
@@ -111,19 +107,13 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   // defaultComparisonStrategy() only returns constants so it can be called while this object is being constructed
   ComparisonStrategy comparisonStrategy = defaultComparisonStrategy();
 
-  /**
-   * the assertion info
-   */
+  /// the assertion info
   public WritableAssertionInfo info;
 
   // visibility is protected to allow us write custom assertions that need access to actual
-  /**
-   * the actual value
-   */
+  /// the actual value
   protected final ACTUAL actual;
-  /**
-   * the current assertion
-   */
+  /// the current assertion
   protected final SELF myself;
 
   // = ConfigurationProvider.CONFIGURATION_PROVIDER.representation(); ?
@@ -151,12 +141,10 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
   // we prefer not to use Class<? extends S> selfType because it would force inherited
   // constructor to cast with a compiler warning
   // let's keep compiler warning internal (when we can) and not expose them to our end users.
-  /**
-   * Creates a new assertion.
-   *
-   * @param actual the actual value to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new assertion.
+  ///
+  /// @param actual the actual value to verify
+  /// @param selfType the type of the concrete assertion
   @SuppressWarnings("unchecked")
   protected AbstractAssert(ACTUAL actual, Class<?> selfType) {
     myself = (SELF) selfType.cast(this);
@@ -165,15 +153,13 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     assertionErrorCreator = AssertionErrorCreator.instance();
   }
 
-  /**
-   * Wraps an assertion method body for soft assertion support.
-   * When {@code softAssertionCollector} is set, catches {@link AssertionError} and collects it
-   * instead of throwing. Uses a depth counter to handle nested calls (e.g., {@code isTrue()}
-   * calling {@code isEqualTo(true)}) — only the outermost call catches and collects.
-   *
-   * @param body the assertion logic to execute
-   * @return {@code myself} for fluent chaining
-   */
+  /// Wraps an assertion method body for soft assertion support.
+  /// When `softAssertionCollector` is set, catches [AssertionError] and collects it
+  /// instead of throwing. Uses a depth counter to handle nested calls (e.g., `isTrue()`
+  /// calling `isEqualTo(true)`) — only the outermost call catches and collects.
+  ///
+  /// @param body the assertion logic to execute
+  /// @return `myself` for fluent chaining
   protected SELF executeAssertion(Runnable body) {
     if (assertionErrorHandler == null) {
       body.run();
@@ -194,18 +180,16 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return myself;
   }
 
-  /**
-   * Wraps a navigation method that returns a different assert type and also performs assertion checks.
-   * In soft mode, catches {@link AssertionError} from the assertion guards, collects it, and returns a
-   * dead-chain assertion built from {@code assertSupplier} (marked with {@link #skipAssertions} so
-   * that subsequent chained assertions no-op instead of throwing a {@link RuntimeException}).
-   *
-   * @param <T>            the return type of the navigation method
-   * @param navigationCode the navigation method logic to execute
-   * @param assertSupplier supplies a fresh assertion instance to mark as dead-chain when a soft
-   *                       assertion error is collected; typically wraps {@code null} or empty actual as the value won't be used.
-   * @return the navigation result, or a dead-chain assertion if an assertion error was collected in soft mode
-   */
+  /// Wraps a navigation method that returns a different assert type and also performs assertion checks.
+  /// In soft mode, catches [AssertionError] from the assertion guards, collects it, and returns a
+  /// dead-chain assertion built from `assertSupplier` (marked with [#skipAssertions] so
+  /// that subsequent chained assertions no-op instead of throwing a [RuntimeException]).
+  ///
+  /// @param <T> the return type of the navigation method
+  /// @param navigationCode the navigation method logic to execute
+  /// @param assertSupplier supplies a fresh assertion instance to mark as dead-chain when a soft
+  ///          assertion error is collected; typically wraps `null` or empty actual as the value won't be used.
+  /// @return the navigation result, or a dead-chain assertion if an assertion error was collected in soft mode
   protected <T extends AbstractAssert<?, ?>> T executeAssertionNavigation(Supplier<T> navigationCode,
                                                                           Supplier<T> assertSupplier) {
     if (assertionErrorHandler == null) {
@@ -247,65 +231,63 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return info;
   }
 
-  /**
-   * Returns the comparison strategy used by this assertion.
-   *
-   * @return the comparison strategy
-   */
+  /// Returns the comparison strategy used by this assertion.
+  ///
+  /// @return the comparison strategy
   protected ComparisonStrategy getComparisonStrategy() {
     return comparisonStrategy;
   }
 
-  /**
-   * Throw an assertion error based on information in this assertion. Equivalent to:
-   * <pre><code class='java'>throw assertionError(errorMessage, arguments);</code></pre>
-   * <p>
-   * This method is a thin wrapper around {@link #failure(String, Object...) assertionError()} - see that method for a more detailed
-   * description.
-   * <p>
-   * Note that generally speaking, using {@link #failure(String, Object...) assertionError()} directly is preferable to using this
-   * wrapper method, as the compiler and other code analysis tools will be able to tell that the statement will never return
-   * normally and respond appropriately.
-   *
-   * @param errorMessage the error message to format
-   * @param arguments    the arguments referenced by the format specifiers in the errorMessage string.
-   * @see #failWithActualExpectedAndMessage(Object, Object, String, Object...)
-   * @see #failure(String, Object...)
-   */
+  /// Throw an assertion error based on information in this assertion. Equivalent to:
+  /// ```java
+  /// throw assertionError(errorMessage, arguments);
+  /// ```
+  ///
+  /// This method is a thin wrapper around [assertionError()][#failure(String, Object...)] - see that method for a more
+  /// detailed description.
+  ///
+  /// Note that generally speaking, using [assertionError()][#failure(String, Object...)] directly is preferable to
+  /// using this wrapper method, as the compiler and other code analysis tools will be able to tell that the statement
+  /// will never return normally and respond appropriately.
+  ///
+  /// @param errorMessage the error message to format
+  /// @param arguments the arguments referenced by the format specifiers in the errorMessage string.
+  /// @see #failWithActualExpectedAndMessage(Object, Object, String, Object...)
+  /// @see #failure(String, Object...)
   @Contract("_, _ -> fail")
   protected void failWithMessage(String errorMessage, Object... arguments) {
     throw failure(errorMessage, arguments);
   }
 
-  /**
-   * Generate a custom assertion error using the information in this assertion.
-   * <p>
-   * This is a utility method to ease writing custom assertions classes using {@link String#format(String, Object...)} specifiers
-   * in the error message.
-   * <p>
-   * Moreover, this method honors any description set with {@link #as(String, Object...)} or overridden error message
-   * defined by the user with {@link #overridingErrorMessage(String, Object...)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> public TolkienCharacterAssert hasName(String name) {
-   *   // check that actual TolkienCharacter we want to make assertions on is not null.
-   *   isNotNull();
-   *
-   *   // check condition
-   *   if (!actual.getName().equals(name)) {
-   *     failWithMessage(&quot;Expected character's name to be &lt;%s&gt; but was &lt;%s&gt;&quot;, name, actual.getName());
-   *   }
-   *
-   *   // return the current assertion for method chaining
-   *   return this;
-   * }</code></pre>
-   *
-   * @param errorMessage the error message to format
-   * @param arguments    the arguments referenced by the format specifiers in the errorMessage string.
-   * @return The generated assertion error.
-   * @see #failureWithActualExpected(Object, Object, String, Object...)
-   * @see #failWithMessage(String, Object...)
-   */
+  /// Generate a custom assertion error using the information in this assertion.
+  ///
+  /// This is a utility method to ease writing custom assertions classes using [String#format(String, Object...)]
+  /// specifiers in the error message.
+  ///
+  /// Moreover, this method honors any description set with [#as(String, Object...)] or overridden error message
+  /// defined by the user with [#overridingErrorMessage(String, Object...)].
+  ///
+  /// Example:
+  /// ```java
+  /// public TolkienCharacterAssert hasName(String name) {
+  ///   // check that actual TolkienCharacter we want to make assertions on is not null.
+  ///   isNotNull();
+  ///
+  ///   // check condition
+  ///   if (!actual.getName().equals(name)) {
+  ///     failWithMessage("Expected character's name to be <%s> but was <%s>", name, actual.getName());
+  ///   }
+  ///
+  ///   // return the current assertion for method chaining
+  ///   return this;
+  /// }
+  /// ```
+  ///
+  /// @param errorMessage the error message to format
+  /// @param arguments the arguments referenced by the format specifiers in the errorMessage string.
+  /// @return The generated assertion error.
+  /// @see #failureWithActualExpected(Object, Object, String, Object...)
+  /// @see #failWithMessage(String, Object...)
   protected AssertionError failure(String errorMessage, Object... arguments) {
     var assertionError = AssertionErrorCreator.instance().errorWithOverriddenMessage(info);
     if (assertionError == null) {
@@ -342,40 +324,42 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     throw failureWithActualExpected(actual, expected, errorMessageFormat, arguments);
   }
 
-  /**
-   * Generate a custom assertion error using the information in this assertion, using the given actual and expected values.
-   * <p>
-   * This is a utility method to ease writing custom assertions classes using {@link String#format(String, Object...)} specifiers
-   * in the error message with actual and expected values.
-   * <p>
-   * Moreover, this method honors any description set with {@link #as(String, Object...)} or overridden error message
-   * defined by the user with {@link #overridingErrorMessage(String, Object...)}.
-   * <p>
-   * This method also sets the "actual" and "expected" fields of the assertion if available (eg, if OpenTest4J is on the path).
-   * This aids IDEs to produce visual diffs of the resulting values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> public TolkienCharacterAssert hasName(String name) {
-   *   // check that actual TolkienCharacter we want to make assertions on is not null.
-   *   isNotNull();
-   *
-   *   // check condition
-   *   if (!actual.getName().equals(name)) {
-   *     throw failureWithActualExpected(actual.getName(), name, &quot;Expected character's name to be &lt;%s&gt; but was &lt;%s&gt;&quot;, name, actual.getName());
-   *   }
-   *
-   *   // return the current assertion for method chaining
-   *   return this;
-   * }</code></pre>
-   *
-   * @param actual             the actual object that was found during the test
-   * @param expected           the object that was expected
-   * @param errorMessageFormat the error message to format
-   * @param arguments          the arguments referenced by the format specifiers in the errorMessage string.
-   * @return The generated assertion error.
-   * @see #failure(String, Object...)
-   * @see #failWithActualExpectedAndMessage(Object, Object, String, Object...)
-   */
+  /// Generate a custom assertion error using the information in this assertion, using the given actual and expected
+  /// values.
+  ///
+  /// This is a utility method to ease writing custom assertions classes using [String#format(String, Object...)]
+  /// specifiers in the error message with actual and expected values.
+  ///
+  /// Moreover, this method honors any description set with [#as(String, Object...)] or overridden error message
+  /// defined by the user with [#overridingErrorMessage(String, Object...)].
+  ///
+  /// This method also sets the "actual" and "expected" fields of the assertion if available (eg, if OpenTest4J is on
+  /// the path). This aids IDEs to produce visual diffs of the resulting values.
+  ///
+  /// Example:
+  /// ```java
+  /// public TolkienCharacterAssert hasName(String name) {
+  ///   // check that actual TolkienCharacter we want to make assertions on is not null.
+  ///   isNotNull();
+  ///
+  ///   // check condition
+  ///   if (!actual.getName().equals(name)) {
+  ///     throw failureWithActualExpected(actual.getName(), name, "Expected character's name to be <%s> but was <%s>", name,
+  ///                                     actual.getName());
+  ///   }
+  ///
+  ///   // return the current assertion for method chaining
+  ///   return this;
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual object that was found during the test
+  /// @param expected the object that was expected
+  /// @param errorMessageFormat the error message to format
+  /// @param arguments the arguments referenced by the format specifiers in the errorMessage string.
+  /// @return The generated assertion error.
+  /// @see #failure(String, Object...)
+  /// @see #failWithActualExpectedAndMessage(Object, Object, String, Object...)
   protected AssertionError failureWithActualExpected(Object actual, Object expected, String errorMessageFormat,
                                                      Object... arguments) {
     String errorMessage = Optional.ofNullable(info.overridingErrorMessage())
@@ -387,29 +371,29 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return assertionError;
   }
 
-  /**
-   * Utility method to throw an {@link AssertionError} given a {@link org.assertj.core.error.BasicErrorMessageFactory}.
-   * <p>
-   * Instead of writing ...
-   *
-   * <pre><code class='java'> throw AssertionErrorCreator.instance().assertionError(info, ShouldBePresent.shouldBePresent());</code></pre>
-   * ... you can simply write :
-   *
-   * <pre><code class='java'> throwAssertionError(info, ShouldBePresent.shouldBePresent());</code></pre>
-   *
-   * @param errorMessageFactory used to define the error message.
-   * @throws AssertionError with a message corresponding to the given {@code BasicErrorMessageFactory}.
-   */
+  /// Utility method to throw an [AssertionError] given a [org.assertj.core.error.BasicErrorMessageFactory].
+  ///
+  /// Instead of writing ...
+  ///
+  /// ```java
+  /// throw AssertionErrorCreator.instance().assertionError(info, ShouldBePresent.shouldBePresent());
+  /// ```
+  /// ... you can simply write :
+  ///
+  /// ```java
+  /// throwAssertionError(info, ShouldBePresent.shouldBePresent());
+  /// ```
+  ///
+  /// @param errorMessageFactory used to define the error message.
+  /// @throws AssertionError with a message corresponding to the given `BasicErrorMessageFactory`.
   protected void throwAssertionError(ErrorMessageFactory errorMessageFactory) {
     throw assertionError(errorMessageFactory);
   }
 
-  /**
-   * Creates an assertion error from the given error message factory.
-   *
-   * @param errorMessageFactory the factory used to create the error message
-   * @return the assertion error
-   */
+  /// Creates an assertion error from the given error message factory.
+  ///
+  /// @param errorMessageFactory the factory used to create the error message
+  /// @return the assertion error
   protected AssertionError assertionError(ErrorMessageFactory errorMessageFactory) {
     var assertionError = AssertionErrorCreator.instance().assertionError(info, errorMessageFactory);
     removeCustomAssertRelatedElementsFromStackTraceIfNeeded(assertionError);
@@ -443,12 +427,10 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return getClass().getName().startsWith(ORG_ASSERTJ);
   }
 
-  /**
-   * Checks whether the given stack trace element belongs to this custom assertion hierarchy.
-   *
-   * @param stackTraceElement the stack trace element to check
-   * @return whether the element belongs to the custom assertion hierarchy
-   */
+  /// Checks whether the given stack trace element belongs to this custom assertion hierarchy.
+  ///
+  /// @param stackTraceElement the stack trace element to check
+  /// @return whether the element belongs to the custom assertion hierarchy
   protected boolean isElementOfCustomAssert(StackTraceElement stackTraceElement) {
     Class<?> currentAssertClass = getClass();
     while (currentAssertClass != AbstractAssert.class) {
@@ -492,18 +474,18 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return myself;
   }
 
-  /**
-   * Use binary object representation instead of standard representation in error messages.
-   * <p>
-   * Example:
-   * <pre><code class='java'> assertThat(1).inBinary().isEqualTo(2);
-   *
-   * org.opentest4j.AssertionFailedError:
-   * expected: 0b00000000_00000000_00000000_00000010
-   *  but was: 0b00000000_00000000_00000000_00000001</code></pre>
-   *
-   * @return {@code this} assertion object.
-   */
+  /// Use binary object representation instead of standard representation in error messages.
+  ///
+  /// Example:
+  /// ```java
+  /// assertThat(1).inBinary().isEqualTo(2);
+  ///
+  /// org.opentest4j.AssertionFailedError:
+  /// expected: 0b00000000_00000000_00000000_00000010
+  ///  but was: 0b00000000_00000000_00000000_00000001
+  /// ```
+  ///
+  /// @return `this` assertion object.
   @CheckReturnValue
   protected SELF inBinary() {
     info.useBinaryRepresentation();
@@ -564,12 +546,10 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return executeAssertion(() -> assertNotNull(info, actual));
   }
 
-  /**
-   * Verifies that the actual value is not {@code null}, using the given description if none is set.
-   *
-   * @param description the fallback assertion description
-   * @return this assertion object
-   */
+  /// Verifies that the actual value is not `null`, using the given description if none is set.
+  ///
+  /// @param description the fallback assertion description
+  /// @return this assertion object
   protected SELF isNotNull(String description) {
     return executeAssertion(() -> {
       if (!info.hasDescription()) {
@@ -645,9 +625,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return executeAssertion(() -> assertSatisfies(condition));
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public <ASSERT extends AbstractAssert<?, ?>> ASSERT asInstanceOf(InstanceOfAssertFactory<?, ASSERT> instanceOfAssertFactory) {
@@ -793,23 +771,23 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return info.descriptionText();
   }
 
-  /**
-   * Overrides AssertJ default error message by the given one.
-   * <p>
-   * You must set it <b>before</b> calling the assertion otherwise it is ignored as the failing assertion breaks
-   * the chained call by throwing an AssertionError.
-   * <p>
-   * The new error message is built using {@link String#format(String, Object...)} if you provide args parameter (if you
-   * don't, the error message is taken as it is).
-   * <p>
-   * Example:
-   * <pre><code class='java'>assertThat(player.isRookie()).overridingErrorMessage(&quot;Expecting Player &lt;%s&gt; to be a rookie but was not.&quot;, player)
-   *                              .isTrue();</code></pre>
-   *
-   * @param newErrorMessage the error message that will replace the default one provided by Assertj.
-   * @param args            the args used to fill the error message as in {@link String#format(String, Object...)}.
-   * @return this assertion object.
-   */
+  /// Overrides AssertJ default error message by the given one.
+  ///
+  /// You must set it **before** calling the assertion otherwise it is ignored as the failing assertion breaks
+  /// the chained call by throwing an AssertionError.
+  ///
+  /// The new error message is built using [String#format(String, Object...)] if you provide args parameter (if you
+  /// don't, the error message is taken as it is).
+  ///
+  /// Example:
+  /// ```java
+  /// assertThat(player.isRookie()).overridingErrorMessage("Expecting Player <%s> to be a rookie but was not.", player)
+  ///                              .isTrue();
+  /// ```
+  ///
+  /// @param newErrorMessage the error message that will replace the default one provided by Assertj.
+  /// @param args the args used to fill the error message as in [String#format(String, Object...)].
+  /// @return this assertion object.
   @CheckReturnValue
   public SELF overridingErrorMessage(String newErrorMessage, Object... args) {
     info.formattedOverridingErrorMessage(formatIfArgs(newErrorMessage, args));
@@ -1087,12 +1065,10 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return satisfies((Consumer<? super ACTUAL>[]) assertions);
   }
 
-  /**
-   * Runs all the given assertion groups against the actual value.
-   *
-   * @param assertionsGroups the assertion groups to run
-   * @throws AssertionError if any assertion group fails
-   */
+  /// Runs all the given assertion groups against the actual value.
+  ///
+  /// @param assertionsGroups the assertion groups to run
+  /// @throws AssertionError if any assertion group fails
   protected void assertSatisfies(Consumer<? super ACTUAL>[] assertionsGroups) throws AssertionError {
     checkArgument(stream(assertionsGroups).allMatch(java.util.Objects::nonNull), "No assertions group should be null");
     List<AssertionError> assertionErrors = stream(assertionsGroups).map(this::catchOptionalAssertionError)
@@ -1184,12 +1160,10 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return satisfiesAnyOf((Consumer<? super ACTUAL>[]) assertions);
   }
 
-  /**
-   * Runs the given assertion groups until one succeeds.
-   *
-   * @param assertionsGroups the assertion groups to run
-   * @throws AssertionError if every assertion group fails
-   */
+  /// Runs the given assertion groups until one succeeds.
+  ///
+  /// @param assertionsGroups the assertion groups to run
+  /// @throws AssertionError if every assertion group fails
   protected void assertSatisfiesAnyOf(Consumer<? super ACTUAL>[] assertionsGroups) throws AssertionError {
     checkArgument(stream(assertionsGroups).allMatch(java.util.Objects::nonNull), "No assertions group should be null");
     // use a for loop over stream to return as soon as one assertion is met
@@ -1219,31 +1193,25 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     });
   }
 
-  /**
-   * Sets the representation used by newly created assertions.
-   *
-   * @param customRepresentation the representation to use
-   */
+  /// Sets the representation used by newly created assertions.
+  ///
+  /// @param customRepresentation the representation to use
   public static void setCustomRepresentation(Representation customRepresentation) {
     ConfigurationProvider.loadRegisteredConfiguration();
     AbstractAssert.customRepresentation = customRepresentation;
   }
 
-  /**
-   * Controls whether assertion descriptions are printed before assertions are evaluated.
-   *
-   * @param printAssertionsDescription whether to print assertion descriptions
-   */
+  /// Controls whether assertion descriptions are printed before assertions are evaluated.
+  ///
+  /// @param printAssertionsDescription whether to print assertion descriptions
   public static void setPrintAssertionsDescription(boolean printAssertionsDescription) {
     ConfigurationProvider.loadRegisteredConfiguration();
     AbstractAssert.printAssertionsDescription = printAssertionsDescription;
   }
 
-  /**
-   * Sets the consumer invoked for assertion descriptions.
-   *
-   * @param descriptionConsumer the description consumer
-   */
+  /// Sets the consumer invoked for assertion descriptions.
+  ///
+  /// @param descriptionConsumer the description consumer
   public static void setDescriptionConsumer(Consumer<Description> descriptionConsumer) {
     AbstractAssert.descriptionConsumer = descriptionConsumer;
   }
@@ -1295,75 +1263,66 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     this.info.formattedOverridingErrorMessage(assertInstance.info.overridingErrorMessage());
   }
 
-  /**
-   * Creates a recursive comparison assertion with the given configuration.
-   * <p>
-   * this method is meant to be overridden and made public in subclasses that want to expose it
-   *
-   * @param recursiveComparisonConfiguration the recursive comparison configuration
-   * @return the recursive comparison assertion
-   */
+  /// Creates a recursive comparison assertion with the given configuration.
+  ///
+  /// this method is meant to be overridden and made public in subclasses that want to expose it
+  ///
+  /// @param recursiveComparisonConfiguration the recursive comparison configuration
+  /// @return the recursive comparison assertion
   protected RecursiveComparisonAssert<?> usingRecursiveComparison(RecursiveComparisonConfiguration recursiveComparisonConfiguration) {
     return new RecursiveComparisonAssert<>(actual, recursiveComparisonConfiguration).withAssertionState(myself);
   }
 
-  /**
-   * Creates a recursive comparison assertion with the default configuration.
-   * <p>
-   * this method is meant to be overridden and made public in subclasses that want to expose it
-   *
-   * @return the recursive comparison assertion
-   */
+  /// Creates a recursive comparison assertion with the default configuration.
+  ///
+  /// this method is meant to be overridden and made public in subclasses that want to expose it
+  ///
+  /// @return the recursive comparison assertion
   protected RecursiveComparisonAssert<?> usingRecursiveComparison() {
     return usingRecursiveComparison(new RecursiveComparisonConfiguration(info.representation()));
   }
 
-  /**
-   * Creates a recursive field-by-field assertion with the given configuration.
-   * <p>
-   * this method is meant to be overridden and made public in subclasses that want to expose it
-   *
-   * @param recursiveAssertionConfiguration the recursive assertion configuration
-   * @return the recursive assertion
-   */
+  /// Creates a recursive field-by-field assertion with the given configuration.
+  ///
+  /// this method is meant to be overridden and made public in subclasses that want to expose it
+  ///
+  /// @param recursiveAssertionConfiguration the recursive assertion configuration
+  /// @return the recursive assertion
   protected RecursiveAssertionAssert usingRecursiveAssertion(RecursiveAssertionConfiguration recursiveAssertionConfiguration) {
     return new RecursiveAssertionAssert(actual, recursiveAssertionConfiguration);
   }
 
-  /**
-   * Creates a recursive field-by-field assertion with the default configuration.
-   * <p>
-   * this method is meant to be overridden and made public in subclasses that want to expose it
-   *
-   * @return the recursive assertion
-   */
+  /// Creates a recursive field-by-field assertion with the default configuration.
+  ///
+  /// this method is meant to be overridden and made public in subclasses that want to expose it
+  ///
+  /// @return the recursive assertion
   protected RecursiveAssertionAssert usingRecursiveAssertion() {
     return new RecursiveAssertionAssert(actual, RecursiveAssertionConfiguration.builder().build());
   }
 
-  /**
-   * Extracts the value of given field/property from the object under test and creates a new assertion object using the
-   * given assert factory.
-   * <p>
-   * If the object under test is a {@link java.util.Map}, the {@code propertyOrField} parameter is used as a key to the map.
-   * <p>
-   * Nested field/property is supported, specifying "address.street.number" is equivalent to get the value
-   * corresponding to actual.getAddress().getStreet().getNumber()
-   * <p>
-   * If the field is an array or a list, you can access a specific elements using brackets notation,
-   * ex: {@code friends[1]} to get the second element of the friends array/list field.
-   * <p>
-   * Private field can be extracted unless you call {@link Assertions#setAllowExtractingPrivateFields(boolean) Assertions.setAllowExtractingPrivateFields(false)}.
-   *
-   * @param <ASSERT>        the type of the resulting {@code Assert}
-   * @param propertyOrField the property/field to extract from the initial object under test
-   * @param assertFactory   the factory for the creation of the new {@code Assert}
-   * @return the new {@code Assert} instance
-   * @throws AssertionError if {@code actual} is {@code null}
-   * @see AbstractObjectAssert#extracting(String)
-   * @see AbstractObjectAssert#extracting(String, InstanceOfAssertFactory)
-   * @since 3.16.0
-   */
+  /// Extracts the value of given field/property from the object under test and creates a new assertion object using the
+  /// given assert factory.
+  ///
+  /// If the object under test is a [java.util.Map], the `propertyOrField` parameter is used as a key to the map.
+  ///
+  /// Nested field/property is supported, specifying "address.street.number" is equivalent to get the value
+  /// corresponding to actual.getAddress().getStreet().getNumber()
+  ///
+  /// If the field is an array or a list, you can access a specific elements using brackets notation,
+  /// ex: `friends[1]` to get the second element of the friends array/list field.
+  ///
+  /// Private field can be extracted unless you call
+  /// [Assertions.setAllowExtractingPrivateFields(false)][Assertions#setAllowExtractingPrivateFields(boolean)].
+  ///
+  /// @param <ASSERT> the type of the resulting `Assert`
+  /// @param propertyOrField the property/field to extract from the initial object under test
+  /// @param assertFactory the factory for the creation of the new `Assert`
+  /// @return the new `Assert` instance
+  /// @throws AssertionError if `actual` is `null`
+  /// @see AbstractObjectAssert#extracting(String)
+  /// @see AbstractObjectAssert#extracting(String, InstanceOfAssertFactory)
+  /// @since 3.16.0
   @CheckReturnValue
   protected <ASSERT extends AbstractAssert<?, ?>> ASSERT extracting(String propertyOrField,
                                                                     AssertFactory<Object, ASSERT> assertFactory) {
@@ -1379,31 +1338,27 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     }, () -> nullValueAssert(assertFactory));
   }
 
-  /**
-   * Creates an assertion for a {@code null} value using the given factory.
-   *
-   * @param <ASSERT> the assertion type
-   * @param assertFactory the assertion factory
-   * @return the assertion created for a {@code null} value
-   */
+  /// Creates an assertion for a `null` value using the given factory.
+  ///
+  /// @param <ASSERT> the assertion type
+  /// @param assertFactory the assertion factory
+  /// @return the assertion created for a `null` value
   protected static <ASSERT extends AbstractAssert<?, ?>> ASSERT nullValueAssert(AssertFactory<Object, ASSERT> assertFactory) {
     return assertFactory.createAssert((Object) null);
   }
 
-  /**
-   * Uses the given {@link Function} to extract a value from the object under test and creates a new assertion object
-   * using the given assert factory.
-   *
-   * @param <T>           the expected extracted value type
-   * @param <ASSERT>      the type of the resulting {@code Assert}
-   * @param extractor     the extractor function used to extract the value from the object under test
-   * @param assertFactory the factory for the creation of the new {@code Assert}
-   * @return the new {@code Assert} instance
-   * @throws AssertionError if {@code actual} is {@code null}
-   * @see AbstractObjectAssert#extracting(Function)
-   * @see AbstractObjectAssert#extracting(Function, InstanceOfAssertFactory)
-   * @since 3.16.0
-   */
+  /// Uses the given [Function] to extract a value from the object under test and creates a new assertion object
+  /// using the given assert factory.
+  ///
+  /// @param <T> the expected extracted value type
+  /// @param <ASSERT> the type of the resulting `Assert`
+  /// @param extractor the extractor function used to extract the value from the object under test
+  /// @param assertFactory the factory for the creation of the new `Assert`
+  /// @return the new `Assert` instance
+  /// @throws AssertionError if `actual` is `null`
+  /// @see AbstractObjectAssert#extracting(Function)
+  /// @see AbstractObjectAssert#extracting(Function, InstanceOfAssertFactory)
+  /// @since 3.16.0
   @CheckReturnValue
   protected <T, ASSERT extends AbstractAssert<?, ?>> ASSERT extracting(Function<? super ACTUAL, ? extends T> extractor,
                                                                        AssertFactory<T, ASSERT> assertFactory) {
@@ -1418,19 +1373,17 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
 
   }
 
-  /**
-   * Marks the given navigated assertion as {@linkplain #skipAssertions skipping subsequent assertions}
-   * and propagates {@code this} assertion's state to it.
-   * <p>
-   * Intended for the soft-assertion dead-chain path: when a navigation's internal guard (e.g.
-   * {@link #isNotNull()}, {@code isNotEmpty()}, {@code isPresent()}) has collected an error, the
-   * navigation method must still return an assertion instance so the caller can chain further calls.
-   * Returning a dead-chain assertion causes downstream chained assertions to no-op instead of
-   * throwing a {@link RuntimeException} or piling up errors that cannot succeed.
-   * <p>
-   * Always safe to use: the caller supplies a concrete {@code deadChain} instance of the right type,
-   * so there is no risk of a runtime cast mismatch.
-   */
+  /// Marks the given navigated assertion as [skipping subsequent assertions][#skipAssertions]
+  /// and propagates `this` assertion's state to it.
+  ///
+  /// Intended for the soft-assertion dead-chain path: when a navigation's internal guard (e.g.
+  /// [#isNotNull()], `isNotEmpty()`, `isPresent()`) has collected an error, the
+  /// navigation method must still return an assertion instance so the caller can chain further calls.
+  /// Returning a dead-chain assertion causes downstream chained assertions to no-op instead of
+  /// throwing a [RuntimeException] or piling up errors that cannot succeed.
+  ///
+  /// Always safe to use: the caller supplies a concrete `deadChain` instance of the right type,
+  /// so there is no risk of a runtime cast mismatch.
   private <A extends AbstractAssert<?, ?>> A markAsDeadChain(A deadChain) {
     AbstractAssert<?, ?> navigatedAssert = deadChain;
     navigatedAssert.withAssertionState(myself);
@@ -1438,9 +1391,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return deadChain;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public ACTUAL actual() {
     return actual;

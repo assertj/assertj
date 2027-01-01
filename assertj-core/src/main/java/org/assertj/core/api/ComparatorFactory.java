@@ -18,23 +18,19 @@ package org.assertj.core.api;
 import java.math.BigDecimal;
 import java.util.Comparator;
 
-/**
- * Creates floating-point comparators with a configured precision.
- */
+/// Creates floating-point comparators with a configured precision.
 public class ComparatorFactory {
 
-  /** Shared comparator factory instance. */
+  /// Shared comparator factory instance.
   public static final ComparatorFactory INSTANCE = new ComparatorFactory();
 
-  /** Creates a new comparator factory. */
+  /// Creates a new comparator factory.
   public ComparatorFactory() {}
 
-  /**
-   * Creates a double comparator using the given precision.
-   *
-   * @param precision the comparison precision
-   * @return the comparator
-   */
+  /// Creates a double comparator using the given precision.
+  ///
+  /// @param precision the comparison precision
+  /// @return the comparator
   public Comparator<Double> doubleComparatorWithPrecision(double precision) {
     // can't use <> with anonymous class in java 8
     return new Comparator<>() {
@@ -59,12 +55,10 @@ public class ComparatorFactory {
     };
   }
 
-  /**
-   * Creates a float comparator using the given precision.
-   *
-   * @param precision the comparison precision
-   * @return the comparator
-   */
+  /// Creates a float comparator using the given precision.
+  ///
+  /// @param precision the comparison precision
+  /// @return the comparator
   public Comparator<Float> floatComparatorWithPrecision(float precision) {
     // can't use <> with anonymous class in java 8
     return new Comparator<>() {

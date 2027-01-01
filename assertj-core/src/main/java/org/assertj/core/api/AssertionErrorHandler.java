@@ -15,29 +15,22 @@
  */
 package org.assertj.core.api;
 
-/**
- * Strategy for handling assertion errors in non-standard assertion modes.
- * <p>
- * When set on an {@link AbstractAssert}, assertion methods delegate error handling to this handler
- * instead of throwing directly. This enables:
- * <ul>
- *   <li><b>Soft assertions</b>: errors are collected and reported together at the end</li>
- *   <li><b>Assumptions</b>: errors are converted to assumption exceptions (skipping the test)</li>
- * </ul>
- *
- * @since 4.0.0
- */
+/// Strategy for handling assertion errors in non-standard assertion modes.
+///
+/// When set on an [AbstractAssert], assertion methods delegate error handling to this handler
+/// instead of throwing directly. This enables:
+///
+/// - **Soft assertions**: errors are collected and reported together at the end
+/// - **Assumptions**: errors are converted to assumption exceptions (skipping the test)
+///
+/// @since 4.0.0
 public interface AssertionErrorHandler {
 
-  /**
-   * Handle an assertion error. Implementations may collect it, rethrow it as a different exception type, etc.
-   *
-   * @param error the assertion error to handle
-   */
+  /// Handle an assertion error. Implementations may collect it, rethrow it as a different exception type, etc.
+  ///
+  /// @param error the assertion error to handle
   void handleError(AssertionError error);
 
-  /**
-   * Called when an assertion succeeds.
-   */
+  /// Called when an assertion succeeds.
   void succeeded();
 }

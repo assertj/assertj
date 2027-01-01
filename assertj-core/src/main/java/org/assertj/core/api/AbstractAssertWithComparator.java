@@ -20,34 +20,28 @@ import java.util.Comparator;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
 
-/**
- * Base class for assertions that supports defining a comparator/BiPredicate to override the equals method of the type
- * under test.
- *
- * @param <SELF>   the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *                 target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *                 for more details.
- * @param <ACTUAL> the type of the "actual" value.
- */
+/// Base class for assertions that supports defining a comparator/BiPredicate to override the equals method of the type
+/// under test.
+///
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
 public abstract class AbstractAssertWithComparator<SELF extends AbstractAssertWithComparator<SELF, ACTUAL>, ACTUAL>
     extends AbstractAssert<SELF, ACTUAL> implements AssertWithComparator<SELF, ACTUAL> {
 
   // we prefer not to use Class<? extends S> selfType because it would force inherited
   // constructor to cast with a compiler warning
   // let's keep compiler warning internal (when we can) and not expose them to our end users.
-  /**
-   * Creates a new assertion supporting custom comparison strategies.
-   *
-   * @param actual the actual value to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new assertion supporting custom comparison strategies.
+  ///
+  /// @param actual the actual value to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractAssertWithComparator(ACTUAL actual, Class<?> selfType) {
     super(actual, selfType);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super ACTUAL> customComparator, String customComparatorDescription) {
@@ -56,9 +50,7 @@ public abstract class AbstractAssertWithComparator<SELF extends AbstractAssertWi
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
