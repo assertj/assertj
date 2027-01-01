@@ -798,11 +798,11 @@ public interface BDDSoftAssertionsProvider extends SoftAssertionsProvider {
   /// Java 8 example :
   /// ```java annotated
   /// @Test
-  ///  public void testException() {
-  ///    BDDSoftAssertions softly = new BDDSoftAssertions();
-  ///    softly.thenThrownBy(() -> { throw new Exception("boom!"); }).isInstanceOf(Exception.class)
-  ///                                                                .hasMessageContaining("boom");
-  ///  }
+  /// public void testException() {
+  ///   BDDSoftAssertions softly = new BDDSoftAssertions();
+  ///   softly.thenThrownBy(() -> { throw new Exception("boom!"); }).isInstanceOf(Exception.class)
+  ///                                                               .hasMessageContaining("boom");
+  /// }
   /// ```
   ///
   /// Java 7 example :
@@ -911,7 +911,7 @@ public interface BDDSoftAssertionsProvider extends SoftAssertionsProvider {
   /// public void testException() {
   ///   BDDSoftAssertions softly = new BDDSoftAssertions();
   ///   // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
-  ///   softly.thenThrownBy(() -> { throw new IOException("boom!") }, "Test explosive code")
+  ///   softly.thenThrownBy(() -> { throw new IOException("boom!"); }, "Test explosive code")
   ///            .isInstanceOf(IOException.class)
   ///            .hasMessageContaining("boom");
   /// }
