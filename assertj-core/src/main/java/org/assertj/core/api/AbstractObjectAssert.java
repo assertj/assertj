@@ -138,30 +138,30 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     return executeAssertion(() -> assertHasNoNullFieldsOrPropertiesExcept());
   }
 
-  /**
-   * Asserts that the actual object has only null fields or properties.
-   * <p>
-   * If an object has a field and a property with the same name, the property value will be used over the field.
-   * <p>
-   * Private fields are checked, but this can be disabled using {@link Assertions#setAllowComparingPrivateFields(boolean)},
-   * if disable only <b>accessible</b> fields values are checked,
-   * accessible fields include directly accessible fields (e.g. public) or fields with an accessible getter.
-   * <p>
-   * Example:
-   * <pre><code class='java'> TolkienCharacter frodo = new TolkienCharacter(null, null, null);
-   * TolkienCharacter sam = new TolkienCharacter("sam", null, null);
-   *
-   * // assertion succeeds since all frodo's fields are null
-   * assertThat(frodo).hasAllNullFieldsOrProperties();
-   *
-   * // assertion fails because sam has its name set
-   * assertThat(sam).hasAllNullFieldsOrProperties();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual object is {@code null}.
-   * @throws AssertionError if some field or properties of the actual object are not null.
-   * @since 3.12.0
-   */
+  /// Asserts that the actual object has only null fields or properties.
+  ///
+  /// If an object has a field and a property with the same name, the property value will be used over the field.
+  ///
+  /// Private fields are checked, but this can be disabled using [Assertions#setAllowComparingPrivateFields(boolean)],
+  /// if disable only **accessible** fields values are checked,
+  /// accessible fields include directly accessible fields (e.g. public) or fields with an accessible getter.
+  ///
+  /// Example:
+  /// ```java
+  /// TolkienCharacter frodo = new TolkienCharacter(null, null, null);
+  /// TolkienCharacter sam = new TolkienCharacter("sam", null, null);
+  ///
+  /// // assertion succeeds since all frodo's fields are null
+  /// assertThat(frodo).hasAllNullFieldsOrProperties();
+  ///
+  /// // assertion fails because sam has its name set
+  /// assertThat(sam).hasAllNullFieldsOrProperties();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual object is `null`.
+  /// @throws AssertionError if some field or properties of the actual object are not null.
+  /// @since 3.12.0
   public SELF hasAllNullFieldsOrProperties() {
     return executeAssertion(() -> assertHasAllNullFieldsOrPropertiesExcept());
   }
@@ -196,31 +196,31 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     return executeAssertion(() -> assertHasNoNullFieldsOrPropertiesExcept(propertiesOrFieldsToIgnore));
   }
 
-  /**
-   * Asserts that the actual object has only null fields or properties <b>except for the given ones</b>
-   * (inherited ones are taken into account).
-   * <p>
-   * If an object has a field and a property with the same name, the property value will be user over the field.
-   * <p>
-   * Private fields are checked, but this can be disabled using {@link Assertions#setAllowComparingPrivateFields(boolean)},
-   * if disabled only <b>accessible</b> fields values are checked,
-   * accessible fields include directly accessible fields (e.g. public) or fields with an accessible getter.
-   * <p>
-   * Example:
-   * <pre><code class='java'> TolkienCharacter frodo = new TolkienCharacter("Frodo", null, null);
-   *
-   * // assertion succeeds since frodo has only non null field is name
-   * assertThat(frodo).hasAllNullFieldsOrPropertiesExcept("name");
-   *
-   * // ... but if we specify any field other than name, the assertion fails
-   * assertThat(frodo).hasAllNullFieldsOrPropertiesExcept("race");</code></pre>
-   *
-   * @param propertiesOrFieldsToIgnore properties/fields that won't be checked for not being null.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual object is {@code null}.
-   * @throws AssertionError if some (non ignored) fields or properties of the actual object are not null.
-   * @since 3.12.0
-   */
+  /// Asserts that the actual object has only null fields or properties **except for the given ones**
+  /// (inherited ones are taken into account).
+  ///
+  /// If an object has a field and a property with the same name, the property value will be user over the field.
+  ///
+  /// Private fields are checked, but this can be disabled using [Assertions#setAllowComparingPrivateFields(boolean)],
+  /// if disabled only **accessible** fields values are checked,
+  /// accessible fields include directly accessible fields (e.g. public) or fields with an accessible getter.
+  ///
+  /// Example:
+  /// ```java
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", null, null);
+  ///
+  /// // assertion succeeds since frodo has only non null field is name
+  /// assertThat(frodo).hasAllNullFieldsOrPropertiesExcept("name");
+  ///
+  /// // ... but if we specify any field other than name, the assertion fails
+  /// assertThat(frodo).hasAllNullFieldsOrPropertiesExcept("race");
+  /// ```
+  ///
+  /// @param propertiesOrFieldsToIgnore properties/fields that won't be checked for not being null.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual object is `null`.
+  /// @throws AssertionError if some (non ignored) fields or properties of the actual object are not null.
+  /// @since 3.12.0
   public SELF hasAllNullFieldsOrPropertiesExcept(String... propertiesOrFieldsToIgnore) {
     return executeAssertion(() -> assertHasAllNullFieldsOrPropertiesExcept(propertiesOrFieldsToIgnore));
   }
@@ -279,42 +279,44 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     return myself;
   }
 
-  /**
-   * Asserts that the actual object has the specified field or property. Static and synthetic fields are ignored since 3.19.0.
-   * <p>
-   * Private fields are matched by default but this can be changed by calling {@link Assertions#setAllowExtractingPrivateFields(boolean) Assertions.setAllowExtractingPrivateFields(false)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> public class TolkienCharacter {
-   *
-   *   private String name;
-   *   private int age;
-   *   // constructor omitted
-   *
-   *   public String getName() {
-   *     return this.name;
-   *   }
-   * }
-   *
-   * TolkienCharacter frodo = new TolkienCharacter("Frodo", 33);
-   *
-   * // assertions will pass :
-   * assertThat(frodo).hasFieldOrProperty("name")
-   *                  .hasFieldOrProperty("age"); // private field are matched by default
-   *
-   * // assertions will fail :
-   * assertThat(frodo).hasFieldOrProperty("not_exists");
-   * assertThat(frodo).hasFieldOrProperty(null);
-   * // disable looking for private fields
-   * Assertions.setAllowExtractingPrivateFields(false);
-   * assertThat(frodo).hasFieldOrProperty("age"); </code></pre>
-   *
-   * @param name the field/property name to check
-   * @return {@code this} assertion object.
-   * @throws AssertionError           if the actual object is {@code null}.
-   * @throws IllegalArgumentException if name is {@code null}.
-   * @throws AssertionError           if the actual object does not have the given field/property
-   */
+  /// Asserts that the actual object has the specified field or property. Static and synthetic fields are ignored since
+  /// 3.19.0.
+  ///
+  /// Private fields are matched by default but this can be changed by calling
+  /// [Assertions.setAllowExtractingPrivateFields(false)][Assertions#setAllowExtractingPrivateFields(boolean)].
+  ///
+  /// Example:
+  /// ```java
+  /// public class TolkienCharacter {
+  ///
+  ///   private String name;
+  ///   private int age;
+  ///   // constructor omitted
+  ///
+  ///   public String getName() {
+  ///     return this.name;
+  ///   }
+  /// }
+  ///
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 33);
+  ///
+  /// // assertions will pass :
+  /// assertThat(frodo).hasFieldOrProperty("name")
+  ///                  .hasFieldOrProperty("age"); // private field are matched by default
+  ///
+  /// // assertions will fail :
+  /// assertThat(frodo).hasFieldOrProperty("not_exists");
+  /// assertThat(frodo).hasFieldOrProperty(null);
+  /// // disable looking for private fields
+  /// Assertions.setAllowExtractingPrivateFields(false);
+  /// assertThat(frodo).hasFieldOrProperty("age");
+  /// ```
+  ///
+  /// @param name the field/property name to check
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual object is `null`.
+  /// @throws IllegalArgumentException if name is `null`.
+  /// @throws AssertionError if the actual object does not have the given field/property
   public SELF hasFieldOrProperty(String name) {
     return executeAssertion(() -> assertHasFieldOrProperty(name));
   }
@@ -713,71 +715,73 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     return newListAssertInstance(values).withAssertionState(myself);
   }
 
-  /**
-   * Uses the given {@link Function} to extract a value from the object under test, the extracted value becoming the new object under test.
-   * <p>
-   * Note that since the value is extracted as an Object, only Object assertions can be chained after extracting.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Create frodo, setting its name, age and Race
-   * TolkienCharacter frodo = new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT);
-   *
-   * // let's extract and verify Frodo's name:
-   * assertThat(frodo).extracting(TolkienCharacter::getName)
-   *                  .isEqualTo(&quot;Frodo&quot;);
-   *
-   * // The extracted value being a String, we would like to use String assertions but we can't due to Java generics limitations.
-   * // The following assertion does NOT compile:
-   * assertThat(frodo).extracting(TolkienCharacter::getName)
-   *                  .startsWith(&quot;Fro&quot;);
-   *
-   * // To get String assertions, use {@link #extracting(Function, InstanceOfAssertFactory)}:
-   * assertThat(frodo).extracting(TolkienCharacter::getName, as(InstanceOfAssertFactories.STRING))
-   *                  .startsWith(&quot;Fro&quot;);</code></pre>
-   *
-   * @param <T>       the expected extracted value type.
-   * @param extractor the extractor function used to extract the value from the object under test.
-   * @return a new {@link ObjectAssert} instance whose object under test is the extracted value
-   * @see #extracting(Function, InstanceOfAssertFactory)
-   * @since 3.11.0
-   */
+  /// Uses the given [Function] to extract a value from the object under test, the extracted value becoming the new
+  /// object under test.
+  ///
+  /// Note that since the value is extracted as an Object, only Object assertions can be chained after extracting.
+  ///
+  /// Example:
+  /// ```java
+  /// // Create frodo, setting its name, age and Race
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
+  ///
+  /// // let's extract and verify Frodo's name:
+  /// assertThat(frodo).extracting(TolkienCharacter::getName)
+  ///                  .isEqualTo("Frodo");
+  ///
+  /// // The extracted value being a String, we would like to use String assertions but we can't due to Java generics limitations.
+  /// // The following assertion does NOT compile:
+  /// assertThat(frodo).extracting(TolkienCharacter::getName)
+  ///                  .startsWith("Fro");
+  ///
+  /// // To get String assertions, use #extracting(Function, InstanceOfAssertFactory):
+  /// assertThat(frodo).extracting(TolkienCharacter::getName, as(InstanceOfAssertFactories.STRING))
+  ///                  .startsWith("Fro");
+  /// ```
+  ///
+  /// @param <T> the expected extracted value type.
+  /// @param extractor the extractor function used to extract the value from the object under test.
+  /// @return a new [ObjectAssert] instance whose object under test is the extracted value
+  /// @see #extracting(Function, InstanceOfAssertFactory)
+  /// @since 3.11.0
   @CheckReturnValue
   public <T> AbstractObjectAssert<?, T> extracting(Function<? super ACTUAL, T> extractor) {
     AssertFactory<T, AbstractObjectAssert<?, T>> assertFactory = this::newObjectAssert;
     return super.extracting(extractor, assertFactory);
   }
 
-  /**
-   * Uses the given {@link Function} to extract a value from the object under test, the extracted value becoming the new object under test.
-   * <p>
-   * Note that since the value is extracted as an Object, only Object assertions can be chained after extracting.
-   * <p>
-   * The {@code assertFactory} parameter allows to specify an {@link InstanceOfAssertFactory}, which is used to get the
-   * assertions narrowed to the factory type.
-   * <p>
-   * Wrapping the given {@link InstanceOfAssertFactory} with {@link Assertions#as(InstanceOfAssertFactory)} makes the
-   * assertion more readable.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Create frodo, setting its name, age and Race
-   * TolkienCharacter frodo = new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT);
-   *
-   * // let's extract and verify Frodo's name:
-   * assertThat(frodo).extracting(TolkienCharacter::getName, as(InstanceOfAssertFactories.STRING))
-   *                  .startsWith(&quot;Fro&quot;);
-   *
-   * // The following assertion will fail as Frodo's name is not an Integer:
-   * assertThat(frodo).extracting(TolkienCharacter::getName, as(InstanceOfAssertFactories.INTEGER))
-   *                  .isZero();</code></pre>
-   *
-   * @param <T>           the expected extracted value type
-   * @param <ASSERT>      the type of the resulting {@code Assert}
-   * @param extractor     the extractor function used to extract the value from the object under test
-   * @param assertFactory the factory which verifies the type and creates the new {@code Assert}
-   * @return a new narrowed {@link Assert} instance whose object under test is the extracted value
-   * @throws NullPointerException if the given factory is {@code null}
-   * @since 3.14.0
-   */
+  /// Uses the given [Function] to extract a value from the object under test, the extracted value becoming the new
+  /// object under test.
+  ///
+  /// Note that since the value is extracted as an Object, only Object assertions can be chained after extracting.
+  ///
+  /// The `assertFactory` parameter allows to specify an [InstanceOfAssertFactory], which is used to get the
+  /// assertions narrowed to the factory type.
+  ///
+  /// Wrapping the given [InstanceOfAssertFactory] with [Assertions#as(InstanceOfAssertFactory)] makes the
+  /// assertion more readable.
+  ///
+  /// Example:
+  /// ```java
+  /// // Create frodo, setting its name, age and Race
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
+  ///
+  /// // let's extract and verify Frodo's name:
+  /// assertThat(frodo).extracting(TolkienCharacter::getName, as(InstanceOfAssertFactories.STRING))
+  ///                  .startsWith("Fro");
+  ///
+  /// // The following assertion will fail as Frodo's name is not an Integer:
+  /// assertThat(frodo).extracting(TolkienCharacter::getName, as(InstanceOfAssertFactories.INTEGER))
+  ///                  .isZero();
+  /// ```
+  ///
+  /// @param <T> the expected extracted value type
+  /// @param <ASSERT> the type of the resulting `Assert`
+  /// @param extractor the extractor function used to extract the value from the object under test
+  /// @param assertFactory the factory which verifies the type and creates the new `Assert`
+  /// @return a new narrowed [Assert] instance whose object under test is the extracted value
+  /// @throws NullPointerException if the given factory is `null`
+  /// @since 3.14.0
   @CheckReturnValue
   public <T, ASSERT extends AbstractAssert<?, ?>> ASSERT extracting(Function<? super ACTUAL, T> extractor,
                                                                     InstanceOfAssertFactory<?, ASSERT> assertFactory) {
@@ -839,29 +843,29 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     return returns(expected, from);
   }
 
-  /**
-   * Verifies that the object under test does not return the given expected value from the given {@link Function},
-   * a typical usage is to pass a method reference to assert object's property.
-   * <p>
-   * Wrapping the given {@link Function} with {@link Assertions#from(Function)} makes the assertion more readable.
-   * <p>
-   * The assertion supports custom comparators, configurable with {@link #usingComparatorForType(Comparator, Class)}.
-   * <p>
-   * Example:
-   * <pre><code class="java"> // from is not mandatory but it makes the assertions more readable
-   * assertThat(frodo).doesNotReturn("Bilbo", from(TolkienCharacter::getName))
-   *                  .doesNotReturn("Bilbo", TolkienCharacter::getName) // no from :(
-   *                  .doesNotReturn(null, from(TolkienCharacter::getRace));</code></pre>
-   *
-   * @param expected the value the object under test method's call should not return.
-   * @param from     {@link Function} used to acquire the value to test from the object under test. Must not be {@code null}
-   * @param <T>      the expected value type the given {@code method} returns.
-   * @return {@code this} assertion object.
-   * @throws AssertionError       if {@code actual} is {@code null}
-   * @throws NullPointerException if given {@code from} function is null
-   * @see #usingComparatorForType(Comparator, Class)
-   * @since 3.22.0
-   */
+  /// Verifies that the object under test does not return the given expected value from the given [Function],
+  /// a typical usage is to pass a method reference to assert object's property.
+  ///
+  /// Wrapping the given [Function] with [Assertions#from(Function)] makes the assertion more readable.
+  ///
+  /// The assertion supports custom comparators, configurable with [#usingComparatorForType(Comparator, Class)].
+  ///
+  /// Example:
+  /// ```java
+  /// // from is not mandatory but it makes the assertions more readable
+  /// assertThat(frodo).doesNotReturn("Bilbo", from(TolkienCharacter::getName))
+  ///                  .doesNotReturn("Bilbo", TolkienCharacter::getName) // no from :(
+  ///                  .doesNotReturn(null, from(TolkienCharacter::getRace));
+  /// ```
+  ///
+  /// @param expected the value the object under test method's call should not return.
+  /// @param from [Function] used to acquire the value to test from the object under test. Must not be `null`
+  /// @param <T> the expected value type the given `method` returns.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` is `null`
+  /// @throws NullPointerException if given `from` function is null
+  /// @see #usingComparatorForType(Comparator, Class)
+  /// @since 3.22.0
   public <T> SELF doesNotReturn(T expected, Function<ACTUAL, T> from) {
     requireNonNull(from, "The given getter method/Function must not be null");
     return executeAssertion(() -> {
@@ -961,100 +965,102 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     return super.usingRecursiveComparison(recursiveComparisonConfiguration).withTypeComparators(comparatorsByType);
   }
 
-  /**
-   * <p>Asserts that the given predicate is met for all fields of the object under test <b>recursively</b> (but not the object itself).</p>
-   *
-   * <p>For example if the object under test is an instance of class A, A has a B field and B a C field then the assertion checks A's B field and B's C field and all C's fields.</p>
-   *
-   * <p>The recursive algorithm employs cycle detection, so object graphs with cyclic references can safely be asserted over without causing looping.</p>
-   *
-   * <p>This method enables recursive asserting using default configuration, which means all fields of all objects have the
-   * {@link java.util.function.Predicate} applied to them (including primitive fields), no fields are excluded, but:
-   * <ul>
-   *   <li>The recursion does not enter into Java Class Library types (java.*, javax.*)</li>
-   *   <li>The {@link java.util.function.Predicate} is applied to {@link Iterable} and array elements (but not the iterable/array itself)</li>
-   *   <li>The {@link java.util.function.Predicate} is applied to {@link java.util.Map} values but not the map itself or its keys</li>
-   *   <li>The {@link java.util.function.Predicate} is applied to {@link java.util.Optional} and primitive optional values</li>
-   * </ul>
-   * <p>You can change how the recursive assertion deals with arrays, iterables, maps and optionals, see:</p>
-   * <ul>
-   *   <li>{@link RecursiveAssertionAssert#withIterableAssertionPolicy(RecursiveAssertionConfiguration.IterableAssertionPolicy)} for iterables and arrays</li>
-   *   <li>{@link RecursiveAssertionAssert#withMapAssertionPolicy(RecursiveAssertionConfiguration.MapAssertionPolicy)} for maps</li>
-   *   <li>{@link RecursiveAssertionAssert#withOptionalAssertionPolicy(RecursiveAssertionConfiguration.OptionalAssertionPolicy)} for optionals</li>
-   * </ul>
-   *
-   * <p>It is possible to assert several predicates over the object graph in a row.</p>
-   *
-   * <p>The classes used in recursive asserting are <em>not</em> thread safe. Care must be taken when running tests in parallel
-   * not to run assertions over object graphs that are being shared between tests.</p>
-   *
-   * <p>Example:</p>
-   * <pre><code style='java'> class Author {
-   *   String name;
-   *   String email;
-   *   List&lt;Book&gt; books = new ArrayList();
-   *
-   *   Author(String name, String email) {
-   *     this.name = name;
-   *     this.email = email;
-   *   }
-   * }
-   *
-   * class Book {
-   *   String title;
-   *   Author[] authors;
-   *
-   *   Book(String title, Author[] authors) {
-   *     this.title = title;
-   *     this.authors = authors;
-   *   }
-   * }
-   *
-   * Author pramodSadalage = new Author("Pramod Sadalage", "p.sadalage@recursive.test");
-   * Author martinFowler = new Author("Martin Fowler", "m.fowler@recursive.test");
-   * Author kentBeck = new Author("Kent Beck", "k.beck@recursive.test");
-   *
-   * Book noSqlDistilled = new Book("NoSql Distilled", new Author[] {pramodSadalage, martinFowler});
-   * pramodSadalage.books.add(noSqlDistilled);
-   * martinFowler.books.add(noSqlDistilled);
-   *
-   * Book refactoring = new Book("Refactoring", new Author[] {martinFowler, kentBeck});
-   * martinFowler.books.add(refactoring);
-   * kentBeck.books.add(refactoring);
-   *
-   * // assertion succeeds
-   * assertThat(pramodSadalage).usingRecursiveAssertion()
-   *                           .allFieldsSatisfy(field -> field != null); </code></pre>
-   *
-   * <p>In case one or more fields in the object graph fails the predicate test, the entire assertion will fail. Failing fields
-   * will be listed in the failure report using a JSON path-ish notation.</p>
-   *
-   * @return A new instance of {@link RecursiveAssertionAssert} built with a default {@link RecursiveAssertionConfiguration}.
-   */
+  /// Asserts that the given predicate is met for all fields of the object under test **recursively** (but not the
+  /// object itself).
+  ///
+  /// For example if the object under test is an instance of class A, A has a B field and B a C field then the assertion
+  /// checks A's B field and B's C field and all C's fields.
+  ///
+  /// The recursive algorithm employs cycle detection, so object graphs with cyclic references can safely be asserted
+  /// over without causing looping.
+  ///
+  /// This method enables recursive asserting using default configuration, which means all fields of all objects have
+  /// the [java.util.function.Predicate] applied to them (including primitive fields), no fields are excluded, but:
+  ///
+  /// - The recursion does not enter into Java Class Library types (java.\*, javax.\*)
+  /// - The [java.util.function.Predicate] is applied to [Iterable] and array elements (but not the iterable/array
+  ///   itself)
+  /// - The [java.util.function.Predicate] is applied to [java.util.Map] values but not the map itself or its keys
+  /// - The [java.util.function.Predicate] is applied to [java.util.Optional] and primitive optional values
+  ///
+  /// You can change how the recursive assertion deals with arrays, iterables, maps and optionals, see:
+  ///
+  /// - [RecursiveAssertionAssert#withIterableAssertionPolicy(RecursiveAssertionConfiguration.IterableAssertionPolicy)]
+  ///   for iterables and arrays
+  /// - [RecursiveAssertionAssert#withMapAssertionPolicy(RecursiveAssertionConfiguration.MapAssertionPolicy)] for maps
+  /// - [RecursiveAssertionAssert#withOptionalAssertionPolicy(RecursiveAssertionConfiguration.OptionalAssertionPolicy)]
+  ///   for optionals
+  ///
+  /// It is possible to assert several predicates over the object graph in a row.
+  ///
+  /// The classes used in recursive asserting are _not_ thread safe. Care must be taken when running tests in parallel
+  /// not to run assertions over object graphs that are being shared between tests.
+  ///
+  /// Example:
+  /// ```java
+  /// class Author {
+  ///   String name;
+  ///   String email;
+  ///   List<Book> books = new ArrayList();
+  ///
+  ///   Author(String name, String email) {
+  ///     this.name = name;
+  ///     this.email = email;
+  ///   }
+  /// }
+  ///
+  /// class Book {
+  ///   String title;
+  ///   Author[] authors;
+  ///
+  ///   Book(String title, Author[] authors) {
+  ///     this.title = title;
+  ///     this.authors = authors;
+  ///   }
+  /// }
+  ///
+  /// Author pramodSadalage = new Author("Pramod Sadalage", "p.sadalage@recursive.test");
+  /// Author martinFowler = new Author("Martin Fowler", "m.fowler@recursive.test");
+  /// Author kentBeck = new Author("Kent Beck", "k.beck@recursive.test");
+  ///
+  /// Book noSqlDistilled = new Book("NoSql Distilled", new Author[] { pramodSadalage, martinFowler });
+  /// pramodSadalage.books.add(noSqlDistilled);
+  /// martinFowler.books.add(noSqlDistilled);
+  ///
+  /// Book refactoring = new Book("Refactoring", new Author[] { martinFowler, kentBeck });
+  /// martinFowler.books.add(refactoring);
+  /// kentBeck.books.add(refactoring);
+  ///
+  /// // assertion succeeds
+  /// assertThat(pramodSadalage).usingRecursiveAssertion()
+  ///                           .allFieldsSatisfy(field -> field != null);
+  /// ```
+  ///
+  /// In case one or more fields in the object graph fails the predicate test, the entire assertion will fail. Failing
+  /// fields will be listed in the failure report using a JSON path-ish notation.
+  ///
+  /// @return A new instance of [RecursiveAssertionAssert] built with a default [RecursiveAssertionConfiguration].
   @Override
   public RecursiveAssertionAssert usingRecursiveAssertion() {
     return super.usingRecursiveAssertion();
   }
 
-  /**
-   * <p>The same as {@link #usingRecursiveAssertion()}, but this method allows the developer to pass in an explicit recursion
-   * configuration. This configuration gives fine-grained control over what to include in the recursion, such as:</p>
-   * <ul>
-   *   <li>Exclusion of fields that are null</li>
-   *   <li>Exclusion of fields by path</li>
-   *   <li>Exclusion of fields by type</li>
-   *   <li>Exclusion of primitive fields</li>
-   *   <li>Inclusion of Java Class Library types in the recursive execution</li>
-   *   <li>Treatment of {@link Iterable} and array objects</li>
-   *   <li>Treatment of {@link java.util.Map} objects</li>
-   *   <li>Treatment of Optional and primitive Optional objects</li>
-   * </ul>
-   *
-   * <p>Please refer to the documentation of {@link RecursiveAssertionConfiguration.Builder} for more details.</p>
-   *
-   * @param recursiveAssertionConfiguration The recursion configuration described above.
-   * @return A new instance of {@link RecursiveAssertionAssert} built with a default {@link RecursiveAssertionConfiguration}.
-   */
+  /// The same as [#usingRecursiveAssertion()], but this method allows the developer to pass in an explicit recursion
+  /// configuration. This configuration gives fine-grained control over what to include in the recursion, such as:
+  ///
+  /// - Exclusion of fields that are null
+  /// - Exclusion of fields by path
+  /// - Exclusion of fields by type
+  /// - Exclusion of primitive fields
+  /// - Inclusion of Java Class Library types in the recursive execution
+  /// - Treatment of [Iterable] and array objects
+  /// - Treatment of [java.util.Map] objects
+  /// - Treatment of Optional and primitive Optional objects
+  ///
+  /// Please refer to the documentation of [RecursiveAssertionConfiguration.Builder] for more details.
+  ///
+  /// @param recursiveAssertionConfiguration The recursion configuration described above.
+  /// @return A new instance of [RecursiveAssertionAssert] built with a default [RecursiveAssertionConfiguration].
   @Override
   public RecursiveAssertionAssert usingRecursiveAssertion(RecursiveAssertionConfiguration recursiveAssertionConfiguration) {
     return super.usingRecursiveAssertion(recursiveAssertionConfiguration);

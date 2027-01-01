@@ -22,9 +22,6 @@ import static org.assertj.core.internal.CommonValidations.assertNotNull;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
-import java.util.OptionalDouble;
-import java.util.OptionalInt;
-import java.util.OptionalLong;
 import java.util.function.BiPredicate;
 
 import org.assertj.core.annotation.CheckReturnValue;
@@ -194,43 +191,44 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     });
   }
 
-  /**
-   * Asserts that actual object is not equal to the given object based on a recursive property/field by property/field comparison
-   * (including inherited ones).
-   * <p>
-   * This is typically useful when actual's {@code equals} was not overridden.
-   * <p>
-   * The comparison is <b>not symmetrical</b> since it is <b>limited to actual's fields</b>, the algorithm gather all
-   * actual's fields and then compare them to the corresponding expected's fields.<br>
-   * It is then possible for the expected object to have more fields than actual which is handy when comparing
-   * a base type to a subtype.
-   * <p>
-   * This method is based on {@link #isEqualTo(Object)}, you can check out more usages in that method.
-   * <p>
-   * Example
-   * <pre><code class='java'> // equals not overridden in TolkienCharacter
-   * TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
-   * TolkienCharacter frodoClone = new TolkienCharacter("Frodo", 33, HOBBIT);
-   * TolkienCharacter youngFrodo = new TolkienCharacter("Frodo", 22, HOBBIT);
-   *
-   * // Pass as equals compares object references
-   * assertThat(frodo).isNotEqualTo(frodoClone);
-   *
-   * // Fail as frodo and frodoClone are equals when doing a field by field comparison.
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .isNotEqualTo(frodoClone);
-   *
-   * // Pass as one the age fields differ between frodo and youngFrodo.
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .isNotEqualTo(youngFrodo);</code></pre>
-   *
-   * @param other the object to compare {@code actual} to.
-   * @return {@code this} assertions object
-   * @throws AssertionError if the actual object and the given objects are both {@code null}.
-   * @throws AssertionError if the actual and the given objects are equals property/field by property/field recursively.
-   * @see #isEqualTo(Object)
-   * @since 3.17.0
-   */
+  /// Asserts that actual object is not equal to the given object based on a recursive property/field by property/field
+  /// comparison (including inherited ones).
+  ///
+  /// This is typically useful when actual's `equals` was not overridden.
+  ///
+  /// The comparison is **not symmetrical** since it is **limited to actual's fields**, the algorithm gather all
+  /// actual's fields and then compare them to the corresponding expected's fields.
+  /// It is then possible for the expected object to have more fields than actual which is handy when comparing
+  /// a base type to a subtype.
+  ///
+  /// This method is based on [#isEqualTo(Object)], you can check out more usages in that method.
+  ///
+  /// Example
+  /// ```java
+  /// // equals not overridden in TolkienCharacter
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
+  /// TolkienCharacter frodoClone = new TolkienCharacter("Frodo", 33, HOBBIT);
+  /// TolkienCharacter youngFrodo = new TolkienCharacter("Frodo", 22, HOBBIT);
+  ///
+  /// // Pass as equals compares object references
+  /// assertThat(frodo).isNotEqualTo(frodoClone);
+  ///
+  /// // Fail as frodo and frodoClone are equals when doing a field by field comparison.
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .isNotEqualTo(frodoClone);
+  ///
+  /// // Pass as one the age fields differ between frodo and youngFrodo.
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .isNotEqualTo(youngFrodo);
+  /// ```
+  ///
+  /// @param other the object to compare `actual` to.
+  /// @return `this` assertions object
+  /// @throws AssertionError if the actual object and the given objects are both `null`.
+  /// @throws AssertionError if the actual and the given objects are equals property/field by property/field
+  ///           recursively.
+  /// @see #isEqualTo(Object)
+  /// @since 3.17.0
   @Override
   public SELF isNotEqualTo(Object other) {
     return executeAssertion(() -> {
@@ -460,9 +458,7 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return super.isNotIn(values);
   }
 
-  /**
-   * use a comparator performing a recursive comparison with the current recursiveComparisonConfiguration.
-   */
+  /// use a comparator performing a recursive comparison with the current recursiveComparisonConfiguration.
   private void usingRecursiveComparator() {
     RecursiveComparator recursiveComparator = new RecursiveComparator(recursiveComparisonConfiguration);
     usingComparator(recursiveComparator, recursiveComparator.getDescription());
@@ -539,158 +535,164 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to only compare given actual fields of the specified types and their subfields (no other fields will be compared).
-   * <p>
-   * Specifying a compared type will make any fields of this type and its subfields to be compared, for example specifying the {@code Person} type will
-   * lead to compare {@code Person.name}, {@code Person.address} and all other {@code Person} fields.<br>
-   * In case actual's field is null, expected's field type will be checked to match one of the given types (we assume actual and expected fields have the same type).
-   * <p>
-   * {@code comparingOnlyFieldsOfTypes} can be combined with {@link #comparingOnlyFields(String...)} to compare fields of the given types <b>or</b> names (union of both sets of fields).
-   * <p>
-   * {@code comparingOnlyFieldsOfTypes} can be also combined with ignoring fields to restrict further the fields actually compared,
-   * the resulting compared fields = {specified compared fields of types} {@code -} {specified ignored fields}.<br>
-   * For example, we specify the following compared types: {@code {String.class, Integer.class, Double.class}}, and the
-   * object to compare has fields {@code String foo}, {@code Integer baz} and {@code Double bar},
-   * if we ignore the {"bar"} field with {@link RecursiveComparisonAssert#ignoringFields(String...)} the comparison will only report differences on {@code {foo, baz}} fields.
-   * <p>
-   * Usage example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person moriarty = new Person("Moriarty", 1.80);
-   * moriarty.home.address.street = "Butcher Street";
-   * moriarty.home.address.number = 221;
-   *
-   *
-   * // assertion succeeds as it only compared fields height and home.address.number since their types match compared types
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .comparingOnlyFieldsOfTypes(Integer.class, Double.class)
-   *                     .isEqualTo(moriarty);
-   *
-   * // assertion fails as home.address.street fields differ (Home fields and its subfields were compared)
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .comparingOnlyFieldsOfTypes(Home.class)
-   *                     .isEqualTo(moriarty);</code></pre>
-   * <p>
-   * Note that the recursive comparison checks whether the fields actually exist and throws an {@link IllegalArgumentException} if some of them don't,
-   * this is done to catch typos.
-   *
-   * @param typesToCompare the types to compare in the recursive comparison.
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to only compare given actual fields of the specified types and their subfields (no
+  /// other fields will be compared).
+  ///
+  /// Specifying a compared type will make any fields of this type and its subfields to be compared, for example
+  /// specifying the `Person` type will lead to compare `Person.name`, `Person.address` and all other `Person` fields.
+  /// In case actual's field is null, expected's field type will be checked to match one of the given types (we assume
+  /// actual and expected fields have the same type).
+  ///
+  /// `comparingOnlyFieldsOfTypes` can be combined with [#comparingOnlyFields(String...)] to compare fields of the given
+  /// types **or** names (union of both sets of fields).
+  ///
+  /// `comparingOnlyFieldsOfTypes` can be also combined with ignoring fields to restrict further the fields actually
+  /// compared, the resulting compared fields = {specified compared fields of types} `-` {specified ignored fields}.
+  /// For example, we specify the following compared types: `{String.class, Integer.class, Double.class}`, and the
+  /// object to compare has fields `String foo`, `Integer baz` and `Double bar`, if we ignore the {"bar"} field with
+  /// [RecursiveComparisonAssert#ignoringFields(String...)] the comparison will only report differences on `{foo, baz}`
+  /// fields.
+  ///
+  /// Usage example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person moriarty = new Person("Moriarty", 1.80);
+  /// moriarty.home.address.street = "Butcher Street";
+  /// moriarty.home.address.number = 221;
+  ///
+  /// // assertion succeeds as it only compared fields height and home.address.number since their types match compared types
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .comparingOnlyFieldsOfTypes(Integer.class, Double.class)
+  ///                     .isEqualTo(moriarty);
+  ///
+  /// // assertion fails as home.address.street fields differ (Home fields and its subfields were compared)
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .comparingOnlyFieldsOfTypes(Home.class)
+  ///                     .isEqualTo(moriarty);
+  /// ```
+  ///
+  /// Note that the recursive comparison checks whether the fields actually exist and throws an
+  /// [IllegalArgumentException] if some of them don't, this is done to catch typos.
+  ///
+  /// @param typesToCompare the types to compare in the recursive comparison.
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   public SELF comparingOnlyFieldsOfTypes(Class<?>... typesToCompare) {
     recursiveComparisonConfiguration.compareOnlyFieldsOfTypes(typesToCompare);
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to ignore all <b>actual null fields</b> (but note that the expected object null fields are used in the comparison).
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person noName = new Person(null, 1.80);
-   * noName.home.address.street = null;
-   * noName.home.address.number = 221;
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * // assertion succeeds as name and home.address.street fields are ignored in the comparison
-   * assertThat(noName).usingRecursiveComparison()
-   *                   .ignoringActualNullFields()
-   *                   .isEqualTo(sherlock);
-   *
-   * // assertion fails as name and home.address.street fields are populated for sherlock but not for noName.
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .ignoringActualNullFields()
-   *                     .isEqualTo(noName);</code></pre>
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to ignore all **actual null fields** (but note that the expected object null fields
+  /// are used in the comparison).
+  ///
+  /// Example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person noName = new Person(null, 1.80);
+  /// noName.home.address.street = null;
+  /// noName.home.address.number = 221;
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// // assertion succeeds as name and home.address.street fields are ignored in the comparison
+  /// assertThat(noName).usingRecursiveComparison()
+  ///                   .ignoringActualNullFields()
+  ///                   .isEqualTo(sherlock);
+  ///
+  /// // assertion fails as name and home.address.street fields are populated for sherlock but not for noName.
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .ignoringActualNullFields()
+  ///                     .isEqualTo(noName);
+  /// ```
+  ///
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF ignoringActualNullFields() {
     recursiveComparisonConfiguration.setIgnoreAllActualNullFields(true);
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to ignore all <b>actual empty optional fields</b> (including {@link Optional}, {@link OptionalInt}, {@link OptionalLong} and {@link OptionalDouble}),
-   * note that the expected object empty optional fields are not ignored, this only applies to actual's fields.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   OptionalInt age;
-   *   OptionalLong id;
-   *   OptionalDouble height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   String address;
-   *   Optional&lt;String&gt; phone;
-   * }
-   *
-   * Person homerWithoutDetails = new Person("Homer Simpson");
-   * homerWithoutDetails.home.address.street = "Evergreen Terrace";
-   * homerWithoutDetails.home.address.number = 742;
-   * homerWithoutDetails.home.phone = Optional.empty();
-   * homerWithoutDetails.age = OptionalInt.empty();
-   * homerWithoutDetails.id = OptionalLong.empty();
-   * homerWithoutDetails.height = OptionalDouble.empty();
-   *
-   * Person homerWithDetails = new Person("Homer Simpson");
-   * homerWithDetails.home.address.street = "Evergreen Terrace";
-   * homerWithDetails.home.address.number = 742;
-   * homerWithDetails.home.phone = Optional.of("(939) 555-0113");
-   * homerWithDetails.age = OptionalInt.of(39);
-   * homerWithDetails.id = OptionalLong.of(123456);
-   * homerWithDetails.height = OptionalDouble.of(1.83);
-   *
-   * // assertion succeeds as phone is ignored in the comparison
-   * assertThat(homerWithoutDetails).usingRecursiveComparison()
-   *                                .ignoringActualEmptyOptionalFields()
-   *                                .isEqualTo(homerWithDetails);
-   *
-   * // assertion fails as phone, age, id and height are not ignored and are populated for homerWithDetails but not for homerWithoutDetails.
-   * assertThat(homerWithDetails).usingRecursiveComparison()
-   *                             .ignoringActualEmptyOptionalFields()
-   *                             .isEqualTo(homerWithoutDetails);</code></pre>
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to ignore all **actual empty optional fields** (including [Optional],
+  /// [java.util.OptionalInt], [java.util.OptionalLong] and [java.util.OptionalDouble]), note that the expected object
+  /// empty optional fields are not ignored, this only applies to actual's fields.
+  ///
+  /// Example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   OptionalInt age;
+  ///   OptionalLong id;
+  ///   OptionalDouble height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   String address;
+  ///   Optional<String> phone;
+  /// }
+  ///
+  /// Person homerWithoutDetails = new Person("Homer Simpson");
+  /// homerWithoutDetails.home.address.street = "Evergreen Terrace";
+  /// homerWithoutDetails.home.address.number = 742;
+  /// homerWithoutDetails.home.phone = Optional.empty();
+  /// homerWithoutDetails.age = OptionalInt.empty();
+  /// homerWithoutDetails.id = OptionalLong.empty();
+  /// homerWithoutDetails.height = OptionalDouble.empty();
+  ///
+  /// Person homerWithDetails = new Person("Homer Simpson");
+  /// homerWithDetails.home.address.street = "Evergreen Terrace";
+  /// homerWithDetails.home.address.number = 742;
+  /// homerWithDetails.home.phone = Optional.of("(939) 555-0113");
+  /// homerWithDetails.age = OptionalInt.of(39);
+  /// homerWithDetails.id = OptionalLong.of(123456);
+  /// homerWithDetails.height = OptionalDouble.of(1.83);
+  ///
+  /// // assertion succeeds as phone is ignored in the comparison
+  /// assertThat(homerWithoutDetails).usingRecursiveComparison()
+  ///                                .ignoringActualEmptyOptionalFields()
+  ///                                .isEqualTo(homerWithDetails);
+  ///
+  /// // assertion fails as phone, age, id and height are not ignored and are populated for homerWithDetails but not for
+  /// // homerWithoutDetails.
+  /// assertThat(homerWithDetails).usingRecursiveComparison()
+  ///                             .ignoringActualEmptyOptionalFields()
+  ///                             .isEqualTo(homerWithoutDetails);
+  /// ```
+  ///
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF ignoringActualEmptyOptionalFields() {
     recursiveComparisonConfiguration.setIgnoreAllActualEmptyOptionalFields(true);
@@ -785,207 +787,209 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to ignore the given object under test fields. Nested fields can be specified like this: {@code home.address.street}.
-   * <p>
-   * The given fieldNamesToIgnore are matched against field names, not field values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person noName = new Person(null, 1.80);
-   * noName.home.address.street = null;
-   * noName.home.address.number = 221;
-   *
-   * // assertion succeeds as name and home.address.street fields are ignored in the comparison
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .ignoringFields("name", "home.address.street")
-   *                     .isEqualTo(noName);
-   *
-   * // assertion fails as home.address.street fields differ and is not ignored.
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .ignoringFields("name")
-   *                     .isEqualTo(noName);</code></pre>
-   *
-   * @param fieldNamesToIgnore the field names of the object under test to ignore in the comparison.
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to ignore the given object under test fields. Nested fields can be specified like
+  /// this: `home.address.street`.
+  ///
+  /// The given fieldNamesToIgnore are matched against field names, not field values.
+  ///
+  /// Example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person noName = new Person(null, 1.80);
+  /// noName.home.address.street = null;
+  /// noName.home.address.number = 221;
+  ///
+  /// // assertion succeeds as name and home.address.street fields are ignored in the comparison
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .ignoringFields("name", "home.address.street")
+  ///                     .isEqualTo(noName);
+  ///
+  /// // assertion fails as home.address.street fields differ and is not ignored.
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .ignoringFields("name")
+  ///                     .isEqualTo(noName);
+  /// ```
+  ///
+  /// @param fieldNamesToIgnore the field names of the object under test to ignore in the comparison.
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF ignoringFields(String... fieldNamesToIgnore) {
     recursiveComparisonConfiguration.ignoreFields(fieldNamesToIgnore);
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to ignore the object under test fields whose name matches the given regexes.
-   * <p>
-   * Nested fields can be specified by using dots like this: {@code home\.address\.street} ({@code \} is used to escape
-   * dots since they have a special meaning in regexes).
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person noName = new Person(null, 1.80);
-   * noName.home.address.street = "Butcher Street";
-   * noName.home.address.number = 222;
-   *
-   * // assertion succeeds as name and all home fields are ignored in the comparison
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .ignoringFieldsMatchingRegexes("n.me", "home.*")
-   *                     .isEqualTo(noName);
-   *
-   * // although home fields are ignored, assertion fails as name fields differ.
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .ignoringFieldsMatchingRegexes("home.*")
-   *                     .isEqualTo(noName);</code></pre>
-   *
-   * @param regexes regexes used to ignore fields in the comparison.
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to ignore the object under test fields whose name matches the given regexes.
+  ///
+  /// Nested fields can be specified by using dots like this: `home\.address\.street` (`\` is used to escape
+  /// dots since they have a special meaning in regexes).
+  ///
+  /// Example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person noName = new Person(null, 1.80);
+  /// noName.home.address.street = "Butcher Street";
+  /// noName.home.address.number = 222;
+  ///
+  /// // assertion succeeds as name and all home fields are ignored in the comparison
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .ignoringFieldsMatchingRegexes("n.me", "home.*")
+  ///                     .isEqualTo(noName);
+  ///
+  /// // although home fields are ignored, assertion fails as name fields differ.
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .ignoringFieldsMatchingRegexes("home.*")
+  ///                     .isEqualTo(noName);
+  /// ```
+  ///
+  /// @param regexes regexes used to ignore fields in the comparison.
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF ignoringFieldsMatchingRegexes(String... regexes) {
     recursiveComparisonConfiguration.ignoreFieldsMatchingRegexes(regexes);
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to ignore the object under test fields of the given types.
-   * <p>
-   * The fields are ignored if their types <b>exactly match one of the ignored types</b>, for example,
-   * if a field is a subtype of an ignored type it is not ignored.
-   * <p>
-   * If {@code strictTypeChecking} mode is disabled then null fields are ignored since their types cannot be known.
-   * <p>
-   * If {@code strictTypeChecking} mode is enabled and a field of the object under test is null, the recursive
-   * comparison evaluates the corresponding expected field's type.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person sherlock2 = new Person("Sherlock", 1.90);
-   * sherlock2.home.address.street = "Butcher Street";
-   * sherlock2.home.address.number = 221;
-   *
-   * // assertion succeeds as we ignore Address and height
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .ignoringFieldsOfTypes(double.class, Address.class)
-   *                     .isEqualTo(sherlock2);
-   *
-   * // now this assertion fails as expected since the home.address.street fields and height differ
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .isEqualTo(sherlock2);</code></pre>
-   *
-   * @param typesToIgnore the types we want to ignore in the object under test fields.
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to ignore the object under test fields of the given types.
+  ///
+  /// The fields are ignored if their types **exactly match one of the ignored types**, for example,
+  /// if a field is a subtype of an ignored type it is not ignored.
+  ///
+  /// If `strictTypeChecking` mode is disabled then null fields are ignored since their types cannot be known.
+  ///
+  /// If `strictTypeChecking` mode is enabled and a field of the object under test is null, the recursive
+  /// comparison evaluates the corresponding expected field's type.
+  ///
+  /// Example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person sherlock2 = new Person("Sherlock", 1.90);
+  /// sherlock2.home.address.street = "Butcher Street";
+  /// sherlock2.home.address.number = 221;
+  ///
+  /// // assertion succeeds as we ignore Address and height
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .ignoringFieldsOfTypes(double.class, Address.class)
+  ///                     .isEqualTo(sherlock2);
+  ///
+  /// // now this assertion fails as expected since the home.address.street fields and height differ
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .isEqualTo(sherlock2);
+  /// ```
+  ///
+  /// @param typesToIgnore the types we want to ignore in the object under test fields.
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   public RecursiveComparisonAssert<?> ignoringFieldsOfTypes(Class<?>... typesToIgnore) {
     recursiveComparisonConfiguration.ignoreFieldsOfTypes(typesToIgnore);
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to ignore the fields of the object under test having types matching one of the given regexes.
-   * The fields are ignored if their types <b>exactly match one of the regexes</b>, if a field is a subtype of a matched type it is not ignored.
-   * <p>
-   * One use case of this method is to ignore types that can't be introspected.
-   * <p>
-   * If {@code strictTypeChecking} mode is enabled and a field of the object under test is null, the recursive
-   * comparison evaluates the corresponding expected field's type (if not null), if it is disabled then the field is evaluated as
-   * usual (i.e. it is not ignored).
-   * <p>
-   * <b>Warning</b>: primitive types are not directly supported because under the hood they are converted to their
-   * corresponding wrapping types, for example {@code int} to {@code java.lang.Integer}. The preferred way to ignore
-   * primitive types is to use {@link #ignoringFieldsOfTypes(Class[])}.
-   * Another way is to ignore the wrapping type, for example ignoring {@code java.lang.Integer} ignores both
-   * {@code java.lang.Integer} and {@code int} fields.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person cherlock = new Person("Cherlock", 1.80);
-   * cherlock.home.address.street = "Butcher Street";
-   * cherlock.home.address.number = 221;
-   *
-   * // assertion succeeds as we ignore Address and height
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .ignoringFieldsOfTypes(".*Address", "java\\.util\\.String")
-   *                     .isEqualTo(cherlock);
-   *
-   * // now this assertion fails as expected since the home.address.street fields and name differ
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .isEqualTo(cherlock);</code></pre>
-   *
-   * @param regexes regexes specifying the types to ignore.
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to ignore the fields of the object under test having types matching one of the
+  /// given regexes. The fields are ignored if their types **exactly match one of the regexes**, if a field is a subtype
+  /// of a matched type it is not ignored.
+  ///
+  /// One use case of this method is to ignore types that can't be introspected.
+  ///
+  /// If `strictTypeChecking` mode is enabled and a field of the object under test is null, the recursive comparison
+  /// evaluates the corresponding expected field's type (if not null), if it is disabled then the field is evaluated as
+  /// usual (i.e. it is not ignored).
+  ///
+  /// **Warning**: primitive types are not directly supported because under the hood they are converted to their
+  /// corresponding wrapping types, for example `int` to `java.lang.Integer`. The preferred way to ignore
+  /// primitive types is to use [#ignoringFieldsOfTypes(Class\[\])].
+  /// Another way is to ignore the wrapping type, for example ignoring `java.lang.Integer` ignores both
+  /// `java.lang.Integer` and `int` fields.
+  ///
+  /// Example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person cherlock = new Person("Cherlock", 1.80);
+  /// cherlock.home.address.street = "Butcher Street";
+  /// cherlock.home.address.number = 221;
+  ///
+  /// // assertion succeeds as we ignore Address and height
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .ignoringFieldsOfTypes(".*Address", "java\\.util\\.String")
+  ///                     .isEqualTo(cherlock);
+  ///
+  /// // now this assertion fails as expected since the home.address.street fields and name differ
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .isEqualTo(cherlock);
+  /// ```
+  ///
+  /// @param regexes regexes specifying the types to ignore.
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   public RecursiveComparisonAssert<?> ignoringFieldsOfTypesMatchingRegexes(String... regexes) {
     recursiveComparisonConfiguration.ignoreFieldsOfTypesMatchingRegexes(regexes);
     return myself;
@@ -1449,48 +1453,49 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return myself;
   }
 
-  /**
-   * Makes the recursive comparison to ignore collection order in the object under test fields matching the specified regexes.
-   * <p>
-   * Nested fields can be specified by using dots like this: {@code home\.address\.street} ({@code \} is used to escape
-   * dots since they have a special meaning in regexes).
-   * <p>
-   * <b>Important:</b> ignoring collection order has a high performance cost because each element of the actual collection must
-   * be compared to each element of the expected collection which is a O(n&sup2;) operation. For example with a collection of 100
-   * elements, the number of comparisons is 100x100 = 10 000!
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   List&lt;Person&gt; friends = new ArrayList&lt;&gt;();
-   *   List&lt;Person&gt; enemies = new ArrayList&lt;&gt;();
-   * }
-   *
-   * Person sherlock1 = new Person("Sherlock Holmes");
-   * sherlock1.friends.add(new Person("Dr. John Watson"));
-   * sherlock1.friends.add(new Person("Molly Hooper"));
-   * sherlock1.enemies.add(new Person("Jim Moriarty"));
-   * sherlock1.enemies.add(new Person("Irene Adler"));
-   *
-   * Person sherlock2 = new Person("Sherlock Holmes");
-   * sherlock2.friends.add(new Person("Molly Hooper"));
-   * sherlock2.friends.add(new Person("Dr. John Watson"));
-   * sherlock2.enemies.add(new Person("Irene Adler"));
-   * sherlock2.enemies.add(new Person("Jim Moriarty"));
-   *
-   * // assertion succeeds as friends and enemies fields collection order is ignored in the comparison
-   * assertThat(sherlock1).usingRecursiveComparison()
-   *                      .ignoringCollectionOrderInFieldsMatchingRegexes("friend.", "enemie.")
-   *                      .isEqualTo(sherlock2);
-   *
-   * // assertion fails as enemies field collection order differ and it is not ignored
-   * assertThat(sherlock1).usingRecursiveComparison()
-   *                      .ignoringCollectionOrderInFields("friend.")
-   *                      .isEqualTo(sherlock2);</code></pre>
-   *
-   * @param regexes regexes used to find the object under test fields to ignore collection order in the comparison.
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Makes the recursive comparison to ignore collection order in the object under test fields matching the specified
+  /// regexes.
+  ///
+  /// Nested fields can be specified by using dots like this: `home\.address\.street` (`\` is used to escape
+  /// dots since they have a special meaning in regexes).
+  ///
+  /// **Important:** ignoring collection order has a high performance cost because each element of the actual collection
+  /// must be compared to each element of the expected collection which is a O(n²) operation. For example with a
+  /// collection of 100 elements, the number of comparisons is 100x100 = 10 000!
+  ///
+  /// Example:
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   List<Person> friends = new ArrayList<>();
+  ///   List<Person> enemies = new ArrayList<>();
+  /// }
+  ///
+  /// Person sherlock1 = new Person("Sherlock Holmes");
+  /// sherlock1.friends.add(new Person("Dr. John Watson"));
+  /// sherlock1.friends.add(new Person("Molly Hooper"));
+  /// sherlock1.enemies.add(new Person("Jim Moriarty"));
+  /// sherlock1.enemies.add(new Person("Irene Adler"));
+  ///
+  /// Person sherlock2 = new Person("Sherlock Holmes");
+  /// sherlock2.friends.add(new Person("Molly Hooper"));
+  /// sherlock2.friends.add(new Person("Dr. John Watson"));
+  /// sherlock2.enemies.add(new Person("Irene Adler"));
+  /// sherlock2.enemies.add(new Person("Jim Moriarty"));
+  ///
+  /// // assertion succeeds as friends and enemies fields collection order is ignored in the comparison
+  /// assertThat(sherlock1).usingRecursiveComparison()
+  ///                      .ignoringCollectionOrderInFieldsMatchingRegexes("friend.", "enemie.")
+  ///                      .isEqualTo(sherlock2);
+  ///
+  /// // assertion fails as enemies field collection order differ and it is not ignored
+  /// assertThat(sherlock1).usingRecursiveComparison()
+  ///                      .ignoringCollectionOrderInFields("friend.")
+  ///                      .isEqualTo(sherlock2);
+  /// ```
+  ///
+  /// @param regexes regexes used to find the object under test fields to ignore collection order in the comparison.
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF ignoringCollectionOrderInFieldsMatchingRegexes(String... regexes) {
     recursiveComparisonConfiguration.ignoreCollectionOrderInFieldsMatchingRegexes(regexes);
@@ -1587,188 +1592,200 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return myself;
   }
 
-  /**
-   * Allows registering a {@link BiPredicate} to compare fields with the given locations.
-   * A typical usage is to compare double/float fields with a given precision.
-   * <p>
-   * BiPredicates specified with this method have precedence over the ones registered with {@link #withEqualsForType(BiPredicate, Class)}
-   * or the comparators registered with {@link #withComparatorForType(Comparator, Class)}.
-   * <p>
-   * Note that registering a {@link BiPredicate} for a given field will override the previously registered one (if any).
-   * <p>
-   * The field locations must be specified from the root object,
-   * for example if {@code Foo} has a {@code Bar} field which has an {@code id}, one can register to a comparator for Bar's {@code id} by calling:
-   * <pre><code class='java'> withEqualsForFields(idBiPredicate, "foo.id", "foo.bar.id")</code></pre>
-   * <p>
-   * Complete example:
-   * <pre><code class='java'> public class TolkienCharacter {
-   *   String name;
-   *   double height;
-   * }
-   *
-   * TolkienCharacter frodo = new TolkienCharacter(&quot;Frodo&quot;, 1.2);
-   * TolkienCharacter tallerFrodo = new TolkienCharacter(&quot;Frodo&quot;, 1.3);
-   * TolkienCharacter reallyTallFrodo = new TolkienCharacter(&quot;Frodo&quot;, 1.9);
-   *
-   * BiPredicate&lt;Double, Double&gt; closeEnough = (d1, d2) -&gt; Math.abs(d1 - d2) &lt;= 0.5;
-   *
-   * // assertion succeeds
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withEqualsForFields(closeEnough, &quot;height&quot;)
-   *                  .isEqualTo(tallerFrodo);
-   *
-   * // assertion fails
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withEqualsForFields(closeEnough, &quot;height&quot;)
-   *                  .isEqualTo(reallyTallFrodo);</code></pre>
-   *
-   * @param equals the {@link BiPredicate} to use to compare the given fields
-   * @param fieldLocations the location from the root object of the fields the BiPredicate should be used for
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   * @throws NullPointerException if the given BiPredicate is null.
-   */
+  /// Allows registering a [BiPredicate] to compare fields with the given locations.
+  /// A typical usage is to compare double/float fields with a given precision.
+  ///
+  /// BiPredicates specified with this method have precedence over the ones registered with
+  /// [#withEqualsForType(BiPredicate, Class)] or the comparators registered with
+  /// [#withComparatorForType(Comparator, Class)].
+  ///
+  /// Note that registering a [BiPredicate] for a given field will override the previously registered one (if any).
+  ///
+  /// The field locations must be specified from the root object, for example if `Foo` has a `Bar` field which has an
+  /// `id`, one can register to a comparator for Bar's `id` by calling:
+  /// ```java
+  /// withEqualsForFields(idBiPredicate, "foo.id", "foo.bar.id")
+  /// ```
+  ///
+  /// Complete example:
+  /// ```java
+  /// public class TolkienCharacter {
+  ///   String name;
+  ///   double height;
+  /// }
+  ///
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 1.2);
+  /// TolkienCharacter tallerFrodo = new TolkienCharacter("Frodo", 1.3);
+  /// TolkienCharacter reallyTallFrodo = new TolkienCharacter("Frodo", 1.9);
+  ///
+  /// BiPredicate<Double, Double> closeEnough = (d1, d2) -> Math.abs(d1 - d2) <= 0.5;
+  ///
+  /// // assertion succeeds
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withEqualsForFields(closeEnough, "height")
+  ///                  .isEqualTo(tallerFrodo);
+  ///
+  /// // assertion fails
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withEqualsForFields(closeEnough, "height")
+  ///                  .isEqualTo(reallyTallFrodo);
+  /// ```
+  ///
+  /// @param equals the [BiPredicate] to use to compare the given fields
+  /// @param fieldLocations the location from the root object of the fields the BiPredicate should be used for
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
+  /// @throws NullPointerException if the given BiPredicate is null.
   @CheckReturnValue
   public SELF withEqualsForFields(BiPredicate<?, ?> equals, String... fieldLocations) {
     recursiveComparisonConfiguration.registerEqualsForFields(equals, fieldLocations);
     return myself;
   }
 
-  /**
-   * Allows registering a {@link BiPredicate} to compare fields whose location matches the given regexes.
-   * A typical usage is to compare double/float fields with a given precision.
-   * <p>
-   * The fields are evaluated from the root object, for example if {@code Foo} has a {@code Bar} field and both have an {@code id} field,
-   * one can register a BiPredicate for Foo and Bar's {@code id} by calling:
-   * <pre><code class='java'> withEqualsForFieldsMatchingRegexes(idBiPredicate, ".*id")</code></pre>
-   * or
-   * <pre><code class='java'> withEqualsForFieldsMatchingRegexes(idBiPredicate, "foo.*id")</code></pre>
-   * <p>
-   * BiPredicates registered with this method have precedence over the ones registered with {@link #withEqualsForType(BiPredicate, Class)}
-   * or the comparators registered with {@link #withComparatorForType(Comparator, Class)} but don't have precedence over the
-   * ones registered with exact location match: {@link #withEqualsForFields(BiPredicate, String...)} or {@link #withComparatorForFields(Comparator, String...)}
-   * <p>
-   * If registered regexes for different {@link BiPredicate} match a given field, the latest registered regexes {@link BiPredicate} wins.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class TolkienCharacter {
-   *   String name;
-   *   double height;
-   *   double weight;
-   * }
-   *
-   * TolkienCharacter frodo = new TolkienCharacter(&quot;Frodo&quot;, 1.2, 40);
-   * TolkienCharacter tallerFrodo = new TolkienCharacter(&quot;Frodo&quot;, 1.3, 40.5);
-   * TolkienCharacter hugeFrodo = new TolkienCharacter(&quot;Frodo&quot;, 1.9, 45);
-   *
-   * BiPredicate&lt;Double, Double&gt; closeEnough = (d1, d2) -&gt; Math.abs(d1 - d2) &lt;= 0.5;
-   *
-   * // assertion succeeds
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withEqualsForFieldsMatchingRegexes(closeEnough, &quot;.eight&quot;)
-   *                  .isEqualTo(tallerFrodo);
-   *
-   * // assertion fails
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withEqualsForFieldsMatchingRegexes(closeEnough, &quot;.eight&quot;)
-   *                  .isEqualTo(hugeFrodo);</code></pre>
-   *
-   * @param equals the {@link BiPredicate} to use to compare the fields matching the given regexes
-   * @param regexes the regexes from the root object of the field locations the BiPredicate should be used for
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   * @throws NullPointerException if the given BiPredicate is null.
-   * @since 3.24.0
-   */
+  /// Allows registering a [BiPredicate] to compare fields whose location matches the given regexes.
+  /// A typical usage is to compare double/float fields with a given precision.
+  ///
+  /// The fields are evaluated from the root object, for example if `Foo` has a `Bar` field and both have an `id` field,
+  /// one can register a BiPredicate for Foo and Bar's `id` by calling:
+  /// ```java
+  /// withEqualsForFieldsMatchingRegexes(idBiPredicate, ".*id")
+  /// ```
+  /// or
+  /// ```java
+  /// withEqualsForFieldsMatchingRegexes(idBiPredicate, "foo.*id")
+  /// ```
+  ///
+  /// BiPredicates registered with this method have precedence over the ones registered with
+  /// [#withEqualsForType(BiPredicate, Class)] or the comparators registered with
+  /// [#withComparatorForType(Comparator, Class)] but don't have precedence over the ones registered with exact location
+  /// match: [#withEqualsForFields(BiPredicate, String...)] or [#withComparatorForFields(Comparator, String...)]
+  ///
+  /// If registered regexes for different [BiPredicate] match a given field, the latest registered regexes [BiPredicate]
+  /// wins.
+  ///
+  /// Example:
+  /// ```java
+  /// class TolkienCharacter {
+  ///   String name;
+  ///   double height;
+  ///   double weight;
+  /// }
+  ///
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 1.2, 40);
+  /// TolkienCharacter tallerFrodo = new TolkienCharacter("Frodo", 1.3, 40.5);
+  /// TolkienCharacter hugeFrodo = new TolkienCharacter("Frodo", 1.9, 45);
+  ///
+  /// BiPredicate<Double, Double> closeEnough = (d1, d2) -> Math.abs(d1 - d2) <= 0.5;
+  ///
+  /// // assertion succeeds
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withEqualsForFieldsMatchingRegexes(closeEnough, ".eight")
+  ///                  .isEqualTo(tallerFrodo);
+  ///
+  /// // assertion fails
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withEqualsForFieldsMatchingRegexes(closeEnough, ".eight")
+  ///                  .isEqualTo(hugeFrodo);
+  /// ```
+  ///
+  /// @param equals the [BiPredicate] to use to compare the fields matching the given regexes
+  /// @param regexes the regexes from the root object of the field locations the BiPredicate should be used for
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
+  /// @throws NullPointerException if the given BiPredicate is null.
+  /// @since 3.24.0
   public SELF withEqualsForFieldsMatchingRegexes(BiPredicate<?, ?> equals, String... regexes) {
     recursiveComparisonConfiguration.registerEqualsForFieldsMatchingRegexes(equals, regexes);
     return myself;
   }
 
-  /**
-   * Allows registering a comparator to compare fields with the given locations.
-   * A typical usage is to compare double/float fields with a given precision.
-   * <p>
-   * Comparators registered with this method have precedence over comparators registered with {@link #withComparatorForType(Comparator, Class)}
-   * or {@link BiPredicate} registered with {@link #withEqualsForType(BiPredicate, Class)}.
-   * <p>
-   * The field locations must be specified from the root object,
-   * for example if {@code Foo} has a {@code Bar} field which has an {@code id}, one can register to a comparator for Bar's {@code id} by calling:
-   * <pre><code class='java'> withComparatorForFields(idComparator, "foo.id", "foo.bar.id")</code></pre>
-   * <p>
-   * Note that registering a {@link Comparator} for a given field will override the previously registered BiPredicate/Comparator (if any).
-   * <p>
-   * Complete example:
-   * <pre><code class='java'> public class TolkienCharacter {
-   *   String name;
-   *   double height;
-   * }
-   *
-   * TolkienCharacter frodo = new TolkienCharacter(&quot;Frodo&quot;, 1.2);
-   * TolkienCharacter tallerFrodo = new TolkienCharacter(&quot;Frodo&quot;, 1.3);
-   * TolkienCharacter reallyTallFrodo = new TolkienCharacter(&quot;Frodo&quot;, 1.9);
-   *
-   * Comparator&lt;Double&gt; closeEnough = (d1, d2) -&gt; Math.abs(d1 - d2) &lt;= 0.5 ? 0 : 1;
-   *
-   * // assertion succeeds
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withComparatorForFields(closeEnough, &quot;height&quot;)
-   *                  .isEqualTo(tallerFrodo);
-   *
-   * // assertion fails
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withComparatorForFields(closeEnough, &quot;height&quot;)
-   *                  .isEqualTo(reallyTallFrodo);</code></pre>
-   *
-   * @param comparator the {@link java.util.Comparator Comparator} to use to compare the given fields
-   * @param fieldLocations the location from the root object of the fields the comparator should be used for
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   * @throws NullPointerException if the given comparator is null.
-   */
+  /// Allows registering a comparator to compare fields with the given locations.
+  /// A typical usage is to compare double/float fields with a given precision.
+  ///
+  /// Comparators registered with this method have precedence over comparators registered with
+  /// [#withComparatorForType(Comparator, Class)] or [BiPredicate] registered with
+  /// [#withEqualsForType(BiPredicate, Class)].
+  ///
+  /// The field locations must be specified from the root object, for example if `Foo` has a `Bar` field which has an
+  /// `id`, one can register to a comparator for Bar's `id` by calling:
+  /// ```java
+  /// withComparatorForFields(idComparator, "foo.id", "foo.bar.id")
+  /// ```
+  ///
+  /// Note that registering a [Comparator] for a given field will override the previously registered
+  /// BiPredicate/Comparator (if any).
+  ///
+  /// Complete example:
+  /// ```java
+  /// public class TolkienCharacter {
+  ///   String name;
+  ///   double height;
+  /// }
+  ///
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 1.2);
+  /// TolkienCharacter tallerFrodo = new TolkienCharacter("Frodo", 1.3);
+  /// TolkienCharacter reallyTallFrodo = new TolkienCharacter("Frodo", 1.9);
+  ///
+  /// Comparator<Double> closeEnough = (d1, d2) -> Math.abs(d1 - d2) <= 0.5 ? 0 : 1;
+  ///
+  /// // assertion succeeds
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withComparatorForFields(closeEnough, "height")
+  ///                  .isEqualTo(tallerFrodo);
+  ///
+  /// // assertion fails
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withComparatorForFields(closeEnough, "height")
+  ///                  .isEqualTo(reallyTallFrodo);
+  /// ```
+  ///
+  /// @param comparator the [Comparator][java.util.Comparator] to use to compare the given fields
+  /// @param fieldLocations the location from the root object of the fields the comparator should be used for
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
+  /// @throws NullPointerException if the given comparator is null.
   @CheckReturnValue
   public SELF withComparatorForFields(Comparator<?> comparator, String... fieldLocations) {
     recursiveComparisonConfiguration.registerComparatorForFields(comparator, fieldLocations);
     return myself;
   }
 
-  /**
-   * Allows registering a comparator to compare the fields with the given type.
-   * A typical usage is to compare double/float fields with a given precision.
-   * <p>
-   * Comparators registered with this method have less precedence than comparators registered with {@link #withComparatorForFields(Comparator, String...) withComparatorForFields(Comparator, String...)}
-   * or BiPredicate registered with {@link #withEqualsForFields(BiPredicate, String...) withEqualsForFields(BiPredicate, String...)}.
-   * <p>
-   * Note that registering a {@link Comparator} for a given type will override the previously registered BiPredicate/Comparator (if any).
-   * <p>
-   * Example:
-   * <pre><code class='java'> public class TolkienCharacter {
-   *   String name;
-   *   double height;
-   * }
-   *
-   * TolkienCharacter frodo = new TolkienCharacter(&quot;Frodo&quot;, 1.2);
-   * TolkienCharacter tallerFrodo = new TolkienCharacter(&quot;Frodo&quot;, 1.3);
-   * TolkienCharacter reallyTallFrodo = new TolkienCharacter(&quot;Frodo&quot;, 1.9);
-   *
-   * Comparator&lt;Double&gt; closeEnough = (d1, d2) -&gt; Math.abs(d1 - d2) &lt;= 0.5 ? 0 : 1;
-   *
-   * // assertion succeeds
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withComparatorForType(closeEnough, Double.class)
-   *                  .isEqualTo(tallerFrodo);
-   *
-   * // assertion fails
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withComparatorForType(closeEnough, Double.class)
-   *                  .isEqualTo(reallyTallFrodo);</code></pre>
-   *
-   * @param <T> the class type to register a comparator for
-   * @param comparator the {@link java.util.Comparator Comparator} to use to compare the given fields
-   * @param type the type to be compared with the given comparator.
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   * @throws NullPointerException if the given comparator is null.
-   */
+  /// Allows registering a comparator to compare the fields with the given type.
+  /// A typical usage is to compare double/float fields with a given precision.
+  ///
+  /// Comparators registered with this method have less precedence than comparators registered with
+  /// [withComparatorForFields(Comparator, String...)][#withComparatorForFields(Comparator, String...)] or BiPredicate
+  /// registered with [withEqualsForFields(BiPredicate, String...)][#withEqualsForFields(BiPredicate, String...)].
+  ///
+  /// Note that registering a [Comparator] for a given type will override the previously registered
+  /// BiPredicate/Comparator (if any).
+  ///
+  /// Example:
+  /// ```java
+  /// public class TolkienCharacter {
+  ///   String name;
+  ///   double height;
+  /// }
+  ///
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 1.2);
+  /// TolkienCharacter tallerFrodo = new TolkienCharacter("Frodo", 1.3);
+  /// TolkienCharacter reallyTallFrodo = new TolkienCharacter("Frodo", 1.9);
+  ///
+  /// Comparator<Double> closeEnough = (d1, d2) -> Math.abs(d1 - d2) <= 0.5 ? 0 : 1;
+  ///
+  /// // assertion succeeds
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withComparatorForType(closeEnough, Double.class)
+  ///                  .isEqualTo(tallerFrodo);
+  ///
+  /// // assertion fails
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withComparatorForType(closeEnough, Double.class)
+  ///                  .isEqualTo(reallyTallFrodo);
+  /// ```
+  ///
+  /// @param <T> the class type to register a comparator for
+  /// @param comparator the [Comparator][java.util.Comparator] to use to compare the given fields
+  /// @param type the type to be compared with the given comparator.
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
+  /// @throws NullPointerException if the given comparator is null.
   @CheckReturnValue
   public <T> SELF withComparatorForType(Comparator<? super T> comparator, Class<T> type) {
     recursiveComparisonConfiguration.registerComparatorForType(comparator, type);
@@ -1929,58 +1946,61 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return myself;
   }
 
-  /**
-   * Overrides an error message which would be shown when differences for the giving type while comparison occurred with
-   * the giving error message.
-   * <p>
-   * Message registered with this method have less precedence than the ones registered with {@link #withErrorMessageForFields(String, String...)}.
-   * <p>
-   * In case of {@code null} as message the default error message will be used (See
-   * {@link ComparisonDifference#DEFAULT_TEMPLATE}).
-   * <p>
-   * Example:
-   * <pre><code class='java'> public class TolkienCharacter {
-   *   String name;
-   *   double height;
-   * }
-   *
-   * TolkienCharacter frodo = new TolkienCharacter(&quot;Frodo&quot;, 1.2);
-   * TolkienCharacter tallerFrodo = new TolkienCharacter(&quot;Frodon&quot;, 1.4);
-   *
-   * String message = &quot;Double field differ.&quot;;
-   *
-   * // assertion fails
-   * assertThat(frodo).usingRecursiveComparison()
-   *                  .withErrorMessageForType(message, Double.class)
-   *                  .isEqualTo(tallerFrodo);</code></pre>
-   * and the error will report the height field with the given overridden message instead of the one computed by AssertJ as with the name error:
-   * <pre><code>
-   * Expecting actual:
-   *   TolkienCharacter [name=Frodo, height=1.2]
-   * to be equal to:
-   *   TolkienCharacter [name=Frodon, height=1.4]
-   * when recursively comparing field by field, but found the following 2 differences:
-   * 
-   * Double field differ.
-   * 
-   * field/property 'name' differ:
-   * - actual value  : "Frodo"
-   * - expected value: "Frodon"
-   * 
-   * The recursive comparison was performed with this configuration:
-   * - no overridden equals methods were used in the comparison (except for java types)
-   * - these types were compared with the following comparators:
-   *   - java.lang.Double -&gt; DoubleComparator[precision=1.0E-15]
-   *   - java.lang.Float -&gt; FloatComparator[precision=1.0E-6]
-   *   - java.nio.file.Path -&gt; lexicographic comparator (Path natural order)
-   * - actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).
-   * - these types had overridden error messages:
-   *   - height</code></pre>
-   *
-   * @param message the error message that will be thrown when comparison error occurred.
-   * @param type the type the error message should be used for.
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// Overrides an error message which would be shown when differences for the giving type while comparison occurred
+  /// with the giving error message.
+  ///
+  /// Message registered with this method have less precedence than the ones registered with
+  /// [#withErrorMessageForFields(String, String...)].
+  ///
+  /// In case of `null` as message the default error message will be used (See
+  /// [ComparisonDifference#DEFAULT_TEMPLATE]).
+  ///
+  /// Example:
+  /// ```java
+  /// public class TolkienCharacter {
+  ///   String name;
+  ///   double height;
+  /// }
+  ///
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 1.2);
+  /// TolkienCharacter tallerFrodo = new TolkienCharacter("Frodon", 1.4);
+  ///
+  /// String message = "Double field differ.";
+  ///
+  /// // assertion fails
+  /// assertThat(frodo).usingRecursiveComparison()
+  ///                  .withErrorMessageForType(message, Double.class)
+  ///                  .isEqualTo(tallerFrodo);
+  /// ```
+  /// and the error will report the height field with the given overridden message instead of the one computed by
+  /// AssertJ as with the name error:
+  /// ```java
+  /// Expecting actual:
+  ///   TolkienCharacter [name=Frodo, height=1.2]
+  /// to be equal to:
+  ///   TolkienCharacter [name=Frodon, height=1.4]
+  /// when recursively comparing field by field, but found the following 2 differences:
+  ///
+  /// Double field differ.
+  ///
+  /// field/property 'name' differ:
+  /// - actual value  : "Frodo"
+  /// - expected value: "Frodon"
+  ///
+  /// The recursive comparison was performed with this configuration:
+  /// - no overridden equals methods were used in the comparison (except for java types)
+  /// - these types were compared with the following comparators:
+  ///   - java.lang.Double -> DoubleComparator[precision=1.0E-15]
+  ///   - java.lang.Float -> FloatComparator[precision=1.0E-6]
+  ///   - java.nio.file.Path -> lexicographic comparator (Path natural order)
+  /// - actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).
+  /// - these types had overridden error messages:
+  ///   - height
+  /// ```
+  ///
+  /// @param message the error message that will be thrown when comparison error occurred.
+  /// @param type the type the error message should be used for.
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   @CheckReturnValue
   public SELF withErrorMessageForType(String message, Class<?> type) {
     recursiveComparisonConfiguration.registerErrorMessageForType(message, type);

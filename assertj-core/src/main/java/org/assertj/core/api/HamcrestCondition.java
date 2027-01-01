@@ -42,37 +42,33 @@ public class HamcrestCondition<T> extends Condition<T> {
 
   private Matcher<? extends T> matcher;
 
-  /**
-   * Constructs a {@link Condition} using the matcher given as a parameter.
-   *
-   * @param matcher the Hamcrest matcher to use as a condition
-   */
+  /// Constructs a [Condition] using the matcher given as a parameter.
+  ///
+  /// @param matcher the Hamcrest matcher to use as a condition
   public HamcrestCondition(Matcher<? extends T> matcher) {
     this.matcher = matcher;
     as("%s", describeMatcher());
   }
 
-  /**
-   * Constructs a {@link Condition} using the matcher given as a parameter.
-   * <p>
-   * Example:
-   * <pre><code class='java'> import static org.assertj.core.api.Assertions.assertThat;
-   * import static org.assertj.core.api.HamcrestCondition.matching;
-   * import static org.hamcrest.core.StringContains.containsString;
-   *
-   * assertThat(&quot;abc&quot;).is(matching(containsString(&quot;a&quot;)));</code></pre>
-   *
-   * @param <T> the type the condition is about
-   * @param matcher the Hamcrest matcher to use as a condition
-   * @return the built {@link HamcrestCondition}
-   */
+  /// Constructs a [Condition] using the matcher given as a parameter.
+  ///
+  /// Example:
+  /// ```java
+  /// import static org.assertj.core.api.Assertions.assertThat;
+  /// import static org.assertj.core.api.HamcrestCondition.matching;
+  /// import static org.hamcrest.core.StringContains.containsString;
+  ///
+  /// assertThat("abc").is(matching(containsString("a")));
+  /// ```
+  ///
+  /// @param <T> the type the condition is about
+  /// @param matcher the Hamcrest matcher to use as a condition
+  /// @return the built [HamcrestCondition]
   public static <T> HamcrestCondition<T> matching(Matcher<? extends T> matcher) {
     return new HamcrestCondition<>(matcher);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public boolean matches(T value) {
     return matcher.matches(value);

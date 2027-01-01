@@ -33,9 +33,7 @@ import org.assertj.core.description.TextDescription;
  */
 public class Condition<T> implements Descriptable<Condition<T>> {
 
-  /**
-   * Describes the condition status after being evaluated.
-   */
+  /// Describes the condition status after being evaluated.
   public enum Status {
     /** The condition matched. */
     SUCCESS("[✓]"),
@@ -60,91 +58,82 @@ public class Condition<T> implements Descriptable<Condition<T>> {
   // might not be used
   private Predicate<T> predicate;
 
-  /**
-   * Creates a new <code>{@link Condition}</code>. The default description of this condition will the simple name of the
-   * condition's class.
-   */
+  /// Creates a new [Condition]. The default description of this condition will the simple name of the
+  /// condition's class.
   public Condition() {
     as(getClass().getSimpleName());
   }
 
-  /**
-   * Creates a new <code>{@link Condition}</code>.
-   *
-   * @param description the description of this condition.
-   * @throws NullPointerException if the given description is {@code null}.
-   */
+  /// Creates a new [Condition].
+  ///
+  /// @param description the description of this condition.
+  /// @throws NullPointerException if the given description is `null`.
   public Condition(String description) {
     as(description);
   }
 
-  /**
-   * Creates a new <code>{@link Condition}</code> with the given {@link Predicate}, the built Condition will be met if
-   * the Predicate is.
-   *
-   * <p>
-   * You must give a description, it will be used to build a nice error message when the condition fails, you can pass
-   * args to build the description as in {@link String#format(String, Object...)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // build condition with Predicate&lt;String&gt; and set description using String#format pattern.
-   * Condition&lt;String&gt; fairyTale = new Condition&lt;String&gt;(s -&gt; s.startsWith("Once upon a time"), "a %s tale", "fairy");
-   *
-   * String littleRedCap = "Once upon a time there was a dear little girl ...";
-   * assertThat(littleRedCap).is(fairyTale);</code></pre>
-   *
-   * Error message example:
-   * <pre><code class='java'> // unfortunately this assertion fails ... but contact me if you can make it pass :)
-   * assertThat("life").is(fairyTale);
-   * // error message
-   * Expecting:
-   *  &lt;"life"&gt;
-   * to be &lt;a fairy tale&gt;</code></pre>
-   *
-   * @param predicate the {@link Predicate} used to build the condition.
-   * @param description the description of this condition.
-   * @param args optional parameter if description is a format String.
-   * @throws NullPointerException if the given {@link Predicate} is {@code null}.
-   * @throws NullPointerException if the given description is {@code null}.
-   */
+  /// Creates a new [Condition] with the given [Predicate], the built Condition will be met if
+  /// the Predicate is.
+  ///
+  /// You must give a description, it will be used to build a nice error message when the condition fails, you can pass
+  /// args to build the description as in [String#format(String, Object...)].
+  ///
+  /// Example:
+  /// ```java
+  /// // build condition with Predicate<String> and set description using String#format pattern.
+  /// Condition<String> fairyTale = new Condition<String>(s -> s.startsWith("Once upon a time"), "a %s tale", "fairy");
+  ///
+  /// String littleRedCap = "Once upon a time there was a dear little girl ...";
+  /// assertThat(littleRedCap).is(fairyTale);
+  /// ```
+  ///
+  /// Error message example:
+  /// ```java
+  /// // unfortunately this assertion fails ... but contact me if you can make it pass :)
+  /// assertThat("life").is(fairyTale);
+  /// // error message
+  /// Expecting:
+  ///  <"life">
+  /// to be <a fairy tale>
+  /// ```
+  ///
+  /// @param predicate the [Predicate] used to build the condition.
+  /// @param description the description of this condition.
+  /// @param args optional parameter if description is a format String.
+  /// @throws NullPointerException if the given [Predicate] is `null`.
+  /// @throws NullPointerException if the given description is `null`.
   public Condition(Predicate<T> predicate, String description, Object... args) {
     checkPredicate(predicate);
     this.predicate = predicate;
     this.description = new TextDescription(description, args);
   }
 
-  /**
-   * Creates a new <code>{@link Condition}</code>.
-   *
-   * @param description the description of this condition.
-   * @throws NullPointerException if the given description is {@code null}.
-   */
+  /// Creates a new [Condition].
+  ///
+  /// @param description the description of this condition.
+  /// @throws NullPointerException if the given description is `null`.
   public Condition(Description description) {
     as(description);
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public Condition<T> describedAs(Description newDescription) {
     description = Description.emptyIfNull(newDescription);
     return this;
   }
 
-  /**
-   * Returns the description of this condition.
-   *
-   * @return the description of this condition.
-   */
+  /// Returns the description of this condition.
+  ///
+  /// @return the description of this condition.
   public Description description() {
     return description;
   }
 
-  /**
-   * Returns the description of this condition with its status failed or success.
-   *
-   * @param actual the instance to evaluate the condition status against.
-   * @return the description of this condition with its status.
-   */
+  /// Returns the description of this condition with its status failed or success.
+  ///
+  /// @param actual the instance to evaluate the condition status against.
+  /// @return the description of this condition with its status.
   public Description conditionDescriptionWithStatus(T actual) {
     Status status = status(actual);
     return new TextDescription("%s %s", status.label, description().value());
@@ -160,12 +149,10 @@ public class Condition<T> implements Descriptable<Condition<T>> {
     return matches(actual) ? SUCCESS : FAIL;
   }
 
-  /**
-   * Verifies that the given value satisfies this condition.
-   *
-   * @param value the value to verify.
-   * @return {@code true} if the given value satisfies this condition; {@code false} otherwise.
-   */
+  /// Verifies that the given value satisfies this condition.
+  ///
+  /// @param value the value to verify.
+  /// @return `true` if the given value satisfies this condition; `false` otherwise.
   public boolean matches(T value) {
     checkPredicate(predicate);
     return predicate.test(value);

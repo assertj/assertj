@@ -26,69 +26,64 @@ package org.assertj.core.api;
  */
 public interface ExtensionPoints<SELF extends ExtensionPoints<SELF, ACTUAL>, ACTUAL> {
 
-  /**
-   * Verifies that the actual value satisfies the given condition. This method is an alias for
-   * <code>{@link #has(Condition)}</code>.
-   * @param condition the given condition.
-   * @return {@code this ExtensionPoints} object.
-   * @throws NullPointerException if the given condition is {@code null}.
-   * @throws AssertionError if the actual value does not satisfy the given condition.
-   * @see #has(Condition)
-   */
+  /// Verifies that the actual value satisfies the given condition. This method is an alias for
+  /// [#has(Condition)].
+  ///
+  /// @param condition the given condition.
+  /// @return `this ExtensionPoints` object.
+  /// @throws NullPointerException if the given condition is `null`.
+  /// @throws AssertionError if the actual value does not satisfy the given condition.
+  /// @see #has(Condition)
   SELF is(Condition<? super ACTUAL> condition);
 
-  /**
-   * Verifies that the actual value does not satisfy the given condition. This method is an alias for
-   * <code>{@link #doesNotHave(Condition)}</code>.
-   * @param condition the given condition.
-   * @return {@code this ExtensionPoints} object.
-   * @throws NullPointerException if the given condition is {@code null}.
-   * @throws AssertionError if the actual value satisfies the given condition.
-   * @see #isNot(Condition)
-   */
+  /// Verifies that the actual value does not satisfy the given condition. This method is an alias for
+  /// [#doesNotHave(Condition)].
+  ///
+  /// @param condition the given condition.
+  /// @return `this ExtensionPoints` object.
+  /// @throws NullPointerException if the given condition is `null`.
+  /// @throws AssertionError if the actual value satisfies the given condition.
+  /// @see #isNot(Condition)
   SELF isNot(Condition<? super ACTUAL> condition);
 
-  /**
-   * Verifies that the actual value satisfies the given condition. This method is an alias for <code>{@link #is(Condition)}</code>
-   * .
-   * @param condition the given condition.
-   * @return {@code this ExtensionPoints} object.
-   * @throws NullPointerException if the given condition is {@code null}.
-   * @throws AssertionError if the actual value does not satisfy the given condition.
-   * @see #is(Condition)
-   */
+  /// Verifies that the actual value satisfies the given condition. This method is an alias for [#is(Condition)]
+  /// .
+  ///
+  /// @param condition the given condition.
+  /// @return `this ExtensionPoints` object.
+  /// @throws NullPointerException if the given condition is `null`.
+  /// @throws AssertionError if the actual value does not satisfy the given condition.
+  /// @see #is(Condition)
   SELF has(Condition<? super ACTUAL> condition);
 
-  /**
-   * Verifies that the actual value does not satisfy the given condition. This method is an alias for
-   * <code>{@link #isNot(Condition)}</code>.
-   * @param condition the given condition.
-   * @return {@code this ExtensionPoints} object.
-   * @throws NullPointerException if the given condition is {@code null}.
-   * @throws AssertionError if the actual value satisfies the given condition.
-   * @see #isNot(Condition)
-   */
+  /// Verifies that the actual value does not satisfy the given condition. This method is an alias for
+  /// [#isNot(Condition)].
+  ///
+  /// @param condition the given condition.
+  /// @return `this ExtensionPoints` object.
+  /// @throws NullPointerException if the given condition is `null`.
+  /// @throws AssertionError if the actual value satisfies the given condition.
+  /// @see #isNot(Condition)
   SELF doesNotHave(Condition<? super ACTUAL> condition);
 
-  /**
-   * Verifies that the actual value satisfies the given condition. This method is an alias for <code>{@link #is(Condition)}</code>.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Given
-   * Condition&lt;String&gt; fairyTale = new Condition&lt;&gt;(s -&gt; s.startsWith("Once upon a time"), "fairy tale start");
-   * // When
-   * String littleRedCap = "Once upon a time there was a dear little girl ...";
-   * // Then
-   * assertThat(littleRedCap).satisfies(fairyTale);</code></pre>
-   *
-   * @param condition the given condition.
-   * @return {@code this ExtensionPoints} object.
-   * @throws NullPointerException if the given condition is {@code null}.
-   * @throws AssertionError if the actual value does not satisfy the given condition.
-   * @see #is(Condition)
-   *
-   * @since 3.11
-   */
+  /// Verifies that the actual value satisfies the given condition. This method is an alias for [#is(Condition)].
+  ///
+  /// Example:
+  /// ```java
+  /// // Given
+  /// Condition<String> fairyTale = new Condition<>(s -> s.startsWith("Once upon a time"), "fairy tale start");
+  /// // When
+  /// String littleRedCap = "Once upon a time there was a dear little girl ...";
+  /// // Then
+  /// assertThat(littleRedCap).satisfies(fairyTale);
+  /// ```
+  ///
+  /// @param condition the given condition.
+  /// @return `this ExtensionPoints` object.
+  /// @throws NullPointerException if the given condition is `null`.
+  /// @throws AssertionError if the actual value does not satisfy the given condition.
+  /// @see #is(Condition)
+  /// @since 3.11
   SELF satisfies(Condition<? super ACTUAL> condition);
 
 }

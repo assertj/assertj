@@ -54,7 +54,7 @@ public class NotThrownAssert implements Descriptable<NotThrownAssert> {
     assertThat(throwable).as(description).doesNotThrowAnyException();
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public NotThrownAssert describedAs(Description description) {

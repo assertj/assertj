@@ -21,97 +21,91 @@ import org.assertj.core.description.Description;
 import org.assertj.core.description.LazyTextDescription;
 import org.assertj.core.description.TextDescription;
 
-/**
- * An object that has a description.
- *
- * @param <SELF> the "self" type of this assertion class.
- *
- * @author Alex Ruiz
- * @author Yvonne Wang
- * @author Mikhail Mazursky
- */
+/// An object that has a description.
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
+/// @author Mikhail Mazursky
+/// @param <SELF> the "self" type of this assertion class.
 public interface Descriptable<SELF> {
 
-  /**
-   * Sets the description of the assertion that is going to be called after.
-   * <p>
-   * You must set it <b>before</b> calling the assertion otherwise it is ignored as the failing assertion breaks
-   * the chained call by throwing an AssertionError.
-   * <p>
-   * The description follows {@link String#format(String, Object...)} syntax.
-   * <p>
-   * Example :
-   * <pre><code class='java'> try {
-   *   // set an incorrect age to Mr Frodo which is really 33 years old.
-   *   frodo.setAge(50);
-   *   // specify a test description (call as() before the assertion !), it supports String format syntax.
-   *   assertThat(frodo.getAge()).as(&quot;check %s's age&quot;, frodo.getName()).isEqualTo(33);
-   * } catch (AssertionError e) {
-   *   assertThat(e).hasMessage(&quot;[check Frodo's age]\n
-   *                             expected: 33\n
-   *                              but was: 50&quot;);
-   * }</code></pre>
-   *
-   * @param description the new description to set.
-   * @param args optional parameter if description is a format String.
-   * @return {@code this} object.
-   * @throws NullPointerException if the description is {@code null}.
-   * @see #describedAs(String, Object...)
-   */
+  /// Sets the description of the assertion that is going to be called after.
+  ///
+  /// You must set it **before** calling the assertion otherwise it is ignored as the failing assertion breaks
+  /// the chained call by throwing an AssertionError.
+  ///
+  /// The description follows [String#format(String, Object...)] syntax.
+  ///
+  /// Example :
+  /// ```java
+  /// try {
+  ///   // set an incorrect age to Mr Frodo which is really 33 years old.
+  ///   frodo.setAge(50);
+  ///   // specify a test description (call as() before the assertion !), it supports String format syntax.
+  ///   assertThat(frodo.getAge()).as("check %s's age", frodo.getName()).isEqualTo(33);
+  /// } catch (AssertionError e) {
+  ///   assertThat(e).hasMessage("[check Frodo's age]\n
+  ///                             expected: 33\n
+  ///                              but was: 50");
+  /// }
+  /// ```
+  ///
+  /// @param description the new description to set.
+  /// @param args optional parameter if description is a format String.
+  /// @return `this` object.
+  /// @throws NullPointerException if the description is `null`.
+  /// @see #describedAs(String, Object...)
   default SELF as(String description, Object... args) {
     return describedAs(description, args);
   }
 
-  /**
-   * Lazily specifies the description of the assertion that is going to be called, the given description is <b>not</b> evaluated
-   * if the assertion succeeds.
-   * <p>
-   * The description must be set <b>before</b> calling the assertion otherwise it is ignored as the failing assertion breaks
-   * the chained call by throwing an AssertionError.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // set an incorrect age to Mr Frodo which we all know is 33 years old.
-   * frodo.setAge(50);
-   *
-   * // the lazy test description is <b>not</b> evaluated as the assertion succeeds
-   * assertThat(frodo.getAge()).as(() -&gt; &quot;check Frodo's age&quot;).isEqualTo(50);
-   *
-   * try
-   * {
-   *   // the lazy test description is evaluated as the assertion fails
-   *   assertThat(frodo.getAge()).as(() -&gt; &quot;check Frodo's age&quot;).isEqualTo(33);
-   * }
-   * catch (AssertionError e)
-   * {
-   *   assertThat(e).hasMessage(&quot;[check Frodo's age]\n
-   *                             expected: 33\n
-   *                              but was: 50&quot;);
-   * }</code></pre>
-   *
-   * @param descriptionSupplier the description {@link Supplier}.
-   * @return {@code this} object.
-   * @throws IllegalStateException if the descriptionSupplier is {@code null} when evaluated.
-   */
+  /// Lazily specifies the description of the assertion that is going to be called, the given description is **not**
+  /// evaluated if the assertion succeeds.
+  ///
+  /// The description must be set **before** calling the assertion otherwise it is ignored as the failing assertion
+  /// breaks the chained call by throwing an AssertionError.
+  ///
+  /// Example :
+  /// ```java
+  /// // set an incorrect age to Mr Frodo which we all know is 33 years old.
+  /// frodo.setAge(50);
+  ///
+  /// // the lazy test description is not evaluated as the assertion succeeds
+  /// assertThat(frodo.getAge()).as(() -> "check Frodo's age").isEqualTo(50);
+  ///
+  /// try
+  /// {
+  ///   // the lazy test description is evaluated as the assertion fails
+  ///   assertThat(frodo.getAge()).as(() -> "check Frodo's age").isEqualTo(33);
+  /// }
+  /// catch (AssertionError e)
+  /// {
+  ///   assertThat(e).hasMessage("[check Frodo's age]\n
+  ///                             expected: 33\n
+  ///                              but was: 50");
+  /// }
+  /// ```
+  ///
+  /// @param descriptionSupplier the description [Supplier].
+  /// @return `this` object.
+  /// @throws IllegalStateException if the descriptionSupplier is `null` when evaluated.
   default SELF as(final Supplier<String> descriptionSupplier) {
     return describedAs(descriptionSupplier);
   }
 
-  /**
-   * Sets the description of the assertion that is going to be called after.
-   * <p>
-   * You must set it <b>before</b> calling the assertion otherwise it is ignored as the failing assertion breaks
-   * the chained call by throwing an AssertionError.
-   * <p>
-   * This overloaded version of "describedAs" offers more flexibility than the one taking a {@code String} by allowing
-   * users to pass their own implementation of a description. For example, a description that creates its value lazily,
-   * only when an assertion failure occurs.
-   * </p>
-   *
-   * @param description the new description to set.
-   * @return {@code this} object.
-   * @throws NullPointerException if the description is {@code null}.
-   * @see #describedAs(Description)
-   */
+  /// Sets the description of the assertion that is going to be called after.
+  ///
+  /// You must set it **before** calling the assertion otherwise it is ignored as the failing assertion breaks
+  /// the chained call by throwing an AssertionError.
+  ///
+  /// This overloaded version of "describedAs" offers more flexibility than the one taking a `String` by allowing
+  /// users to pass their own implementation of a description. For example, a description that creates its value lazily,
+  /// only when an assertion failure occurs.
+  ///
+  /// @param description the new description to set.
+  /// @return `this` object.
+  /// @throws NullPointerException if the description is `null`.
+  /// @see #describedAs(Description)
   default SELF as(Description description) {
     return describedAs(description);
   }
@@ -134,54 +128,51 @@ public interface Descriptable<SELF> {
     return describedAs(new TextDescription(description, args));
   }
 
-  /**
-   * Lazily specifies the description of the assertion that is going to be called, the given description is <b>not</b> evaluated
-   * if the assertion succeeds.
-   * <p>
-   * The description must be set <b>before</b> calling the assertion otherwise it is ignored as the failing assertion breaks
-   * the chained call by throwing an AssertionError.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // set an incorrect age to Mr Frodo which we all know is 33 years old.
-   * frodo.setAge(50);
-   *
-   * // the lazy test description is <b>not</b> evaluated as the assertion succeeds
-   * assertThat(frodo.getAge()).as(() -&gt; &quot;check Frodo's age&quot;).isEqualTo(50);
-   *
-   * try
-   * {
-   *   // the lazy test description is evaluated as the assertion fails
-   *   assertThat(frodo.getAge()).as(() -&gt; &quot;check Frodo's age&quot;).isEqualTo(33);
-   * }
-   * catch (AssertionError e)
-   * {
-   *   assertThat(e).hasMessage(&quot;[check Frodo's age]\n
-   *                             expected: 33\n
-   *                              but was: 50&quot;);
-   * }</code></pre>
-   *
-   * @param descriptionSupplier the description {@link Supplier}.
-   * @return {@code this} object.
-   * @throws IllegalStateException if the descriptionSupplier is {@code null} when evaluated.
-   */
+  /// Lazily specifies the description of the assertion that is going to be called, the given description is **not**
+  /// evaluated if the assertion succeeds.
+  ///
+  /// The description must be set **before** calling the assertion otherwise it is ignored as the failing assertion
+  /// breaks the chained call by throwing an AssertionError.
+  ///
+  /// Example :
+  /// ```java
+  /// // set an incorrect age to Mr Frodo which we all know is 33 years old.
+  /// frodo.setAge(50);
+  ///
+  /// // the lazy test description is not evaluated as the assertion succeeds
+  /// assertThat(frodo.getAge()).as(() -> "check Frodo's age").isEqualTo(50);
+  ///
+  /// try
+  /// {
+  ///   // the lazy test description is evaluated as the assertion fails
+  ///   assertThat(frodo.getAge()).as(() -> "check Frodo's age").isEqualTo(33);
+  /// }
+  /// catch (AssertionError e)
+  /// {
+  ///   assertThat(e).hasMessage("[check Frodo's age]\n
+  ///                             expected: 33\n
+  ///                              but was: 50");
+  /// }
+  /// ```
+  ///
+  /// @param descriptionSupplier the description [Supplier].
+  /// @return `this` object.
+  /// @throws IllegalStateException if the descriptionSupplier is `null` when evaluated.
   default SELF describedAs(final Supplier<String> descriptionSupplier) {
     return describedAs(new LazyTextDescription(descriptionSupplier));
   }
 
-  /**
-   * Sets the description of the assertion that is going to be called after.
-   * <p>
-   * You must set it <b>before</b> calling the assertion otherwise it is ignored as the failing assertion breaks
-   * the chained call by throwing an AssertionError.
-   * <p>
-   * This overloaded version of "describedAs" offers more flexibility than the one taking a {@code String} by allowing
-   * users to pass their own implementation of a description. For example, a description that creates its value lazily,
-   * only when an assertion failure occurs.
-   * </p>
-   *
-   * @param description the new description to set.
-   * @return {@code this} object.
-   * @throws NullPointerException if the description is {@code null}.
-   */
+  /// Sets the description of the assertion that is going to be called after.
+  ///
+  /// You must set it **before** calling the assertion otherwise it is ignored as the failing assertion breaks
+  /// the chained call by throwing an AssertionError.
+  ///
+  /// This overloaded version of "describedAs" offers more flexibility than the one taking a `String` by allowing
+  /// users to pass their own implementation of a description. For example, a description that creates its value lazily,
+  /// only when an assertion failure occurs.
+  ///
+  /// @param description the new description to set.
+  /// @return `this` object.
+  /// @throws NullPointerException if the description is `null`.
   SELF describedAs(Description description);
 }

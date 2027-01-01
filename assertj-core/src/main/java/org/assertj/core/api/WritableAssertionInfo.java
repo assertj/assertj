@@ -25,19 +25,16 @@ import static org.assertj.core.util.Strings.quote;
 import java.util.function.Supplier;
 
 import org.assertj.core.description.Description;
-import org.assertj.core.description.EmptyTextDescription;
 import org.assertj.core.description.TextDescription;
 import org.assertj.core.presentation.BinaryRepresentation;
 import org.assertj.core.presentation.HexadecimalRepresentation;
 import org.assertj.core.presentation.Representation;
 import org.assertj.core.presentation.UnicodeRepresentation;
 
-/**
- * Writable information about an assertion.
- *
- * @author Alex Ruiz
- * @author Yvonne Wang
- */
+/// Writable information about an assertion.
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
 public class WritableAssertionInfo implements AssertionInfo {
 
   private static final String EMPTY_STRING = "";
@@ -61,9 +58,7 @@ public class WritableAssertionInfo implements AssertionInfo {
     useRepresentation(CONFIGURATION_PROVIDER.representation());
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public String overridingErrorMessage() {
     // at this point we can have only one of overridingErrorMessageSupplier or overridingErrorMessage
@@ -106,28 +101,22 @@ public class WritableAssertionInfo implements AssertionInfo {
     return message == null ? null : formatIfArgs(message);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public Description description() {
     return description;
   }
 
-  /**
-   * Returns the text of this object's description, it is an empty String if no description was set.
-   *
-   * @return the text of this object's description.
-   */
+  /// Returns the text of this object's description, it is an empty String if no description was set.
+  ///
+  /// @return the text of this object's description.
   public String descriptionText() {
     return description == null ? EMPTY_STRING : description.value();
   }
 
-  /**
-   * Returns whether the text of this object's description was set.
-   *
-   * @return whether the text of this object's description was set.
-   */
+  /// Returns whether the text of this object's description was set.
+  ///
+  /// @return whether the text of this object's description was set.
   public boolean hasDescription() {
     return description != null && !isNullOrEmpty(description.value());
   }
@@ -153,21 +142,17 @@ public class WritableAssertionInfo implements AssertionInfo {
     description = new TextDescription(newDescription, args);
   }
 
-  /**
-   * Sets the description of an assertion, if given null an empty {@link Description} is set.
-   * <p>
-   * To remove or clear the description, pass a <code>{@link EmptyTextDescription}</code> as
-   * argument.
-   *
-   * @param newDescription the new description.
-   */
+  /// Sets the description of an assertion, if given null an empty [Description] is set.
+  ///
+  /// To remove or clear the description, pass a [org.assertj.core.description.EmptyTextDescription] as
+  /// argument.
+  ///
+  /// @param newDescription the new description.
   public void description(Description newDescription) {
     description = Description.emptyIfNull(newDescription);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public Representation representation() {
     return representation;
@@ -209,9 +194,7 @@ public class WritableAssertionInfo implements AssertionInfo {
     return info.hasDescription() ? info.descriptionText() : newDescription;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public String toString() {
     String format = "%s[overridingErrorMessage=%s, description=%s, representation=%s]";

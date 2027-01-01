@@ -89,26 +89,23 @@ public class ComparatorFactory {
     };
   }
 
-  /**
-   * Convert to a precise BigDecimal object using an intermediate String.
-   *
-   * @param <T> type of expected and precision, which should be the subclass of java.lang.Number and java.lang.Comparable
-   * @param number the Number to convert
-   * @return the built BigDecimal
-   */
+  /// Convert to a precise BigDecimal object using an intermediate String.
+  ///
+  /// @param <T> type of expected and precision, which should be the subclass of java.lang.Number and
+  ///          java.lang.Comparable
+  /// @param number the Number to convert
+  /// @return the built BigDecimal
   private static <T extends Number> BigDecimal asBigDecimal(T number) {
     return new BigDecimal(String.valueOf(number));
   }
 
-  /**
-   * Returns true if the abs(expected - precision) is &lt;= precision, false otherwise.
-   * @param actual    the actual value
-   * @param expected  the expected value
-   * @param precision the acceptable precision
-   *
-   * @param <T> type of number to compare including the precision
-   * @return whether true if the abs(expected - precision) is &lt;= precision, false otherwise.
-   */
+  /// Returns true if the abs(expected - precision) is <= precision, false otherwise.
+  ///
+  /// @param actual the actual value
+  /// @param expected the expected value
+  /// @param precision the acceptable precision
+  /// @param <T> type of number to compare including the precision
+  /// @return whether true if the abs(expected - precision) is <= precision, false otherwise.
   private static <T extends Number> boolean isWithinPrecision(T actual, T expected, T precision) {
     BigDecimal expectedBigDecimal = asBigDecimal(expected);
     BigDecimal actualBigDecimal = asBigDecimal(actual);
