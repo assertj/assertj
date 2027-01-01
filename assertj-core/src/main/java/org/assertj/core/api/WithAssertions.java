@@ -2505,38 +2505,40 @@ public interface WithAssertions extends InstanceOfAssertFactories {
     return Assertions.assertThatThrownBySupplier(supplier, description, args);
   }
 
-  /**
-   * Allows to capture and then assert on a {@link Throwable} like {@code assertThatThrownBy(ThrowingCallable)} but this method
-   * let you set the assertion description the same way you do with {@link AbstractAssert#as(String, Object...) as(String, Object...)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> {@literal @}Test
-   *  public void testException() {
-   *    // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
-   *    assertThatThrownBy(() -&gt; { throw new IOException("boom!") }, "Test explosive code")
-   *             .isInstanceOf(IOException.class)
-   *             .hasMessageContaining("boom");
-   * }</code></pre>
-   *
-   * If the provided {@link ThrowingCallable ThrowingCallable} does not raise an exception, an error is immediately thrown.
-   * <p>
-   * The test description provided is honored but not the one with {@link AbstractAssert#as(String, Object...) as(String, Object...)}, example:
-   * <pre><code class='java'> // assertion will fail but "display me" won't appear in the error message
-   * assertThatThrownBy(() -&gt; {}).as("display me")
-   *                             .isInstanceOf(Exception.class);
-   *
-   * // assertion will fail AND "display me" will appear in the error message
-   * assertThatThrownBy(() -&gt; {}, "display me")
-   *                             .isInstanceOf(Exception.class);</code></pre>
-   *
-   * @param shouldRaiseThrowable The {@link ThrowingCallable} or lambda with the code that should raise the throwable.
-   * @param description the new description to set.
-   * @param args optional parameter if description is a format String.
-   *
-   * @return the created {@link ThrowableAssert}.
-   *
-   * @since 3.9.0
-   */
+  /// Allows to capture and then assert on a [Throwable] like `assertThatThrownBy(ThrowingCallable)` but this method let
+  /// you set the assertion description the same way you do with
+  /// [as(String, Object...)][AbstractAssert#as(String, Object...)].
+  ///
+  /// Example:
+  /// ```java annotated
+  /// @Test
+  /// public void testException() {
+  ///   // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
+  ///   assertThatThrownBy(() -> { throw new IOException("boom!") }, "Test explosive code")
+  ///            .isInstanceOf(IOException.class)
+  ///            .hasMessageContaining("boom");
+  /// }
+  /// ```
+  ///
+  /// If the provided [ThrowingCallable][ThrowingCallable] does not raise an exception, an error is immediately thrown.
+  ///
+  /// The test description provided is honored but not the one with
+  /// [as(String, Object...)][AbstractAssert#as(String, Object...)], example:
+  /// ```java
+  /// // assertion will fail but "display me" won't appear in the error message
+  /// assertThatThrownBy(() -> {}).as("display me")
+  ///                             .isInstanceOf(Exception.class);
+  ///
+  /// // assertion will fail AND "display me" will appear in the error message
+  /// assertThatThrownBy(() -> {}, "display me")
+  ///                                           .isInstanceOf(Exception.class);
+  /// ```
+  ///
+  /// @param shouldRaiseThrowable The [ThrowingCallable] or lambda with the code that should raise the throwable.
+  /// @param description the new description to set.
+  /// @param args optional parameter if description is a format String.
+  /// @return the created [ThrowableAssert].
+  /// @since 3.9.0
   @CanIgnoreReturnValue
   default AbstractThrowableAssert<?, ? extends Throwable> assertThatThrownBy(ThrowingCallable shouldRaiseThrowable,
                                                                              String description, Object... args) {
@@ -2647,32 +2649,32 @@ public interface WithAssertions extends InstanceOfAssertFactories {
     return assertThat(actual).satisfies(requirements);
   }
 
-  /**
-   * Allows catching a {@link Throwable} more easily when used with Java 8 lambdas.
-   * <p>
-   * This caught {@link Throwable} can then be asserted.
-   * <p>
-   * If no throwable is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * If you need to assert on the real type of Throwable caught (e.g. IOException), use
-   * {@link #catchThrowableOfType(Class, ThrowingCallable)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>{@literal @}Test
-   * public void testException() {
-   *   // when
-   *   Throwable thrown = catchThrowable(() -&gt; { throw new Exception("boom!"); });
-   *
-   *   // then
-   *   assertThat(thrown).isInstanceOf(Exception.class)
-   *                     .hasMessageContaining("boom");
-   * } </code></pre>
-   *
-   * @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
-   * @return The captured throwable.
-   * @throws AssertionError if shouldRaiseThrowable did not throw any throwable.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   */
+  /// Allows catching a [Throwable] more easily when used with Java 8 lambdas.
+  ///
+  /// This caught [Throwable] can then be asserted.
+  ///
+  /// If no throwable is thrown, this method throws an [AssertionError].
+  ///
+  /// If you need to assert on the real type of Throwable caught (e.g. IOException), use
+  /// [#catchThrowableOfType(Class, ThrowingCallable)].
+  ///
+  /// Example:
+  /// ```java annotated
+  /// @Test
+  /// public void testException() {
+  ///   // when
+  ///   Throwable thrown = catchThrowable(() -> { throw new Exception("boom!"); });
+  ///
+  ///   // then
+  ///   assertThat(thrown).isInstanceOf(Exception.class)
+  ///                     .hasMessageContaining("boom");
+  /// }
+  /// ```
+  ///
+  /// @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
+  /// @return The captured throwable.
+  /// @throws AssertionError if shouldRaiseThrowable did not throw any throwable.
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
   default Throwable catchThrowable(final ThrowingCallable shouldRaiseThrowable) {
     return Assertions.catchThrowable(shouldRaiseThrowable);
   }

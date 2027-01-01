@@ -1023,60 +1023,61 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     return myself;
   }
 
-  /**
-   * This method instructs the recursive comparison to compare recursively all fields including the one whose type have overridden equals,
-   * <b>except fields with java types</b> (at some point we need to compare something!).
-   * <p>
-   * Since 3.17.0 this is the default behavior for recursive comparisons, to revert to the previous behavior call {@link #usingOverriddenEquals()}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   *
-   *   // only compares number, ouch!
-   *   {@literal @}Override
-   *   public boolean equals(final Object other) {
-   *     if (!(other instanceof Address)) return false;
-   *     Address castOther = (Address) other;
-   *     return Objects.equals(number, castOther.number);
-   *   }
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person sherlock2 = new Person("Sherlock", 1.80);
-   * sherlock2.home.address.street = "Butcher Street";
-   * sherlock2.home.address.number = 221;
-   *
-   * // Assertion succeeds because:
-   * // - overridden equals are used
-   * // - Address has overridden equals and does not compare street fields.
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .usingOverriddenEquals()
-   *                     .isEqualTo(sherlock2);
-   *
-   * // To avoid using Address overridden equals, don't call usingOverriddenEquals() or call ignoringAllOverriddenEquals()
-   * // (calling ignoringAllOverriddenEquals() is actually not required as this is the default behavior).
-   * // This assertion fails as it will compare home.address.street fields which differ
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                      //.ignoringAllOverriddenEquals() // not needed as this is the default
-   *                     .isEqualTo(sherlock2);</code></pre>
-   *
-   * @return this {@link RecursiveComparisonAssert} to chain other methods.
-   */
+  /// This method instructs the recursive comparison to compare recursively all fields including the one whose type have
+  /// overridden equals, **except fields with java types** (at some point we need to compare something!).
+  ///
+  /// Since 3.17.0 this is the default behavior for recursive comparisons, to revert to the previous behavior call
+  /// [#usingOverriddenEquals()].
+  ///
+  /// Example:
+  /// ```java annotated
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  ///
+  ///   // only compares number, ouch!
+  ///   @Override
+  ///   public boolean equals(final Object other) {
+  ///     if (!(other instanceof Address)) return false;
+  ///     Address castOther = (Address) other;
+  ///     return Objects.equals(number, castOther.number);
+  ///   }
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person sherlock2 = new Person("Sherlock", 1.80);
+  /// sherlock2.home.address.street = "Butcher Street";
+  /// sherlock2.home.address.number = 221;
+  ///
+  /// // Assertion succeeds because:
+  /// // - overridden equals are used
+  /// // - Address has overridden equals and does not compare street fields.
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .usingOverriddenEquals()
+  ///                     .isEqualTo(sherlock2);
+  ///
+  /// // To avoid using Address overridden equals, don't call usingOverriddenEquals() or call ignoringAllOverriddenEquals()
+  /// // (calling ignoringAllOverriddenEquals() is actually not required as this is the default behavior).
+  /// // This assertion fails as it will compare home.address.street fields which differ
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                      //.ignoringAllOverriddenEquals() // not needed as this is the default
+  ///                     .isEqualTo(sherlock2);
+  /// ```
+  ///
+  /// @return this [RecursiveComparisonAssert] to chain other methods.
   public SELF ignoringAllOverriddenEquals() {
     recursiveComparisonConfiguration.ignoreAllOverriddenEquals();
     return myself;

@@ -759,32 +759,35 @@ public interface StandardSoftAssertionsProvider extends SoftAssertionsProvider {
     return (ThrowableAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Allows to capture and then assert on a {@link Throwable} more easily when used with Java 8 lambdas.
-   * <p>
-   * Java 8 example :
-   * <pre><code class='java'>  {@literal @}Test
-   *  default void testException() {
-   *    SoftAssertions softly = new SoftAssertions();
-   *    softly.assertThatThrownBy(() -&gt; { throw new Exception("boom!"); }).isInstanceOf(Exception.class)
-   *                                                                      .hasMessageContaining("boom");
-   *  }</code></pre>
-   * <p>
-   * Java 7 example :
-   * <pre><code class='java'> SoftAssertions softly = new SoftAssertions();
-   * softly.assertThatThrownBy(new ThrowingCallable() {
-   *
-   *   {@literal @}Override
-   *   default Void call() throws Exception {
-   *     throw new Exception("boom!");
-   *   }
-   *
-   * }).isInstanceOf(Exception.class)
-   *   .hasMessageContaining("boom");</code></pre>
-   *
-   * @param shouldRaiseThrowable The {@link ThrowableAssert.ThrowingCallable} or lambda with the code that should raise the throwable.
-   * @return The captured exception or <code>null</code> if none was raised by the callable.
-   */
+  /// Allows to capture and then assert on a [Throwable] more easily when used with Java 8 lambdas.
+  ///
+  /// Java 8 example :
+  /// ```java annotated
+  ///  @Test
+  ///  default void testException() {
+  ///    SoftAssertions softly = new SoftAssertions();
+  ///    softly.assertThatThrownBy(() -> { throw new Exception("boom!"); }).isInstanceOf(Exception.class)
+  ///                                                                      .hasMessageContaining("boom");
+  ///  }
+  /// ```
+  ///
+  /// Java 7 example :
+  /// ```java annotated
+  /// SoftAssertions softly = new SoftAssertions();
+  /// softly.assertThatThrownBy(new ThrowingCallable() {
+  ///
+  ///   @Override
+  ///   default Void call() throws Exception {
+  ///     throw new Exception("boom!");
+  ///   }
+  ///
+  /// }).isInstanceOf(Exception.class)
+  ///   .hasMessageContaining("boom");
+  /// ```
+  ///
+  /// @param shouldRaiseThrowable The [ThrowableAssert.ThrowingCallable] or lambda with the code that should raise the
+  ///          throwable.
+  /// @return The captured exception or `null` if none was raised by the callable.
   @CanIgnoreReturnValue
   default AbstractThrowableAssert<?, ? extends Throwable> assertThatThrownBy(ThrowableAssert.ThrowingCallable shouldRaiseThrowable) {
     return assertThat(catchThrowable(shouldRaiseThrowable)).hasBeenThrown();
@@ -849,37 +852,43 @@ public interface StandardSoftAssertionsProvider extends SoftAssertionsProvider {
     return ThrowableAssert.assertThrownBySupplier(supplier, throwable -> assertThat(throwable).as(description, args));
   }
 
-  /**
-   * Allows to capture and then assert on a {@link Throwable} like {@code assertThatThrownBy(ThrowingCallable)} but this method
-   * let you set the assertion description the same way you do with {@link AbstractAssert#as(String, Object...) as(String, Object...)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> {@literal @}Test
-   *  default void testException() {
-   *    SoftAssertions softly = new SoftAssertions();
-   *    // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
-   *    softly.assertThatThrownBy(() -&gt; { throw new IOException("boom!") }, "Test explosive code")
-   *             .isInstanceOf(IOException.class)
-   *             .hasMessageContaining("boom");
-   * }</code></pre>
-   * <p>
-   * If the provided {@link ThrowableAssert.ThrowingCallable ThrowingCallable} does not raise an exception, an error is immediately thrown.
-   * <p>
-   * The test description provided is honored but not the one with {@link AbstractAssert#as(String, Object...) as(String, Object...)}, example:
-   * <pre><code class='java'> // assertion will fail but "display me" won't appear in the error message
-   * softly.assertThatThrownBy(() -&gt; {}).as("display me")
-   *                                    .isInstanceOf(Exception.class);
-   *
-   * // assertion will fail AND "display me" will appear in the error message
-   * softly.assertThatThrownBy(() -&gt; {}, "display me")
-   *                                    .isInstanceOf(Exception.class);</code></pre>
-   *
-   * @param shouldRaiseThrowable The {@link ThrowableAssert.ThrowingCallable} or lambda with the code that should raise the throwable.
-   * @param description          the new description to set.
-   * @param args                 optional parameter if description is a format String.
-   * @return the created {@link ThrowableAssert}.
-   * @since 3.9.0
-   */
+  /// Allows to capture and then assert on a [Throwable] like `assertThatThrownBy(ThrowingCallable)` but this method let
+  /// you set the assertion description the same way you do with
+  /// [as(String, Object...)][AbstractAssert#as(String, Object...)].
+  ///
+  /// Example:
+  /// ```java annotated
+  /// @Test
+  /// default void testException() {
+  ///   SoftAssertions softly = new SoftAssertions();
+  ///   // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
+  ///   softly.assertThatThrownBy(() -> { throw new IOException("boom!") }, "Test explosive code")
+  ///            .isInstanceOf(IOException.class)
+  ///            .hasMessageContaining("boom");
+  /// }
+  /// ```
+  ///
+  /// If the provided [ThrowingCallable][ThrowableAssert.ThrowingCallable] does not raise an exception, an error is
+  /// immediately thrown.
+  ///
+  /// The test description provided is honored but not the one with
+  /// [as(String, Object...)][AbstractAssert#as(String, Object...)], example:
+  /// ```java
+  /// // assertion will fail but "display me" won't appear in the error message
+  /// softly.assertThatThrownBy(() -> {}).as("display me")
+  ///       .isInstanceOf(Exception.class);
+  ///
+  /// // assertion will fail AND "display me" will appear in the error message
+  /// softly.assertThatThrownBy(() -> {}, "display me")
+  ///       .isInstanceOf(Exception.class);
+  /// ```
+  ///
+  /// @param shouldRaiseThrowable The [ThrowableAssert.ThrowingCallable] or lambda with the code that should raise the
+  ///          throwable.
+  /// @param description the new description to set.
+  /// @param args optional parameter if description is a format String.
+  /// @return the created [ThrowableAssert].
+  /// @since 3.9.0
   @CanIgnoreReturnValue
   default AbstractThrowableAssert<?, ? extends Throwable> assertThatThrownBy(ThrowableAssert.ThrowingCallable shouldRaiseThrowable,
                                                                              String description, Object... args) {

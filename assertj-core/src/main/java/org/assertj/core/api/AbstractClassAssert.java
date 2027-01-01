@@ -689,36 +689,36 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
     if (Modifier.isStatic(actual.getModifiers())) throw assertionError(shouldNotBeStatic(actual));
   }
 
-  /**
-   * Verifies that the actual {@code Class} has the given {@code Annotation}s.
-   * <p>
-   * Example:
-   * <pre><code class='java'> &#64;Target(ElementType.TYPE)
-   * &#64;Retention(RetentionPolicy.RUNTIME)
-   * private static @interface Force { }
-   *
-   * &#64;Target(ElementType.TYPE)
-   * &#64;Retention(RetentionPolicy.RUNTIME)
-   * private static @interface Hero { }
-   *
-   * &#64;Target(ElementType.TYPE)
-   * &#64;Retention(RetentionPolicy.RUNTIME)
-   * private static @interface DarkSide { }
-   *
-   * &#64;Hero &#64;Force
-   * class Jedi implements Jedi {}
-   *
-   * // this assertion succeeds:
-   * assertThat(Jedi.class).containsAnnotations(Force.class, Hero.class);
-   *
-   * // this assertion fails:
-   * assertThat(Jedi.class).containsAnnotations(Force.class, DarkSide.class);</code></pre>
-   *
-   * @param annotations annotations that must be attached to the class
-   * @return {@code this} assertions object
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws AssertionError if the actual {@code Class} doesn't have all the given annotations.
-   */
+  /// Verifies that the actual `Class` has the given `Annotation`s.
+  ///
+  /// Example:
+  /// ```java annotated
+  /// @Target(ElementType.TYPE)
+  /// @Retention(RetentionPolicy.RUNTIME)
+  /// private static @interface Force { }
+  ///
+  /// @Target(ElementType.TYPE)
+  /// @Retention(RetentionPolicy.RUNTIME)
+  /// private static @interface Hero { }
+  ///
+  /// @Target(ElementType.TYPE)
+  /// @Retention(RetentionPolicy.RUNTIME)
+  /// private static @interface DarkSide { }
+  ///
+  /// @Hero @Force
+  /// class Jedi implements Jedi {}
+  ///
+  /// // this assertion succeeds:
+  /// assertThat(Jedi.class).containsAnnotations(Force.class, Hero.class);
+  ///
+  /// // this assertion fails:
+  /// assertThat(Jedi.class).containsAnnotations(Force.class, DarkSide.class);
+  /// ```
+  ///
+  /// @param annotations annotations that must be attached to the class
+  /// @return `this` assertions object
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws AssertionError if the actual `Class` doesn't have all the given annotations.
   @SafeVarargs
   public final SELF hasAnnotations(Class<? extends Annotation>... annotations) {
     return executeAssertion(() -> assertHasAnnotations(annotations));
@@ -734,29 +734,29 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
     if (!missing.isEmpty()) throw assertionError(shouldHaveAnnotations(actual, Set.of(annotations), missing));
   }
 
-  /**
-   * Verifies that the actual {@code Class} has the given {@code Annotation}, either directly or indirectly.
-   * <p>
-   * Meta-annotations are currently unsupported.
-   * <p>
-   * Example:
-   * <pre><code class='java'> &#64;Target(ElementType.TYPE)
-   * &#64;Retention(RetentionPolicy.RUNTIME)
-   * private static @interface Force { }
-   * &#64;Force
-   * class Jedi implements Jedi {}
-   *
-   * // this assertion succeeds:
-   * assertThat(Jedi.class).containsAnnotation(Force.class);
-   *
-   * // this assertion fails:
-   * assertThat(Jedi.class).containsAnnotation(DarkSide.class);</code></pre>
-   *
-   * @param annotation annotation that must be attached to the class
-   * @return {@code this} assertions object
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws AssertionError if the actual {@code Class} doesn't have the given annotation.
-   */
+  /// Verifies that the actual `Class` has the given `Annotation`, either directly or indirectly.
+  ///
+  /// Meta-annotations are currently unsupported.
+  ///
+  /// Example:
+  /// ```java annotated
+  /// @Target(ElementType.TYPE)
+  /// @Retention(RetentionPolicy.RUNTIME)
+  /// private static @interface Force { }
+  /// @Force
+  /// class Jedi implements Jedi {}
+  ///
+  /// // this assertion succeeds:
+  /// assertThat(Jedi.class).containsAnnotation(Force.class);
+  ///
+  /// // this assertion fails:
+  /// assertThat(Jedi.class).containsAnnotation(DarkSide.class);
+  /// ```
+  ///
+  /// @param annotation annotation that must be attached to the class
+  /// @return `this` assertions object
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws AssertionError if the actual `Class` doesn't have the given annotation.
   public SELF hasAnnotation(Class<? extends Annotation> annotation) {
     return executeAssertion(() -> {
       isNotNull();

@@ -98,41 +98,41 @@ import org.assertj.core.groups.Tuple;
 import org.assertj.core.internal.annotation.Contract;
 import org.assertj.core.presentation.Representation;
 
-/**
- * Behavior-driven development style entry point for assertion methods for different types. Each method in this class is a static factory
- * for a type-specific assertion object.
- * <p>
- * The difference with the {@link Assertions} class is that entry point methods are named <code>then</code> instead of
- * <code>assertThat</code>.
- * <p>
- * For example:
- * <pre><code class='java'> {@literal @}Test
- * public void bdd_assertions_example() {
- *   //given
- *   List&lt;BasketBallPlayer&gt; bulls = new ArrayList&lt;&gt;();
- *
- *   //when
- *   bulls.add(rose);
- *   bulls.add(noah);
- *
- *   then(bulls).contains(rose, noah).doesNotContain(james);
- * }</code></pre>
- * Use <code>{@link #and}</code> to avoid clash with other libraries (like BDDMockito) exposing '<code>then(object)</code>'.
- * You might have to ignore a warning like: <i>The static method BDDAssertions.then() should be accessed in a static way</i>.
- *
- * @author Gonzalo Müller
- * @author Alex Ruiz
- * @author Yvonne Wang
- * @author David DIDIER
- * @author Ted Young
- * @author Joel Costigliola
- * @author Matthieu Baechler
- * @author Mikhail Mazursky
- * @author Nicolas François
- * @author Julien Meddah
- * @author William Delanoue
- * @author Mariusz Smykula
- */
+/// Behavior-driven development style entry point for assertion methods for different types. Each method in this class
+/// is a static factory for a type-specific assertion object.
+///
+/// The difference with the [Assertions] class is that entry point methods are named `then` instead of
+/// `assertThat`.
+///
+/// For example:
+/// ```java annotated
+/// @Test
+/// public void bdd_assertions_example() {
+///   //given
+///   List<BasketBallPlayer> bulls = new ArrayList<>();
+///
+///   //when
+///   bulls.add(rose);
+///   bulls.add(noah);
+///
+///   then(bulls).contains(rose, noah).doesNotContain(james);
+/// }
+/// ```
+/// Use [#and] to avoid clash with other libraries (like BDDMockito) exposing '`then(object)`'. You might have to ignore
+/// a warning like: _The static method BDDAssertions.then() should be accessed in a static way_.
+///
+/// @author Gonzalo Müller
+/// @author Alex Ruiz
+/// @author Yvonne Wang
+/// @author David DIDIER
+/// @author Ted Young
+/// @author Joel Costigliola
+/// @author Matthieu Baechler
+/// @author Mikhail Mazursky
+/// @author Nicolas François
+/// @author Julien Meddah
+/// @author William Delanoue
+/// @author Mariusz Smykula
 @CheckReturnValue
 public class BDDAssertions extends Assertions {
 
@@ -1033,34 +1033,36 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Allows to capture and then assert on a {@link Throwable} (easier done with lambdas).
-   * <p>
-   * Example :
-   * <pre><code class='java'> {@literal @}Test
-   *  public void testException() {
-   *    thenThrownBy(() -&gt; { throw new Exception("boom!") }).isInstanceOf(Exception.class)
-   *                                                        .hasMessageContaining("boom");
-   * }</code></pre>
-   * <p>
-   * If the provided {@link ThrowingCallable} does not raise an exception, an error is immediately thrown,
-   * in that case the test description provided with {@link AbstractAssert#as(String, Object...) as(String, Object...)} is not honored.<br>
-   * To use a test description, use {@link #catchThrowable(ThrowingCallable)} as shown below:
-   * <pre><code class='java'> // assertion will fail but "display me" won't appear in the error
-   * thenThrownBy(() -&gt; {}).as("display me")
-   *                       .isInstanceOf(Exception.class);
-   *
-   * // assertion will fail AND "display me" will appear in the error
-   * Throwable thrown = catchThrowable(() -&gt; {});
-   * assertThat(thrown).as("display me")
-   *                   .isInstanceOf(Exception.class);</code></pre>
-   * <p>
-   * Alternatively you can also use <code>assertThatCode(ThrowingCallable)</code> for the test description provided
-   * with {@link AbstractAssert#as(String, Object...) as(String, Object...)} to always be honored.
-   *
-   * @param shouldRaiseThrowable The {@link ThrowingCallable} or lambda with the code that should raise the throwable.
-   * @return the created {@link ThrowableAssert}.
-   */
+  /// Allows to capture and then assert on a [Throwable] (easier done with lambdas).
+  ///
+  /// Example :
+  /// ```java annotated
+  /// @Test
+  /// public void testException() {
+  ///   thenThrownBy(() -> { throw new Exception("boom!") }).isInstanceOf(Exception.class)
+  ///                                                       .hasMessageContaining("boom");
+  /// }
+  /// ```
+  ///
+  /// If the provided [ThrowingCallable] does not raise an exception, an error is immediately thrown, in that case the
+  /// test description provided with [as(String, Object...)][AbstractAssert#as(String, Object...)] is not honored.
+  /// To use a test description, use [#catchThrowable(ThrowingCallable)] as shown below:
+  /// ```java
+  /// // assertion will fail but "display me" won't appear in the error
+  /// thenThrownBy(() -> {}).as("display me")
+  ///                       .isInstanceOf(Exception.class);
+  ///
+  /// // assertion will fail AND "display me" will appear in the error
+  /// Throwable thrown = catchThrowable(() -> {});
+  /// assertThat(thrown).as("display me")
+  ///                   .isInstanceOf(Exception.class);
+  /// ```
+  ///
+  /// Alternatively you can also use `assertThatCode(ThrowingCallable)` for the test description provided
+  /// with [as(String, Object...)][AbstractAssert#as(String, Object...)] to always be honored.
+  ///
+  /// @param shouldRaiseThrowable The [ThrowingCallable] or lambda with the code that should raise the throwable.
+  /// @return the created [ThrowableAssert].
   @CanIgnoreReturnValue
   public static AbstractThrowableAssert<?, ? extends Throwable> thenThrownBy(ThrowingCallable shouldRaiseThrowable) {
     return assertThat(catchThrowable(shouldRaiseThrowable)).hasBeenThrown(); // TODO remove call to hasBeenThrown
@@ -1118,35 +1120,39 @@ public class BDDAssertions extends Assertions {
     return assertThatThrownBySupplier(supplier, description, args);
   }
 
-  /**
-   * Allows to capture and then assert on a {@link Throwable} like {@code thenThrownBy(ThrowingCallable)} but this method
-   * let you set the assertion description the same way you do with {@link AbstractAssert#as(String, Object...) as(String, Object...)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> {@literal @}Test
-   *  public void testException() {
-   *    // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
-   *    thenThrownBy(() -&gt; { throw new IOException("boom!") }, "Test explosive code")
-   *             .isInstanceOf(IOException.class)
-   *             .hasMessageContaining("boom");
-   * }</code></pre>
-   * <p>
-   * If the provided {@link ThrowingCallable ThrowingCallable} does not raise an exception, an error is immediately thrown.
-   * <p>
-   * The test description provided is honored but not the one with {@link AbstractAssert#as(String, Object...) as(String, Object...)}, example:
-   * <pre><code class='java'> // assertion will fail but "display me" won't appear in the error message
-   * thenThrownBy(() -&gt; {}).as("display me")
-   *                       .isInstanceOf(Exception.class);
-   *
-   * // assertion will fail AND "display me" will appear in the error message
-   * thenThrownBy(() -&gt; {}, "display me").isInstanceOf(Exception.class);</code></pre>
-   *
-   * @param shouldRaiseThrowable The {@link ThrowingCallable} or lambda with the code that should raise the throwable.
-   * @param description          the new description to set.
-   * @param args                 optional parameter if description is a format String.
-   * @return the created {@link ThrowableAssert}.
-   * @since 3.9.0
-   */
+  /// Allows to capture and then assert on a [Throwable] like `thenThrownBy(ThrowingCallable)` but this method let you
+  /// set the assertion description the same way you do with
+  /// [as(String, Object...)][AbstractAssert#as(String, Object...)].
+  ///
+  /// Example:
+  /// ```java annotated
+  /// @Test
+  /// public void testException() {
+  ///   // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
+  ///   thenThrownBy(() -> { throw new IOException("boom!") }, "Test explosive code")
+  ///            .isInstanceOf(IOException.class)
+  ///            .hasMessageContaining("boom");
+  /// }
+  /// ```
+  ///
+  /// If the provided [ThrowingCallable][ThrowingCallable] does not raise an exception, an error is immediately thrown.
+  ///
+  /// The test description provided is honored but not the one with
+  /// [as(String, Object...)][AbstractAssert#as(String, Object...)], example:
+  /// ```java
+  /// // assertion will fail but "display me" won't appear in the error message
+  /// thenThrownBy(() -> {}).as("display me")
+  ///                       .isInstanceOf(Exception.class);
+  ///
+  /// // assertion will fail AND "display me" will appear in the error message
+  /// thenThrownBy(() -> {}, "display me").isInstanceOf(Exception.class);
+  /// ```
+  ///
+  /// @param shouldRaiseThrowable The [ThrowingCallable] or lambda with the code that should raise the throwable.
+  /// @param description the new description to set.
+  /// @param args optional parameter if description is a format String.
+  /// @return the created [ThrowableAssert].
+  /// @since 3.9.0
   @CanIgnoreReturnValue
   public static AbstractThrowableAssert<?, ? extends Throwable> thenThrownBy(ThrowingCallable shouldRaiseThrowable,
                                                                              String description, Object... args) {
@@ -1381,56 +1387,65 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Returns the given assertion. This method improves code readability by surrounding the given assertion with
-   * <code>then</code>.
-   * <p>
-   * Consider for example the following MyButton and MyButtonAssert classes:
-   * <pre><code class='java'> public class MyButton extends JButton {
-   *
-   *   private boolean blinking;
-   *
-   *   public boolean isBlinking() { return this.blinking; }
-   *
-   *   public void setBlinking(boolean blink) { this.blinking = blink; }
-   * }
-   *
-   * private static class MyButtonAssert implements AssertDelegateTarget {
-   *
-   *   private MyButton button;
-   *   MyButtonAssert(MyButton button) { this.button = button; }
-   *
-   *   void isBlinking() {
-   *     // standard assertion from core Assertions.then
-   *     then(button.isBlinking()).isTrue();
-   *   }
-   *
-   *   void isNotBlinking() {
-   *     // standard assertion from core Assertions.then
-   *     then(button.isBlinking()).isFalse();
-   *   }
-   * }</code></pre>
-   * <p>
-   * As MyButtonAssert implements AssertDelegateTarget, you can use <code>then(buttonAssert).isBlinking();</code>
-   * instead of <code>buttonAssert.isBlinking();</code> to have easier to read assertions:
-   * <pre><code class='java'> {@literal @}Test
-   * public void AssertDelegateTarget_example() {
-   *
-   *   MyButton button = new MyButton();
-   *   MyButtonAssert buttonAssert = new MyButtonAssert(button);
-   *
-   *   // you can encapsulate MyButtonAssert assertions methods within then
-   *   then(buttonAssert).isNotBlinking(); // same as : buttonAssert.isNotBlinking();
-   *
-   *   button.setBlinking(true);
-   *
-   *   then(buttonAssert).isBlinking(); // same as : buttonAssert.isBlinking();
-   * }</code></pre>
-   *
-   * @param <T>       the generic type of the user-defined assert.
-   * @param assertion the assertion to return.
-   * @return the given assertion.
-   */
+  /// Returns the given assertion. This method improves code readability by surrounding the given assertion with
+  /// `then`.
+  ///
+  /// Consider for example the following MyButton and MyButtonAssert classes:
+  /// ```java
+  /// public class MyButton extends JButton {
+  ///
+  ///   private boolean blinking;
+  ///
+  ///   public boolean isBlinking() {
+  ///     return this.blinking;
+  ///   }
+  ///
+  ///   public void setBlinking(boolean blink) {
+  ///     this.blinking = blink;
+  ///   }
+  /// }
+  ///
+  /// private static class MyButtonAssert implements AssertDelegateTarget {
+  ///
+  ///   private MyButton button;
+  /// 
+  ///   MyButtonAssert(MyButton button) {
+  ///     this.button = button;
+  ///   }
+  ///
+  ///   void isBlinking() {
+  ///     // standard assertion from core Assertions.then
+  ///     then(button.isBlinking()).isTrue();
+  ///   }
+  ///
+  ///   void isNotBlinking() {
+  ///     // standard assertion from core Assertions.then
+  ///     then(button.isBlinking()).isFalse();
+  ///   }
+  /// }
+  /// ```
+  ///
+  /// As MyButtonAssert implements AssertDelegateTarget, you can use `then(buttonAssert).isBlinking();`
+  /// instead of `buttonAssert.isBlinking();` to have easier to read assertions:
+  /// ```java annotated
+  /// @Test
+  /// public void AssertDelegateTarget_example() {
+  ///
+  ///   MyButton button = new MyButton();
+  ///   MyButtonAssert buttonAssert = new MyButtonAssert(button);
+  ///
+  ///   // you can encapsulate MyButtonAssert assertions methods within then
+  ///   then(buttonAssert).isNotBlinking(); // same as : buttonAssert.isNotBlinking();
+  ///
+  ///   button.setBlinking(true);
+  ///
+  ///   then(buttonAssert).isBlinking(); // same as : buttonAssert.isBlinking();
+  /// }
+  /// ```
+  ///
+  /// @param <T> the generic type of the user-defined assert.
+  /// @param assertion the assertion to return.
+  /// @return the given assertion.
   public static <T extends AssertDelegateTarget> T then(T assertion) {
     return assertion;
   }
@@ -1658,32 +1673,32 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Allows catching a {@link Throwable} more easily when used with Java 8 lambdas.
-   * <p>
-   * This caught {@link Throwable} can then be asserted.
-   * <p>
-   * If no throwable is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * If you need to assert on the real type of Throwable caught (e.g. IOException), use
-   * {@link #catchThrowableOfType(Class, ThrowingCallable)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>{@literal @}Test
-   * public void testException() {
-   *   // when
-   *   Throwable thrown = catchThrowable(() -&gt; { throw new Exception("boom!"); });
-   *
-   *   // then
-   *   then(thrown).isInstanceOf(Exception.class)
-   *               .hasMessageContaining("boom");
-   * } </code></pre>
-   *
-   * @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
-   * @return The captured throwable.
-   * @throws AssertionError if shouldRaiseThrowable did not throw any throwable.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   */
+  /// Allows catching a [Throwable] more easily when used with Java 8 lambdas.
+  ///
+  /// This caught [Throwable] can then be asserted.
+  ///
+  /// If no throwable is thrown, this method throws an [AssertionError].
+  ///
+  /// If you need to assert on the real type of Throwable caught (e.g. IOException), use
+  /// [#catchThrowableOfType(Class, ThrowingCallable)].
+  ///
+  /// Example:
+  /// ```java annotated
+  /// @Test
+  /// public void testException() {
+  ///   // when
+  ///   Throwable thrown = catchThrowable(() -> { throw new Exception("boom!"); });
+  ///
+  ///   // then
+  ///   then(thrown).isInstanceOf(Exception.class)
+  ///               .hasMessageContaining("boom");
+  /// }
+  /// ```
+  ///
+  /// @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
+  /// @return The captured throwable.
+  /// @throws AssertionError if shouldRaiseThrowable did not throw any throwable.
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
   public static Throwable catchThrowable(ThrowingCallable shouldRaiseThrowable) {
     return Assertions.catchThrowable(shouldRaiseThrowable);
   }
@@ -3435,53 +3450,53 @@ public class BDDAssertions extends Assertions {
     Assertions.useDefaultDateFormatsOnly();
   }
 
-  /**
-   * Register a {@link Representation} that will be used in all following assertions.
-   * <p>
-   * {@link Representation} are used to format types in assertions error messages.
-   * <p>
-   * An alternative way of using a different representation is to register one as a service,
-   * this approach is described in {@link Representation}, it requires more work than this method
-   * but has the advantage of not having to do anything in your tests and it would be applied to all the tests globally
-   * <p>
-   * Example :
-   * <pre><code class='java'> private class Example {}
-   *
-   * private class CustomRepresentation extends StandardRepresentation {
-   *
-   *   // override needed to hook specific formatting
-   *   {@literal @}Override
-   *   public String toStringOf(Object o) {
-   *     if (o instanceof Example) return "Example";
-   *     // fallback to default formatting.
-   *     return super.toStringOf(o);
-   *   }
-   *
-   *   // change String representation
-   *   {@literal @}Override
-   *   protected String toStringOf(String s) {
-   *     return "$" + s + "$";
-   *   }
-   * }
-   *
-   * Assertions.useRepresentation(new CustomRepresentation());
-   *
-   * // this assertion fails ...
-   * assertThat(new Example()).isNull();
-   * // ... with error :
-   * // "expected:&lt;[null]&gt; but was:&lt;[Example]&gt;"
-   *
-   * // this one fails ...
-   * assertThat("foo").startsWith("bar");
-   * // ... with error :
-   * // Expecting:
-   * //   &lt;$foo$&gt;
-   * // to start with:
-   * //   &lt;$bar$&gt;</code></pre>
-   *
-   * @param customRepresentation the {@link Representation} to use
-   * @since 3.20.0
-   */
+  /// Register a [Representation] that will be used in all following assertions.
+  ///
+  /// [Representation] are used to format types in assertions error messages.
+  ///
+  /// An alternative way of using a different representation is to register one as a service,
+  /// this approach is described in [Representation], it requires more work than this method
+  /// but has the advantage of not having to do anything in your tests and it would be applied to all the tests globally
+  ///
+  /// Example :
+  /// ```java annotated
+  /// private class Example {}
+  ///
+  /// private class CustomRepresentation extends StandardRepresentation {
+  ///
+  ///   // override needed to hook specific formatting
+  ///   @Override
+  ///   public String toStringOf(Object o) {
+  ///     if (o instanceof Example) return "Example";
+  ///     // fallback to default formatting.
+  ///     return super.toStringOf(o);
+  ///   }
+  ///
+  ///   // change String representation
+  ///   @Override
+  ///   protected String toStringOf(String s) {
+  ///     return "$" + s + "$";
+  ///   }
+  /// }
+  ///
+  /// Assertions.useRepresentation(new CustomRepresentation());
+  ///
+  /// // this assertion fails ...
+  /// assertThat(new Example()).isNull();
+  /// // ... with error :
+  /// // "expected:<[null]> but was:<[Example]>"
+  ///
+  /// // this one fails ...
+  /// assertThat("foo").startsWith("bar");
+  /// // ... with error :
+  /// // Expecting:
+  /// //   <$foo$>
+  /// // to start with:
+  /// //   <$bar$>
+  /// ```
+  ///
+  /// @param customRepresentation the [Representation] to use
+  /// @since 3.20.0
   public static void useRepresentation(Representation customRepresentation) {
     Assertions.useRepresentation(customRepresentation);
   }

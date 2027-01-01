@@ -91,32 +91,32 @@ public class ThrowableAssert<ACTUAL extends Throwable> extends AbstractThrowable
     }
   }
 
-  /**
-   * Allows catching a {@link Throwable} more easily when used with Java 8 lambdas.
-   * <p>
-   * This caught {@link Throwable} can then be asserted.
-   * <p>
-   * If no throwable is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * If you need to assert on the real type of Throwable caught (e.g. IOException), use
-   * {@link #catchThrowableOfType(Class, ThrowingCallable)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>{@literal @}Test
-   * public void testException() {
-   *   // when
-   *   Throwable thrown = catchThrowable(() -&gt; { throw new Exception("boom!"); });
-   *
-   *   // then
-   *   assertThat(thrown).isInstanceOf(Exception.class)
-   *                     .hasMessageContaining("boom");
-   * } </code></pre>
-   *
-   * @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
-   * @return The captured throwable.
-   * @throws AssertionError if shouldRaiseThrowable did not throw any throwable.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   */
+  /// Allows catching a [Throwable] more easily when used with Java 8 lambdas.
+  ///
+  /// This caught [Throwable] can then be asserted.
+  ///
+  /// If no throwable is thrown, this method throws an [AssertionError].
+  ///
+  /// If you need to assert on the real type of Throwable caught (e.g. IOException), use
+  /// [#catchThrowableOfType(Class, ThrowingCallable)].
+  ///
+  /// Example:
+  /// ```java annotated
+  /// @Test
+  /// public void testException() {
+  ///   // when
+  ///   Throwable thrown = catchThrowable(() -> { throw new Exception("boom!"); });
+  ///
+  ///   // then
+  ///   assertThat(thrown).isInstanceOf(Exception.class)
+  ///                     .hasMessageContaining("boom");
+  /// }
+  /// ```
+  ///
+  /// @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
+  /// @return The captured throwable.
+  /// @throws AssertionError if shouldRaiseThrowable did not throw any throwable.
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
   public static Throwable catchThrowable(ThrowingCallable shouldRaiseThrowable) {
     try {
       shouldRaiseThrowable.call();

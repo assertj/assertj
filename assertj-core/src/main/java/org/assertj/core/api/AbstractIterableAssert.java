@@ -125,7 +125,6 @@ import org.assertj.core.api.filter.FilterOperator;
 import org.assertj.core.api.filter.Filters;
 import org.assertj.core.api.recursive.assertion.RecursiveAssertionConfiguration;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
-import org.assertj.core.condition.Not;
 import org.assertj.core.configuration.Configuration;
 import org.assertj.core.description.Description;
 import org.assertj.core.error.AssertionErrorCreator;
@@ -2643,40 +2642,42 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return newAbstractIterableAssert(filter.get()).withAssertionState(myself);
   }
 
-  /**
-   * Filters the iterable under test keeping only elements matching the given {@link Condition}.
-   * <p>
-   * If you prefer {@link Predicate} over {@link Condition}, use {@link #filteredOn(Predicate)}.
-   * <p>
-   * Example: check old employees whose age &gt; 100:
-   * <pre><code class='java'> Employee yoda   = new Employee(1L, new Name("Yoda"), 800);
-   * Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
-   * Employee luke   = new Employee(3L, new Name("Luke", "Skywalker"), 26);
-   * Employee noname = new Employee(4L, null, 50);
-   *
-   * List&lt;Employee&gt; employees = List.of(yoda, luke, obiwan, noname);
-   *
-   * // old employee condition, "old employees" describes the condition in error message
-   * // you just have to implement 'matches' method
-   * Condition&lt;Employee&gt; oldEmployees = new Condition&lt;Employee&gt;("old employees") {
-   *       {@literal @}Override
-   *       public boolean matches(Employee employee) {
-   *         return employee.getAge() &gt; 100;
-   *       }
-   *     };
-   *   }
-   * assertThat(employees).filteredOn(oldEmployees)
-   *                      .containsOnly(yoda, obiwan);</code></pre>
-   * <p>
-   * You can combine {@link Condition} with condition operator like {@link Not}:
-   * <pre><code class='java'> // 'not' filter is statically imported from Assertions.not
-   * assertThat(employees).filteredOn(not(oldEmployees))
-   *                      .contains(luke, noname);</code></pre>
-   *
-   * @param condition the filter condition / predicate
-   * @return a new assertion object with the filtered iterable under test
-   * @throws IllegalArgumentException if the given condition is {@code null}.
-   */
+  /// Filters the iterable under test keeping only elements matching the given [Condition].
+  ///
+  /// If you prefer [Predicate] over [Condition], use [#filteredOn(Predicate)].
+  ///
+  /// Example: check old employees whose age > 100:
+  /// ```java annotated
+  /// Employee yoda   = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
+  /// Employee luke   = new Employee(3L, new Name("Luke", "Skywalker"), 26);
+  /// Employee noname = new Employee(4L, null, 50);
+  ///
+  /// List<Employee> employees = List.of(yoda, luke, obiwan, noname);
+  ///
+  /// // old employee condition, "old employees" describes the condition in error message
+  /// // you just have to implement 'matches' method
+  /// Condition<Employee> oldEmployees = new Condition<Employee>("old employees") {
+  ///       @Override
+  ///       public boolean matches(Employee employee) {
+  ///         return employee.getAge() > 100;
+  ///       }
+  ///     };
+  ///   }
+  /// assertThat(employees).filteredOn(oldEmployees)
+  ///                      .containsOnly(yoda, obiwan);
+  /// ```
+  ///
+  /// You can combine [Condition] with condition operator like [org.assertj.core.condition.Not][org.assertj.core.condition.Not]:
+  /// ```java
+  /// // 'not' filter is statically imported from Assertions.not
+  /// assertThat(employees).filteredOn(not(oldEmployees))
+  ///                      .contains(luke, noname);
+  /// ```
+  ///
+  /// @param condition the filter condition / predicate
+  /// @return a new assertion object with the filtered iterable under test
+  /// @throws IllegalArgumentException if the given condition is `null`.
   @CheckReturnValue
   public SELF filteredOn(Condition<? super ELEMENT> condition) {
     Filters<? extends ELEMENT> filter = filter((Iterable<? extends ELEMENT>) actual);

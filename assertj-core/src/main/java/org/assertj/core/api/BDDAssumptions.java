@@ -1365,62 +1365,66 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an objects' array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new String[] { "A", "B" }).hasSizeGreaterThan(1);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new String[] { "A", "B" }).hasSizeGreaterThan(2);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <T> the type of elements of the actual objects' array.
-   * @param actual the actual objects' array to be validated.
-   * @return the {@link AbstractObjectArrayAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an objects' array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new String[] { "A", "B" }).hasSizeGreaterThan(1);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new String[] { "A", "B" }).hasSizeGreaterThan(2);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <T> the type of elements of the actual objects' array.
+  /// @param actual the actual objects' array to be validated.
+  /// @return the [AbstractObjectArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <T> ObjectArrayAssert<T> given(T[] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an objects' two-dimensional array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new String[][] {{"A", "B"}, {"C", "D"}}).contains(new String[] {"A", "B"}, atIndex(0));
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *  given(new String[][] {{"A", "B"}, {"C", "D"}}).contains(new String[] {"A", "B"}, atIndex(1));
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <T> the type of elements of the actual objects' two-dimensional array.
-   * @param actual the actual objects' two-dimensional array to be validated.
-   * @return the {@link Object2DArrayAssert} assertion object to be used for assumptions.
-   * @since 3.17.0
-   */
+  /// Creates a new assumption's instance for an objects' two-dimensional array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new String[][] {{"A", "B"}, {"C", "D"}}).contains(new String[] {"A", "B"}, atIndex(0));
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///  given(new String[][] {{"A", "B"}, {"C", "D"}}).contains(new String[] {"A", "B"}, atIndex(1));
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <T> the type of elements of the actual objects' two-dimensional array.
+  /// @param actual the actual objects' two-dimensional array to be validated.
+  /// @return the [Object2DArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.17.0
   public static <T> Object2DArrayAssert<T> given(T[][] actual) {
     return assumeThat(actual);
   }
@@ -1536,32 +1540,34 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link java.sql.SQLException} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new SQLException("Yoda time")).hasMessage("Yoda time");
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new SQLException("Yoda time")).hasMessage("");
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <T> the type of the actual SQL exception.
-   * @param actual the actual {@link java.sql.SQLException} value to be validated.
-   * @return the {@link AbstractThrowableAssert} assertion object to be used for assumptions.
-   * @since 4.0.0
-   */
+  /// Creates a new assumption's instance for a [java.sql.SQLException] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new SQLException("Yoda time")).hasMessage("Yoda time");
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new SQLException("Yoda time")).hasMessage("");
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <T> the type of the actual SQL exception.
+  /// @param actual the actual [java.sql.SQLException] value to be validated.
+  /// @return the [AbstractThrowableAssert] assertion object to be used for assumptions.
+  /// @since 4.0.0
   public static <T extends SQLException> AbstractThrowableAssert<?, T> given(T actual) {
     return assumeThat(actual);
   }
