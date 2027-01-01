@@ -127,123 +127,115 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     return super.as(description, args);
   }
 
-  /**
-   * {@inheritDoc}
-   *
-   * @throws AssertionError {@inheritDoc}
-   */
+  /// {@inheritDoc}
+  ///
+  /// @throws AssertionError {@inheritDoc}
   @Override
   public void isNullOrEmpty() {
     executeAssertion(() -> ArrayElementsAssertions.assertNullOrEmpty(info, assertionErrorCreator, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   *
-   * @throws AssertionError {@inheritDoc}
-   */
+  /// {@inheritDoc}
+  ///
+  /// @throws AssertionError {@inheritDoc}
   @Override
   public void isEmpty() {
     executeAssertion(() -> ArrayElementsAssertions.assertEmpty(info, assertionErrorCreator, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   *
-   * @throws AssertionError {@inheritDoc}
-   */
+  /// {@inheritDoc}
+  ///
+  /// @throws AssertionError {@inheritDoc}
   @Override
   public SELF isNotEmpty() {
     return executeAssertion(() -> ArrayElementsAssertions.assertNotEmpty(info, assertionErrorCreator, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   *
-   * @throws AssertionError {@inheritDoc}
-   */
+  /// {@inheritDoc}
+  ///
+  /// @throws AssertionError {@inheritDoc}
   @Override
   public SELF hasSize(int expected) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSize(info, actual, expected));
   }
 
-  /**
-   * Verifies that the number of values in the actual array is greater than the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new String[] { &quot;a&quot;, &quot;b&quot; }).hasSizeGreaterThan(1);
-   *
-   * // assertion will fail
-   * assertThat(new String[] { &quot;a&quot;, &quot;b&quot; }).hasSizeGreaterThan(2);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual array is not greater than the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual array is greater than the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new String[] { "a", "b" }).hasSizeGreaterThan(1);
+  ///
+  /// // assertion will fail
+  /// assertThat(new String[] { "a", "b" }).hasSizeGreaterThan(2);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual array is not greater than the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeGreaterThan(int boundary) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThan(info, actual, boundary));
   }
 
-  /**
-   * Verifies that the number of values in the actual array is greater than or equal to the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new String[] { &quot;a&quot;, &quot;b&quot; }).hasSizeGreaterThanOrEqualTo(1)
-   *                                      .hasSizeGreaterThanOrEqualTo(2);
-   *
-   * // assertion will fail
-   * assertThat(new String[] { &quot;a&quot;, &quot;b&quot; }).hasSizeGreaterThanOrEqualTo(3);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual array is not greater than or equal to the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual array is greater than or equal to the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new String[] { "a", "b" }).hasSizeGreaterThanOrEqualTo(1)
+  ///                                      .hasSizeGreaterThanOrEqualTo(2);
+  ///
+  /// // assertion will fail
+  /// assertThat(new String[] { "a", "b" }).hasSizeGreaterThanOrEqualTo(3);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual array is not greater than or equal to the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeGreaterThanOrEqualTo(int boundary) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeGreaterThanOrEqualTo(info, actual, boundary));
   }
 
-  /**
-   * Verifies that the number of values in the actual array is less than the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new String[] { &quot;a&quot;, &quot;b&quot; }).hasSizeLessThan(5);
-   *
-   * // assertion will fail
-   * assertThat(new String[] { &quot;a&quot;, &quot;b&quot; }).hasSizeLessThan(2);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual array is not less than the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual array is less than the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new String[] { "a", "b" }).hasSizeLessThan(5);
+  ///
+  /// // assertion will fail
+  /// assertThat(new String[] { "a", "b" }).hasSizeLessThan(2);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual array is not less than the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeLessThan(int boundary) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThan(info, actual, boundary));
   }
 
-  /**
-   * Verifies that the number of values in the actual array is less than or equal to the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(new String[] { &quot;a&quot;, &quot;b&quot; }).hasSizeLessThanOrEqualTo(3)
-   *                                      .hasSizeLessThanOrEqualTo(2);
-   *
-   * // assertion will fail
-   * assertThat(new String[] { &quot;a&quot;, &quot;b&quot; }).hasSizeLessThanOrEqualTo(1);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual array is not less than or equal to the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual array is less than or equal to the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(new String[] { "a", "b" }).hasSizeLessThanOrEqualTo(3)
+  ///                                      .hasSizeLessThanOrEqualTo(2);
+  ///
+  /// // assertion will fail
+  /// assertThat(new String[] { "a", "b" }).hasSizeLessThanOrEqualTo(1);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual array is not less than or equal to the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeLessThanOrEqualTo(int boundary) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeLessThanOrEqualTo(info, actual, boundary));
@@ -271,53 +263,53 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSizeBetween(info, actual, lowerBoundary, higherBoundary));
   }
 
-  /**
-   * Verifies that the actual array has the same size as the given array.
-   * <p>
-   * Parameter is declared as Object to accept both {@code Object[]} and primitive arrays (e.g. {@code int[]}).
-   * <p>
-   * Example:
-   * <pre><code class='java'> int[] oneTwoThree = {1, 2, 3};
-   * int[] fourFiveSix = {4, 5, 6};
-   * int[] sevenEight = {7, 8};
-   *
-   * // assertion will pass
-   * assertThat(oneTwoThree).hasSameSizeAs(fourFiveSix);
-   *
-   * // assertion will fail
-   * assertThat(oneTwoThree).hasSameSizeAs(sevenEight);</code></pre>
-   *
-   * @param other the array to compare size with actual array.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the array parameter is {@code null} or is not a true array.
-   * @throws AssertionError if actual array and given array don't have the same size.
-   */
+  /// Verifies that the actual array has the same size as the given array.
+  ///
+  /// Parameter is declared as Object to accept both `Object[]` and primitive arrays (e.g. `int[]`).
+  ///
+  /// Example:
+  /// ```java
+  /// int[] oneTwoThree = { 1, 2, 3 };
+  /// int[] fourFiveSix = { 4, 5, 6 };
+  /// int[] sevenEight = { 7, 8 };
+  ///
+  /// // assertion will pass
+  /// assertThat(oneTwoThree).hasSameSizeAs(fourFiveSix);
+  ///
+  /// // assertion will fail
+  /// assertThat(oneTwoThree).hasSameSizeAs(sevenEight);
+  /// ```
+  ///
+  /// @param other the array to compare size with actual array.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the array parameter is `null` or is not a true array.
+  /// @throws AssertionError if actual array and given array don't have the same size.
   @Override
   public SELF hasSameSizeAs(Object other) {
     // same implementation as in AbstractArrayAssert, but can't inherit from it due to generics problem ...
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, actual, other));
   }
 
-  /**
-   * Verifies that the actual array has the same size as the given {@link Iterable}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> int[] oneTwoThree = {1, 2, 3};
-   * Iterable&lt;Ring&gt; elvesRings = List.of(vilya, nenya, narya);
-   *
-   * // assertion will pass
-   * assertThat(oneTwoThree).hasSameSizeAs(elvesRings);
-   *
-   * // assertion will fail
-   * assertThat(oneTwoThree).hasSameSizeAs(Arrays.asList("a", "b"));</code></pre>
-   *
-   * @param other the {@code Iterable} to compare size with actual array.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the other {@code Iterable} is {@code null}.
-   * @throws AssertionError if actual array and given {@code Iterable} don't have the same size.
-   */
+  /// Verifies that the actual array has the same size as the given [Iterable].
+  ///
+  /// Example:
+  /// ```java
+  /// int[] oneTwoThree = { 1, 2, 3 };
+  /// Iterable<Ring> elvesRings = List.of(vilya, nenya, narya);
+  ///
+  /// // assertion will pass
+  /// assertThat(oneTwoThree).hasSameSizeAs(elvesRings);
+  ///
+  /// // assertion will fail
+  /// assertThat(oneTwoThree).hasSameSizeAs(Arrays.asList("a", "b"));
+  /// ```
+  ///
+  /// @param other the `Iterable` to compare size with actual array.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the other `Iterable` is `null`.
+  /// @throws AssertionError if actual array and given `Iterable` don't have the same size.
   @Override
   public SELF hasSameSizeAs(Iterable<?> other) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasSameSizeAs(info, actual, other));
@@ -494,9 +486,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     ArrayElementsAssertions.assertContainsOnlyOnce(info, assertionErrorCreator, elementComparisonStrategy, actual, values);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF containsOnlyOnceElementsOf(Iterable<? extends ELEMENT> iterable) {
     return containsOnlyOnce(toArray(iterable));
@@ -575,57 +565,56 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
                                                             values);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF containsExactlyInAnyOrderElementsOf(Iterable<? extends ELEMENT> values) {
     return containsExactlyInAnyOrder(toArray(values));
   }
 
-  /**
-   * Same as {@link #containsExactly(Object...)} but handles the {@link Iterable} to array conversion : verifies that
-   * actual contains exactly the elements of the given {@code Iterable} and nothing else <b>in the same order</b>.
-   * <p>
-   * Example :
-   * <pre><code class='java'> Ring[] elvesRings = {vilya, nenya, narya};
-   *
-   * // assertion will pass
-   * assertThat(elvesRings).containsExactlyElementsOf(newLinkedList(vilya, nenya, narya));
-   *
-   * // assertion will fail as actual and expected order differ
-   * assertThat(elvesRings).containsExactlyElementsOf(newLinkedList(nenya, vilya, narya));</code></pre>
-   *
-   * @param iterable the given {@code Iterable} we will get elements from.
-   */
+  /// Same as [#containsExactly(Object...)] but handles the [Iterable] to array conversion : verifies that
+  /// actual contains exactly the elements of the given `Iterable` and nothing else **in the same order**.
+  ///
+  /// Example :
+  /// ```java
+  /// Ring[] elvesRings = { vilya, nenya, narya };
+  ///
+  /// // assertion will pass
+  /// assertThat(elvesRings).containsExactlyElementsOf(newLinkedList(vilya, nenya, narya));
+  ///
+  /// // assertion will fail as actual and expected order differ
+  /// assertThat(elvesRings).containsExactlyElementsOf(newLinkedList(nenya, vilya, narya));
+  /// ```
+  ///
+  /// @param iterable the given `Iterable` we will get elements from.
   @Override
   public SELF containsExactlyElementsOf(Iterable<? extends ELEMENT> iterable) {
     return containsExactly(toArray(iterable));
   }
 
-  /**
-   * Verifies that the actual array contains the given sequence in the correct order and <b>without extra values between the sequence values</b>.
-   * <p>
-   * Use {@link #containsSubsequence(Object...)} to allow values between the expected sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Ring[] elvesRings = {vilya, nenya, narya};
-   *
-   * // assertion will pass
-   * assertThat(elvesRings).containsSequence(vilya, nenya);
-   * assertThat(elvesRings).containsSequence(nenya, narya);
-   *
-   * // assertions will fail, the elements order is correct but there is a value between them (nenya)
-   * assertThat(elvesRings).containsSequence(vilya, narya);
-   * assertThat(elvesRings).containsSequence(nenya, vilya);</code></pre>
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the given argument is an empty array and the actual array is not empty.
-   * @throws AssertionError if the actual array does not contain the given sequence.
-   */
+  /// Verifies that the actual array contains the given sequence in the correct order and **without extra values between
+  /// the sequence values**.
+  ///
+  /// Use [#containsSubsequence(Object...)] to allow values between the expected sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// Ring[] elvesRings = { vilya, nenya, narya };
+  ///
+  /// // assertion will pass
+  /// assertThat(elvesRings).containsSequence(vilya, nenya);
+  /// assertThat(elvesRings).containsSequence(nenya, narya);
+  ///
+  /// // assertions will fail, the elements order is correct but there is a value between them (nenya)
+  /// assertThat(elvesRings).containsSequence(vilya, narya);
+  /// assertThat(elvesRings).containsSequence(nenya, vilya);
+  /// ```
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the given argument is an empty array and the actual array is not empty.
+  /// @throws AssertionError if the actual array does not contain the given sequence.
   @Override
   @SafeVarargs
   public final SELF containsSequence(ELEMENT... sequence) {
@@ -641,57 +630,60 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     ArrayElementsAssertions.assertContainsSequence(info, assertionErrorCreator, elementComparisonStrategy, actual, sequence);
   }
 
-  /**
-   * Verifies that the actual array contains the given sequence in the correct order and <b>without extra values between the sequence values</b>.
-   * <p>
-   * Use {@link #containsSubsequence(Iterable)} to allow values between the expected sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Ring[] elvesRings = {vilya, nenya, narya};
-   *
-   * // assertion will pass
-   * assertThat(elvesRings).containsSequence(newArrayList(vilya, nenya));
-   * assertThat(elvesRings).containsSequence(newArrayList(nenya, narya));
-   *
-   * // assertions will fail, the elements order is correct but there is a value between them (nenya)
-   * assertThat(elvesRings).containsSequence(newArrayList(vilya, narya));
-   * assertThat(elvesRings).containsSequence(newArrayList(nenya, vilya));</code></pre>
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the given argument is an empty iterable and the actual array is not empty.
-   * @throws AssertionError if the actual array does not contain the given sequence.
-   */
+  /// Verifies that the actual array contains the given sequence in the correct order and **without extra values between
+  /// the sequence values**.
+  ///
+  /// Use [#containsSubsequence(Iterable)] to allow values between the expected sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// Ring[] elvesRings = { vilya, nenya, narya };
+  ///
+  /// // assertion will pass
+  /// assertThat(elvesRings).containsSequence(newArrayList(vilya, nenya));
+  /// assertThat(elvesRings).containsSequence(newArrayList(nenya, narya));
+  ///
+  /// // assertions will fail, the elements order is correct but there is a value between them (nenya)
+  /// assertThat(elvesRings).containsSequence(newArrayList(vilya, narya));
+  /// assertThat(elvesRings).containsSequence(newArrayList(nenya, vilya));
+  /// ```
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the given argument is an empty iterable and the actual array is not empty.
+  /// @throws AssertionError if the actual array does not contain the given sequence.
   @Override
   public SELF containsSequence(Iterable<? extends ELEMENT> sequence) {
     checkSequenceIsNotNull(sequence);
     return containsSequence(toArray(sequence));
   }
 
-  /**
-   * Verifies that the actual array does not contain the given sequence in the given order and <b>without extra values between the sequence values</b>.
-   * <p>
-   * Use {@link #doesNotContainSubsequence(Object...)} to also ensure the sequence does not exist with values between the expected sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Ring[] elvesRings = {vilya, nenya, narya};
-   *
-   * // assertion will pass, the elements order is correct but there is a value between them (nenya)
-   * assertThat(elvesRings).containsSequence(vilya, narya);
-   * assertThat(elvesRings).containsSequence(nenya, vilya);
-   *
-   * // assertions will fail
-   * assertThat(elvesRings).containsSequence(vilya, nenya);
-   * assertThat(elvesRings).containsSequence(nenya, narya);</code></pre>
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual array does not contain the given sequence.
-   */
+  /// Verifies that the actual array does not contain the given sequence in the given order and **without extra values
+  /// between the sequence values**.
+  ///
+  /// Use [#doesNotContainSubsequence(Object...)] to also ensure the sequence does not exist with values between the
+  /// expected sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// Ring[] elvesRings = { vilya, nenya, narya };
+  ///
+  /// // assertion will pass, the elements order is correct but there is a value between them (nenya)
+  /// assertThat(elvesRings).containsSequence(vilya, narya);
+  /// assertThat(elvesRings).containsSequence(nenya, vilya);
+  ///
+  /// // assertions will fail
+  /// assertThat(elvesRings).containsSequence(vilya, nenya);
+  /// assertThat(elvesRings).containsSequence(nenya, narya);
+  /// ```
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual array does not contain the given sequence.
   @Override
   @SafeVarargs
   public final SELF doesNotContainSequence(ELEMENT... sequence) {
@@ -708,53 +700,56 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
                                                          sequence);
   }
 
-  /**
-   * Verifies that the actual array does not contain the given sequence in the given order and <b>without extra values between the sequence values</b>.
-   * <p>
-   * Use {@link #doesNotContainSubsequence(Object...)} to also ensure the sequence does not exist with values between the expected sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Ring[] elvesRings = {vilya, nenya, narya};
-   *
-   * // assertion will pass, the elements order is correct but there is a value between them (nenya)
-   * assertThat(elvesRings).containsSequence(newArrayList(vilya, narya));
-   * assertThat(elvesRings).containsSequence(newArrayList(nenya, vilya));
-   *
-   * // assertions will fail
-   * assertThat(elvesRings).containsSequence(newArrayList(vilya, nenya));
-   * assertThat(elvesRings).containsSequence(newArrayList(nenya, narya));</code></pre>
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual array does not contain the given sequence.
-   */
+  /// Verifies that the actual array does not contain the given sequence in the given order and **without extra values
+  /// between the sequence values**.
+  ///
+  /// Use [#doesNotContainSubsequence(Object...)] to also ensure the sequence does not exist with values between the
+  /// expected sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// Ring[] elvesRings = { vilya, nenya, narya };
+  ///
+  /// // assertion will pass, the elements order is correct but there is a value between them (nenya)
+  /// assertThat(elvesRings).containsSequence(newArrayList(vilya, narya));
+  /// assertThat(elvesRings).containsSequence(newArrayList(nenya, vilya));
+  ///
+  /// // assertions will fail
+  /// assertThat(elvesRings).containsSequence(newArrayList(vilya, nenya));
+  /// assertThat(elvesRings).containsSequence(newArrayList(nenya, narya));
+  /// ```
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual array does not contain the given sequence.
   @Override
   public SELF doesNotContainSequence(Iterable<? extends ELEMENT> sequence) {
     checkSequenceIsNotNull(sequence);
     return doesNotContainSequence(toArray(sequence));
   }
 
-  /**
-   * Verifies that the actual array contains the given subsequence in the correct order (possibly with other values between them).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Ring[] elvesRings = {vilya, nenya, narya};
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).containsSubsequence(vilya, nenya);
-   * assertThat(elvesRings).containsSubsequence(vilya, narya);
-   *
-   * // assertion will fail
-   * assertThat(elvesRings).containsSubsequence(nenya, vilya);</code></pre>
-   *
-   * @param subsequence the subsequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual array does not contain the given subsequence.
-   */
+  /// Verifies that the actual array contains the given subsequence in the correct order (possibly with other values
+  /// between them).
+  ///
+  /// Example:
+  /// ```java
+  /// Ring[] elvesRings = { vilya, nenya, narya };
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).containsSubsequence(vilya, nenya);
+  /// assertThat(elvesRings).containsSubsequence(vilya, narya);
+  ///
+  /// // assertion will fail
+  /// assertThat(elvesRings).containsSubsequence(nenya, vilya);
+  /// ```
+  ///
+  /// @param subsequence the subsequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual array does not contain the given subsequence.
   @Override
   @SafeVarargs
   public final SELF containsSubsequence(ELEMENT... subsequence) {
@@ -771,51 +766,52 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
                                                       subsequence);
   }
 
-  /**
-   * Verifies that the actual array contains the given subsequence in the correct order (possibly with other values between them).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Ring[] elvesRings = {vilya, nenya, narya};
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).containsSubsequence(newArrayList(vilya, nenya));
-   * assertThat(elvesRings).containsSubsequence(newArrayList(vilya, narya));
-   *
-   * // assertion will fail
-   * assertThat(elvesRings).containsSubsequence(newArrayList(nenya, vilya));</code></pre>
-   *
-   * @param subsequence the subsequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual array does not contain the given subsequence.
-   */
+  /// Verifies that the actual array contains the given subsequence in the correct order (possibly with other values
+  /// between them).
+  ///
+  /// Example:
+  /// ```java
+  /// Ring[] elvesRings = { vilya, nenya, narya };
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).containsSubsequence(newArrayList(vilya, nenya));
+  /// assertThat(elvesRings).containsSubsequence(newArrayList(vilya, narya));
+  ///
+  /// // assertion will fail
+  /// assertThat(elvesRings).containsSubsequence(newArrayList(nenya, vilya));
+  /// ```
+  ///
+  /// @param subsequence the subsequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual array does not contain the given subsequence.
   @Override
   public SELF containsSubsequence(Iterable<? extends ELEMENT> subsequence) {
     checkSubsequenceIsNotNull(subsequence);
     return containsSubsequence(toArray(subsequence));
   }
 
-  /**
-   * Verifies that the actual array does not contain the given subsequence in the correct order (possibly with other
-   * values between them).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Ring[] elvesRings = {vilya, nenya, narya};
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).doesNotContainSubsequence(nenya, vilya);
-   *
-   * // assertion will fail
-   * assertThat(elvesRings).doesNotContainSubsequence(vilya, nenya);
-   * assertThat(elvesRings).doesNotContainSubsequence(vilya, narya);</code></pre>
-   *
-   * @param subsequence the subsequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual array contains the given subsequence.
-   */
+  /// Verifies that the actual array does not contain the given subsequence in the correct order (possibly with other
+  /// values between them).
+  ///
+  /// Example:
+  /// ```java
+  /// Ring[] elvesRings = { vilya, nenya, narya };
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).doesNotContainSubsequence(nenya, vilya);
+  ///
+  /// // assertion will fail
+  /// assertThat(elvesRings).doesNotContainSubsequence(vilya, nenya);
+  /// assertThat(elvesRings).doesNotContainSubsequence(vilya, narya);
+  /// ```
+  ///
+  /// @param subsequence the subsequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual array contains the given subsequence.
   @Override
   @SafeVarargs
   public final SELF doesNotContainSubsequence(ELEMENT... subsequence) {
@@ -832,26 +828,26 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
                                                             subsequence);
   }
 
-  /**
-   * Verifies that the actual array does not contain the given subsequence in the correct order (possibly with other
-   * values between them).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Ring[] elvesRings = {vilya, nenya, narya};
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).doesNotContainSubsequence(newArrayList(nenya, vilya));
-   *
-   * // assertion will fail
-   * assertThat(elvesRings).doesNotContainSubsequence(newArrayList(vilya, nenya));
-   * assertThat(elvesRings).doesNotContainSubsequence(newArrayList(vilya, narya));</code></pre>
-   *
-   * @param subsequence the subsequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual array contains the given subsequence.
-   */
+  /// Verifies that the actual array does not contain the given subsequence in the correct order (possibly with other
+  /// values between them).
+  ///
+  /// Example:
+  /// ```java
+  /// Ring[] elvesRings = { vilya, nenya, narya };
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).doesNotContainSubsequence(newArrayList(nenya, vilya));
+  ///
+  /// // assertion will fail
+  /// assertThat(elvesRings).doesNotContainSubsequence(newArrayList(vilya, nenya));
+  /// assertThat(elvesRings).doesNotContainSubsequence(newArrayList(vilya, narya));
+  /// ```
+  ///
+  /// @param subsequence the subsequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual array contains the given subsequence.
   @Override
   public SELF doesNotContainSubsequence(Iterable<? extends ELEMENT> subsequence) {
     checkSubsequenceIsNotNull(subsequence);
@@ -917,32 +913,33 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
                                                                                        types));
   }
 
-  /**
-   * Verifies that the actual elements are of the given types in the given order, there should be as many expected types as there are actual elements.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Object[] objects = { 1, "a", "b", 1.00 };
-   *
-   * // assertion succeeds
-   * assertThat(objects).hasExactlyElementsOfTypes(Integer.class, String.class, String.class, Double.class);
-   *
-   * // assertions fail
-   * // missing second String type
-   * assertThat(objects).hasExactlyElementsOfTypes(Integer.class, String.class, Double.class);
-   * // no Float type in actual
-   * assertThat(objects).hasExactlyElementsOfTypes(Float.class, String.class, String.class, Double.class);
-   * // correct types but wrong order
-   * assertThat(objects).hasExactlyElementsOfTypes(String.class, Integer.class, String.class, Double.class);
-   * // actual has more elements than the specified expected types
-   * assertThat(objects).hasExactlyElementsOfTypes(String.class);</code></pre>
-   *
-   * @param expectedTypes the expected types
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given type array is {@code null}.
-   * @throws AssertionError if actual is {@code null}.
-   * @throws AssertionError if the actual elements types don't exactly match the given ones (in the given order).
-   * @since 3.20.0
-   */
+  /// Verifies that the actual elements are of the given types in the given order, there should be as many expected
+  /// types as there are actual elements.
+  ///
+  /// Example:
+  /// ```java
+  /// Object[] objects = { 1, "a", "b", 1.00 };
+  ///
+  /// // assertion succeeds
+  /// assertThat(objects).hasExactlyElementsOfTypes(Integer.class, String.class, String.class, Double.class);
+  ///
+  /// // assertions fail
+  /// // missing second String type
+  /// assertThat(objects).hasExactlyElementsOfTypes(Integer.class, String.class, Double.class);
+  /// // no Float type in actual
+  /// assertThat(objects).hasExactlyElementsOfTypes(Float.class, String.class, String.class, Double.class);
+  /// // correct types but wrong order
+  /// assertThat(objects).hasExactlyElementsOfTypes(String.class, Integer.class, String.class, Double.class);
+  /// // actual has more elements than the specified expected types
+  /// assertThat(objects).hasExactlyElementsOfTypes(String.class);
+  /// ```
+  ///
+  /// @param expectedTypes the expected types
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given type array is `null`.
+  /// @throws AssertionError if actual is `null`.
+  /// @throws AssertionError if the actual elements types don't exactly match the given ones (in the given order).
+  /// @since 3.20.0
   @Override
   public SELF hasExactlyElementsOfTypes(Class<?>... expectedTypes) {
     return executeAssertion(() -> ArrayElementsAssertions.assertHasExactlyElementsOfTypes(info, assertionErrorCreator, actual,
@@ -1041,23 +1038,23 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
                                                                                             iterable));
   }
 
-  /**
-   * Verifies that the actual array does not contain duplicates.
-   * <p>
-   * Example :
-   * <pre><code class='java'> String[] abc = {"a", "b", "c"};
-   * String[] lotsOfAs = {"a", "a", "a"};
-   *
-   * // assertion will pass
-   * assertThat(abc).doesNotHaveDuplicates();
-   *
-   * // assertion will fail
-   * assertThat(lotsOfAs).doesNotHaveDuplicates();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the actual array contains duplicates.
-   */
+  /// Verifies that the actual array does not contain duplicates.
+  ///
+  /// Example :
+  /// ```java
+  /// String[] abc = { "a", "b", "c" };
+  /// String[] lotsOfAs = { "a", "a", "a" };
+  ///
+  /// // assertion will pass
+  /// assertThat(abc).doesNotHaveDuplicates();
+  ///
+  /// // assertion will fail
+  /// assertThat(lotsOfAs).doesNotHaveDuplicates();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array contains duplicates.
   @Override
   public SELF doesNotHaveDuplicates() {
     return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotHaveDuplicates(info, assertionErrorCreator,
@@ -1188,25 +1185,25 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     return isSubsetOf(toArray(values));
   }
 
-  /**
-   * Verifies that all elements of actual are present in the given values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Ring[] elvesRings = {vilya, nenya, narya};
-   *
-   * // assertions will pass:
-   * assertThat(elvesRings).isSubsetOf(vilya, nenya, narya);
-   * assertThat(elvesRings).isSubsetOf(vilya, nenya, narya, dwarfRing);
-   *
-   * // assertions will fail:
-   * assertThat(elvesRings).isSubsetOf(vilya, nenya);
-   * assertThat(elvesRings).isSubsetOf(vilya, nenya, dwarfRing);</code></pre>
-   *
-   * @param values the values that should be used for checking the elements of actual.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Iterable} is {@code null}.
-   * @throws AssertionError if the actual {@code Iterable} is not subset of the given values.
-   */
+  /// Verifies that all elements of actual are present in the given values.
+  ///
+  /// Example:
+  /// ```java
+  /// Ring[] elvesRings = { vilya, nenya, narya };
+  ///
+  /// // assertions will pass:
+  /// assertThat(elvesRings).isSubsetOf(vilya, nenya, narya);
+  /// assertThat(elvesRings).isSubsetOf(vilya, nenya, narya, dwarfRing);
+  ///
+  /// // assertions will fail:
+  /// assertThat(elvesRings).isSubsetOf(vilya, nenya);
+  /// assertThat(elvesRings).isSubsetOf(vilya, nenya, dwarfRing);
+  /// ```
+  ///
+  /// @param values the values that should be used for checking the elements of actual.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Iterable` is `null`.
+  /// @throws AssertionError if the actual `Iterable` is not subset of the given values.
   @Override
   @SafeVarargs
   public final SELF isSubsetOf(ELEMENT... values) {
@@ -1222,46 +1219,46 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     ArrayElementsAssertions.assertIsSubsetOf(info, assertionErrorCreator, elementComparisonStrategy, actual, asList(values));
   }
 
-  /**
-   * Verifies that the actual array contains at least a null element.
-   * <p>
-   * Example :
-   * <pre><code class='java'> String[] abc = {"a", "b", "c"};
-   * String[] abNull = {"a", "b", null};
-   *
-   * // assertion will pass
-   * assertThat(abNull).containsNull();
-   *
-   * // assertion will fail
-   * assertThat(abc).containsNull();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the actual array does not contain a null element.
-   */
+  /// Verifies that the actual array contains at least a null element.
+  ///
+  /// Example :
+  /// ```java
+  /// String[] abc = { "a", "b", "c" };
+  /// String[] abNull = { "a", "b", null };
+  ///
+  /// // assertion will pass
+  /// assertThat(abNull).containsNull();
+  ///
+  /// // assertion will fail
+  /// assertThat(abc).containsNull();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array does not contain a null element.
   @Override
   public SELF containsNull() {
     return executeAssertion(() -> ArrayElementsAssertions.assertContainsNull(info, assertionErrorCreator,
                                                                              elementComparisonStrategy, actual));
   }
 
-  /**
-   * Verifies that the actual array does not contain null elements.
-   * <p>
-   * Example :
-   * <pre><code class='java'> String[] abc = {"a", "b", "c"};
-   * String[] abNull = {"a", "b", null};
-   *
-   * // assertion will pass
-   * assertThat(abc).doesNotContainNull();
-   *
-   * // assertion will fail
-   * assertThat(abNull).doesNotContainNull();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the actual array contains a null element.
-   */
+  /// Verifies that the actual array does not contain null elements.
+  ///
+  /// Example :
+  /// ```java
+  /// String[] abc = { "a", "b", "c" };
+  /// String[] abNull = { "a", "b", null };
+  ///
+  /// // assertion will pass
+  /// assertThat(abc).doesNotContainNull();
+  ///
+  /// // assertion will fail
+  /// assertThat(abNull).doesNotContainNull();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array contains a null element.
   @Override
   public SELF doesNotContainNull() {
     return executeAssertion(() -> ArrayElementsAssertions.assertDoesNotContainNull(info, assertionErrorCreator,
@@ -1403,17 +1400,17 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
                                                                            condition));
   }
 
-  /**
-   * Verifies that there is <b>at least <i>one</i></b> element in the actual array satisfying the given condition.
-   * <p>
-   * This method is an alias for {@code areAtLeast(1, condition)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // jedi is a Condition&lt;String&gt;
-   * assertThat(new String[]{"Luke", "Solo", "Leia"}).areAtLeastOne(jedi);</code></pre>
-   *
-   * @see #haveAtLeast(int, Condition)
-   */
+  /// Verifies that there is **at least _one_** element in the actual array satisfying the given condition.
+  ///
+  /// This method is an alias for `areAtLeast(1, condition)`.
+  ///
+  /// Example:
+  /// ```java
+  /// // jedi is a Condition<String>
+  /// assertThat(new String[] { "Luke", "Solo", "Leia" }).areAtLeastOne(jedi);
+  /// ```
+  ///
+  /// @see #haveAtLeast(int, Condition)
   @Override
   public SELF areAtLeastOne(Condition<? super ELEMENT> condition) {
     areAtLeast(1, condition);
@@ -1475,19 +1472,19 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
                                                                            condition));
   }
 
-  /**
-   * Verifies that there is <b>at least <i>one</i></b> element in the actual array satisfying the given condition.
-   * <p>
-   * This method is an alias for {@code haveAtLeast(1, condition)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> BasketBallPlayer[] bullsPlayers = {butler, rose};
-   *
-   * // potentialMvp is a Condition&lt;BasketBallPlayer&gt;
-   * assertThat(bullsPlayers).haveAtLeastOne(potentialMvp);</code></pre>
-   *
-   * @see #haveAtLeast(int, Condition)
-   */
+  /// Verifies that there is **at least _one_** element in the actual array satisfying the given condition.
+  ///
+  /// This method is an alias for `haveAtLeast(1, condition)`.
+  ///
+  /// Example:
+  /// ```java
+  /// BasketBallPlayer[] bullsPlayers = { butler, rose };
+  ///
+  /// // potentialMvp is a Condition<BasketBallPlayer>
+  /// assertThat(bullsPlayers).haveAtLeastOne(potentialMvp);
+  /// ```
+  ///
+  /// @see #haveAtLeast(int, Condition)
   @Override
   public SELF haveAtLeastOne(Condition<? super ELEMENT> condition) {
     return haveAtLeast(1, condition);
@@ -2145,7 +2142,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
   /// ```
   ///
   /// Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
-  /// test, for example if it's a [HashSet], you won't be able to make any assumptions on the extracted values
+  /// test, for example if it's a [java.util.HashSet], you won't be able to make any assumptions on the extracted values
   /// order.
   ///
   /// **Extractors returning a wildcard-parameterized type**
@@ -2688,25 +2685,25 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     return newObjectArrayAssert(filteredList);
   }
 
-  /**
-   * Filter the array under test into a list composed of the elements matching the given {@link Predicate},
-   * allowing to perform assertions on the filtered list.
-   * <p>
-   * Example : check old employees whose age &gt; 100:
-   *
-   * <pre><code class='java'> Employee yoda   = new Employee(1L, new Name("Yoda"), 800);
-   * Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
-   * Employee luke   = new Employee(3L, new Name("Luke", "Skywalker"), 26);
-   *
-   * Employee[] employees = new Employee[] { yoda, luke, obiwan };
-   *
-   * assertThat(employees).filteredOn(employee -&gt; employee.getAge() &gt; 100)
-   *                      .containsOnly(yoda, obiwan);</code></pre>
-   *
-   * @param predicate the filter predicate
-   * @return a new assertion object with the filtered list under test
-   * @throws IllegalArgumentException if the given predicate is {@code null}.
-   */
+  /// Filter the array under test into a list composed of the elements matching the given [Predicate],
+  /// allowing to perform assertions on the filtered list.
+  ///
+  /// Example : check old employees whose age > 100:
+  ///
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
+  /// Employee luke = new Employee(3L, new Name("Luke", "Skywalker"), 26);
+  ///
+  /// Employee[] employees = new Employee[] { yoda, luke, obiwan };
+  ///
+  /// assertThat(employees).filteredOn(employee -> employee.getAge() > 100)
+  ///                      .containsOnly(yoda, obiwan);
+  /// ```
+  ///
+  /// @param predicate the filter predicate
+  /// @return a new assertion object with the filtered list under test
+  /// @throws IllegalArgumentException if the given predicate is `null`.
   public SELF filteredOn(Predicate<? super ELEMENT> predicate) {
     checkArgument(predicate != null, "The filter predicate should not be null");
     List<ELEMENT> filteredList = stream(actual).filter(predicate).toList();
@@ -2747,25 +2744,25 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     return filteredOn(element -> java.util.Objects.equals(function.apply(element), expectedValue));
   }
 
-  /**
-   * Filter the array under test keeping only elements matching the given assertions specified with a {@link Consumer}.
-   * <p>
-   * Example : check old employees whose age &gt; 100:
-   *
-   * <pre><code class='java'> Employee yoda   = new Employee(1L, new Name("Yoda"), 800);
-   * Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
-   * Employee luke   = new Employee(3L, new Name("Luke", "Skywalker"), 26);
-   *
-   * Employee[] employees = new Employee[] { yoda, luke, obiwan };
-   *
-   * assertThat(employees).filteredOnAssertions(employee -&gt; assertThat(employee.getAge()).isGreaterThan(100))
-   *                      .containsOnly(yoda, obiwan);</code></pre>
-   *
-   * @param elementAssertions containing AssertJ assertions to filter on
-   * @return a new assertion object with the filtered iterable under test
-   * @throws IllegalArgumentException if the given predicate is {@code null}.
-   * @since 3.11.0
-   */
+  /// Filter the array under test keeping only elements matching the given assertions specified with a [Consumer].
+  ///
+  /// Example : check old employees whose age > 100:
+  ///
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
+  /// Employee luke = new Employee(3L, new Name("Luke", "Skywalker"), 26);
+  ///
+  /// Employee[] employees = new Employee[] { yoda, luke, obiwan };
+  ///
+  /// assertThat(employees).filteredOnAssertions(employee -> assertThat(employee.getAge()).isGreaterThan(100))
+  ///                      .containsOnly(yoda, obiwan);
+  /// ```
+  ///
+  /// @param elementAssertions containing AssertJ assertions to filter on
+  /// @return a new assertion object with the filtered iterable under test
+  /// @throws IllegalArgumentException if the given predicate is `null`.
+  /// @since 3.11.0
   public SELF filteredOnAssertions(Consumer<? super ELEMENT> elementAssertions) {
     checkArgument(elementAssertions != null, "The element assertions should not be null");
     List<ELEMENT> filteredList = stream(actual).filter(byPassingAssertions(elementAssertions)).toList();
@@ -2830,18 +2827,14 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     return allMatch(predicate, PredicateDescription.GIVEN.description);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF allMatch(Predicate<? super ELEMENT> predicate, String predicateDescription) {
     return executeAssertion(() -> IterableElementsAssertions.assertAllMatch(info, newArrayList(actual), predicate,
                                                                             new PredicateDescription(predicateDescription)));
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF allSatisfy(Consumer<? super ELEMENT> requirements) {
     return executeAssertion(() -> IterableElementsAssertions.assertAllSatisfy(info, newArrayList(actual), requirements));
@@ -2980,9 +2973,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
                                                                               zipRequirements));
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF anySatisfy(Consumer<? super ELEMENT> requirements) {
     return executeAssertion(() -> IterableElementsAssertions.assertAnySatisfy(info, newArrayList(actual), requirements));
@@ -3026,9 +3017,7 @@ public abstract class AbstractObjectArrayAssert<SELF extends AbstractObjectArray
     return anySatisfy((Consumer<? super ELEMENT>) requirements);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF noneSatisfy(Consumer<? super ELEMENT> restrictions) {
     return executeAssertion(() -> IterableElementsAssertions.assertNoneSatisfy(info, newArrayList(actual), restrictions));

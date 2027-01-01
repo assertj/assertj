@@ -270,83 +270,84 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertHasSize(expected));
   }
 
-  /**
-   * Verifies that the number of values in the actual iterable is greater than the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Arrays.asList(1, 2, 3)).hasSizeGreaterThan(2);
-   *
-   * // assertion will fail
-   * assertThat(Arrays.asList(1, 2, 3)).hasSizeGreaterThan(3);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual iterable is not greater than the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual iterable is greater than the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Arrays.asList(1, 2, 3)).hasSizeGreaterThan(2);
+  ///
+  /// // assertion will fail
+  /// assertThat(Arrays.asList(1, 2, 3)).hasSizeGreaterThan(3);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual iterable is not greater than the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeGreaterThan(int boundary) {
     return executeAssertion(() -> assertHasSizeGreaterThan(boundary));
   }
 
-  /**
-   * Verifies that the number of values in the actual iterable is greater than or equal to the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(Arrays.asList(1, 2, 3)).hasSizeGreaterThanOrEqualTo(1)
-   *                                   .hasSizeGreaterThanOrEqualTo(3);
-   *
-   * // assertion will fail
-   * assertThat(Arrays.asList(1, 2, 3)).hasSizeGreaterThanOrEqualTo(4);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual iterable is not greater than or equal to the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual iterable is greater than or equal to the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(Arrays.asList(1, 2, 3)).hasSizeGreaterThanOrEqualTo(1)
+  ///                                   .hasSizeGreaterThanOrEqualTo(3);
+  ///
+  /// // assertion will fail
+  /// assertThat(Arrays.asList(1, 2, 3)).hasSizeGreaterThanOrEqualTo(4);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual iterable is not greater than or equal to the
+  ///           boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeGreaterThanOrEqualTo(int boundary) {
     return executeAssertion(() -> assertHasSizeGreaterThanOrEqualTo(boundary));
   }
 
-  /**
-   * Verifies that the number of values in the actual iterable is less than the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Arrays.asList(1, 2, 3)).hasSizeLessThan(4);
-   *
-   * // assertion will fail
-   * assertThat(Arrays.asList(1, 2, 3)).hasSizeLessThan(3);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual iterable is not less than the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual iterable is less than the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Arrays.asList(1, 2, 3)).hasSizeLessThan(4);
+  ///
+  /// // assertion will fail
+  /// assertThat(Arrays.asList(1, 2, 3)).hasSizeLessThan(3);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual iterable is not less than the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeLessThan(int boundary) {
     return executeAssertion(() -> assertHasSizeLessThan(boundary));
   }
 
-  /**
-   * Verifies that the number of values in the actual iterable is less than or equal to the given boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(Arrays.asList(1, 2, 3)).hasSizeLessThanOrEqualTo(5)
-   *                                   .hasSizeLessThanOrEqualTo(3);
-   *
-   * // assertion will fail
-   * assertThat(Arrays.asList(1, 2, 3)).hasSizeLessThanOrEqualTo(2);</code></pre>
-   *
-   * @param boundary the given value to compare the actual size to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual iterable is not less than or equal to the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual iterable is less than or equal to the given boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(Arrays.asList(1, 2, 3)).hasSizeLessThanOrEqualTo(5)
+  ///                                   .hasSizeLessThanOrEqualTo(3);
+  ///
+  /// // assertion will fail
+  /// assertThat(Arrays.asList(1, 2, 3)).hasSizeLessThanOrEqualTo(2);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the actual size to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual iterable is not less than or equal to the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeLessThanOrEqualTo(int boundary) {
     return executeAssertion(() -> assertHasSizeLessThanOrEqualTo(boundary));
@@ -1326,7 +1327,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   /// ```
   ///
   /// Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
-  /// test, for example if it's a [HashSet], you won't be able to make any assumptions on the extracted values order.
+  /// test, for example if it's a [java.util.HashSet], you won't be able to make any assumptions on the extracted values order.
   ///
   /// **Extractors returning a wildcard-parameterized type**
   ///
@@ -1381,7 +1382,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
   /// ```
   ///
   /// Note that the order of mapped values is consistent with the order of the Iterable under test, for example if
-  /// it's a [HashSet], you won't be able to make any assumptions on the extracted values order.
+  /// it's a [java.util.HashSet], you won't be able to make any assumptions on the extracted values order.
   ///
   /// **Mappers returning a wildcard-parameterized type**
   ///
@@ -1650,108 +1651,112 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     }, ListAssert::nullListAssert);
   }
 
-  /**
-   * Use the given {@link Function}s to extract the values from the {@link Iterable}'s elements into a new {@link Iterable}
-   * composed of {@link Tuple}s (a simple data structure containing the extracted values), this new {@link Iterable} becoming the
-   * object under test.
-   * <p>
-   * It allows you to test values from the {@link Iterable}'s elements instead of testing the elements themselves, which sometimes can be
-   * much less work!
-   * <p>
-   * The {@link Tuple} data correspond to the extracted values from the Iterable's elements, for instance if you pass functions
-   * extracting "id", "name" and "email" values then each Tuple data will be composed of an id, a name and an email
-   * extracted from the element of the initial Iterable (the Tuple's data order is the same as the given functions order).
-   * <p>
-   * Let's take a look at an example to make things clearer:
-   * <pre><code class='java'> // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
-   * // they can be public field or properties, both can be extracted.
-   * List&lt;TolkienCharacter&gt; fellowshipOfTheRing = new ArrayList&lt;TolkienCharacter&gt;();
-   *
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Sam&quot;, 38, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gandalf&quot;, 2020, MAIA));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Legolas&quot;, 1000, ELF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Pippin&quot;, 28, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gimli&quot;, 139, DWARF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Aragorn&quot;, 87, MAN);
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Boromir&quot;, 37, MAN));
-   *
-   * // let's verify 'name', 'age' and Race of some TolkienCharacter in fellowshipOfTheRing:
-   * assertThat(fellowshipOfTheRing).extracting(TolkienCharacter::getName,
-   *                                            character -&gt; character.getAge(),
-   *                                            TolkienCharacter::getRace)
-   *                                .containsOnly(tuple(&quot;Frodo&quot;, 33, HOBBIT),
-   *                                              tuple(&quot;Sam&quot;, 38, HOBBIT),
-   *                                              tuple(&quot;Gandalf&quot;, 2020, MAIA),
-   *                                              tuple(&quot;Legolas&quot;, 1000, ELF),
-   *                                              tuple(&quot;Pippin&quot;, 28, HOBBIT),
-   *                                              tuple(&quot;Gimli&quot;, 139, DWARF),
-   *                                              tuple(&quot;Aragorn&quot;, 87, MAN),
-   *                                              tuple(&quot;Boromir&quot;, 37, MAN));</code></pre>
-   * You can use lambda expression or a method reference to extract the expected values.
-   * <p>
-   * Use {@link Tuple#tuple(Object...)} to initialize the expected values.
-   * <p>
-   * Note that the order of the extracted tuples list is consistent with the iteration order of the Iterable under test,
-   * for example if it's a {@link HashSet}, you won't be able to make any assumptions on the extracted tuples order.
-   *
-   * @param extractors the extractor functions to extract a value from an element of the Iterable under test.
-   * @return a new assertion object whose object under test is the list of Tuples containing the extracted values.
-   */
+  /// Use the given [Function]s to extract the values from the [Iterable]'s elements into a new [Iterable]
+  /// composed of [Tuple]s (a simple data structure containing the extracted values), this new [Iterable] becoming the
+  /// object under test.
+  ///
+  /// It allows you to test values from the [Iterable]'s elements instead of testing the elements themselves, which
+  /// sometimes can be much less work!
+  ///
+  /// The [Tuple] data correspond to the extracted values from the Iterable's elements, for instance if you pass
+  /// functions extracting "id", "name" and "email" values then each Tuple data will be composed of an id, a name and an
+  /// email extracted from the element of the initial Iterable (the Tuple's data order is the same as the given
+  /// functions order).
+  ///
+  /// Let's take a look at an example to make things clearer:
+  /// ```java
+  /// // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
+  /// // they can be public field or properties, both can be extracted.
+  /// List<TolkienCharacter> fellowshipOfTheRing = new ArrayList<TolkienCharacter>();
+  ///
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Frodo", 33, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Sam", 38, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gandalf", 2020, MAIA));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Legolas", 1000, ELF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Pippin", 28, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gimli", 139, DWARF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Aragorn", 87, MAN);
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Boromir", 37, MAN));
+  ///
+  /// // let's verify 'name', 'age' and Race of some TolkienCharacter in fellowshipOfTheRing:
+  /// assertThat(fellowshipOfTheRing).extracting(TolkienCharacter::getName,
+  ///                                            character -> character.getAge(),
+  ///                                            TolkienCharacter::getRace)
+  ///                                .containsOnly(tuple("Frodo", 33, HOBBIT),
+  ///                                              tuple("Sam", 38, HOBBIT),
+  ///                                              tuple("Gandalf", 2020, MAIA),
+  ///                                              tuple("Legolas", 1000, ELF),
+  ///                                              tuple("Pippin", 28, HOBBIT),
+  ///                                              tuple("Gimli", 139, DWARF),
+  ///                                              tuple("Aragorn", 87, MAN),
+  ///                                              tuple("Boromir", 37, MAN));
+  /// ```
+  /// You can use lambda expression or a method reference to extract the expected values.
+  ///
+  /// Use [Tuple#tuple(Object...)] to initialize the expected values.
+  ///
+  /// Note that the order of the extracted tuples list is consistent with the iteration order of the Iterable under
+  /// test, for example if it's a [java.util.HashSet], you won't be able to make any assumptions on the extracted tuples
+  /// order.
+  ///
+  /// @param extractors the extractor functions to extract a value from an element of the Iterable under test.
+  /// @return a new assertion object whose object under test is the list of Tuples containing the extracted values.
   @CheckReturnValue
   @SafeVarargs
   public final AbstractListAssert<?, List<? extends Tuple>, Tuple, ObjectAssert<Tuple>> extracting(Function<? super ELEMENT, ?>... extractors) {
     return executeAssertionNavigation(() -> doExtracting(extractors), ListAssert::nullListAssert);
   }
 
-  /**
-   * Use the given {@link Function}s to map the {@link Iterable}'s elements into a {@link List} of {@link Tuple}s
-   * (a simple data structure containing the mapped values), this new list becoming the object under test.
-   * <p>
-   * This allows you to test values from the {@link Iterable}'s elements instead of testing the elements themselves, which
-   * sometimes can be much less work!
-   * <p>
-   * The {@link Tuple} data correspond to the extracted values from the Iterable's elements, for instance if you pass functions
-   * mapping "id", "name" and "email" values then each {@code Tuple} data will be composed of an id, a name and an email
-   * mapped from the element of the initial Iterable (the Tuple's data order is the same as the given functions order).
-   * <p>
-   * Let's take a look at an example to make things clearer:
-   * <pre><code class='java'> // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
-   * // they can be public field or properties, both can be extracted.
-   * List&lt;TolkienCharacter&gt; fellowshipOfTheRing = new ArrayList&lt;TolkienCharacter&gt;();
-   *
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Sam&quot;, 38, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gandalf&quot;, 2020, MAIA));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Legolas&quot;, 1000, ELF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Pippin&quot;, 28, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gimli&quot;, 139, DWARF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Aragorn&quot;, 87, MAN);
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Boromir&quot;, 37, MAN));
-   *
-   * // let's verify 'name', 'age' and Race of some TolkienCharacter in fellowshipOfTheRing:
-   * assertThat(fellowshipOfTheRing).map(TolkienCharacter::getName,
-   *                                     character -&gt; character.getAge(),
-   *                                     TolkienCharacter::getRace)
-   *                                .containsOnly(tuple(&quot;Frodo&quot;, 33, HOBBIT),
-   *                                              tuple(&quot;Sam&quot;, 38, HOBBIT),
-   *                                              tuple(&quot;Gandalf&quot;, 2020, MAIA),
-   *                                              tuple(&quot;Legolas&quot;, 1000, ELF),
-   *                                              tuple(&quot;Pippin&quot;, 28, HOBBIT),
-   *                                              tuple(&quot;Gimli&quot;, 139, DWARF),
-   *                                              tuple(&quot;Aragorn&quot;, 87, MAN),
-   *                                              tuple(&quot;Boromir&quot;, 37, MAN));</code></pre>
-   * You can use lambda expression or a method reference to extract the expected values.
-   * <p>
-   * Use {@link Tuple#tuple(Object...)} to initialize the expected values.
-   * <p>
-   * Note that the order of the extracted tuples list is consistent with the iteration order of the Iterable under test,
-   * for example if it's a {@link HashSet}, you won't be able to make any assumptions on the extracted tuples order.
-   *
-   * @param mappers the mapper functions to extract a value from an element of the Iterable under test.
-   * @return a new assertion object whose object under test is the list of Tuples containing the extracted values.
-   * @since 3.19.0
-   */
+  /// Use the given [Function]s to map the [Iterable]'s elements into a [List] of [Tuple]s
+  /// (a simple data structure containing the mapped values), this new list becoming the object under test.
+  ///
+  /// This allows you to test values from the [Iterable]'s elements instead of testing the elements themselves, which
+  /// sometimes can be much less work!
+  ///
+  /// The [Tuple] data correspond to the extracted values from the Iterable's elements, for instance if you pass
+  /// functions mapping "id", "name" and "email" values then each `Tuple` data will be composed of an id, a name and an
+  /// email mapped from the element of the initial Iterable (the Tuple's data order is the same as the given functions
+  /// order).
+  ///
+  /// Let's take a look at an example to make things clearer:
+  /// ```java
+  /// // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
+  /// // they can be public field or properties, both can be extracted.
+  /// List<TolkienCharacter> fellowshipOfTheRing = new ArrayList<TolkienCharacter>();
+  ///
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Frodo", 33, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Sam", 38, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gandalf", 2020, MAIA));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Legolas", 1000, ELF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Pippin", 28, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gimli", 139, DWARF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Aragorn", 87, MAN);
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Boromir", 37, MAN));
+  ///
+  /// // let's verify 'name', 'age' and Race of some TolkienCharacter in fellowshipOfTheRing:
+  /// assertThat(fellowshipOfTheRing).map(TolkienCharacter::getName,
+  ///                                     character -> character.getAge(),
+  ///                                     TolkienCharacter::getRace)
+  ///                                .containsOnly(tuple("Frodo", 33, HOBBIT),
+  ///                                              tuple("Sam", 38, HOBBIT),
+  ///                                              tuple("Gandalf", 2020, MAIA),
+  ///                                              tuple("Legolas", 1000, ELF),
+  ///                                              tuple("Pippin", 28, HOBBIT),
+  ///                                              tuple("Gimli", 139, DWARF),
+  ///                                              tuple("Aragorn", 87, MAN),
+  ///                                              tuple("Boromir", 37, MAN));
+  /// ```
+  /// You can use lambda expression or a method reference to extract the expected values.
+  ///
+  /// Use [Tuple#tuple(Object...)] to initialize the expected values.
+  ///
+  /// Note that the order of the extracted tuples list is consistent with the iteration order of the Iterable under
+  /// test, for example if it's a [java.util.HashSet], you won't be able to make any assumptions on the extracted tuples
+  /// order.
+  ///
+  /// @param mappers the mapper functions to extract a value from an element of the Iterable under test.
+  /// @return a new assertion object whose object under test is the list of Tuples containing the extracted values.
+  /// @since 3.19.0
   @CheckReturnValue
   @SafeVarargs
   public final AbstractListAssert<?, List<? extends Tuple>, Tuple, ObjectAssert<Tuple>> map(Function<? super ELEMENT, ?>... mappers) {
@@ -1789,29 +1794,33 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return newListAssertInstanceForMethodsChangingElementType(tuples);
   }
 
-  /**
-   * Extract the given property/field values from each {@code Iterable}'s element and
-   * flatten the extracted values in a list that is used as the new object under test.
-   * <p>
-   * Given 2 properties, if the extracted values were not flattened, instead having a simple list like:
-   * <pre>  element1.value1, element1.value2, element2.value1, element2.value2, ...  </pre>
-   * ... we would get a list of list:
-   * <pre>  list(element1.value1, element1.value2), list(element2.value1, element2.value2), ...  </pre>
-   * <p>
-   * Example:
-   * <pre><code class='java'> // fellowshipOfTheRing is a List&lt;TolkienCharacter&gt;
-   *
-   * // values are extracted in order and flattened: age1, name1, age2, name2, age3 ...
-   * assertThat(fellowshipOfTheRing).flatExtracting("age", "name")
-   *                                .contains(33 ,"Frodo",
-   *                                          1000, "Legolas",
-   *                                          87, "Aragorn");</code></pre>
-   *
-   * @param fieldOrPropertyNames the field and/or property names to extract from each actual {@code Iterable}'s element
-   * @return a new assertion object whose object under test is a flattened list of all extracted values.
-   * @throws IllegalArgumentException if fieldOrPropertyNames vararg is null or empty
-   * @since 2.5.0 / 3.5.0
-   */
+  /// Extract the given property/field values from each `Iterable`'s element and
+  /// flatten the extracted values in a list that is used as the new object under test.
+  ///
+  /// Given 2 properties, if the extracted values were not flattened, instead having a simple list like:
+  /// ```text
+  ///  element1.value1, element1.value2, element2.value1, element2.value2, ...
+  /// ```
+  /// ... we would get a list of list:
+  /// ```text
+  ///  list(element1.value1, element1.value2), list(element2.value1, element2.value2), ...
+  /// ```
+  ///
+  /// Example:
+  /// ```java
+  /// // fellowshipOfTheRing is a List<TolkienCharacter>
+  ///
+  /// // values are extracted in order and flattened: age1, name1, age2, name2, age3 ...
+  /// assertThat(fellowshipOfTheRing).flatExtracting("age", "name")
+  ///                                .contains(33, "Frodo",
+  ///                                          1000, "Legolas",
+  ///                                          87, "Aragorn");
+  /// ```
+  ///
+  /// @param fieldOrPropertyNames the field and/or property names to extract from each actual `Iterable`'s element
+  /// @return a new assertion object whose object under test is a flattened list of all extracted values.
+  /// @throws IllegalArgumentException if fieldOrPropertyNames vararg is null or empty
+  /// @since 2.5.0 / 3.5.0
   @CheckReturnValue
   public AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>> flatExtracting(String... fieldOrPropertyNames) {
     return executeAssertionNavigation(() -> {
@@ -2115,102 +2124,103 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return super.usingRecursiveComparison(recursiveComparisonConfiguration).withTypeComparators(comparatorsByType);
   }
 
-  /**
-   * <p>Asserts that the given predicate is met for all fields of the object under test <b>recursively</b> (but not the object itself).</p>
-   *
-   * <p>For example if the object under test is an instance of class A, A has a B field and B a C field then the assertion checks A's B field and B's C field and all C's fields.</p>
-   *
-   * <p>The recursive algorithm employs cycle detection, so object graphs with cyclic references can safely be asserted over without causing looping.</p>
-   *
-   * <p>This method enables recursive asserting using default configuration, which means all fields of all objects have the
-   * {@link java.util.function.Predicate} applied to them (including primitive fields), no fields are excluded, but:
-   * <ul>
-   *   <li>The recursion does not enter into Java Class Library types (java.*, javax.*)</li>
-   *   <li>The {@link java.util.function.Predicate} is applied to {@link Iterable} and array elements (but not the iterable/array itself)</li>
-   *   <li>The {@link java.util.function.Predicate} is applied to {@link java.util.Map} values but not the map itself or its keys</li>
-   *   <li>The {@link java.util.function.Predicate} is applied to {@link java.util.Optional} and primitive optional values</li>
-   * </ul>
-   * <p>You can change how the recursive assertion deals with arrays, iterables, maps and optionals, see:</p>
-   * <ul>
-   *   <li>{@link RecursiveAssertionAssert#withIterableAssertionPolicy(RecursiveAssertionConfiguration.IterableAssertionPolicy)} for iterables and arrays</li>
-   *   <li>{@link RecursiveAssertionAssert#withMapAssertionPolicy(RecursiveAssertionConfiguration.MapAssertionPolicy)} for maps</li>
-   *   <li>{@link RecursiveAssertionAssert#withOptionalAssertionPolicy(RecursiveAssertionConfiguration.OptionalAssertionPolicy)} for optionals</li>
-   * </ul>
-   *
-   * <p>It is possible to assert several predicates over the object graph in a row.</p>
-   *
-   * <p>The classes used in recursive asserting are <em>not</em> thread safe. Care must be taken when running tests in parallel
-   * not to run assertions over object graphs that are being shared between tests.</p>
-   *
-   * <p><strong>Example</strong></p>
-   * <pre><code style='java'> class Author {
-   *   String name;
-   *   String email;
-   *   List&lt;Book&gt; books = new ArrayList&lt;&gt;();
-   *
-   *   Author(String name, String email) {
-   *     this.name = name;
-   *     this.email = email;
-   *   }
-   * }
-   *
-   * class Book {
-   *   String title;
-   *   Author[] authors;
-   *
-   *   Book(String title, Author[] authors) {
-   *     this.title = title;
-   *     this.authors = authors;
-   *   }
-   * }
-   *
-   * Author pramodSadalage = new Author("Pramod Sadalage", "p.sadalage@recursive.test");
-   * Author martinFowler = new Author("Martin Fowler", "m.fowler@recursive.test");
-   * Author kentBeck = new Author("Kent Beck", "k.beck@recursive.test");
-   *
-   * Book noSqlDistilled = new Book("NoSql Distilled", new Author[] {pramodSadalage, martinFowler});
-   * pramodSadalage.books.add(noSqlDistilled);
-   * martinFowler.books.add(noSqlDistilled);
-   *
-   * Book refactoring = new Book("Refactoring", new Author[] {martinFowler, kentBeck});
-   * martinFowler.books.add(refactoring);
-   * kentBeck.books.add(refactoring);
-   *
-   * // assertion succeeds
-   * List&lt;Author&gt; authors = Arrays.asList(pramodSadalage, kentBeck);
-   * assertThat(authors).usingRecursiveAssertion()
-   *                    .allFieldsSatisfy(field -> field != null); </code></pre>
-   *
-   * <p>In case one or more fields in the object graph fails the predicate test, the entire assertion will fail. Failing fields
-   * will be listed in the failure report using a JSON path-ish notation.</p>
-   *
-   * @return A new instance of {@link RecursiveAssertionAssert} built with a default {@link RecursiveAssertionConfiguration}.
-   */
+  /// Asserts that the given predicate is met for all fields of the object under test **recursively** (but not the
+  /// object itself).
+  ///
+  /// For example if the object under test is an instance of class A, A has a B field and B a C field then the assertion
+  /// checks A's B field and B's C field and all C's fields.
+  ///
+  /// The recursive algorithm employs cycle detection, so object graphs with cyclic references can safely be asserted
+  /// over without causing looping.
+  ///
+  /// This method enables recursive asserting using default configuration, which means all fields of all objects have
+  /// the [java.util.function.Predicate] applied to them (including primitive fields), no fields are excluded, but:
+  ///
+  /// - The recursion does not enter into Java Class Library types (java.\*, javax.\*)
+  /// - The [java.util.function.Predicate] is applied to [Iterable] and array elements (but not the iterable/array
+  ///   itself)
+  /// - The [java.util.function.Predicate] is applied to [java.util.Map] values but not the map itself or its keys
+  /// - The [java.util.function.Predicate] is applied to [java.util.Optional] and primitive optional values
+  ///
+  /// You can change how the recursive assertion deals with arrays, iterables, maps and optionals, see:
+  ///
+  /// - [RecursiveAssertionAssert#withIterableAssertionPolicy(RecursiveAssertionConfiguration.IterableAssertionPolicy)]
+  ///   for iterables and arrays
+  /// - [RecursiveAssertionAssert#withMapAssertionPolicy(RecursiveAssertionConfiguration.MapAssertionPolicy)] for maps
+  /// - [RecursiveAssertionAssert#withOptionalAssertionPolicy(RecursiveAssertionConfiguration.OptionalAssertionPolicy)]
+  ///   for optionals
+  ///
+  /// It is possible to assert several predicates over the object graph in a row.
+  ///
+  /// The classes used in recursive asserting are _not_ thread safe. Care must be taken when running tests in parallel
+  /// not to run assertions over object graphs that are being shared between tests.
+  ///
+  /// **Example**
+  /// ```java
+  /// class Author {
+  ///   String name;
+  ///   String email;
+  ///   List<Book> books = new ArrayList<>();
+  ///
+  ///   Author(String name, String email) {
+  ///     this.name = name;
+  ///     this.email = email;
+  ///   }
+  /// }
+  ///
+  /// class Book {
+  ///   String title;
+  ///   Author[] authors;
+  ///
+  ///   Book(String title, Author[] authors) {
+  ///     this.title = title;
+  ///     this.authors = authors;
+  ///   }
+  /// }
+  ///
+  /// Author pramodSadalage = new Author("Pramod Sadalage", "p.sadalage@recursive.test");
+  /// Author martinFowler = new Author("Martin Fowler", "m.fowler@recursive.test");
+  /// Author kentBeck = new Author("Kent Beck", "k.beck@recursive.test");
+  ///
+  /// Book noSqlDistilled = new Book("NoSql Distilled", new Author[] { pramodSadalage, martinFowler });
+  /// pramodSadalage.books.add(noSqlDistilled);
+  /// martinFowler.books.add(noSqlDistilled);
+  ///
+  /// Book refactoring = new Book("Refactoring", new Author[] { martinFowler, kentBeck });
+  /// martinFowler.books.add(refactoring);
+  /// kentBeck.books.add(refactoring);
+  ///
+  /// // assertion succeeds
+  /// List<Author> authors = Arrays.asList(pramodSadalage, kentBeck);
+  /// assertThat(authors).usingRecursiveAssertion()
+  ///                    .allFieldsSatisfy(field -> field != null);
+  /// ```
+  ///
+  /// In case one or more fields in the object graph fails the predicate test, the entire assertion will fail. Failing
+  /// fields will be listed in the failure report using a JSON path-ish notation.
+  ///
+  /// @return A new instance of [RecursiveAssertionAssert] built with a default [RecursiveAssertionConfiguration].
   @Override
   public RecursiveAssertionAssert usingRecursiveAssertion() {
     return super.usingRecursiveAssertion();
   }
 
-  /**
-   * <p>The same as {@link #usingRecursiveAssertion()}, but this method allows the developer to pass in an explicit recursion
-   * configuration. This configuration gives fine-grained control over what to include in the recursion, such as:</p>
-   *
-   * <ul>
-   *   <li>Exclusion of fields that are null</li>
-   *   <li>Exclusion of fields by path</li>
-   *   <li>Exclusion of fields by type</li>
-   *   <li>Exclusion of primitive fields</li>
-   *   <li>Inclusion of Java Class Library types in the recursive execution</li>
-   *   <li>Treatment of {@link Iterable} and array objects</li>
-   *   <li>Treatment of {@link java.util.Map} objects</li>
-   *   <li>Treatment of Optional and primitive Optional objects</li>
-   * </ul>
-   *
-   * <p>Please refer to the documentation of {@link RecursiveAssertionConfiguration.Builder} for more details.</p>
-   *
-   * @param recursiveAssertionConfiguration The recursion configuration described above.
-   * @return A new instance of {@link RecursiveAssertionAssert} built with a default {@link RecursiveAssertionConfiguration}.
-   */
+  /// The same as [#usingRecursiveAssertion()], but this method allows the developer to pass in an explicit recursion
+  /// configuration. This configuration gives fine-grained control over what to include in the recursion, such as:
+  ///
+  /// - Exclusion of fields that are null
+  /// - Exclusion of fields by path
+  /// - Exclusion of fields by type
+  /// - Exclusion of primitive fields
+  /// - Inclusion of Java Class Library types in the recursive execution
+  /// - Treatment of [Iterable] and array objects
+  /// - Treatment of [java.util.Map] objects
+  /// - Treatment of Optional and primitive Optional objects
+  ///
+  /// Please refer to the documentation of [RecursiveAssertionConfiguration.Builder] for more details.
+  ///
+  /// @param recursiveAssertionConfiguration The recursion configuration described above.
+  /// @return A new instance of [RecursiveAssertionAssert] built with a default [RecursiveAssertionConfiguration].
   @Override
   public RecursiveAssertionAssert usingRecursiveAssertion(RecursiveAssertionConfiguration recursiveAssertionConfiguration) {
     return super.usingRecursiveAssertion(recursiveAssertionConfiguration);
@@ -2716,26 +2726,26 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return filteredOn(element -> java.util.Objects.equals(function.apply(element), expectedValue));
   }
 
-  /**
-   * Filters the iterable under test keeping only elements matching the given assertions specified with a {@link Consumer}.
-   * <p>
-   * Example: check young hobbits whose age &lt; 34:
-   *
-   * <pre><code class='java'> TolkienCharacter pippin = new TolkienCharacter("Pippin", 28, HOBBIT);
-   * TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
-   * TolkienCharacter merry = new TolkienCharacter("Merry", 36, HOBBIT);
-   * TolkienCharacter sam = new TolkienCharacter("Sam", 38, HOBBIT);
-   *
-   * List&lt;TolkienCharacter&gt; hobbits = list(frodo, sam, merry, pippin);
-   *
-   * assertThat(hobbits).filteredOnAssertions(hobbit -&gt; assertThat(hobbit.age).isLessThan(34))
-   *                    .containsOnly(frodo, pippin);</code></pre>
-   *
-   * @param elementAssertions containing AssertJ assertions to filter on
-   * @return a new assertion object with the filtered iterable under test
-   * @throws IllegalArgumentException if the given {@link Consumer} is {@code null}.
-   * @since 3.11.0
-   */
+  /// Filters the iterable under test keeping only elements matching the given assertions specified with a [Consumer].
+  ///
+  /// Example: check young hobbits whose age < 34:
+  ///
+  /// ```java
+  /// TolkienCharacter pippin = new TolkienCharacter("Pippin", 28, HOBBIT);
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
+  /// TolkienCharacter merry = new TolkienCharacter("Merry", 36, HOBBIT);
+  /// TolkienCharacter sam = new TolkienCharacter("Sam", 38, HOBBIT);
+  ///
+  /// List<TolkienCharacter> hobbits = list(frodo, sam, merry, pippin);
+  ///
+  /// assertThat(hobbits).filteredOnAssertions(hobbit -> assertThat(hobbit.age).isLessThan(34))
+  ///                    .containsOnly(frodo, pippin);
+  /// ```
+  ///
+  /// @param elementAssertions containing AssertJ assertions to filter on
+  /// @return a new assertion object with the filtered iterable under test
+  /// @throws IllegalArgumentException if the given [Consumer] is `null`.
+  /// @since 3.11.0
   public SELF filteredOnAssertions(Consumer<? super ELEMENT> elementAssertions) {
     checkArgument(elementAssertions != null, "The element assertions should not be null");
     List<? extends ELEMENT> filteredIterable = stream(actual.spliterator(), false).filter(byPassingAssertions(elementAssertions))
@@ -2743,30 +2753,33 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return newAbstractIterableAssert(filteredIterable).withAssertionState(myself);
   }
 
-  /**
-   * Filters the iterable under test keeping only elements matching the given assertions specified with a {@link ThrowingConsumer}.
-   * <p>
-   * This is the same assertion as {@link #filteredOnAssertions(Consumer)} but the given consumer can throw checked exceptions.<br>
-   * More precisely, {@link RuntimeException} and {@link AssertionError} are rethrown as they are and {@link Throwable} wrapped in a {@link RuntimeException}.
-   * <p>
-   * Example: check young hobbits whose age &lt; 34:
-   *
-   * <pre><code class='java'> TolkienCharacter pippin = new TolkienCharacter("Pippin", 28, HOBBIT);
-   * TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
-   * TolkienCharacter merry = new TolkienCharacter("Merry", 36, HOBBIT);
-   * TolkienCharacter sam = new TolkienCharacter("Sam", 38, HOBBIT);
-   *
-   * List&lt;TolkienCharacter&gt; hobbits = list(frodo, sam, merry, pippin);
-   *
-   * // the code would compile even if getAge() threw a checked exception
-   * assertThat(hobbits).filteredOnAssertions(hobbit -&gt; assertThat(hobbit.getAge()).isLessThan(34))
-   *                    .containsOnly(frodo, pippin);</code></pre>
-   *
-   * @param elementAssertions containing AssertJ assertions to filter on
-   * @return a new assertion object with the filtered iterable under test
-   * @throws IllegalArgumentException if the given {@link ThrowingConsumer} is {@code null}.
-   * @since 3.21.0
-   */
+  /// Filters the iterable under test keeping only elements matching the given assertions specified with a
+  /// [ThrowingConsumer].
+  ///
+  /// This is the same assertion as [#filteredOnAssertions(Consumer)] but the given consumer can throw checked
+  /// exceptions.
+  /// More precisely, [RuntimeException] and [AssertionError] are rethrown as they are and [Throwable] wrapped in a
+  /// [RuntimeException].
+  ///
+  /// Example: check young hobbits whose age < 34:
+  ///
+  /// ```java
+  /// TolkienCharacter pippin = new TolkienCharacter("Pippin", 28, HOBBIT);
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
+  /// TolkienCharacter merry = new TolkienCharacter("Merry", 36, HOBBIT);
+  /// TolkienCharacter sam = new TolkienCharacter("Sam", 38, HOBBIT);
+  ///
+  /// List<TolkienCharacter> hobbits = list(frodo, sam, merry, pippin);
+  ///
+  /// // the code would compile even if getAge() threw a checked exception
+  /// assertThat(hobbits).filteredOnAssertions(hobbit -> assertThat(hobbit.getAge()).isLessThan(34))
+  ///                    .containsOnly(frodo, pippin);
+  /// ```
+  ///
+  /// @param elementAssertions containing AssertJ assertions to filter on
+  /// @return a new assertion object with the filtered iterable under test
+  /// @throws IllegalArgumentException if the given [ThrowingConsumer] is `null`.
+  /// @since 3.21.0
   public SELF filteredOnAssertions(ThrowingConsumer<? super ELEMENT> elementAssertions) {
     return filteredOnAssertions((Consumer<? super ELEMENT>) elementAssertions);
   }
@@ -3187,24 +3200,24 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return text.endsWith(ASSERT) ? text.substring(0, text.length() - ASSERT.length()) : text;
   }
 
-  /**
-   * Filters the iterable under test keeping only elements matching the given {@link Predicate}.
-   * <p>
-   * Example: check old employees whose age &gt; 100:
-   *
-   * <pre><code class='java'> Employee yoda   = new Employee(1L, new Name("Yoda"), 800);
-   * Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
-   * Employee luke   = new Employee(3L, new Name("Luke", "Skywalker"), 26);
-   *
-   * List&lt;Employee&gt; employees = List.of(yoda, luke, obiwan);
-   *
-   * assertThat(employees).filteredOn(employee -&gt; employee.getAge() &gt; 100)
-   *                      .containsOnly(yoda, obiwan);</code></pre>
-   *
-   * @param predicate the filter predicate
-   * @return a new assertion object with the filtered iterable under test
-   * @throws IllegalArgumentException if the given predicate is {@code null}.
-   */
+  /// Filters the iterable under test keeping only elements matching the given [Predicate].
+  ///
+  /// Example: check old employees whose age > 100:
+  ///
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
+  /// Employee luke = new Employee(3L, new Name("Luke", "Skywalker"), 26);
+  ///
+  /// List<Employee> employees = List.of(yoda, luke, obiwan);
+  ///
+  /// assertThat(employees).filteredOn(employee -> employee.getAge() > 100)
+  ///                      .containsOnly(yoda, obiwan);
+  /// ```
+  ///
+  /// @param predicate the filter predicate
+  /// @return a new assertion object with the filtered iterable under test
+  /// @throws IllegalArgumentException if the given predicate is `null`.
   public SELF filteredOn(Predicate<? super ELEMENT> predicate) {
     checkArgument(predicate != null, "The filter predicate should not be null");
     List<? extends ELEMENT> filteredIterable = stream(actual.spliterator(), false).filter(predicate).toList();
@@ -3552,27 +3565,27 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return super.withThreadDumpOnError();
   }
 
-  /**
-   * Returns an {@code Assert} object that allows performing assertions on the size of the {@link Iterable} under test.
-   * <p>
-   * Once this method is called, the object under test is no longer the {@link Iterable} but its size,
-   * to perform assertions on the {@link Iterable}, call {@link AbstractIterableSizeAssert#returnToIterable()}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Iterable&lt;Ring&gt; elvesRings = List.of(vilya, nenya, narya);
-   *
-   * // assertion will pass:
-   * assertThat(elvesRings).size().isGreaterThan(1)
-   *                              .isLessThanOrEqualTo(3)
-   *                       .returnToIterable().contains(narya)
-   *                                        .doesNotContain(oneRing);
-   *
-   * // assertion will fail:
-   * assertThat(elvesRings).size().isGreaterThan(3);</code></pre>
-   *
-   * @return AbstractIterableSizeAssert built with the {@code Iterable}'s size.
-   * @throws AssertionError if actual is {@code null}.
-   */
+  /// Returns an `Assert` object that allows performing assertions on the size of the [Iterable] under test.
+  ///
+  /// Once this method is called, the object under test is no longer the [Iterable] but its size,
+  /// to perform assertions on the [Iterable], call [AbstractIterableSizeAssert#returnToIterable()].
+  ///
+  /// Example:
+  /// ```java
+  /// Iterable<Ring> elvesRings = List.of(vilya, nenya, narya);
+  ///
+  /// // assertion will pass:
+  /// assertThat(elvesRings).size().isGreaterThan(1)
+  ///                       .isLessThanOrEqualTo(3)
+  ///                       .returnToIterable().contains(narya)
+  ///                       .doesNotContain(oneRing);
+  ///
+  /// // assertion will fail:
+  /// assertThat(elvesRings).size().isGreaterThan(3);
+  /// ```
+  ///
+  /// @return AbstractIterableSizeAssert built with the `Iterable`'s size.
+  /// @throws AssertionError if actual is `null`.
   @SuppressWarnings({ "unchecked", "rawtypes" }) // FIXME gh-4210
   @CheckReturnValue
   public AbstractIterableSizeAssert<SELF, ACTUAL, ELEMENT, ELEMENT_ASSERT> size() {
@@ -3609,14 +3622,13 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return comparatorsForElementPropertyOrFieldTypes;
   }
 
-  /**
-   * This method is needed to build a new concrete instance of AbstractIterableAssert after a filtering operation is executed.
-   * <p>
-   * If you create your own subclass of AbstractIterableAssert, simply returns an instance of it in this method.
-   *
-   * @param iterable the iterable used to build the concrete instance of AbstractIterableAssert
-   * @return concrete instance of AbstractIterableAssert
-   */
+  /// This method is needed to build a new concrete instance of AbstractIterableAssert after a filtering operation is
+  /// executed.
+  ///
+  /// If you create your own subclass of AbstractIterableAssert, simply returns an instance of it in this method.
+  ///
+  /// @param iterable the iterable used to build the concrete instance of AbstractIterableAssert
+  /// @return concrete instance of AbstractIterableAssert
   protected abstract SELF newAbstractIterableAssert(Iterable<? extends ELEMENT> iterable);
 
   @SuppressWarnings({ "rawtypes" })
@@ -4227,10 +4239,8 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     throw assertionError(shouldContainExactlyInAnyOrder(actual, values, notFound, notExpected, elementComparisonStrategy));
   }
 
-  /**
-   * This class exists to maintain binary compatibility in version 3 and will be merged into {@link IterableAssert}
-   * in version 4.
-   */
+  /// This class exists to maintain binary compatibility in version 3 and will be merged into [IterableAssert]
+  /// in version 4.
   // @format:off
   private static class FactoryBasedAssert<SELF extends FactoryBasedAssert<SELF, ACTUAL, ELEMENT, ELEMENT_ASSERT>,
     ACTUAL extends Iterable<? extends ELEMENT>,

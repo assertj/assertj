@@ -17,15 +17,12 @@ package org.assertj.core.api;
 
 import java.util.Spliterator;
 
-/**
- * Assertion methods for {@code Spliterator}s.
- * <p>
- * To create a new instance of this class, invoke <code>{@link Assertions#assertThat(Spliterator)}</code>.
- *
- * @param <ELEMENT> the type of elements.
- *
- * @author William Bakker
- */
+/// Assertion methods for `Spliterator`s.
+///
+/// To create a new instance of this class, invoke [Assertions#assertThat(Spliterator)].
+///
+/// @author William Bakker
+/// @param <ELEMENT> the type of elements.
 public class SpliteratorAssert<ELEMENT> extends AbstractSpliteratorAssert<SpliteratorAssert<ELEMENT>, ELEMENT> {
 
   /**
@@ -39,11 +36,9 @@ public class SpliteratorAssert<ELEMENT> extends AbstractSpliteratorAssert<Splite
     return new SpliteratorAssert<>(actual);
   }
 
-  /**
-   * Creates a new <code>{@link SpliteratorAssert}</code>.
-   *
-   * @param actual the actual value to verify
-   */
+  /// Creates a new [SpliteratorAssert].
+  ///
+  /// @param actual the actual value to verify
   protected SpliteratorAssert(Spliterator<ELEMENT> actual) {
     super(actual, SpliteratorAssert.class);
   }

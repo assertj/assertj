@@ -100,27 +100,27 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
   @SuppressWarnings("unchecked")
   SELF containsOnly(ELEMENT... values);
 
-  /**
-   * Verifies that the actual group contains only null elements and nothing else.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * Iterable&lt;String&gt; items = Arrays.asList(null, null, null);
-   * assertThat(items).containsOnlyNulls();
-   *
-   * // assertion will fail because items2 contains a not null element
-   * Iterable&lt;String&gt; items2 = Arrays.asList(null, null, "notNull");
-   * assertThat(items2).containsOnlyNulls();
-   *
-   * // assertion will fail since an empty iterable does not contain any elements and therefore no null ones.
-   * Iterable&lt;String&gt; empty = new ArrayList&lt;&gt;();
-   * assertThat(empty).containsOnlyNulls();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual group is {@code null}.
-   * @throws AssertionError if the actual group is empty or contains non-null elements.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Verifies that the actual group contains only null elements and nothing else.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// Iterable<String> items = Arrays.asList(null, null, null);
+  /// assertThat(items).containsOnlyNulls();
+  ///
+  /// // assertion will fail because items2 contains a not null element
+  /// Iterable<String> items2 = Arrays.asList(null, null, "notNull");
+  /// assertThat(items2).containsOnlyNulls();
+  ///
+  /// // assertion will fail since an empty iterable does not contain any elements and therefore no null ones.
+  /// Iterable<String> empty = new ArrayList<>();
+  /// assertThat(empty).containsOnlyNulls();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the actual group is empty or contains non-null elements.
+  /// @since 2.9.0 / 3.9.0
   SELF containsOnlyNulls();
 
   /**
@@ -230,115 +230,123 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
    */
   SELF containsExactlyInAnyOrderElementsOf(Iterable<? extends ELEMENT> values);
 
-  /**
-   * Verifies that the actual group contains the given sequence in the correct order and <b>without extra values between the sequence values</b>.
-   * <p>
-   * Use {@link #containsSubsequence(Object...)} to allow values between the expected sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // an Iterable is used in the example but it would also work with an array
-   * Iterable&lt;Ring&gt; elvesRings = List.of(vilya, nenya, narya);
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).containsSequence(vilya, nenya)
-   *                       .containsSequence(nenya, narya);
-   *
-   * // assertions will fail, the elements order is correct but there is a value between them (nenya)
-   * assertThat(elvesRings).containsSequence(vilya, narya);
-   * assertThat(elvesRings).containsSequence(nenya, vilya);</code></pre>
-   * <p>
-   * If you want to specify the sequence to check with an {@link Iterable}, use {@link #containsSequence(Iterable) containsSequence(Iterable)} instead.
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual group is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual group does not contain the given sequence.
-   */
+  /// Verifies that the actual group contains the given sequence in the correct order and **without extra values between
+  /// the sequence values**.
+  ///
+  /// Use [#containsSubsequence(Object...)] to allow values between the expected sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// // an Iterable is used in the example but it would also work with an array
+  /// Iterable<Ring> elvesRings = List.of(vilya, nenya, narya);
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).containsSequence(vilya, nenya)
+  ///                       .containsSequence(nenya, narya);
+  ///
+  /// // assertions will fail, the elements order is correct but there is a value between them (nenya)
+  /// assertThat(elvesRings).containsSequence(vilya, narya);
+  /// assertThat(elvesRings).containsSequence(nenya, vilya);
+  /// ```
+  ///
+  /// If you want to specify the sequence to check with an [Iterable], use
+  /// [containsSequence(Iterable)][#containsSequence(Iterable)] instead.
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual group does not contain the given sequence.
   @SuppressWarnings("unchecked")
   SELF containsSequence(ELEMENT... sequence);
 
-  /**
-   * Verifies that the actual group contains the given sequence in the correct order and <b>without extra values between the sequence values</b>.
-   * <p>
-   * Use {@link #containsSubsequence(Iterable)} to allow values between the expected sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Iterable&lt;Ring&gt; elvesRings = List.of(vilya, nenya, narya);
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).containsSequence(newArrayList(vilya, nenya))
-   *                       .containsSequence(newArrayList(nenya, narya));
-   *
-   * // assertions will fail, the elements order is correct but there is a value between them (nenya)
-   * assertThat(elvesRings).containsSequence(newArrayList(vilya, narya));
-   * assertThat(elvesRings).containsSequence(newArrayList(nenya, vilya));</code></pre>
-   * <p>
-   * If you want to directly specify the elements of the sequence to check, use {@link #containsSequence(Object...) containsSequence(Object...)} instead.
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual group is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual group does not contain the given sequence.
-   */
+  /// Verifies that the actual group contains the given sequence in the correct order and **without extra values between
+  /// the sequence values**.
+  ///
+  /// Use [#containsSubsequence(Iterable)] to allow values between the expected sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// Iterable<Ring> elvesRings = List.of(vilya, nenya, narya);
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).containsSequence(newArrayList(vilya, nenya))
+  ///                       .containsSequence(newArrayList(nenya, narya));
+  ///
+  /// // assertions will fail, the elements order is correct but there is a value between them (nenya)
+  /// assertThat(elvesRings).containsSequence(newArrayList(vilya, narya));
+  /// assertThat(elvesRings).containsSequence(newArrayList(nenya, vilya));
+  /// ```
+  ///
+  /// If you want to directly specify the elements of the sequence to check, use
+  /// [containsSequence(Object...)][#containsSequence(Object...)] instead.
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual group does not contain the given sequence.
   SELF containsSequence(Iterable<? extends ELEMENT> sequence);
 
-  /**
-   * Verifies that the actual group does not contain the given sequence,
-   * a sequence is defined by an ordered group of values <b>without extra values between them</b>.
-   * <p>
-   * Use {@link #doesNotContainSubsequence(Object...)} to also ensure the sequence does not exist with values between the expected sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // an Iterable is used in the example but it would also work with an array
-   * Iterable&lt;Ring&gt; elvesRings = List.of(vilya, nenya, narya);
-   *
-   * // assertions will pass, the elements order is correct but there is a value between them (nenya)
-   * assertThat(elvesRings).doesNotContainSequence(vilya, narya)
-   *                       .doesNotContainSequence(nenya, vilya);
-   *
-   * // assertions will fail
-   * assertThat(elvesRings).doesNotContainSequence(vilya, nenya);
-   * assertThat(elvesRings).doesNotContainSequence(nenya, narya);</code></pre>
-   * <p>
-   * If you want to specify the sequence not to find with an {@link Iterable}, use {@link #doesNotContainSequence(Iterable) doesNotContainSequence(Iterable)} instead.
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual group is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual group contains the given sequence.
-   */
+  /// Verifies that the actual group does not contain the given sequence,
+  /// a sequence is defined by an ordered group of values **without extra values between them**.
+  ///
+  /// Use [#doesNotContainSubsequence(Object...)] to also ensure the sequence does not exist with values between the
+  /// expected sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// // an Iterable is used in the example but it would also work with an array
+  /// Iterable<Ring> elvesRings = List.of(vilya, nenya, narya);
+  ///
+  /// // assertions will pass, the elements order is correct but there is a value between them (nenya)
+  /// assertThat(elvesRings).doesNotContainSequence(vilya, narya)
+  ///                       .doesNotContainSequence(nenya, vilya);
+  ///
+  /// // assertions will fail
+  /// assertThat(elvesRings).doesNotContainSequence(vilya, nenya);
+  /// assertThat(elvesRings).doesNotContainSequence(nenya, narya);
+  /// ```
+  ///
+  /// If you want to specify the sequence not to find with an [Iterable], use
+  /// [doesNotContainSequence(Iterable)][#doesNotContainSequence(Iterable)] instead.
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual group contains the given sequence.
   @SuppressWarnings("unchecked")
   SELF doesNotContainSequence(ELEMENT... sequence);
 
-  /**
-   * Verifies that the actual group does not contain the given sequence,
-   * a sequence is defined by an ordered group of values <b>without extra values between them</b>.
-   * <p>
-   * Use {@link #doesNotContainSubsequence(Iterable)} to also ensure the sequence does not exist with values between the sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // an Iterable is used in the example but it would also work with an array
-   * Iterable&lt;Ring&gt; elvesRings = List.of(vilya, nenya, narya);
-   *
-   * // assertions will pass, the elements order is correct but there is a value between them (nenya)
-   * assertThat(elvesRings).doesNotContainSequence(newArrayList(vilya, narya))
-   *                       .doesNotContainSequence(newArrayList(nenya, vilya));
-   *
-   * // assertions will fail
-   * assertThat(elvesRings).doesNotContainSequence(newArrayList(vilya, nenya));
-   * assertThat(elvesRings).doesNotContainSequence(newArrayList(nenya, narya));</code></pre>
-   * <p>
-   * If you want to directly specify the elements of the sequence not to find, use {@link #doesNotContainSequence(Object...) doesNotContainSequence(Object...)} instead.
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual group is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual group contains the given sequence.
-   */
+  /// Verifies that the actual group does not contain the given sequence,
+  /// a sequence is defined by an ordered group of values **without extra values between them**.
+  ///
+  /// Use [#doesNotContainSubsequence(Iterable)] to also ensure the sequence does not exist with values between the
+  /// sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// // an Iterable is used in the example but it would also work with an array
+  /// Iterable<Ring> elvesRings = List.of(vilya, nenya, narya);
+  ///
+  /// // assertions will pass, the elements order is correct but there is a value between them (nenya)
+  /// assertThat(elvesRings).doesNotContainSequence(newArrayList(vilya, narya))
+  ///                       .doesNotContainSequence(newArrayList(nenya, vilya));
+  ///
+  /// // assertions will fail
+  /// assertThat(elvesRings).doesNotContainSequence(newArrayList(vilya, nenya));
+  /// assertThat(elvesRings).doesNotContainSequence(newArrayList(nenya, narya));
+  /// ```
+  ///
+  /// If you want to directly specify the elements of the sequence not to find, use
+  /// [doesNotContainSequence(Object...)][#doesNotContainSequence(Object...)] instead.
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual group contains the given sequence.
   SELF doesNotContainSequence(Iterable<? extends ELEMENT> sequence);
 
   /**
@@ -366,79 +374,83 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
   @SuppressWarnings("unchecked")
   SELF containsSubsequence(ELEMENT... sequence);
 
-  /**
-   * Verifies that the actual group contains the given subsequence in the correct order (possibly with other values between them).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Iterable&lt;Ring&gt; elvesRings = List.of(vilya, nenya, narya);
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).containsSubsequence(newArrayList(vilya, nenya))
-   *                       .containsSubsequence(newArrayList(vilya, narya));
-   *
-   * // assertion will fail
-   * assertThat(elvesRings).containsSubsequence(newArrayList(nenya, vilya));</code></pre>
-   * <p>
-   * If you want to directly specify the subsequence to check, use {@link #containsSubsequence(Object...) containsSubsequence(Object...)} instead.
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual group is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual group does not contain the given subsequence.
-   */
+  /// Verifies that the actual group contains the given subsequence in the correct order (possibly with other values
+  /// between them).
+  ///
+  /// Example:
+  /// ```java
+  /// Iterable<Ring> elvesRings = List.of(vilya, nenya, narya);
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).containsSubsequence(newArrayList(vilya, nenya))
+  ///                       .containsSubsequence(newArrayList(vilya, narya));
+  ///
+  /// // assertion will fail
+  /// assertThat(elvesRings).containsSubsequence(newArrayList(nenya, vilya));
+  /// ```
+  ///
+  /// If you want to directly specify the subsequence to check, use
+  /// [containsSubsequence(Object...)][#containsSubsequence(Object...)] instead.
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual group does not contain the given subsequence.
   SELF containsSubsequence(Iterable<? extends ELEMENT> sequence);
 
-  /**
-   * Verifies that the actual group does not contain the given subsequence,
-   * a subsequence is defined by an ordered group of values <b>with possibly extra values between them</b>.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // an Iterable is used in the example but it would also work with an array
-   * Iterable&lt;Ring&gt; elvesRings = List.of(vilya, nenya, narya);
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).doesNotContainSubsequence(nenya, vilya)
-   *                       .doesNotContainSubsequence(narya, vilya);
-   *
-   * // assertion will fail
-   * assertThat(elvesRings).doesNotContainSubsequence(vilya, nenya);
-   * assertThat(elvesRings).doesNotContainSubsequence(vilya, narya);</code></pre>
-   * <p>
-   * If you want to specify the subsequence not to find with an {@link Iterable}, use {@link #doesNotContainSubsequence(Iterable) doesNotContainSubsequence(Iterable)} instead.
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual group is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual group contains the given subsequence.
-   */
+  /// Verifies that the actual group does not contain the given subsequence,
+  /// a subsequence is defined by an ordered group of values **with possibly extra values between them**.
+  ///
+  /// Example:
+  /// ```java
+  /// // an Iterable is used in the example but it would also work with an array
+  /// Iterable<Ring> elvesRings = List.of(vilya, nenya, narya);
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).doesNotContainSubsequence(nenya, vilya)
+  ///                       .doesNotContainSubsequence(narya, vilya);
+  ///
+  /// // assertion will fail
+  /// assertThat(elvesRings).doesNotContainSubsequence(vilya, nenya);
+  /// assertThat(elvesRings).doesNotContainSubsequence(vilya, narya);
+  /// ```
+  ///
+  /// If you want to specify the subsequence not to find with an [Iterable], use
+  /// [doesNotContainSubsequence(Iterable)][#doesNotContainSubsequence(Iterable)] instead.
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual group contains the given subsequence.
   @SuppressWarnings("unchecked")
   SELF doesNotContainSubsequence(ELEMENT... sequence);
 
-  /**
-   * Verifies that the actual group does not contain the given subsequence,
-   * a subsequence is defined by an ordered group of values <b>with possibly extra values between them</b>.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Iterable&lt;Ring&gt; elvesRings = List.of(vilya, nenya, narya);
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).doesNotContainSubsequence(newArrayList(nenya, vilya));
-   *                       .doesNotContainSubsequence(newArrayList(narya, vilya));
-   *
-   * // assertion will fail
-   * assertThat(elvesRings).doesNotContainSubsequence(newArrayList(vilya, nenya));
-   * assertThat(elvesRings).doesNotContainSubsequence(newArrayList(vilya, narya));</code></pre>
-   * <p>
-   * If you want to directly specify the elements of the subsequence not to find, use {@link #doesNotContainSubsequence(Object...) doesNotContainSubsequence(Object...)} instead.
-   *
-   * @param sequence the sequence of objects to look for.
-   * @return this assertion object.
-   * @throws AssertionError if the actual group is {@code null}.
-   * @throws AssertionError if the given array is {@code null}.
-   * @throws AssertionError if the actual group contains the given subsequence.
-   */
+  /// Verifies that the actual group does not contain the given subsequence,
+  /// a subsequence is defined by an ordered group of values **with possibly extra values between them**.
+  ///
+  /// Example:
+  /// ```java
+  /// Iterable<Ring> elvesRings = List.of(vilya, nenya, narya);
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).doesNotContainSubsequence(newArrayList(nenya, vilya));
+  ///                       .doesNotContainSubsequence(newArrayList(narya, vilya));
+  ///
+  /// // assertion will fail
+  /// assertThat(elvesRings).doesNotContainSubsequence(newArrayList(vilya, nenya));
+  /// assertThat(elvesRings).doesNotContainSubsequence(newArrayList(vilya, narya));
+  /// ```
+  ///
+  /// If you want to directly specify the elements of the subsequence not to find, use
+  /// [doesNotContainSubsequence(Object...)][#doesNotContainSubsequence(Object...)] instead.
+  ///
+  /// @param sequence the sequence of objects to look for.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the given array is `null`.
+  /// @throws AssertionError if the actual group contains the given subsequence.
   SELF doesNotContainSubsequence(Iterable<? extends ELEMENT> sequence);
 
   /**
@@ -469,24 +481,24 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
   @SuppressWarnings("unchecked")
   SELF doesNotContain(ELEMENT... values);
 
-  /**
-   * Verifies that the actual group does not contain duplicates.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // an Iterable is used in the example but it would also work with an array
-   * Iterable&lt;String&gt; abc = List.of("a", "b", "c");
-   * Iterable&lt;String&gt; lotsOfAs = List.of("a", "a", "a");
-   *
-   * // assertion will pass
-   * assertThat(abc).doesNotHaveDuplicates();
-   *
-   * // assertion will fail
-   * assertThat(lotsOfAs).doesNotHaveDuplicates();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual group is {@code null}.
-   * @throws AssertionError if the actual group contains duplicates.
-   */
+  /// Verifies that the actual group does not contain duplicates.
+  ///
+  /// Example:
+  /// ```java
+  /// // an Iterable is used in the example but it would also work with an array
+  /// Iterable<String> abc = List.of("a", "b", "c");
+  /// Iterable<String> lotsOfAs = List.of("a", "a", "a");
+  ///
+  /// // assertion will pass
+  /// assertThat(abc).doesNotHaveDuplicates();
+  ///
+  /// // assertion will fail
+  /// assertThat(lotsOfAs).doesNotHaveDuplicates();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the actual group contains duplicates.
   SELF doesNotHaveDuplicates();
 
   /**
@@ -569,42 +581,42 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
    */
   SELF endsWith(ELEMENT[] sequence);
 
-  /**
-   * Verifies that the actual group contains at least a null element.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Iterable&lt;String&gt; abc = List.of("a", "b", "c");
-   * Iterable&lt;String&gt; abNull = List.of("a", "b", null);
-   *
-   * // assertion will pass
-   * assertThat(abNull).containsNull();
-   *
-   * // assertion will fail
-   * assertThat(abc).containsNull();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual group is {@code null}.
-   * @throws AssertionError if the actual group does not contain a null element.
-   */
+  /// Verifies that the actual group contains at least a null element.
+  ///
+  /// Example:
+  /// ```java
+  /// Iterable<String> abc = List.of("a", "b", "c");
+  /// Iterable<String> abNull = List.of("a", "b", null);
+  ///
+  /// // assertion will pass
+  /// assertThat(abNull).containsNull();
+  ///
+  /// // assertion will fail
+  /// assertThat(abc).containsNull();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the actual group does not contain a null element.
   SELF containsNull();
 
-  /**
-   * Verifies that the actual group does not contain null elements.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Iterable&lt;String&gt; abc = List.of("a", "b", "c");
-   * Iterable&lt;String&gt; abNull = newArrayList("a", "b", null);
-   *
-   * // assertion will pass
-   * assertThat(abc).doesNotContainNull();
-   *
-   * // assertion will fail
-   * assertThat(abNull).doesNotContainNull();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual group is {@code null}.
-   * @throws AssertionError if the actual group contains a null element.
-   */
+  /// Verifies that the actual group does not contain null elements.
+  ///
+  /// Example:
+  /// ```java
+  /// Iterable<String> abc = List.of("a", "b", "c");
+  /// Iterable<String> abNull = newArrayList("a", "b", null);
+  ///
+  /// // assertion will pass
+  /// assertThat(abc).doesNotContainNull();
+  ///
+  /// // assertion will fail
+  /// assertThat(abNull).doesNotContainNull();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the actual group contains a null element.
   SELF doesNotContainNull();
 
   /**
@@ -726,19 +738,19 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
    */
   SELF areAtLeast(int n, Condition<? super ELEMENT> condition);
 
-  /**
-   * Verifies that there is <b>at least <i>one</i></b> element in the actual group satisfying the given condition.
-   * <p>
-   * This method is an alias for {@code areAtLeast(1, condition)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // jedi is a Condition&lt;String&gt;
-   * assertThat(newLinkedHashSet("Luke", "Solo", "Leia")).areAtLeastOne(jedi);</code></pre>
-   *
-   * @param condition the given condition.
-   * @return {@code this} assertion object.
-   * @see #haveAtLeast(int, Condition)
-   */
+  /// Verifies that there is **at least _one_** element in the actual group satisfying the given condition.
+  ///
+  /// This method is an alias for `areAtLeast(1, condition)`.
+  ///
+  /// Example:
+  /// ```java
+  /// // jedi is a Condition<String>
+  /// assertThat(newLinkedHashSet("Luke", "Solo", "Leia")).areAtLeastOne(jedi);
+  /// ```
+  ///
+  /// @param condition the given condition.
+  /// @return `this` assertion object.
+  /// @see #haveAtLeast(int, Condition)
   SELF areAtLeastOne(Condition<? super ELEMENT> condition);
 
   /**
@@ -789,21 +801,21 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
    */
   SELF areExactly(int n, Condition<? super ELEMENT> condition);
 
-  /**
-   * Verifies that there is <b>at least <i>one</i></b> element in the actual group satisfying the given condition.
-   * <p>
-   * This method is an alias for {@code haveAtLeast(1, condition)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Iterable&lt;BasketBallPlayer&gt; bullsPlayers = newArrayList(butler, rose);
-   *
-   * // potentialMvp is a Condition&lt;BasketBallPlayer&gt;
-   * assertThat(bullsPlayers).haveAtLeastOne(potentialMvp);</code></pre>
-   *
-   * @param condition the given condition.
-   * @return {@code this} assertion object.
-   * @see #haveAtLeast(int, Condition)
-   */
+  /// Verifies that there is **at least _one_** element in the actual group satisfying the given condition.
+  ///
+  /// This method is an alias for `haveAtLeast(1, condition)`.
+  ///
+  /// Example:
+  /// ```java
+  /// Iterable<BasketBallPlayer> bullsPlayers = newArrayList(butler, rose);
+  ///
+  /// // potentialMvp is a Condition<BasketBallPlayer>
+  /// assertThat(bullsPlayers).haveAtLeastOne(potentialMvp);
+  /// ```
+  ///
+  /// @param condition the given condition.
+  /// @return `this` assertion object.
+  /// @see #haveAtLeast(int, Condition)
   SELF haveAtLeastOne(Condition<? super ELEMENT> condition);
 
   /**
@@ -922,32 +934,33 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
    */
   SELF hasOnlyElementsOfTypes(Class<?>... expectedTypes);
 
-  /**
-   * Verifies that the actual elements are of the given types in the given order, there should be as many expected types as there are actual elements.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Iterable&lt;Object&gt; list = Arrays.asList(1, "a", "b", 1.00);
-   *
-   * // assertion succeeds
-   * assertThat(list).hasExactlyElementsOfTypes(Integer.class, String.class, String.class, Double.class);
-   *
-   * // assertions fail
-   * // missing second String type
-   * assertThat(list).hasExactlyElementsOfTypes(Integer.class, String.class, Double.class);
-   * // no Float type in actual
-   * assertThat(list).hasExactlyElementsOfTypes(Float.class, String.class, String.class, Double.class);
-   * // correct types but wrong order
-   * assertThat(list).hasExactlyElementsOfTypes(String.class, Integer.class, String.class, Double.class);
-   * // actual has more elements than the specified expected types
-   * assertThat(list).hasExactlyElementsOfTypes(String.class);</code></pre>
-   *
-   * @param expectedTypes the expected types
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given type array is {@code null}.
-   * @throws AssertionError if actual is {@code null}.
-   * @throws AssertionError if the actual elements types don't exactly match the given ones (in the given order).
-   * @since 3.20.0
-   */
+  /// Verifies that the actual elements are of the given types in the given order, there should be as many expected
+  /// types as there are actual elements.
+  ///
+  /// Example:
+  /// ```java
+  /// Iterable<Object> list = Arrays.asList(1, "a", "b", 1.00);
+  ///
+  /// // assertion succeeds
+  /// assertThat(list).hasExactlyElementsOfTypes(Integer.class, String.class, String.class, Double.class);
+  ///
+  /// // assertions fail
+  /// // missing second String type
+  /// assertThat(list).hasExactlyElementsOfTypes(Integer.class, String.class, Double.class);
+  /// // no Float type in actual
+  /// assertThat(list).hasExactlyElementsOfTypes(Float.class, String.class, String.class, Double.class);
+  /// // correct types but wrong order
+  /// assertThat(list).hasExactlyElementsOfTypes(String.class, Integer.class, String.class, Double.class);
+  /// // actual has more elements than the specified expected types
+  /// assertThat(list).hasExactlyElementsOfTypes(String.class);
+  /// ```
+  ///
+  /// @param expectedTypes the expected types
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given type array is `null`.
+  /// @throws AssertionError if actual is `null`.
+  /// @throws AssertionError if the actual elements types don't exactly match the given ones (in the given order).
+  /// @since 3.20.0
   SELF hasExactlyElementsOfTypes(Class<?>... expectedTypes);
 
   /**
@@ -1123,28 +1136,29 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
    */
   SELF isSubsetOf(Iterable<? extends ELEMENT> values);
 
-  /**
-   * Verifies that all the elements of actual are present in the given values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // an Iterable is used in the example but it would also work with an array
-   * Iterable&lt;Ring&gt; elvesRings = newArrayList(vilya, nenya, narya);
-   *
-   * // assertions will pass:
-   * assertThat(elvesRings).isSubsetOf(vilya, nenya, narya)
-   *                       .isSubsetOf(vilya, nenya, narya, dwarfRing);
-   *
-   * // assertions will fail:
-   * assertThat(elvesRings).isSubsetOf(vilya, nenya);
-   * assertThat(elvesRings).isSubsetOf(vilya, nenya, dwarfRing);</code></pre>
-   * <p>
-   * If you want to specify the set of elements an {@link Iterable}, use {@link #isSubsetOf(Iterable) isSubsetOf(Iterable)} instead.
-   *
-   * @param values the values that should be used for checking the elements of actual.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Iterable} is {@code null}.
-   * @throws AssertionError if the actual {@code Iterable} is not subset of the given values.
-   */
+  /// Verifies that all the elements of actual are present in the given values.
+  ///
+  /// Example:
+  /// ```java
+  /// // an Iterable is used in the example but it would also work with an array
+  /// Iterable<Ring> elvesRings = newArrayList(vilya, nenya, narya);
+  ///
+  /// // assertions will pass:
+  /// assertThat(elvesRings).isSubsetOf(vilya, nenya, narya)
+  ///                       .isSubsetOf(vilya, nenya, narya, dwarfRing);
+  ///
+  /// // assertions will fail:
+  /// assertThat(elvesRings).isSubsetOf(vilya, nenya);
+  /// assertThat(elvesRings).isSubsetOf(vilya, nenya, dwarfRing);
+  /// ```
+  ///
+  /// If you want to specify the set of elements an [Iterable], use [isSubsetOf(Iterable)][#isSubsetOf(Iterable)]
+  /// instead.
+  ///
+  /// @param values the values that should be used for checking the elements of actual.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Iterable` is `null`.
+  /// @throws AssertionError if the actual `Iterable` is not subset of the given values.
   @SuppressWarnings("unchecked")
   SELF isSubsetOf(ELEMENT... values);
 

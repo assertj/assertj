@@ -21,21 +21,17 @@ import java.util.Iterator;
 
 import org.assertj.core.util.Streams;
 
-/**
- * Assertion methods for {@link Iterable}.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Iterable)}</code>.
- * </p>
- *
- * @param <ELEMENT> the type of elements of the "actual" value.
- *
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Matthieu Baechler
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Julien Meddah
- */
+/// Assertion methods for [Iterable].
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Iterable)].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Matthieu Baechler
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Julien Meddah
+/// @param <ELEMENT> the type of elements of the "actual" value.
 public class IterableAssert<ELEMENT> extends
     FactoryBasedNavigableIterableAssert<IterableAssert<ELEMENT>, Iterable<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> {
 

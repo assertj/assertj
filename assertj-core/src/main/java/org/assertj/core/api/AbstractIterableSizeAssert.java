@@ -36,12 +36,10 @@ public abstract class AbstractIterableSizeAssert<ORIGIN extends AbstractIterable
 
   private final AbstractIterableAssert<ORIGIN, ITERABLE, ELEMENT, ELEMENT_ASSERT> originAssert;
 
-  /**
-   * Creates a new instance from an origin {@link AbstractIterableAssert} instance.
-   *
-   * @param originAssert the origin {@link AbstractIterableAssert} that initiated the navigation.
-   * @since 3.28.0
-   */
+  /// Creates a new instance from an origin [AbstractIterableAssert] instance.
+  ///
+  /// @param originAssert the origin [AbstractIterableAssert] that initiated the navigation.
+  /// @since 3.28.0
   protected AbstractIterableSizeAssert(AbstractIterableAssert<ORIGIN, ITERABLE, ELEMENT, ELEMENT_ASSERT> originAssert) {
     super(IterableUtil.sizeOf(originAssert.actual), AbstractIterableSizeAssert.class);
     this.originAssert = originAssert;
@@ -72,11 +70,9 @@ public abstract class AbstractIterableSizeAssert<ORIGIN extends AbstractIterable
     this.originAssert = null;
   }
 
-  /**
-   * Returns to the origin {@link AbstractIterableAssert} instance that initiated the navigation.
-   *
-   * @return the origin {@link AbstractIterableAssert} instance.
-   */
+  /// Returns to the origin [AbstractIterableAssert] instance that initiated the navigation.
+  ///
+  /// @return the origin [AbstractIterableAssert] instance.
   @CheckReturnValue
   public AbstractIterableAssert<ORIGIN, ITERABLE, ELEMENT, ELEMENT_ASSERT> returnToIterable() {
     if (originAssert == null) {
