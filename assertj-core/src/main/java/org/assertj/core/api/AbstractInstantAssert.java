@@ -35,38 +35,34 @@ import java.util.Arrays;
 
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Assertions for {@link Instant} type from new Date &amp; Time API introduced in Java 8.
- *
- * @param <SELF> the "self" type of this assertion class.
- * @since 3.7.0
- */
+/// Assertions for [Instant] type from new Date & Time API introduced in Java 8.
+///
+/// @param <SELF> the "self" type of this assertion class.
+/// @since 3.7.0
 public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     extends AbstractTemporalAssert<SELF, Instant> {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.api.AbstractInstantAssert}</code>.
-   *
-   * @param selfType the "self type"
-   * @param actual the actual value to verify
-   */
+  /// Creates a new [org.assertj.core.api.AbstractInstantAssert].
+  ///
+  /// @param selfType the "self type"
+  /// @param actual the actual value to verify
   protected AbstractInstantAssert(Instant actual, Class<?> selfType) {
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the actual {@code Instant} is <b>strictly</b> before the given one.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2007-12-03T10:15:30.00Z")).isBefore(parse("2007-12-03T10:15:31.00Z"));</code></pre>
-   *
-   * @param other the given {@link Instant}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Instant} is {@code null}.
-   * @throws IllegalArgumentException if other {@code Instant} is {@code null}.
-   * @throws AssertionError if the actual {@code Instant} is not strictly before the given one.
-   * @since 3.7.0
-   */
+  /// Verifies that the actual `Instant` is **strictly** before the given one.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2007-12-03T10:15:30.00Z")).isBefore(parse("2007-12-03T10:15:31.00Z"));
+  /// ```
+  ///
+  /// @param other the given [Instant].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Instant` is `null`.
+  /// @throws IllegalArgumentException if other `Instant` is `null`.
+  /// @throws AssertionError if the actual `Instant` is not strictly before the given one.
+  /// @since 3.7.0
   public SELF isBefore(Instant other) {
     return executeAssertion(() -> {
       isNotNull();
@@ -105,20 +101,20 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     return isBefore(parse(instantAsString));
   }
 
-  /**
-   * Verifies that the actual {@code Instant} is before or equals to the given one.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2007-12-03T10:15:30.00Z")).isBeforeOrEqualTo(parse("2007-12-03T10:15:30.00Z"))
-   *                                .isBeforeOrEqualTo(parse("2007-12-03T10:15:31.00Z"));</code></pre>
-   *
-   * @param other the given {@link Instant}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Instant} is {@code null}.
-   * @throws IllegalArgumentException if other {@code Instant} is {@code null}.
-   * @throws AssertionError if the actual {@code Instant} is not before or equals to the given one.
-   * @since 3.7.0
-   */
+  /// Verifies that the actual `Instant` is before or equals to the given one.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2007-12-03T10:15:30.00Z")).isBeforeOrEqualTo(parse("2007-12-03T10:15:30.00Z"))
+  ///                                             .isBeforeOrEqualTo(parse("2007-12-03T10:15:31.00Z"));
+  /// ```
+  ///
+  /// @param other the given [Instant].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Instant` is `null`.
+  /// @throws IllegalArgumentException if other `Instant` is `null`.
+  /// @throws AssertionError if the actual `Instant` is not before or equals to the given one.
+  /// @since 3.7.0
   public SELF isBeforeOrEqualTo(Instant other) {
     return executeAssertion(() -> {
       isNotNull();
@@ -158,20 +154,20 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     return isBeforeOrEqualTo(parse(instantAsString));
   }
 
-  /**
-   * Verifies that the actual {@code Instant} is after or equals to the given one.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2007-12-03T10:15:30.00Z")).isAfterOrEqualTo(parse("2007-12-03T10:15:30.00Z"))
-   *                                .isAfterOrEqualTo(parse("2007-12-03T10:15:27.00Z"));</code></pre>
-   *
-   * @param other the given {@link Instant}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Instant} is {@code null}.
-   * @throws IllegalArgumentException if other {@code Instant} is {@code null}.
-   * @throws AssertionError if the actual {@code Instant} is not after or equals to the given one.
-   * @since 3.7.0
-   */
+  /// Verifies that the actual `Instant` is after or equals to the given one.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2007-12-03T10:15:30.00Z")).isAfterOrEqualTo(parse("2007-12-03T10:15:30.00Z"))
+  ///                                             .isAfterOrEqualTo(parse("2007-12-03T10:15:27.00Z"));
+  /// ```
+  ///
+  /// @param other the given [Instant].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Instant` is `null`.
+  /// @throws IllegalArgumentException if other `Instant` is `null`.
+  /// @throws AssertionError if the actual `Instant` is not after or equals to the given one.
+  /// @since 3.7.0
   public SELF isAfterOrEqualTo(Instant other) {
     return executeAssertion(() -> {
       isNotNull();
@@ -211,19 +207,19 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     return isAfterOrEqualTo(parse(instantAsString));
   }
 
-  /**
-   * Verifies that the actual {@code Instant} is <b>strictly</b> after the given one.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2007-12-03T10:15:30.00Z").isAfter(parse("2007-12-03T10:15:27.00Z"));</code></pre>
-   *
-   * @param other the given {@link Instant}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Instant} is {@code null}.
-   * @throws IllegalArgumentException if other {@code Instant} is {@code null}.
-   * @throws AssertionError if the actual {@code Instant} is not strictly after the given one.
-   * @since 3.7.0
-   */
+  /// Verifies that the actual `Instant` is **strictly** after the given one.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2007-12-03T10:15:30.00Z").isAfter(parse("2007-12-03T10:15:27.00Z"));
+  /// ```
+  ///
+  /// @param other the given [Instant].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Instant` is `null`.
+  /// @throws IllegalArgumentException if other `Instant` is `null`.
+  /// @throws AssertionError if the actual `Instant` is not strictly after the given one.
+  /// @since 3.7.0
   public SELF isAfter(Instant other) {
     return executeAssertion(() -> {
       isNotNull();
@@ -358,19 +354,18 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     return isNotIn(convertToInstantArray(instantsAsString));
   }
 
-  /**
-   * Verifies that the actual {@code Instant} is strictly in the past.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds:
-   * assertThat(Instant.now().minusSeconds(60)).isInThePast();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Instant} is {@code null}.
-   * @throws AssertionError if the actual {@code Instant} is not in the past.
-   *
-   * @since 3.25.0
-   */
+  /// Verifies that the actual `Instant` is strictly in the past.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(Instant.now().minusSeconds(60)).isInThePast();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Instant` is `null`.
+  /// @throws AssertionError if the actual `Instant` is not in the past.
+  /// @since 3.25.0
   public SELF isInThePast() {
     return executeAssertion(() -> {
       isNotNull();
@@ -379,19 +374,18 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     });
   }
 
-  /**
-   * Verifies that the actual {@code Instant} is strictly in the future.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds:
-   * assertThat(Instant.now().plusSeconds(60)).isInTheFuture();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Instant} is {@code null}.
-   * @throws AssertionError if the actual {@code Instant} is not in the future.
-   *
-   * @since 3.25.0
-   */
+  /// Verifies that the actual `Instant` is strictly in the future.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(Instant.now().plusSeconds(60)).isInTheFuture();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Instant` is `null`.
+  /// @throws AssertionError if the actual `Instant` is not in the future.
+  /// @since 3.25.0
   public SELF isInTheFuture() {
     return executeAssertion(() -> {
       isNotNull();
@@ -400,32 +394,31 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     });
   }
 
-  /**
-   * Verifies that the actual {@link Instant} is in the [start, end] period (start and end included).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Instant instant = Instant.now();
-   *
-   * // assertions succeed:
-   * assertThat(instant).isBetween(instant.minusSeconds(1), instant.plusSeconds(1))
-   *                    .isBetween(instant, instant.plusSeconds(1))
-   *                    .isBetween(instant.minusSeconds(1), instant)
-   *                    .isBetween(instant, instant);
-   *
-   * // assertions fail:
-   * assertThat(instant).isBetween(instant.minusSeconds(10), instant.minusSeconds(1));
-   * assertThat(instant).isBetween(instant.plusSeconds(1), instant.plusSeconds(10));</code></pre>
-   *
-   * @param startInclusive the start value (inclusive), expected not to be null.
-   * @param endInclusive the end value (inclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws AssertionError if the actual value is not in [start, end] range.
-   *
-   * @since 3.7.1
-   */
+  /// Verifies that the actual [Instant] is in the \[start, end] period (start and end included).
+  ///
+  /// Example:
+  /// ```java
+  /// Instant instant = Instant.now();
+  ///
+  /// // assertions succeed:
+  /// assertThat(instant).isBetween(instant.minusSeconds(1), instant.plusSeconds(1))
+  ///                    .isBetween(instant, instant.plusSeconds(1))
+  ///                    .isBetween(instant.minusSeconds(1), instant)
+  ///                    .isBetween(instant, instant);
+  ///
+  /// // assertions fail:
+  /// assertThat(instant).isBetween(instant.minusSeconds(10), instant.minusSeconds(1));
+  /// assertThat(instant).isBetween(instant.plusSeconds(1), instant.plusSeconds(10));
+  /// ```
+  ///
+  /// @param startInclusive the start value (inclusive), expected not to be null.
+  /// @param endInclusive the end value (inclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws AssertionError if the actual value is not in \[start, end] range.
+  /// @since 3.7.1
   public SELF isBetween(Instant startInclusive, Instant endInclusive) {
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
@@ -463,32 +456,30 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     return isBetween(parse(startInclusive), parse(endInclusive));
   }
 
-  /**
-   * Verifies that the actual {@link Instant} is in the ]start, end[ period (start and end excluded).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Instant instant = Instant.now();
-   *
-   * // assertion succeeds:
-   * assertThat(instant).isStrictlyBetween(instant.minusSeconds(1), instant.plusSeconds(1));
-   *
-   * // assertions fail:
-   * assertThat(instant).isStrictlyBetween(instant.minusSeconds(10), instant.minusSeconds(1));
-   * assertThat(instant).isStrictlyBetween(instant.plusSeconds(1), instant.plusSeconds(10));
-   * assertThat(instant).isStrictlyBetween(instant, instant.plusSeconds(1));
-   * assertThat(instant).isStrictlyBetween(instant.minusSeconds(1), instant);</code></pre>
-   *
-   * @param startExclusive the start value (exclusive), expected not to be null.
-   * @param endExclusive the end value (exclusive), expected not to be null.
-   * @return this assertion object.
-   *
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws AssertionError if the actual value is not in ]start, end[ range.
-   *
-   * @since 3.7.1
-   */
+  /// Verifies that the actual [Instant] is in the `]start, end[` period (start and end excluded).
+  ///
+  /// Example:
+  /// ```java
+  /// Instant instant = Instant.now();
+  ///
+  /// // assertion succeeds:
+  /// assertThat(instant).isStrictlyBetween(instant.minusSeconds(1), instant.plusSeconds(1));
+  ///
+  /// // assertions fail:
+  /// assertThat(instant).isStrictlyBetween(instant.minusSeconds(10), instant.minusSeconds(1));
+  /// assertThat(instant).isStrictlyBetween(instant.plusSeconds(1), instant.plusSeconds(10));
+  /// assertThat(instant).isStrictlyBetween(instant, instant.plusSeconds(1));
+  /// assertThat(instant).isStrictlyBetween(instant.minusSeconds(1), instant);
+  /// ```
+  ///
+  /// @param startExclusive the start value (exclusive), expected not to be null.
+  /// @param endExclusive the end value (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws AssertionError if the actual value is not in `]start, end[` range.
+  /// @since 3.7.1
   public SELF isStrictlyBetween(Instant startExclusive, Instant endExclusive) {
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
@@ -539,13 +530,11 @@ public class AbstractInstantAssert<SELF extends AbstractInstantAssert<SELF>>
     checkArgument(values.length > 0, "The given Instant array should not be empty");
   }
 
-  /**
-   * Check that the {@link Instant} string representation to compare actual {@link Instant} to is not null,
-   * otherwise throws a {@link IllegalArgumentException} with an explicit message
-   *
-   * @param instantAsString String representing the {@link Instant} to compare actual with
-   * @throws IllegalArgumentException with an explicit message if the given {@link String} is null
-   */
+  /// Check that the [Instant] string representation to compare actual [Instant] to is not null,
+  /// otherwise throws a [IllegalArgumentException] with an explicit message
+  ///
+  /// @param instantAsString String representing the [Instant] to compare actual with
+  /// @throws IllegalArgumentException with an explicit message if the given [String] is null
   private static void assertInstantAsStringParameterIsNotNull(String instantAsString) {
     checkArgument(instantAsString != null,
                   "The String representing the Instant to compare actual with should not be null");

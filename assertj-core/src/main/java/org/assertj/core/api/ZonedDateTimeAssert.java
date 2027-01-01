@@ -17,20 +17,16 @@ package org.assertj.core.api;
 
 import java.time.ZonedDateTime;
 
-/**
- * Assertions for {@link ZonedDateTime} type from new Date &amp; Time API introduced in Java 8.
- *
- * @author Paweł Stawicki
- * @author Joel Costigliola
- * @author Marcin Zajączkowski
- */
+/// Assertions for [ZonedDateTime] type from new Date & Time API introduced in Java 8.
+///
+/// @author Paweł Stawicki
+/// @author Joel Costigliola
+/// @author Marcin Zajączkowski
 public class ZonedDateTimeAssert extends AbstractZonedDateTimeAssert<ZonedDateTimeAssert> {
 
-  /**
-   * Creates a new <code>{@link ZonedDateTimeAssert}</code>.
-   *
-   * @param actual the actual value to verify
-   */
+  /// Creates a new [ZonedDateTimeAssert].
+  ///
+  /// @param actual the actual value to verify
   protected ZonedDateTimeAssert(ZonedDateTime actual) {
     super(actual, ZonedDateTimeAssert.class);
   }

@@ -20,11 +20,9 @@ import java.time.LocalDateTime;
 /** Assertions for {@link LocalDateTime} values. */
 public class LocalDateTimeAssert extends AbstractLocalDateTimeAssert<LocalDateTimeAssert> {
 
-  /**
-   * Creates a new <code>{@link LocalDateTimeAssert}</code>.
-   *
-   * @param actual the actual value to verify
-   */
+  /// Creates a new [LocalDateTimeAssert].
+  ///
+  /// @param actual the actual value to verify
   protected LocalDateTimeAssert(LocalDateTime actual) {
     super(actual, LocalDateTimeAssert.class);
   }

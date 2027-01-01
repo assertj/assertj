@@ -67,7 +67,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeParseException;
-import java.util.Calendar;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.Date;
@@ -190,19 +189,19 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isEqualTo(parse(dateAsString));
   }
 
-  /**
-   * Calls {@link AbstractAssert#isEqualTo(Object) isEqualTo(Date date)} after converting the given {@code Instant} to a
-   * {@code Date}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isEqualTo(Instant.parse("2002-12-18T00:00:00.00Z"));</code></pre>
-   *
-   * @param instant the given {@code Instant} to compare to actual.
-   * @return this assertion object.
-   * @throws NullPointerException if given {@code Instant} is {@code null}.
-   * @throws AssertionError if actual {@code Date} and given {@link Instant} are not equal (after converting instant to a Date).
-   */
+  /// Calls [isEqualTo(Date date)][AbstractAssert#isEqualTo(Object)] after converting the given `Instant` to a
+  /// `Date`.
+  ///
+  /// Example:
+  /// ```java
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isEqualTo(Instant.parse("2002-12-18T00:00:00.00Z"));
+  /// ```
+  ///
+  /// @param instant the given `Instant` to compare to actual.
+  /// @return this assertion object.
+  /// @throws NullPointerException if given `Instant` is `null`.
+  /// @throws AssertionError if actual `Date` and given [Instant] are not equal (after converting instant to a Date).
   public SELF isEqualTo(Instant instant) {
     return isEqualTo(dateFrom(instant));
   }
@@ -256,20 +255,20 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isNotEqualTo(parse(dateAsString));
   }
 
-  /**
-   * Same assertion as {@link AbstractAssert#isNotEqualTo(Object) isNotEqualTo(Date date)} but given date is
-   * represented as an {@code java.time.Instant}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isNotEqualTo(Instant.now());</code></pre>
-   *
-   * @param instant the given {@code Instant}.
-   * @return this assertion object.
-   * @throws AssertionError if actual {@code Date} and given {@code Instant} are equal.
-   * @since 3.19.0
-   */
+  /// Same assertion as [isNotEqualTo(Date date)][AbstractAssert#isNotEqualTo(Object)] but given date is
+  /// represented as an `java.time.Instant`.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isNotEqualTo(Instant.now());
+  /// ```
+  ///
+  /// @param instant the given `Instant`.
+  /// @return this assertion object.
+  /// @throws AssertionError if actual `Date` and given `Instant` are equal.
+  /// @since 3.19.0
   public SELF isNotEqualTo(Instant instant) {
     return isNotEqualTo(dateFrom(instant));
   }
@@ -323,19 +322,19 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isIn((Object[]) dates);
   }
 
-  /**
-   * Same assertion as {@link Assert#isIn(Object...) }but given dates are represented as an {@code java.time.Instant}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will fail
-   * // theTwoTowers release date : 2002-12-18
-   * Instant now = Instant.now()
-   * assertThat(theTwoTowers.getReleaseDate()).isIn(now, now.plusSeconds(5), now.minusSeconds(5));</code></pre>
-   *
-   * @param instants the given dates represented as {@code Instant}.
-   * @return this assertion object.
-   * @throws AssertionError if actual is not in given dates represented as {@code Instant}.
-   */
+  /// Same assertion as [Assert#isIn(Object...)]but given dates are represented as an `java.time.Instant`.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will fail
+  /// // theTwoTowers release date : 2002-12-18
+  /// Instant now = Instant.now()
+  /// assertThat(theTwoTowers.getReleaseDate()).isIn(now, now.plusSeconds(5), now.minusSeconds(5));
+  /// ```
+  ///
+  /// @param instants the given dates represented as `Instant`.
+  /// @return this assertion object.
+  /// @throws AssertionError if actual is not in given dates represented as `Instant`.
   public SELF isIn(Instant... instants) {
     Date[] dates = toDateArray(instants, Date::from);
     return isIn((Object[]) dates);
@@ -441,20 +440,20 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isNotIn((Object[]) dates);
   }
 
-  /**
-   * Same assertion as {@link Assert#isNotIn(Object...)} but given dates are represented as {@code java.time.Instant}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * Instant now = Instant.now()
-   * assertThat(theTwoTowers.getReleaseDate()).isIn(now, now.plusSeconds(5), now.minusSeconds(5));</code></pre>
-   *
-   * @param instants the given dates represented as {@code Instant}.
-   * @return this assertion object.
-   * @throws AssertionError if actual is not in given dates represented as {@code Instant}.
-   * @since 3.19.0
-   */
+  /// Same assertion as [Assert#isNotIn(Object...)] but given dates are represented as `java.time.Instant`.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// Instant now = Instant.now()
+  /// assertThat(theTwoTowers.getReleaseDate()).isIn(now, now.plusSeconds(5), now.minusSeconds(5));
+  /// ```
+  ///
+  /// @param instants the given dates represented as `Instant`.
+  /// @return this assertion object.
+  /// @throws AssertionError if actual is not in given dates represented as `Instant`.
+  /// @since 3.19.0
   public SELF isNotIn(Instant... instants) {
     Date[] dates = toDateArray(instants, Date::from);
     return isNotIn((Object[]) dates);
@@ -510,46 +509,46 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isNotIn(datesAsString.stream().map(this::parse).collect(toList()));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is <b>strictly</b> before the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isBefore(theReturnOfTheKing.getReleaseDate());
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isBefore(theFellowshipOfTheRing.getReleaseDate());</code></pre>
-   *
-   * @param other the given Date.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if other {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not strictly before the given one.
-   */
+  /// Verifies that the actual `Date` is **strictly** before the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isBefore(theReturnOfTheKing.getReleaseDate());
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isBefore(theFellowshipOfTheRing.getReleaseDate());
+  /// ```
+  ///
+  /// @param other the given Date.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if other `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is not strictly before the given one.
   public SELF isBefore(Date other) {
     return executeAssertion(() -> assertIsBefore(other));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is <b>strictly</b> before the given {@link Instant}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isBefore(Instant.parse("2002-12-19T00:00:00.00Z"));
-   *
-   * // assertions fail
-   * assertThat(theTwoTowers.getReleaseDate()).isBefore(Instant.parse("2002-12-17T00:00:00.00Z"));
-   * assertThat(theTwoTowers.getReleaseDate()).isBefore(Instant.parse("2002-12-18T00:00:00.00Z"));</code></pre>
-   *
-   * @param other the given {@code Instant}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if other {@code Instant} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not strictly before the given {@code Instant}.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual `Date` is **strictly** before the given [Instant].
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isBefore(Instant.parse("2002-12-19T00:00:00.00Z"));
+  ///
+  /// // assertions fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isBefore(Instant.parse("2002-12-17T00:00:00.00Z"));
+  /// assertThat(theTwoTowers.getReleaseDate()).isBefore(Instant.parse("2002-12-18T00:00:00.00Z"));
+  /// ```
+  ///
+  /// @param other the given `Instant`.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if other `Instant` is `null`.
+  /// @throws AssertionError if the actual `Date` is not strictly before the given `Instant`.
+  /// @since 3.19.0
   public SELF isBefore(Instant other) {
     return executeAssertion(() -> assertIsBefore(dateFrom(other)));
   }
@@ -629,25 +628,25 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsBeforeOrEqualTo(other));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is before or equal to the given {@link Instant}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions succeed
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isBeforeOrEqualTo(Instant.parse("2002-12-19T00:00:00.00Z"));
-   * assertThat(theTwoTowers.getReleaseDate()).isBeforeOrEqualTo(Instant.parse("2002-12-18T00:00:00.00Z"));
-   *
-   * // assertion fails
-   * assertThat(theTwoTowers.getReleaseDate()).isBeforeOrEqualTo(Instant.parse("2002-12-17T00:00:00.00Z"));</code></pre>
-   *
-   * @param other the given {@code Instant}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if other {@code Instant} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not before or equal to the given {@code Instant}.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual `Date` is before or equal to the given [Instant].
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions succeed
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isBeforeOrEqualTo(Instant.parse("2002-12-19T00:00:00.00Z"));
+  /// assertThat(theTwoTowers.getReleaseDate()).isBeforeOrEqualTo(Instant.parse("2002-12-18T00:00:00.00Z"));
+  ///
+  /// // assertion fails
+  /// assertThat(theTwoTowers.getReleaseDate()).isBeforeOrEqualTo(Instant.parse("2002-12-17T00:00:00.00Z"));
+  /// ```
+  ///
+  /// @param other the given `Instant`.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if other `Instant` is `null`.
+  /// @throws AssertionError if the actual `Date` is not before or equal to the given `Instant`.
+  /// @since 3.19.0
   public SELF isBeforeOrEqualTo(Instant other) {
     return executeAssertion(() -> assertIsBeforeOrEqualTo(dateFrom(other)));
   }
@@ -704,46 +703,46 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isBeforeOrEqualTo(parse(dateAsString));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is <b>strictly</b> after the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isAfter(theFellowshipOfTheRing.getReleaseDate());
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isAfter(theReturnOfTheKing.getReleaseDate());</code></pre>
-   *
-   * @param other the given Date.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if other {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not strictly after the given one.
-   */
+  /// Verifies that the actual `Date` is **strictly** after the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfter(theFellowshipOfTheRing.getReleaseDate());
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfter(theReturnOfTheKing.getReleaseDate());
+  /// ```
+  ///
+  /// @param other the given Date.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if other `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is not strictly after the given one.
   public SELF isAfter(Date other) {
     return executeAssertion(() -> assertIsAfter(other));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is <b>strictly</b> after the given {@link Instant}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isAfter(Instant.parse("2002-12-17T00:00:00.00Z"));
-   *
-   * // assertions fail
-   * assertThat(theTwoTowers.getReleaseDate()).isAfter(Instant.parse("2002-12-18T00:00:00.00Z"));
-   * assertThat(theTwoTowers.getReleaseDate()).isAfter(Instant.parse("2002-12-19T00:00:00.00Z"));</code></pre>
-   *
-   * @param other the given {@code Instant}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if other {@code Instant} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not strictly after the given {@code Instant}.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual `Date` is **strictly** after the given [Instant].
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfter(Instant.parse("2002-12-17T00:00:00.00Z"));
+  ///
+  /// // assertions fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfter(Instant.parse("2002-12-18T00:00:00.00Z"));
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfter(Instant.parse("2002-12-19T00:00:00.00Z"));
+  /// ```
+  ///
+  /// @param other the given `Instant`.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if other `Instant` is `null`.
+  /// @throws AssertionError if the actual `Date` is not strictly after the given `Instant`.
+  /// @since 3.19.0
   public SELF isAfter(Instant other) {
     return executeAssertion(() -> assertIsAfter(dateFrom(other)));
   }
@@ -823,24 +822,24 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsAfterOrEqualTo(other));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is after or equal to the given {@link Instant}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions succeed
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).assertIsAfterOrEqualTo(Instant.parse("2002-12-17T00:00:00.00Z"))
-   *                                          .assertIsAfterOrEqualTo(Instant.parse("2002-12-18T00:00:00.00Z"));
-   * // assertion fails
-   * assertThat(theTwoTowers.getReleaseDate()).assertIsAfterOrEqualTo(Instant.parse("2002-12-19T00:00:00.00Z"));</code></pre>
-   *
-   * @param other the given {@code Instant}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if other {@code Instant} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not after or equal to the given {@code Instant}.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual `Date` is after or equal to the given [Instant].
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions succeed
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).assertIsAfterOrEqualTo(Instant.parse("2002-12-17T00:00:00.00Z"))
+  ///                                          .assertIsAfterOrEqualTo(Instant.parse("2002-12-18T00:00:00.00Z"));
+  /// // assertion fails
+  /// assertThat(theTwoTowers.getReleaseDate()).assertIsAfterOrEqualTo(Instant.parse("2002-12-19T00:00:00.00Z"));
+  /// ```
+  ///
+  /// @param other the given `Instant`.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if other `Instant` is `null`.
+  /// @throws AssertionError if the actual `Date` is not after or equal to the given `Instant`.
+  /// @since 3.19.0
   public SELF isAfterOrEqualTo(Instant other) {
     return executeAssertion(() -> assertIsAfterOrEqualTo(dateFrom(other)));
   }
@@ -897,25 +896,27 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isAfterOrEqualTo(parse(dateAsString));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is in [start, end[ period (start included, end excluded).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isBetween(theFellowshipOfTheRing.getReleaseDate(), theReturnOfTheKing.getReleaseDate());
-   *
-   * // assertion will fail
-   * assertThat(theFellowshipOfTheRing.getReleaseDate()).isBetween(theTwoTowers.getReleaseDate(), theReturnOfTheKing.getReleaseDate());</code></pre>
-   *
-   * @param start the period start (inclusive), expected not to be null.
-   * @param end the period end (exclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if start {@code Date} is {@code null}.
-   * @throws NullPointerException if end {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not in [start, end[ period.
-   */
+  /// Verifies that the actual `Date` is in `[start, end[` period (start included, end excluded).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isBetween(theFellowshipOfTheRing.getReleaseDate(),
+  ///                                                     theReturnOfTheKing.getReleaseDate());
+  ///
+  /// // assertion will fail
+  /// assertThat(theFellowshipOfTheRing.getReleaseDate()).isBetween(theTwoTowers.getReleaseDate(),
+  ///                                                               theReturnOfTheKing.getReleaseDate());
+  /// ```
+  ///
+  /// @param start the period start (inclusive), expected not to be null.
+  /// @param end the period end (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if start `Date` is `null`.
+  /// @throws NullPointerException if end `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is not in `[start, end[` period.
   public SELF isBetween(Date start, Date end) {
     return isBetween(start, end, true, false);
   }
@@ -972,53 +973,53 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isBetween(parse(start), parse(end));
   }
 
-  /**
-   * Same assertion as {@link #isBetween(Date, Date)} but given period is represented with {@link java.time.Instant}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> assertThat(new Date()).isBetween(Instant.now().minusSeconds(5), Instant.now().plusSeconds(5));</code></pre>
-   *
-   * @param start the period start (inclusive), expected not to be null.
-   * @param end the period end (exclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if start Instant as String is {@code null}.
-   * @throws NullPointerException if end Instant as String is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not in [start, end[ period.
-   * @since 3.19.0
-   */
+  /// Same assertion as [#isBetween(Date, Date)] but given period is represented with [java.time.Instant].
+  ///
+  /// Example:
+  /// ```java
+  /// assertThat(new Date()).isBetween(Instant.now().minusSeconds(5), Instant.now().plusSeconds(5));
+  /// ```
+  ///
+  /// @param start the period start (inclusive), expected not to be null.
+  /// @param end the period end (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if start Instant as String is `null`.
+  /// @throws NullPointerException if end Instant as String is `null`.
+  /// @throws AssertionError if the actual `Date` is not in `[start, end[` period.
+  /// @since 3.19.0
   public SELF isBetween(Instant start, Instant end) {
     return isBetween(dateFrom(start), dateFrom(end));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is in the given period defined by start and end dates.<br>
-   * To include start
-   * in the period set inclusiveStart parameter to <code>true</code>.<br>
-   * To include end in the period set inclusiveEnd
-   * parameter to <code>true</code>.<br>
-   * <p>
-   * Example:
-   * <pre><code class='java'> SimpleDateFormat format = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);
-   * // assertions will pass
-   * assertThat(format.parse(&quot;2000-01-01&quot;)).isBetween(format.parse(&quot;2000-01-01&quot;), format.parse(&quot;2100-12-01&quot;), true, true);
-   * assertThat(format.parse(&quot;2000-01-01&quot;)).isBetween(format.parse(&quot;1900-01-01&quot;), format.parse(&quot;2000-01-01&quot;), true, true);
-   * assertThat(format.parse(&quot;2000-01-01&quot;)).isBetween(format.parse(&quot;1900-01-01&quot;), format.parse(&quot;2100-01-01&quot;), false, false);
-   *
-   * // assertions will fail
-   * assertThat(format.parse(&quot;2000-01-01&quot;)).isBetween(format.parse(&quot;2000-01-01&quot;), format.parse(&quot;2100-12-01&quot;), false, true);
-   * assertThat(format.parse(&quot;2000-01-01&quot;)).isBetween(format.parse(&quot;1900-01-01&quot;), format.parse(&quot;2000-01-01&quot;), true, false);</code></pre>
-   *
-   * @param start the period start, expected not to be null.
-   * @param end the period end, expected not to be null.
-   * @param inclusiveStart whether to include start date in period.
-   * @param inclusiveEnd whether to include end date in period.
-   * @return this assertion object.
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws NullPointerException if start {@code Date} is {@code null}.
-   * @throws NullPointerException if end {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not in (start, end) period.
-   */
+  /// Verifies that the actual `Date` is in the given period defined by start and end dates.
+  /// To include start
+  /// in the period set inclusiveStart parameter to `true`.
+  /// To include end in the period set inclusiveEnd
+  /// parameter to `true`.
+  ///
+  /// Example:
+  /// ```java
+  /// SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+  /// // assertions will pass
+  /// assertThat(format.parse("2000-01-01")).isBetween(format.parse("2000-01-01"), format.parse("2100-12-01"), true, true);
+  /// assertThat(format.parse("2000-01-01")).isBetween(format.parse("1900-01-01"), format.parse("2000-01-01"), true, true);
+  /// assertThat(format.parse("2000-01-01")).isBetween(format.parse("1900-01-01"), format.parse("2100-01-01"), false, false);
+  ///
+  /// // assertions will fail
+  /// assertThat(format.parse("2000-01-01")).isBetween(format.parse("2000-01-01"), format.parse("2100-12-01"), false, true);
+  /// assertThat(format.parse("2000-01-01")).isBetween(format.parse("1900-01-01"), format.parse("2000-01-01"), true, false);
+  /// ```
+  ///
+  /// @param start the period start, expected not to be null.
+  /// @param end the period end, expected not to be null.
+  /// @param inclusiveStart whether to include start date in period.
+  /// @param inclusiveEnd whether to include end date in period.
+  /// @return this assertion object.
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws NullPointerException if start `Date` is `null`.
+  /// @throws NullPointerException if end `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is not in (start, end) period.
   public SELF isBetween(Date start, Date end, boolean inclusiveStart, boolean inclusiveEnd) {
     return executeAssertion(() -> assertIsBetween(start, end, inclusiveStart, inclusiveEnd));
   }
@@ -1079,85 +1080,91 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsBetween(parse(start), parse(end), inclusiveStart, inclusiveEnd));
   }
 
-  /**
-   * Same assertion as {@link #isBetween(Date, Date, boolean, boolean)} but given period is represented with {@link java.time.Instant}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> assertThat(new Date()).isBetween(Instant.now().minusSeconds(5), Instant.now().plusSeconds(5), true, true);</code></pre>
-   *
-   * @param start the period start, expected not to be null.
-   * @param end the period end, expected not to be null.
-   * @param inclusiveStart whether to include start date in period.
-   * @param inclusiveEnd whether to include end date in period.
-   * @return this assertion object.
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws NullPointerException if start Date as Instant is {@code null}.
-   * @throws NullPointerException if end Date as Instant is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not in (start, end) period.
-   * @since 3.19.0
-   */
+  /// Same assertion as [#isBetween(Date, Date, boolean, boolean)] but given period is represented with
+  /// [java.time.Instant].
+  ///
+  /// Example:
+  /// ```java
+  /// assertThat(new Date()).isBetween(Instant.now().minusSeconds(5), Instant.now().plusSeconds(5), true, true);
+  /// ```
+  ///
+  /// @param start the period start, expected not to be null.
+  /// @param end the period end, expected not to be null.
+  /// @param inclusiveStart whether to include start date in period.
+  /// @param inclusiveEnd whether to include end date in period.
+  /// @return this assertion object.
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws NullPointerException if start Date as Instant is `null`.
+  /// @throws NullPointerException if end Date as Instant is `null`.
+  /// @throws AssertionError if the actual `Date` is not in (start, end) period.
+  /// @since 3.19.0
   public SELF isBetween(Instant start, Instant end, boolean inclusiveStart, boolean inclusiveEnd) {
     return executeAssertion(() -> assertIsBetween(dateFrom(start), dateFrom(end), inclusiveStart,
                                                   inclusiveEnd));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is not in the given period defined by start and end dates.<br>
-   * To include start in the period set inclusiveStart parameter to <code>true</code>.<br>
-   * To include end in the period set inclusiveEnd parameter to <code>true</code>.<br>
-   * <p>
-   * Example:
-   * <pre><code class='java'> SimpleDateFormat format = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);
-   * // assertions will pass
-   * assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("2000-01-01"), format.parse("2100-12-01"), false, true);
-   * assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("1900-01-01"), format.parse("2000-01-01"), true, false);
-   *
-   * // assertions will fail
-   * assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("2000-01-01"), format.parse("2100-12-01"), true, true);
-   * assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("1900-01-01"), format.parse("2000-01-01"), true, true);
-   * assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("1900-01-01"), format.parse("2100-01-01"), false, false);</code></pre>
-   *
-   * @param start the period start (inclusive), expected not to be null.
-   * @param end the period end (exclusive), expected not to be null.
-   * @param inclusiveStart whether to include start date in period.
-   * @param inclusiveEnd whether to include end date in period.
-   * @return this assertion object.
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws NullPointerException if start {@code Date} is {@code null}.
-   * @throws NullPointerException if end {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not in (start, end) period.
-   */
+  /// Verifies that the actual `Date` is not in the given period defined by start and end dates.
+  /// To include start in the period set inclusiveStart parameter to `true`.
+  /// To include end in the period set inclusiveEnd parameter to `true`.
+  ///
+  /// Example:
+  /// ```java
+  /// SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+  /// // assertions will pass
+  /// assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("2000-01-01"), format.parse("2100-12-01"), false, true);
+  /// assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("1900-01-01"), format.parse("2000-01-01"), true, false);
+  ///
+  /// // assertions will fail
+  /// assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("2000-01-01"), format.parse("2100-12-01"), true, true);
+  /// assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("1900-01-01"), format.parse("2000-01-01"), true, true);
+  /// assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("1900-01-01"), format.parse("2100-01-01"), false, false);
+  /// ```
+  ///
+  /// @param start the period start (inclusive), expected not to be null.
+  /// @param end the period end (exclusive), expected not to be null.
+  /// @param inclusiveStart whether to include start date in period.
+  /// @param inclusiveEnd whether to include end date in period.
+  /// @return this assertion object.
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws NullPointerException if start `Date` is `null`.
+  /// @throws NullPointerException if end `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is not in (start, end) period.
   public SELF isNotBetween(Date start, Date end, boolean inclusiveStart, boolean inclusiveEnd) {
     return executeAssertion(() -> assertIsNotBetween(start, end, inclusiveStart, inclusiveEnd));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is not in the given period defined by start and end dates.<br>
-   * To include start in the period set inclusiveStart parameter to <code>true</code>.<br>
-   * To include end in the period set inclusiveEnd parameter to <code>true</code>.<br>
-   * <p>
-   * Example:
-   * <pre><code class='java'> SimpleDateFormat format = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);
-   * // assertions will pass
-   * assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("2000-01-01T00:00:00Z"), format.parse("2100-12-01T00:00:00Z"), false, true);
-   * assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("1900-01-01T00:00:00Z"), format.parse("2000-01-01T00:00:00Z"), true, false);
-   *
-   * // assertions will fail
-   * assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("2000-01-01T00:00:00Z"), format.parse("2100-12-01T00:00:00Z"), true, true);
-   * assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("1900-01-01T00:00:00Z"), format.parse("2000-01-01T00:00:00Z"), true, true);
-   * assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("1900-01-01T00:00:00Z"), format.parse("2100-01-01T00:00:00Z"), false, false);</code></pre>
-   *
-   * @param start the period start (inclusive), expected not to be null.
-   * @param end the period end (exclusive), expected not to be null.
-   * @param inclusiveStart whether to include start date in period.
-   * @param inclusiveEnd whether to include end date in period.
-   * @return this assertion object.
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws NullPointerException if start {@code Instant} is {@code null}.
-   * @throws NullPointerException if end {@code Instant} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not in (start, end) period.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual `Date` is not in the given period defined by start and end dates.
+  /// To include start in the period set inclusiveStart parameter to `true`.
+  /// To include end in the period set inclusiveEnd parameter to `true`.
+  ///
+  /// Example:
+  /// ```java
+  /// SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+  /// // assertions will pass
+  /// assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("2000-01-01T00:00:00Z"),
+  ///                                                     format.parse("2100-12-01T00:00:00Z"), false, true);
+  /// assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("1900-01-01T00:00:00Z"),
+  ///                                                     format.parse("2000-01-01T00:00:00Z"), true, false);
+  ///
+  /// // assertions will fail
+  /// assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("2000-01-01T00:00:00Z"),
+  ///                                                     format.parse("2100-12-01T00:00:00Z"), true, true);
+  /// assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("1900-01-01T00:00:00Z"),
+  ///                                                     format.parse("2000-01-01T00:00:00Z"), true, true);
+  /// assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("1900-01-01T00:00:00Z"),
+  ///                                                     format.parse("2100-01-01T00:00:00Z"), false, false);
+  /// ```
+  ///
+  /// @param start the period start (inclusive), expected not to be null.
+  /// @param end the period end (exclusive), expected not to be null.
+  /// @param inclusiveStart whether to include start date in period.
+  /// @param inclusiveEnd whether to include end date in period.
+  /// @return this assertion object.
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws NullPointerException if start `Instant` is `null`.
+  /// @throws NullPointerException if end `Instant` is `null`.
+  /// @throws AssertionError if the actual `Date` is not in (start, end) period.
+  /// @since 3.19.0
   public SELF isNotBetween(Instant start, Instant end, boolean inclusiveStart, boolean inclusiveEnd) {
     return executeAssertion(() -> assertIsNotBetween(dateFrom(start), dateFrom(end), inclusiveStart,
                                                      inclusiveEnd));
@@ -1219,55 +1226,60 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isNotBetween(parse(start), parse(end), inclusiveStart, inclusiveEnd);
   }
 
-  /**
-   * Verifies that the actual {@code Date} is not in [start, end[ period
-   * <p>
-   * Example:
-   * <pre><code class='java'> SimpleDateFormat format = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);
-   * // assertions will pass
-   * assertThat(format.parse(&quot;1900-01-01&quot;)).isNotBetween(format.parse(&quot;2000-01-01&quot;), format.parse(&quot;2100-12-01&quot;));
-   * assertThat(format.parse(&quot;2200-01-01&quot;)).isNotBetween(format.parse(&quot;2000-01-01&quot;), format.parse(&quot;2100-12-01&quot;));
-   * assertThat(format.parse(&quot;2000-01-01&quot;)).isNotBetween(format.parse(&quot;1900-01-01&quot;), format.parse(&quot;2000-01-01&quot;));
-   *
-   * // assertions will fail
-   * assertThat(format.parse(&quot;2001-12-24&quot;)).isNotBetween(format.parse(&quot;2000-01-01&quot;), format.parse(&quot;2100-01-01&quot;));
-   * assertThat(format.parse(&quot;1900-01-01&quot;)).isNotBetween(format.parse(&quot;1900-01-01&quot;), format.parse(&quot;2000-01-01&quot;));</code></pre>
-   *
-   * @param start the period start (inclusive), expected not to be null.
-   * @param end the period end (exclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if start {@code Date} is {@code null}.
-   * @throws NullPointerException if end {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is in [start, end[ period.
-   */
+  /// Verifies that the actual `Date` is not in `[start, end[` period
+  ///
+  /// Example:
+  /// ```java
+  /// SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+  /// // assertions will pass
+  /// assertThat(format.parse("1900-01-01")).isNotBetween(format.parse("2000-01-01"), format.parse("2100-12-01"));
+  /// assertThat(format.parse("2200-01-01")).isNotBetween(format.parse("2000-01-01"), format.parse("2100-12-01"));
+  /// assertThat(format.parse("2000-01-01")).isNotBetween(format.parse("1900-01-01"), format.parse("2000-01-01"));
+  ///
+  /// // assertions will fail
+  /// assertThat(format.parse("2001-12-24")).isNotBetween(format.parse("2000-01-01"), format.parse("2100-01-01"));
+  /// assertThat(format.parse("1900-01-01")).isNotBetween(format.parse("1900-01-01"), format.parse("2000-01-01"));
+  /// ```
+  ///
+  /// @param start the period start (inclusive), expected not to be null.
+  /// @param end the period end (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if start `Date` is `null`.
+  /// @throws NullPointerException if end `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is in `[start, end[` period.
   public SELF isNotBetween(Date start, Date end) {
     return isNotBetween(start, end, true, false);
   }
 
-  /**
-   * Verifies that the actual {@code Date} is not in [start, end[ period
-   * <p>
-   * Example:
-   * <pre><code class='java'> SimpleDateFormat format = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);
-   * // assertions will pass
-   * assertThat(format.parse(&quot;1900-01-01&quot;)).isNotBetween(Instant.parse(&quot;2000-01-01T00:00:00Z&quot;), Instant.parse(&quot;2100-12-01T00:00:00Z&quot;));
-   * assertThat(format.parse(&quot;2200-01-01&quot;)).isNotBetween(Instant.parse(&quot;2000-01-01T00:00:00Z&quot;), Instant.parse(&quot;2100-12-01T00:00:00Z&quot;));
-   * assertThat(format.parse(&quot;2000-01-01&quot;)).isNotBetween(Instant.parse(&quot;1900-01-01T00:00:00Z&quot;), Instant.parse(&quot;2000-01-01T00:00:00Z&quot;));
-   *
-   * // assertions will fail
-   * assertThat(format.parse(&quot;2001-12-24&quot;)).isNotBetween(Instant.parse(&quot;2000-01-01T00:00:00Z&quot;), Instant.parse(&quot;2100-01-01T00:00:00Z&quot;));
-   * assertThat(format.parse(&quot;1900-01-01&quot;)).isNotBetween(Instant.parse(&quot;1900-01-01T00:00:00Z&quot;), Instant.parse(&quot;2000-01-01T00:00:00Z&quot;));</code></pre>
-   *
-   * @param start the period start (inclusive), expected not to be null.
-   * @param end the period end (exclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if start {@code Instant} is {@code null}.
-   * @throws NullPointerException if end {@code Instant} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is in [start, end[ period.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual `Date` is not in `[start, end[` period
+  ///
+  /// Example:
+  /// ```java
+  /// SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+  /// // assertions will pass
+  /// assertThat(format.parse("1900-01-01")).isNotBetween(Instant.parse("2000-01-01T00:00:00Z"),
+  ///                                                     Instant.parse("2100-12-01T00:00:00Z"));
+  /// assertThat(format.parse("2200-01-01")).isNotBetween(Instant.parse("2000-01-01T00:00:00Z"),
+  ///                                                     Instant.parse("2100-12-01T00:00:00Z"));
+  /// assertThat(format.parse("2000-01-01")).isNotBetween(Instant.parse("1900-01-01T00:00:00Z"),
+  ///                                                     Instant.parse("2000-01-01T00:00:00Z"));
+  ///
+  /// // assertions will fail
+  /// assertThat(format.parse("2001-12-24")).isNotBetween(Instant.parse("2000-01-01T00:00:00Z"),
+  ///                                                     Instant.parse("2100-01-01T00:00:00Z"));
+  /// assertThat(format.parse("1900-01-01")).isNotBetween(Instant.parse("1900-01-01T00:00:00Z"),
+  ///                                                     Instant.parse("2000-01-01T00:00:00Z"));
+  /// ```
+  ///
+  /// @param start the period start (inclusive), expected not to be null.
+  /// @param end the period end (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if start `Instant` is `null`.
+  /// @throws NullPointerException if end `Instant` is `null`.
+  /// @throws AssertionError if the actual `Date` is in `[start, end[` period.
+  /// @since 3.19.0
   public SELF isNotBetween(Instant start, Instant end) {
     return isNotBetween(dateFrom(start), dateFrom(end), true, false);
   }
@@ -1323,311 +1335,311 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isNotBetween(parse(start), parse(end), true, false);
   }
 
-  /**
-   * Verifies that the actual {@code Date} is strictly in the past.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(theTwoTowers.getReleaseDate()).isInThePast();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not in the past.
-   */
+  /// Verifies that the actual `Date` is strictly in the past.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(theTwoTowers.getReleaseDate()).isInThePast();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is not in the past.
   public SELF isInThePast() {
     return executeAssertion(this::assertIsInThePast);
   }
 
-  /**
-   * Verifies that the actual {@code Date} is today, that is matching current year, month and day (no check on hour,
-   * minute, second, milliseconds).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new Date()).isToday();
-   *
-   * // assertion will fail
-   * assertThat(theFellowshipOfTheRing.getReleaseDate()).isToday();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not today.
-   */
+  /// Verifies that the actual `Date` is today, that is matching current year, month and day (no check on hour,
+  /// minute, second, milliseconds).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new Date()).isToday();
+  ///
+  /// // assertion will fail
+  /// assertThat(theFellowshipOfTheRing.getReleaseDate()).isToday();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is not today.
   public SELF isToday() {
     return executeAssertion(this::assertIsToday);
   }
 
-  /**
-   * Verifies that the actual {@code Date} is strictly in the future.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date now = new Date();
-   * // assertion succeeds:
-   * assertThat(new Date(now.getTime() + 1000)).isInTheFuture();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not in the future.
-   */
+  /// Verifies that the actual `Date` is strictly in the future.
+  ///
+  /// Example:
+  /// ```java
+  /// Date now = new Date();
+  /// // assertion succeeds:
+  /// assertThat(new Date(now.getTime() + 1000)).isInTheFuture();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is not in the future.
   public SELF isInTheFuture() {
     return executeAssertion(this::assertIsInTheFuture);
   }
 
-  /**
-   * Verifies that the actual {@code Date} is <b>strictly</b> before the given year.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isBeforeYear(2004);
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isBeforeYear(2002);
-   * assertThat(theTwoTowers.getReleaseDate()).isBeforeYear(2000);</code></pre>
-   *
-   * @param year the year to compare actual year to
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} year is after or equals to the given year.
-   */
+  /// Verifies that the actual `Date` is **strictly** before the given year.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isBeforeYear(2004);
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isBeforeYear(2002);
+  /// assertThat(theTwoTowers.getReleaseDate()).isBeforeYear(2000);
+  /// ```
+  ///
+  /// @param year the year to compare actual year to
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` year is after or equals to the given year.
   public SELF isBeforeYear(int year) {
     return executeAssertion(() -> assertIsBeforeYear(year));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is <b>strictly</b> after the given year.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isAfterYear(2001);
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isAfterYear(2002);
-   * assertThat(theTwoTowers.getReleaseDate()).isAfterYear(2004);</code></pre>
-   *
-   * @param year the year to compare actual year to
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} year is before or equals to the given year.
-   */
+  /// Verifies that the actual `Date` is **strictly** after the given year.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfterYear(2001);
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfterYear(2002);
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfterYear(2004);
+  /// ```
+  ///
+  /// @param year the year to compare actual year to
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` year is before or equals to the given year.
   public SELF isAfterYear(int year) {
     return executeAssertion(() -> assertIsAfterYear(year));
   }
 
-  /**
-   * Verifies that the actual {@code Date} year is equal to the given year.
-   * <p>
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).hasYear(2002);
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).hasYear(2004);</code></pre>
-   *
-   * @param year the year to compare actual year to
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} year is not equal to the given year.
-   */
+  /// Verifies that the actual `Date` year is equal to the given year.
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).hasYear(2002);
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).hasYear(2004);
+  /// ```
+  ///
+  /// @param year the year to compare actual year to
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` year is not equal to the given year.
   public SELF hasYear(int year) {
     return executeAssertion(() -> assertHasYear(year));
   }
 
-  /**
-   * Verifies that the actual {@code Date} month is equal to the given month, <b>month value starting at 1</b>
-   * (January=1, February=2, ...).
-   * <p>
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).hasMonth(12);
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).hasMonth(10);</code></pre>
-   *
-   * @param month the month to compare actual month to, <b>month value starting at 1</b> (January=1, February=2, ...).
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} month is not equal to the given month.
-   */
+  /// Verifies that the actual `Date` month is equal to the given month, **month value starting at 1**
+  /// (January=1, February=2, ...).
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).hasMonth(12);
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).hasMonth(10);
+  /// ```
+  ///
+  /// @param month the month to compare actual month to, **month value starting at 1** (January=1, February=2, ...).
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` month is not equal to the given month.
   public SELF hasMonth(int month) {
     return executeAssertion(() -> assertHasMonth(month));
   }
 
-  /**
-   * Verifies that the actual {@code Date} day of month is equal to the given day of month.
-   * <p>
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).hasDayOfMonth(18);
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).hasDayOfMonth(20);</code></pre>
-   *
-   * @param dayOfMonth the day of month to compare actual day of month to
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} month is not equal to the given day of month.
-   */
+  /// Verifies that the actual `Date` day of month is equal to the given day of month.
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).hasDayOfMonth(18);
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).hasDayOfMonth(20);
+  /// ```
+  ///
+  /// @param dayOfMonth the day of month to compare actual day of month to
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` month is not equal to the given day of month.
   public SELF hasDayOfMonth(int dayOfMonth) {
     return executeAssertion(() -> assertHasDayOfMonth(dayOfMonth));
   }
 
-  /**
-   * Verifies that the actual {@code Date} day of week is equal to the given day of week (see
-   * {@link Calendar#DAY_OF_WEEK} for valid values).
-   * <p>
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasDayOfWeek(Calendar.SATURDAY);
-   *
-   * // assertion will fail
-   * assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasDayOfWeek(Calendar.MONDAY);</code></pre>
-   *
-   * @param dayOfWeek the day of week to compare actual day of week to, see {@link Calendar#DAY_OF_WEEK} for valid
-   *          values
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} week is not equal to the given day of week.
-   */
+  /// Verifies that the actual `Date` day of week is equal to the given day of week (see
+  /// [java.util.Calendar#DAY_OF_WEEK] for valid values).
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasDayOfWeek(Calendar.SATURDAY);
+  ///
+  /// // assertion will fail
+  /// assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasDayOfWeek(Calendar.MONDAY);
+  /// ```
+  ///
+  /// @param dayOfWeek the day of week to compare actual day of week to, see [java.util.Calendar#DAY_OF_WEEK] for valid
+  ///          values
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` week is not equal to the given day of week.
   public SELF hasDayOfWeek(int dayOfWeek) {
     return executeAssertion(() -> assertHasDayOfWeek(dayOfWeek));
   }
 
-  /**
-   * Verifies that the actual {@code Date} hour of day is equal to the given hour of day (24-hour clock).
-   * <p>
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasHourOfDay(13);
-   *
-   * // assertion will fail
-   * assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasHourOfDay(22);</code></pre>
-   *
-   * @param hourOfDay the hour of day to compare actual hour of day to (24-hour clock)
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} hour is not equal to the given hour.
-   */
+  /// Verifies that the actual `Date` hour of day is equal to the given hour of day (24-hour clock).
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasHourOfDay(13);
+  ///
+  /// // assertion will fail
+  /// assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasHourOfDay(22);
+  /// ```
+  ///
+  /// @param hourOfDay the hour of day to compare actual hour of day to (24-hour clock)
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` hour is not equal to the given hour.
   public SELF hasHourOfDay(int hourOfDay) {
     return executeAssertion(() -> assertHasHourOfDay(hourOfDay));
   }
 
-  /**
-   * Verifies that the actual {@code Date} minute is equal to the given minute.
-   * <p>
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasMinute(20);
-   *
-   * // assertion will fail
-   * assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasMinute(17);</code></pre>
-   *
-   * @param minute the minute to compare actual minute to
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} minute is not equal to the given minute.
-   */
+  /// Verifies that the actual `Date` minute is equal to the given minute.
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasMinute(20);
+  ///
+  /// // assertion will fail
+  /// assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasMinute(17);
+  /// ```
+  ///
+  /// @param minute the minute to compare actual minute to
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` minute is not equal to the given minute.
   public SELF hasMinute(int minute) {
     return executeAssertion(() -> assertHasMinute(minute));
   }
 
-  /**
-   * Verifies that the actual {@code Date} second is equal to the given second.
-   * <p>
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasSecond(35);
-   *
-   * // assertion will fail
-   * assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasSecond(11);</code></pre>
-   *
-   * @param second the second to compare actual second to
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} second is not equal to the given second.
-   */
+  /// Verifies that the actual `Date` second is equal to the given second.
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasSecond(35);
+  ///
+  /// // assertion will fail
+  /// assertThat(new Date(parseDatetime("2003-04-26T13:20:35").getTime()).hasSecond(11);
+  /// ```
+  ///
+  /// @param second the second to compare actual second to
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` second is not equal to the given second.
   public SELF hasSecond(int second) {
     return executeAssertion(() -> assertHasSecond(second));
   }
 
-  /**
-   * Verifies that the actual {@code Date} millisecond is equal to the given millisecond.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(parseDatetimeWithMs("2003-04-26T13:20:35.017")).hasMillisecond(17);
-   *
-   * // assertion will fail
-   * assertThat(parseDatetimeWithMs("2003-04-26T13:20:35.017")).hasMillisecond(25);</code></pre>
-   *
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   *
-   * @param millisecond the millisecond to compare actual millisecond to
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} millisecond is not equal to the given millisecond.
-   */
+  /// Verifies that the actual `Date` millisecond is equal to the given millisecond.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(parseDatetimeWithMs("2003-04-26T13:20:35.017")).hasMillisecond(17);
+  ///
+  /// // assertion will fail
+  /// assertThat(parseDatetimeWithMs("2003-04-26T13:20:35.017")).hasMillisecond(25);
+  /// ```
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// @param millisecond the millisecond to compare actual millisecond to
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` millisecond is not equal to the given millisecond.
   public SELF hasMillisecond(int millisecond) {
     return executeAssertion(() -> assertHasMillisecond(millisecond));
   }
 
-  /**
-   * Verifies that actual and given {@code Date} are in the same year.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date1 = parse("2003-04-26");
-   * Date date2 = parse("2003-05-27");
-   *
-   * assertThat(date1).isInSameYearAs(date2);</code></pre>
-   *
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   *
-   * @param other the given {@code Date} to compare actual {@code Date} to.
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Date} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual and given {@code Date} are not in the same year.
-   */
+  /// Verifies that actual and given `Date` are in the same year.
+  ///
+  /// Example:
+  /// ```java
+  /// Date date1 = parse("2003-04-26");
+  /// Date date2 = parse("2003-05-27");
+  ///
+  /// assertThat(date1).isInSameYearAs(date2);
+  /// ```
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// @param other the given `Date` to compare actual `Date` to.
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Date` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual and given `Date` are not in the same year.
   public SELF isInSameYearAs(Date other) {
     return executeAssertion(() -> assertIsInSameYearAs(other));
   }
 
-  /**
-   * Verifies that actual {@code Date} and given {@code Instant} are in the same year.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date = parse("2003-04-26");
-   * Instant instant = Instant.parse("2003-04-26T12:30:00Z");
-   *
-   * assertThat(date).isInSameYearAs(instant);</code></pre>
-   *
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   *
-   * @param other the given {@code Instant} to compare actual {@code Date} to.
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Instant} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual {@code Date} and given {@code Instant} are not in the same year.
-   * @since 3.19.0
-   */
+  /// Verifies that actual `Date` and given `Instant` are in the same year.
+  ///
+  /// Example:
+  /// ```java
+  /// Date date = parse("2003-04-26");
+  /// Instant instant = Instant.parse("2003-04-26T12:30:00Z");
+  ///
+  /// assertThat(date).isInSameYearAs(instant);
+  /// ```
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// @param other the given `Instant` to compare actual `Date` to.
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Instant` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual `Date` and given `Instant` are not in the same year.
+  /// @since 3.19.0
   public SELF isInSameYearAs(Instant other) {
     return executeAssertion(() -> assertIsInSameYearAs(dateFrom(other)));
   }
@@ -1678,45 +1690,45 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isInSameYearAs(parse(dateAsString));
   }
 
-  /**
-   * Verifies that actual and given {@code Date} have same month and year fields.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date1 = parse("2003-04-26");
-   * Date date2 = parse("2003-04-27");
-   *
-   * assertThat(date1).isInSameMonthAs(date2);</code></pre>
-   *
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   *
-   * @param other the given {@code Date} to compare actual {@code Date} to.
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Date} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual and given {@code Date} are not in the same month and year.
-   */
+  /// Verifies that actual and given `Date` have same month and year fields.
+  ///
+  /// Example:
+  /// ```java
+  /// Date date1 = parse("2003-04-26");
+  /// Date date2 = parse("2003-04-27");
+  ///
+  /// assertThat(date1).isInSameMonthAs(date2);
+  /// ```
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// @param other the given `Date` to compare actual `Date` to.
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Date` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual and given `Date` are not in the same month and year.
   public SELF isInSameMonthAs(Date other) {
     return executeAssertion(() -> assertIsInSameMonthAs(other));
   }
 
-  /**
-   * Verifies that actual {@code Date} and given {@code Instant} have same month and year fields.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date = parse("2003-04-26");
-   * Instant instant = Instant.parse("2003-04-27T12:30:00Z");
-   *
-   * assertThat(date).isInSameMonthAs(instant);</code></pre>
-   * <p>
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   *
-   * @param other the given {@code Instant} to compare actual {@code Date} to.
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Instant} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual {@code Date} and given {@code Instant} are not in the same month and year.
-   * @since 3.19.0
-   */
+  /// Verifies that actual `Date` and given `Instant` have same month and year fields.
+  ///
+  /// Example:
+  /// ```java
+  /// Date date = parse("2003-04-26");
+  /// Instant instant = Instant.parse("2003-04-27T12:30:00Z");
+  ///
+  /// assertThat(date).isInSameMonthAs(instant);
+  /// ```
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// @param other the given `Instant` to compare actual `Date` to.
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Instant` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual `Date` and given `Instant` are not in the same month and year.
+  /// @since 3.19.0
   public SELF isInSameMonthAs(Instant other) {
     return executeAssertion(() -> assertIsInSameMonthAs(dateFrom(other)));
   }
@@ -1851,70 +1863,78 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isInSameDayAs(parse(dateAsString));
   }
 
-  /**
-   * Verifies that actual and given {@code Date} are chronologically in the same hour (i.e. their time difference &lt; 1 hour).
-   * <p>
-   * This assertion succeeds as time difference is exactly &lt; 1h:
-   * <pre><code class='java'> Date date1 = parseDatetime("2003-04-26T13:00:00");
-   * Date date2 = parseDatetime("2003-04-26T13:30:00");
-   * assertThat(date1).isInSameHourWindowAs(date2);</code></pre>
-   *
-   * Two dates can have different hour fields and yet be in the same chronological hour, example:
-   * <pre><code class='java'> Date date1 = parseDatetime("2003-04-26T13:00:00");
-   * Date date2 = parseDatetime("2003-04-26T12:59:59");
-   * // succeeds as time difference == 1s
-   * assertThat(date1).isInSameHourWindowAs(date2);</code></pre>
-   *
-   * These assertions fail as time difference is equal to or greater than one hour:
-   * <pre><code class='java'> Date date1 = parseDatetime("2003-04-26T13:00:00");
-   * Date date2 = parseDatetime("2003-04-26T14:00:01");
-   * Date date3 = parseDatetime("2003-04-26T14:00:00");
-   * assertThat(date1).isInSameHourWindowAs(date2);
-   * assertThat(date1).isInSameHourWindowAs(date3);</code></pre>
-   * <p>
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   *
-   * @param other the given {@code Date} to compare actual {@code Date} to.
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Date} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual and given {@code Date} are not in the same hour.
-   */
+  /// Verifies that actual and given `Date` are chronologically in the same hour (i.e. their time difference < 1 hour).
+  ///
+  /// This assertion succeeds as time difference is exactly < 1h:
+  /// ```java
+  /// Date date1 = parseDatetime("2003-04-26T13:00:00");
+  /// Date date2 = parseDatetime("2003-04-26T13:30:00");
+  /// assertThat(date1).isInSameHourWindowAs(date2);
+  /// ```
+  ///
+  /// Two dates can have different hour fields and yet be in the same chronological hour, example:
+  /// ```java
+  /// Date date1 = parseDatetime("2003-04-26T13:00:00");
+  /// Date date2 = parseDatetime("2003-04-26T12:59:59");
+  /// // succeeds as time difference == 1s
+  /// assertThat(date1).isInSameHourWindowAs(date2);
+  /// ```
+  ///
+  /// These assertions fail as time difference is equal to or greater than one hour:
+  /// ```java
+  /// Date date1 = parseDatetime("2003-04-26T13:00:00");
+  /// Date date2 = parseDatetime("2003-04-26T14:00:01");
+  /// Date date3 = parseDatetime("2003-04-26T14:00:00");
+  /// assertThat(date1).isInSameHourWindowAs(date2);
+  /// assertThat(date1).isInSameHourWindowAs(date3);
+  /// ```
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// @param other the given `Date` to compare actual `Date` to.
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Date` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual and given `Date` are not in the same hour.
   public SELF isInSameHourWindowAs(Date other) {
     return executeAssertion(() -> assertIsInSameHourWindowAs(other));
   }
 
-  /**
-   * Verifies that actual {@code Date} and given {@code Instant} are chronologically in the same hour (i.e. their time
-   * difference &lt; 1 hour).
-   * <p>
-   * This assertion succeeds as time difference is exactly = 1h:
-   * <pre><code class='java'> Date date = parseDatetime("2003-04-26T13:00:00Z");
-   * Instant instant = Instant.parse("2003-04-26T14:00:00Z");
-   * assertThat(date).isInSameHourWindowAs(instant);</code></pre>
-   *
-   * Two date/instant can have different hour fields and yet be in the same chronological hour, example:
-   * <pre><code class='java'> Date date = parseDatetime("2003-04-26T13:00:00Z");
-   * Instant instant = Instant.parse("2003-04-26T12:59:59Z");
-   * // succeeds as time difference == 1s
-   * assertThat(date).isInSameHourWindowAs(instant);</code></pre>
-   *
-   * These assertions fail as time difference is equal to or greater than one hour:
-   * <pre><code class='java'> Date date = parseDatetime("2003-04-26T13:00:00Z");
-   * Instant instant = Instant.parse("2003-04-26T14:00:01Z");
-   * Instant instant2 = Instant.parse("2003-04-26T14:00:00Z");
-   * assertThat(date).isInSameHourWindowAs(instant);
-   * assertThat(date).isInSameHourWindowAs(instant2);</code></pre>
-   * <p>
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   *
-   * @param other the given {@code Instant} to compare actual {@code Date} to.
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Instant} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual {@code Date} and given {@code Instant} are not in the same hour.
-   * @since 3.19.0
-   */
+  /// Verifies that actual `Date` and given `Instant` are chronologically in the same hour (i.e. their time
+  /// difference < 1 hour).
+  ///
+  /// This assertion succeeds as time difference is exactly = 1h:
+  /// ```java
+  /// Date date = parseDatetime("2003-04-26T13:00:00Z");
+  /// Instant instant = Instant.parse("2003-04-26T14:00:00Z");
+  /// assertThat(date).isInSameHourWindowAs(instant);
+  /// ```
+  ///
+  /// Two date/instant can have different hour fields and yet be in the same chronological hour, example:
+  /// ```java
+  /// Date date = parseDatetime("2003-04-26T13:00:00Z");
+  /// Instant instant = Instant.parse("2003-04-26T12:59:59Z");
+  /// // succeeds as time difference == 1s
+  /// assertThat(date).isInSameHourWindowAs(instant);
+  /// ```
+  ///
+  /// These assertions fail as time difference is equal to or greater than one hour:
+  /// ```java
+  /// Date date = parseDatetime("2003-04-26T13:00:00Z");
+  /// Instant instant = Instant.parse("2003-04-26T14:00:01Z");
+  /// Instant instant2 = Instant.parse("2003-04-26T14:00:00Z");
+  /// assertThat(date).isInSameHourWindowAs(instant);
+  /// assertThat(date).isInSameHourWindowAs(instant2);
+  /// ```
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// @param other the given `Instant` to compare actual `Date` to.
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Instant` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual `Date` and given `Instant` are not in the same hour.
+  /// @since 3.19.0
   public SELF isInSameHourWindowAs(Instant other) {
     return executeAssertion(() -> assertIsInSameHourWindowAs(dateFrom(other)));
   }
@@ -1996,38 +2016,42 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsInSameMinuteWindowAs(other));
   }
 
-  /**
-   * Verifies that actual {@code Date} and given {@code Instant} are chronologically in the same minute (i.e. their time difference &lt; 1
-   * minute).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date = parseDatetime("2003-01-01T12:01:00Z");
-   * Instant instant = Instant.parse("2003-01-01T12:01:30Z");
-   *
-   * // succeeds because date time difference &lt; 1 min
-   * assertThat(date).isInSameMinuteWindowAs(instant);</code></pre>
-   *
-   * Two date/instant can have different minute fields and yet be in the same chronological minute, example:
-   * <pre><code class='java'> Date date = parseDatetime("2003-01-01T12:01:00Z");
-   * Instant instant = Instant.parse("2003-01-01T12:00:59Z");
-   *
-   * // succeeds as time difference == 1s even though minute fields differ
-   * assertThat(date).isInSameMinuteWindowAs(instant);</code></pre>
-   *
-   * This assertion fails as time difference is &ge; 1 min:
-   * <pre><code class='java'> Date date = parseDatetime("2003-01-01T12:01:00Z");
-   * Instant instant = Instant.parse("2003-01-01T12:02:00Z");
-   * assertThat(date).isInSameMinuteWindowAs(instant);</code></pre>
-   *
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   *
-   * @param other the given {@code Instant} to compare actual {@code Date} to.
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Instant} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual {@code Date} and given {@code Instant} are not in the same minute.
-   * @since 3.19.0
-   */
+  /// Verifies that actual `Date` and given `Instant` are chronologically in the same minute (i.e. their time difference
+  /// < 1 minute).
+  ///
+  /// Example:
+  /// ```java
+  /// Date date = parseDatetime("2003-01-01T12:01:00Z");
+  /// Instant instant = Instant.parse("2003-01-01T12:01:30Z");
+  ///
+  /// // succeeds because date time difference < 1 min
+  /// assertThat(date).isInSameMinuteWindowAs(instant);
+  /// ```
+  ///
+  /// Two date/instant can have different minute fields and yet be in the same chronological minute, example:
+  /// ```java
+  /// Date date = parseDatetime("2003-01-01T12:01:00Z");
+  /// Instant instant = Instant.parse("2003-01-01T12:00:59Z");
+  ///
+  /// // succeeds as time difference == 1s even though minute fields differ
+  /// assertThat(date).isInSameMinuteWindowAs(instant);
+  /// ```
+  ///
+  /// This assertion fails as time difference is ≥ 1 min:
+  /// ```java
+  /// Date date = parseDatetime("2003-01-01T12:01:00Z");
+  /// Instant instant = Instant.parse("2003-01-01T12:02:00Z");
+  /// assertThat(date).isInSameMinuteWindowAs(instant);
+  /// ```
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// @param other the given `Instant` to compare actual `Date` to.
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Instant` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual `Date` and given `Instant` are not in the same minute.
+  /// @since 3.19.0
   public SELF isInSameMinuteWindowAs(Instant other) {
     return executeAssertion(() -> assertIsInSameMinuteWindowAs(dateFrom(other)));
   }
@@ -2115,44 +2139,48 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsInSameSecondWindowAs(other));
   }
 
-  /**
-   * Verifies that actual {@code Date} and given {@code Instant} are chronologically strictly in the same second (i.e. their time
-   * difference &lt; 1 second).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date = parseDatetimeWithMs("2003-04-26T13:01:02.123Z");
-   * Instant instant = Instant.parse("2003-04-26T13:01:02.456Z");
-   *
-   * // succeeds as time difference is &lt; 1s
-   * assertThat(date).isInSameSecondWindowAs(instant);</code></pre>
-   *
-   * Two dates can have different second fields and yet be in the same chronological second, example:
-   * <pre><code class='java'> Date date = parseDatetimeWithMs("2003-04-26T13:01:02.999Z");
-   * Instant instant = Instant.parse("2003-04-26T13:01:03.000Z");
-   *
-   * // succeeds as time difference is 1ms &lt; 1s
-   * assertThat(date).isInSameSecondWindowAs(instant);</code></pre>
-   *
-   * Those assertions fail as time difference is greater or equal to one second:
-   * <pre><code class='java'> Date date = parseDatetimeWithMs("2003-04-26T13:01:01.000Z");
-   * Instant instant = Instant.parse("2003-04-26T13:01:02.000Z");
-   *
-   * // fails as time difference = 1s
-   * assertThat(date).isInSameSecondWindowAs(instant);
-   *
-   * Instant instant2 = Instant.parse("2003-04-26T13:01:02.001Z");
-   * // fails as time difference &gt; 1s
-   * assertThat(date).isInSameSecondWindowAs(instant2);</code></pre>
-   *
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   *
-   * @param other the given {@code Instant} to compare actual {@code Date} to.
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Instant} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual {@code Date} and given {@code Instant} are not in the same second.
-   * @since 3.19.0
-   */
+  /// Verifies that actual `Date` and given `Instant` are chronologically strictly in the same second (i.e. their time
+  /// difference < 1 second).
+  ///
+  /// Example:
+  /// ```java
+  /// Date date = parseDatetimeWithMs("2003-04-26T13:01:02.123Z");
+  /// Instant instant = Instant.parse("2003-04-26T13:01:02.456Z");
+  ///
+  /// // succeeds as time difference is < 1s
+  /// assertThat(date).isInSameSecondWindowAs(instant);
+  /// ```
+  ///
+  /// Two dates can have different second fields and yet be in the same chronological second, example:
+  /// ```java
+  /// Date date = parseDatetimeWithMs("2003-04-26T13:01:02.999Z");
+  /// Instant instant = Instant.parse("2003-04-26T13:01:03.000Z");
+  ///
+  /// // succeeds as time difference is 1ms < 1s
+  /// assertThat(date).isInSameSecondWindowAs(instant);
+  /// ```
+  ///
+  /// Those assertions fail as time difference is greater or equal to one second:
+  /// ```java
+  /// Date date = parseDatetimeWithMs("2003-04-26T13:01:01.000Z");
+  /// Instant instant = Instant.parse("2003-04-26T13:01:02.000Z");
+  ///
+  /// // fails as time difference = 1s
+  /// assertThat(date).isInSameSecondWindowAs(instant);
+  ///
+  /// Instant instant2 = Instant.parse("2003-04-26T13:01:02.001Z");
+  /// // fails as time difference > 1s
+  /// assertThat(date).isInSameSecondWindowAs(instant2);
+  /// ```
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// @param other the given `Instant` to compare actual `Date` to.
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Instant` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual `Date` and given `Instant` are not in the same second.
+  /// @since 3.19.0
   public SELF isInSameSecondWindowAs(Instant other) {
     return executeAssertion(() -> assertIsInSameSecondWindowAs(dateFrom(other)));
   }
@@ -2231,33 +2259,33 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsCloseTo(other, deltaInMilliseconds));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is close to the given {@code Instant} by less than delta (expressed in milliseconds),
-   * if the difference is equal to delta the assertion succeeds.
-   * <p>
-   * One can use handy {@link TimeUnit} to convert a duration in milliseconds, for example you can express a delta of 5
-   * seconds with <code>TimeUnit.SECONDS.toMillis(5)</code>.
-   * <p>
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date = new Date();
-   *
-   * // assertions succeed
-   * assertThat(date).isCloseTo(date.toInstant().plusMillis(80), 80)
-   *                 .isCloseTo(date.toInstant().plusMillis(80), 100);
-   *
-   * // assertions fails
-   * assertThat(date).isCloseTo(date.toInstant().minusMillis(101), 100);</code></pre>
-   *
-   * @param other the Instant to compare actual to
-   * @param deltaInMilliseconds the delta used for date comparison, expressed in milliseconds
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Instant} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not close to the given Instant by less than delta.
-   * @since 3.19.0
-   */
+  /// Verifies that the actual `Date` is close to the given `Instant` by less than delta (expressed in milliseconds),
+  /// if the difference is equal to delta the assertion succeeds.
+  ///
+  /// One can use handy [java.util.concurrent.TimeUnit] to convert a duration in milliseconds, for example you can
+  /// express a delta of 5 seconds with `TimeUnit.SECONDS.toMillis(5)`.
+  ///
+  /// Note that using a [custom comparator][#usingComparator(Comparator)] has no effect on this assertion.
+  ///
+  /// Example:
+  /// ```java
+  /// Date date = new Date();
+  ///
+  /// // assertions succeed
+  /// assertThat(date).isCloseTo(date.toInstant().plusMillis(80), 80)
+  ///                 .isCloseTo(date.toInstant().plusMillis(80), 100);
+  ///
+  /// // assertions fails
+  /// assertThat(date).isCloseTo(date.toInstant().minusMillis(101), 100);
+  /// ```
+  ///
+  /// @param other the Instant to compare actual to
+  /// @param deltaInMilliseconds the delta used for date comparison, expressed in milliseconds
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Instant` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is not close to the given Instant by less than delta.
+  /// @since 3.19.0
   public SELF isCloseTo(Instant other, long deltaInMilliseconds) {
     return executeAssertion(() -> assertIsCloseTo(dateFrom(other), deltaInMilliseconds));
   }
@@ -2304,45 +2332,45 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isCloseTo(parse(dateAsString), deltaInMilliseconds);
   }
 
-  /**
-   * Verifies that the actual {@code Date} has the same time as the given timestamp.
-   * <p>
-   * Both time or timestamp express a number of milliseconds since January 1, 1970, 00:00:00 GMT.
-   * <p>
-   * Example:
-   * <pre><code class='java'> assertThat(new Date(42)).hasTime(42);</code></pre>
-   *
-   * @param timestamp the timestamp to compare actual time to.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} time is not equal to the given timestamp.
-   * @see Date#getTime()
-   */
+  /// Verifies that the actual `Date` has the same time as the given timestamp.
+  ///
+  /// Both time or timestamp express a number of milliseconds since January 1, 1970, 00:00:00 GMT.
+  ///
+  /// Example:
+  /// ```java
+  /// assertThat(new Date(42)).hasTime(42);
+  /// ```
+  ///
+  /// @param timestamp the timestamp to compare actual time to.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` time is not equal to the given timestamp.
+  /// @see Date#getTime()
   public SELF hasTime(long timestamp) {
     return executeAssertion(() -> assertHasTime(timestamp));
   }
 
-  /**
-   * Verifies that the actual {@code Date} has the same time as the given date, useful to compare {@link Date} and
-   * {@link java.sql.Timestamp}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date = new Date();
-   * Timestamp timestamp = new Timestamp(date.getTime());
-   *
-   * // Fail as date is not an instance of Timestamp
-   * assertThat(date).isEqualTo(timestamp);
-   *
-   * // Succeed as we compare date and timestamp time.
-   * assertThat(date).hasSameTimeAs(timestamp);</code></pre>
-   *
-   * @param date the date to compare actual time to.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} time is not equal to the given date time.
-   * @throws NullPointerException if {@code Date} parameter is {@code null}.
-   * @see Date#getTime()
-   */
+  /// Verifies that the actual `Date` has the same time as the given date, useful to compare [Date] and
+  /// [java.sql.Timestamp].
+  ///
+  /// Example:
+  /// ```java
+  /// Date date = new Date();
+  /// Timestamp timestamp = new Timestamp(date.getTime());
+  ///
+  /// // Fail as date is not an instance of Timestamp
+  /// assertThat(date).isEqualTo(timestamp);
+  ///
+  /// // Succeed as we compare date and timestamp time.
+  /// assertThat(date).hasSameTimeAs(timestamp);
+  /// ```
+  ///
+  /// @param date the date to compare actual time to.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` time is not equal to the given date time.
+  /// @throws NullPointerException if `Date` parameter is `null`.
+  /// @see Date#getTime()
   public SELF hasSameTimeAs(Date date) {
     return executeAssertion(() -> assertHasSameTime(date));
   }
@@ -2403,54 +2431,46 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertHasSameTime(parse(dateAsString)));
   }
 
-  /**
-   * Instead of using default date formats for the date String based Date assertions like {@link #isEqualTo(String)},
-   * AssertJ is going to use any date formats registered with one of these methods :
-   * <ul>
-   * <li>{@link #withDateFormat(String)}</li>
-   * <li>this method</li>
-   * <li>{@link #registerCustomDateFormat(java.text.DateFormat)}</li>
-   * <li>{@link #registerCustomDateFormat(String)}</li>
-   * </ul>
-   * <p>
-   * Beware that :
-   * <ul>
-   * <li>this will be the case for <b>all future Date assertions in the test suite</b></li>
-   * <li>once a custom date format is registered, the default date formats are not used anymore</li>
-   * </ul>
-   * <p>
-   * To revert to default format, call {@link #useDefaultDateFormatsOnly()} or {@link #withDefaultDateFormatsOnly()}.
-   *
-   * @param userCustomDateFormat the new Date format used for String based Date assertions.
-   * @return this assertion object.
-   */
+  /// Instead of using default date formats for the date String based Date assertions like [#isEqualTo(String)],
+  /// AssertJ is going to use any date formats registered with one of these methods :
+  ///
+  /// - [#withDateFormat(String)]
+  /// - this method
+  /// - [#registerCustomDateFormat(java.text.DateFormat)]
+  /// - [#registerCustomDateFormat(String)]
+  ///
+  /// Beware that :
+  ///
+  /// - this will be the case for **all future Date assertions in the test suite**
+  /// - once a custom date format is registered, the default date formats are not used anymore
+  ///
+  /// To revert to default format, call [#useDefaultDateFormatsOnly()] or [#withDefaultDateFormatsOnly()].
+  ///
+  /// @param userCustomDateFormat the new Date format used for String based Date assertions.
+  /// @return this assertion object.
   @CheckReturnValue
   public SELF withDateFormat(DateFormat userCustomDateFormat) {
     registerCustomDateFormat(userCustomDateFormat);
     return myself;
   }
 
-  /**
-   * Instead of using default date formats for the date String based Date assertions like {@link #isEqualTo(String)},
-   * AssertJ is going to use any date formats registered with one of these methods :
-   * <ul>
-   * <li>this method</li>
-   * <li>{@link #withDateFormat(java.text.DateFormat)}</li>
-   * <li>{@link #registerCustomDateFormat(java.text.DateFormat)}</li>
-   * <li>{@link #registerCustomDateFormat(String)}</li>
-   * </ul>
-   * <p>
-   * Beware that :
-   * <ul>
-   * <li>this will be the case for <b>all future Date assertions in the test suite</b></li>
-   * <li>once a custom date format is registered, the default date formats are not used anymore</li>
-   * </ul>
-   * <p>
-   * To revert to default format, call {@link #useDefaultDateFormatsOnly()} or {@link #withDefaultDateFormatsOnly()}.
-   *
-   * @param userCustomDateFormatPattern the new Date format string pattern used for String based Date assertions.
-   * @return this assertion object.
-   */
+  /// Instead of using default date formats for the date String based Date assertions like [#isEqualTo(String)],
+  /// AssertJ is going to use any date formats registered with one of these methods :
+  ///
+  /// - this method
+  /// - [#withDateFormat(java.text.DateFormat)]
+  /// - [#registerCustomDateFormat(java.text.DateFormat)]
+  /// - [#registerCustomDateFormat(String)]
+  ///
+  /// Beware that :
+  ///
+  /// - this will be the case for **all future Date assertions in the test suite**
+  /// - once a custom date format is registered, the default date formats are not used anymore
+  ///
+  /// To revert to default format, call [#useDefaultDateFormatsOnly()] or [#withDefaultDateFormatsOnly()].
+  ///
+  /// @param userCustomDateFormatPattern the new Date format string pattern used for String based Date assertions.
+  /// @return this assertion object.
   @CheckReturnValue
   public SELF withDateFormat(String userCustomDateFormatPattern) {
     requireNonNull(userCustomDateFormatPattern, DATE_FORMAT_PATTERN_SHOULD_NOT_BE_NULL);

@@ -32,7 +32,6 @@ import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeParseException;
-import java.time.temporal.TemporalUnit;
 import java.util.Comparator;
 
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
@@ -40,16 +39,13 @@ import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.data.TemporalUnitOffset;
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Assertions for {@link java.time.OffsetDateTime} type from new Date &amp; Time API introduced in Java 8.
- *
- * @param <SELF> the "self" type of this assertion class.
- *
- * @author Paweł Stawicki
- * @author Joel Costigliola
- * @author Marcin Zajączkowski
- * @author Nikolaos Georgiou
- */
+/// Assertions for [java.time.OffsetDateTime] type from new Date & Time API introduced in Java 8.
+///
+/// @author Paweł Stawicki
+/// @author Joel Costigliola
+/// @author Marcin Zajączkowski
+/// @author Nikolaos Georgiou
+/// @param <SELF> the "self" type of this assertion class.
 public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDateTimeAssert<SELF>> extends
     AbstractTemporalAssert<SELF, OffsetDateTime> {
 
@@ -59,44 +55,42 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
   /** Error message used when the date-time to compare is {@code null}. */
   public static final String NULL_OFFSET_DATE_TIME_PARAMETER_MESSAGE = "The OffsetDateTime to compare actual with should not be null";
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.api.AbstractOffsetDateTimeAssert}</code>.
-   *
-   * @param selfType the "self type"
-   * @param actual the actual value to verify
-   */
+  /// Creates a new [org.assertj.core.api.AbstractOffsetDateTimeAssert].
+  ///
+  /// @param selfType the "self type"
+  /// @param actual the actual value to verify
   protected AbstractOffsetDateTimeAssert(OffsetDateTime actual, Class<?> selfType) {
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the actual {@code OffsetDateTime} is <b>strictly</b> before the given one according to the comparator in use.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion succeeds
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBefore(parse("2020-01-01T01:00:00Z"));
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBefore(parse("1999-01-01T01:00:00Z"));
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBefore(parse("2000-01-01T01:00:00Z"));
-   * // fails because both OffsetDateTime refer to the same instant (on different offsets)
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBefore(parse("2000-01-01T00:00:00-01:00"));
-   *
-   * // succeeds because both OffsetDateTime refer to the same instant and OffsetDateTime natural comparator is used.
-   * assertThat(parse("2000-01-02T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
-   *                                          .isBefore(parse("2000-01-02T01:00:00+01:00")); </code></pre>
-   *
-   * @param other the given {@link java.time.OffsetDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code OffsetDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not strictly before the given one according to
-   *                    the comparator in use.
-   */
+  /// Verifies that the actual `OffsetDateTime` is **strictly** before the given one according to the comparator in use.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion succeeds
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBefore(parse("2020-01-01T01:00:00Z"));
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBefore(parse("1999-01-01T01:00:00Z"));
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBefore(parse("2000-01-01T01:00:00Z"));
+  /// // fails because both OffsetDateTime refer to the same instant (on different offsets)
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBefore(parse("2000-01-01T00:00:00-01:00"));
+  ///
+  /// // succeeds because both OffsetDateTime refer to the same instant and OffsetDateTime natural comparator is used.
+  /// assertThat(parse("2000-01-02T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
+  ///                                          .isBefore(parse("2000-01-02T01:00:00+01:00"));
+  /// ```
+  ///
+  /// @param other the given [java.time.OffsetDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if other `OffsetDateTime` is `null`.
+  /// @throws AssertionError if the actual `OffsetDateTime` is not strictly before the given one according to
+  ///           the comparator in use.
   public SELF isBefore(OffsetDateTime other) {
     assertOffsetDateTimeParameterIsNotNull(other);
     return executeAssertion(() -> assertIsBefore(info, comparisonStrategy, actual, other));
@@ -141,33 +135,34 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return isBefore(parse(offsetDateTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@code OffsetDateTime} is before or equals to the given one according to the comparator in use.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBeforeOrEqualTo(parse("2020-01-01T01:00:00Z"))
-   *                                          .isBeforeOrEqualTo(parse("2000-01-01T01:00:00Z"))
-   *                                          // same instant (on different offsets)
-   *                                          .isBeforeOrEqualTo(parse("2000-01-01T00:00:00-01:00"));
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBeforeOrEqualTo(parse("1999-01-01T01:00:00Z"));
-   * // even though the same instant, fails because of OffsetDateTime natural comparator is used and OffsetDateTime are on different offsets
-   * assertThat(parse("2000-01-01T01:00:00Z")).usingComparator(OffsetDateTime::compareTo)
-   *                                          .isBeforeOrEqualTo(parse("2000-01-01T00:00:00-01:00")); </code></pre>
-   *
-   * @param other the given {@link java.time.OffsetDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code OffsetDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not before or equals to the given one according to
-   * the comparator in use.
-   */
+  /// Verifies that the actual `OffsetDateTime` is before or equals to the given one according to the comparator in use.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertions succeed
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBeforeOrEqualTo(parse("2020-01-01T01:00:00Z"))
+  ///                                          .isBeforeOrEqualTo(parse("2000-01-01T01:00:00Z"))
+  ///                                          // same instant (on different offsets)
+  ///                                          .isBeforeOrEqualTo(parse("2000-01-01T00:00:00-01:00"));
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBeforeOrEqualTo(parse("1999-01-01T01:00:00Z"));
+  /// // even though the same instant, fails because of OffsetDateTime natural comparator is used and OffsetDateTime are on
+  /// // different offsets
+  /// assertThat(parse("2000-01-01T01:00:00Z")).usingComparator(OffsetDateTime::compareTo)
+  ///                                          .isBeforeOrEqualTo(parse("2000-01-01T00:00:00-01:00"));
+  /// ```
+  ///
+  /// @param other the given [java.time.OffsetDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if other `OffsetDateTime` is `null`.
+  /// @throws AssertionError if the actual `OffsetDateTime` is not before or equals to the given one according to
+  ///           the comparator in use.
   public SELF isBeforeOrEqualTo(OffsetDateTime other) {
     assertOffsetDateTimeParameterIsNotNull(other);
     return executeAssertion(() -> assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other));
@@ -210,33 +205,33 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return isBeforeOrEqualTo(parse(offsetDateTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@code OffsetDateTime} is after or equals to the given one according to the comparator in use.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(parse("2000-01-01T00:00:00Z")).isAfterOrEqualTo(parse("2000-01-01T00:00:00Z"))
-   *                                          .isAfterOrEqualTo(parse("1999-12-31T23:59:59Z"))
-   *                                          // same instant in different offset
-   *                                          .isAfterOrEqualTo(parse("2000-01-01T00:00:00-01:00"));
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T00:00:00Z")).isAfterOrEqualTo(parse("2001-01-01T00:00:00Z"));
-   * // fails even though they refer to the same instant due to OffsetDateTime natural comparator
-   * assertThat(parse("2000-01-01T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
-   *                                          .isAfterOrEqualTo(parse("2000-01-01T01:00:00+01:00"));</code></pre>
-   *
-   * @param other the given {@link java.time.OffsetDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code OffsetDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not after or equals to the given one according to
-   *                        the comparator in use.
-   */
+  /// Verifies that the actual `OffsetDateTime` is after or equals to the given one according to the comparator in use.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertions succeed
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isAfterOrEqualTo(parse("2000-01-01T00:00:00Z"))
+  ///                                          .isAfterOrEqualTo(parse("1999-12-31T23:59:59Z"))
+  ///                                          // same instant in different offset
+  ///                                          .isAfterOrEqualTo(parse("2000-01-01T00:00:00-01:00"));
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isAfterOrEqualTo(parse("2001-01-01T00:00:00Z"));
+  /// // fails even though they refer to the same instant due to OffsetDateTime natural comparator
+  /// assertThat(parse("2000-01-01T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
+  ///                                          .isAfterOrEqualTo(parse("2000-01-01T01:00:00+01:00"));
+  /// ```
+  ///
+  /// @param other the given [java.time.OffsetDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if other `OffsetDateTime` is `null`.
+  /// @throws AssertionError if the actual `OffsetDateTime` is not after or equals to the given one according to
+  ///           the comparator in use.
   public SELF isAfterOrEqualTo(OffsetDateTime other) {
     assertOffsetDateTimeParameterIsNotNull(other);
     return executeAssertion(() -> assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other));
@@ -279,34 +274,34 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return isAfterOrEqualTo(parse(offsetDateTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@code OffsetDateTime} is <b>strictly</b> after the given one according to the comparator in use.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertions succeed:
-   *  assertThat(parse("2000-01-01T00:00:00Z")).isAfter(parse("1999-12-31T23:59:59Z"));
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T01:00:00Z")).isAfter(parse("2001-01-01T01:00:00Z"));
-   * assertThat(parse("2000-01-01T01:00:00Z")).isAfter(parse("2000-01-01T01:00:00Z"));
-   * // fails because both OffsetDateTime refer to the same instant (on different offsets)
-   * assertThat(parse("2000-01-01T01:00:00Z")).isAfter(parse("2000-01-01T00:00:00-01:00"));
-   *
-   * // even though they refer to the same instant assertion succeeds because of different offset
-   * assertThat(parse("2000-01-01T01:00:00Z")).usingComparator(OffsetDateTime::compareTo)
-   *                                          .isAfter(parse("2000-01-01T00:00:00-01:00"));</code></pre>
-   *
-   * @param other the given {@link java.time.OffsetDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code OffsetDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not strictly after the given one according to
-   *                        the comparator in use.
-   */
+  /// Verifies that the actual `OffsetDateTime` is **strictly** after the given one according to the comparator in use.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isAfter(parse("1999-12-31T23:59:59Z"));
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isAfter(parse("2001-01-01T01:00:00Z"));
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isAfter(parse("2000-01-01T01:00:00Z"));
+  /// // fails because both OffsetDateTime refer to the same instant (on different offsets)
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isAfter(parse("2000-01-01T00:00:00-01:00"));
+  ///
+  /// // even though they refer to the same instant assertion succeeds because of different offset
+  /// assertThat(parse("2000-01-01T01:00:00Z")).usingComparator(OffsetDateTime::compareTo)
+  ///                                          .isAfter(parse("2000-01-01T00:00:00-01:00"));
+  /// ```
+  ///
+  /// @param other the given [java.time.OffsetDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if other `OffsetDateTime` is `null`.
+  /// @throws AssertionError if the actual `OffsetDateTime` is not strictly after the given one according to
+  ///           the comparator in use.
   public SELF isAfter(OffsetDateTime other) {
     assertOffsetDateTimeParameterIsNotNull(other);
     return executeAssertion(() -> assertIsAfter(info, comparisonStrategy, actual, other));
@@ -350,83 +345,87 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return isAfter(parse(offsetDateTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@code OffsetDateTime} is equal to the given one according to the comparator in use.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> OffsetDateTime firstOfJanuary2000InUTC = OffsetDateTime.parse("2000-01-01T00:00:00Z");
-   *
-   * // both assertions succeed, the second one because the comparison based on the instant they are referring to
-   * // 2000-01-01T01:00:00+01:00 = 2000-01-01T00:00:00 in UTC
-   * assertThat(firstOfJanuary2000InUTC).isEqualTo(parse("2000-01-01T00:00:00Z"))
-   *                                    .isEqualTo(parse("2000-01-01T01:00:00+01:00"));
-   *
-   * // assertions fail
-   * assertThat(firstOfJanuary2000InUTC).isEqualTo(parse("1999-01-01T01:00:00Z"));
-   * // fails as the comparator compares the offsets
-   * assertThat(firstOfJanuary2000InUTC).usingComparator(OffsetDateTime::compareTo)
-   *                                    .isEqualTo(parse("2000-01-01T01:00:00+01:00"));</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not equal to the given one according to
-   *                        the comparator in use.
-   */
+  /// Verifies that the actual `OffsetDateTime` is equal to the given one according to the comparator in use.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// OffsetDateTime firstOfJanuary2000InUTC = OffsetDateTime.parse("2000-01-01T00:00:00Z");
+  ///
+  /// // both assertions succeed, the second one because the comparison based on the instant they are referring to
+  /// // 2000-01-01T01:00:00+01:00 = 2000-01-01T00:00:00 in UTC
+  /// assertThat(firstOfJanuary2000InUTC).isEqualTo(parse("2000-01-01T00:00:00Z"))
+  ///                                    .isEqualTo(parse("2000-01-01T01:00:00+01:00"));
+  ///
+  /// // assertions fail
+  /// assertThat(firstOfJanuary2000InUTC).isEqualTo(parse("1999-01-01T01:00:00Z"));
+  /// // fails as the comparator compares the offsets
+  /// assertThat(firstOfJanuary2000InUTC).usingComparator(OffsetDateTime::compareTo)
+  ///                                    .isEqualTo(parse("2000-01-01T01:00:00+01:00"));
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is not equal to the given one according to
+  ///           the comparator in use.
   @Override
   public SELF isEqualTo(Object other) {
     return super.isEqualTo(other);
   }
 
-  /**
-   * Verifies that the actual {@link OffsetDateTime} is close to the current date and time on the UTC timezone,
-   * according to the given {@link TemporalUnitOffset}.
-   * You can build the offset parameter using {@link Assertions#within(long, TemporalUnit)} or {@link Assertions#byLessThan(long, TemporalUnit)}.
-   * <p>
-   * If the difference is equal to the offset, the assertion succeeds.
-   * <p>
-   * Example:
-   * <pre><code class='java'> OffsetDateTime actual = OffsetDateTime.now(Clock.systemUTC());
-   *
-   * // assertion will pass as if executed less than one second after actual was built
-   * assertThat(actual).isCloseToUtcNow(within(1, ChronoUnit.SECONDS));
-   *
-   * // assertion will fail
-   * assertThat(actual.plusSeconds(2)).isCloseToUtcNow(within(1, ChronoUnit.SECONDS));</code></pre>
-   *
-   * @param offset The offset used for comparison
-   * @return this assertion object
-   * @throws NullPointerException if {@code offset} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not close to the current time by less than the given offset.
-   */
+  /// Verifies that the actual [OffsetDateTime] is close to the current date and time on the UTC timezone, according to
+  /// the given [TemporalUnitOffset]. You can build the offset parameter using
+  /// [Assertions#within(long, java.time.temporal.TemporalUnit)] or
+  /// [Assertions#byLessThan(long, java.time.temporal.TemporalUnit)].
+  ///
+  /// If the difference is equal to the offset, the assertion succeeds.
+  ///
+  /// Example:
+  /// ```java
+  /// OffsetDateTime actual = OffsetDateTime.now(Clock.systemUTC());
+  ///
+  /// // assertion will pass as if executed less than one second after actual was built
+  /// assertThat(actual).isCloseToUtcNow(within(1, ChronoUnit.SECONDS));
+  ///
+  /// // assertion will fail
+  /// assertThat(actual.plusSeconds(2)).isCloseToUtcNow(within(1, ChronoUnit.SECONDS));
+  /// ```
+  ///
+  /// @param offset The offset used for comparison
+  /// @return this assertion object
+  /// @throws NullPointerException if `offset` parameter is `null`.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws AssertionError if the actual `OffsetDateTime` is not close to the current time by less than the given
+  ///           offset.
   public SELF isCloseToUtcNow(TemporalUnitOffset offset) {
     return isCloseTo(now(systemUTC()), offset);
   }
 
-  /**
-   * Verifies that the actual {@link OffsetDateTime} is close to the other according to the given {@link TemporalOffset}.
-   * <p>
-   * You can build the offset parameter using {@link Assertions#within(long, TemporalUnit)} or {@link Assertions#byLessThan(long, TemporalUnit)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> OffsetDateTime offsetDateTime = OffsetDateTime.parse("2000-01-01T00:00:00Z");
-   *
-   * // assertions succeeds:
-   * assertThat(offsetDateTime).isCloseTo(offsetDateTime.plusHours(1), within(90, ChronoUnit.MINUTES));
-   *
-   * // assertions fails:
-   * assertThat(offsetDateTime).isCloseTo(offsetDateTime.plusHours(1), within(30, ChronoUnit.MINUTES));</code></pre>
-   * @param other the OffsetDateTime to compare actual to
-   * @param offset the offset used for comparison
-   * @return this assertion object
-   * @throws NullPointerException if {@code OffsetDateTime} or {@code TemporalOffset} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not close to the given one for a provided offset.
-   */
+  /// Verifies that the actual [OffsetDateTime] is close to the other according to the given [TemporalOffset].
+  ///
+  /// You can build the offset parameter using [Assertions#within(long, java.time.temporal.TemporalUnit)] or
+  /// [Assertions#byLessThan(long, java.time.temporal.TemporalUnit)].
+  ///
+  /// Example:
+  /// ```java
+  /// OffsetDateTime offsetDateTime = OffsetDateTime.parse("2000-01-01T00:00:00Z");
+  ///
+  /// // assertions succeeds:
+  /// assertThat(offsetDateTime).isCloseTo(offsetDateTime.plusHours(1), within(90, ChronoUnit.MINUTES));
+  ///
+  /// // assertions fails:
+  /// assertThat(offsetDateTime).isCloseTo(offsetDateTime.plusHours(1), within(30, ChronoUnit.MINUTES));
+  /// ```
+  ///
+  /// @param other the OffsetDateTime to compare actual to
+  /// @param offset the offset used for comparison
+  /// @return this assertion object
+  /// @throws NullPointerException if `OffsetDateTime` or `TemporalOffset` parameter is `null`.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws AssertionError if the actual `OffsetDateTime` is not close to the given one for a provided offset.
   @Override
   public SELF isCloseTo(OffsetDateTime other, TemporalOffset<? super OffsetDateTime> offset) {
     // overridden for javadoc
@@ -471,30 +470,30 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return isEqualTo(parse(dateTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@code OffsetDateTime} is not equal to the given value according to the comparator in use.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo(parse("2020-01-01T00:00:00Z"));
-   * // even though they refer to the same instant, succeeds as the OffsetDateTime comparator checks the offsets
-   * assertThat(parse("2000-01-01T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
-   *                                          .isNotEqualTo(parse("2000-01-01T02:00:00+02:00"));
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo(parse("2000-01-01T00:00:00Z"));
-   * // fails because the default comparator only checks the instant and they refer to the same
-   * assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo(parse("2000-01-01T02:00:00+02:00"));</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is equal to the given one according to
-   *                        the comparator in use.
-   */
+  /// Verifies that the actual `OffsetDateTime` is not equal to the given value according to the comparator in use.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertions succeed
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo(parse("2020-01-01T00:00:00Z"));
+  /// // even though they refer to the same instant, succeeds as the OffsetDateTime comparator checks the offsets
+  /// assertThat(parse("2000-01-01T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
+  ///                                          .isNotEqualTo(parse("2000-01-01T02:00:00+02:00"));
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo(parse("2000-01-01T00:00:00Z"));
+  /// // fails because the default comparator only checks the instant and they refer to the same
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo(parse("2000-01-01T02:00:00+02:00"));
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is equal to the given one according to
+  ///           the comparator in use.
   @Override
   public SELF isNotEqualTo(Object other) {
     return super.isNotEqualTo(other);
@@ -617,19 +616,18 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     });
   }
 
-  /**
-   * Verifies that the actual {@code OffsetDateTime} is strictly in the past.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds:
-   * assertThat(OffsetDateTime.now().minusMinutes(1)).isInThePast();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not in the past.
-   *
-   * @since 3.25.0
-   */
+  /// Verifies that the actual `OffsetDateTime` is strictly in the past.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(OffsetDateTime.now().minusMinutes(1)).isInThePast();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws AssertionError if the actual `OffsetDateTime` is not in the past.
+  /// @since 3.25.0
   public SELF isInThePast() {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -638,19 +636,18 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     });
   }
 
-  /**
-   * Verifies that the actual {@code OffsetDateTime} is strictly in the future.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds:
-   * assertThat(OffsetDateTime.now().plusMinutes(1)).isInTheFuture();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not in the future.
-   *
-   * @since 3.25.0
-   */
+  /// Verifies that the actual `OffsetDateTime` is strictly in the future.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(OffsetDateTime.now().plusMinutes(1)).isInTheFuture();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws AssertionError if the actual `OffsetDateTime` is not in the future.
+  /// @since 3.25.0
   public SELF isInTheFuture() {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -659,47 +656,47 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     });
   }
 
-  /**
-   * Verifies that the actual {@link OffsetDateTime} is in the [start, end] period (start and end included) according to the comparator in use.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> OffsetDateTime offsetDateTime = OffsetDateTime.now();
-   *
-   * // assertions succeed:
-   * assertThat(offsetDateTime).isBetween(offsetDateTime.minusSeconds(1), offsetDateTime.plusSeconds(1))
-   *                           .isBetween(offsetDateTime, offsetDateTime.plusSeconds(1))
-   *                           .isBetween(offsetDateTime.minusSeconds(1), offsetDateTime)
-   *                           .isBetween(offsetDateTime, offsetDateTime);
-   * // succeeds with default comparator which compares the point in time
-   * assertThat(parse("2010-01-01T00:00:00Z")).isBetween(parse("2010-01-01T01:00:00+01:00"),
-   *                                                     parse("2010-01-01T01:00:00+01:00"));
-   *
-   * // assertions fail:
-   * assertThat(offsetDateTime).isBetween(offsetDateTime.minusSeconds(10), offsetDateTime.minusSeconds(1));
-   * assertThat(offsetDateTime).isBetween(offsetDateTime.plusSeconds(1), offsetDateTime.plusSeconds(10));
-   *
-   * // succeeds with default comparator
-   * assertThat(parse("2010-01-01T00:00:00Z")).isBetween(parse("2010-01-01T01:00:00+01:00"),
-   *                                                     parse("2010-01-01T01:00:00+01:00"));
-   * // fails with a comparator which checks the offset, too
-   * assertThat(parse("2010-01-01T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
-   *                                          .isBetween(parse("2010-01-01T01:00:00+01:00"),
-   *                                                     parse("2010-01-01T01:00:00+01:00"));</code></pre>
-   *
-   * @param startInclusive the start value (inclusive), expected not to be null.
-   * @param endInclusive the end value (inclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws AssertionError if the actual value is not in [start, end] period according to the comparator in use.
-   *
-   * @since 3.7.1
-   */
+  /// Verifies that the actual [OffsetDateTime] is in the \[start, end] period (start and end included) according to
+  /// the comparator in use.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example:
+  /// ```java
+  /// OffsetDateTime offsetDateTime = OffsetDateTime.now();
+  ///
+  /// // assertions succeed:
+  /// assertThat(offsetDateTime).isBetween(offsetDateTime.minusSeconds(1), offsetDateTime.plusSeconds(1))
+  ///                           .isBetween(offsetDateTime, offsetDateTime.plusSeconds(1))
+  ///                           .isBetween(offsetDateTime.minusSeconds(1), offsetDateTime)
+  ///                           .isBetween(offsetDateTime, offsetDateTime);
+  /// // succeeds with default comparator which compares the point in time
+  /// assertThat(parse("2010-01-01T00:00:00Z")).isBetween(parse("2010-01-01T01:00:00+01:00"),
+  ///                                                     parse("2010-01-01T01:00:00+01:00"));
+  ///
+  /// // assertions fail:
+  /// assertThat(offsetDateTime).isBetween(offsetDateTime.minusSeconds(10), offsetDateTime.minusSeconds(1));
+  /// assertThat(offsetDateTime).isBetween(offsetDateTime.plusSeconds(1), offsetDateTime.plusSeconds(10));
+  ///
+  /// // succeeds with default comparator
+  /// assertThat(parse("2010-01-01T00:00:00Z")).isBetween(parse("2010-01-01T01:00:00+01:00"),
+  ///                                                     parse("2010-01-01T01:00:00+01:00"));
+  /// // fails with a comparator which checks the offset, too
+  /// assertThat(parse("2010-01-01T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
+  ///                                          .isBetween(parse("2010-01-01T01:00:00+01:00"),
+  ///                                                     parse("2010-01-01T01:00:00+01:00"));
+  /// ```
+  ///
+  /// @param startInclusive the start value (inclusive), expected not to be null.
+  /// @param endInclusive the end value (inclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws AssertionError if the actual value is not in \[start, end] period according to the comparator in use.
+  /// @since 3.7.1
   public SELF isBetween(OffsetDateTime startInclusive, OffsetDateTime endInclusive) {
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
@@ -743,44 +740,43 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return isBetween(parse(startInclusive), parse(endInclusive));
   }
 
-  /**
-   * Verifies that the actual {@link OffsetDateTime} is in the ]start, end[ period (start and end excluded) according to
-   * the comparator in use.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> OffsetDateTime offsetDateTime = OffsetDateTime.now();
-   *
-   * // assertions succeed:
-   * assertThat(offsetDateTime).isStrictlyBetween(offsetDateTime.minusSeconds(1), offsetDateTime.plusSeconds(1));
-   * // succeeds with a different comparator even though the end value refers to the same instant as the actual
-   * assertThat(parse("2010-01-01T12:00:00Z")).usingComparator(OffsetDateTime::compareTo)
-   *                                          .isStrictlyBetween(parse("2010-01-01T12:59:59+01:00"),
-   *                                                             parse("2010-01-01T13:00:00+01:00"));
-   *
-   * // assertions fail:
-   * assertThat(offsetDateTime).isStrictlyBetween(offsetDateTime.minusSeconds(10), offsetDateTime.minusSeconds(1));
-   * assertThat(offsetDateTime).isStrictlyBetween(offsetDateTime.plusSeconds(1), offsetDateTime.plusSeconds(10));
-   * assertThat(offsetDateTime).isStrictlyBetween(offsetDateTime, offsetDateTime.plusSeconds(1));
-   * assertThat(offsetDateTime).isStrictlyBetween(offsetDateTime.minusSeconds(1), offsetDateTime);
-   *
-   * // fails with default comparator since the end value refers to the same instant as the actual
-   * assertThat(parse("2010-01-01T12:00:00Z")).isStrictlyBetween(parse("2010-01-01T12:59:59+01:00"),
-   *                                                             parse("2010-01-01T13:00:00+01:00"));</code></pre>
-   *
-   * @param startExclusive the start value (exclusive), expected not to be null.
-   * @param endExclusive the end value (exclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws AssertionError if the actual value is not in ]start, end[ period according to the comparator in use.
-   *
-   * @since 3.7.1
-   */
+  /// Verifies that the actual [OffsetDateTime] is in the `]start, end[` period (start and end excluded) according to
+  /// the comparator in use.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example:
+  /// ```java
+  /// OffsetDateTime offsetDateTime = OffsetDateTime.now();
+  ///
+  /// // assertions succeed:
+  /// assertThat(offsetDateTime).isStrictlyBetween(offsetDateTime.minusSeconds(1), offsetDateTime.plusSeconds(1));
+  /// // succeeds with a different comparator even though the end value refers to the same instant as the actual
+  /// assertThat(parse("2010-01-01T12:00:00Z")).usingComparator(OffsetDateTime::compareTo)
+  ///                                          .isStrictlyBetween(parse("2010-01-01T12:59:59+01:00"),
+  ///                                                             parse("2010-01-01T13:00:00+01:00"));
+  ///
+  /// // assertions fail:
+  /// assertThat(offsetDateTime).isStrictlyBetween(offsetDateTime.minusSeconds(10), offsetDateTime.minusSeconds(1));
+  /// assertThat(offsetDateTime).isStrictlyBetween(offsetDateTime.plusSeconds(1), offsetDateTime.plusSeconds(10));
+  /// assertThat(offsetDateTime).isStrictlyBetween(offsetDateTime, offsetDateTime.plusSeconds(1));
+  /// assertThat(offsetDateTime).isStrictlyBetween(offsetDateTime.minusSeconds(1), offsetDateTime);
+  ///
+  /// // fails with default comparator since the end value refers to the same instant as the actual
+  /// assertThat(parse("2010-01-01T12:00:00Z")).isStrictlyBetween(parse("2010-01-01T12:59:59+01:00"),
+  ///                                                             parse("2010-01-01T13:00:00+01:00"));
+  /// ```
+  ///
+  /// @param startExclusive the start value (exclusive), expected not to be null.
+  /// @param endExclusive the end value (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws AssertionError if the actual value is not in `]start, end[` period according to the comparator in use.
+  /// @since 3.7.1
   public SELF isStrictlyBetween(OffsetDateTime startExclusive, OffsetDateTime endExclusive) {
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
@@ -831,25 +827,25 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return DEFAULT_COMPARISON_STRATEGY;
   }
 
-  /**
-   * Verifies that actual and given {@code OffsetDateTime} are at the same {@link java.time.Instant}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> OffsetDateTime offsetDateTime1 = OffsetDateTime.of(2000, 12, 12, 3, 0, 0, 0, ZoneOffset.ofHours(3));
-   * OffsetDateTime offsetDateTime2 = OffsetDateTime.of(2000, 12, 12, 0, 0, 0, 0, ZoneOffset.ofHours(0));
-   * // assertion succeeds
-   * assertThat(offsetDateTime1).isAtSameInstantAs(offsetDateTime2);
-   *
-   * offsetDateTime2 = OffsetDateTime.of(2000, 12, 12, 2, 0, 0, 0, ZoneOffset.ofHours(0));
-   * // assertion fails
-   * assertThat(offsetDateTime1).isAtSameInstantAs(offsetDateTime2);</code></pre>
-   *
-   * @param other the given {@link OffsetDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code OffsetDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not at the same {@code Instant} as the other.
-   */
+  /// Verifies that actual and given `OffsetDateTime` are at the same [java.time.Instant].
+  ///
+  /// Example:
+  /// ```java
+  /// OffsetDateTime offsetDateTime1 = OffsetDateTime.of(2000, 12, 12, 3, 0, 0, 0, ZoneOffset.ofHours(3));
+  /// OffsetDateTime offsetDateTime2 = OffsetDateTime.of(2000, 12, 12, 0, 0, 0, 0, ZoneOffset.ofHours(0));
+  /// // assertion succeeds
+  /// assertThat(offsetDateTime1).isAtSameInstantAs(offsetDateTime2);
+  ///
+  /// offsetDateTime2 = OffsetDateTime.of(2000, 12, 12, 2, 0, 0, 0, ZoneOffset.ofHours(0));
+  /// // assertion fails
+  /// assertThat(offsetDateTime1).isAtSameInstantAs(offsetDateTime2);
+  /// ```
+  ///
+  /// @param other the given [OffsetDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if other `OffsetDateTime` is `null`.
+  /// @throws AssertionError if the actual `OffsetDateTime` is not at the same `Instant` as the other.
   public SELF isAtSameInstantAs(OffsetDateTime other) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -859,100 +855,82 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     });
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   protected OffsetDateTime parse(String offsetDateTimeAsString) {
     return OffsetDateTime.parse(offsetDateTimeAsString);
   }
 
-  /**
-   * Returns true if both OffsetDateTime are in the same year, month and day of month, hour, minute and second, false
-   * otherwise.
-   *
-   * @param actual the actual OffsetDateTime. expected not be null
-   * @param other the other OffsetDateTime. expected not be null
-   * @return true if both OffsetDateTime are in the same year, month and day of month, hour, minute and second, false
-   *         otherwise.
-   */
+  /// Returns true if both OffsetDateTime are in the same year, month and day of month, hour, minute and second, false
+  /// otherwise.
+  ///
+  /// @param actual the actual OffsetDateTime. expected not be null
+  /// @param other the other OffsetDateTime. expected not be null
+  /// @return true if both OffsetDateTime are in the same year, month and day of month, hour, minute and second, false
+  ///         otherwise.
   private static boolean areEqualIgnoringNanos(OffsetDateTime actual, OffsetDateTime other) {
     return areEqualIgnoringSeconds(actual, other) && actual.getSecond() == other.getSecond();
   }
 
-  /**
-   * Returns true if both OffsetDateTime are in the same year, month, day of month, hour and minute, false otherwise.
-   *
-   * @param actual the actual OffsetDateTime. expected not be null
-   * @param other the other OffsetDateTime. expected not be null
-   * @return true if both OffsetDateTime are in the same year, month, day of month, hour and minute, false otherwise.
-   */
+  /// Returns true if both OffsetDateTime are in the same year, month, day of month, hour and minute, false otherwise.
+  ///
+  /// @param actual the actual OffsetDateTime. expected not be null
+  /// @param other the other OffsetDateTime. expected not be null
+  /// @return true if both OffsetDateTime are in the same year, month, day of month, hour and minute, false otherwise.
   private static boolean areEqualIgnoringSeconds(OffsetDateTime actual, OffsetDateTime other) {
     return areEqualIgnoringMinutes(actual, other) && actual.getMinute() == other.getMinute();
   }
 
-  /**
-   * Returns true if both OffsetDateTime are in the same year, month, day of month and hour, false otherwise.
-   *
-   * @param actual the actual OffsetDateTime. expected not be null
-   * @param other the other OffsetDateTime. expected not be null
-   * @return true if both OffsetDateTime are in the same year, month, day of month and hour, false otherwise.
-   */
+  /// Returns true if both OffsetDateTime are in the same year, month, day of month and hour, false otherwise.
+  ///
+  /// @param actual the actual OffsetDateTime. expected not be null
+  /// @param other the other OffsetDateTime. expected not be null
+  /// @return true if both OffsetDateTime are in the same year, month, day of month and hour, false otherwise.
   private static boolean areEqualIgnoringMinutes(OffsetDateTime actual, OffsetDateTime other) {
     return haveSameYearMonthAndDayOfMonth(actual, other) && actual.getHour() == other.getHour();
   }
 
-  /**
-   * Returns true if both OffsetDateTime are in the same year, month and day of month, false otherwise.
-   *
-   * @param actual the actual OffsetDateTime. expected not be null
-   * @param other the other OffsetDateTime. expected not be null
-   * @return true if both OffsetDateTime are in the same year, month and day of month, false otherwise
-   */
+  /// Returns true if both OffsetDateTime are in the same year, month and day of month, false otherwise.
+  ///
+  /// @param actual the actual OffsetDateTime. expected not be null
+  /// @param other the other OffsetDateTime. expected not be null
+  /// @return true if both OffsetDateTime are in the same year, month and day of month, false otherwise
   private static boolean haveSameYearMonthAndDayOfMonth(OffsetDateTime actual, OffsetDateTime other) {
     return haveSameYearAndMonth(actual, other) && actual.getDayOfMonth() == other.getDayOfMonth();
   }
 
-  /**
-   * Returns true if both OffsetDateTime are in the same year and month, false otherwise.
-   *
-   * @param actual the actual OffsetDateTime. expected not be null
-   * @param other the other OffsetDateTime. expected not be null
-   * @return true if both OffsetDateTime are in the same year and month, false otherwise
-   */
+  /// Returns true if both OffsetDateTime are in the same year and month, false otherwise.
+  ///
+  /// @param actual the actual OffsetDateTime. expected not be null
+  /// @param other the other OffsetDateTime. expected not be null
+  /// @return true if both OffsetDateTime are in the same year and month, false otherwise
   private static boolean haveSameYearAndMonth(OffsetDateTime actual, OffsetDateTime other) {
     return haveSameYear(actual, other) && actual.getMonth() == other.getMonth();
   }
 
-  /**
-   * Returns true if both OffsetDateTime are in the same year, false otherwise.
-   *
-   * @param actual the actual OffsetDateTime. expected not be null
-   * @param other the other OffsetDateTime. expected not be null
-   * @return true if both OffsetDateTime are in the same year, false otherwise
-   */
+  /// Returns true if both OffsetDateTime are in the same year, false otherwise.
+  ///
+  /// @param actual the actual OffsetDateTime. expected not be null
+  /// @param other the other OffsetDateTime. expected not be null
+  /// @return true if both OffsetDateTime are in the same year, false otherwise
   private static boolean haveSameYear(OffsetDateTime actual, OffsetDateTime other) {
     return actual.getYear() == other.getYear();
   }
 
-  /**
-   * Returns true if both OffsetDateTime are in the same hour, minute, second and nanosecond false otherwise.
-   *
-   * @param actual the actual OffsetDateTime. expected not be null
-   * @param other the other OffsetDateTime. expected not be null
-   * @return true if both OffsetDateTime are in the same hour, minute, second and nanosecond false otherwise.
-   */
+  /// Returns true if both OffsetDateTime are in the same hour, minute, second and nanosecond false otherwise.
+  ///
+  /// @param actual the actual OffsetDateTime. expected not be null
+  /// @param other the other OffsetDateTime. expected not be null
+  /// @return true if both OffsetDateTime are in the same hour, minute, second and nanosecond false otherwise.
   private static boolean areEqualIgnoringTimezone(OffsetDateTime actual, OffsetDateTime other) {
     return areEqualIgnoringNanos(actual, other) && haveSameNano(actual, other);
   }
 
-  /**
-   * Returns true if both OffsetDateTime are in the same nanosecond, false otherwise.
-   *
-   * @param actual the actual OffsetDateTime. expected not be null
-   * @param other the other OffsetDateTime. expected not be null
-   * @return true if both OffsetDateTime are in the same year, false otherwise
-   */
+  /// Returns true if both OffsetDateTime are in the same nanosecond, false otherwise.
+  ///
+  /// @param actual the actual OffsetDateTime. expected not be null
+  /// @param other the other OffsetDateTime. expected not be null
+  /// @return true if both OffsetDateTime are in the same year, false otherwise
   private static boolean haveSameNano(OffsetDateTime actual, OffsetDateTime other) {
     return actual.getNano() == other.getNano();
   }
@@ -970,26 +948,22 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     checkArgument(values.length > 0, "The given OffsetDateTime array should not be empty");
   }
 
-  /**
-   * Check that the {@link java.time.OffsetDateTime} string representation to compare actual
-   * {@link java.time.OffsetDateTime} to is not null,
-   * otherwise throws a {@link IllegalArgumentException} with an explicit message
-   *
-   * @param offsetDateTimeAsString String representing the {@link java.time.OffsetDateTime} to compare actual with
-   * @throws IllegalArgumentException with an explicit message if the given {@link String} is null
-   */
+  /// Check that the [java.time.OffsetDateTime] string representation to compare actual
+  /// [java.time.OffsetDateTime] to is not null,
+  /// otherwise throws a [IllegalArgumentException] with an explicit message
+  ///
+  /// @param offsetDateTimeAsString String representing the [java.time.OffsetDateTime] to compare actual with
+  /// @throws IllegalArgumentException with an explicit message if the given [String] is null
   private static void assertOffsetDateTimeAsStringParameterIsNotNull(String offsetDateTimeAsString) {
     checkArgument(offsetDateTimeAsString != null,
                   "The String representing the OffsetDateTime to compare actual with should not be null");
   }
 
-  /**
-   * Check that the {@link java.time.OffsetDateTime} to compare actual {@link java.time.OffsetDateTime} to is not null,
-   * in that case throws a {@link IllegalArgumentException} with an explicit message
-   *
-   * @param other the {@link java.time.OffsetDateTime} to check
-   * @throws IllegalArgumentException with an explicit message if the given {@link java.time.OffsetDateTime} is null
-   */
+  /// Check that the [java.time.OffsetDateTime] to compare actual [java.time.OffsetDateTime] to is not null,
+  /// in that case throws a [IllegalArgumentException] with an explicit message
+  ///
+  /// @param other the [java.time.OffsetDateTime] to check
+  /// @throws IllegalArgumentException with an explicit message if the given [java.time.OffsetDateTime] is null
   private static void assertOffsetDateTimeParameterIsNotNull(OffsetDateTime other) {
     checkArgument(other != null, "The OffsetDateTime to compare actual with should not be null");
   }

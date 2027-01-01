@@ -48,28 +48,26 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
   /** Error message used when the time to compare is {@code null}. */
   public static final String NULL_LOCAL_TIME_PARAMETER_MESSAGE = "The LocalTime to compare actual with should not be null";
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.api.AbstractLocalTimeAssert}</code>.
-   *
-   * @param selfType the "self type"
-   * @param actual the actual value to verify
-   */
+  /// Creates a new [org.assertj.core.api.AbstractLocalTimeAssert].
+  ///
+  /// @param selfType the "self type"
+  /// @param actual the actual value to verify
   protected AbstractLocalTimeAssert(LocalTime actual, Class<?> selfType) {
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the actual {@code LocalTime} is <b>strictly</b> before the given one.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("12:00:00")).isBefore(parse("13:00:00"));</code></pre>
-   *
-   * @param other the given {@link LocalTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code LocalTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalTime} is not strictly before the given one.
-   */
+  /// Verifies that the actual `LocalTime` is **strictly** before the given one.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("12:00:00")).isBefore(parse("13:00:00"));
+  /// ```
+  ///
+  /// @param other the given [LocalTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws IllegalArgumentException if other `LocalTime` is `null`.
+  /// @throws AssertionError if the actual `LocalTime` is not strictly before the given one.
   public SELF isBefore(LocalTime other) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -106,19 +104,19 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     return isBefore(parse(localTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@code LocalTime} is before or equals to the given one.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("12:00:00")).isBeforeOrEqualTo(parse("12:00:00"))
-   *                                        .isBeforeOrEqualTo(parse("12:00:01"));</code></pre>
-   *
-   * @param other the given {@link LocalTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code LocalTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalTime} is not before or equals to the given one.
-   */
+  /// Verifies that the actual `LocalTime` is before or equals to the given one.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("12:00:00")).isBeforeOrEqualTo(parse("12:00:00"))
+  ///                              .isBeforeOrEqualTo(parse("12:00:01"));
+  /// ```
+  ///
+  /// @param other the given [LocalTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws IllegalArgumentException if other `LocalTime` is `null`.
+  /// @throws AssertionError if the actual `LocalTime` is not before or equals to the given one.
   public SELF isBeforeOrEqualTo(LocalTime other) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -156,19 +154,19 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     return isBeforeOrEqualTo(parse(localTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@code LocalTime} is after or equals to the given one.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("13:00:00")).isAfterOrEqualTo(parse("13:00:00"))
-   *                              .isAfterOrEqualTo(parse("12:00:00"));</code></pre>
-   *
-   * @param other the given {@link LocalTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code LocalTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalTime} is not after or equals to the given one.
-   */
+  /// Verifies that the actual `LocalTime` is after or equals to the given one.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("13:00:00")).isAfterOrEqualTo(parse("13:00:00"))
+  ///                              .isAfterOrEqualTo(parse("12:00:00"));
+  /// ```
+  ///
+  /// @param other the given [LocalTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws IllegalArgumentException if other `LocalTime` is `null`.
+  /// @throws AssertionError if the actual `LocalTime` is not after or equals to the given one.
   public SELF isAfterOrEqualTo(LocalTime other) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -206,18 +204,18 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     return isAfterOrEqualTo(parse(localTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@code LocalTime} is <b>strictly</b> after the given one.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("13:00:00")).isAfter(parse("12:00:00"));</code></pre>
-   *
-   * @param other the given {@link LocalTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code LocalTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalTime} is not strictly after the given one.
-   */
+  /// Verifies that the actual `LocalTime` is **strictly** after the given one.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("13:00:00")).isAfter(parse("12:00:00"));
+  /// ```
+  ///
+  /// @param other the given [LocalTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws IllegalArgumentException if other `LocalTime` is `null`.
+  /// @throws AssertionError if the actual `LocalTime` is not strictly after the given one.
   public SELF isAfter(LocalTime other) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -351,25 +349,21 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     checkArgument(values.length > 0, "The given LocalTime array should not be empty");
   }
 
-  /**
-   * Check that the {@link LocalTime} string representation to compare actual {@link LocalTime} to is not null,
-   * otherwise throws a {@link IllegalArgumentException} with an explicit message
-   *
-   * @param localTimeAsString String representing the {@link LocalTime} to compare actual with
-   * @throws IllegalArgumentException with an explicit message if the given {@link String} is null
-   */
+  /// Check that the [LocalTime] string representation to compare actual [LocalTime] to is not null,
+  /// otherwise throws a [IllegalArgumentException] with an explicit message
+  ///
+  /// @param localTimeAsString String representing the [LocalTime] to compare actual with
+  /// @throws IllegalArgumentException with an explicit message if the given [String] is null
   private static void assertLocalTimeAsStringParameterIsNotNull(String localTimeAsString) {
     checkArgument(localTimeAsString != null,
                   "The String representing the LocalTime to compare actual with should not be null");
   }
 
-  /**
-   * Check that the {@link LocalTime} to compare actual {@link LocalTime} to is not null, in that case throws a
-   * {@link IllegalArgumentException} with an explicit message
-   *
-   * @param other the {@link LocalTime} to check
-   * @throws IllegalArgumentException with an explicit message if the given {@link LocalTime} is null
-   */
+  /// Check that the [LocalTime] to compare actual [LocalTime] to is not null, in that case throws a
+  /// [IllegalArgumentException] with an explicit message
+  ///
+  /// @param other the [LocalTime] to check
+  /// @throws IllegalArgumentException with an explicit message if the given [LocalTime] is null
   private static void assertLocalTimeParameterIsNotNull(LocalTime other) {
     checkArgument(other != null, "The LocalTime to compare actual with should not be null");
   }
@@ -412,32 +406,31 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     });
   }
 
-  /**
-   * Verifies that the actual {@link LocalTime} is in the [start, end] period (start and end included).
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalTime localTime = LocalTime.now();
-   *
-   * // assertions succeed:
-   * assertThat(localTime).isBetween(localTime.minusSeconds(1), localTime.plusSeconds(1))
-   *                      .isBetween(localTime, localTime.plusSeconds(1))
-   *                      .isBetween(localTime.minusSeconds(1), localTime)
-   *                      .isBetween(localTime, localTime);
-   *
-   * // assertions fail:
-   * assertThat(localTime).isBetween(localTime.minusSeconds(10), localTime.minusSeconds(1));
-   * assertThat(localTime).isBetween(localTime.plusSeconds(1), localTime.plusSeconds(10));</code></pre>
-   *
-   * @param startInclusive the start value (inclusive), expected not to be null.
-   * @param endInclusive the end value (inclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws AssertionError if the actual value is not in [start, end] period.
-   *
-   * @since 3.7.1
-   */
+  /// Verifies that the actual [LocalTime] is in the \[start, end] period (start and end included).
+  ///
+  /// Example:
+  /// ```java
+  /// LocalTime localTime = LocalTime.now();
+  ///
+  /// // assertions succeed:
+  /// assertThat(localTime).isBetween(localTime.minusSeconds(1), localTime.plusSeconds(1))
+  ///                      .isBetween(localTime, localTime.plusSeconds(1))
+  ///                      .isBetween(localTime.minusSeconds(1), localTime)
+  ///                      .isBetween(localTime, localTime);
+  ///
+  /// // assertions fail:
+  /// assertThat(localTime).isBetween(localTime.minusSeconds(10), localTime.minusSeconds(1));
+  /// assertThat(localTime).isBetween(localTime.plusSeconds(1), localTime.plusSeconds(10));
+  /// ```
+  ///
+  /// @param startInclusive the start value (inclusive), expected not to be null.
+  /// @param endInclusive the end value (inclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws AssertionError if the actual value is not in \[start, end] period.
+  /// @since 3.7.1
   public SELF isBetween(LocalTime startInclusive, LocalTime endInclusive) {
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
@@ -475,31 +468,30 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     return isBetween(parse(startInclusive), parse(endInclusive));
   }
 
-  /**
-   * Verifies that the actual {@link LocalTime} is in the ]start, end[ period (start and end excluded).
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalTime localTime = LocalTime.now();
-   *
-   * // assertion succeeds:
-   * assertThat(localTime).isStrictlyBetween(localTime.minusSeconds(1), localTime.plusSeconds(1));
-   *
-   * // assertions fail:
-   * assertThat(localTime).isStrictlyBetween(localTime.minusSeconds(10), localTime.minusSeconds(1));
-   * assertThat(localTime).isStrictlyBetween(localTime.plusSeconds(1), localTime.plusSeconds(10));
-   * assertThat(localTime).isStrictlyBetween(localTime, localTime.plusSeconds(1));
-   * assertThat(localTime).isStrictlyBetween(localTime.minusSeconds(1), localTime);</code></pre>
-   *
-   * @param startExclusive the start value (exclusive), expected not to be null.
-   * @param endExclusive the end value (exclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws AssertionError if the actual value is not in ]start, end[ period.
-   *
-   * @since 3.7.1
-   */
+  /// Verifies that the actual [LocalTime] is in the `]start, end[` period (start and end excluded).
+  ///
+  /// Example:
+  /// ```java
+  /// LocalTime localTime = LocalTime.now();
+  ///
+  /// // assertion succeeds:
+  /// assertThat(localTime).isStrictlyBetween(localTime.minusSeconds(1), localTime.plusSeconds(1));
+  ///
+  /// // assertions fail:
+  /// assertThat(localTime).isStrictlyBetween(localTime.minusSeconds(10), localTime.minusSeconds(1));
+  /// assertThat(localTime).isStrictlyBetween(localTime.plusSeconds(1), localTime.plusSeconds(10));
+  /// assertThat(localTime).isStrictlyBetween(localTime, localTime.plusSeconds(1));
+  /// assertThat(localTime).isStrictlyBetween(localTime.minusSeconds(1), localTime);
+  /// ```
+  ///
+  /// @param startExclusive the start value (exclusive), expected not to be null.
+  /// @param endExclusive the end value (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws AssertionError if the actual value is not in `]start, end[` period.
+  /// @since 3.7.1
   public SELF isStrictlyBetween(LocalTime startExclusive, LocalTime endExclusive) {
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
@@ -536,23 +528,22 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     return isStrictlyBetween(parse(startExclusive), parse(endExclusive));
   }
 
-  /**
-   * Verifies that actual {@code LocalTime} is in the given hour.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalTime.of(23, 59, 59)).hasHour(23);
-   *
-   * // Assertion fails:
-   * assertThat(LocalTime.of(23, 59, 59)).hasHour(22);</code></pre>
-   *
-   * @param hour the given hour.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalTime} is not in the given hour.
-   *
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalTime` is in the given hour.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalTime.of(23, 59, 59)).hasHour(23);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalTime.of(23, 59, 59)).hasHour(22);
+  /// ```
+  ///
+  /// @param hour the given hour.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws AssertionError if the actual `LocalTime` is not in the given hour.
+  /// @since 3.23.0
   public SELF hasHour(int hour) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -562,23 +553,22 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     });
   }
 
-  /**
-   * Verifies that actual {@code LocalTime} is in the given minute.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalTime.of(23, 59, 0)).hasMinute(59);
-   *
-   * // Assertion fails:
-   * assertThat(LocalTime.of(23, 59, 0)).hasMinute(58);</code></pre>
-   *
-   * @param minute the given minute.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalTime} is not in the given minute.
-   *
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalTime` is in the given minute.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalTime.of(23, 59, 0)).hasMinute(59);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalTime.of(23, 59, 0)).hasMinute(58);
+  /// ```
+  ///
+  /// @param minute the given minute.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws AssertionError if the actual `LocalTime` is not in the given minute.
+  /// @since 3.23.0
   public SELF hasMinute(int minute) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -588,23 +578,22 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     });
   }
 
-  /**
-   * Verifies that actual {@code LocalTime} is in the given second.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalTime.of(23, 00, 59)).hasSecond(59);
-   *
-   * // Assertion fails:
-   * assertThat(LocalTime.of(23, 00, 59)).hasSecond(58);</code></pre>
-   *
-   * @param second the given second.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalTime} is not in the given second.
-   *
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalTime` is in the given second.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalTime.of(23, 00, 59)).hasSecond(59);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalTime.of(23, 00, 59)).hasSecond(58);
+  /// ```
+  ///
+  /// @param second the given second.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws AssertionError if the actual `LocalTime` is not in the given second.
+  /// @since 3.23.0
   public SELF hasSecond(int second) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -614,23 +603,22 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     });
   }
 
-  /**
-   * Verifies that actual {@code LocalTime} is in the given nano.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalTime.of(23, 59, 59, 59)).hasNano(59);
-   *
-   * // Assertion fails:
-   * assertThat(LocalTime.of(23, 59, 59, 59)).hasNano(58);</code></pre>
-   *
-   * @param nano the given nano.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalTime} is not in the given second.
-   *
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalTime` is in the given nano.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalTime.of(23, 59, 59, 59)).hasNano(59);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalTime.of(23, 59, 59, 59)).hasNano(58);
+  /// ```
+  ///
+  /// @param nano the given nano.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws AssertionError if the actual `LocalTime` is not in the given second.
+  /// @since 3.23.0
   public SELF hasNano(int nano) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -646,9 +634,7 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     return super.isCloseTo(other, offset);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   protected LocalTime parse(String localTimeAsString) {
     return LocalTime.parse(localTimeAsString);

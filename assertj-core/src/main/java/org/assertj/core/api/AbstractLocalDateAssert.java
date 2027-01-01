@@ -40,39 +40,35 @@ import java.util.Arrays;
 
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Assertions for {@link LocalDate} type from new Date &amp; Time API introduced in Java 8.
- *
- * @param <SELF> the "self" type of this assertion class.
- */
+/// Assertions for [LocalDate] type from new Date & Time API introduced in Java 8.
+///
+/// @param <SELF> the "self" type of this assertion class.
 public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAssert<SELF>>
     extends AbstractTemporalAssert<SELF, LocalDate> {
 
   /** Error message used when the date to compare is {@code null}. */
   public static final String NULL_LOCAL_DATE_TIME_PARAMETER_MESSAGE = "The LocalDate to compare actual with should not be null";
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.api.AbstractLocalDateAssert}</code>.
-   *
-   * @param selfType the "self type"
-   * @param actual the actual value to verify
-   */
+  /// Creates a new [org.assertj.core.api.AbstractLocalDateAssert].
+  ///
+  /// @param selfType the "self type"
+  /// @param actual the actual value to verify
   protected AbstractLocalDateAssert(LocalDate actual, Class<?> selfType) {
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the actual {@code LocalDate} is <b>strictly</b> before the given one.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2000-01-01")).isBefore(parse("2000-01-02"));</code></pre>
-   *
-   * @param other the given {@link LocalDate}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws IllegalArgumentException if other {@code LocalDate} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDate} is not strictly before the given one.
-   */
+  /// Verifies that the actual `LocalDate` is **strictly** before the given one.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2000-01-01")).isBefore(parse("2000-01-02"));
+  /// ```
+  ///
+  /// @param other the given [LocalDate].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws IllegalArgumentException if other `LocalDate` is `null`.
+  /// @throws AssertionError if the actual `LocalDate` is not strictly before the given one.
   public SELF isBefore(LocalDate other) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -107,19 +103,19 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     return isBefore(parse(localDateAsString));
   }
 
-  /**
-   * Verifies that the actual {@code LocalDate} is before or equals to the given one.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2000-01-01")).isBeforeOrEqualTo(parse("2000-01-01"))
-   *                                .isBeforeOrEqualTo(parse("2000-01-02"));</code></pre>
-   *
-   * @param other the given {@link LocalDate}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws IllegalArgumentException if other {@code LocalDate} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDate} is not before or equals to the given one.
-   */
+  /// Verifies that the actual `LocalDate` is before or equals to the given one.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2000-01-01")).isBeforeOrEqualTo(parse("2000-01-01"))
+  ///                                .isBeforeOrEqualTo(parse("2000-01-02"));
+  /// ```
+  ///
+  /// @param other the given [LocalDate].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws IllegalArgumentException if other `LocalDate` is `null`.
+  /// @throws AssertionError if the actual `LocalDate` is not before or equals to the given one.
   public SELF isBeforeOrEqualTo(LocalDate other) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -157,19 +153,19 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     return isBeforeOrEqualTo(parse(localDateAsString));
   }
 
-  /**
-   * Verifies that the actual {@code LocalDate} is after or equals to the given one.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2000-01-01")).isAfterOrEqualTo(parse("2000-01-01"))
-   *                                .isAfterOrEqualTo(parse("1999-12-31"));</code></pre>
-   *
-   * @param other the given {@link LocalDate}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws IllegalArgumentException if other {@code LocalDate} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDate} is not after or equals to the given one.
-   */
+  /// Verifies that the actual `LocalDate` is after or equals to the given one.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2000-01-01")).isAfterOrEqualTo(parse("2000-01-01"))
+  ///                                .isAfterOrEqualTo(parse("1999-12-31"));
+  /// ```
+  ///
+  /// @param other the given [LocalDate].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws IllegalArgumentException if other `LocalDate` is `null`.
+  /// @throws AssertionError if the actual `LocalDate` is not after or equals to the given one.
   public SELF isAfterOrEqualTo(LocalDate other) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -207,18 +203,18 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     return isAfterOrEqualTo(parse(localDateAsString));
   }
 
-  /**
-   * Verifies that the actual {@code LocalDate} is <b>strictly</b> after the given one.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2000-01-01")).isAfter(parse("1999-12-31"));</code></pre>
-   *
-   * @param other the given {@link LocalDate}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws IllegalArgumentException if other {@code LocalDate} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDate} is not strictly after the given one.
-   */
+  /// Verifies that the actual `LocalDate` is **strictly** after the given one.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2000-01-01")).isAfter(parse("1999-12-31"));
+  /// ```
+  ///
+  /// @param other the given [LocalDate].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws IllegalArgumentException if other `LocalDate` is `null`.
+  /// @throws AssertionError if the actual `LocalDate` is not strictly after the given one.
   public SELF isAfter(LocalDate other) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -343,19 +339,18 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     return isNotIn(convertToLocalDateArray(localDatesAsString));
   }
 
-  /**
-   * Verifies that the actual {@code LocalDate} is strictly in the past.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds:
-   * assertThat(LocalDate.now().minusDays(1)).isInThePast();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDate} is not in the past.
-   *
-   * @since 3.25.0
-   */
+  /// Verifies that the actual `LocalDate` is strictly in the past.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(LocalDate.now().minusDays(1)).isInThePast();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws AssertionError if the actual `LocalDate` is not in the past.
+  /// @since 3.25.0
   public SELF isInThePast() {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -364,20 +359,20 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     });
   }
 
-  /**
-   * Verifies that the actual {@code LocalDate} is today, that is matching current year, month and day.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds:
-   * assertThat(LocalDate.now()).isToday();
-   *
-   * // assertion will fail
-   * assertThat(theFellowshipOfTheRing.getReleaseDate()).isToday();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDate} is not today.
-   */
+  /// Verifies that the actual `LocalDate` is today, that is matching current year, month and day.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(LocalDate.now()).isToday();
+  ///
+  /// // assertion will fail
+  /// assertThat(theFellowshipOfTheRing.getReleaseDate()).isToday();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws AssertionError if the actual `LocalDate` is not today.
   public SELF isToday() {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -385,19 +380,18 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     });
   }
 
-  /**
-   * Verifies that the actual {@code LocalDate} is strictly in the future.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds:
-   * assertThat(LocalDate.now().plusDays(1)).isInTheFuture();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDate} is not in the future.
-   *
-   * @since 3.25.0
-   */
+  /// Verifies that the actual `LocalDate` is strictly in the future.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(LocalDate.now().plusDays(1)).isInTheFuture();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws AssertionError if the actual `LocalDate` is not in the future.
+  /// @since 3.25.0
   public SELF isInTheFuture() {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -406,32 +400,31 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     });
   }
 
-  /**
-   * Verifies that the actual {@link LocalDate} is in the [start, end] period (start and end included).
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalDate localDate = LocalDate.now();
-   *
-   * // assertions succeed:
-   * assertThat(localDate).isBetween(localDate.minusDays(1), localDate.plusDays(1))
-   *                      .isBetween(localDate, localDate.plusDays(1))
-   *                      .isBetween(localDate.minusDays(1), localDate)
-   *                      .isBetween(localDate, localDate);
-   *
-   * // assertions fail:
-   * assertThat(localDate).isBetween(localDate.minusDays(10), localDate.minusDays(1));
-   * assertThat(localDate).isBetween(localDate.plusDays(1), localDate.plusDays(10));</code></pre>
-   *
-   * @param startInclusive the start value (inclusive), expected not to be null.
-   * @param endInclusive the end value (inclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws AssertionError if the actual value is not in [start, end] period.
-   *
-   * @since 3.7.1
-   */
+  /// Verifies that the actual [LocalDate] is in the \[start, end] period (start and end included).
+  ///
+  /// Example:
+  /// ```java
+  /// LocalDate localDate = LocalDate.now();
+  ///
+  /// // assertions succeed:
+  /// assertThat(localDate).isBetween(localDate.minusDays(1), localDate.plusDays(1))
+  ///                      .isBetween(localDate, localDate.plusDays(1))
+  ///                      .isBetween(localDate.minusDays(1), localDate)
+  ///                      .isBetween(localDate, localDate);
+  ///
+  /// // assertions fail:
+  /// assertThat(localDate).isBetween(localDate.minusDays(10), localDate.minusDays(1));
+  /// assertThat(localDate).isBetween(localDate.plusDays(1), localDate.plusDays(10));
+  /// ```
+  ///
+  /// @param startInclusive the start value (inclusive), expected not to be null.
+  /// @param endInclusive the end value (inclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws AssertionError if the actual value is not in \[start, end] period.
+  /// @since 3.7.1
   public SELF isBetween(LocalDate startInclusive, LocalDate endInclusive) {
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
@@ -469,31 +462,30 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     return isBetween(parse(startInclusive), parse(endInclusive));
   }
 
-  /**
-   * Verifies that the actual {@link LocalDate} is in the ]start, end[ period (start and end excluded).
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalDate localDate = LocalDate.now();
-   *
-   * // assertion succeeds:
-   * assertThat(localDate).isStrictlyBetween(localDate.minusDays(1), localDate.plusDays(1));
-   *
-   * // assertions fail:
-   * assertThat(localDate).isStrictlyBetween(localDate.minusDays(10), localDate.minusDays(1));
-   * assertThat(localDate).isStrictlyBetween(localDate.plusDays(1), localDate.plusDays(10));
-   * assertThat(localDate).isStrictlyBetween(localDate, localDate.plusDays(1));
-   * assertThat(localDate).isStrictlyBetween(localDate.minusDays(1), localDate);</code></pre>
-   *
-   * @param startExclusive the start value (exclusive), expected not to be null.
-   * @param endExclusive the end value (exclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws AssertionError if the actual value is not in ]start, end[ period.
-   *
-   * @since 3.7.1
-   */
+  /// Verifies that the actual [LocalDate] is in the `]start, end[` period (start and end excluded).
+  ///
+  /// Example:
+  /// ```java
+  /// LocalDate localDate = LocalDate.now();
+  ///
+  /// // assertion succeeds:
+  /// assertThat(localDate).isStrictlyBetween(localDate.minusDays(1), localDate.plusDays(1));
+  ///
+  /// // assertions fail:
+  /// assertThat(localDate).isStrictlyBetween(localDate.minusDays(10), localDate.minusDays(1));
+  /// assertThat(localDate).isStrictlyBetween(localDate.plusDays(1), localDate.plusDays(10));
+  /// assertThat(localDate).isStrictlyBetween(localDate, localDate.plusDays(1));
+  /// assertThat(localDate).isStrictlyBetween(localDate.minusDays(1), localDate);
+  /// ```
+  ///
+  /// @param startExclusive the start value (exclusive), expected not to be null.
+  /// @param endExclusive the end value (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws AssertionError if the actual value is not in `]start, end[` period.
+  /// @since 3.7.1
   public SELF isStrictlyBetween(LocalDate startExclusive, LocalDate endExclusive) {
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
@@ -530,23 +522,22 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     return isStrictlyBetween(parse(startExclusive), parse(endExclusive));
   }
 
-  /**
-   * Verifies that actual {@code LocalDate} is in the given year.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalDate.of(2000, 12, 31)).hasYear(2000);
-   *
-   * // Assertion fails:
-   * assertThat(LocalDate.of(2000, 12, 31)).hasYear(2001);</code></pre>
-   *
-   * @param year the given year.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDate} is not in the given year.
-   * 
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalDate` is in the given year.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalDate.of(2000, 12, 31)).hasYear(2000);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalDate.of(2000, 12, 31)).hasYear(2001);
+  /// ```
+  ///
+  /// @param year the given year.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws AssertionError if the actual `LocalDate` is not in the given year.
+  /// @since 3.23.0
   public SELF hasYear(int year) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -556,23 +547,22 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     });
   }
 
-  /**
-   * Verifies that actual {@code LocalDate} is in the given month.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalDate.of(2000, 12, 31)).hasMonth(Month.DECEMBER);
-   *
-   * // Assertion fails:
-   * assertThat(LocalDate.of(2000, 12, 31)).hasMonth(Month.JANUARY);</code></pre>
-   *
-   * @param month the given {@link Month}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDate} is not in the given month.
-   *
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalDate` is in the given month.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalDate.of(2000, 12, 31)).hasMonth(Month.DECEMBER);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalDate.of(2000, 12, 31)).hasMonth(Month.JANUARY);
+  /// ```
+  ///
+  /// @param month the given [Month].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws AssertionError if the actual `LocalDate` is not in the given month.
+  /// @since 3.23.0
   public SELF hasMonth(Month month) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -582,23 +572,22 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     });
   }
 
-  /**
-   * Verifies that actual {@code LocalDate} is in the given month.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalDate.of(2000, 12, 31)).hasMonthValue(12);
-   *
-   * // Assertion fails:
-   * assertThat(LocalDate.of(2000, 12, 31)).hasMonthValue(11);</code></pre>
-   *
-   * @param month the given month's value between 1 and 12 inclusive.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDate} is not in the given month.
-   *
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalDate` is in the given month.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalDate.of(2000, 12, 31)).hasMonthValue(12);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalDate.of(2000, 12, 31)).hasMonthValue(11);
+  /// ```
+  ///
+  /// @param month the given month's value between 1 and 12 inclusive.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws AssertionError if the actual `LocalDate` is not in the given month.
+  /// @since 3.23.0
   public SELF hasMonthValue(int month) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -608,23 +597,22 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     });
   }
 
-  /**
-   * Verifies that actual {@code LocalDate} is on the given day.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalDate.of(2000, 12, 31)).hasDayOfMonth(31);
-   *
-   * // Assertion fails:
-   * assertThat(LocalDate.of(2000, 12, 31)).hasDayOfMonth(1);</code></pre>
-   *
-   * @param day the given numeric day.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDate} is not on the given day.
-   *
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalDate` is on the given day.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalDate.of(2000, 12, 31)).hasDayOfMonth(31);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalDate.of(2000, 12, 31)).hasDayOfMonth(1);
+  /// ```
+  ///
+  /// @param day the given numeric day.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws AssertionError if the actual `LocalDate` is not on the given day.
+  /// @since 3.23.0
   public SELF hasDayOfMonth(int day) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -634,9 +622,7 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     });
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   protected LocalDate parse(String localDateAsString) {
     return LocalDate.parse(localDateAsString);
@@ -651,25 +637,21 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     checkArgument(values.length > 0, "The given LocalDate array should not be empty");
   }
 
-  /**
-   * Check that the {@link LocalDate} string representation to compare actual {@link LocalDate} to is not null,
-   * otherwise throws a {@link IllegalArgumentException} with an explicit message
-   *
-   * @param localDateAsString String representing the {@link LocalDate} to compare actual with
-   * @throws IllegalArgumentException with an explicit message if the given {@link String} is null
-   */
+  /// Check that the [LocalDate] string representation to compare actual [LocalDate] to is not null,
+  /// otherwise throws a [IllegalArgumentException] with an explicit message
+  ///
+  /// @param localDateAsString String representing the [LocalDate] to compare actual with
+  /// @throws IllegalArgumentException with an explicit message if the given [String] is null
   private static void assertLocalDateAsStringParameterIsNotNull(String localDateAsString) {
     checkArgument(localDateAsString != null,
                   "The String representing the LocalDate to compare actual with should not be null");
   }
 
-  /**
-   * Check that the {@link LocalDate} to compare actual {@link LocalDate} to is not null, in that case throws a
-   * {@link IllegalArgumentException} with an explicit message
-   *
-   * @param other the {@link LocalDate} to check
-   * @throws IllegalArgumentException with an explicit message if the given {@link LocalDate} is null
-   */
+  /// Check that the [LocalDate] to compare actual [LocalDate] to is not null, in that case throws a
+  /// [IllegalArgumentException] with an explicit message
+  ///
+  /// @param other the [LocalDate] to check
+  /// @throws IllegalArgumentException with an explicit message if the given [LocalDate] is null
   private static void assertLocalDateParameterIsNotNull(LocalDate other) {
     checkArgument(other != null, NULL_LOCAL_DATE_TIME_PARAMETER_MESSAGE);
   }

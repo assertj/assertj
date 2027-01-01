@@ -422,25 +422,21 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
     checkArgument(values.length > 0, "The given LocalDateTime array should not be empty");
   }
 
-  /**
-   * Check that the {@link LocalDateTime} string representation to compare actual {@link LocalDateTime} to is not null,
-   * otherwise throws a {@link IllegalArgumentException} with an explicit message
-   *
-   * @param localDateTimeAsString String representing the {@link LocalDateTime} to compare actual with
-   * @throws IllegalArgumentException with an explicit message if the given {@link String} is null
-   */
+  /// Check that the [LocalDateTime] string representation to compare actual [LocalDateTime] to is not null,
+  /// otherwise throws a [IllegalArgumentException] with an explicit message
+  ///
+  /// @param localDateTimeAsString String representing the [LocalDateTime] to compare actual with
+  /// @throws IllegalArgumentException with an explicit message if the given [String] is null
   private static void assertLocalDateTimeAsStringParameterIsNotNull(String localDateTimeAsString) {
     checkArgument(localDateTimeAsString != null,
                   "The String representing the LocalDateTime to compare actual with should not be null");
   }
 
-  /**
-   * Check that the {@link LocalDateTime} to compare actual {@link LocalDateTime} to is not null, in that case throws a
-   * {@link IllegalArgumentException} with an explicit message
-   *
-   * @param other the {@link LocalDateTime} to check
-   * @throws IllegalArgumentException with an explicit message if the given {@link LocalDateTime} is null
-   */
+  /// Check that the [LocalDateTime] to compare actual [LocalDateTime] to is not null, in that case throws a
+  /// [IllegalArgumentException] with an explicit message
+  ///
+  /// @param other the [LocalDateTime] to check
+  /// @throws IllegalArgumentException with an explicit message if the given [LocalDateTime] is null
   private static void assertLocalDateTimeParameterIsNotNull(LocalDateTime other) {
     checkArgument(other != null, "The LocalDateTime to compare actual with should not be null");
   }
@@ -839,9 +835,7 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
     return super.isCloseTo(other, offset);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   protected LocalDateTime parse(String localDateTimeAsString) {
     return LocalDateTime.parse(localDateTimeAsString);

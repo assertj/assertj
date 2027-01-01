@@ -17,21 +17,17 @@ package org.assertj.core.api;
 
 import java.time.Instant;
 
-/**
- * Assertion methods for {@link Instant}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Instant)}</code>.
- * </p>
- * @since 3.7.0
- */
+/// Assertion methods for [Instant]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Instant)].
+///
+/// @since 3.7.0
 public class InstantAssert extends AbstractInstantAssert<InstantAssert> {
 
-  /**
-   * Creates a new <code>{@link AbstractInstantAssert}</code>.
-   *
-   * @param actual   the actual value to verify
-   * @since 3.7.0
-   */
+  /// Creates a new [AbstractInstantAssert].
+  ///
+  /// @param actual the actual value to verify
+  /// @since 3.7.0
   public InstantAssert(Instant actual) {
     super(actual, InstantAssert.class);
   }
