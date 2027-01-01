@@ -18,6 +18,8 @@ package org.assertj.tests.core.util.introspection;
 import static org.assertj.core.api.BDDAssertions.then;
 import static org.assertj.core.util.introspection.CaseFormatUtils.toCamelCase;
 
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.util.DefaultLocale;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -45,5 +47,16 @@ class CaseFormatUtils_toCamelCase_Test {
     String result = toCamelCase(input);
     // THEN
     then(result).isEqualTo(expectedCamelCaseOutput);
+  }
+
+  @Test
+  @DefaultLocale("tr-TR")
+  void should_convert_string_to_camel_case_with_Turkish_default_locale() {
+    // WHEN
+    String idFirst = toCamelCase("ID_card");
+    String idLast = toCamelCase("card_id");
+    // THEN
+    then(idFirst).isEqualTo("idCard");
+    then(idLast).isEqualTo("cardId");
   }
 }

@@ -16,6 +16,7 @@
 package org.assertj.core.api.recursive.comparison;
 
 import static java.lang.Character.isUpperCase;
+import static java.util.Locale.ROOT;
 import static org.assertj.core.util.introspection.CaseFormatUtils.toCamelCase;
 
 /**
@@ -64,7 +65,7 @@ public class ComparingSnakeOrCamelCaseFields extends ComparingNormalizedFields {
         j++;
       }
       return name.substring(0, i + 1)
-             + name.substring(i + 1, j).toLowerCase()
+             + name.substring(i + 1, j).toLowerCase(ROOT)
              + normalizeAcronyms(name.substring(j));
     }
     return name;

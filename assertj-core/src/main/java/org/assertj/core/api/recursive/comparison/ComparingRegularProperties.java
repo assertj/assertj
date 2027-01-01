@@ -16,6 +16,7 @@
 package org.assertj.core.api.recursive.comparison;
 
 import static java.util.Arrays.stream;
+import static java.util.Locale.ROOT;
 import static java.util.stream.Collectors.toCollection;
 import static java.util.stream.Collectors.toSet;
 import static org.assertj.core.util.introspection.ClassUtils.isInJavaLangPackage;
@@ -69,7 +70,7 @@ final class ComparingRegularProperties implements RecursiveComparisonIntrospecti
     String propertyWithCapitalLetter = methodName.startsWith(GET_PREFIX)
         ? methodName.substring(GET_PREFIX.length())
         : methodName.substring(IS_PREFIX.length());
-    return propertyWithCapitalLetter.toLowerCase().charAt(0) + propertyWithCapitalLetter.substring(1);
+    return propertyWithCapitalLetter.toLowerCase(ROOT).charAt(0) + propertyWithCapitalLetter.substring(1);
   }
 
   private static Set<Method> gettersIncludingInheritedOf(Class<?> clazz) {

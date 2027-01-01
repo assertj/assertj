@@ -22,6 +22,7 @@ import java.util.Set;
 
 import org.assertj.core.api.recursive.comparison.ComparingProperties;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.util.DefaultLocale;
 
 @SuppressWarnings("unused")
 class ComparingProperties_getChildrenNodeNamesOf_Test {
@@ -164,6 +165,28 @@ class ComparingProperties_getChildrenNodeNamesOf_Test {
   }
 
   static class PropertiesImpl implements PropertiesInterface {
+  }
+
+  @Test
+  @DefaultLocale("tr-TR")
+  void getChildrenNodeNamesOf_returns_property_names_with_Turkish_default_locale() {
+    // GIVEN
+    Identified node = new Identified();
+    // WHEN
+    Set<String> childrenNodeNames = COMPARING_PROPERTIES.getChildrenNodeNamesOf(node);
+    // THEN
+    then(childrenNodeNames).containsExactlyInAnyOrder("id", "issued");
+  }
+
+  static class Identified {
+
+    public String getId() {
+      return "id value";
+    }
+
+    public boolean isIssued() {
+      return true;
+    }
   }
 
 }
