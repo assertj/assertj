@@ -956,7 +956,7 @@ public interface Java6StandardSoftAssertionsProvider extends SoftAssertionsProvi
    *  public void testException() {
    *    SoftAssertions softly = new SoftAssertions();
    *    // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
-   *    softly.assertThatThrownBy(() -&gt; { throw new IOException("boom!") }, "Test explosive code")
+   *    softly.assertThatThrownBy(() -&gt; { throw new IOException("boom!"); }, "Test explosive code")
    *             .isInstanceOf(IOException.class)
    *             .hasMessageContaining("boom");
    * }</code></pre>

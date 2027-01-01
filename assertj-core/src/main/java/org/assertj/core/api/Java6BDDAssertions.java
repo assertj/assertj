@@ -1030,7 +1030,7 @@ public class Java6BDDAssertions {
    * Java 8 example :
    * <pre><code class='java'> {@literal @}Test
    *  public void testException() {
-   *    thenThrownBy(() -&gt; { throw new Exception("boom!") }).isInstanceOf(Exception.class)
+   *    thenThrownBy(() -&gt; { throw new Exception("boom!"); }).isInstanceOf(Exception.class)
    *                                                        .hasMessageContaining("boom");
    *  }</code></pre>
    *
@@ -1076,7 +1076,7 @@ public class Java6BDDAssertions {
    * <pre><code class='java'> {@literal @}Test
    *  public void testException() {
    *    // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
-   *    thenThrownBy(() -&gt; { throw new IOException("boom!") }, "Test explosive code")
+   *    thenThrownBy(() -&gt; { throw new IOException("boom!"); }, "Test explosive code")
    *             .isInstanceOf(IOException.class)
    *             .hasMessageContaining("boom");
    * }</code></pre>

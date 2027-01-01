@@ -1203,7 +1203,7 @@ public class Java6Assertions {
    * <pre><code class='java'> {@literal @}Test
    *  public void testException() {
    *    // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
-   *    assertThatThrownBy(() -&gt; { throw new IOException("boom!") }, "Test explosive code")
+   *    assertThatThrownBy(() -&gt; { throw new IOException("boom!"); }, "Test explosive code")
    *             .isInstanceOf(IOException.class)
    *             .hasMessageContaining("boom");
    * }</code></pre>

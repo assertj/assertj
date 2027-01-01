@@ -953,7 +953,7 @@ public class Assumptions {
   /// ```java annotated
   /// @Test
   /// public void testException() {
-  ///   assumeThatThrownBy(() -> { throw new Exception("boom!") }).isInstanceOf(Exception.class)
+  ///   assumeThatThrownBy(() -> { throw new Exception("boom!"); }).isInstanceOf(Exception.class)
   ///                                                             .hasMessageContaining("boom");
   /// }
   /// ```

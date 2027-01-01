@@ -980,7 +980,7 @@ public interface Java6BDDSoftAssertionsProvider extends SoftAssertionsProvider {
    *  public void testException() {
    *    BDDSoftAssertions softly = new BDDSoftAssertions();
    *    // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
-   *    softly.thenThrownBy(() -&gt; { throw new IOException("boom!") }, "Test explosive code")
+   *    softly.thenThrownBy(() -&gt; { throw new IOException("boom!"); }, "Test explosive code")
    *             .isInstanceOf(IOException.class)
    *             .hasMessageContaining("boom");
    * }</code></pre>
