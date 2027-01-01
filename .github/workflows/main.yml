@@ -61,7 +61,18 @@ jobs:
           version: latest
       - uses: testlens-app/setup-testlens@6b98511ce1346c7bf3edb23404008bfe57323c37 # v1.10.2
       - name: Test
-        run: ./mvnw $MAVEN_ARGS verify
+        run: |
+          for attempt in 1 2 3; do
+            if ./mvnw --version; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Maven initialization failed; retrying in 10 seconds (attempt $attempt/3)."
+            sleep 10
+          done
+          ./mvnw $MAVEN_ARGS verify
 
   groovy:
 
