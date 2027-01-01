@@ -20,12 +20,10 @@ import java.nio.file.Path;
 
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link File} or {@link Path} exists
- * failed.
- *
- * @author Yvonne Wang
- */
+/// Creates an error message indicating that an assertion that verifies that a [File] or [Path] exists
+/// failed.
+///
+/// @author Yvonne Wang
 public class ShouldExist extends BasicErrorMessageFactory {
 
   @VisibleForTesting
@@ -33,12 +31,10 @@ public class ShouldExist extends BasicErrorMessageFactory {
   public static final String PATH_SHOULD_EXIST_NO_FOLLOW_LINKS = "%nExpecting path:%n  %s%nto exist (symbolic links were not followed).";
   public static final String FILE_SHOULD_EXIST = "%nExpecting file:%n  %s%nto exist.";
 
-  /**
-   * Creates a new <code>{@link ShouldExist}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldExist].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldExist(File actual) {
     return new ShouldExist(actual);
   }

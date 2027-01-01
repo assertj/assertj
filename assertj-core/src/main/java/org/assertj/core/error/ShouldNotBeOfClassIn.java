@@ -15,19 +15,17 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that an object is not of type in group of types failed.
- * 
- * @author Nicolas François
- */
+/// Creates an error message indicating that an assertion that verifies that an object is not of type in group of types
+/// failed.
+///
+/// @author Nicolas François
 public class ShouldNotBeOfClassIn extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeOfClassIn}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param types contains the types {@code actual} is not expected to be in.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotBeOfClassIn].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param types contains the types `actual` is not expected to be in.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeOfClassIn(Object actual, Object types) {
     return new ShouldNotBeOfClassIn(actual, types);
   }

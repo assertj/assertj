@@ -15,26 +15,20 @@
  */
 package org.assertj.core.error;
 
-import java.util.Iterator;
-
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Creates an error message indicating that an assertion that verifies that an {@link Iterator} has no more elements
- * failed.
- * 
- * @author Stephan Windmüller
- */
+/// Creates an error message indicating that an assertion that verifies that an [java.util.Iterator] has no more
+/// elements failed.
+///
+/// @author Stephan Windmüller
 public class ShouldBeExhausted extends BasicErrorMessageFactory {
 
   @VisibleForTesting
   public static final String SHOULD_BE_EXHAUSTED = "%nExpecting the iterator under test to be exhausted but it contained at least another value.";
 
-  /**
-   * Creates a new <code>{@link ShouldBeExhausted}</code>.
-   *
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeExhausted].
+  ///
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeExhausted() {
     return new ShouldBeExhausted();
   }

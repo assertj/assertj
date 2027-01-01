@@ -23,11 +23,9 @@ import org.assertj.core.internal.AbstractComparisonStrategy;
 import org.assertj.core.presentation.Representation;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Formats the messages to be included in assertion errors.
- * 
- * @author Alex Ruiz
- */
+/// Formats the messages to be included in assertion errors.
+///
+/// @author Alex Ruiz
 public class MessageFormatter {
   private static final MessageFormatter INSTANCE = new MessageFormatter();
 
@@ -41,23 +39,20 @@ public class MessageFormatter {
   @VisibleForTesting
   MessageFormatter() {}
 
-  /**
-   * Interprets a printf-style format {@code String} for failed assertion messages. It is similar to
-   * <code>{@link String#format(String, Object...)}</code>, except for:
-   * <ol>
-   * <li>the value of the given <code>{@link Description}</code> is used as the first argument referenced in the format
-   * string</li>
-   * <li>each of the arguments in the given array is converted to a {@code String} by invoking
-   * <code>{@link org.assertj.core.presentation.Representation#toStringOf(Object)}</code>.
-   * </ol>
-   * 
-   * @param d the description of the failed assertion, may be {@code null}.
-   * @param p the Representation used
-   * @param format the format string.
-   * @param args arguments referenced by the format specifiers in the format string.
-   * @throws NullPointerException if the format string is {@code null}.
-   * @return A formatted {@code String}.
-   */
+  /// Interprets a printf-style format `String` for failed assertion messages. It is similar to
+  /// [String#format(String, Object...)], except for:
+  ///
+  /// 1. the value of the given [Description] is used as the first argument referenced in the format
+  ///    string
+  /// 2. each of the arguments in the given array is converted to a `String` by invoking
+  ///    [org.assertj.core.presentation.Representation#toStringOf(Object)].
+  ///
+  /// @param d the description of the failed assertion, may be `null`.
+  /// @param p the Representation used
+  /// @param format the format string.
+  /// @param args arguments referenced by the format specifiers in the format string.
+  /// @return A formatted `String`.
+  /// @throws NullPointerException if the format string is `null`.
   public String format(Description d, Representation p, String format, Object... args) {
     requireNonNull(format);
     requireNonNull(args);

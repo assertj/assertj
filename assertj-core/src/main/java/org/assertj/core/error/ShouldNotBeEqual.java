@@ -18,31 +18,27 @@ package org.assertj.core.error;
 import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that two objects are not equal failed.
- * 
- * @author Alex Ruiz
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that two objects are not equal failed.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
 public class ShouldNotBeEqual extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeEqual}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param other the value used in the failed assertion to compare the actual value to.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to compare actual with expected.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotBeEqual].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to compare actual with expected.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeEqual(Object actual, Object other, ComparisonStrategy comparisonStrategy) {
     return new ShouldNotBeEqual(actual, other, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeEqual}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param other the value used in the failed assertion to compare the actual value to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotBeEqual].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeEqual(Object actual, Object other) {
     return new ShouldNotBeEqual(actual, other, StandardComparisonStrategy.instance());
   }

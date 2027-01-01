@@ -19,21 +19,18 @@ import java.time.Month;
 import java.time.temporal.Temporal;
 import java.util.Date;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Date} has a year, month, day, ...
- * failed.
- * 
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a [Date] has a year, month, day, ...
+/// failed.
+///
+/// @author Joel Costigliola
 public class ShouldHaveDateField extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveDateField}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param fieldDescription the fieldDescription of value : year, month, day, ...
-   * @param fieldValue the field value used in the failed assertion to compare the actual date field value to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveDateField].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param fieldDescription the fieldDescription of value : year, month, day, ...
+  /// @param fieldValue the field value used in the failed assertion to compare the actual date field value to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveDateField(Date actual, String fieldDescription, int fieldValue) {
     return new ShouldHaveDateField(actual, fieldDescription, fieldValue);
   }

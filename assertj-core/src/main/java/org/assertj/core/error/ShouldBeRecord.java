@@ -15,29 +15,23 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class is (or not) a record.
- *
- * @author Louis Morgan
- */
+/// Creates an error message indicating that an assertion that verifies that a class is (or not) a record.
+///
+/// @author Louis Morgan
 public class ShouldBeRecord extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeRecord}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeRecord].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeRecord(Class<?> actual) {
     return new ShouldBeRecord(actual, true);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeRecord}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeRecord].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeRecord(Class<?> actual) {
     return new ShouldBeRecord(actual, false);
   }

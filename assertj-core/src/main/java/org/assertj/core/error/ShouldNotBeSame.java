@@ -15,19 +15,17 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating an assertion that verifies that two objects do not refer to the same object failed.
- * 
- * @author Yvonne Wang
- * @author Alex Ruiz
- */
+/// Creates an error message indicating an assertion that verifies that two objects do not refer to the same object
+/// failed.
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
 public class ShouldNotBeSame extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeSame}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotBeSame].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeSame(Object actual) {
     return new ShouldNotBeSame(actual);
   }

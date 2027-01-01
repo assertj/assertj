@@ -21,38 +21,34 @@ import java.util.Date;
 import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Date} or a {@link Temporal} is in the past failed.
- * 
- * @author Joel Costigliola
- * @author Stefan Bratanov
- */
+/// Creates an error message indicating that an assertion that verifies that a [Date] or a [Temporal] is in the past
+/// failed.
+///
+/// @author Joel Costigliola
+/// @author Stefan Bratanov
 public class ShouldBeInThePast extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeInThePast}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeInThePast].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeInThePast(Date actual, ComparisonStrategy comparisonStrategy) {
     return new ShouldBeInThePast(actual, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeInThePast}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeInThePast].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeInThePast(Date actual) {
     return new ShouldBeInThePast(actual, StandardComparisonStrategy.instance());
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeInThePast}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeInThePast].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeInThePast(Temporal actual) {
     return new ShouldBeInThePast(actual);
   }

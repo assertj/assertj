@@ -26,11 +26,9 @@ public class UnsatisfiedRequirement {
   private final String errorMessage;
   private final AssertionError error;
 
-  /**
-   * @param elementNotSatisfyingRequirements object not satisfying the requirement
-   * @param errorMessage                     requirement error message
-   * @deprecated use {@link UnsatisfiedRequirement#UnsatisfiedRequirement(Object, AssertionError)} instead.
-   */
+  /// @param elementNotSatisfyingRequirements object not satisfying the requirement
+  /// @param errorMessage requirement error message
+  /// @deprecated use [UnsatisfiedRequirement#UnsatisfiedRequirement(Object, AssertionError)] instead.
   @Deprecated
   public UnsatisfiedRequirement(Object elementNotSatisfyingRequirements, String errorMessage) {
     this.elementNotSatisfyingRequirements = elementNotSatisfyingRequirements;

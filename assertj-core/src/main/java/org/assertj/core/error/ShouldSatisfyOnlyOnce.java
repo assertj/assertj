@@ -17,9 +17,7 @@ package org.assertj.core.error;
 
 import java.util.List;
 
-/**
- * Creates an error message indicating that an assertion that verifies that requirements are not satisfied only once.
- */
+/// Creates an error message indicating that an assertion that verifies that requirements are not satisfied only once.
 public class ShouldSatisfyOnlyOnce extends BasicErrorMessageFactory {
 
   private static final String NO_ELEMENT_SATISFIED_REQUIREMENTS = "%nExpecting exactly one element of actual:%n" +
@@ -34,14 +32,12 @@ public class ShouldSatisfyOnlyOnce extends BasicErrorMessageFactory {
                                                                              "  %s";
   // @format:on
 
-  /**
-   * Creates a new <code>{@link ShouldSatisfyOnlyOnce}</code>.
-   *
-   * @param <E> the iterable elements type.
-   * @param actual the actual iterable in the failed assertion.
-   * @param satisfiedElements the elements which satisfied the requirement
-   * @return the created {@link ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldSatisfyOnlyOnce].
+  ///
+  /// @param <E> the iterable elements type.
+  /// @param actual the actual iterable in the failed assertion.
+  /// @param satisfiedElements the elements which satisfied the requirement
+  /// @return the created [ErrorMessageFactory].
   public static <E> ErrorMessageFactory shouldSatisfyOnlyOnce(Iterable<? extends E> actual, List<? extends E> satisfiedElements) {
     return satisfiedElements.isEmpty() ? new ShouldSatisfyOnlyOnce(actual) : new ShouldSatisfyOnlyOnce(actual, satisfiedElements);
   }

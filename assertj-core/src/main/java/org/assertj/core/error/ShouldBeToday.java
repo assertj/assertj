@@ -21,38 +21,33 @@ import java.util.Date;
 import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Date} is today (matching only year, month and
- * day but not hours).
- * 
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a [Date] is today (matching only year,
+/// month and day but not hours).
+///
+/// @author Joel Costigliola
 public class ShouldBeToday extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeToday}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeToday].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeToday(Date actual, ComparisonStrategy comparisonStrategy) {
     return new ShouldBeToday(actual, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeToday}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeToday].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeToday(LocalDate actual) {
     return new ShouldBeToday(actual);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeToday}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeToday].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeToday(Date actual) {
     return new ShouldBeToday(actual, StandardComparisonStrategy.instance());
   }

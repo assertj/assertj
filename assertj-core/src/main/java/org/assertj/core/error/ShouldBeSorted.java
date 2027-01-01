@@ -22,25 +22,21 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements is sorted failed.<br>
- * A group of elements can be a collection or an array.
- * 
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements is sorted failed.
+/// A group of elements can be a collection or an array.
+///
+/// @author Joel Costigliola
 public class ShouldBeSorted extends BasicErrorMessageFactory {
 
   private ShouldBeSorted(String format, Object... arguments) {
     super(format, arguments);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeSorted}</code>.
-   * 
-   * @param i the index of elements whose not naturally ordered with the next.
-   * @param group the actual group in the failed assertion (either collection or an array).
-   * @return an instance of {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeSorted].
+  ///
+  /// @param i the index of elements whose not naturally ordered with the next.
+  /// @param group the actual group in the failed assertion (either collection or an array).
+  /// @return an instance of `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeSorted(int i, Object group) {
     List<?> groupAsList = groupAsList(group);
     return new ShouldBeSorted(
@@ -66,13 +62,11 @@ public class ShouldBeSorted extends BasicErrorMessageFactory {
                               comparator, actual);
   }
 
-  /**
-   * Convert the given group (which is either an array or a Collection) to a List.
-   * 
-   * @param group the group to convert
-   * @return the corresponding List
-   * @throws IllegalArgumentException if group can't be converted to a List
-   */
+  /// Convert the given group (which is either an array or a Collection) to a List.
+  ///
+  /// @param group the group to convert
+  /// @return the corresponding List
+  /// @throws IllegalArgumentException if group can't be converted to a List
   @SuppressWarnings("unchecked")
   private static List<?> groupAsList(Object group) {
     if (group.getClass().isArray()) {

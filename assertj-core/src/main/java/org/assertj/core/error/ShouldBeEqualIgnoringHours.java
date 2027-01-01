@@ -15,23 +15,17 @@
  */
 package org.assertj.core.error;
 
-import java.time.ZonedDateTime;
-
-/**
- * Creates an error message indicating that an assertion that verifies that two {@link ZonedDateTime} have same year,
- * month, and day fields failed.
- * 
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that two [java.time.ZonedDateTime] have same
+/// year, month, and day fields failed.
+///
+/// @author Joel Costigliola
 public class ShouldBeEqualIgnoringHours extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqualIgnoringHours}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param other the value used in the failed assertion to compare the actual value to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEqualIgnoringHours].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEqualIgnoringHours(Object actual, Object other) {
     return new ShouldBeEqualIgnoringHours(actual, other);
   }

@@ -18,12 +18,10 @@ package org.assertj.core.error;
 import java.nio.file.FileSystem;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies the {@link FileSystem} for
- * a given path does not match a given file system.
- *
- * @author Ashley Scopes
- */
+/// Creates an error message indicating that an assertion that verifies the [FileSystem] for
+/// a given path does not match a given file system.
+///
+/// @author Ashley Scopes
 public class ShouldHaveFileSystem extends BasicErrorMessageFactory {
   private static final String PATH_SHOULD_HAVE_FILE_SYSTEM = "%nExpecting path:%n  %s%nto have file system:%n  %s";
 

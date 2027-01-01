@@ -17,35 +17,28 @@ package org.assertj.core.error;
 
 import org.assertj.core.description.Description;
 import org.assertj.core.presentation.Representation;
-import org.assertj.core.presentation.StandardRepresentation;
 
-/**
- * Factory of error messages.
- * 
- * @author Alex Ruiz
- */
+/// Factory of error messages.
+///
+/// @author Alex Ruiz
 public interface ErrorMessageFactory {
 
-  /**
-   * Creates a new error message as a result of a failed assertion.
-   * @param d the description of the failed assertion.
-   * @param p the representation used
-   * @return the created error message.
-   */
+  /// Creates a new error message as a result of a failed assertion.
+  ///
+  /// @param d the description of the failed assertion.
+  /// @param p the representation used
+  /// @return the created error message.
   String create(Description d, Representation p);
 
-  /**
-   * Creates a new error message as a result of a failed assertion with {@link StandardRepresentation}.
-   * 
-   * @param d the description of the failed assertion.
-   * @return the created error message.
-   */
+  /// Creates a new error message as a result of a failed assertion with
+  /// [org.assertj.core.presentation.StandardRepresentation].
+  ///
+  /// @param d the description of the failed assertion.
+  /// @return the created error message.
   String create(Description d);
 
-  /**
-   * Creates a new error message as a result of a failed assertion without description.
-   * 
-   * @return the created error message.
-   */
+  /// Creates a new error message as a result of a failed assertion without description.
+  ///
+  /// @return the created error message.
   String create();
 }

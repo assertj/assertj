@@ -17,22 +17,19 @@ package org.assertj.core.error;
 
 import static java.lang.String.format;
 
-/**
- * Creates an error message indicating that an assertion - that verifies that size of a value is
- * between two given values - failed.
- *
- * @author Martin Tarjányi
- */
+/// Creates an error message indicating that an assertion - that verifies that size of a value is
+/// between two given values - failed.
+///
+/// @author Martin Tarjányi
 public class ShouldHaveSizeBetween extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSizeBetween}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param actualSize the size of {@code actual}.
-   * @param lowerBoundary the lower boundary compared to which actual size should be greater than or equal to.
-   * @param higherBoundary the higher boundary compared to which actual size should be less than or equal to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSizeBetween].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param actualSize the size of `actual`.
+  /// @param lowerBoundary the lower boundary compared to which actual size should be greater than or equal to.
+  /// @param higherBoundary the higher boundary compared to which actual size should be less than or equal to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSizeBetween(Object actual, int actualSize, int lowerBoundary, int higherBoundary) {
     return new ShouldHaveSizeBetween(actual, actualSize, lowerBoundary, higherBoundary);
   }

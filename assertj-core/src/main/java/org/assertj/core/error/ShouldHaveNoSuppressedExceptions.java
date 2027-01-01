@@ -15,16 +15,14 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Throwable} has no suppressed exceptions failed.
- */
+/// Creates an error message indicating that an assertion that verifies that a [Throwable] has no suppressed exceptions
+/// failed.
 public class ShouldHaveNoSuppressedExceptions extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveNoSuppressedExceptions}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveNoSuppressedExceptions].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveNoSuppressedExceptions(Throwable actual) {
     return new ShouldHaveNoSuppressedExceptions(actual);
   }

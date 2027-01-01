@@ -19,11 +19,9 @@ import java.io.File;
 import java.nio.file.Path;
 import java.util.Objects;
 
-/**
- * Creates an error message indicating that a {@code File} or a {@code Path} should have extension.
- * 
- * @author Jean-Christophe Gay
- */
+/// Creates an error message indicating that a `File` or a `Path` should have extension.
+///
+/// @author Jean-Christophe Gay
 public class ShouldHaveExtension extends BasicErrorMessageFactory {
 
   public static ShouldHaveExtension shouldHaveExtension(File actual, String actualExtension, String expectedExtension) {

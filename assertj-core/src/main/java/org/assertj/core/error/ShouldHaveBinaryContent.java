@@ -21,39 +21,35 @@ import java.nio.file.Path;
 
 import org.assertj.core.internal.BinaryDiffResult;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a file/path has a given binary content failed.
- *
- * @author Olivier Michallat
- */
+/// Creates an error message indicating that an assertion that verifies that a file/path has a given binary content
+/// failed.
+///
+/// @author Olivier Michallat
 public class ShouldHaveBinaryContent extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveBinaryContent}</code>.
-   * @param actual the actual file in the failed assertion.
-   * @param diff the differences between {@code actual} and the given binary content.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveBinaryContent].
+  ///
+  /// @param actual the actual file in the failed assertion.
+  /// @param diff the differences between `actual` and the given binary content.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveBinaryContent(File actual, BinaryDiffResult diff) {
     return new ShouldHaveBinaryContent(actual, diff);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveBinaryContent}</code>.
-   * @param actual the actual path in the failed assertion.
-   * @param diff the differences between {@code actual} and the given binary content.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveBinaryContent].
+  ///
+  /// @param actual the actual path in the failed assertion.
+  /// @param diff the differences between `actual` and the given binary content.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveBinaryContent(Path actual, BinaryDiffResult diff) {
     return new ShouldHaveBinaryContent(actual, diff);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveBinaryContent}</code>.
-   * @param actual the actual input stream in the failed assertion.
-   * @param diff the differences between {@code actual} and the given binary content.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveBinaryContent].
+  ///
+  /// @param actual the actual input stream in the failed assertion.
+  /// @param diff the differences between `actual` and the given binary content.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveBinaryContent(InputStream actual, BinaryDiffResult diff) {
     return new ShouldHaveBinaryContent(actual, diff);
   }

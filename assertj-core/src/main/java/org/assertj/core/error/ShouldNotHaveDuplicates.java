@@ -18,33 +18,29 @@ package org.assertj.core.error;
 import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements is does not have duplicates failed. A
- * group of elements can be a collection, an array or a {@code String}.
- * 
- * @author Alex Ruiz
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements is does not have duplicates
+/// failed. A group of elements can be a collection, an array or a `String`.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
 public class ShouldNotHaveDuplicates extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotHaveDuplicates}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param duplicates the duplicate values found in {@code actual}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return an instance of {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotHaveDuplicates].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param duplicates the duplicate values found in `actual`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return an instance of `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotHaveDuplicates(Object actual, Object duplicates,
                                                             ComparisonStrategy comparisonStrategy) {
     return new ShouldNotHaveDuplicates(actual, duplicates, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldNotHaveDuplicates}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param duplicates the duplicate values found in {@code actual}.
-   * @return an instance of {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotHaveDuplicates].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param duplicates the duplicate values found in `actual`.
+  /// @return an instance of `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotHaveDuplicates(Object actual, Object duplicates) {
     return new ShouldNotHaveDuplicates(actual, duplicates, StandardComparisonStrategy.instance());
   }

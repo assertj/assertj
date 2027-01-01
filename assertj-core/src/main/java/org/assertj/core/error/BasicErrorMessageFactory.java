@@ -31,11 +31,9 @@ import org.assertj.core.description.Description;
 import org.assertj.core.presentation.Representation;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * A factory of error messages typically shown when an assertion fails.
- *
- * @author Alex Ruiz
- */
+/// A factory of error messages typically shown when an assertion fails.
+///
+/// @author Alex Ruiz
 public class BasicErrorMessageFactory implements ErrorMessageFactory {
 
   protected final String format;
@@ -44,9 +42,7 @@ public class BasicErrorMessageFactory implements ErrorMessageFactory {
   @VisibleForTesting
   MessageFormatter formatter = MessageFormatter.instance();
 
-  /**
-   * To avoid quoted String in message format.
-   */
+  /// To avoid quoted String in message format.
   private static class UnquotedString implements CharSequence {
 
     private final String string;
@@ -93,41 +89,37 @@ public class BasicErrorMessageFactory implements ErrorMessageFactory {
     }
   }
 
-  /**
-   * Creates a new <code>{@link BasicErrorMessageFactory}</code>.
-   *
-   * @param format the format string.
-   * @param arguments arguments referenced by the format specifiers in the format string.
-   */
+  /// Creates a new [BasicErrorMessageFactory].
+  ///
+  /// @param format the format string.
+  /// @param arguments arguments referenced by the format specifiers in the format string.
   public BasicErrorMessageFactory(String format, Object... arguments) {
     this.format = format;
     this.arguments = arguments;
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public String create(Description d, Representation representation) {
     return formatter.format(d, representation, format, arguments);
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public String create(Description d) {
     return create(d, CONFIGURATION_PROVIDER.representation());
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public String create() {
     return create(emptyDescription());
   }
 
-  /**
-   * Return a string who will be unquoted in message format (without '')
-   *
-   * @param string the string who will be unquoted.
-   * @return an unquoted string in message format.
-   */
+  /// Return a string who will be unquoted in message format (without '')
+  ///
+  /// @param string the string who will be unquoted.
+  /// @return an unquoted string in message format.
   protected static CharSequence unquotedString(String string) {
     return new UnquotedString(string);
   }

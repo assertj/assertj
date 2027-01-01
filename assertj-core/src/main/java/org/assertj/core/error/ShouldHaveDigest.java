@@ -21,11 +21,9 @@ import java.nio.file.Path;
 
 import org.assertj.core.internal.DigestDiff;
 
-/**
- * Creates an error message indicating that an assertion that verifies that file/inputStream/path have digest failed.
- *
- * @author Valeriy Vyrva
- */
+/// Creates an error message indicating that an assertion that verifies that file/inputStream/path have digest failed.
+///
+/// @author Valeriy Vyrva
 public class ShouldHaveDigest extends BasicErrorMessageFactory {
 
   public static ErrorMessageFactory shouldHaveDigest(Path actualSource, DigestDiff diff) {

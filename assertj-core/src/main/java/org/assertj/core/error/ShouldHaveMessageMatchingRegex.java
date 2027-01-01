@@ -18,12 +18,10 @@ package org.assertj.core.error;
 import static org.assertj.core.util.Strings.escapePercent;
 import static org.assertj.core.util.Throwables.getStackTrace;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@code CharSequence} matches given regular
- * expression.
- *
- * @author Libor Ondrusek
- */
+/// Creates an error message indicating that an assertion that verifies that a `CharSequence` matches given regular
+/// expression.
+///
+/// @author Libor Ondrusek
 public class ShouldHaveMessageMatchingRegex extends BasicErrorMessageFactory {
 
   public static ErrorMessageFactory shouldHaveMessageMatchingRegex(Throwable actual, CharSequence regex) {

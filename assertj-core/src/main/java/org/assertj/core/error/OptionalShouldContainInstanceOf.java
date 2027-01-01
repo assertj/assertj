@@ -19,25 +19,21 @@ import static java.lang.String.format;
 
 import java.util.Optional;
 
-/**
- * Build an error message when a value should be instance of a specific class.
- *
- * @author Alban Dericbourg
- */
+/// Build an error message when a value should be instance of a specific class.
+///
+/// @author Alban Dericbourg
 public class OptionalShouldContainInstanceOf extends BasicErrorMessageFactory {
 
   private OptionalShouldContainInstanceOf(String message) {
     super(message);
   }
 
-  /**
-   * Indicates that a value should be present in an empty {@link java.util.Optional}.
-   *
-   * @param value Optional to be checked.
-   * @param clazz the class to check the optional value against
-   * @return an error message factory.
-   * @throws java.lang.NullPointerException if optional is null.
-   */
+  /// Indicates that a value should be present in an empty [java.util.Optional].
+  ///
+  /// @param value Optional to be checked.
+  /// @param clazz the class to check the optional value against
+  /// @return an error message factory.
+  /// @throws java.lang.NullPointerException if optional is null.
   public static OptionalShouldContainInstanceOf shouldContainInstanceOf(Object value, Class<?> clazz) {
     Optional<?> optional = (Optional<?>) value;
     if (optional.isPresent()) {

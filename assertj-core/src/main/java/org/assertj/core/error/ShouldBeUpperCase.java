@@ -15,18 +15,15 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message that indicates an assertion that verifies that a character is uppercase failed.
- * 
- * @author Yvonne Wang
- */
+/// Creates an error message that indicates an assertion that verifies that a character is uppercase failed.
+///
+/// @author Yvonne Wang
 public class ShouldBeUpperCase extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeUpperCase}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeUpperCase].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeUpperCase(Object actual) {
     return new ShouldBeUpperCase(actual);
   }

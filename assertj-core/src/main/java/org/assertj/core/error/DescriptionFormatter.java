@@ -20,19 +20,16 @@ import static org.assertj.core.util.Strings.isNullOrEmpty;
 import org.assertj.core.description.Description;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Formats the <code>{@link Description}</code>s to be included in assertion errors.
- * 
- * @author Alex Ruiz
- */
+/// Formats the [Description]s to be included in assertion errors.
+///
+/// @author Alex Ruiz
 public class DescriptionFormatter {
 
   private static final DescriptionFormatter INSTANCE = new DescriptionFormatter();
 
-  /**
-   * Returns the singleton instance of this class.
-   * @return the singleton instance of this class.
-   */
+  /// Returns the singleton instance of this class.
+  ///
+  /// @return the singleton instance of this class.
   public static DescriptionFormatter instance() {
     return INSTANCE;
   }
@@ -40,12 +37,11 @@ public class DescriptionFormatter {
   @VisibleForTesting
   DescriptionFormatter() {}
 
-  /**
-   * Formats the given <code>{@link Description}</code> by surrounding its text value with square brackets and adding a space at
-   * the end.
-   * @param d the description to format. It can be {@code null}.
-   * @return the formatted description, or an empty {@code String} if the {@code Description} is {@code null}.
-   */
+  /// Formats the given [Description] by surrounding its text value with square brackets and adding a space at
+  /// the end.
+  ///
+  /// @param d the description to format. It can be `null`.
+  /// @return the formatted description, or an empty `String` if the `Description` is `null`.
   public String format(Description d) {
     String s = (d != null) ? d.value() : null;
     if (isNullOrEmpty(s)) return "";

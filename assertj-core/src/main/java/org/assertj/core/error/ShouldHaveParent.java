@@ -20,11 +20,9 @@ import java.nio.file.Path;
 
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Creates an error message indicating that a {@code File} should have a parent.
- * 
- * @author Jean-Christophe Gay
- */
+/// Creates an error message indicating that a `File` should have a parent.
+///
+/// @author Jean-Christophe Gay
 public class ShouldHaveParent extends BasicErrorMessageFactory {
 
   @VisibleForTesting

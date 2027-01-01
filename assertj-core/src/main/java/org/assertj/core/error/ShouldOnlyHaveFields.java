@@ -21,37 +21,31 @@ import static org.assertj.core.util.IterableUtil.isNullOrEmpty;
 
 import java.util.Collection;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class has only the fields.
- *
- * @author Filip Hrisafov
- */
+/// Creates an error message indicating that an assertion that verifies that a class has only the fields.
+///
+/// @author Filip Hrisafov
 public class ShouldOnlyHaveFields extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldOnlyHaveFields}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected expected fields for this class
-   * @param notFound fields in {@code expected} not found in the {@code actual}.
-   * @param notExpected fields in the {@code actual} that were not in {@code expected}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldOnlyHaveFields].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected expected fields for this class
+  /// @param notFound fields in `expected` not found in the `actual`.
+  /// @param notExpected fields in the `actual` that were not in `expected`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldOnlyHaveFields(Class<?> actual, Collection<String> expected,
                                                          Collection<String> notFound,
                                                          Collection<String> notExpected) {
     return create(actual, expected, notFound, notExpected, false);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldOnlyHaveFields}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected expected fields for this class
-   * @param notFound fields in {@code expected} not found in the {@code actual}.
-   * @param notExpected fields in the {@code actual} that were not in {@code expected}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldOnlyHaveFields].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected expected fields for this class
+  /// @param notFound fields in `expected` not found in the `actual`.
+  /// @param notExpected fields in the `actual` that were not in `expected`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldOnlyHaveDeclaredFields(Class<?> actual, Collection<String> expected,
                                                                  Collection<String> notFound,
                                                                  Collection<String> notExpected) {

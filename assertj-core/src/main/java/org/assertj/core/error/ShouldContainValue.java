@@ -17,30 +17,25 @@ package org.assertj.core.error;
 
 import org.assertj.core.api.Condition;
 
-/**
- * Creates an error message indicating that an assertion that verifies a map contains a value.
- * 
- * @author Nicolas François
- */
+/// Creates an error message indicating that an assertion that verifies a map contains a value.
+///
+/// @author Nicolas François
 public class ShouldContainValue extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainValue}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param value the value not found
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainValue].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param value the value not found
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainValue(Object actual, Object value) {
     return new ShouldContainValue(actual, value);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainValue}</code>.
-   *
-   * @param actual the actual map in the failed assertion.
-   * @param valueCondition value condition.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainValue].
+  ///
+  /// @param actual the actual map in the failed assertion.
+  /// @param valueCondition value condition.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainValue(Object actual, Condition<?> valueCondition) {
     return new ShouldContainValue(actual, valueCondition);
   }

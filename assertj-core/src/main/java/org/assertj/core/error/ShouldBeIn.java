@@ -18,32 +18,28 @@ package org.assertj.core.error;
 import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a value is in a group of values (e.g. an array or
- * collection) failed.
- *
- * @author Yvonne Wang
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a value is in a group of values (e.g. an
+/// array or collection) failed.
+///
+/// @author Yvonne Wang
+/// @author Joel Costigliola
 public class ShouldBeIn extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeIn}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param values the group of values where {@code actual} is expected to be in.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeIn].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param values the group of values where `actual` is expected to be in.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeIn(Object actual, Object values, ComparisonStrategy comparisonStrategy) {
     return new ShouldBeIn(actual, values, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeIn}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param values the group of values where {@code actual} is expected to be in.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeIn].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param values the group of values where `actual` is expected to be in.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeIn(Object actual, Object values) {
     return new ShouldBeIn(actual, values, StandardComparisonStrategy.instance());
   }

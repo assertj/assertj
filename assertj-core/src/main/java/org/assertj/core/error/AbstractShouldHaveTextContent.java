@@ -23,9 +23,7 @@ import org.assertj.core.description.Description;
 import org.assertj.core.presentation.Representation;
 import org.assertj.core.util.diff.Delta;
 
-/**
- * Base class for text content error.
- */
+/// Base class for text content error.
 public class AbstractShouldHaveTextContent extends BasicErrorMessageFactory {
 
   protected String diffs;

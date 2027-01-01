@@ -17,9 +17,7 @@ package org.assertj.core.error;
 
 import java.time.Period;
 
-/**
- * @author Hayden Meloche
- */
+/// @author Hayden Meloche
 public class ShouldHavePeriod extends BasicErrorMessageFactory {
 
   private static final String EXPECTED_PREFIX = "%n" +

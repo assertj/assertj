@@ -15,17 +15,14 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link CharSequence} contains one or more
- * whitespaces.
- */
+/// Creates an error message indicating that an assertion that verifies that a [CharSequence] contains one or more
+/// whitespaces.
 public class ShouldContainOneOrMoreWhitespaces extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainOneOrMoreWhitespaces}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainOneOrMoreWhitespaces].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainOneOrMoreWhitespaces(CharSequence actual) {
     return new ShouldContainOneOrMoreWhitespaces(actual);
   }

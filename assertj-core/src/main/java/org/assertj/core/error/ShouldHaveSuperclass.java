@@ -17,11 +17,9 @@ package org.assertj.core.error;
 
 import java.util.StringJoiner;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class has a given superclass failed.
- * 
- * @author Stefano Cordio
- */
+/// Creates an error message indicating that an assertion that verifies that a class has a given superclass failed.
+///
+/// @author Stefano Cordio
 public class ShouldHaveSuperclass extends BasicErrorMessageFactory {
 
   private static final String SHOULD_HAVE_SUPERCLASS = new StringJoiner("%n", "%n", "").add("Expecting")
@@ -37,13 +35,11 @@ public class ShouldHaveSuperclass extends BasicErrorMessageFactory {
                                                                         .add("  %s")
                                                                         .toString();
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSuperclass}</code>.
-   *
-   * @param actual     the actual value in the failed assertion.
-   * @param superclass expected superclass for this class.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSuperclass].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param superclass expected superclass for this class.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSuperclass(Class<?> actual, Class<?> superclass) {
     Class<?> actualSuperclass = actual.getSuperclass();
     return (actualSuperclass == null)

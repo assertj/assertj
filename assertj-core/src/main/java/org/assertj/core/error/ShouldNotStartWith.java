@@ -18,34 +18,28 @@ package org.assertj.core.error;
 import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a group of elements does not start with a
- * given value or sequence of values failed. A group of elements can be a collection, an array or a {@code String}.
- *
- * @author Michal Kordas
- */
+/// Creates an error message indicating that an assertion that verifies that a group of elements does not start with a
+/// given value or sequence of values failed. A group of elements can be a collection, an array or a `String`.
+///
+/// @author Michal Kordas
 public class ShouldNotStartWith extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotStartWith}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected the value or sequence of values that {@code actual} is expected not to start with.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotStartWith].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the value or sequence of values that `actual` is expected not to start with.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotStartWith(Object actual, Object expected,
                                                        ComparisonStrategy comparisonStrategy) {
     return new ShouldNotStartWith(actual, expected, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldNotStartWith}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected the value or sequence of values that {@code actual} is expected not to start with.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotStartWith].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the value or sequence of values that `actual` is expected not to start with.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotStartWith(Object actual, Object expected) {
     return new ShouldNotStartWith(actual, expected, StandardComparisonStrategy.instance());
   }

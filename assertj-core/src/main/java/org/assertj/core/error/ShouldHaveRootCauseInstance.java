@@ -20,21 +20,17 @@ import static org.assertj.core.util.Throwables.getStackTrace;
 
 import org.assertj.core.util.Throwables;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Throwable} have a root cause
- * instance of a certain type.
- * 
- * @author Jean-Christophe Gay
- */
+/// Creates an error message indicating that an assertion that verifies that a [Throwable] have a root cause
+/// instance of a certain type.
+///
+/// @author Jean-Christophe Gay
 public class ShouldHaveRootCauseInstance extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link BasicErrorMessageFactory}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param expectedCauseType the expected cause type.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [BasicErrorMessageFactory].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expectedCauseType the expected cause type.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveRootCauseInstance(Throwable actual,
                                                                 Class<? extends Throwable> expectedCauseType) {
     return Throwables.getRootCause(actual) == null

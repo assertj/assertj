@@ -17,23 +17,20 @@ package org.assertj.core.error;
 
 import org.assertj.core.api.Condition;
 
-/**
- * Creates an error message indicating that an assertion that verifies that each element of a group satisfies a {@code Condition}
- * A group of elements can be a collection, an array.<br>
- *
- * @author Nicolas François
- * @author Mikhail Mazursky
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that each element of a group satisfies a
+/// `Condition` A group of elements can be a collection, an array.
+///
+/// @author Nicolas François
+/// @author Mikhail Mazursky
+/// @author Joel Costigliola
 public class ElementsShouldNotHave extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ElementsShouldNotHave}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param notSatisfies elements that not satisfies the condition
-   * @param condition the {@code Condition}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ElementsShouldNotHave].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param notSatisfies elements that not satisfies the condition
+  /// @param condition the `Condition`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory elementsShouldNotHave(Object actual, Object notSatisfies, Condition<?> condition) {
     return new ElementsShouldNotHave(actual, notSatisfies, condition);
   }

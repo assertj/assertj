@@ -17,9 +17,7 @@ package org.assertj.core.error;
 
 import java.util.List;
 
-/**
- * @since 3.17.0
- */
+/// @since 3.17.0
 public class AssertionErrorMessagesAggregator {
 
   public static String aggregateErrorMessages(List<String> errors) {

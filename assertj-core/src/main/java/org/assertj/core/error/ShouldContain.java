@@ -26,54 +26,46 @@ import java.util.List;
 import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements contains a given set of values failed.
- * A group of elements can be a collection, an array or a {@code String}.<br>
- * It also mentions the {@link ComparisonStrategy} used.
- *
- * @author Alex Ruiz
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements contains a given set of
+/// values failed. A group of elements can be a collection, an array or a `String`.
+/// It also mentions the [ComparisonStrategy] used.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
 public class ShouldContain extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContain}</code>.
-   *
-   * @param actual             the actual value in the failed assertion.
-   * @param expected           values expected to be in {@code actual}.
-   * @param notFound           the values in {@code expected} not found in {@code actual}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContain].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be in `actual`.
+  /// @param notFound the values in `expected` not found in `actual`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContain(Object actual, Object expected, Object notFound,
                                                   ComparisonStrategy comparisonStrategy) {
     return shouldContain(actual.getClass(), actual, expected, notFound, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContain}</code>.
-   *
-   * @param clazz              the actual value class in the failed assertion.
-   * @param actual             the actual value in the failed assertion.
-   * @param expected           values expected to be in {@code actual}.
-   * @param notFound           the values in {@code expected} not found in {@code actual}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContain].
+  ///
+  /// @param clazz the actual value class in the failed assertion.
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be in `actual`.
+  /// @param notFound the values in `expected` not found in `actual`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContain(Class<?> clazz, Object actual, Object expected, Object notFound,
                                                   ComparisonStrategy comparisonStrategy) {
     GroupTypeDescription groupTypeDescription = getGroupTypeDescription(clazz);
     return new ShouldContain(actual, expected, notFound, comparisonStrategy, groupTypeDescription);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContain}</code>.
-   *
-   * @param actual   the actual value in the failed assertion.
-   * @param expected values expected to be in {@code actual}.
-   * @param notFound the values in {@code expected} not found in {@code actual}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContain].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be in `actual`.
+  /// @param notFound the values in `expected` not found in `actual`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContain(Object actual, Object expected, Object notFound) {
     return shouldContain(actual, expected, notFound, StandardComparisonStrategy.instance());
   }

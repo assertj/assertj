@@ -18,32 +18,28 @@ package org.assertj.core.error;
 import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a group of elements ends with a given value or
- * sequence of values failed. A group of elements can be a collection, an array or a {@code String}.
- * 
- * @author Alex Ruiz
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a group of elements ends with a given value
+/// or sequence of values failed. A group of elements can be a collection, an array or a `String`.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
 public class ShouldEndWith extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldEndWith}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param expected the value or sequence of values that {@code actual} is expected to end with.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldEndWith].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the value or sequence of values that `actual` is expected to end with.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldEndWith(Object actual, Object expected, ComparisonStrategy comparisonStrategy) {
     return new ShouldEndWith(actual, expected, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldEndWith}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param expected the value or sequence of values that {@code actual} is expected to end with.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldEndWith].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the value or sequence of values that `actual` is expected to end with.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldEndWith(Object actual, Object expected) {
     return new ShouldEndWith(actual, expected, StandardComparisonStrategy.instance());
   }

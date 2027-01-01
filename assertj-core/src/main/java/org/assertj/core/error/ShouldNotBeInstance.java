@@ -17,19 +17,17 @@ package org.assertj.core.error;
 
 import static org.assertj.core.util.Throwables.getStackTrace;
 
-/**
- * Creates an error message indicating that an assertion that verifies that an object is not an instance of some type failed.
- * 
- * @author Nicolas François
- */
+/// Creates an error message indicating that an assertion that verifies that an object is not an instance of some type
+/// failed.
+///
+/// @author Nicolas François
 public class ShouldNotBeInstance extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeInstance}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param type the type {@code actual} is expected to belong to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotBeInstance].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param type the type `actual` is expected to belong to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeInstance(Object actual, Class<?> type) {
     return actual instanceof Throwable ? new ShouldNotBeInstance((Throwable) actual, type)
         : new ShouldNotBeInstance(actual, type);

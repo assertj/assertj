@@ -26,27 +26,22 @@ import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.IndexedDiff;
 import org.assertj.core.internal.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements contains exactly a given set
- * of values and nothing else failed, exactly meaning same elements in same order. A group of elements can be a
- * collection, an array or a {@code String}.
- * 
- * @author Joel Costigliola
- * @author Yanming Zhou
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements contains exactly a given set
+/// of values and nothing else failed, exactly meaning same elements in same order. A group of elements can be a
+/// collection, an array or a `String`.
+///
+/// @author Joel Costigliola
+/// @author Yanming Zhou
 public class ShouldContainExactly extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainExactly}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected values expected to be contained in {@code actual}.
-   * @param notFound values in {@code expected} not found in {@code actual}.
-   * @param notExpected values in {@code actual} that were not in {@code expected}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   * 
-   */
+  /// Creates a new [ShouldContainExactly].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be contained in `actual`.
+  /// @param notFound values in `expected` not found in `actual`.
+  /// @param notExpected values in `actual` that were not in `expected`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainExactly(Object actual, Iterable<?> expected,
                                                          Iterable<?> notFound, Iterable<?> notExpected,
                                                          ComparisonStrategy comparisonStrategy) {
@@ -59,45 +54,37 @@ public class ShouldContainExactly extends BasicErrorMessageFactory {
     return new ShouldContainExactly(actual, expected, notFound, notExpected, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainExactly}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param expected values expected to be contained in {@code actual}.
-   * @param notFound values in {@code expected} not found in {@code actual}.
-   * @param notExpected values in {@code actual} that were not in {@code expected}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainExactly].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be contained in `actual`.
+  /// @param notFound values in `expected` not found in `actual`.
+  /// @param notExpected values in `actual` that were not in `expected`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainExactly(Object actual, Iterable<?> expected,
                                                          Iterable<?> notFound, Iterable<?> notExpected) {
     return shouldContainExactly(actual, expected, notFound, notExpected, StandardComparisonStrategy.instance());
   }
 
-  /**
-   * Creates a new {@link ShouldContainExactly}.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected values expected to be contained in {@code actual}.
-   * @param indexDifferences the {@link IndexedDiff} the actual and expected differ at.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   *
-   */
+  /// Creates a new [ShouldContainExactly].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be contained in `actual`.
+  /// @param indexDifferences the [IndexedDiff] the actual and expected differ at.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainExactlyWithIndexes(Object actual, Iterable<?> expected,
                                                                     List<IndexedDiff> indexDifferences,
                                                                     ComparisonStrategy comparisonStrategy) {
     return new ShouldContainExactly(actual, expected, indexDifferences, comparisonStrategy);
   }
 
-  /**
-   * Creates a new {@link ShouldContainExactly}.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected values expected to be contained in {@code actual}.
-   * @param indexDifferences the {@link IndexedDiff} the actual and expected differ at.
-   * @return the created {@code ErrorMessageFactory}.
-   *
-   */
+  /// Creates a new [ShouldContainExactly].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be contained in `actual`.
+  /// @param indexDifferences the [IndexedDiff] the actual and expected differ at.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainExactlyWithIndexes(Object actual, Iterable<?> expected,
                                                                     List<IndexedDiff> indexDifferences) {
     return new ShouldContainExactly(actual, expected, indexDifferences, StandardComparisonStrategy.instance());
@@ -173,31 +160,27 @@ public class ShouldContainExactly extends BasicErrorMessageFactory {
     return sb.toString();
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainExactly}</code> for the case where actual and expected have the same
-   * elements in different order according to the given {@link ComparisonStrategy}.
-   * 
-   * @param actualElement the actual element at indexOfDifferentElements index.
-   * @param expectedElement the expected element at indexOfDifferentElements index.
-   * @param indexOfDifferentElements index where actual and expect differs.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainExactly] for the case where actual and expected have the same
+  /// elements in different order according to the given [ComparisonStrategy].
+  ///
+  /// @param actualElement the actual element at indexOfDifferentElements index.
+  /// @param expectedElement the expected element at indexOfDifferentElements index.
+  /// @param indexOfDifferentElements index where actual and expect differs.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory elementsDifferAtIndex(Object actualElement, Object expectedElement,
                                                           int indexOfDifferentElements,
                                                           ComparisonStrategy comparisonStrategy) {
     return new ShouldContainExactly(actualElement, expectedElement, indexOfDifferentElements, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainExactly}</code> for the case where actual and expected have the same
-   * elements in different order.
-   * 
-   * @param actualElement the actual element at indexOfDifferentElements index.
-   * @param expectedElement the expected element at indexOfDifferentElements index.
-   * @param indexOfDifferentElements index where actual and expect differs.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainExactly] for the case where actual and expected have the same
+  /// elements in different order.
+  ///
+  /// @param actualElement the actual element at indexOfDifferentElements index.
+  /// @param expectedElement the expected element at indexOfDifferentElements index.
+  /// @param indexOfDifferentElements index where actual and expect differs.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory elementsDifferAtIndex(Object actualElement, Object expectedElement,
                                                           int indexOfDifferentElements) {
     return new ShouldContainExactly(actualElement, expectedElement, indexOfDifferentElements,

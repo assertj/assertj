@@ -15,27 +15,21 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class is (or not) sealed.
- */
+/// Creates an error message indicating that an assertion that verifies that a class is (or not) sealed.
 public class ShouldBeSealed extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeSealed}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeSealed].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeSealed(Class<?> actual) {
     return new ShouldBeSealed(actual, true);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeSealed}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeSealed].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeSealed(Class<?> actual) {
     return new ShouldBeSealed(actual, false);
   }

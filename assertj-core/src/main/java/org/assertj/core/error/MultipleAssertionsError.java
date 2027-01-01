@@ -37,11 +37,9 @@ public class MultipleAssertionsError extends AssertionError {
     this.errors = errors;
   }
 
-  /**
-   * Returns the causal AssertionErrors in the order that they were thrown.
-   * 
-   * @return the list of errors
-   */
+  /// Returns the causal AssertionErrors in the order that they were thrown.
+  ///
+  /// @return the list of errors
   public List<? extends AssertionError> getErrors() {
     return errors;
   }

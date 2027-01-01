@@ -17,21 +17,18 @@ package org.assertj.core.error;
 
 import java.util.Date;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a date have a certain timestamp.
- * 
- * @author Guillaume Girou
- * @author Nicolas François
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a date have a certain timestamp.
+///
+/// @author Guillaume Girou
+/// @author Nicolas François
+/// @author Joel Costigliola
 public class ShouldHaveTime extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveTime}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param expectedTimestamp the expected timestamp.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveTime].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expectedTimestamp the expected timestamp.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveTime(Date actual, long expectedTimestamp) {
     return new ShouldHaveTime(actual, expectedTimestamp);
   }

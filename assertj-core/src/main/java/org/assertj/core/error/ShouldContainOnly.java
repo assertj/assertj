@@ -23,27 +23,23 @@ import static org.assertj.core.util.IterableUtil.isNullOrEmpty;
 import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements contains only a given set of
- * values and
- * nothing else failed. A group of elements can be a collection, an array or a {@code String}.
- *
- * @author Alex Ruiz
- * @author Yvonne Wang
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements contains only a given set of
+/// values and
+/// nothing else failed. A group of elements can be a collection, an array or a `String`.
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
+/// @author Joel Costigliola
 public class ShouldContainOnly extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainOnly}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected values expected to be contained in {@code actual}.
-   * @param notFound values in {@code expected} not found in {@code actual}.
-   * @param notExpected values in {@code actual} that were not in {@code expected}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainOnly].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be contained in `actual`.
+  /// @param notFound values in `expected` not found in `actual`.
+  /// @param notExpected values in `actual` that were not in `expected`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainOnly(Object actual, Object expected, Iterable<?> notFound,
                                                       Iterable<?> notExpected, ComparisonStrategy comparisonStrategy) {
     GroupTypeDescription groupTypeDescription = getGroupTypeDescription(actual);
@@ -66,15 +62,13 @@ public class ShouldContainOnly extends BasicErrorMessageFactory {
     return new ShouldContainOnly(actual, expected, notFound, notExpected, comparisonStrategy, groupTypeDescription);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainOnly}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected values expected to be contained in {@code actual}.
-   * @param notFound values in {@code expected} not found in {@code actual}.
-   * @param notExpected values in {@code actual} that were not in {@code expected}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainOnly].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be contained in `actual`.
+  /// @param notFound values in `expected` not found in `actual`.
+  /// @param notExpected values in `actual` that were not in `expected`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainOnly(Object actual, Object expected, Iterable<?> notFound,
                                                       Iterable<?> notExpected) {
     return shouldContainOnly(actual, expected, notFound, notExpected, StandardComparisonStrategy.instance());

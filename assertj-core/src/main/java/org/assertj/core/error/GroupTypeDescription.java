@@ -17,9 +17,7 @@ package org.assertj.core.error;
 
 import java.util.Map;
 
-/**
- * Generates a description for the type of a group of elements. The description is used in the error message.
- */
+/// Generates a description for the type of a group of elements. The description is used in the error message.
 public class GroupTypeDescription {
   private static final int SPLITERATORS_CLASS_STACK_TRACE_NUM = 5;
   private String groupTypeName;
@@ -38,22 +36,18 @@ public class GroupTypeDescription {
     return groupTypeName;
   }
 
-  /**
-   * Creates a new <code>{@link GroupTypeDescription}</code> for a group of elements.
-   *
-   * @param actual the group of elements.
-   * @return the created GroupTypeDescription object
-   */
+  /// Creates a new [GroupTypeDescription] for a group of elements.
+  ///
+  /// @param actual the group of elements.
+  /// @return the created GroupTypeDescription object
   public static GroupTypeDescription getGroupTypeDescription(Object actual) {
     return getGroupTypeDescription(actual.getClass());
   }
 
-  /**
-   * Creates a new <code>{@link GroupTypeDescription}</code> for a group of elements.
-   *
-   * @param clazz the class for the group of elements.
-   * @return the created GroupTypeDescription object
-   */
+  /// Creates a new [GroupTypeDescription] for a group of elements.
+  ///
+  /// @param clazz the class for the group of elements.
+  /// @return the created GroupTypeDescription object
   public static GroupTypeDescription getGroupTypeDescription(Class<?> clazz) {
 
     if (Thread.currentThread().getStackTrace()[SPLITERATORS_CLASS_STACK_TRACE_NUM].getClassName().contains("Spliterators"))

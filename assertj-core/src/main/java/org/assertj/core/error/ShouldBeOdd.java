@@ -15,18 +15,15 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message that indicates an assertion that verifies that a whole number is odd failed.
- *
- * @author Cal027
- */
+/// Creates an error message that indicates an assertion that verifies that a whole number is odd failed.
+///
+/// @author Cal027
 public class ShouldBeOdd extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeOdd}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeOdd].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeOdd(Number actual) {
     return new ShouldBeOdd(actual);
   }

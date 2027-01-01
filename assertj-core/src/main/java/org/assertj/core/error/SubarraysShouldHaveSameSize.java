@@ -17,12 +17,10 @@ package org.assertj.core.error;
 
 import static java.lang.String.format;
 
-/**
- * Creates an error message indicating that an assertion that verifies that some subarray (in multidimensional arrays)
- * has certain size failed.
- *
- * @author Maciej Wajcht
- */
+/// Creates an error message indicating that an assertion that verifies that some subarray (in multidimensional arrays)
+/// has certain size failed.
+///
+/// @author Maciej Wajcht
 public class SubarraysShouldHaveSameSize extends BasicErrorMessageFactory {
 
   private static final String MESSAGE = "%n" +
@@ -37,17 +35,16 @@ public class SubarraysShouldHaveSameSize extends BasicErrorMessageFactory {
                                         "expected was:%n" +
                                         "  %s";
 
-  /**
-   * Creates a new <code>{@link SubarraysShouldHaveSameSize}</code>.
-   * @param actual the actual 2D array in the failed assertion.
-   * @param expected the actual 2D array to compare actual with.
-   * @param actualSubArray actual[index] array
-   * @param actualSubArrayLength actual[index] lentgth
-   * @param expectedSubArray expected[index]
-   * @param expectedSubArrayLength actual[index] lentgth
-   * @param index index of {@code actualSubArray}, e.g. {@code 3} when checking size (length) of {@code actual[3]}
-   * @return the created {@code ErrorMessageFactory}
-   */
+  /// Creates a new [SubarraysShouldHaveSameSize].
+  ///
+  /// @param actual the actual 2D array in the failed assertion.
+  /// @param expected the actual 2D array to compare actual with.
+  /// @param actualSubArray actual\[index] array
+  /// @param actualSubArrayLength actual\[index] lentgth
+  /// @param expectedSubArray expected\[index]
+  /// @param expectedSubArrayLength actual\[index] lentgth
+  /// @param index index of `actualSubArray`, e.g. `3` when checking size (length) of `actual[3]`
+  /// @return the created `ErrorMessageFactory`
   public static ErrorMessageFactory subarraysShouldHaveSameSize(Object actual, Object expected, Object actualSubArray,
                                                                 int actualSubArrayLength, Object expectedSubArray,
                                                                 int expectedSubArrayLength, int index) {

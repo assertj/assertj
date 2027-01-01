@@ -22,10 +22,8 @@ import java.util.function.Predicate;
 
 import org.assertj.core.presentation.PredicateDescription;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a value not satisfying a
- * <code>{@link Predicate}</code> failed.
- */
+/// Creates an error message indicating that an assertion that verifies that a value not satisfying a
+/// [Predicate] failed.
 public class ShouldNotMatch extends BasicErrorMessageFactory {
 
   // @format:off
@@ -40,15 +38,13 @@ public class ShouldNotMatch extends BasicErrorMessageFactory {
 	                                         "not to match 'is not rookie' predicate");
   // @format:on
 
-  /**
-   * Creates a new <code>{@link ShouldNotMatch}</code>.
-   *
-   * @param <T> guarantees that the type of the actual value and the generic type of the {@code Predicate} are the same.
-   * @param actual the actual value in the failed assertion.
-   * @param predicate the {@code Predicate}.
-   * @param predicateDescription predicate description to include in the error message
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotMatch].
+  ///
+  /// @param <T> guarantees that the type of the actual value and the generic type of the `Predicate` are the same.
+  /// @param actual the actual value in the failed assertion.
+  /// @param predicate the `Predicate`.
+  /// @param predicateDescription predicate description to include in the error message
+  /// @return the created `ErrorMessageFactory`.
   public static <T> ErrorMessageFactory shouldNotMatch(T actual, Predicate<? super T> predicate,
                                                        PredicateDescription predicateDescription) {
     requireNonNull(predicateDescription, "The predicate description must not be null");

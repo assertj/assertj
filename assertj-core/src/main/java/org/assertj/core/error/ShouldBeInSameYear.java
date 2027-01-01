@@ -17,19 +17,17 @@ package org.assertj.core.error;
 
 import java.util.Date;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Date} is in same year as another one failed.
- * 
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a [Date] is in same year as another one
+/// failed.
+///
+/// @author Joel Costigliola
 public class ShouldBeInSameYear extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeInSameYear}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param other the value used in the failed assertion to compare the actual value to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeInSameYear].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeInSameYear(Date actual, Date other) {
     return new ShouldBeInSameYear(actual, other);
   }

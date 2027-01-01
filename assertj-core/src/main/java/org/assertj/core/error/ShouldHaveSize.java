@@ -22,11 +22,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a value have certain size failed.
- *
- * @author Alex Ruiz
- */
+/// Creates an error message indicating that an assertion that verifies that a value have certain size failed.
+///
+/// @author Alex Ruiz
 public class ShouldHaveSize extends BasicErrorMessageFactory {
 
   private static final String SHOULD_HAVE_FILE_SIZE = "%nExpecting file%n"
@@ -43,26 +41,24 @@ public class ShouldHaveSize extends BasicErrorMessageFactory {
                                                       + "but had:%n"
                                                       + "  %s bytes";
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSize}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param actualSize the size of {@code actual}.
-   * @param expectedSize the expected size.
-   * @param firstDimensionArrayIndex Index of first dimension of array
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSize].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param actualSize the size of `actual`.
+  /// @param expectedSize the expected size.
+  /// @param firstDimensionArrayIndex Index of first dimension of array
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSize(Object actual, int actualSize, int expectedSize,
                                                    int firstDimensionArrayIndex) {
     return new ShouldHaveSize(actual, actualSize, expectedSize, firstDimensionArrayIndex);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSize}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param actualSize the size of {@code actual}.
-   * @param expectedSize the expected size.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSize].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param actualSize the size of `actual`.
+  /// @param expectedSize the expected size.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSize(Object actual, int actualSize, int expectedSize) {
     return new ShouldHaveSize(actual, actualSize, expectedSize);
   }
@@ -81,12 +77,11 @@ public class ShouldHaveSize extends BasicErrorMessageFactory {
     // @format:on
   }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSize}</code> for file size.
-   * @param actual the actual file in the failed assertion.
-   * @param expectedSize the expected file size.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSize] for file size.
+  ///
+  /// @param actual the actual file in the failed assertion.
+  /// @param expectedSize the expected file size.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSize(File actual, long expectedSize) {
     return new ShouldHaveSize(actual, expectedSize);
   }
@@ -95,13 +90,12 @@ public class ShouldHaveSize extends BasicErrorMessageFactory {
     super(SHOULD_HAVE_FILE_SIZE, actual, expectedSize, actual.length());
   }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSize}</code> for Path file size
-   * @param actual The actual path file in the failed assertion
-   * @param expectedSize The expected size of the path file
-   * @return the created {@code ErrorMessageFactory}
-   * @throws IOException if an I/O error occurs
-   */
+  /// Creates a new [ShouldHaveSize] for Path file size
+  ///
+  /// @param actual The actual path file in the failed assertion
+  /// @param expectedSize The expected size of the path file
+  /// @return the created `ErrorMessageFactory`
+  /// @throws IOException if an I/O error occurs
   public static ErrorMessageFactory shouldHaveSize(Path actual, long expectedSize) throws IOException {
     return new ShouldHaveSize(actual, expectedSize);
   }

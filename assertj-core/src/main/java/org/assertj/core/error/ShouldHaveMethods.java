@@ -19,20 +19,16 @@ import java.util.Map;
 import java.util.Set;
 import java.util.SortedSet;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class have methods.
- */
+/// Creates an error message indicating that an assertion that verifies that a class have methods.
 public class ShouldHaveMethods extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.error.ShouldHaveMethods}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param declared {@code true} if the expected methods are declared ones, {@code false} otherwise.
-   * @param expected expected methods for this class
-   * @param missing missing methods for this class
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [org.assertj.core.error.ShouldHaveMethods].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param declared `true` if the expected methods are declared ones, `false` otherwise.
+  /// @param expected expected methods for this class
+  /// @param missing missing methods for this class
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveMethods(Class<?> actual, boolean declared, SortedSet<String> expected,
                                                       SortedSet<String> missing) {
     return new ShouldHaveMethods(actual, expected, missing, declared);

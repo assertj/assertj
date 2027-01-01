@@ -15,16 +15,12 @@
  */
 package org.assertj.core.error;
 
-import java.util.function.Consumer;
-
 import org.assertj.core.api.Condition;
 import org.assertj.core.description.Description;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Condition} or a list of {@link Consumer}s cannot
- * be satisfied.
- */
+/// Creates an error message indicating that an assertion that verifies that a [Condition] or a list of
+/// [java.util.function.Consumer]s cannot be satisfied.
 public class ShouldSatisfy extends BasicErrorMessageFactory {
 
   @VisibleForTesting
@@ -38,13 +34,11 @@ public class ShouldSatisfy extends BasicErrorMessageFactory {
     return new ShouldSatisfy(actual, condition);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldSatisfy}</code>.
-   *
-   * @param <E> the iterable elements type.
-   * @param actual the actual iterable in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldSatisfy].
+  ///
+  /// @param <E> the iterable elements type.
+  /// @param actual the actual iterable in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static <E> ErrorMessageFactory shouldSatisfyExactlyInAnyOrder(Iterable<E> actual) {
     return new ShouldSatisfy(actual);
   }

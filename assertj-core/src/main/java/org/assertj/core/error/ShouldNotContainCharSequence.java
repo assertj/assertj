@@ -23,14 +23,12 @@ import java.util.Set;
 import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@code CharSequence} does not contain another
- * {@code CharSequence} failed.
- *
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Creates an error message indicating that an assertion that verifies that a `CharSequence` does not contain another
+/// `CharSequence` failed.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
 public class ShouldNotContainCharSequence extends BasicErrorMessageFactory {
 
   private ShouldNotContainCharSequence(String format, CharSequence actual, CharSequence sequence,
@@ -44,13 +42,12 @@ public class ShouldNotContainCharSequence extends BasicErrorMessageFactory {
     super(format, actual, values, found, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldNotContainCharSequence}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param sequence the charsequence expected not to be in {@code actual}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotContainCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the charsequence expected not to be in `actual`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotContain(CharSequence actual, CharSequence sequence,
                                                      ComparisonStrategy comparisonStrategy) {
     return new ShouldNotContainCharSequence("%n" +
@@ -96,14 +93,13 @@ public class ShouldNotContainCharSequence extends BasicErrorMessageFactory {
     return new ShouldNotContainCharSequence(format, actual.getMessage(), sequence, found, StandardComparisonStrategy.instance());
   }
 
-  /**
-   * Creates a new <code>{@link ShouldNotContainCharSequence}</code>
-   * @param actual the actual value in the failed assertion.
-   * @param values the charsequences expected not to be in {@code actual}.
-   * @param found the charsequences unexpectedly in {@code actual}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotContainCharSequence]
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param values the charsequences expected not to be in `actual`.
+  /// @param found the charsequences unexpectedly in `actual`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotContain(CharSequence actual, CharSequence[] values,
                                                      Set<? extends CharSequence> found,
                                                      ComparisonStrategy comparisonStrategy) {
@@ -118,13 +114,11 @@ public class ShouldNotContainCharSequence extends BasicErrorMessageFactory {
                                             actual, values, found, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainCharSequence}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param sequence the sequence of values expected to be in {@code actual}, ignoring case
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the sequence of values expected to be in `actual`, ignoring case
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotContainIgnoringCase(CharSequence actual, CharSequence sequence) {
     return new ShouldNotContainCharSequence("%n" +
                                             "Expecting actual:%n" +

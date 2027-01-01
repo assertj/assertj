@@ -22,31 +22,28 @@ import java.util.List;
 
 import org.assertj.core.util.diff.Delta;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a file/path has a given text content failed.
- * 
- * @author Olivier Michallat
- */
+/// Creates an error message indicating that an assertion that verifies that a file/path has a given text content
+/// failed.
+///
+/// @author Olivier Michallat
 public class ShouldHaveContent extends AbstractShouldHaveTextContent {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveContent}</code>.
-   * @param actual the actual file in the failed assertion.
-   * @param charset the charset that was used to read the file.
-   * @param diffs the differences between {@code actual} and the expected text that was provided in the assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveContent].
+  ///
+  /// @param actual the actual file in the failed assertion.
+  /// @param charset the charset that was used to read the file.
+  /// @param diffs the differences between `actual` and the expected text that was provided in the assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveContent(File actual, Charset charset, List<Delta<String>> diffs) {
     return new ShouldHaveContent(actual, charset, diffsAsString(diffs));
   }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveContent}</code>.
-   * @param actual the actual path in the failed assertion.
-   * @param charset the charset that was used to read the path.
-   * @param diffs the differences between {@code actual} and the expected text that was provided in the assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveContent].
+  ///
+  /// @param actual the actual path in the failed assertion.
+  /// @param charset the charset that was used to read the path.
+  /// @param diffs the differences between `actual` and the expected text that was provided in the assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveContent(Path actual, Charset charset, List<Delta<String>> diffs) {
     return new ShouldHaveContent(actual, charset, diffsAsString(diffs));
   }

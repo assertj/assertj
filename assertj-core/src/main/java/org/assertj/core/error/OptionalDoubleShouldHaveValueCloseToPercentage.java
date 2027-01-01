@@ -21,12 +21,10 @@ import java.util.OptionalDouble;
 
 import org.assertj.core.data.Percentage;
 
-/**
- * Build error message when an {@link java.util.OptionalDouble} should be close to an expected value within a positive
- * percentage.
- *
- * @author Joshua Kitchen
- */
+/// Build error message when an [java.util.OptionalDouble] should be close to an expected value within a positive
+/// percentage.
+///
+/// @author Joshua Kitchen
 @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
 public class OptionalDoubleShouldHaveValueCloseToPercentage extends BasicErrorMessageFactory {
 
@@ -48,25 +46,21 @@ public class OptionalDoubleShouldHaveValueCloseToPercentage extends BasicErrorMe
           actual, expected, percentage, expectedPercentage, percentage);
   }
 
-  /**
-   * Indicates that the provided {@link java.util.OptionalDouble} is empty so it doesn't have the expected value.
-   *
-   * @param expectedValue the value we expect to be in an {@link java.util.OptionalDouble}.
-   * @return a error message factory.
-   */
+  /// Indicates that the provided [java.util.OptionalDouble] is empty so it doesn't have the expected value.
+  ///
+  /// @param expectedValue the value we expect to be in an [java.util.OptionalDouble].
+  /// @return a error message factory.
   public static OptionalDoubleShouldHaveValueCloseToPercentage shouldHaveValueCloseToPercentage(double expectedValue) {
     return new OptionalDoubleShouldHaveValueCloseToPercentage(expectedValue);
   }
 
-  /**
-   * Indicates that the provided {@link java.util.OptionalDouble} has a value, but it is not within the given positive
-   * percentage.
-   *
-   * @param actual the {@link java.util.OptionalDouble} which has a value
-   * @param expectedValue the value we expect to be in the provided {@link java.util.OptionalDouble}
-   * @param percentage the given positive percentage
-   * @return an error message factory
-   */
+  /// Indicates that the provided [java.util.OptionalDouble] has a value, but it is not within the given positive
+  /// percentage.
+  ///
+  /// @param actual the [java.util.OptionalDouble] which has a value
+  /// @param expectedValue the value we expect to be in the provided [java.util.OptionalDouble]
+  /// @param percentage the given positive percentage
+  /// @return an error message factory
   @SuppressWarnings("OptionalGetWithoutIsPresent")
   public static OptionalDoubleShouldHaveValueCloseToPercentage shouldHaveValueCloseToPercentage(OptionalDouble actual,
                                                                                                 double expectedValue,
@@ -74,17 +68,14 @@ public class OptionalDoubleShouldHaveValueCloseToPercentage extends BasicErrorMe
     return shouldHaveValueCloseToPercentage(actual, expectedValue, percentage, abs(expectedValue - actual.getAsDouble()));
   }
 
-  /**
-   * @param optional      the {@link java.util.OptionalDouble} which has a value
-   * @param expectedValue the value we expect to be in the provided {@link java.util.OptionalDouble}
-   * @param percentage    the given positive percentage
-   * @param difference    the effective distance between actual and expected
-   * @return an error message factory
-   * @deprecated use {@link #shouldHaveValueCloseToPercentage(OptionalDouble, double, Percentage)} instead.
-   * <p>
-   * Indicates that the provided {@link java.util.OptionalDouble} has a value, but it is not within the given positive
-   * percentage.
-   */
+  /// @param optional the [java.util.OptionalDouble] which has a value
+  /// @param expectedValue the value we expect to be in the provided [java.util.OptionalDouble]
+  /// @param percentage the given positive percentage
+  /// @param difference the effective distance between actual and expected
+  /// @return an error message factory
+  /// @deprecated use [#shouldHaveValueCloseToPercentage(OptionalDouble, double, Percentage)] instead.
+  ///             Indicates that the provided [java.util.OptionalDouble] has a value, but it is not within the given positive
+  ///             percentage.
   @Deprecated
   public static OptionalDoubleShouldHaveValueCloseToPercentage shouldHaveValueCloseToPercentage(OptionalDouble optional,
                                                                                                 double expectedValue,

@@ -17,26 +17,21 @@ package org.assertj.core.error;
 
 import java.util.List;
 
-/**
- * Creates an <code>{@link AssertionError}</code> indicating that an assertion that verifies that two objects are
- * lenient equal by accepting fields failed.
- *
- * @author Nicolas François
- * @author Joel Costigliola
- */
+/// Creates an [AssertionError] indicating that an assertion that verifies that two objects are
+/// lenient equal by accepting fields failed.
+///
+/// @author Nicolas François
+/// @author Joel Costigliola
 public class ShouldBeEqualByComparingOnlyGivenFields extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqualByComparingOnlyGivenFields}</code>.
-   *
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param rejectedFields fields names not matching
-   * @param rejectedValues fields values not matching
-   * @param expectedValues expected fields values
-   * @param acceptedFields fields on which is based the lenient equality
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEqualByComparingOnlyGivenFields].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param rejectedFields fields names not matching
+  /// @param rejectedValues fields values not matching
+  /// @param expectedValues expected fields values
+  /// @param acceptedFields fields on which is based the lenient equality
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEqualComparingOnlyGivenFields(Object actual, List<String> rejectedFields,
                                                                           List<Object> rejectedValues,
                                                                           List<Object> expectedValues,

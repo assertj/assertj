@@ -21,24 +21,20 @@ import static org.assertj.core.util.IterableUtil.isNullOrEmpty;
 
 import org.assertj.core.internal.ComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements contains exactly a given set
- * of values and nothing else failed. A group of elements can be a collection, an array or a {@code String}.
- * 
- * @author Lovro Pandzic
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements contains exactly a given set
+/// of values and nothing else failed. A group of elements can be a collection, an array or a `String`.
+///
+/// @author Lovro Pandzic
 public class ShouldContainExactlyInAnyOrder extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainExactlyInAnyOrder}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected values expected to be contained in {@code actual}.
-   * @param notFound values in {@code expected} not found in {@code actual}.
-   * @param notExpected values in {@code actual} that were not in {@code expected}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainExactlyInAnyOrder].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be contained in `actual`.
+  /// @param notFound values in `expected` not found in `actual`.
+  /// @param notExpected values in `actual` that were not in `expected`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainExactlyInAnyOrder(Object actual, Object expected, Iterable<?> notFound,
                                                                    Iterable<?> notExpected,
                                                                    ComparisonStrategy comparisonStrategy) {

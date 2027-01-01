@@ -17,21 +17,17 @@ package org.assertj.core.error;
 
 import java.util.Set;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class has record components failed.
- *
- * @author Louis Morgan
- */
+/// Creates an error message indicating that an assertion that verifies that a class has record components failed.
+///
+/// @author Louis Morgan
 public class ShouldHaveRecordComponents extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveRecordComponents}</code>
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected expected record components for this class
-   * @param missing missing record components for this class
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveRecordComponents]
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected expected record components for this class
+  /// @param missing missing record components for this class
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveRecordComponents(Class<?> actual, Set<String> expected, Set<String> missing) {
     return new ShouldHaveRecordComponents(actual, expected, missing);
   }

@@ -17,18 +17,14 @@ package org.assertj.core.error;
 
 import org.assertj.core.api.Condition;
 
-/**
- * Creates an error message indicating that an assertion that verifies a map contains a key..
- */
+/// Creates an error message indicating that an assertion that verifies a map contains a key..
 public class ShouldContainKey extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainKey}</code>.
-   *
-   * @param actual the actual map in the failed assertion.
-   * @param keyCondition key condition.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainKey].
+  ///
+  /// @param actual the actual map in the failed assertion.
+  /// @param keyCondition key condition.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainKey(Object actual, Condition<?> keyCondition) {
     return new ShouldContainKey(actual, keyCondition);
   }

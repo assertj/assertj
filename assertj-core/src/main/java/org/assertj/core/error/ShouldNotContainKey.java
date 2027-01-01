@@ -15,19 +15,16 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies a map does not contains a key failed.
- * 
- * @author Nicolas François
- */
+/// Creates an error message indicating that an assertion that verifies a map does not contains a key failed.
+///
+/// @author Nicolas François
 public class ShouldNotContainKey extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotContainKey}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param key the unexpected key.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotContainKey].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param key the unexpected key.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotContainKey(Object actual, Object key) {
     return new ShouldNotContainKey(actual, key);
   }

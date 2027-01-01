@@ -17,20 +17,16 @@ package org.assertj.core.error;
 
 import org.assertj.core.internal.ComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that {@link CharSequence} ends with a given value
- * (ignoring case considerations) failed.
- */
+/// Creates an error message indicating that an assertion that verifies that [CharSequence] ends with a given value
+/// (ignoring case considerations) failed.
 public class ShouldEndWithIgnoringCase extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldEndWithIgnoringCase}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected the value or sequence of values that {@code actual} is expected to end with, ignoring case.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldEndWithIgnoringCase].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the value or sequence of values that `actual` is expected to end with, ignoring case.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldEndWithIgnoringCase(CharSequence actual, CharSequence expected,
                                                               ComparisonStrategy comparisonStrategy) {
     return new ShouldEndWithIgnoringCase(actual, expected, comparisonStrategy);

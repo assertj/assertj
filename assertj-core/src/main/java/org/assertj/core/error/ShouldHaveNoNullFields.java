@@ -17,12 +17,10 @@ package org.assertj.core.error;
 
 import java.util.List;
 
-/**
- * Creates an <code>{@link AssertionError}</code> indicating that an assertion that verifies that an object
- * has no null fields failed.
- *
- * @author Johannes Brodwall
- */
+/// Creates an [AssertionError] indicating that an assertion that verifies that an object
+/// has no null fields failed.
+///
+/// @author Johannes Brodwall
 public class ShouldHaveNoNullFields extends BasicErrorMessageFactory {
 
   private static final String EXPECTED_MULTIPLE = "%nExpecting%n  %s%nto have a property or a field named %s.%n";

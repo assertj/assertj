@@ -18,36 +18,30 @@ package org.assertj.core.error;
 import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a group of elements does not contains a
- * subsequence of values failed. A group of elements can be a collection, an array or a {@code String}.
- * 
- * @author Chris Arnott
- */
+/// Creates an error message indicating that an assertion that verifies that a group of elements does not contains a
+/// subsequence of values failed. A group of elements can be a collection, an array or a `String`.
+///
+/// @author Chris Arnott
 public class ShouldNotContainSubsequence extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotContainSubsequence}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param subsequence the subsequence of values expected to be in {@code actual}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @param index the index of the unexpected subsequence.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotContainSubsequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param subsequence the subsequence of values expected to be in `actual`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @param index the index of the unexpected subsequence.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotContainSubsequence(Object actual, Object subsequence,
                                                                 ComparisonStrategy comparisonStrategy, int index) {
     return new ShouldNotContainSubsequence(actual, subsequence, comparisonStrategy, index);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldNotContainSubsequence}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param subsequence the subsequence of values expected to be in {@code actual}.
-   * @param index the index of the unexpected subsequence.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotContainSubsequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param subsequence the subsequence of values expected to be in `actual`.
+  /// @param index the index of the unexpected subsequence.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotContainSubsequence(Object actual, Object subsequence, int index) {
     return new ShouldNotContainSubsequence(actual, subsequence, StandardComparisonStrategy.instance(), index);
   }

@@ -25,12 +25,10 @@ import org.assertj.core.internal.StandardComparisonStrategy;
 import org.assertj.core.util.Arrays;
 import org.assertj.core.util.IterableUtil;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a group of elements contains a subsequence
- * of values failed. A group of elements can be a collection, an array or a {@code String}.
- * 
- * @author Marcin Mikosik
- */
+/// Creates an error message indicating that an assertion that verifies that a group of elements contains a subsequence
+/// of values failed. A group of elements can be a collection, an array or a `String`.
+///
+/// @author Marcin Mikosik
 public class ShouldContainSubsequence extends BasicErrorMessageFactory {
 
   public static ShouldContainSubsequence actualDoesNotHaveEnoughElementsToContainSubsequence(Object actual, Object subsequence) {
@@ -59,15 +57,13 @@ public class ShouldContainSubsequence extends BasicErrorMessageFactory {
     return isArray(actual) ? Arrays.sizeOf(actual) : IterableUtil.sizeOf((Iterable<?>) actual);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainSubsequence}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param subsequence the subsequence of values expected to be in {@code actual}.
-   * @param subsequenceIndex the index of the first token in {@code subsequence} that was not found in {@code actual}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainSubsequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param subsequence the subsequence of values expected to be in `actual`.
+  /// @param subsequenceIndex the index of the first token in `subsequence` that was not found in `actual`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ShouldContainSubsequence shouldContainSubsequence(Object actual, Object subsequence, int subsequenceIndex,
                                                                   ComparisonStrategy comparisonStrategy) {
     return new ShouldContainSubsequence(actual, subsequence, subsequenceIndex, comparisonStrategy);

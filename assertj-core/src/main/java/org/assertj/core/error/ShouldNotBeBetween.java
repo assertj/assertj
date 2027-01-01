@@ -20,38 +20,34 @@ import java.util.Date;
 import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Date} is not between start - end dates
- * (inclusive or not) failed.
- *
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a [Date] is not between start - end dates
+/// (inclusive or not) failed.
+///
+/// @author Joel Costigliola
 public class ShouldNotBeBetween extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeBetween}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param start the lower boundary of date period.
-   * @param end the lower boundary of date period.
-   * @param inclusiveStart whether to include start date in period.
-   * @param inclusiveEnd whether to include end date in period.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotBeBetween].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param start the lower boundary of date period.
+  /// @param end the lower boundary of date period.
+  /// @param inclusiveStart whether to include start date in period.
+  /// @param inclusiveEnd whether to include end date in period.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeBetween(Date actual, Date start, Date end, boolean inclusiveStart,
                                                        boolean inclusiveEnd, ComparisonStrategy comparisonStrategy) {
     return new ShouldNotBeBetween(actual, start, end, inclusiveStart, inclusiveEnd, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeBetween}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param start the lower boundary of date period.
-   * @param end the lower boundary of date period.
-   * @param inclusiveStart whether to include start date in period.
-   * @param inclusiveEnd whether to include end date in period.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotBeBetween].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param start the lower boundary of date period.
+  /// @param end the lower boundary of date period.
+  /// @param inclusiveStart whether to include start date in period.
+  /// @param inclusiveEnd whether to include end date in period.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeBetween(Date actual, Date start, Date end, boolean inclusiveStart,
                                                        boolean inclusiveEnd) {
     return new ShouldNotBeBetween(actual, start, end, inclusiveStart, inclusiveEnd, StandardComparisonStrategy.instance());

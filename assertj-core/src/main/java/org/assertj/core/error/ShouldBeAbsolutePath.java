@@ -20,24 +20,21 @@ import java.nio.file.Path;
 
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a
- * {@link File} or {@link Path} is an absolute path
- * failed.
- *
- * @author Yvonne Wang
- * @author Francis Galiegue
- */
+/// Creates an error message indicating that an assertion that verifies that a
+/// [File] or [Path] is an absolute path
+/// failed.
+///
+/// @author Yvonne Wang
+/// @author Francis Galiegue
 public class ShouldBeAbsolutePath extends BasicErrorMessageFactory {
 
   @VisibleForTesting
   public static final String SHOULD_BE_ABSOLUTE_PATH = "%nExpecting actual:%n  %s%nto be an absolute path.";
 
-  /**
-   * Creates a new <code>{@link ShouldBeAbsolutePath}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeAbsolutePath].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeAbsolutePath(File actual) {
     return new ShouldBeAbsolutePath(actual);
   }

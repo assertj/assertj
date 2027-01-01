@@ -15,20 +15,17 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@code CharSequence} matches a pattern failed.
- * 
- * @author Alex Ruiz
- * @author Mikhail Mazursky
- */
+/// Creates an error message indicating that an assertion that verifies that a `CharSequence` matches a pattern failed.
+///
+/// @author Alex Ruiz
+/// @author Mikhail Mazursky
 public class ShouldMatchPattern extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldMatchPattern}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param pattern a regular expression pattern.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldMatchPattern].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param pattern a regular expression pattern.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldMatch(CharSequence actual, CharSequence pattern) {
     return new ShouldMatchPattern(actual, pattern);
   }

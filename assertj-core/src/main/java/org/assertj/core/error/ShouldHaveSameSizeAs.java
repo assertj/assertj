@@ -17,21 +17,18 @@ package org.assertj.core.error;
 
 import static java.lang.String.format;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a value have certain size failed.
- *
- * @author Nicolas François
- */
+/// Creates an error message indicating that an assertion that verifies that a value have certain size failed.
+///
+/// @author Nicolas François
 public class ShouldHaveSameSizeAs extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSameSizeAs}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param expected the expected value in the failed assertion.
-   * @param actualSize the size of {@code actual}.
-   * @param expectedSize the expected size.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSameSizeAs].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @param actualSize the size of `actual`.
+  /// @param expectedSize the expected size.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSameSizeAs(Object actual, Object expected, Object actualSize, Object expectedSize) {
     return new ShouldHaveSameSizeAs(actual, expected, actualSize, expectedSize);
   }

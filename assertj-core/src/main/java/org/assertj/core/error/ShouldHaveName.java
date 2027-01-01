@@ -18,11 +18,9 @@ package org.assertj.core.error;
 import java.io.File;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that a {@code File} should have name.
- * 
- * @author Jean-Christophe Gay
- */
+/// Creates an error message indicating that a `File` should have name.
+///
+/// @author Jean-Christophe Gay
 public class ShouldHaveName extends BasicErrorMessageFactory {
 
   private static final String SHOULD_HAVE_NAME = "%nExpecting%n  %s%nto have name:%n  %s%nbut had:%n  %s";

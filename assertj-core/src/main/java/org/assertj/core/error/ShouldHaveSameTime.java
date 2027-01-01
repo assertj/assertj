@@ -17,20 +17,16 @@ package org.assertj.core.error;
 
 import java.util.Date;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a date has same time as other date.
- *
- * @author Michal Kordas
- */
+/// Creates an error message indicating that an assertion that verifies that a date has same time as other date.
+///
+/// @author Michal Kordas
 public class ShouldHaveSameTime extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSameTime}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param expected the expected timestamp.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSameTime].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected timestamp.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSameTime(Date actual, Date expected) {
     return new ShouldHaveSameTime(actual, expected);
   }

@@ -17,22 +17,18 @@ package org.assertj.core.error;
 
 import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION_PROVIDER;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements contains elements that
- * are not an instance of one of the given types. A group of elements can be an iterable or an array of objects.
- * 
- * @author Martin Winandy
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements contains elements that
+/// are not an instance of one of the given types. A group of elements can be an iterable or an array of objects.
+///
+/// @author Martin Winandy
 public class ShouldOnlyHaveElementsOfTypes extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldOnlyHaveElementsOfTypes}</code>.
-   * 
-   * @param actual the object value in the failed assertion.
-   * @param types the expected classes and interfaces.
-   * @param mismatches elements that are not an instance of one of the given types.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldOnlyHaveElementsOfTypes].
+  ///
+  /// @param actual the object value in the failed assertion.
+  /// @param types the expected classes and interfaces.
+  /// @param mismatches elements that are not an instance of one of the given types.
+  /// @return the created `ErrorMessageFactory`.
   public static ShouldOnlyHaveElementsOfTypes shouldOnlyHaveElementsOfTypes(Object actual, Class<?>[] types,
                                                                             Iterable<?> mismatches) {
     return new ShouldOnlyHaveElementsOfTypes(actual, types, mismatches);

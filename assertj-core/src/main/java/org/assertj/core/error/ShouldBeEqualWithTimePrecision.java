@@ -18,23 +18,19 @@ package org.assertj.core.error;
 import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
-/**
- * Creates an <code>{@link AssertionError}</code> indicating that an assertion that verifies that two dates  are equals
- * up to a given precision failed.
- *
- * @author William Delanoue
- * @author Joel Costigliola
- */
+/// Creates an [AssertionError] indicating that an assertion that verifies that two dates are equals
+/// up to a given precision failed.
+///
+/// @author William Delanoue
+/// @author Joel Costigliola
 public class ShouldBeEqualWithTimePrecision extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.error.ShouldBeEqualWithTimePrecision}</code>.
-   *
-   * @param actual    the actual value in the failed assertion.
-   * @param expected  the expected value in the failed assertion.
-   * @param precision the {@link TimeUnit} used to compare actual with expected.
-   * @return the created {@code AssertionErrorFactory}.
-   */
+  /// Creates a new [org.assertj.core.error.ShouldBeEqualWithTimePrecision].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @param precision the [TimeUnit] used to compare actual with expected.
+  /// @return the created `AssertionErrorFactory`.
   public static ErrorMessageFactory shouldBeEqual(Date actual, Date expected, TimeUnit precision) {
     return new ShouldBeEqualWithTimePrecision(actual, expected, precision);
   }

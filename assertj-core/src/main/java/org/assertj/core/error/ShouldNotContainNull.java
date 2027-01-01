@@ -15,19 +15,16 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements does not contain null elements failed.
- * A group of elements can be a collection or an array.
- * 
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements does not contain null
+/// elements failed. A group of elements can be a collection or an array.
+///
+/// @author Joel Costigliola
 public class ShouldNotContainNull extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotContainNull}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotContainNull].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotContainNull(Object actual) {
     return new ShouldNotContainNull(actual);
   }

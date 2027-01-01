@@ -15,20 +15,17 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements is {@code null} or empty failed. A
- * group of elements can be a collection, an array or a {@code String}.
- * 
- * @author Alex Ruiz
- * @author Yvonne Wang
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements is `null` or empty failed. A
+/// group of elements can be a collection, an array or a `String`.
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
 public class ShouldBeNullOrEmpty extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new instance of <code>{@link ShouldBeNullOrEmpty}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created of {@code ErrorMessageFactory}.
-   */
+  /// Creates a new instance of [ShouldBeNullOrEmpty].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created of `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeNullOrEmpty(Object actual) {
     return new ShouldBeNullOrEmpty(actual);
   }

@@ -15,52 +15,42 @@
  */
 package org.assertj.core.error;
 
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.OffsetTime;
-import java.time.ZonedDateTime;
 
-/**
- * Creates an error message indicating that an assertion that verifies that :
- * <ul>
- * <li>two {@link ZonedDateTime}, {@link LocalDateTime} have same year, month, day, hour, minute and second failed.</li>
- * <li>two {@link LocalTime} have same hour, minute and second failed.</li>
- * <li>two {@link java.time.OffsetTime} have same hour, minute and second failed.</li>
- * </ul>
- * 
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that :
+///
+/// - two [java.time.ZonedDateTime], [java.time.LocalDateTime] have same year, month, day, hour, minute and second
+///   failed.
+/// - two [LocalTime] have same hour, minute and second failed.
+/// - two [java.time.OffsetTime] have same hour, minute and second failed.
+///
+/// @author Joel Costigliola
 public class ShouldBeEqualIgnoringNanos extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqualIgnoringNanos}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param other the value used in the failed assertion to compare the actual value to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEqualIgnoringNanos].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEqualIgnoringNanos(Object actual, Object other) {
     return new ShouldBeEqualIgnoringNanos(actual, other);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqualIgnoringNanos}</code>.
-   * 
-   * @param actual the actual LocalTime in the failed assertion.
-   * @param other the LocalTime used in the failed assertion to compare the actual LocalTime to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEqualIgnoringNanos].
+  ///
+  /// @param actual the actual LocalTime in the failed assertion.
+  /// @param other the LocalTime used in the failed assertion to compare the actual LocalTime to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEqualIgnoringNanos(LocalTime actual, LocalTime other) {
     return new ShouldBeEqualIgnoringNanos(actual, other);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqualIgnoringNanos}</code>.
-   *
-   * @param actual the actual OffsetTime in the failed assertion.
-   * @param other the OffsetTime used in the failed assertion to compare the actual OffsetTime to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEqualIgnoringNanos].
+  ///
+  /// @param actual the actual OffsetTime in the failed assertion.
+  /// @param other the OffsetTime used in the failed assertion to compare the actual OffsetTime to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEqualIgnoringNanos(OffsetTime actual, OffsetTime other) {
     return new ShouldBeEqualIgnoringNanos(actual, other);
   }

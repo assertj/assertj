@@ -19,13 +19,12 @@ import org.assertj.core.internal.ComparisonStrategy;
 
 public class ShouldBeSubstring extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.error.ShouldBeSubstring}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param expected the expected value in the failed assertion.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [org.assertj.core.error.ShouldBeSubstring].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @param comparisonStrategy the [ComparisonStrategy] used
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeSubstring(CharSequence actual, CharSequence expected,
                                                       ComparisonStrategy comparisonStrategy) {
     return new ShouldBeSubstring(actual, expected, comparisonStrategy);

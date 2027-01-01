@@ -15,17 +15,14 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link CharSequence}
- * does not start with whitespace characters.
- */
+/// Creates an error message indicating that an assertion that verifies that a [CharSequence]
+/// does not start with whitespace characters.
 public class ShouldNotStartWithWhitespaces extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotStartWithWhitespaces}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotStartWithWhitespaces].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotStartWithWhitespaces(CharSequence actual) {
     return new ShouldNotStartWithWhitespaces(actual);
   }

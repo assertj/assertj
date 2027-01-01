@@ -15,29 +15,23 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies a CharSequence contains only digits failed.
- */
+/// Creates an error message indicating that an assertion that verifies a CharSequence contains only digits failed.
 public class ShouldContainOnlyDigits extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainOnlyDigits}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param character first non-digit character found in {@code actual}.
-   * @param index index of first non-digit character found in {@code actual}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainOnlyDigits].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param character first non-digit character found in `actual`.
+  /// @param index index of first non-digit character found in `actual`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainOnlyDigits(CharSequence actual, char character, int index) {
     return new ShouldContainOnlyDigits(actual, character, index);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainOnlyDigits}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainOnlyDigits].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainOnlyDigits(CharSequence actual) {
     return new ShouldContainOnlyDigits(actual);
   }

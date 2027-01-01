@@ -18,21 +18,17 @@ package org.assertj.core.error;
 import static org.assertj.core.util.Strings.escapePercent;
 import static org.assertj.core.util.Throwables.getStackTrace;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Throwable} have a cause instance of
- * a certain type.
- * 
- * @author Jean-Christophe Gay
- */
+/// Creates an error message indicating that an assertion that verifies that a [Throwable] have a cause instance of
+/// a certain type.
+///
+/// @author Jean-Christophe Gay
 public class ShouldHaveCauseInstance extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.error.BasicErrorMessageFactory}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param expectedCauseType the expected cause type.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [org.assertj.core.error.BasicErrorMessageFactory].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expectedCauseType the expected cause type.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveCauseInstance(Throwable actual,
                                                             Class<? extends Throwable> expectedCauseType) {
     return actual.getCause() == null

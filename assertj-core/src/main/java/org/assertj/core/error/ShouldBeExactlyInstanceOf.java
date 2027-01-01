@@ -15,21 +15,17 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that an object is exactly an instance of some
- * type failed.
- *
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that an object is exactly an instance of some
+/// type failed.
+///
+/// @author Joel Costigliola
 public class ShouldBeExactlyInstanceOf extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeExactlyInstanceOf}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param type the type {@code actual} is expected to be.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeExactlyInstanceOf].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param type the type `actual` is expected to be.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeExactlyInstance(Object actual, Class<?> type) {
     return actual instanceof Throwable
         ? new ShouldBeExactlyInstanceOf((Throwable) actual, type)

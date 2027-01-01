@@ -18,13 +18,10 @@ package org.assertj.core.error;
 import java.io.File;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a <code>{@link File}</code> is executable
- * failed.
- *
- * @author Olivier Demeijer
- *
- */
+/// Creates an error message indicating that an assertion that verifies that a [File] is executable
+/// failed.
+///
+/// @author Olivier Demeijer
 public class ShouldBeExecutable extends BasicErrorMessageFactory {
   private static final String SHOULD_BE_EXECUTABLE = "%nExpecting actual:%n  %s%nto be executable.";
 
@@ -36,12 +33,10 @@ public class ShouldBeExecutable extends BasicErrorMessageFactory {
     super(SHOULD_BE_EXECUTABLE, actual);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeExecutable}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeExecutable].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeExecutable(File actual) {
     return new ShouldBeExecutable(actual);
   }

@@ -17,9 +17,7 @@ package org.assertj.core.error;
 
 import java.time.Duration;
 
-/**
- * @author Filip Hrisafov
- */
+/// @author Filip Hrisafov
 public class ShouldHaveDuration extends BasicErrorMessageFactory {
 
   private static final String EXPECTED_PREFIX = "%n"

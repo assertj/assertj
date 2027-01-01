@@ -17,22 +17,20 @@ package org.assertj.core.error;
 
 import org.assertj.core.data.Offset;
 
-/**
- * Creates an error message indicating that an assertion that verifies that two numbers are not equal within a positive offset failed.
- *
- * @author Chris Arnott
- */
+/// Creates an error message indicating that an assertion that verifies that two numbers are not equal within a positive
+/// offset failed.
+///
+/// @author Chris Arnott
 public class ShouldNotBeEqualWithinOffset extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeEqualWithinOffset}</code>.
-   * @param <T> guarantees that the values used in this factory have the same type.
-   * @param actual the actual value in the failed assertion.
-   * @param expected the expected value in the failed assertion.
-   * @param offset the given positive offset.
-   * @param difference the effective difference between actual and expected.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotBeEqualWithinOffset].
+  ///
+  /// @param <T> guarantees that the values used in this factory have the same type.
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @param offset the given positive offset.
+  /// @param difference the effective difference between actual and expected.
+  /// @return the created `ErrorMessageFactory`.
   public static <T extends Number> ErrorMessageFactory shouldNotBeEqual(T actual, T expected, Offset<T> offset, T difference) {
     return new ShouldNotBeEqualWithinOffset(actual, expected, offset, difference);
   }

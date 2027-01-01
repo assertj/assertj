@@ -15,23 +15,17 @@
  */
 package org.assertj.core.error;
 
-import java.util.Iterator;
-
-/**
- * Creates an error message indicating that an assertion that verifies that an {@link Iterator} has a next element
- * failed.
- * 
- * @author Stephan Windmüller
- */
+/// Creates an error message indicating that an assertion that verifies that an [java.util.Iterator] has a next element
+/// failed.
+///
+/// @author Stephan Windmüller
 public class ShouldHaveNext extends BasicErrorMessageFactory {
 
   private static final String SHOULD_HAVE_NEXT = "%nExpecting the iterator under test to contain another value but did not.";
 
-  /**
-   * Creates a new <code>{@link ShouldHaveNext}</code>.
-   *
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveNext].
+  ///
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveNext() {
     return new ShouldHaveNext();
   }

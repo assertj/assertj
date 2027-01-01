@@ -17,22 +17,18 @@ package org.assertj.core.error;
 
 import java.util.regex.Matcher;
 
-/**
- * Build error message when an {@link java.util.regex.Matcher} should match.
- *
- * @author Jiashu Zhang
- */
+/// Build error message when an [java.util.regex.Matcher] should match.
+///
+/// @author Jiashu Zhang
 public class MatcherShouldMatch extends BasicErrorMessageFactory {
   private MatcherShouldMatch(Matcher matcher) {
     super("%nExpecting %s to match.", matcher);
   }
 
-  /**
-   * Indicates that the provided {@link java.util.regex.Matcher} should match.
-   *
-   * @param matcher the actual {@link Matcher} to test.
-   * @return an error message factory.
-   */
+  /// Indicates that the provided [java.util.regex.Matcher] should match.
+  ///
+  /// @param matcher the actual [Matcher] to test.
+  /// @return an error message factory.
   public static MatcherShouldMatch shouldMatch(Matcher matcher) {
     return new MatcherShouldMatch(matcher);
   }

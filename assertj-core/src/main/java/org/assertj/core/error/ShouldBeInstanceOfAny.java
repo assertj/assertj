@@ -15,22 +15,18 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that an object is an instance of one or more
- * types failed.
- *
- * @author Alex Ruiz
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that an object is an instance of one or more
+/// types failed.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
 public class ShouldBeInstanceOfAny extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeInstanceOfAny}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param types contains the type or types {@code actual} is expected to belong to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeInstanceOfAny].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param types contains the type or types `actual` is expected to belong to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeInstanceOfAny(Object actual, Class<?>[] types) {
     return actual instanceof Throwable ? new ShouldBeInstanceOfAny((Throwable) actual, types)
         : new ShouldBeInstanceOfAny(actual, types);

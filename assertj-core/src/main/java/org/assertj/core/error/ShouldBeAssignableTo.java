@@ -17,12 +17,10 @@ package org.assertj.core.error;
 
 import java.util.StringJoiner;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class is assignable to.
- *
- * @author Vikram Nithyanandam
- * @author Jessica Hamilton
- */
+/// Creates an error message indicating that an assertion that verifies that a class is assignable to.
+///
+/// @author Vikram Nithyanandam
+/// @author Jessica Hamilton
 public class ShouldBeAssignableTo extends BasicErrorMessageFactory {
 
   private static final String SHOULD_BE_ASSIGNABLE_TO = new StringJoiner("%n", "%n", "").add("Expecting")
@@ -31,13 +29,11 @@ public class ShouldBeAssignableTo extends BasicErrorMessageFactory {
                                                                                         .add("  %s")
                                                                                         .toString();
 
-  /**
-   * Creates a new <code>{@link ShouldBeAssignableTo}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param other the type {@code actual} should be assignable to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeAssignableTo].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the type `actual` should be assignable to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeAssignableTo(Class<?> actual, Class<?> other) {
     return new ShouldBeAssignableTo(actual, other);
   }

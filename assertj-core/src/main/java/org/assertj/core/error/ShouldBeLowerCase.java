@@ -15,18 +15,15 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message that indicates an assertion that verifies that a character is lowercase failed.
- * 
- * @author Yvonne Wang
- */
+/// Creates an error message that indicates an assertion that verifies that a character is lowercase failed.
+///
+/// @author Yvonne Wang
 public class ShouldBeLowerCase extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeLowerCase}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeLowerCase].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeLowerCase(Object actual) {
     return new ShouldBeLowerCase(actual);
   }

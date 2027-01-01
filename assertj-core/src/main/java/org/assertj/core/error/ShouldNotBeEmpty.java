@@ -18,38 +18,33 @@ package org.assertj.core.error;
 import java.io.File;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements is not empty failed. A group of
- * elements can be a collection, an array, a {@code String}, a {@code File} or a {@code Path}.
- *
- * @author Alex Ruiz
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements is not empty failed. A group
+/// of elements can be a collection, an array, a `String`, a `File` or a `Path`.
+///
+/// @author Alex Ruiz
 public class ShouldNotBeEmpty extends BasicErrorMessageFactory {
 
   private static final ShouldNotBeEmpty INSTANCE = new ShouldNotBeEmpty("%nExpecting actual not to be empty");
 
-  /**
-   * Returns the singleton instance of this class.
-   * @return the singleton instance of this class.
-   */
+  /// Returns the singleton instance of this class.
+  ///
+  /// @return the singleton instance of this class.
   public static ErrorMessageFactory shouldNotBeEmpty() {
     return INSTANCE;
   }
 
-  /**
-  * Creates a new <code>{@link ShouldNotBeEmpty}</code>.
-  * @param actual the actual file in the failed assertion.
-  * @return the created {@code ErrorMessageFactory}.
-  */
+  /// Creates a new [ShouldNotBeEmpty].
+  ///
+  /// @param actual the actual file in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeEmpty(File actual) {
     return new ShouldNotBeEmpty("%nExpecting file %s not to be empty", actual);
   }
 
-  /**
-  * Creates a new <code>{@link ShouldNotBeEmpty}</code>.
-  * @param actual the actual path in the failed assertion.
-  * @return the created {@code ErrorMessageFactory}.
-  */
+  /// Creates a new [ShouldNotBeEmpty].
+  ///
+  /// @param actual the actual path in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeEmpty(Path actual) {
     return new ShouldNotBeEmpty("%nExpecting path %s not to be empty", actual);
   }

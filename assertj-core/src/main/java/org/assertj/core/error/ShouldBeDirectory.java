@@ -20,13 +20,11 @@ import java.nio.file.Path;
 
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link File} or {@link Path} is an
- * existing directory failed
- *
- * @author Yvonne Wang
- * @author Francis Galiegue
- */
+/// Creates an error message indicating that an assertion that verifies that a [File] or [Path] is an
+/// existing directory failed
+///
+/// @author Yvonne Wang
+/// @author Francis Galiegue
 public class ShouldBeDirectory extends BasicErrorMessageFactory {
   @VisibleForTesting
   public static final String PATH_SHOULD_BE_DIRECTORY = "%nExpecting path:%n  %s%nto be a directory.";

@@ -32,18 +32,16 @@ import org.assertj.core.internal.StandardComparisonStrategy;
 import org.assertj.core.presentation.Representation;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Creates an <code>{@link AssertionError}</code> indicating that an assertion that verifies that two objects are equal
- * failed.
- * <p>
- * The built {@link AssertionError}'s message differentiates {@link #actual} and {@link #expected} description if their
- * string representation are the same (e.g. 42 float and 42 double). It also mentions the comparator in case of a custom
- * comparator is used (instead of equals method).
- *
- * @author Alex Ruiz
- * @author Yvonne Wang
- * @author Joel Costigliola
- */
+/// Creates an [AssertionError] indicating that an assertion that verifies that two objects are equal
+/// failed.
+///
+/// The built [AssertionError]'s message differentiates [#actual] and [#expected] description if their string
+/// representation are the same (e.g. 42 float and 42 double). It also mentions the comparator in case of a custom
+/// comparator is used (instead of equals method).
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
+/// @author Joel Costigliola
 public class ShouldBeEqual implements AssertionErrorFactory {
 
   private static final String EXPECTED_BUT_WAS_MESSAGE = "%nexpected: %s%n but was: %s";
@@ -61,27 +59,23 @@ public class ShouldBeEqual implements AssertionErrorFactory {
   @VisibleForTesting
   DescriptionFormatter descriptionFormatter = DescriptionFormatter.instance();
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqual}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected the expected value in the failed assertion.
-   * @param representation the {@link Representation} used to format values.
-   * @return the created {@code AssertionErrorFactory}.
-   */
+  /// Creates a new [ShouldBeEqual].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @param representation the [Representation] used to format values.
+  /// @return the created `AssertionErrorFactory`.
   public static AssertionErrorFactory shouldBeEqual(Object actual, Object expected, Representation representation) {
     return new ShouldBeEqual(actual, expected, StandardComparisonStrategy.instance(), representation);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqual}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected the expected value in the failed assertion.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to compare actual with expected.
-   * @param representation the {@link Representation} used to format values.
-   * @return the created {@code AssertionErrorFactory}.
-   */
+  /// Creates a new [ShouldBeEqual].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to compare actual with expected.
+  /// @param representation the [Representation] used to format values.
+  /// @return the created `AssertionErrorFactory`.
   public static AssertionErrorFactory shouldBeEqual(Object actual, Object expected,
                                                     ComparisonStrategy comparisonStrategy,
                                                     Representation representation) {
@@ -95,26 +89,22 @@ public class ShouldBeEqual implements AssertionErrorFactory {
     this.representation = representation;
   }
 
-  /**
-   * Creates an <code>{@link AssertionError}</code> indicating that an assertion that verifies that two objects are
-   * equal failed.<br>
-   * The <code>{@link AssertionError}</code> message is built so that it differentiates {@link #actual} and
-   * {@link #expected} description in case their string representation are the same (like 42 float and 42 double).
-   * <p>
-   * If JUnit 4 is in the classpath and the description is standard (no comparator was used and {@link #actual} and
-   * {@link #expected} string representation were different), this method will instead create a
-   * org.junit.ComparisonFailure that highlights the difference(s) between the expected and actual objects.
-   * </p>
-   * <p>
-   * If opentest4j is on the classpath then {@code org.opentest4j.AssertionFailedError} would be used.
-   * </p>
-   * {@link AssertionError} stack trace won't show AssertJ related elements if {@link Failures} is configured to filter
-   * them (see {@link Failures#setRemoveAssertJRelatedElementsFromStackTrace(boolean)}).
-   *
-   * @param description the description of the failed assertion.
-   * @param representation the {@link Representation} used to format values.
-   * @return the created {@code AssertionError}.
-   */
+  /// Creates an [AssertionError] indicating that an assertion that verifies that two objects are
+  /// equal failed.
+  /// The [AssertionError] message is built so that it differentiates [#actual] and
+  /// [#expected] description in case their string representation are the same (like 42 float and 42 double).
+  ///
+  /// If JUnit 4 is in the classpath and the description is standard (no comparator was used and [#actual] and
+  /// [#expected] string representation were different), this method will instead create a
+  /// org.junit.ComparisonFailure that highlights the difference(s) between the expected and actual objects.
+  ///
+  /// If opentest4j is on the classpath then `org.opentest4j.AssertionFailedError` would be used.
+  /// [AssertionError] stack trace won't show AssertJ related elements if [Failures] is configured to filter
+  /// them (see [Failures#setRemoveAssertJRelatedElementsFromStackTrace(boolean)]).
+  ///
+  /// @param description the description of the failed assertion.
+  /// @param representation the [Representation] used to format values.
+  /// @return the created `AssertionError`.
   @Override
   public AssertionError newAssertionError(Description description, Representation representation) {
     String message = smartErrorMessage(description, representation);
@@ -141,16 +131,14 @@ public class ShouldBeEqual implements AssertionErrorFactory {
     return Objects.equals(representation.toStringOf(actual), representation.toStringOf(expected));
   }
 
-  /**
-   * Builds and returns an error message from the given description using {@link #expected} and {@link #actual} basic
-   * representation if their description differ otherwise use
-   * {@link #defaultDetailedErrorMessage(Description, Representation)} to represent them differently.
-   *
-   * @param description the {@link Description} used to build the returned error message
-   * @param representation the {@link org.assertj.core.presentation.Representation} used to build String representation
-   *          of object
-   * @return the error message from description using {@link #expected} and {@link #actual} "smart" representation.
-   */
+  /// Builds and returns an error message from the given description using [#expected] and [#actual] basic
+  /// representation if their description differ otherwise use
+  /// [#defaultDetailedErrorMessage(Description, Representation)] to represent them differently.
+  ///
+  /// @param description the [Description] used to build the returned error message
+  /// @param representation the [org.assertj.core.presentation.Representation] used to build String representation
+  ///          of object
+  /// @return the error message from description using [#expected] and [#actual] "smart" representation.
   protected String smartErrorMessage(Description description, Representation representation) {
     if (actualAndExpectedHaveSameStringRepresentation()) {
       // This happens for example when actual = 42f and expected = 42d, which will give this error:
@@ -197,16 +185,14 @@ public class ShouldBeEqual implements AssertionErrorFactory {
     return String.format("%n%s", valueRepresentation).replace(lineSeparator(), lineSeparator() + "  ");
   }
 
-  /**
-   * Builds and returns an error message from description using {@link #detailedExpected()} and
-   * {@link #detailedActual()} detailed representation.
-   *
-   * @param description the {@link Description} used to build the returned error message
-   * @param representation the {@link org.assertj.core.presentation.Representation} used to build String representation
-   *          of object
-   * @return the error message from description using {@link #detailedExpected()} and {@link #detailedActual()}
-   *         <b>detailed</b> representation.
-   */
+  /// Builds and returns an error message from description using [#detailedExpected()] and
+  /// [#detailedActual()] detailed representation.
+  ///
+  /// @param description the [Description] used to build the returned error message
+  /// @param representation the [org.assertj.core.presentation.Representation] used to build String representation
+  ///          of object
+  /// @return the error message from description using [#detailedExpected()] and
+  ///         [#detailedActual()] **detailed** representation.
   protected String defaultDetailedErrorMessage(Description description, Representation representation) {
     String actualRepresentation = detailedActual();
     String expectedRepresentation = detailedExpected();

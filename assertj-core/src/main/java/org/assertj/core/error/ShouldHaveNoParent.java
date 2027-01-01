@@ -20,11 +20,9 @@ import java.nio.file.Path;
 
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Creates an error message when a {@code File} should not have a parent.
- * 
- * @author Jean-Christophe Gay
- */
+/// Creates an error message when a `File` should not have a parent.
+///
+/// @author Jean-Christophe Gay
 public class ShouldHaveNoParent extends BasicErrorMessageFactory {
 
   @VisibleForTesting
@@ -33,12 +31,10 @@ public class ShouldHaveNoParent extends BasicErrorMessageFactory {
   @VisibleForTesting
   public static final String FILE_HAS_PARENT = "%nExpecting file (or directory):%n  %s%nnot to have a parent, but parent was:%n  %s";
 
-  /**
-   * Creates a new <code>{@link ShouldHaveNoParent}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveNoParent].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ShouldHaveNoParent shouldHaveNoParent(File actual) {
     return new ShouldHaveNoParent(actual);
   }

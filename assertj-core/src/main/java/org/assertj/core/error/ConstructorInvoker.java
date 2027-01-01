@@ -17,12 +17,10 @@ package org.assertj.core.error;
 
 import java.lang.reflect.Constructor;
 
-/**
- * Access to constructors using Java reflection.
- *
- * @author Yvonne Wang
- * @author Alex Ruiz
- */
+/// Access to constructors using Java reflection.
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
 public class ConstructorInvoker {
 
   public Object newInstance(String className, Class<?>[] parameterTypes, Object... parameterValues) throws Exception {
