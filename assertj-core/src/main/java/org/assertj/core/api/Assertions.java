@@ -25,7 +25,6 @@ import static org.assertj.core.util.Throwables.getStackTrace;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.UncheckedIOException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.net.URI;
@@ -33,7 +32,6 @@ import java.net.URL;
 import java.nio.charset.Charset;
 import java.nio.file.Path;
 import java.sql.SQLException;
-import java.sql.Timestamp;
 import java.text.DateFormat;
 import java.time.Duration;
 import java.time.Instant;
@@ -173,17 +171,15 @@ public class Assertions implements InstanceOfAssertFactories {
     return PredicateAssert.assertThatPredicate(actual);
   }
 
-  /**
-   * Create assertion for {@link Predicate}.
-   * <p>
-   * Use this over {@link #assertThat(Predicate)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assertThat</code> for.
-   *
-   * @param actual the actual value.
-   * @param <T> the type of the value contained in the {@link Predicate}.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Create assertion for [Predicate].
+  ///
+  /// Use this over [#assertThat(Predicate)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assertThat` for.
+  ///
+  /// @param actual the actual value.
+  /// @param <T> the type of the value contained in the [Predicate].
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <T> PredicateAssert<T> assertThatPredicate(Predicate<T> actual) {
     return assertThat(actual);
   }
@@ -579,12 +575,10 @@ public class Assertions implements InstanceOfAssertFactories {
     return new IntegerAssert(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link LongAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [LongAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractLongAssert<?> assertThat(long actual) {
     return new LongAssert(actual);
   }
@@ -922,17 +916,15 @@ public class Assertions implements InstanceOfAssertFactories {
     return new ThrowableAssert<>(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ThrowableAssert}</code>.
-   * <p>
-   * This overload's purpose is to disambiguate the call for <code>{@link SQLException}</code>.
-   * Indeed, this class implements <code>{@link Iterable}</code> and is considered ambiguous.
-   *
-   * @param <T> the type of the actual SQL exception.
-   * @param actual the actual value.
-   * @return the created {@link ThrowableAssert}.
-   * @since 4.0.0
-   */
+  /// Creates a new instance of [ThrowableAssert].
+  ///
+  /// This overload's purpose is to disambiguate the call for [SQLException].
+  /// Indeed, this class implements [Iterable] and is considered ambiguous.
+  ///
+  /// @param <T> the type of the actual SQL exception.
+  /// @param actual the actual value.
+  /// @return the created [ThrowableAssert].
+  /// @since 4.0.0
   public static <T extends SQLException> AbstractThrowableAssert<?, T> assertThat(T actual) {
     return new ThrowableAssert<>(actual);
   }
@@ -1190,261 +1182,289 @@ public class Assertions implements InstanceOfAssertFactories {
     return ThrowableAssert.catchThrowable(shouldRaiseThrowable);
   }
 
-  /**
-   * Allows catching a {@link Throwable} of a specific type.
-   * <p>
-   * If no throwable is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class TextException extends Exception {
-   *   int line;
-   *   int column;
-   *
-   *   public TextException(String msg, int line, int column) {
-   *     super(msg);
-   *     this.line = line;
-   *     this.column = column;
-   *   }
-   * }
-   *
-   * TextException textException = catchThrowableOfType(TextException.class,
-   *                                                    () -&gt; { throw new TextException("boom!", 1, 5); });
-   * // assertions succeed:
-   * assertThat(textException).hasMessage("boom!");
-   * assertThat(textException.line).isEqualTo(1);
-   * assertThat(textException.column).isEqualTo(5);
-   *
-   *
-   * // fails as TextException is not a RuntimeException
-   * catchThrowableOfType(RuntimeException.class, () -&gt; { throw new TextException("boom!", 1, 5); });
-   *
-   * // fails as no exception is thrown
-   * catchThrowableOfType(Exception.class, () -&gt; {});</code></pre>
-   *
-   * @param <THROWABLE> the {@link Throwable} type.
-   * @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
-   * @param type The type of throwable that the code is expected to raise.
-   * @return The captured throwable.
-   * @throws AssertionError if shouldRaiseThrowable did not throw any throwable.
-   * @see #catchThrowable(ThrowingCallable)
-   * @since 3.26.0
-   */
+  /// Allows catching a [Throwable] of a specific type.
+  ///
+  /// If no throwable is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// class TextException extends Exception {
+  ///   int line;
+  ///   int column;
+  ///
+  ///   public TextException(String msg, int line, int column) {
+  ///     super(msg);
+  ///     this.line = line;
+  ///     this.column = column;
+  ///   }
+  /// }
+  ///
+  /// TextException textException = catchThrowableOfType(TextException.class,
+  ///                                                    () -> {
+  ///                                                      throw new TextException("boom!", 1, 5);
+  ///                                                    });
+  /// // assertions succeed:
+  /// assertThat(textException).hasMessage("boom!");
+  /// assertThat(textException.line).isEqualTo(1);
+  /// assertThat(textException.column).isEqualTo(5);
+  ///
+  /// // fails as TextException is not a RuntimeException
+  /// catchThrowableOfType(RuntimeException.class, () -> {
+  ///   throw new TextException("boom!", 1, 5);
+  /// });
+  ///
+  /// // fails as no exception is thrown
+  /// catchThrowableOfType(Exception.class, () -> {});
+  /// ```
+  ///
+  /// @param <THROWABLE> the [Throwable] type.
+  /// @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
+  /// @param type The type of throwable that the code is expected to raise.
+  /// @return The captured throwable.
+  /// @throws AssertionError if shouldRaiseThrowable did not throw any throwable.
+  /// @see #catchThrowable(ThrowingCallable)
+  /// @since 3.26.0
   public static <THROWABLE extends Throwable> THROWABLE catchThrowableOfType(Class<THROWABLE> type,
                                                                              ThrowingCallable shouldRaiseThrowable) {
     return ThrowableAssert.catchThrowableOfType(type, shouldRaiseThrowable);
   }
 
-  /**
-   * Allows catching an instance of {@link Exception}.
-   * <p>
-   * If no {@link Exception} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * Exception exception = catchException(() -&gt; {throw new Exception("boom!");});
-   * // assertions succeed
-   * assertThat(exception).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an Exception
-   * catchException(() -&gt; {throw new Throwable("boom!");});
-   *
-   *  // fails as no exception is thrown
-   *  catchException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link Exception}.
-   * @see #catchThrowable(ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [Exception].
+  ///
+  /// If no [Exception] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// Exception exception = catchException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  /// // assertions succeed
+  /// assertThat(exception).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an Exception
+  /// catchException(() -> {
+  ///   throw new Throwable("boom!");
+  /// });
+  ///
+  /// // fails as no exception is thrown
+  /// catchException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [Exception].
+  /// @see #catchThrowable(ThrowingCallable)
+  /// @since 3.22.0
   public static Exception catchException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(Exception.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link RuntimeException}.
-   * <p>
-   * If no {@link RuntimeException} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> RuntimeException runtimeException = catchRuntimeException(() -&gt; {throw new RuntimeException("boom!");});
-   * // assertion succeeds:
-   * assertThat(runtimeException).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an RuntimeException
-   * catchRuntimeException(() -&gt; {throw new Exception("boom!");});
-   *
-   *  // fails as no RuntimeException is thrown
-   *  catchRuntimeException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link RuntimeException}.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [RuntimeException].
+  ///
+  /// If no [RuntimeException] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// RuntimeException runtimeException = catchRuntimeException(() -> {
+  ///   throw new RuntimeException("boom!");
+  /// });
+  /// // assertion succeeds:
+  /// assertThat(runtimeException).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an RuntimeException
+  /// catchRuntimeException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  ///
+  /// // fails as no RuntimeException is thrown
+  /// catchRuntimeException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [RuntimeException].
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
+  /// @since 3.22.0
   public static RuntimeException catchRuntimeException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(RuntimeException.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link NullPointerException}.
-   * <p>
-   * If no {@link NullPointerException} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * NullPointerException nullPointerException = catchNullPointerException(() -&gt; {throw new NullPointerException("boom!");});
-   * // assertion succeeds:
-   * assertThat(nullPointerException).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an NullPointerException
-   * catchNullPointerException(() -&gt; {throw new Exception("boom!");});
-   *
-   *  // fails as no NullPointerException is thrown
-   *  catchNullPointerException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link NullPointerException}.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [NullPointerException].
+  ///
+  /// If no [NullPointerException] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// NullPointerException nullPointerException = catchNullPointerException(() -> {
+  ///   throw new NullPointerException("boom!");
+  /// });
+  /// // assertion succeeds:
+  /// assertThat(nullPointerException).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an NullPointerException
+  /// catchNullPointerException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  ///
+  /// // fails as no NullPointerException is thrown
+  /// catchNullPointerException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [NullPointerException].
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
+  /// @since 3.22.0
   public static NullPointerException catchNullPointerException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(NullPointerException.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link IllegalArgumentException}.
-   * <p>
-   * If no {@link IllegalArgumentException} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * IllegalArgumentException illegalArgumentException = catchIllegalArgumentException(() -&gt; {throw new IllegalArgumentException("boom!");});
-   * // assertion succeeds:
-   * assertThat(illegalArgumentException).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an IllegalArgumentException
-   * catchIllegalArgumentException(() -&gt; {throw new Exception("boom!");});
-   *
-   *  // fails as no IllegalArgumentException is thrown
-   *  catchIllegalArgumentException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link IllegalArgumentException}.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [IllegalArgumentException].
+  ///
+  /// If no [IllegalArgumentException] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// IllegalArgumentException illegalArgumentException = catchIllegalArgumentException(() -> {
+  ///   throw new IllegalArgumentException("boom!");
+  /// });
+  /// // assertion succeeds:
+  /// assertThat(illegalArgumentException).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an IllegalArgumentException
+  /// catchIllegalArgumentException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  ///
+  /// // fails as no IllegalArgumentException is thrown
+  /// catchIllegalArgumentException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [IllegalArgumentException].
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
+  /// @since 3.22.0
   public static IllegalArgumentException catchIllegalArgumentException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(IllegalArgumentException.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link IOException}.
-   * <p>
-   * If no {@link IOException} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * IOException ioException = catchIOException(() -&gt; {throw new IOException("boom!");});
-   * // assertion succeeds:
-   * assertThat(ioException).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an IOException
-   * catchIOException(() -&gt; {throw new Exception("boom!");});
-   *
-   *  // fails as no IOException is thrown
-   *  catchIOException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link IOException}.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [IOException].
+  ///
+  /// If no [IOException] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// IOException ioException = catchIOException(() -> {
+  ///   throw new IOException("boom!");
+  /// });
+  /// // assertion succeeds:
+  /// assertThat(ioException).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an IOException
+  /// catchIOException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  ///
+  /// // fails as no IOException is thrown
+  /// catchIOException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [IOException].
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
+  /// @since 3.22.0
   public static IOException catchIOException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(IOException.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link ReflectiveOperationException}.
-   * <p>
-   * If no {@link ReflectiveOperationException} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * ReflectiveOperationException reflectiveOperationException = catchReflectiveOperationException(() -&gt; {throw new ReflectiveOperationException("boom!");});
-   * // assertion succeeds:
-   * assertThat(reflectiveOperationException).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an ReflectiveOperationException
-   * catchReflectiveOperationException(() -&gt; {throw new Exception("boom!");});
-   *
-   *  // fails as no ReflectiveOperationException is thrown
-   *  catchReflectiveOperationException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link ReflectiveOperationException}.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [ReflectiveOperationException].
+  ///
+  /// If no [ReflectiveOperationException] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// ReflectiveOperationException reflectiveOperationException = catchReflectiveOperationException(() -> {
+  ///   throw new ReflectiveOperationException("boom!");
+  /// });
+  /// // assertion succeeds:
+  /// assertThat(reflectiveOperationException).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an ReflectiveOperationException
+  /// catchReflectiveOperationException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  ///
+  /// // fails as no ReflectiveOperationException is thrown
+  /// catchReflectiveOperationException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [ReflectiveOperationException].
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
+  /// @since 3.22.0
   public static ReflectiveOperationException catchReflectiveOperationException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(ReflectiveOperationException.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link IllegalStateException}.
-   * <p>
-   * If no {@link IllegalStateException} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * IllegalStateException illegalStateException = catchIllegalStateException(() -&gt; {throw new IllegalStateException("boom!");});
-   * // assertion succeeds:
-   * assertThat(illegalStateException).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an IllegalStateException
-   * catchIllegalStateException(() -&gt; {throw new Exception("boom!");});
-   *
-   *  // fails as no IllegalStateException is thrown
-   *  catchIllegalStateException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link IllegalStateException}.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [IllegalStateException].
+  ///
+  /// If no [IllegalStateException] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// IllegalStateException illegalStateException = catchIllegalStateException(() -> {
+  ///   throw new IllegalStateException("boom!");
+  /// });
+  /// // assertion succeeds:
+  /// assertThat(illegalStateException).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an IllegalStateException
+  /// catchIllegalStateException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  ///
+  /// // fails as no IllegalStateException is thrown
+  /// catchIllegalStateException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [IllegalStateException].
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
+  /// @since 3.22.0
   public static IllegalStateException catchIllegalStateException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(IllegalStateException.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link IndexOutOfBoundsException}.
-   * <p>
-   * If no {@link IndexOutOfBoundsException} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * IndexOutOfBoundsException indexOutOfBoundsException = catchIndexOutOfBoundsException(() -&gt; {throw new IndexOutOfBoundsException("boom!");});
-   * // assertion succeeds:
-   * assertThat(indexOutOfBoundsException).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an IndexOutOfBoundsException
-   * catchIndexOutOfBoundsException(() -&gt; {throw new Exception("boom!");});
-   *
-   *  // fails as no IndexOutOfBoundsException is thrown
-   *  catchIndexOutOfBoundsException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link IndexOutOfBoundsException}.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [IndexOutOfBoundsException].
+  ///
+  /// If no [IndexOutOfBoundsException] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// IndexOutOfBoundsException indexOutOfBoundsException = catchIndexOutOfBoundsException(() -> {
+  ///   throw new IndexOutOfBoundsException("boom!");
+  /// });
+  /// // assertion succeeds:
+  /// assertThat(indexOutOfBoundsException).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an IndexOutOfBoundsException
+  /// catchIndexOutOfBoundsException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  ///
+  /// // fails as no IndexOutOfBoundsException is thrown
+  /// catchIndexOutOfBoundsException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [IndexOutOfBoundsException].
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
+  /// @since 3.22.0
   public static IndexOutOfBoundsException catchIndexOutOfBoundsException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(IndexOutOfBoundsException.class, throwingCallable);
   }
@@ -1614,17 +1634,17 @@ public class Assertions implements InstanceOfAssertFactories {
     return Fail.fail(failureMessage, realCause);
   }
 
-  /**
-   * Throws an {@link AssertionError} with the {@link Throwable} that caused the failure and an empty message.
-   * <p>
-   * Example:
-   * <pre><code class='java'> doSomething(optional.orElseGet(() -> fail(cause)));</code></pre>
-   *
-   * @param <T> dummy return value type
-   * @param realCause cause of the error.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> fail(cause)));}.
-   * @throws AssertionError with the {@link Throwable} that caused the failure.
-   */
+  /// Throws an [AssertionError] with the [Throwable] that caused the failure and an empty message.
+  ///
+  /// Example:
+  /// ```java
+  /// doSomething(optional.orElseGet(() -> fail(cause)));
+  /// ```
+  ///
+  /// @param <T> dummy return value type
+  /// @param realCause cause of the error.
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> fail(cause)));`.
+  /// @throws AssertionError with the [Throwable] that caused the failure.
   @CanIgnoreReturnValue
   @Contract("_ -> fail")
   public static <T> T fail(Throwable realCause) {
@@ -1632,17 +1652,17 @@ public class Assertions implements InstanceOfAssertFactories {
     return fail("", realCause);
   }
 
-  /**
-   * Throws an {@link AssertionError} with a message explaining that a {@link Throwable} of given class was expected to be thrown
-   * but had not been.
-   * <p>
-   * {@link Assertions#shouldHaveThrown(Class)} can be used as a replacement.
-   * @param <T> dummy return value type
-   * @param throwableClass the Throwable class that was expected to be thrown.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> failBecauseExceptionWasNotThrown(IOException.class)));}.
-   * @throws AssertionError with a message explaining that a {@link Throwable} of given class was expected to be thrown but had
-   *           not been.
-   */
+  /// Throws an [AssertionError] with a message explaining that a [Throwable] of given class was expected to be thrown
+  /// but had not been.
+  ///
+  /// [Assertions#shouldHaveThrown(Class)] can be used as a replacement.
+  ///
+  /// @param <T> dummy return value type
+  /// @param throwableClass the Throwable class that was expected to be thrown.
+  /// @return nothing, it's just to be used in
+  ///         `doSomething(optional.orElseGet(() -> failBecauseExceptionWasNotThrown(IOException.class)));`.
+  /// @throws AssertionError with a message explaining that a [Throwable] of given class was expected to be thrown but
+  ///           had not been.
   @CanIgnoreReturnValue
   @Contract("_ -> fail")
   public static <T> T failBecauseExceptionWasNotThrown(Class<? extends Throwable> throwableClass) {
@@ -1862,13 +1882,12 @@ public class Assertions implements InstanceOfAssertFactories {
     FieldSupport.extraction().setAllowUsingPrivateFields(allowExtractingPrivateFields);
   }
 
-  /**
-   * Globally sets whether the use of private fields is allowed for comparison.
-   * <p>
-   * If the value is <code>false</code> and these methods try to compare private fields, it will fail with an exception.
-   *
-   * @param allowComparingPrivateFields allow private fields comparison. Default is {@value org.assertj.core.configuration.Configuration#ALLOW_COMPARING_PRIVATE_FIELDS}.
-   */
+  /// Globally sets whether the use of private fields is allowed for comparison.
+  ///
+  /// If the value is `false` and these methods try to compare private fields, it will fail with an exception.
+  ///
+  /// @param allowComparingPrivateFields allow private fields comparison. Default is
+  ///          {@value org.assertj.core.configuration.Configuration#ALLOW_COMPARING_PRIVATE_FIELDS}.
   public static void setAllowComparingPrivateFields(boolean allowComparingPrivateFields) {
     FieldSupport.comparison().setAllowUsingPrivateFields(allowComparingPrivateFields);
   }
@@ -2354,21 +2373,21 @@ public class Assertions implements InstanceOfAssertFactories {
     return new TemporalUnitLessThanOffset(duration.toNanos(), ChronoUnit.NANOS);
   }
 
-  /**
-   * Assertions entry point for {@link TemporalUnitOffset} with strict less than condition
-   * to use with {@code isCloseTo} temporal assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> LocalTime _07_10 = LocalTime.of(7, 10);
-   * LocalTime _07_12 = LocalTime.of(7, 12);
-   * assertThat(_07_10).isCloseTo(_07_12, byLessThan(5, ChronoUnit.MINUTES));</code></pre>
-   *
-   * @param value the value of the offset.
-   * @param unit the {@link TemporalUnit} of the offset.
-   * @return the created {@code Offset}.
-   * @since 3.7.0
-   * @see #within(long, TemporalUnit)
-   */
+  /// Assertions entry point for [TemporalUnitOffset] with strict less than condition
+  /// to use with `isCloseTo` temporal assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// LocalTime _07_10 = LocalTime.of(7, 10);
+  /// LocalTime _07_12 = LocalTime.of(7, 12);
+  /// assertThat(_07_10).isCloseTo(_07_12, byLessThan(5, ChronoUnit.MINUTES));
+  /// ```
+  ///
+  /// @param value the value of the offset.
+  /// @param unit the [TemporalUnit] of the offset.
+  /// @return the created `Offset`.
+  /// @see #within(long, TemporalUnit)
+  /// @since 3.7.0
   public static TemporalUnitOffset byLessThan(long value, TemporalUnit unit) {
     return new TemporalUnitLessThanOffset(value, unit);
   }
@@ -2679,32 +2698,27 @@ public class Assertions implements InstanceOfAssertFactories {
     return Files.contentOf(file, charsetName);
   }
 
-  /**
-   * Loads the text content of a file with the {@link Charset#defaultCharset() default charset},
-   * so that it can be passed to {@link #assertThat(String)}.
-   * <p>
-   * Note that this will load the entire file in memory; for larger files, there might be a more efficient alternative
-   * with {@link #assertThat(File)}.
-   * </p>
-   *
-   * @param file the file.
-   * @return the content of the file.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   */
+  /// Loads the text content of a file with the [default charset][Charset#defaultCharset()],
+  /// so that it can be passed to [#assertThat(String)].
+  ///
+  /// Note that this will load the entire file in memory; for larger files, there might be a more efficient alternative
+  /// with [#assertThat(File)].
+  ///
+  /// @param file the file.
+  /// @return the content of the file.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
   public static String contentOf(File file) {
     return Files.contentOf(file, Charset.defaultCharset());
   }
 
-  /**
-   * Loads the text content of a file into a list of strings with the {@link Charset#defaultCharset() default charset},
-   * each string corresponding to a line.
-   * The line endings are either \n, \r or \r\n.
-   *
-   * @param file the file.
-   * @return the content of the file.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   */
+  /// Loads the text content of a file into a list of strings with the [default charset][Charset#defaultCharset()],
+  /// each string corresponding to a line.
+  /// The line endings are either \\n, \\r or \\r\\n.
+  ///
+  /// @param file the file.
+  /// @return the content of the file.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
   public static List<String> linesOf(File file) {
     return Files.linesOf(file, Charset.defaultCharset());
   }
@@ -2733,18 +2747,15 @@ public class Assertions implements InstanceOfAssertFactories {
     return Files.linesOf(file, charsetName);
   }
 
-  /**
-   * Loads the text content of a file at a given path into a list of strings with the {@link Charset#defaultCharset() default charset},
-   * each string corresponding to a line.
-   * The line endings are either \n, \r or \r\n.
-   *
-   * @param path the path.
-   * @return the content of the file at the given path.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   *
-   * @since 3.23.0
-   */
+  /// Loads the text content of a file at a given path into a list of strings with the
+  /// [default charset][Charset#defaultCharset()], each string corresponding to a line. The line endings are either \\n,
+  /// \\r or \\r\\n.
+  ///
+  /// @param path the path.
+  /// @return the content of the file at the given path.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.23.0
   public static List<String> linesOf(Path path) {
     return Paths.linesOf(path, Charset.defaultCharset());
   }
@@ -2805,31 +2816,26 @@ public class Assertions implements InstanceOfAssertFactories {
     return URLs.contentOf(url, charsetName);
   }
 
-  /**
-   * Loads the text content of a URL with the {@link Charset#defaultCharset() default charset}, so that it can be passed to
-   * {@link #assertThat(String)}.
-   * <p>
-   * Note that this will load the entire file in memory; for larger files.
-   * </p>
-   *
-   * @param url the URL.
-   * @return the content of the file.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   */
+  /// Loads the text content of a URL with the [default charset][Charset#defaultCharset()], so that it can be passed to
+  /// [#assertThat(String)].
+  ///
+  /// Note that this will load the entire file in memory; for larger files.
+  ///
+  /// @param url the URL.
+  /// @return the content of the file.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
   public static String contentOf(URL url) {
     return URLs.contentOf(url, Charset.defaultCharset());
   }
 
-  /**
-   * Loads the text content of a URL into a list of strings with the {@link Charset#defaultCharset() default charset},
-   * each string corresponding to a line.
-   * The line endings are either \n, \r or \r\n.
-   *
-   * @param url the URL.
-   * @return the content of the file.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   */
+  /// Loads the text content of a URL into a list of strings with the [default charset][Charset#defaultCharset()],
+  /// each string corresponding to a line.
+  /// The line endings are either \\n, \\r or \\r\\n.
+  ///
+  /// @param url the URL.
+  /// @return the content of the file.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
   public static List<String> linesOf(URL url) {
     return URLs.linesOf(url, Charset.defaultCharset());
   }
@@ -2862,49 +2868,48 @@ public class Assertions implements InstanceOfAssertFactories {
   // Date formatting methods : not assertions but here to have a single entry point to all AssertJ features.
   // --------------------------------------------------------------------------------------------------
 
-  /**
-   * Add the given date format to the ones used to parse date String in String based Date assertions like
-   * {@link org.assertj.core.api.AbstractDateAssert#isEqualTo(String)}.
-   * <p>
-   * User date formats are used before default ones in the order they have been registered (first registered, first
-   * used).
-   * <p>
-   * AssertJ is gonna use any date formats registered with one of these methods :
-   * <ul>
-   * <li>{@link org.assertj.core.api.AbstractDateAssert#withDateFormat(String)}</li>
-   * <li>{@link org.assertj.core.api.AbstractDateAssert#withDateFormat(java.text.DateFormat)}</li>
-   * <li>{@link #registerCustomDateFormat(java.text.DateFormat)}</li>
-   * <li>{@link #registerCustomDateFormat(String)}</li>
-   * </ul>
-   * <p>
-   * Beware that AssertJ will use the newly registered format for <b>all remaining Date assertions in the test suite</b>
-   * <p>
-   * To revert to default formats only, call {@link #useDefaultDateFormatsOnly()} or
-   * {@link org.assertj.core.api.AbstractDateAssert#withDefaultDateFormatsOnly()}.
-   * <p>
-   * Code examples:
-   * <pre><code class='java'> Date date = ... // set to 2003 April the 26th
-   * assertThat(date).isEqualTo("2003-04-26");
-   *
-   * try {
-   *   // date with a custom format : failure since the default formats don't match.
-   *   assertThat(date).isEqualTo("2003/04/26");
-   * } catch (AssertionError e) {
-   *   assertThat(e).hasMessage("Failed to parse 2003/04/26 with any of these date formats: " +
-   *                            "[yyyy-MM-dd'T'HH:mm:ss.SSSX, yyyy-MM-dd'T'HH:mm:ss.SSS, " +
-   *                            "yyyy-MM-dd'T'HH:mm:ssX, " +
-   *                            "yyyy-MM-dd'T'HH:mm:ss, yyyy-MM-dd]");
-   * }
-   *
-   * // registering a custom date format to make the assertion pass
-   * registerCustomDateFormat(new SimpleDateFormat("yyyy/MM/dd")); // registerCustomDateFormat("yyyy/MM/dd") would work to.
-   * assertThat(date).isEqualTo("2003/04/26");
-   *
-   * // the default formats are still available and should work
-   * assertThat(date).isEqualTo("2003-04-26");</code></pre>
-   *
-   * @param userCustomDateFormat the new Date format used for String based Date assertions.
-   */
+  /// Add the given date format to the ones used to parse date String in String based Date assertions like
+  /// [org.assertj.core.api.AbstractDateAssert#isEqualTo(String)].
+  ///
+  /// User date formats are used before default ones in the order they have been registered (first registered, first
+  /// used).
+  ///
+  /// AssertJ is gonna use any date formats registered with one of these methods :
+  ///
+  /// - [org.assertj.core.api.AbstractDateAssert#withDateFormat(String)]
+  /// - [org.assertj.core.api.AbstractDateAssert#withDateFormat(java.text.DateFormat)]
+  /// - [#registerCustomDateFormat(java.text.DateFormat)]
+  /// - [#registerCustomDateFormat(String)]
+  ///
+  /// Beware that AssertJ will use the newly registered format for **all remaining Date assertions in the test suite**
+  ///
+  /// To revert to default formats only, call [#useDefaultDateFormatsOnly()] or
+  /// [org.assertj.core.api.AbstractDateAssert#withDefaultDateFormatsOnly()].
+  ///
+  /// Code examples:
+  /// ```java
+  /// Date date = ... // set to 2003 April the 26th
+  /// assertThat(date).isEqualTo("2003-04-26");
+  ///
+  /// try {
+  ///   // date with a custom format : failure since the default formats don't match.
+  ///   assertThat(date).isEqualTo("2003/04/26");
+  /// } catch (AssertionError e) {
+  ///   assertThat(e).hasMessage("Failed to parse 2003/04/26 with any of these date formats: " +
+  ///                            "[yyyy-MM-dd'T'HH:mm:ss.SSSX, yyyy-MM-dd'T'HH:mm:ss.SSS, " +
+  ///                            "yyyy-MM-dd'T'HH:mm:ssX, " +
+  ///                            "yyyy-MM-dd'T'HH:mm:ss, yyyy-MM-dd]");
+  /// }
+  ///
+  /// // registering a custom date format to make the assertion pass
+  /// registerCustomDateFormat(new SimpleDateFormat("yyyy/MM/dd")); // registerCustomDateFormat("yyyy/MM/dd") would work to.
+  /// assertThat(date).isEqualTo("2003/04/26");
+  ///
+  /// // the default formats are still available and should work
+  /// assertThat(date).isEqualTo("2003-04-26");
+  /// ```
+  ///
+  /// @param userCustomDateFormat the new Date format used for String based Date assertions.
   public static void registerCustomDateFormat(DateFormat userCustomDateFormat) {
     AbstractDateAssert.registerCustomDateFormat(userCustomDateFormat);
   }
@@ -2955,31 +2960,27 @@ public class Assertions implements InstanceOfAssertFactories {
     AbstractDateAssert.registerCustomDateFormat(userCustomDateFormatPattern);
   }
 
-  /**
-   * Remove all registered custom date formats =&gt; use only the defaults date formats to parse string as date.
-   * <p>
-   * Beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   */
+  /// Remove all registered custom date formats => use only the defaults date formats to parse string as date.
+  ///
+  /// Beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [java.sql.Timestamp] format as supported by [java.sql.Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
   public static void useDefaultDateFormatsOnly() {
     AbstractDateAssert.useDefaultDateFormatsOnly();
   }
@@ -3050,17 +3051,15 @@ public class Assertions implements InstanceOfAssertFactories {
     return IterableAssert.assertThatIterable(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link IterableAssert}</code>.
-   * <p>
-   * Use this over {@link #assertThat(Iterable)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assertThat</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [IterableAssert].
+  ///
+  /// Use this over [#assertThat(Iterable)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assertThat` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <ELEMENT> IterableAssert<ELEMENT> assertThatIterable(Iterable<? extends ELEMENT> actual) {
     return assertThat(actual);
   }
@@ -3089,17 +3088,15 @@ public class Assertions implements InstanceOfAssertFactories {
     return IteratorAssert.assertThatIterator(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link IteratorAssert}</code>.
-   * <p>
-   * Use this over {@link #assertThat(Iterator)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assertThat</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [IteratorAssert].
+  ///
+  /// Use this over [#assertThat(Iterator)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assertThat` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <ELEMENT> IteratorAssert<ELEMENT> assertThatIterator(Iterator<? extends ELEMENT> actual) {
     return assertThat(actual);
   }
@@ -3114,54 +3111,46 @@ public class Assertions implements InstanceOfAssertFactories {
     return CollectionAssert.assertThatCollection(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link CollectionAssert}</code>.
-   * <p>
-   * Use this over {@link #assertThat(Collection)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assertThat</code> for.
-   *
-   * @param <E> the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [CollectionAssert].
+  ///
+  /// Use this over [#assertThat(Collection)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assertThat` for.
+  ///
+  /// @param <E> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <E> AbstractCollectionAssert<?, Collection<? extends E>, E, ObjectAssert<E>> assertThatCollection(Collection<? extends E> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link HashSetAssert}</code>.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [HashSetAssert].
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static <ELEMENT> HashSetAssert<ELEMENT> assertThat(HashSet<? extends ELEMENT> actual) {
     return new HashSetAssert<>(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code>.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ListAssert].
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static <ELEMENT> ListAssert<ELEMENT> assertThat(List<? extends ELEMENT> actual) {
     return ListAssert.assertThatList(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code>.
-   * <p>
-   * Use this over {@link #assertThat(List)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assertThat</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [ListAssert].
+  ///
+  /// Use this over [#assertThat(List)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assertThat` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <ELEMENT> ListAssert<ELEMENT> assertThatList(List<? extends ELEMENT> actual) {
     return assertThat(actual);
   }
@@ -3205,72 +3194,89 @@ public class Assertions implements InstanceOfAssertFactories {
     return ListAssert.assertThatStream(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> from the given {@link Stream}.
-   * <p>
-   * Use this over {@link #assertThat(Stream)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assertThat</code> for.
-   * <p>
-   * <b>Be aware that the {@code Stream} under test will be converted to a {@code List} when an assertions require to inspect its content.
-   * Once this is done the {@code Stream} can't reused as it would have been consumed.</b>
-   * <p>
-   * Calling multiple methods on the returned {@link ListAssert} is safe as it only interacts with the {@link List} built from the {@link Stream}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // you can chain multiple assertions on the Stream as it is converted to a List
-   * assertThat(Stream.of(1, 2, 3)).contains(1)
-   *                               .doesNotContain(42);</code></pre>
-   * <p>
-   * The following assertion fails as the Stream under test is converted to a List before being compared to the expected Stream:
-   * <pre><code class='java'> // FAIL: the Stream under test is converted to a List and compared to a Stream but a List is not a Stream.
-   * assertThat(Stream.of(1, 2, 3)).isEqualTo(Stream.of(1, 2, 3));</code></pre>
-   * <p>
-   * These assertions succeed as {@code isEqualTo} and {@code isSameAs} checks references which does not require to convert the Stream to a List.
-   * <pre><code class='java'> // The following assertions succeed as it only performs reference checking which does not require to convert the Stream to a List
-   * Stream&lt;Integer&gt; stream = Stream.of(1, 2, 3);
-   * assertThat(stream).isEqualTo(stream)
-   *                   .isSameAs(stream);</code></pre>
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [ListAssert] from the given [Stream].
+  ///
+  /// Use this over [#assertThat(Stream)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assertThat` for.
+  ///
+  /// **Be aware that the `Stream` under test will be converted to a `List` when an assertions require to inspect its
+  /// content. Once this is done the `Stream` can't reused as it would have been consumed.**
+  ///
+  /// Calling multiple methods on the returned [ListAssert] is safe as it only interacts with the [List] built from the
+  /// [Stream].
+  ///
+  /// Examples:
+  /// ```java
+  /// // you can chain multiple assertions on the Stream as it is converted to a List
+  /// assertThat(Stream.of(1, 2, 3)).contains(1)
+  ///                               .doesNotContain(42);
+  /// ```
+  ///
+  /// The following assertion fails as the Stream under test is converted to a List before being compared to the
+  /// expected Stream:
+  /// ```java
+  /// // FAIL: the Stream under test is converted to a List and compared to a Stream but a List is not a Stream.
+  /// assertThat(Stream.of(1, 2, 3)).isEqualTo(Stream.of(1, 2, 3));
+  /// ```
+  ///
+  /// These assertions succeed as `isEqualTo` and `isSameAs` checks references which does not require to convert the
+  /// Stream to a List.
+  /// ```java
+  /// // The following assertions succeed as it only performs reference checking which does not require to convert the Stream to a
+  /// // List
+  /// Stream<Integer> stream = Stream.of(1, 2, 3);
+  /// assertThat(stream).isEqualTo(stream)
+  ///                   .isSameAs(stream);
+  /// ```
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <ELEMENT> ListAssert<ELEMENT> assertThatStream(Stream<? extends ELEMENT> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Verifies that at least one of the executables does not fail.
-   * <p>
-   * This allows users to perform OR like assertions or just verify that at least one of the executables does not fail.
-   * <p>
-   * This is similar in intent to {@link org.assertj.core.api.AbstractAssert#satisfiesAnyOf(Consumer[]) satisfiesAnyOf},
-   * but useful for cases where there is no object under test and only the behavior of code blocks (executables) is being verified.
-   * <p>
-   * If all the executables fail,
-   * an {@link AssertionError} is thrown with a message listing all the stack traces of the thrown exceptions,
-   * numbered by the indices of the executables in the array.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Executable[] executablesWithOneNotFailing = new Executable[] {
-   *   () -> { throw new Throwable("Failure message 1"); },
-   *   () -> { throw new Throwable("Failure message 2"); },
-   *   () -> {}
-   * };
-   * // assertion succeeds:
-   * assertAny(executablesWithOneNotFailing);
-   *
-   * Executable[] allFailingExecutables = new Executable[] {
-   *   () -> { throw new Throwable("Failure message 1"); },
-   *   () -> { throw new Throwable("Failure message 2"); }
-   * };
-   * // assertion fails:
-   * assertAny(allFailingExecutables); </code></pre>
-   *
-   * @param executables the group of executables to execute, must not be null.
-   * @throws IllegalArgumentException if any of the executables is null.
-   */
+  /// Verifies that at least one of the executables does not fail.
+  ///
+  /// This allows users to perform OR like assertions or just verify that at least one of the executables does not fail.
+  ///
+  /// This is similar in intent to [satisfiesAnyOf][org.assertj.core.api.AbstractAssert#satisfiesAnyOf(Consumer\[\])],
+  /// but useful for cases where there is no object under test and only the behavior of code blocks (executables) is
+  /// being verified.
+  ///
+  /// If all the executables fail,
+  /// an [AssertionError] is thrown with a message listing all the stack traces of the thrown exceptions,
+  /// numbered by the indices of the executables in the array.
+  ///
+  /// Example:
+  /// ```java
+  /// Executable[] executablesWithOneNotFailing = new Executable[] {
+  ///     () -> {
+  ///       throw new Throwable("Failure message 1");
+  ///     },
+  ///     () -> {
+  ///       throw new Throwable("Failure message 2");
+  ///     },
+  ///     () -> {}
+  /// };
+  /// // assertion succeeds:
+  /// assertAny(executablesWithOneNotFailing);
+  ///
+  /// Executable[] allFailingExecutables = new Executable[] {
+  ///     () -> {
+  ///       throw new Throwable("Failure message 1");
+  ///     },
+  ///     () -> {
+  ///       throw new Throwable("Failure message 2");
+  ///     }
+  /// };
+  /// // assertion fails:
+  /// assertAny(allFailingExecutables);
+  /// ```
+  ///
+  /// @param executables the group of executables to execute, must not be null.
+  /// @throws IllegalArgumentException if any of the executables is null.
   public static void assertAny(Executable... executables) {
     checkArgument(stream(executables).allMatch(java.util.Objects::nonNull), "No executable can be null");
     List<Throwable> exceptionsThrown = new ArrayList<>();
@@ -3292,32 +3298,40 @@ public class Assertions implements InstanceOfAssertFactories {
     throw AssertionErrorCreator.instance().assertionError(messageBuilder.toString());
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> from the given {@link DoubleStream}.
-   * <p>
-   * <b>Be aware that the {@code DoubleStream} under test will be converted to a {@code List} when an assertion requires to inspect its content.
-   * Once this is done the {@code DoubleStream} can't reused as it has already been consumed.</b>
-   * <p>
-   * Calling multiple methods on the returned {@link ListAssert} is safe as it only interacts with the {@link List} built from the {@link DoubleStream}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // you can chain multiple assertions on the DoubleStream as it is converted to a List
-   * assertThat(DoubleStream.of(1.0, 2.0, 3.0)).contains(1.0)
-   *                                           .doesNotContain(42.0);</code></pre>
-   * <p>
-   * The following assertion fails as the DoubleStream under test is converted to a List before being compared to the expected DoubleStream:
-   * <pre><code class='java'> // FAIL: the DoubleStream under test is converted to a List and compared to a DoubleStream but a List is not a DoubleStream.
-   * assertThat(DoubleStream.of(1.0, 2.0, 3.0)).isEqualTo(DoubleStream.of(1.0, 2.0, 3.0));</code></pre>
-   * <p>
-   * These assertions succeed as {@code isEqualTo} and {@code isSameAs} checks references which does not require to convert the DoubleStream to a List.
-   * <pre><code class='java'> // The following assertions succeed as it only performs reference checking which does not require to convert the DoubleStream to a List
-   * DoubleStream stream = DoubleStream.of(1.0, 2.0, 3.0);
-   * assertThat(stream).isEqualTo(stream)
-   *                   .isSameAs(stream);</code></pre>
-   *
-   * @param actual the actual {@link DoubleStream} value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ListAssert] from the given [DoubleStream].
+  ///
+  /// **Be aware that the `DoubleStream` under test will be converted to a `List` when an assertion requires to inspect
+  /// its content. Once this is done the `DoubleStream` can't reused as it has already been consumed.**
+  ///
+  /// Calling multiple methods on the returned [ListAssert] is safe as it only interacts with the [List] built from the
+  /// [DoubleStream].
+  ///
+  /// Examples:
+  /// ```java
+  /// // you can chain multiple assertions on the DoubleStream as it is converted to a List
+  /// assertThat(DoubleStream.of(1.0, 2.0, 3.0)).contains(1.0)
+  ///                                           .doesNotContain(42.0);
+  /// ```
+  ///
+  /// The following assertion fails as the DoubleStream under test is converted to a List before being compared to the
+  /// expected DoubleStream:
+  /// ```java
+  /// // FAIL: the DoubleStream under test is converted to a List and compared to a DoubleStream but a List is not a DoubleStream.
+  /// assertThat(DoubleStream.of(1.0, 2.0, 3.0)).isEqualTo(DoubleStream.of(1.0, 2.0, 3.0));
+  /// ```
+  ///
+  /// These assertions succeed as `isEqualTo` and `isSameAs` checks references which does not require to convert the
+  /// DoubleStream to a List.
+  /// ```java
+  /// // The following assertions succeed as it only performs reference checking which does not require to convert the DoubleStream
+  /// // to a List
+  /// DoubleStream stream = DoubleStream.of(1.0, 2.0, 3.0);
+  /// assertThat(stream).isEqualTo(stream)
+  ///                   .isSameAs(stream);
+  /// ```
+  ///
+  /// @param actual the actual [DoubleStream] value.
+  /// @return the created assertion object.
   public static ListAssert<Double> assertThat(DoubleStream actual) {
     return ListAssert.assertThatDoubleStream(actual);
   }
@@ -3422,16 +3436,14 @@ public class Assertions implements InstanceOfAssertFactories {
     return PathAssert.assertThatPath(actual);
   }
 
-  /**
-   * Creates a new instance of {@link PathAssert}
-   * <p>
-   * Use this over {@link #assertThat(Path)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assertThat</code> for.
-   *
-   * @param actual the path to test
-   * @return the created assertion object
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [PathAssert]
+  ///
+  /// Use this over [#assertThat(Path)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assertThat` for.
+  ///
+  /// @param actual the path to test
+  /// @return the created assertion object
+  /// @since 3.23.0
   public static AbstractPathAssert<?> assertThatPath(Path actual) {
     return assertThat(actual);
   }
@@ -3459,18 +3471,16 @@ public class Assertions implements InstanceOfAssertFactories {
     return new GenericComparableAssert<>(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link UniversalComparableAssert}</code> with
-   * standard comparison semantics.
-   * <p>
-   * Use this over {@link #assertThat(Comparable)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assertThat</code> for.
-   *
-   * @param <T> the type of actual.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [UniversalComparableAssert] with
+  /// standard comparison semantics.
+  ///
+  /// Use this over [#assertThat(Comparable)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assertThat` for.
+  ///
+  /// @param <T> the type of actual.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <T> AbstractUniversalComparableAssert<?, T> assertThatComparable(Comparable<T> actual) {
     return new UniversalComparableAssert<>(actual);
   }
@@ -3614,13 +3624,13 @@ public class Assertions implements InstanceOfAssertFactories {
     StandardRepresentation.registerFormatterForType(type, formatter);
   }
 
-  /**
-   * Reset the representation being used to the one from the {@link Configuration} to revert the effect of calling {@link #useRepresentation(Representation)}.
-   * <p>
-   * Unless a specific {@link Configuration} is in use, this method resets the representation to the {@link StandardRepresentation}.
-   *
-   * @since 2.5.0 / 3.5.0
-   */
+  /// Reset the representation being used to the one from the [org.assertj.core.configuration.Configuration] to revert
+  /// the effect of calling [#useRepresentation(Representation)].
+  ///
+  /// Unless a specific [org.assertj.core.configuration.Configuration] is in use, this method resets the representation
+  /// to the [StandardRepresentation].
+  ///
+  /// @since 2.5.0 / 3.5.0
   public static void useDefaultRepresentation() {
     AbstractAssert.setCustomRepresentation(CONFIGURATION_PROVIDER.representation());
   }

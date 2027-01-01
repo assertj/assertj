@@ -18,7 +18,6 @@ package org.assertj.core.api;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.UncheckedIOException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.net.URI;
@@ -26,7 +25,6 @@ import java.net.URL;
 import java.nio.charset.Charset;
 import java.nio.file.Path;
 import java.sql.SQLException;
-import java.sql.Timestamp;
 import java.text.DateFormat;
 import java.time.Duration;
 import java.time.Instant;
@@ -82,13 +80,10 @@ import java.util.stream.Stream;
 import org.assertj.core.annotation.CanIgnoreReturnValue;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
-import org.assertj.core.api.filter.FilterOperator;
 import org.assertj.core.api.filter.InFilter;
 import org.assertj.core.api.filter.NotFilter;
 import org.assertj.core.api.filter.NotInFilter;
 import org.assertj.core.api.throwing.ThrowingSupplier;
-import org.assertj.core.condition.AllOf;
-import org.assertj.core.condition.AnyOf;
 import org.assertj.core.condition.DoesNotHave;
 import org.assertj.core.condition.Not;
 import org.assertj.core.configuration.Configuration;
@@ -101,11 +96,7 @@ import org.assertj.core.description.Description;
 import org.assertj.core.groups.Properties;
 import org.assertj.core.groups.Tuple;
 import org.assertj.core.internal.annotation.Contract;
-import org.assertj.core.presentation.BinaryRepresentation;
-import org.assertj.core.presentation.HexadecimalRepresentation;
 import org.assertj.core.presentation.Representation;
-import org.assertj.core.presentation.StandardRepresentation;
-import org.assertj.core.presentation.UnicodeRepresentation;
 
 /**
  * Behavior-driven development style entry point for assertion methods for different types. Each method in this class is a static factory
@@ -190,113 +181,93 @@ public class BDDAssertions extends Assertions {
    */
   public static final BDDAssertions and = new BDDAssertions();
 
-  /**
-   * Create assertion for {@link Predicate}.
-   *
-   * @param actual the actual value.
-   * @param <T>    the type of the value contained in the {@link Predicate}.
-   * @return the created assertion object.
-   * @since 3.5.0
-   */
+  /// Create assertion for [Predicate].
+  ///
+  /// @param actual the actual value.
+  /// @param <T> the type of the value contained in the [Predicate].
+  /// @return the created assertion object.
+  /// @since 3.5.0
   public static <T> PredicateAssert<T> then(Predicate<T> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link Predicate}.
-   * <p>
-   * Use this over {@link #then(Predicate)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param actual the actual value.
-   * @param <T>    the type of the value contained in the {@link Predicate}.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Create assertion for [Predicate].
+  ///
+  /// Use this over [#then(Predicate)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param actual the actual value.
+  /// @param <T> the type of the value contained in the [Predicate].
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <T> PredicateAssert<T> thenPredicate(Predicate<T> actual) {
     return then(actual);
   }
 
-  /**
-   * Create assertion for {@link IntPredicate}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.5.0
-   */
+  /// Create assertion for [IntPredicate].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.5.0
   public static IntPredicateAssert then(IntPredicate actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link LongPredicate}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.5.0
-   */
+  /// Create assertion for [LongPredicate].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.5.0
   public static LongPredicateAssert then(LongPredicate actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link DoublePredicate}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.5.0
-   */
+  /// Create assertion for [DoublePredicate].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.5.0
   public static DoublePredicateAssert then(DoublePredicate actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link java.util.Optional}.
-   *
-   * @param <VALUE>  the type of the value contained in the {@link java.util.Optional}.
-   * @param optional the actual value.
-   * @return the created assertion object.
-   */
+  /// Create assertion for [java.util.Optional].
+  ///
+  /// @param <VALUE> the type of the value contained in the [java.util.Optional].
+  /// @param optional the actual value.
+  /// @return the created assertion object.
   public static <VALUE> OptionalAssert<VALUE> then(Optional<VALUE> optional) {
     return assertThat(optional);
   }
 
-  /**
-   * Create assertion for {@link java.util.OptionalInt}.
-   *
-   * @param optional the actual value.
-   * @return the created assertion object.
-   */
+  /// Create assertion for [java.util.OptionalInt].
+  ///
+  /// @param optional the actual value.
+  /// @return the created assertion object.
   public static OptionalIntAssert then(OptionalInt optional) {
     return assertThat(optional);
   }
 
-  /**
-   * Create assertion for {@link java.util.OptionalLong}.
-   *
-   * @param optional the actual value.
-   * @return the created assertion object.
-   */
+  /// Create assertion for [java.util.OptionalLong].
+  ///
+  /// @param optional the actual value.
+  /// @return the created assertion object.
   public static OptionalLongAssert then(OptionalLong optional) {
     return assertThat(optional);
   }
 
-  /**
-   * Create assertion for {@link java.util.regex.Matcher}
-   *
-   * @param actual the actual matcher
-   * @return the created assertion object.
-   */
+  /// Create assertion for [java.util.regex.Matcher]
+  ///
+  /// @param actual the actual matcher
+  /// @return the created assertion object.
   public static MatcherAssert then(Matcher actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link java.util.OptionalDouble}.
-   *
-   * @param optional the actual value.
-   * @return the created assertion object.
-   */
+  /// Create assertion for [java.util.OptionalDouble].
+  ///
+  /// @param optional the actual value.
+  /// @return the created assertion object.
   public static OptionalDoubleAssert then(OptionalDouble optional) {
     return assertThat(optional);
   }
@@ -449,104 +420,93 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.GenericComparableAssert}</code> with
-   * standard comparison semantics.
-   *
-   * @param <T>    the actual type
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.GenericComparableAssert] with
+  /// standard comparison semantics.
+  ///
+  /// @param <T> the actual type
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static <T extends Comparable<? super T>> AbstractComparableAssert<?, T> then(T actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link UniversalComparableAssert}</code> with
-   * standard comparison semantics.
-   * <p>
-   * Use this over {@link #then(Comparable)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param <T>    the type of actual.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [UniversalComparableAssert] with
+  /// standard comparison semantics.
+  ///
+  /// Use this over [#then(Comparable)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param <T> the type of actual.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <T> AbstractUniversalComparableAssert<?, T> thenComparable(Comparable<T> actual) {
     return assertThatComparable(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.IterableAssert}</code>.
-   *
-   * @param <T>    the actual elements type
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.IterableAssert].
+  ///
+  /// @param <T> the actual elements type
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static <T> IterableAssert<T> then(Iterable<? extends T> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link IterableAssert}</code>.
-   * <p>
-   * Use this over {@link #then(Iterable)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual    the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [IterableAssert].
+  ///
+  /// Use this over [#then(Iterable)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <ELEMENT> IterableAssert<ELEMENT> thenIterable(Iterable<? extends ELEMENT> actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link IteratorAssert}</code>.
-   * <p>
-   * <b>Breaking change in version 3.12.0:</b> this method does not return anymore an {@link IterableAssert} but an {@link IteratorAssert}.<br>
-   * In order to access assertions from {@link IterableAssert}, use {@link IteratorAssert#toIterable()}.
-   * <p>
-   * {@link IteratorAssert} instances have limited assertions because it does not consume iterator's elements.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Iterator&lt;String&gt; bestBasketBallPlayers = getBestBasketBallPlayers();
-   *
-   * then(bestBasketBallPlayers).hasNext() // Iterator assertion
-   *                            .toIterable() // switch to Iterable assertions
-   *                            .contains("Jordan", "Magic", "Lebron"); // Iterable assertion </code></pre>
-   *
-   * @param <T>    the actual elements type
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [IteratorAssert].
+  ///
+  /// **Breaking change in version 3.12.0:** this method does not return anymore an [IterableAssert] but an
+  /// [IteratorAssert].
+  /// In order to access assertions from [IterableAssert], use [IteratorAssert#toIterable()].
+  ///
+  /// [IteratorAssert] instances have limited assertions because it does not consume iterator's elements.
+  ///
+  /// Examples:
+  /// ```java
+  /// Iterator<String> bestBasketBallPlayers = getBestBasketBallPlayers();
+  ///
+  /// then(bestBasketBallPlayers).hasNext() // Iterator assertion
+  ///                            .toIterable() // switch to Iterable assertions
+  ///                            .contains("Jordan", "Magic", "Lebron"); // Iterable assertion
+  /// ```
+  ///
+  /// @param <T> the actual elements type
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static <T> IteratorAssert<T> then(Iterator<? extends T> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link IteratorAssert}</code>.
-   * <p>
-   * Use this over {@link #then(Iterator)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual    the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [IteratorAssert].
+  ///
+  /// Use this over [#then(Iterator)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <ELEMENT> IteratorAssert<ELEMENT> thenIterator(Iterator<? extends ELEMENT> actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.DoubleAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.DoubleAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractDoubleAssert<?> then(double actual) {
     return assertThat(actual);
   }
@@ -604,28 +564,24 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of {@link PathAssert}
-   * <p>
-   * Use this over {@link #then(Path)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param actual the path to test
-   * @return the created assertion object
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [PathAssert]
+  ///
+  /// Use this over [#then(Path)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param actual the path to test
+  /// @return the created assertion object
+  /// @since 3.23.0
   public static AbstractPathAssert<?> thenPath(Path actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of {@link FutureAssert}
-   *
-   * @param <RESULT> the type of the value contained in the {@link java.util.concurrent.Future}.
-   * @param actual   the future to test
-   * @return the created assertion object
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Creates a new instance of [FutureAssert]
+  ///
+  /// @param <RESULT> the type of the value contained in the [java.util.concurrent.Future].
+  /// @param actual the future to test
+  /// @return the created assertion object
+  /// @since 2.7.0 / 3.7.0
   public static <RESULT> FutureAssert<RESULT> then(Future<RESULT> actual) {
     return assertThat(actual);
   }
@@ -704,66 +660,56 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link CollectionAssert}</code>.
-   *
-   * @param <E>    the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.21.0
-   */
+  /// Creates a new instance of [CollectionAssert].
+  ///
+  /// @param <E> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.21.0
   public static <E> AbstractCollectionAssert<?, Collection<? extends E>, E, ObjectAssert<E>> then(Collection<? extends E> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link CollectionAssert}</code>.
-   * <p>
-   * Use this over {@link #then(Collection)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param <E>    the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [CollectionAssert].
+  ///
+  /// Use this over [#then(Collection)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param <E> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <E> AbstractCollectionAssert<?, Collection<? extends E>, E, ObjectAssert<E>> thenCollection(Collection<? extends E> actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link HashSetAssert}</code>.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [HashSetAssert].
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static <ELEMENT> HashSetAssert<ELEMENT> then(HashSet<? extends ELEMENT> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ListAssert}</code>.
-   *
-   * @param <T>    the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.ListAssert].
+  ///
+  /// @param <T> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static <T> ListAssert<T> then(List<? extends T> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code>.
-   * <p>
-   * Use this over {@link #then(List)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual    the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [ListAssert].
+  ///
+  /// Use this over [#then(List)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <ELEMENT> ListAssert<ELEMENT> thenList(List<? extends ELEMENT> actual) {
     return then(actual);
   }
@@ -801,48 +747,40 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ObjectAssert}</code>.
-   *
-   * @param <T>    the type of the actual value.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.ObjectAssert].
+  ///
+  /// @param <T> the type of the actual value.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static <T> ObjectAssert<T> then(T actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ObjectArrayAssert}</code>.
-   *
-   * @param <T>    the actual's elements type.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.ObjectArrayAssert].
+  ///
+  /// @param <T> the actual's elements type.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static <T> ObjectArrayAssert<T> then(T[] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.Object2DArrayAssert}</code>.
-   *
-   * @param <T>    the actual's elements type.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.Object2DArrayAssert].
+  ///
+  /// @param <T> the actual's elements type.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   public static <T> Object2DArrayAssert<T> then(T[][] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.MapAssert}</code>.
-   *
-   * @param <K>    the type of keys in the map.
-   * @param <V>    the type of values in the map.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.MapAssert].
+  ///
+  /// @param <K> the type of keys in the map.
+  /// @param <V> the type of values in the map.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static <K, V> MapAssert<K, V> then(Map<K, V> actual) {
     return assertThat(actual);
   }
@@ -973,14 +911,12 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link AtomicIntegerFieldUpdater}.
-   *
-   * @param actual   the actual value.
-   * @param <OBJECT> the type of the object holding the updatable field.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicIntegerFieldUpdater].
+  ///
+  /// @param actual the actual value.
+  /// @param <OBJECT> the type of the object holding the updatable field.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   public static <OBJECT> AtomicIntegerFieldUpdaterAssert<OBJECT> then(AtomicIntegerFieldUpdater<OBJECT> actual) {
     return assertThat(actual);
   }
@@ -1012,101 +948,85 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link AtomicLongFieldUpdater}.
-   *
-   * @param actual   the actual value.
-   * @param <OBJECT> the type of the object holding the updatable field.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicLongFieldUpdater].
+  ///
+  /// @param actual the actual value.
+  /// @param <OBJECT> the type of the object holding the updatable field.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   public static <OBJECT> AtomicLongFieldUpdaterAssert<OBJECT> then(AtomicLongFieldUpdater<OBJECT> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link AtomicReference}.
-   *
-   * @param actual  the actual value.
-   * @param <VALUE> the type of the value contained in the {@link AtomicReference}.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicReference].
+  ///
+  /// @param actual the actual value.
+  /// @param <VALUE> the type of the value contained in the [AtomicReference].
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   public static <VALUE> AtomicReferenceAssert<VALUE> then(AtomicReference<VALUE> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link AtomicReferenceArray}.
-   *
-   * @param actual    the actual value.
-   * @param <ELEMENT> the type of the value contained in the {@link AtomicReferenceArray}.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicReferenceArray].
+  ///
+  /// @param actual the actual value.
+  /// @param <ELEMENT> the type of the value contained in the [AtomicReferenceArray].
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   public static <ELEMENT> AtomicReferenceArrayAssert<ELEMENT> then(AtomicReferenceArray<ELEMENT> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link AtomicReferenceFieldUpdater}.
-   *
-   * @param actual   the actual value.
-   * @param <FIELD>  the type of the field which gets updated by the {@link AtomicReferenceFieldUpdater}.
-   * @param <OBJECT> the type of the object holding the updatable field.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicReferenceFieldUpdater].
+  ///
+  /// @param actual the actual value.
+  /// @param <FIELD> the type of the field which gets updated by the [AtomicReferenceFieldUpdater].
+  /// @param <OBJECT> the type of the object holding the updatable field.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   public static <FIELD, OBJECT> AtomicReferenceFieldUpdaterAssert<FIELD, OBJECT> then(AtomicReferenceFieldUpdater<OBJECT, FIELD> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link AtomicMarkableReference}.
-   *
-   * @param actual  the actual value.
-   * @param <VALUE> the type of the value contained in the {@link AtomicMarkableReference}.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicMarkableReference].
+  ///
+  /// @param actual the actual value.
+  /// @param <VALUE> the type of the value contained in the [AtomicMarkableReference].
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   public static <VALUE> AtomicMarkableReferenceAssert<VALUE> then(AtomicMarkableReference<VALUE> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link AtomicStampedReference}.
-   *
-   * @param actual  the actual value.
-   * @param <VALUE> the type of the value contained in the {@link AtomicStampedReference}.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicStampedReference].
+  ///
+  /// @param actual the actual value.
+  /// @param <VALUE> the type of the value contained in the [AtomicStampedReference].
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   public static <VALUE> AtomicStampedReferenceAssert<VALUE> then(AtomicStampedReference<VALUE> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ThrowableAssert}</code>.
-   *
-   * @param <T>    the type of the actual throwable.
-   * @param actual the actual value.
-   * @return the created assertion Throwable.
-   */
+  /// Creates a new instance of [org.assertj.core.api.ThrowableAssert].
+  ///
+  /// @param <T> the type of the actual throwable.
+  /// @param actual the actual value.
+  /// @return the created assertion Throwable.
   public static <T extends Throwable> AbstractThrowableAssert<?, T> then(T actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ThrowableAssert}</code>.
-   * <p>
-   * This overload's purpose is to disambiguate the call for <code>{@link SQLException}</code>.
-   * Indeed, this class implements <code>{@link Iterable}</code> and is considered ambiguous.
-   *
-   * @param <T> the type of the actual SQL exception.
-   * @param actual the actual value.
-   * @return the created assertion Throwable.
-   * @since 4.0.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.ThrowableAssert].
+  ///
+  /// This overload's purpose is to disambiguate the call for [SQLException].
+  /// Indeed, this class implements [Iterable] and is considered ambiguous.
+  ///
+  /// @param <T> the type of the actual SQL exception.
+  /// @param actual the actual value.
+  /// @return the created assertion Throwable.
+  /// @since 4.0.0
   public static <T extends SQLException> AbstractThrowableAssert<?, T> then(T actual) {
     return assertThat(actual);
   }
@@ -1231,93 +1151,97 @@ public class BDDAssertions extends Assertions {
     return assertThat(catchThrowable(shouldRaiseThrowable)).as(description, args).hasBeenThrown();
   }
 
-  /**
-   * Allows to capture and then assert on a {@link Throwable} more easily when used with Java 8 lambdas.
-   *
-   * <p>
-   * Example :
-   * </p>
-   *
-   * <pre><code class='java'> ThrowingCallable callable = () -&gt; {
-   *   throw new Exception("boom!");
-   * };
-   *
-   * // assertion succeeds
-   * thenCode(callable).isInstanceOf(Exception.class)
-   *                   .hasMessageContaining("boom");
-   *
-   * // assertion fails
-   * thenCode(callable).doesNotThrowAnyException();</code></pre>
-   * <p>
-   * If the provided {@link ThrowingCallable} does not validate against next assertions, an error is immediately raised,
-   * in that case the test description provided with {@link AbstractAssert#as(String, Object...) as(String, Object...)} is not honored.<br>
-   * To use a test description, use {@link #catchThrowable(ThrowingCallable)} as shown below.
-   *
-   * <pre><code class='java'> ThrowingCallable doNothing = () -&gt; {
-   *   // do nothing
-   * };
-   *
-   * // assertion fails and "display me" appears in the assertion error
-   * thenCode(doNothing).as("display me")
-   *                    .isInstanceOf(Exception.class);
-   *
-   * // assertion will fail AND "display me" will appear in the error
-   * Throwable thrown = catchThrowable(doNothing);
-   * thenCode(thrown).as("display me")
-   *                 .isInstanceOf(Exception.class); </code></pre>
-   * <p>
-   * This method was not named {@code then} because the java compiler reported it ambiguous when used directly with a lambda :(
-   *
-   * @param shouldRaiseOrNotThrowable The {@link ThrowingCallable} or lambda with the code that should raise the throwable.
-   * @return The captured exception or <code>null</code> if none was raised by the callable.
-   * @since 3.7.0
-   */
+  /// Allows to capture and then assert on a [Throwable] more easily when used with Java 8 lambdas.
+  ///
+  /// Example :
+  ///
+  /// ```java
+  /// ThrowingCallable callable = () -> {
+  ///   throw new Exception("boom!");
+  /// };
+  ///
+  /// // assertion succeeds
+  /// thenCode(callable).isInstanceOf(Exception.class)
+  ///                   .hasMessageContaining("boom");
+  ///
+  /// // assertion fails
+  /// thenCode(callable).doesNotThrowAnyException();
+  /// ```
+  ///
+  /// If the provided [ThrowingCallable] does not validate against next assertions, an error is immediately raised, in
+  /// that case the test description provided with [as(String, Object...)][AbstractAssert#as(String, Object...)] is not
+  /// honored.
+  /// To use a test description, use [#catchThrowable(ThrowingCallable)] as shown below.
+  ///
+  /// ```java
+  /// ThrowingCallable doNothing = () -> {
+  ///   // do nothing
+  /// };
+  ///
+  /// // assertion fails and "display me" appears in the assertion error
+  /// thenCode(doNothing).as("display me")
+  ///                    .isInstanceOf(Exception.class);
+  ///
+  /// // assertion will fail AND "display me" will appear in the error
+  /// Throwable thrown = catchThrowable(doNothing);
+  /// thenCode(thrown).as("display me")
+  ///                 .isInstanceOf(Exception.class);
+  /// ```
+  ///
+  /// This method was not named `then` because the java compiler reported it ambiguous when used directly with a lambda
+  /// :(
+  ///
+  /// @param shouldRaiseOrNotThrowable The [ThrowingCallable] or lambda with the code that should raise the throwable.
+  /// @return The captured exception or `null` if none was raised by the callable.
+  /// @since 3.7.0
   public static AbstractThrowableAssert<?, ? extends Throwable> thenCode(ThrowingCallable shouldRaiseOrNotThrowable) {
     return assertThatCode(shouldRaiseOrNotThrowable);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ObjectAssert}</code> for any object.
-   * <p>
-   * This overload is useful, when an overloaded method of then(...) takes precedence over the generic {@link #then(Object)}.
-   * <p>
-   * Example:
-   * <p>
-   * Cast necessary because {@link #then(List)} "forgets" actual type:
-   * <pre>{@code then(new LinkedList<>(asList("abc"))).matches(list -> ((Deque<String>) list).getFirst().equals("abc")); }</pre>
-   * No cast needed, but also no additional list assertions:
-   * <pre>{@code thenObject(new LinkedList<>(asList("abc"))).matches(list -> list.getFirst().equals("abc")); }</pre>
-   *
-   * @param <T>    the type of the actual value.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.12.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.ObjectAssert] for any object.
+  ///
+  /// This overload is useful, when an overloaded method of then(...) takes precedence over the generic [#then(Object)].
+  ///
+  /// Example:
+  ///
+  /// Cast necessary because [#then(List)] "forgets" actual type:
+  /// ```text
+  /// then(new LinkedList<>(asList("abc"))).matches(list -> ((Deque<String>) list).getFirst().equals("abc"));
+  /// ```
+  /// No cast needed, but also no additional list assertions:
+  /// ```text
+  /// thenObject(new LinkedList<>(asList("abc"))).matches(list -> list.getFirst().equals("abc"));
+  /// ```
+  ///
+  /// @param <T> the type of the actual value.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.12.0
   public static <T> ObjectAssert<T> thenObject(T actual) {
     return then(actual);
   }
 
-  /**
-   * Uses the given instance as the instance under test for all the assertions expressed as the passed {@link Consumer}s.
-   * <p>
-   * This is useful to avoid repeating getting the instance to test, a bit like a <a href="https://mrhaki.blogspot.com/2009/09/groovy-goodness-with-method.html">with</a> block which turns the target into
-   * the equivalent of {@code this} (as in Groovy for example).
-   * <p>
-   * Example:
-   * <pre><code> thenWith(team.getPlayers().get(0).getStats(),
-   *            stats -&gt; assertThat(stats.pointPerGame).isGreaterThan(25.7),
-   *            stats -&gt; assertThat(stats.assistsPerGame).isGreaterThan(7.2),
-   *            stats -&gt; assertThat(stats.reboundsPerGame).isBetween(9, 12)
-   *            );</code></pre>
-   * <p>
-   * {@code thenWith} is variation of {@link AbstractAssert#satisfies(Consumer[])} hopefully easier to find for some users.
-   *
-   * @param <T>          the type of the actual value.
-   * @param actual       the actual value.
-   * @param requirements to assert on the actual object - must not be null.
-   * @return the created assertion object.
-   * @since 3.20.0
-   */
+  /// Uses the given instance as the instance under test for all the assertions expressed as the passed [Consumer]s.
+  ///
+  /// This is useful to avoid repeating getting the instance to test, a bit like a
+  /// [with](https://mrhaki.blogspot.com/2009/09/groovy-goodness-with-method.html) block which turns the target into the
+  /// equivalent of `this` (as in Groovy for example).
+  ///
+  /// Example:
+  /// ```java
+  /// thenWith(team.getPlayers().get(0).getStats(),
+  ///          stats -> assertThat(stats.pointPerGame).isGreaterThan(25.7),
+  ///          stats -> assertThat(stats.assistsPerGame).isGreaterThan(7.2),
+  ///          stats -> assertThat(stats.reboundsPerGame).isBetween(9, 12));
+  /// ```
+  ///
+  /// `thenWith` is variation of [AbstractAssert#satisfies(Consumer\[\])] hopefully easier to find for some users.
+  ///
+  /// @param <T> the type of the actual value.
+  /// @param actual the actual value.
+  /// @param requirements to assert on the actual object - must not be null.
+  /// @return the created assertion object.
+  /// @since 3.20.0
   @CanIgnoreReturnValue
   @SafeVarargs
   public static <T> ObjectAssert<T> thenWith(T actual, Consumer<T>... requirements) {
@@ -1433,26 +1357,24 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link java.util.concurrent.CompletableFuture}.
-   *
-   * @param future   the actual value.
-   * @param <RESULT> the type of the value contained in the {@link java.util.concurrent.CompletableFuture}.
-   * @return the created assertion object.
-   */
+  /// Create assertion for [java.util.concurrent.CompletableFuture].
+  ///
+  /// @param future the actual value.
+  /// @param <RESULT> the type of the value contained in the [java.util.concurrent.CompletableFuture].
+  /// @return the created assertion object.
   public static <RESULT> CompletableFutureAssert<RESULT> then(CompletableFuture<RESULT> future) {
     return assertThat(future);
   }
 
-  /**
-   * Create assertion for {@link java.util.concurrent.CompletionStage} by converting it to a {@link CompletableFuture} and returning a {@link CompletableFutureAssert}.
-   * <p>
-   * If the given {@link java.util.concurrent.CompletionStage} is null, the {@link CompletableFuture} in the returned {@link CompletableFutureAssert} will also be null.
-   *
-   * @param actual   the actual value.
-   * @param <RESULT> the type of the value contained in the {@link java.util.concurrent.CompletionStage}.
-   * @return the created assertion object.
-   */
+  /// Create assertion for [java.util.concurrent.CompletionStage] by converting it to a [CompletableFuture] and
+  /// returning a [CompletableFutureAssert].
+  ///
+  /// If the given [java.util.concurrent.CompletionStage] is null, the [CompletableFuture] in the returned
+  /// [CompletableFutureAssert] will also be null.
+  ///
+  /// @param actual the actual value.
+  /// @param <RESULT> the type of the value contained in the [java.util.concurrent.CompletionStage].
+  /// @return the created assertion object.
   public static <RESULT> CompletableFutureAssert<RESULT> then(CompletionStage<RESULT> actual) {
     return assertThat(actual);
   }
@@ -1511,83 +1433,95 @@ public class BDDAssertions extends Assertions {
     return assertion;
   }
 
-  /**
-   * Delegates the creation of the {@link Assert} to the {@link AssertProvider#assertThat()} of the given component.
-   *
-   * <p>
-   * Read the comments on {@link AssertProvider} for an example of its usage.
-   * </p>
-   *
-   * @param <T>       the AssertProvider wrapped type.
-   * @param component the component that creates its own assert
-   * @return the associated {@link Assert} of the given component
-   */
+  /// Delegates the creation of the [Assert] to the [AssertProvider#assertThat()] of the given component.
+  ///
+  /// Read the comments on [AssertProvider] for an example of its usage.
+  ///
+  /// @param <T> the AssertProvider wrapped type.
+  /// @param component the component that creates its own assert
+  /// @return the associated [Assert] of the given component
   public static <T> T then(final AssertProvider<T> component) {
     return component.assertThat();
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> from the given {@link Stream}.
-   * <p>
-   * <b>Be aware that the {@code Stream} under test will be converted to a {@code List} when an assertions require to inspect its content.
-   * Once this is done the {@code Stream} can't reused as it would have been consumed.</b>
-   * <p>
-   * Calling multiple methods on the returned {@link ListAssert} is safe as it only interacts with the {@link List} built from the {@link Stream}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // you can chain multiple assertions on the Stream as it is converted to a List
-   * then(Stream.of(1, 2, 3)).contains(1)
-   *                         .doesNotContain(42);</code></pre>
-   * <p>
-   * The following assertion fails as the Stream under test is converted to a List before being compared to the expected Stream:
-   * <pre><code class='java'> // FAIL: the Stream under test is converted to a List and compared to a Stream but a List is not a Stream.
-   * then(Stream.of(1, 2, 3)).isEqualTo(Stream.of(1, 2, 3));</code></pre>
-   * <p>
-   * These assertions succeed as {@code isEqualTo} and {@code isSameAs} checks references which does not require to convert the Stream to a List.
-   * <pre><code class='java'> // The following assertions succeed as it only performs reference checking which does not require to convert the Stream to a List
-   * Stream&lt;Integer&gt; stream = Stream.of(1, 2, 3);
-   * then(stream).isEqualTo(stream)
-   *             .isSameAs(stream);</code></pre>
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual    the actual {@link Stream} value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ListAssert] from the given [Stream].
+  ///
+  /// **Be aware that the `Stream` under test will be converted to a `List` when an assertions require to inspect its
+  /// content. Once this is done the `Stream` can't reused as it would have been consumed.**
+  ///
+  /// Calling multiple methods on the returned [ListAssert] is safe as it only interacts with the [List] built from the
+  /// [Stream].
+  ///
+  /// Examples:
+  /// ```java
+  /// // you can chain multiple assertions on the Stream as it is converted to a List
+  /// then(Stream.of(1, 2, 3)).contains(1)
+  ///                         .doesNotContain(42);
+  /// ```
+  ///
+  /// The following assertion fails as the Stream under test is converted to a List before being compared to the
+  /// expected Stream:
+  /// ```java
+  /// // FAIL: the Stream under test is converted to a List and compared to a Stream but a List is not a Stream.
+  /// then(Stream.of(1, 2, 3)).isEqualTo(Stream.of(1, 2, 3));
+  /// ```
+  ///
+  /// These assertions succeed as `isEqualTo` and `isSameAs` checks references which does not require to convert the
+  /// Stream to a List.
+  /// ```java
+  /// // The following assertions succeed as it only performs reference checking which does not require to convert the Stream to a
+  /// // List
+  /// Stream<Integer> stream = Stream.of(1, 2, 3);
+  /// then(stream).isEqualTo(stream)
+  ///             .isSameAs(stream);
+  /// ```
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual [Stream] value.
+  /// @return the created assertion object.
   public static <ELEMENT> ListAssert<ELEMENT> then(Stream<? extends ELEMENT> actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> from the given {@link Stream}.
-   * <p>
-   * Use this over {@link #then(Stream)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   * <p>
-   * <b>Be aware that the {@code Stream} under test will be converted to a {@code List} when an assertions require to inspect its content.
-   * Once this is done the {@code Stream} can't reused as it would have been consumed.</b>
-   * <p>
-   * Calling multiple methods on the returned {@link ListAssert} is safe as it only interacts with the {@link List} built from the {@link Stream}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // you can chain multiple assertions on the Stream as it is converted to a List
-   * then(Stream.of(1, 2, 3)).contains(1)
-   *                         .doesNotContain(42);</code></pre>
-   * <p>
-   * The following assertion fails as the Stream under test is converted to a List before being compared to the expected Stream:
-   * <pre><code class='java'> // FAIL: the Stream under test is converted to a List and compared to a Stream but a List is not a Stream.
-   * then(Stream.of(1, 2, 3)).isEqualTo(Stream.of(1, 2, 3));</code></pre>
-   * <p>
-   * These assertions succeed as {@code isEqualTo} and {@code isSameAs} checks references which does not require to convert the Stream to a List.
-   * <pre><code class='java'> // The following assertions succeed as it only performs reference checking which does not require to convert the Stream to a List
-   * Stream&lt;Integer&gt; stream = Stream.of(1, 2, 3);
-   * then(stream).isEqualTo(stream)
-   *             .isSameAs(stream);</code></pre>
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual    the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [ListAssert] from the given [Stream].
+  ///
+  /// Use this over [#then(Stream)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// **Be aware that the `Stream` under test will be converted to a `List` when an assertions require to inspect its
+  /// content. Once this is done the `Stream` can't reused as it would have been consumed.**
+  ///
+  /// Calling multiple methods on the returned [ListAssert] is safe as it only interacts with the [List] built from the
+  /// [Stream].
+  ///
+  /// Examples:
+  /// ```java
+  /// // you can chain multiple assertions on the Stream as it is converted to a List
+  /// then(Stream.of(1, 2, 3)).contains(1)
+  ///                         .doesNotContain(42);
+  /// ```
+  ///
+  /// The following assertion fails as the Stream under test is converted to a List before being compared to the
+  /// expected Stream:
+  /// ```java
+  /// // FAIL: the Stream under test is converted to a List and compared to a Stream but a List is not a Stream.
+  /// then(Stream.of(1, 2, 3)).isEqualTo(Stream.of(1, 2, 3));
+  /// ```
+  ///
+  /// These assertions succeed as `isEqualTo` and `isSameAs` checks references which does not require to convert the
+  /// Stream to a List.
+  /// ```java
+  /// // The following assertions succeed as it only performs reference checking which does not require to convert the Stream to a
+  /// // List
+  /// Stream<Integer> stream = Stream.of(1, 2, 3);
+  /// then(stream).isEqualTo(stream)
+  ///             .isSameAs(stream);
+  /// ```
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   public static <ELEMENT> ListAssert<ELEMENT> thenStream(Stream<? extends ELEMENT> actual) {
     return then(actual);
   }
@@ -1706,18 +1640,18 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link SpliteratorAssert}</code> from the given {@link Spliterator}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Spliterator&lt;Integer&gt; spliterator = Stream.of(1, 2, 3).spliterator();
-   * then(spliterator).hasCharacteristics(Spliterator.SIZED); </code></pre>
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual    the spliterator to test.
-   * @return the created assertion object.
-   * @since 3.14.0
-   */
+  /// Creates a new instance of [SpliteratorAssert] from the given [Spliterator].
+  ///
+  /// Example:
+  /// ```java
+  /// Spliterator<Integer> spliterator = Stream.of(1, 2, 3).spliterator();
+  /// then(spliterator).hasCharacteristics(Spliterator.SIZED);
+  /// ```
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the spliterator to test.
+  /// @return the created assertion object.
+  /// @since 3.14.0
   public static <ELEMENT> SpliteratorAssert<ELEMENT> then(Spliterator<ELEMENT> actual) {
     return assertThat(actual);
   }
@@ -1752,150 +1686,167 @@ public class BDDAssertions extends Assertions {
     return Assertions.catchThrowable(shouldRaiseThrowable);
   }
 
-  /**
-   * Allows catching a {@link Throwable} of a specific type.
-   * <p>
-   * If no throwable is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class TextException extends Exception {
-   *   int line;
-   *   int column;
-   *
-   *   public TextException(String msg, int line, int column) {
-   *     super(msg);
-   *     this.line = line;
-   *     this.column = column;
-   *   }
-   * }
-   *
-   * TextException textException = catchThrowableOfType(() -&gt; { throw new TextException("boom!", 1, 5); },
-   *                                                    TextException.class);
-   * // assertions succeed:
-   * then(textException).hasMessage("boom!");
-   * then(textException.line).isEqualTo(1);
-   * then(textException.column).isEqualTo(5);
-   *
-   * // fails as TextException is not a RuntimeException
-   * catchThrowableOfType(RuntimeException.class, () -&gt; { throw new TextException("boom!", 1, 5); });
-   *
-   * // fails as no exception is thrown
-   * then(catchThrowableOfType( Exception.class, () -&gt; {})).isNull();</code></pre>
-   *
-   * @param <THROWABLE>          the {@link Throwable} type.
-   * @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
-   * @param type                 The type of throwable that the code is expected to raise.
-   * @return The captured throwable.
-   * @throws AssertionError if shouldRaiseThrowable did not throw any throwable.
-   */
+  /// Allows catching a [Throwable] of a specific type.
+  ///
+  /// If no throwable is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// class TextException extends Exception {
+  ///   int line;
+  ///   int column;
+  ///
+  ///   public TextException(String msg, int line, int column) {
+  ///     super(msg);
+  ///     this.line = line;
+  ///     this.column = column;
+  ///   }
+  /// }
+  ///
+  /// TextException textException = catchThrowableOfType(() -> {
+  ///   throw new TextException("boom!", 1, 5);
+  /// },
+  ///                                                    TextException.class);
+  /// // assertions succeed:
+  /// then(textException).hasMessage("boom!");
+  /// then(textException.line).isEqualTo(1);
+  /// then(textException.column).isEqualTo(5);
+  ///
+  /// // fails as TextException is not a RuntimeException
+  /// catchThrowableOfType(RuntimeException.class, () -> {
+  ///   throw new TextException("boom!", 1, 5);
+  /// });
+  ///
+  /// // fails as no exception is thrown
+  /// then(catchThrowableOfType(Exception.class, () -> {})).isNull();
+  /// ```
+  ///
+  /// @param <THROWABLE> the [Throwable] type.
+  /// @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
+  /// @param type The type of throwable that the code is expected to raise.
+  /// @return The captured throwable.
+  /// @throws AssertionError if shouldRaiseThrowable did not throw any throwable.
   public static <THROWABLE extends Throwable> THROWABLE catchThrowableOfType(Class<THROWABLE> type,
                                                                              ThrowingCallable shouldRaiseThrowable) {
     return ThrowableAssert.catchThrowableOfType(type, shouldRaiseThrowable);
   }
 
-  /**
-   * Allows catching an instance of {@link Exception}.
-   * <p>
-   * If no {@link Exception} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * Exception exception = catchException(() -&gt; {throw new Exception("boom!");});
-   * // assertions succeed
-   * then(exception).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an Exception
-   * catchException(() -&gt; {throw new Throwable("boom!");});
-   *
-   *  // fails as no exception is thrown
-   *  catchException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link Exception}.
-   * @see #catchThrowable(ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [Exception].
+  ///
+  /// If no [Exception] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// Exception exception = catchException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  /// // assertions succeed
+  /// then(exception).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an Exception
+  /// catchException(() -> {
+  ///   throw new Throwable("boom!");
+  /// });
+  ///
+  /// // fails as no exception is thrown
+  /// catchException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [Exception].
+  /// @see #catchThrowable(ThrowingCallable)
+  /// @since 3.22.0
   public static Exception catchException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(Exception.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link RuntimeException}.
-   * <p>
-   * If no {@link RuntimeException} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> RuntimeException runtimeException = catchRuntimeException(() -&gt; {throw new RuntimeException("boom!");});
-   * // assertion succeeds:
-   * then(runtimeException).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an RuntimeException
-   * catchRuntimeException(() -&gt; {throw new Exception("boom!");});
-   *
-   *  // fails as no RuntimeException is thrown
-   *  catchRuntimeException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link RuntimeException}.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [RuntimeException].
+  ///
+  /// If no [RuntimeException] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// RuntimeException runtimeException = catchRuntimeException(() -> {
+  ///   throw new RuntimeException("boom!");
+  /// });
+  /// // assertion succeeds:
+  /// then(runtimeException).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an RuntimeException
+  /// catchRuntimeException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  ///
+  /// // fails as no RuntimeException is thrown
+  /// catchRuntimeException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [RuntimeException].
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
+  /// @since 3.22.0
   public static RuntimeException catchRuntimeException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(RuntimeException.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link NullPointerException}.
-   * <p>
-   * If no {@link NullPointerException} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * NullPointerException nullPointerException = catchNullPointerException(() -&gt; {throw new NullPointerException("boom!");});
-   * // assertion succeeds:
-   * then(nullPointerException).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an NullPointerException
-   * catchNullPointerException(() -&gt; {throw new Exception("boom!");});
-   *
-   *  // fails as no NullPointerException is thrown
-   *  catchNullPointerException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link NullPointerException}.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [NullPointerException].
+  ///
+  /// If no [NullPointerException] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// NullPointerException nullPointerException = catchNullPointerException(() -> {
+  ///   throw new NullPointerException("boom!");
+  /// });
+  /// // assertion succeeds:
+  /// then(nullPointerException).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an NullPointerException
+  /// catchNullPointerException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  ///
+  /// // fails as no NullPointerException is thrown
+  /// catchNullPointerException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [NullPointerException].
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
+  /// @since 3.22.0
   public static NullPointerException catchNullPointerException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(NullPointerException.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link IllegalArgumentException}.
-   * <p>
-   * If no {@link IllegalArgumentException} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * IllegalArgumentException illegalArgumentException = catchIllegalArgumentException(() -&gt; {throw new IllegalArgumentException("boom!");});
-   * // assertion succeeds:
-   * then(illegalArgumentException).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an IllegalArgumentException
-   * catchIllegalArgumentException(() -&gt; {throw new Exception("boom!");});
-   *
-   *  // fails as no IllegalArgumentException is thrown
-   *  catchIllegalArgumentException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link IllegalArgumentException}.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [IllegalArgumentException].
+  ///
+  /// If no [IllegalArgumentException] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// IllegalArgumentException illegalArgumentException = catchIllegalArgumentException(() -> {
+  ///   throw new IllegalArgumentException("boom!");
+  /// });
+  /// // assertion succeeds:
+  /// then(illegalArgumentException).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an IllegalArgumentException
+  /// catchIllegalArgumentException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  ///
+  /// // fails as no IllegalArgumentException is thrown
+  /// catchIllegalArgumentException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [IllegalArgumentException].
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
+  /// @since 3.22.0
   public static IllegalArgumentException catchIllegalArgumentException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(IllegalArgumentException.class, throwingCallable);
   }
@@ -1931,117 +1882,129 @@ public class BDDAssertions extends Assertions {
     return catchThrowableOfType(IOException.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link ReflectiveOperationException}.
-   * <p>
-   * If no {@link ReflectiveOperationException} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * ReflectiveOperationException reflectiveOperationException = catchReflectiveOperationException(() -&gt; {throw new ReflectiveOperationException("boom!");});
-   * // assertion succeeds:
-   * then(reflectiveOperationException).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an ReflectiveOperationException
-   * catchReflectiveOperationException(() -&gt; {throw new Exception("boom!");});
-   *
-   *  // fails as no ReflectiveOperationException is thrown
-   *  catchReflectiveOperationException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link ReflectiveOperationException}.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [ReflectiveOperationException].
+  ///
+  /// If no [ReflectiveOperationException] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// ReflectiveOperationException reflectiveOperationException = catchReflectiveOperationException(() -> {
+  ///   throw new ReflectiveOperationException("boom!");
+  /// });
+  /// // assertion succeeds:
+  /// then(reflectiveOperationException).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an ReflectiveOperationException
+  /// catchReflectiveOperationException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  ///
+  /// // fails as no ReflectiveOperationException is thrown
+  /// catchReflectiveOperationException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [ReflectiveOperationException].
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
+  /// @since 3.22.0
   public static ReflectiveOperationException catchReflectiveOperationException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(ReflectiveOperationException.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link IllegalStateException}.
-   * <p>
-   * If no {@link IllegalStateException} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * IllegalStateException illegalStateException = catchIllegalStateException(() -&gt; {throw new IllegalStateException("boom!");});
-   * // assertion succeeds:
-   * then(illegalStateException).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an IllegalStateException
-   * catchIllegalStateException(() -&gt; {throw new Exception("boom!");});
-   *
-   *  // fails as no IllegalStateException is thrown
-   *  catchIllegalStateException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link IllegalStateException}.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [IllegalStateException].
+  ///
+  /// If no [IllegalStateException] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// IllegalStateException illegalStateException = catchIllegalStateException(() -> {
+  ///   throw new IllegalStateException("boom!");
+  /// });
+  /// // assertion succeeds:
+  /// then(illegalStateException).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an IllegalStateException
+  /// catchIllegalStateException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  ///
+  /// // fails as no IllegalStateException is thrown
+  /// catchIllegalStateException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [IllegalStateException].
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
+  /// @since 3.22.0
   public static IllegalStateException catchIllegalStateException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(IllegalStateException.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link IndexOutOfBoundsException}.
-   * <p>
-   * If no {@link IndexOutOfBoundsException} is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * IndexOutOfBoundsException indexOutOfBoundsException = catchIndexOutOfBoundsException(() -&gt; {throw new IndexOutOfBoundsException("boom!");});
-   * // assertion succeeds:
-   * then(indexOutOfBoundsException).hasMessage("boom!");
-   *
-   * // fails as the thrown instance is not an IndexOutOfBoundsException
-   * catchIndexOutOfBoundsException(() -&gt; {throw new Exception("boom!");});
-   *
-   *  // fails as no IndexOutOfBoundsException is thrown
-   *  catchIndexOutOfBoundsException(() -&gt; {});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception.
-   * @throws AssertionError if throwingCallable did not throw any {@link IndexOutOfBoundsException}.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [IndexOutOfBoundsException].
+  ///
+  /// If no [IndexOutOfBoundsException] is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// IndexOutOfBoundsException indexOutOfBoundsException = catchIndexOutOfBoundsException(() -> {
+  ///   throw new IndexOutOfBoundsException("boom!");
+  /// });
+  /// // assertion succeeds:
+  /// then(indexOutOfBoundsException).hasMessage("boom!");
+  ///
+  /// // fails as the thrown instance is not an IndexOutOfBoundsException
+  /// catchIndexOutOfBoundsException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  ///
+  /// // fails as no IndexOutOfBoundsException is thrown
+  /// catchIndexOutOfBoundsException(() -> {});
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception.
+  /// @throws AssertionError if throwingCallable did not throw any [IndexOutOfBoundsException].
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
+  /// @since 3.22.0
   public static IndexOutOfBoundsException catchIndexOutOfBoundsException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(IndexOutOfBoundsException.class, throwingCallable);
   }
 
-  /**
-   * Entry point to check that an exception of type T is thrown by a given {@code throwingCallable}
-   * which allows to chain assertions on the thrown exception.
-   * <p>
-   * Example:
-   * <pre><code class='java'> thenExceptionOfType(IOException.class)
-   *           .isThrownBy(() -&gt; { throw new IOException("boom!"); })
-   *           .withMessage("boom!"); </code></pre>
-   * <p>
-   * This method is more or less the same of {@link #thenThrownBy(ThrowingCallable)} but in a more natural way.
-   *
-   * @param <T>           the exception type.
-   * @param exceptionType the exception type class.
-   * @return the created {@link ThrowableTypeAssert}.
-   */
+  /// Entry point to check that an exception of type T is thrown by a given `throwingCallable`
+  /// which allows to chain assertions on the thrown exception.
+  ///
+  /// Example:
+  /// ```java
+  /// thenExceptionOfType(IOException.class).isThrownBy(() -> {
+  ///   throw new IOException("boom!");
+  /// })
+  ///                                       .withMessage("boom!");
+  /// ```
+  ///
+  /// This method is more or less the same of [#thenThrownBy(ThrowingCallable)] but in a more natural way.
+  ///
+  /// @param <T> the exception type.
+  /// @param exceptionType the exception type class.
+  /// @return the created [ThrowableTypeAssert].
   public static <T extends Throwable> ThrowableTypeAssert<T> thenExceptionOfType(final Class<? extends T> exceptionType) {
     return assertThatExceptionOfType(exceptionType);
   }
 
-  /**
-   * Entry point to check that no exception of any type is thrown by a given {@code throwingCallable}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>thenNoException().isThrownBy(() -&gt; { System.out.println("OK"); });</code></pre>
-   * <p>
-   * This method is more or less the same of {@code thenCode(...).doesNotThrowAnyException();} but in a more natural way.
-   *
-   * @return the created {@link NotThrownAssert}.
-   * @since 3.17.0
-   */
+  /// Entry point to check that no exception of any type is thrown by a given `throwingCallable`.
+  ///
+  /// Example:
+  /// ```java
+  /// thenNoException().isThrownBy(() -> {
+  ///   System.out.println("OK");
+  /// });
+  /// ```
+  ///
+  /// This method is more or less the same of `thenCode(...).doesNotThrowAnyException();` but in a more natural way.
+  ///
+  /// @return the created [NotThrownAssert].
+  /// @since 3.17.0
   public static NotThrownAssert thenNoException() {
     return assertThatNoException();
   }
@@ -2110,27 +2073,23 @@ public class BDDAssertions extends Assertions {
   // fail methods : not assertions but here to have a single entry point to all AssertJ features.
   // -------------------------------------------------------------------------------------------------
 
-  /**
-   * Sets whether we remove elements related to AssertJ from assertion error stack trace.
-   * <p>
-   * Default is {@value org.assertj.core.configuration.Configuration#REMOVE_ASSERTJ_RELATED_ELEMENTS_FROM_STACK_TRACE}.
-   *
-   * @param removeAssertJRelatedElementsFromStackTrace flag.
-   * @since 3.20.0
-   */
+  /// Sets whether we remove elements related to AssertJ from assertion error stack trace.
+  ///
+  /// Default is {@value org.assertj.core.configuration.Configuration#REMOVE_ASSERTJ_RELATED_ELEMENTS_FROM_STACK_TRACE}.
+  ///
+  /// @param removeAssertJRelatedElementsFromStackTrace flag.
+  /// @since 3.20.0
   public static void setRemoveAssertJRelatedElementsFromStackTrace(boolean removeAssertJRelatedElementsFromStackTrace) {
     Assertions.setRemoveAssertJRelatedElementsFromStackTrace(removeAssertJRelatedElementsFromStackTrace);
   }
 
-  /**
-   * Throws an {@link AssertionError} with the given message.
-   *
-   * @param <T>            dummy return value type
-   * @param failureMessage error message.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> fail("boom")));}.
-   * @throws AssertionError with the given message.
-   * @since 3.20.0
-   */
+  /// Throws an [AssertionError] with the given message.
+  ///
+  /// @param <T> dummy return value type
+  /// @param failureMessage error message.
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> fail("boom")));`.
+  /// @throws AssertionError with the given message.
+  /// @since 3.20.0
   @CanIgnoreReturnValue
   @Contract("_ -> fail")
   public static <T> T fail(String failureMessage) {
@@ -2152,173 +2111,173 @@ public class BDDAssertions extends Assertions {
     return Assertions.fail();
   }
 
-  /**
-   * Throws an {@link AssertionError} with the given message built as {@link String#format(String, Object...)}.
-   *
-   * @param <T>            dummy return value type
-   * @param failureMessage error message.
-   * @param args           Arguments referenced by the format specifiers in the format string.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> fail("b%s", ""oom)));}.
-   * @throws AssertionError with the given built message.
-   * @since 3.20.0
-   */
+  /// Throws an [AssertionError] with the given message built as [String#format(String, Object...)].
+  ///
+  /// @param <T> dummy return value type
+  /// @param failureMessage error message.
+  /// @param args Arguments referenced by the format specifiers in the format string.
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> fail("b%s", ""oom)));`.
+  /// @throws AssertionError with the given built message.
+  /// @since 3.20.0
   @CanIgnoreReturnValue
   @Contract("_, _ -> fail")
   public static <T> T fail(String failureMessage, Object... args) {
     return Assertions.fail(failureMessage, args);
   }
 
-  /**
-   * Throws an {@link AssertionError} with the given message and with the {@link Throwable} that caused the failure.
-   *
-   * @param <T>            dummy return value type
-   * @param failureMessage the description of the failed assertion. It can be {@code null}.
-   * @param realCause      cause of the error.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> fail("boom", cause)));}.
-   * @throws AssertionError with the given message and with the {@link Throwable} that caused the failure.
-   * @since 3.20.0
-   */
+  /// Throws an [AssertionError] with the given message and with the [Throwable] that caused the failure.
+  ///
+  /// @param <T> dummy return value type
+  /// @param failureMessage the description of the failed assertion. It can be `null`.
+  /// @param realCause cause of the error.
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> fail("boom", cause)));`.
+  /// @throws AssertionError with the given message and with the [Throwable] that caused the failure.
+  /// @since 3.20.0
   @CanIgnoreReturnValue
   @Contract("_, _ -> fail")
   public static <T> T fail(String failureMessage, Throwable realCause) {
     return Assertions.fail(failureMessage, realCause);
   }
 
-  /**
-   * Throws an {@link AssertionError} with the {@link Throwable} that caused the failure.
-   *
-   * @param <T>       dummy return value type
-   * @param realCause cause of the error.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> fail(cause)));}.
-   * @throws AssertionError with the {@link Throwable} that caused the failure.
-   */
+  /// Throws an [AssertionError] with the [Throwable] that caused the failure.
+  ///
+  /// @param <T> dummy return value type
+  /// @param realCause cause of the error.
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> fail(cause)));`.
+  /// @throws AssertionError with the [Throwable] that caused the failure.
   @CanIgnoreReturnValue
   @Contract("_ -> fail")
   public static <T> T fail(Throwable realCause) {
     return fail(null, realCause);
   }
 
-  /**
-   * Throws an {@link AssertionError} with a message explaining that a {@link Throwable} of given class was expected to be thrown
-   * but had not been.
-   *
-   * @param <T>            dummy return value type
-   * @param throwableClass the Throwable class that was expected to be thrown.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> shouldHaveThrown(IOException.class)));}.
-   * @throws AssertionError with a message explaining that a {@link Throwable} of given class was expected to be thrown but had
-   *                        not been.
-   * @since 3.20.0
-   */
+  /// Throws an [AssertionError] with a message explaining that a [Throwable] of given class was expected to be thrown
+  /// but had not been.
+  ///
+  /// @param <T> dummy return value type
+  /// @param throwableClass the Throwable class that was expected to be thrown.
+  /// @return nothing, it's just to be used in
+  ///         `doSomething(optional.orElseGet(() -> shouldHaveThrown(IOException.class)));`.
+  /// @throws AssertionError with a message explaining that a [Throwable] of given class was expected to be thrown but
+  ///           had not been.
+  /// @since 3.20.0
   @CanIgnoreReturnValue
   @Contract("_ -> fail")
   public static <T> T shouldHaveThrown(Class<? extends Throwable> throwableClass) {
     return Assertions.shouldHaveThrown(throwableClass);
   }
 
-  /**
-   * In error messages, sets the threshold when iterable/array formatting will be on one line (if their String description
-   * length &lt;= this parameter) or it will be formatted with one element per line.
-   * <p>
-   * The default value for maxLengthForSingleLineDescription is {@value Configuration#MAX_LENGTH_FOR_SINGLE_LINE_DESCRIPTION}.
-   * <p>
-   * The following array will be formatted on one line as its length &lt;= 80:
-   * <pre><code class='java'> String[] greatBooks = array("A Game of Thrones", "The Lord of the Rings", "Assassin's Apprentice");
-   * // formatted as:
-   * ["A Game of Thrones", "The Lord of the Rings", "Assassin's Apprentice"]</code></pre>
-   * whereas this array is formatted on multiple lines (one element per line)
-   *
-   * <pre><code class='java'> String[] greatBooks = array("A Game of Thrones", "The Lord of the Rings", "Assassin's Apprentice", "Guards! Guards! (Discworld)");
-   * // formatted as:
-   * ["A Game of Thrones",
-   *  "The Lord of the Rings",
-   *  "Assassin's Apprentice",
-   *  "Guards! Guards! (Discworld)"]</code></pre>
-   *
-   * @param maxLengthForSingleLineDescription the maximum length for an iterable/array to be displayed on one line
-   * @since 3.20.0
-   */
+  /// In error messages, sets the threshold when iterable/array formatting will be on one line (if their String
+  /// description length <= this parameter) or it will be formatted with one element per line.
+  ///
+  /// The default value for maxLengthForSingleLineDescription is
+  /// {@value Configuration#MAX_LENGTH_FOR_SINGLE_LINE_DESCRIPTION}.
+  ///
+  /// The following array will be formatted on one line as its length <= 80:
+  /// ```java
+  /// String[] greatBooks = array("A Game of Thrones", "The Lord of the Rings", "Assassin's Apprentice");
+  /// // formatted as:
+  /// ["A Game of Thrones", "The Lord of the Rings", "Assassin's Apprentice"]
+  /// ```
+  /// whereas this array is formatted on multiple lines (one element per line)
+  ///
+  /// ```java
+  /// String[] greatBooks = array("A Game of Thrones", "The Lord of the Rings", "Assassin's Apprentice", "Guards! Guards! (Discworld)");
+  /// // formatted as:
+  /// ["A Game of Thrones",
+  ///  "The Lord of the Rings",
+  ///  "Assassin's Apprentice",
+  ///  "Guards! Guards! (Discworld)"]
+  /// ```
+  ///
+  /// @param maxLengthForSingleLineDescription the maximum length for an iterable/array to be displayed on one line
+  /// @since 3.20.0
   public static void setMaxLengthForSingleLineDescription(int maxLengthForSingleLineDescription) {
     Assertions.setMaxLengthForSingleLineDescription(maxLengthForSingleLineDescription);
   }
 
-  /**
-   * Sets the maximum number of elements to display in error messages for iterables, arrays and map .
-   * <p>
-   * Example with a value of {@code 4}.
-   * <p>
-   * The following array will be formatted entirely as it's length is &lt;= 4:
-   * <pre><code class='java'> String[] greatBooks = array("A Game of Thrones", "The Lord of the Rings", "Assassin's Apprentice");
-   * // formatted as:
-   * ["A Game of Thrones", "The Lord of the Rings", "Assassin's Apprentice"]</code></pre>
-   * <p>
-   * whereas for this 6 elements array, only the first and last two elements are displayed (4 in total):
-   * <pre><code class='java'> String[] greatBooks = array("A Game of Thrones", "The Lord of the Rings", "Assassin's Apprentice", "Guards! Guards!", "The Lies of Locke Lamora", "Aux Ombres d’Abyme");
-   * // formatted as:
-   * ["A Game of Thrones", "The Lord of the Rings", ... "The Lies of Locke Lamora", "Aux Ombres d’Abyme"]</code></pre>
-   *
-   * @param maxElementsForPrinting the maximum elements that would be printed for iterables, arrays and maps.
-   * @since 3.20.0
-   */
+  /// Sets the maximum number of elements to display in error messages for iterables, arrays and map .
+  ///
+  /// Example with a value of `4`.
+  ///
+  /// The following array will be formatted entirely as it's length is <= 4:
+  /// ```java
+  /// String[] greatBooks = array("A Game of Thrones", "The Lord of the Rings", "Assassin's Apprentice");
+  /// // formatted as:
+  /// ["A Game of Thrones", "The Lord of the Rings", "Assassin's Apprentice"]
+  /// ```
+  ///
+  /// whereas for this 6 elements array, only the first and last two elements are displayed (4 in total):
+  /// ```java
+  /// String[] greatBooks = array("A Game of Thrones", "The Lord of the Rings", "Assassin's Apprentice", "Guards! Guards!", "The Lies of Locke Lamora", "Aux Ombres d’Abyme");
+  /// // formatted as:
+  /// ["A Game of Thrones", "The Lord of the Rings", ... "The Lies of Locke Lamora", "Aux Ombres d’Abyme"]
+  /// ```
+  ///
+  /// @param maxElementsForPrinting the maximum elements that would be printed for iterables, arrays and maps.
+  /// @since 3.20.0
   public static void setMaxElementsForPrinting(int maxElementsForPrinting) {
     Assertions.setMaxElementsForPrinting(maxElementsForPrinting);
   }
 
-  /**
-   * Enable/disable printing assertions description to the console (disabled by default).
-   * <p>
-   * The printed assertions description include all the successful assertions description and respectively the first failed one for standard assertions and all failed ones for soft assertions.
-   * <p>
-   * If you want to process the description differently, create a {@link Consumer Consumer&lt;Description&gt;} and register it with {@link #setDescriptionConsumer(Consumer)}.
-   *
-   * @param printAssertionsDescription whether to print assertions description.
-   * @since 3.20.0
-   */
+  /// Enable/disable printing assertions description to the console (disabled by default).
+  ///
+  /// The printed assertions description include all the successful assertions description and respectively the first
+  /// failed one for standard assertions and all failed ones for soft assertions.
+  ///
+  /// If you want to process the description differently, create a [Consumer\<Description>][Consumer] and register it
+  /// with [#setDescriptionConsumer(Consumer)].
+  ///
+  /// @param printAssertionsDescription whether to print assertions description.
+  /// @since 3.20.0
   public static void setPrintAssertionsDescription(boolean printAssertionsDescription) {
     Assertions.setPrintAssertionsDescription(printAssertionsDescription);
   }
 
-  /**
-   * All assertions description will be consumed by the given {@link Consumer Consumer&lt;Description&gt;} allowing for example to record them in a file.
-   * <p>
-   * The consumed descriptions include all the successful assertions description and respectively the first failed one for standard assertions and all failed ones for soft assertions.
-   * <p>
-   * To unset the descriptionConsumer, call {@code setDescriptionConsumer(null);}
-   *
-   * @param descriptionConsumer the {@link Description} consumer
-   * @since 3.20.0
-   */
+  /// All assertions description will be consumed by the given [Consumer\<Description>][Consumer] allowing for example
+  /// to record them in a file.
+  ///
+  /// The consumed descriptions include all the successful assertions description and respectively the first failed one
+  /// for standard assertions and all failed ones for soft assertions.
+  ///
+  /// To unset the descriptionConsumer, call `setDescriptionConsumer(null);`
+  ///
+  /// @param descriptionConsumer the [Description] consumer
+  /// @since 3.20.0
   public static void setDescriptionConsumer(Consumer<Description> descriptionConsumer) {
     Assertions.setDescriptionConsumer(descriptionConsumer);
   }
 
-  /**
-   * Sets how many stacktrace elements are included in {@link Throwable} representation (by default this set to 3).
-   * <p>
-   * Examples:
-   * <pre><code class='java'>  static class Test1 {
-   *
-   *   static void boom() {
-   *     Test2.boom2();
-   *   }
-   *
-   *   static class Test2 {
-   *     static void boom2() {
-   *       throw new RuntimeException();
-   *     }
-   *   }
-   * }</code></pre>
-   * <p>
-   * {@code Test1.boom()} exception should be represented like this in error messages:
-   * <pre><code class='text'> java.lang.RuntimeException
-   *  at org.assertj.core.presentation.Test1$Test2.boom2(StandardRepresentation_throwable_format_Test.java:35)
-   *  at org.assertj.core.presentation.Test1.boom(StandardRepresentation_throwable_format_Test.java:40);java.lang.RuntimeException
-   *  at org.assertj.core.presentation.Test1.lambda$1(StandardRepresentation_throwable_format_Test.java:63)org.assertj.core.util.Throwables_Description_Test$test1$test2.exception_layer_2(Throwables_Description_Test.java:24)
-   *  ...(69 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)org.assertj.core.util.Throwables_Description_Test$test1.exception_layer_1(Throwables_Description_Test.java:30)</code></pre>
-   *
-   * @param maxStackTraceElementsDisplayed the maximum number of lines for a stacktrace to be displayed on one throw.
-   * @see Configuration
-   * @since 3.20.0
-   */
+  /// Sets how many stacktrace elements are included in [Throwable] representation (by default this set to 3).
+  ///
+  /// Examples:
+  /// ```java
+  /// static class Test1 {
+  ///
+  ///   static void boom() {
+  ///     Test2.boom2();
+  ///   }
+  ///
+  ///   static class Test2 {
+  ///     static void boom2() {
+  ///       throw new RuntimeException();
+  ///     }
+  ///   }
+  /// }
+  /// ```
+  ///
+  /// `Test1.boom()` exception should be represented like this in error messages:
+  /// ```text
+  /// java.lang.RuntimeException
+  ///  at org.assertj.core.presentation.Test1$Test2.boom2(StandardRepresentation_throwable_format_Test.java:35)
+  ///  at org.assertj.core.presentation.Test1.boom(StandardRepresentation_throwable_format_Test.java:40);java.lang.RuntimeException
+  ///  at org.assertj.core.presentation.Test1.lambda$1(StandardRepresentation_throwable_format_Test.java:63)org.assertj.core.util.Throwables_Description_Test$test1$test2.exception_layer_2(Throwables_Description_Test.java:24)
+  ///  ...(69 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)org.assertj.core.util.Throwables_Description_Test$test1.exception_layer_1(Throwables_Description_Test.java:30)
+  /// ```
+  ///
+  /// @param maxStackTraceElementsDisplayed the maximum number of lines for a stacktrace to be displayed on one throw.
+  /// @see org.assertj.core.configuration.Configuration
+  /// @since 3.20.0
   public static void setMaxStackTraceElementsDisplayed(int maxStackTraceElementsDisplayed) {
     Assertions.setMaxStackTraceElementsDisplayed(maxStackTraceElementsDisplayed);
   }
@@ -2327,116 +2286,108 @@ public class BDDAssertions extends Assertions {
   // properties methods : not assertions but here to have a single entry point to all AssertJ features.
   // ------------------------------------------------------------------------------------------------------
 
-  /**
-   * Only delegate to {@link Properties#extractProperty(String)} so that Assertions offers a full feature entry point
-   * to
-   * all AssertJ features (but you can use {@link Properties} if you prefer).
-   * <p>
-   * Typical usage is to chain <code>extractProperty</code> with <code>from</code> method, see examples below :
-   *
-   * <pre><code class='java'> // extract simple property values having a java standard type (here String)
-   * assertThat(extractProperty(&quot;name&quot;, String.class).from(fellowshipOfTheRing))
-   *           .contains(&quot;Boromir&quot;, &quot;Gandalf&quot;, &quot;Frodo&quot;, &quot;Legolas&quot;)
-   *           .doesNotContain(&quot;Sauron&quot;, &quot;Elrond&quot;);
-   *
-   * // extracting property works also with user's types (here Race)
-   * assertThat(extractProperty(&quot;race&quot;, String.class).from(fellowshipOfTheRing))
-   *           .contains(HOBBIT, ELF).doesNotContain(ORC);
-   *
-   * // extract nested property on Race
-   * assertThat(extractProperty(&quot;race.name&quot;, String.class).from(fellowshipOfTheRing))
-   *           .contains(&quot;Hobbit&quot;, &quot;Elf&quot;)
-   *           .doesNotContain(&quot;Orc&quot;);</code></pre>
-   *
-   * @param <T>          the type of value to extract.
-   * @param propertyName the name of the property to be read from the elements of a {@code Iterable}. It may be a nested
-   *                     property (e.g. "address.street.number").
-   * @param propertyType the type of property to extract
-   * @return the created {@code Properties}.
-   * @throws NullPointerException     if the given property name is {@code null}.
-   * @throws IllegalArgumentException if the given property name is empty.
-   * @since 3.20.0
-   */
+  /// Only delegate to [Properties#extractProperty(String)] so that Assertions offers a full feature entry point
+  /// to
+  /// all AssertJ features (but you can use [Properties] if you prefer).
+  ///
+  /// Typical usage is to chain `extractProperty` with `from` method, see examples below :
+  ///
+  /// ```java
+  /// // extract simple property values having a java standard type (here String)
+  /// assertThat(extractProperty("name", String.class).from(fellowshipOfTheRing))
+  ///                                                                            .contains("Boromir", "Gandalf", "Frodo",
+  ///                                                                                      "Legolas")
+  ///                                                                            .doesNotContain("Sauron", "Elrond");
+  ///
+  /// // extracting property works also with user's types (here Race)
+  /// assertThat(extractProperty("race", String.class).from(fellowshipOfTheRing)).contains(HOBBIT, ELF).doesNotContain(ORC);
+  ///
+  /// // extract nested property on Race
+  /// assertThat(extractProperty("race.name", String.class).from(fellowshipOfTheRing)).contains("Hobbit", "Elf")
+  ///                                                                                 .doesNotContain("Orc");
+  /// ```
+  ///
+  /// @param <T> the type of value to extract.
+  /// @param propertyName the name of the property to be read from the elements of a `Iterable`. It may be a nested
+  ///          property (e.g. "address.street.number").
+  /// @param propertyType the type of property to extract
+  /// @return the created `Properties`.
+  /// @throws NullPointerException if the given property name is `null`.
+  /// @throws IllegalArgumentException if the given property name is empty.
+  /// @since 3.20.0
   public static <T> Properties<T> extractProperty(String propertyName, Class<T> propertyType) {
     return Assertions.extractProperty(propertyName, propertyType);
   }
 
-  /**
-   * Only delegate to {@link Properties#extractProperty(String)} so that Assertions offers a full feature entry point
-   * to
-   * all AssertJ features (but you can use {@link Properties} if you prefer).
-   * <p>
-   * Typical usage is to chain <code>extractProperty</code> with <code>from</code> method, see examples below :
-   *
-   * <pre><code class='java'> // extract simple property values, as no type has been defined the extracted property will be considered as Object
-   * // to define the real property type (here String) use extractProperty(&quot;name&quot;, String.class) instead.
-   * assertThat(extractProperty(&quot;name&quot;).from(fellowshipOfTheRing))
-   *           .contains(&quot;Boromir&quot;, &quot;Gandalf&quot;, &quot;Frodo&quot;, &quot;Legolas&quot;)
-   *           .doesNotContain(&quot;Sauron&quot;, &quot;Elrond&quot;);
-   *
-   * // extracting property works also with user's types (here Race), even though it will be considered as Object
-   * // to define the real property type (here String) use extractProperty(&quot;name&quot;, Race.class) instead.
-   * assertThat(extractProperty(&quot;race&quot;).from(fellowshipOfTheRing)).contains(HOBBIT, ELF).doesNotContain(ORC);
-   *
-   * // extract nested property on Race
-   * assertThat(extractProperty(&quot;race.name&quot;).from(fellowshipOfTheRing)).contains(&quot;Hobbit&quot;, &quot;Elf&quot;).doesNotContain(&quot;Orc&quot;); </code></pre>
-   *
-   * @param propertyName the name of the property to be read from the elements of a {@code Iterable}. It may be a nested
-   *                     property (e.g. "address.street.number").
-   * @return the created {@code Properties}.
-   * @throws NullPointerException     if the given property name is {@code null}.
-   * @throws IllegalArgumentException if the given property name is empty.
-   * @since 3.20.0
-   */
+  /// Only delegate to [Properties#extractProperty(String)] so that Assertions offers a full feature entry point
+  /// to
+  /// all AssertJ features (but you can use [Properties] if you prefer).
+  ///
+  /// Typical usage is to chain `extractProperty` with `from` method, see examples below :
+  ///
+  /// ```java
+  /// // extract simple property values, as no type has been defined the extracted property will be considered as Object
+  /// // to define the real property type (here String) use extractProperty("name", String.class) instead.
+  /// assertThat(extractProperty("name").from(fellowshipOfTheRing)).contains("Boromir", "Gandalf", "Frodo", "Legolas")
+  ///                                                              .doesNotContain("Sauron", "Elrond");
+  ///
+  /// // extracting property works also with user's types (here Race), even though it will be considered as Object
+  /// // to define the real property type (here String) use extractProperty("name", Race.class) instead.
+  /// assertThat(extractProperty("race").from(fellowshipOfTheRing)).contains(HOBBIT, ELF).doesNotContain(ORC);
+  ///
+  /// // extract nested property on Race
+  /// assertThat(extractProperty("race.name").from(fellowshipOfTheRing)).contains("Hobbit", "Elf").doesNotContain("Orc");
+  /// ```
+  ///
+  /// @param propertyName the name of the property to be read from the elements of a `Iterable`. It may be a nested
+  ///          property (e.g. "address.street.number").
+  /// @return the created `Properties`.
+  /// @throws NullPointerException if the given property name is `null`.
+  /// @throws IllegalArgumentException if the given property name is empty.
+  /// @since 3.20.0
   public static Properties<Object> extractProperty(String propertyName) {
     return Assertions.extractProperty(propertyName);
   }
 
-  /**
-   * Utility method to build nicely a {@link Tuple} when working with {@link IterableAssert#extracting(String...)} or
-   * {@link ObjectArrayAssert#extracting(String...)}
-   *
-   * @param values the values stored in the {@link Tuple}
-   * @return the built {@link Tuple}
-   * @since 3.20.0
-   */
+  /// Utility method to build nicely a [Tuple] when working with [IterableAssert#extracting(String...)] or
+  /// [ObjectArrayAssert#extracting(String...)]
+  ///
+  /// @param values the values stored in the [Tuple]
+  /// @return the built [Tuple]
+  /// @since 3.20.0
   public static Tuple tuple(Object... values) {
     return Assertions.tuple(values);
   }
 
-  /**
-   * Globally sets whether
-   * <code>{@link org.assertj.core.api.AbstractIterableAssert#extracting(String) IterableAssert#extracting(String)}</code>
-   * and
-   * <code>{@link org.assertj.core.api.AbstractObjectArrayAssert#extracting(String) ObjectArrayAssert#extracting(String)}</code>
-   * should be allowed to extract private fields, if not and they try it fails with exception.
-   *
-   * @param allowExtractingPrivateFields allow private fields extraction. Default is {@value org.assertj.core.configuration.Configuration#ALLOW_EXTRACTING_PRIVATE_FIELDS}.
-   * @since 3.20.0
-   */
+  /// Globally sets whether
+  /// [IterableAssert#extracting(String)][org.assertj.core.api.AbstractIterableAssert#extracting(String)]
+  /// and
+  /// [ObjectArrayAssert#extracting(String)][org.assertj.core.api.AbstractObjectArrayAssert#extracting(String)]
+  /// should be allowed to extract private fields, if not and they try it fails with exception.
+  ///
+  /// @param allowExtractingPrivateFields allow private fields extraction. Default is
+  ///          {@value org.assertj.core.configuration.Configuration#ALLOW_EXTRACTING_PRIVATE_FIELDS}.
+  /// @since 3.20.0
   public static void setAllowExtractingPrivateFields(boolean allowExtractingPrivateFields) {
     Assertions.setAllowExtractingPrivateFields(allowExtractingPrivateFields);
   }
 
-  /**
-   * Globally sets whether the use of private fields is allowed for comparison.
-   * <p>
-   * If the value is <code>false</code> and these methods try to compare private fields, it will fail with an exception.
-   *
-   * @param allowComparingPrivateFields allow private fields comparison. Default is {@value org.assertj.core.configuration.Configuration#ALLOW_COMPARING_PRIVATE_FIELDS}.
-   * @since 3.20.0
-   */
+  /// Globally sets whether the use of private fields is allowed for comparison.
+  ///
+  /// If the value is `false` and these methods try to compare private fields, it will fail with an exception.
+  ///
+  /// @param allowComparingPrivateFields allow private fields comparison. Default is
+  ///          {@value org.assertj.core.configuration.Configuration#ALLOW_COMPARING_PRIVATE_FIELDS}.
+  /// @since 3.20.0
   public static void setAllowComparingPrivateFields(boolean allowComparingPrivateFields) {
     Assertions.setAllowComparingPrivateFields(allowComparingPrivateFields);
   }
 
-  /**
-   * Globally sets whether the extractor considers bare-named property methods like {@code String name()}.
-   * Defaults to enabled.
-   *
-   * @param barenamePropertyMethods whether bare-named property methods are found
-   * @since 3.20.0
-   */
+  /// Globally sets whether the extractor considers bare-named property methods like `String name()`.
+  /// Defaults to enabled.
+  ///
+  /// @param barenamePropertyMethods whether bare-named property methods are found
+  /// @since 3.20.0
   public static void setExtractBareNamePropertyMethods(boolean barenamePropertyMethods) {
     Assertions.setExtractBareNamePropertyMethods(barenamePropertyMethods);
   }
@@ -2445,518 +2396,524 @@ public class BDDAssertions extends Assertions {
   // Data utility methods : not assertions but here to have a single entry point to all AssertJ features.
   // ------------------------------------------------------------------------------------------------------
 
-  /**
-   * Only delegate to {@link MapEntry#entry(Object, Object)} so that Assertions offers a full feature entry point to
-   * all
-   * AssertJ features (but you can use {@link MapEntry} if you prefer).
-   * <p>
-   * Typical usage is to call <code>entry</code> in MapAssert <code>contains</code> assertion, see examples below :
-   *
-   * <pre><code class='java'> Map&lt;Ring, TolkienCharacter&gt; ringBearers = ... // init omitted
-   *
-   * assertThat(ringBearers).contains(entry(oneRing, frodo), entry(nenya, galadriel));</code></pre>
-   *
-   * @param <K>   the type of keys in the map.
-   * @param <V>   the type of values in the map.
-   * @param key   the key of the entry to create.
-   * @param value the value of the entry to create.
-   * @return the created {@code MapEntry}.
-   * @since 3.20.0
-   */
+  /// Only delegate to [MapEntry#entry(Object, Object)] so that Assertions offers a full feature entry point to
+  /// all
+  /// AssertJ features (but you can use [MapEntry] if you prefer).
+  ///
+  /// Typical usage is to call `entry` in MapAssert `contains` assertion, see examples below :
+  ///
+  /// ```java
+  /// Map<Ring, TolkienCharacter> ringBearers = ... // init omitted
+  ///
+  /// assertThat(ringBearers).contains(entry(oneRing, frodo), entry(nenya, galadriel));
+  /// ```
+  ///
+  /// @param <K> the type of keys in the map.
+  /// @param <V> the type of values in the map.
+  /// @param key the key of the entry to create.
+  /// @param value the value of the entry to create.
+  /// @return the created `MapEntry`.
+  /// @since 3.20.0
   public static <K, V> MapEntry<K, V> entry(K key, V value) {
     return Assertions.entry(key, value);
   }
 
-  /**
-   * Only delegate to {@link Index#atIndex(int)} so that Assertions offers a full feature entry point to all AssertJ
-   * features (but you can use {@link Index} if you prefer).
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> List&lt;Ring&gt; elvesRings = List.of(vilya, nenya, narya);
-   * assertThat(elvesRings).contains(vilya, atIndex(0)).contains(nenya, atIndex(1)).contains(narya, atIndex(2));</code></pre>
-   *
-   * @param index the value of the index.
-   * @return the created {@code Index}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Only delegate to [Index#atIndex(int)] so that Assertions offers a full feature entry point to all AssertJ
+  /// features (but you can use [Index] if you prefer).
+  ///
+  /// Typical usage :
+  /// ```java
+  /// List<Ring> elvesRings = List.of(vilya, nenya, narya);
+  /// assertThat(elvesRings).contains(vilya, atIndex(0)).contains(nenya, atIndex(1)).contains(narya, atIndex(2));
+  /// ```
+  ///
+  /// @param index the value of the index.
+  /// @return the created `Index`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Index atIndex(int index) {
     return Assertions.atIndex(index);
   }
 
-  /**
-   * Builds an {@link Offset} to use with {@code isCloseTo} assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(0.1).isCloseTo(0.0, within(0.1));</code></pre>
-   *
-   * @param value the allowed offset
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Builds an [Offset] to use with `isCloseTo` assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(0.1).isCloseTo(0.0, within(0.1));
+  /// ```
+  ///
+  /// @param value the allowed offset
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Double> within(Double value) {
     return Assertions.offset(value);
   }
 
-  /**
-   * Builds an {@link Offset} to use with real number assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(0.1).isEqualTo(0.0, withPrecision(0.1));</code></pre>
-   *
-   * @param value the required precision
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Builds an [Offset] to use with real number assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(0.1).isEqualTo(0.0, withPrecision(0.1));
+  /// ```
+  ///
+  /// @param value the required precision
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Double> withPrecision(Double value) {
     return Assertions.offset(value);
   }
 
-  /**
-   * Builds an {@link Offset} to use with isCloseTo assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(8.2f).isCloseTo(8.0f, within(0.2f));</code></pre>
-   *
-   * @param value the allowed offset
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Builds an [Offset] to use with isCloseTo assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(8.2f).isCloseTo(8.0f, within(0.2f));
+  /// ```
+  ///
+  /// @param value the allowed offset
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Float> within(Float value) {
     return Assertions.offset(value);
   }
 
-  /**
-   * Builds an {@link Offset} to use with real number assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(0.2f).isEqualTo(0.0f, withPrecision(0.2f));</code></pre>
-   *
-   * @param value the required precision
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Builds an [Offset] to use with real number assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(0.2f).isEqualTo(0.0f, withPrecision(0.2f));
+  /// ```
+  ///
+  /// @param value the required precision
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Float> withPrecision(Float value) {
     return Assertions.offset(value);
   }
 
-  /**
-   * Assertions entry point for BigDecimal {@link Offset} to use with isCloseTo assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(BigDecimal.TEN).isCloseTo(new BigDecimal("10.5"), within(BigDecimal.ONE));</code></pre>
-   *
-   * @param value the allowed offset
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for BigDecimal [Offset] to use with isCloseTo assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(BigDecimal.TEN).isCloseTo(new BigDecimal("10.5"), within(BigDecimal.ONE));
+  /// ```
+  ///
+  /// @param value the allowed offset
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<BigDecimal> within(BigDecimal value) {
     return Assertions.within(value);
   }
 
-  /**
-   * Assertions entry point for BigInteger {@link Offset} to use with isCloseTo assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(BigInteger.TEN).isCloseTo(new BigInteger("11"), within(new BigInteger("2")));</code></pre>
-   *
-   * @param value the allowed offset
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 2.7.0 / 3.7.0
-   * @since 3.20.0
-   */
+  /// Assertions entry point for BigInteger [Offset] to use with isCloseTo assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(BigInteger.TEN).isCloseTo(new BigInteger("11"), within(new BigInteger("2")));
+  /// ```
+  ///
+  /// @param value the allowed offset
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 2.7.0 / 3.7.0
+  /// @since 3.20.0
   public static Offset<BigInteger> within(BigInteger value) {
     return Assertions.within(value);
   }
 
-  /**
-   * Assertions entry point for Byte {@link Offset} to use with isCloseTo assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat((byte) 10).isCloseTo((byte) 11, within((byte) 1));</code></pre>
-   *
-   * @param value the value of the offset.
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for Byte [Offset] to use with isCloseTo assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat((byte) 10).isCloseTo((byte) 11, within((byte) 1));
+  /// ```
+  ///
+  /// @param value the value of the offset.
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Byte> within(Byte value) {
     return Assertions.within(value);
   }
 
-  /**
-   * Assertions entry point for Integer {@link Offset} to use with isCloseTo assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(10).isCloseTo(11, within(1));</code></pre>
-   *
-   * @param value the value of the offset.
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for Integer [Offset] to use with isCloseTo assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(10).isCloseTo(11, within(1));
+  /// ```
+  ///
+  /// @param value the value of the offset.
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Integer> within(Integer value) {
     return Assertions.within(value);
   }
 
-  /**
-   * Assertions entry point for Short {@link Offset} to use with isCloseTo assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(10).isCloseTo(11, within(1));</code></pre>
-   *
-   * @param value the allowed offset
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for Short [Offset] to use with isCloseTo assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(10).isCloseTo(11, within(1));
+  /// ```
+  ///
+  /// @param value the allowed offset
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Short> within(Short value) {
     return Assertions.within(value);
   }
 
-  /**
-   * Assertions entry point for Long {@link Offset} to use with {@link AbstractLongAssert#isCloseTo(long, Offset) isCloseTo} assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(5l).isCloseTo(7l, within(2l));</code></pre>
-   *
-   * @param value the allowed offset
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for Long [Offset] to use with [isCloseTo][AbstractLongAssert#isCloseTo(long, Offset)]
+  /// assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(5l).isCloseTo(7l, within(2l));
+  /// ```
+  ///
+  /// @param value the allowed offset
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Long> within(Long value) {
     return Assertions.within(value);
   }
 
-  /**
-   * Assertions entry point for {@link TemporalUnitOffset} with less than or equal condition
-   * to use with isCloseTo temporal assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> LocalTime _07_10 = LocalTime.of(7, 10);
-   * LocalTime _07_12 = LocalTime.of(7, 12);
-   * assertThat(_07_10).isCloseTo(_07_12, within(5, ChronoUnit.MINUTES));</code></pre>
-   *
-   * @param value the allowed offset
-   * @param unit  the {@link TemporalUnit} of the offset
-   * @return the created {@code Offset}.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for [TemporalUnitOffset] with less than or equal condition
+  /// to use with isCloseTo temporal assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// LocalTime _07_10 = LocalTime.of(7, 10);
+  /// LocalTime _07_12 = LocalTime.of(7, 12);
+  /// assertThat(_07_10).isCloseTo(_07_12, within(5, ChronoUnit.MINUTES));
+  /// ```
+  ///
+  /// @param value the allowed offset
+  /// @param unit the [TemporalUnit] of the offset
+  /// @return the created `Offset`.
+  /// @since 3.20.0
   public static TemporalUnitOffset within(long value, TemporalUnit unit) {
     return Assertions.within(value, unit);
   }
 
-  /**
-   * Assertions entry point for {@link Duration} with less than or equal condition to use with isCloseTo temporal assertions.
-   * <p>
-   * Typical usage:
-   * <pre><code class='java'> LocalTime _07_10 = LocalTime.of(7, 10);
-   * LocalTime _07_12 = LocalTime.of(7, 12);
-   * then(_07_10).isCloseTo(_07_12, within(Duration.ofMinutes(5)));</code></pre>
-   *
-   * @param duration the {@link Duration} of the offset
-   * @return the created {@code Offset}.
-   * @see #byLessThan(Duration)
-   * @since 3.27.0
-   */
+  /// Assertions entry point for [Duration] with less than or equal condition to use with isCloseTo temporal assertions.
+  ///
+  /// Typical usage:
+  /// ```java
+  /// LocalTime _07_10 = LocalTime.of(7, 10);
+  /// LocalTime _07_12 = LocalTime.of(7, 12);
+  /// then(_07_10).isCloseTo(_07_12, within(Duration.ofMinutes(5)));
+  /// ```
+  ///
+  /// @param duration the [Duration] of the offset
+  /// @return the created `Offset`.
+  /// @see #byLessThan(Duration)
+  /// @since 3.27.0
   public static TemporalUnitOffset within(Duration duration) {
     return Assertions.within(duration);
   }
 
-  /**
-   * Syntactic sugar method to use with {@link AbstractDurationAssert#isCloseTo(Duration, Duration)} assertion.
-   * <p>
-   * Example:
-   * <pre><code class='java'> assertThat(Duration.ofMinutes(2)).isCloseTo(Duration.ofMinutes(3), withMarginOf(Duration.ofMinutes(1)));</code></pre>
-   *
-   * @param allowedDifference the allowed difference {@link Duration}.
-   * @return the given value.
-   * @since 3.20.0
-   */
+  /// Syntactic sugar method to use with [AbstractDurationAssert#isCloseTo(Duration, Duration)] assertion.
+  ///
+  /// Example:
+  /// ```java
+  /// assertThat(Duration.ofMinutes(2)).isCloseTo(Duration.ofMinutes(3), withMarginOf(Duration.ofMinutes(1)));
+  /// ```
+  ///
+  /// @param allowedDifference the allowed difference [Duration].
+  /// @return the given value.
+  /// @since 3.20.0
   public static Duration withMarginOf(Duration allowedDifference) {
     return Assertions.withMarginOf(allowedDifference);
   }
 
-  /**
-   * Assertions entry point for Double {@link org.assertj.core.data.Percentage} to use with isCloseTo assertions for
-   * percentages.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(11.0).isCloseTo(10.0, withinPercentage(10.0));</code></pre>
-   *
-   * @param value the required precision percentage
-   * @return the created {@code Percentage}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for Double [org.assertj.core.data.Percentage] to use with isCloseTo assertions for
+  /// percentages.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(11.0).isCloseTo(10.0, withinPercentage(10.0));
+  /// ```
+  ///
+  /// @param value the required precision percentage
+  /// @return the created `Percentage`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Percentage withinPercentage(Double value) {
     return Assertions.withinPercentage(value);
   }
 
-  /**
-   * Assertions entry point for Integer {@link org.assertj.core.data.Percentage} to use with isCloseTo assertions for
-   * percentages.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(11).isCloseTo(10, withinPercentage(10));</code></pre>
-   *
-   * @param value the required precision percentage
-   * @return the created {@code Percentage}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for Integer [org.assertj.core.data.Percentage] to use with isCloseTo assertions for
+  /// percentages.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(11).isCloseTo(10, withinPercentage(10));
+  /// ```
+  ///
+  /// @param value the required precision percentage
+  /// @return the created `Percentage`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Percentage withinPercentage(Integer value) {
     return Assertions.withinPercentage(value);
   }
 
-  /**
-   * Assertions entry point for Long {@link org.assertj.core.data.Percentage} to use with isCloseTo assertions for
-   * percentages.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(11L).isCloseTo(10L, withinPercentage(10L));</code></pre>
-   *
-   * @param value the required precision percentage
-   * @return the created {@code Percentage}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for Long [org.assertj.core.data.Percentage] to use with isCloseTo assertions for
+  /// percentages.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(11L).isCloseTo(10L, withinPercentage(10L));
+  /// ```
+  ///
+  /// @param value the required precision percentage
+  /// @return the created `Percentage`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Percentage withinPercentage(Long value) {
     return Assertions.withinPercentage(value);
   }
 
-  /**
-   * Build a {@link Offset#strictOffset(Number) <b>strict</b> Offset} to use with {@link AbstractDoubleAssert#isCloseTo(double, Offset)} and {@link AbstractDoubleAssert#isNotCloseTo(double, Offset)} assertions.
-   * <p>
-   * A strict offset implies a strict comparison which means that {@code isCloseTo} will fail when <i>abs(actual - expected) == offset</i>.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertion succeeds
-   * assertThat(8.1).isCloseTo(8.0, byLessThan(0.2));
-   *
-   * // assertions fail
-   * assertThat(8.1).isCloseTo(8.0, byLessThan(0.1)); // strict comparison!
-   * assertThat(8.1).isCloseTo(8.0, byLessThan(0.01));</code></pre>
-   *
-   * @param value the value of the offset.
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Build a [**strict** Offset][Offset#strictOffset(Number)] to use with
+  /// [AbstractDoubleAssert#isCloseTo(double, Offset)] and [AbstractDoubleAssert#isNotCloseTo(double, Offset)]
+  /// assertions.
+  ///
+  /// A strict offset implies a strict comparison which means that `isCloseTo` will fail when _abs(actual - expected) ==
+  /// offset_.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertion succeeds
+  /// assertThat(8.1).isCloseTo(8.0, byLessThan(0.2));
+  ///
+  /// // assertions fail
+  /// assertThat(8.1).isCloseTo(8.0, byLessThan(0.1)); // strict comparison!
+  /// assertThat(8.1).isCloseTo(8.0, byLessThan(0.01));
+  /// ```
+  ///
+  /// @param value the value of the offset.
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Double> byLessThan(Double value) {
     return Assertions.byLessThan(value);
   }
 
-  /**
-   * Alias for {@link #offset(Float)} to use with isCloseTo assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(8.2f).isCloseTo(8.0f, byLessThan(0.5f));</code></pre>
-   *
-   * @param value the value of the offset.
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Alias for [#offset(Float)] to use with isCloseTo assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(8.2f).isCloseTo(8.0f, byLessThan(0.5f));
+  /// ```
+  ///
+  /// @param value the value of the offset.
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Float> byLessThan(Float value) {
     return Assertions.byLessThan(value);
   }
 
-  /**
-   * Assertions entry point for BigDecimal {@link Offset} to use with isCloseTo assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(BigDecimal.TEN).isCloseTo(new BigDecimal("10.5"), byLessThan(BigDecimal.ONE));</code></pre>
-   *
-   * @param value the value of the offset.
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for BigDecimal [Offset] to use with isCloseTo assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(BigDecimal.TEN).isCloseTo(new BigDecimal("10.5"), byLessThan(BigDecimal.ONE));
+  /// ```
+  ///
+  /// @param value the value of the offset.
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<BigDecimal> byLessThan(BigDecimal value) {
     return Assertions.byLessThan(value);
   }
 
-  /**
-   * Assertions entry point for BigInteger {@link Offset} to use with isCloseTo assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(BigInteger.TEN).isCloseTo(new BigInteger("11"), byLessThan(new BigInteger("2")));</code></pre>
-   *
-   * @param value the value of the offset.
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for BigInteger [Offset] to use with isCloseTo assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(BigInteger.TEN).isCloseTo(new BigInteger("11"), byLessThan(new BigInteger("2")));
+  /// ```
+  ///
+  /// @param value the value of the offset.
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<BigInteger> byLessThan(BigInteger value) {
     return Assertions.byLessThan(value);
   }
 
-  /**
-   * Assertions entry point for Byte {@link Offset} to use with isCloseTo assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat((byte) 10).isCloseTo((byte) 11, byLessThan((byte) 2));</code></pre>
-   *
-   * @param value the value of the offset.
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for Byte [Offset] to use with isCloseTo assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat((byte) 10).isCloseTo((byte) 11, byLessThan((byte) 2));
+  /// ```
+  ///
+  /// @param value the value of the offset.
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Byte> byLessThan(Byte value) {
     return Assertions.byLessThan(value);
   }
 
-  /**
-   * Assertions entry point for Long {@link Offset} to use with strict {@link AbstractIntegerAssert#isCloseTo(int, Offset) isCloseTo} assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(10).isCloseTo(12, byLessThan(1));</code></pre>
-   *
-   * @param value the value of the offset.
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for Long [Offset] to use with strict
+  /// [isCloseTo][AbstractIntegerAssert#isCloseTo(int, Offset)] assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(10).isCloseTo(12, byLessThan(1));
+  /// ```
+  ///
+  /// @param value the value of the offset.
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Integer> byLessThan(Integer value) {
     return Assertions.byLessThan(value);
   }
 
-  /**
-   * Assertions entry point for Short {@link Offset} to use with isCloseTo assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat((short) 10).isCloseTo((short) 11, byLessThan((short) 2));</code></pre>
-   *
-   * @param value the value of the offset.
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for Short [Offset] to use with isCloseTo assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat((short) 10).isCloseTo((short) 11, byLessThan((short) 2));
+  /// ```
+  ///
+  /// @param value the value of the offset.
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Short> byLessThan(Short value) {
     return Assertions.byLessThan(value);
   }
 
-  /**
-   * Assertions entry point for Long {@link Offset} to use with strict {@link AbstractLongAssert#isCloseTo(long, Offset) isCloseTo} assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> assertThat(5l).isCloseTo(7l, byLessThan(3l));</code></pre>
-   *
-   * @param value the value of the offset.
-   * @return the created {@code Offset}.
-   * @throws NullPointerException     if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for Long [Offset] to use with strict
+  /// [isCloseTo][AbstractLongAssert#isCloseTo(long, Offset)] assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// assertThat(5l).isCloseTo(7l, byLessThan(3l));
+  /// ```
+  ///
+  /// @param value the value of the offset.
+  /// @return the created `Offset`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
+  /// @since 3.20.0
   public static Offset<Long> byLessThan(Long value) {
     return Assertions.byLessThan(value);
   }
 
-  /**
-   * Assertions entry point for {@link TemporalUnitOffset} with strict less than condition
-   * to use with {@code isCloseTo} temporal assertions.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> LocalTime _07_10 = LocalTime.of(7, 10);
-   * LocalTime _07_12 = LocalTime.of(7, 12);
-   * assertThat(_07_10).isCloseTo(_07_12, byLessThan(5, ChronoUnit.MINUTES));</code></pre>
-   *
-   * @param value the value of the offset.
-   * @param unit  the {@link TemporalUnit} of the offset.
-   * @return the created {@code Offset}.
-   * @since 3.20.0
-   */
+  /// Assertions entry point for [TemporalUnitOffset] with strict less than condition
+  /// to use with `isCloseTo` temporal assertions.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// LocalTime _07_10 = LocalTime.of(7, 10);
+  /// LocalTime _07_12 = LocalTime.of(7, 12);
+  /// assertThat(_07_10).isCloseTo(_07_12, byLessThan(5, ChronoUnit.MINUTES));
+  /// ```
+  ///
+  /// @param value the value of the offset.
+  /// @param unit the [TemporalUnit] of the offset.
+  /// @return the created `Offset`.
+  /// @since 3.20.0
   public static TemporalUnitOffset byLessThan(long value, TemporalUnit unit) {
     return Assertions.byLessThan(value, unit);
   }
 
-  /**
-   * Assertions entry point for {@link Duration} with strict less than condition to use with {@code isCloseTo} temporal assertions.
-   * <p>
-   * Typical usage:
-   * <pre><code class='java'> LocalTime _07_10 = LocalTime.of(7, 10);
-   * LocalTime _07_12 = LocalTime.of(7, 12);
-   * then(_07_10).isCloseTo(_07_12, byLessThan(Duration.ofMinutes(5)));</code></pre>
-   *
-   * @param duration the {@link Duration} of the offset.
-   * @return the created {@code Offset}.
-   * @see #within(Duration)
-   * @since 3.27.0
-   */
+  /// Assertions entry point for [Duration] with strict less than condition to use with `isCloseTo` temporal assertions.
+  ///
+  /// Typical usage:
+  /// ```java
+  /// LocalTime _07_10 = LocalTime.of(7, 10);
+  /// LocalTime _07_12 = LocalTime.of(7, 12);
+  /// then(_07_10).isCloseTo(_07_12, byLessThan(Duration.ofMinutes(5)));
+  /// ```
+  ///
+  /// @param duration the [Duration] of the offset.
+  /// @return the created `Offset`.
+  /// @see #within(Duration)
+  /// @since 3.27.0
   public static TemporalUnitOffset byLessThan(Duration duration) {
     return Assertions.byLessThan(duration);
   }
 
-  /**
-   * A syntax sugar to write fluent assertion using {@link ObjectAssert#returns(Object, Function)} and
-   * {@link ObjectAssert#doesNotReturn(Object, Function)}.
-   * <p>
-   * Example:
-   * <pre><code class="java"> Jedi yoda = new Jedi("Yoda", "Green");
-   * assertThat(yoda).returns("Yoda", from(Jedi::getName))
-   *                 .returns(2.4, from(Jedi::getHeight))
-   *                 .doesNotReturn(null, from(Jedi::getWeight)); </code></pre>
-   *
-   * @param extractor A function to extract test subject's property
-   * @param <F>       Type of test subject
-   * @param <T>       Type of the property under the assertion
-   * @return same instance of {@code extractor}
-   * @since 3.20.0
-   */
+  /// A syntax sugar to write fluent assertion using [ObjectAssert#returns(Object, Function)] and
+  /// [ObjectAssert#doesNotReturn(Object, Function)].
+  ///
+  /// Example:
+  /// ```java
+  /// Jedi yoda = new Jedi("Yoda", "Green");
+  /// assertThat(yoda).returns("Yoda", from(Jedi::getName))
+  ///                 .returns(2.4, from(Jedi::getHeight))
+  ///                 .doesNotReturn(null, from(Jedi::getWeight));
+  /// ```
+  ///
+  /// @param extractor A function to extract test subject's property
+  /// @param <F> Type of test subject
+  /// @param <T> Type of the property under the assertion
+  /// @return same instance of `extractor`
+  /// @since 3.20.0
   public static <F, T> Function<F, T> from(Function<F, T> extractor) {
     return Assertions.from(extractor);
   }
 
-  /**
-   * A syntax sugar to write fluent assertion with methods having an {@link InstanceOfAssertFactory} parameter.
-   * <p>
-   * Example:
-   * <pre><code class="java"> Jedi yoda = new Jedi("Yoda", "Green");
-   * assertThat(yoda).extracting(Jedi::getName, as(InstanceOfAssertFactories.STRING))
-   *                 .startsWith("Yo");</code></pre>
-   *
-   * @param assertFactory the factory which verifies the type and creates the new {@code Assert}
-   * @param <T>           the type to use for the cast.
-   * @param <ASSERT>      the type of the resulting {@code Assert}
-   * @return same instance of {@code assertFactory}
-   * @see AbstractObjectAssert#extracting(String, InstanceOfAssertFactory)
-   * @see AbstractObjectAssert#extracting(Function, InstanceOfAssertFactory)
-   * @see AbstractMapAssert#extractingByKey(Object, InstanceOfAssertFactory)
-   * @see AbstractOptionalAssert#get(InstanceOfAssertFactory)
-   * @see AbstractIterableAssert#first(InstanceOfAssertFactory)
-   * @see AbstractIterableAssert#last(InstanceOfAssertFactory)
-   * @see AbstractIterableAssert#element(int, InstanceOfAssertFactory)
-   * @since 3.20.0
-   * @since 3.20.0
-   */
+  /// A syntax sugar to write fluent assertion with methods having an [InstanceOfAssertFactory] parameter.
+  ///
+  /// Example:
+  /// ```java
+  /// Jedi yoda = new Jedi("Yoda", "Green");
+  /// assertThat(yoda).extracting(Jedi::getName, as(InstanceOfAssertFactories.STRING))
+  ///                 .startsWith("Yo");
+  /// ```
+  ///
+  /// @param assertFactory the factory which verifies the type and creates the new `Assert`
+  /// @param <T> the type to use for the cast.
+  /// @param <ASSERT> the type of the resulting `Assert`
+  /// @return same instance of `assertFactory`
+  /// @see AbstractObjectAssert#extracting(String, InstanceOfAssertFactory)
+  /// @see AbstractObjectAssert#extracting(Function, InstanceOfAssertFactory)
+  /// @see AbstractMapAssert#extractingByKey(Object, InstanceOfAssertFactory)
+  /// @see AbstractOptionalAssert#get(InstanceOfAssertFactory)
+  /// @see AbstractIterableAssert#first(InstanceOfAssertFactory)
+  /// @see AbstractIterableAssert#last(InstanceOfAssertFactory)
+  /// @see AbstractIterableAssert#element(int, InstanceOfAssertFactory)
+  /// @since 3.20.0
+  /// @since 3.20.0
   public static <T, ASSERT extends AbstractAssert<?, ?>> InstanceOfAssertFactory<T, ASSERT> as(InstanceOfAssertFactory<T, ASSERT> assertFactory) {
     return Assertions.as(assertFactory);
   }
@@ -2964,115 +2921,101 @@ public class BDDAssertions extends Assertions {
   // Condition methods : not assertions but here to have a single entry point to all AssertJ features.
   // ------------------------------------------------------------------------------------------------------
 
-  /**
-   * Creates a new <code>{@link AllOf}</code>
-   *
-   * @param <T>        the type of object the given condition accept.
-   * @param conditions the conditions to evaluate.
-   * @return the created {@code AllOf}.
-   * @throws NullPointerException if the given array is {@code null}.
-   * @throws NullPointerException if any of the elements in the given array is {@code null}.
-   * @since 3.20.0
-   */
+  /// Creates a new [org.assertj.core.condition.AllOf]
+  ///
+  /// @param <T> the type of object the given condition accept.
+  /// @param conditions the conditions to evaluate.
+  /// @return the created `AllOf`.
+  /// @throws NullPointerException if the given array is `null`.
+  /// @throws NullPointerException if any of the elements in the given array is `null`.
+  /// @since 3.20.0
   @SafeVarargs
   public static <T> Condition<T> allOf(Condition<? super T>... conditions) {
     return Assertions.allOf(conditions);
   }
 
-  /**
-   * Creates a new <code>{@link AllOf}</code>
-   *
-   * @param <T>        the type of object the given condition accept.
-   * @param conditions the conditions to evaluate.
-   * @return the created {@code AllOf}.
-   * @throws NullPointerException if the given iterable is {@code null}.
-   * @throws NullPointerException if any of the elements in the given iterable is {@code null}.
-   * @since 3.20.0
-   */
+  /// Creates a new [org.assertj.core.condition.AllOf]
+  ///
+  /// @param <T> the type of object the given condition accept.
+  /// @param conditions the conditions to evaluate.
+  /// @return the created `AllOf`.
+  /// @throws NullPointerException if the given iterable is `null`.
+  /// @throws NullPointerException if any of the elements in the given iterable is `null`.
+  /// @since 3.20.0
   public static <T> Condition<T> allOf(Iterable<? extends Condition<? super T>> conditions) {
     return Assertions.allOf(conditions);
   }
 
-  /**
-   * Create a new <code>{@link ThrowingConsumer}</code> that delegates the evaluation of the
-   * given consumers to {@link AbstractAssert#satisfies(ThrowingConsumer[])}.
-   *
-   * @param <T>       the type of object the given consumers accept
-   * @param consumers the consumers to evaluate
-   * @return the {@code ThrowingConsumer} instance
-   * @since 3.25.0
-   */
+  /// Create a new [ThrowingConsumer] that delegates the evaluation of the
+  /// given consumers to [AbstractAssert#satisfies(ThrowingConsumer\[\])].
+  ///
+  /// @param <T> the type of object the given consumers accept
+  /// @param consumers the consumers to evaluate
+  /// @return the `ThrowingConsumer` instance
+  /// @since 3.25.0
   @SafeVarargs
   public static <T> ThrowingConsumer<T> allOf(ThrowingConsumer<? super T>... consumers) {
     return Assertions.allOf(consumers);
   }
 
-  /**
-   * Only delegate to {@link AnyOf#anyOf(Condition...)} so that Assertions offers a full feature entry point to all
-   * AssertJ features (but you can use {@link AnyOf} if you prefer).
-   * <p>
-   * Typical usage (<code>jedi</code> and <code>sith</code> are {@link Condition}) :
-   *
-   * <pre><code class='java'> assertThat(&quot;Vader&quot;).is(anyOf(jedi, sith));</code></pre>
-   *
-   * @param <T>        the type of object the given condition accept.
-   * @param conditions the conditions to evaluate.
-   * @return the created {@code AnyOf}.
-   * @since 3.20.0
-   */
+  /// Only delegate to [org.assertj.core.condition.AnyOf#anyOf(Condition...)] so that Assertions offers a full feature
+  /// entry point to all AssertJ features (but you can use [org.assertj.core.condition.AnyOf] if you prefer).
+  ///
+  /// Typical usage (`jedi` and `sith` are [Condition]) :
+  ///
+  /// ```java
+  /// assertThat("Vader").is(anyOf(jedi, sith));
+  /// ```
+  ///
+  /// @param <T> the type of object the given condition accept.
+  /// @param conditions the conditions to evaluate.
+  /// @return the created `AnyOf`.
+  /// @since 3.20.0
   @SafeVarargs
   public static <T> Condition<T> anyOf(Condition<? super T>... conditions) {
     return Assertions.anyOf(conditions);
   }
 
-  /**
-   * Creates a new <code>{@link AnyOf}</code>
-   *
-   * @param <T>        the type of object the given condition accept.
-   * @param conditions the conditions to evaluate.
-   * @return the created {@code AnyOf}.
-   * @throws NullPointerException if the given iterable is {@code null}.
-   * @throws NullPointerException if any of the elements in the given iterable is {@code null}.
-   * @since 3.20.0
-   */
+  /// Creates a new [org.assertj.core.condition.AnyOf]
+  ///
+  /// @param <T> the type of object the given condition accept.
+  /// @param conditions the conditions to evaluate.
+  /// @return the created `AnyOf`.
+  /// @throws NullPointerException if the given iterable is `null`.
+  /// @throws NullPointerException if any of the elements in the given iterable is `null`.
+  /// @since 3.20.0
   public static <T> Condition<T> anyOf(Iterable<? extends Condition<? super T>> conditions) {
     return Assertions.anyOf(conditions);
   }
 
-  /**
-   * Create a new <code>{@link ThrowingConsumer}</code> that delegates the evaluation of the
-   * given consumers to {@link AbstractAssert#satisfiesAnyOf(ThrowingConsumer[])}.
-   *
-   * @param <T>       the type of object the given consumers accept
-   * @param consumers the consumers to evaluate
-   * @return the {@code ThrowingConsumer} instance
-   * @since 3.25.0
-   */
+  /// Create a new [ThrowingConsumer] that delegates the evaluation of the
+  /// given consumers to [AbstractAssert#satisfiesAnyOf(ThrowingConsumer\[\])].
+  ///
+  /// @param <T> the type of object the given consumers accept
+  /// @param consumers the consumers to evaluate
+  /// @return the `ThrowingConsumer` instance
+  /// @since 3.25.0
   @SafeVarargs
   public static <T> ThrowingConsumer<T> anyOf(ThrowingConsumer<? super T>... consumers) {
     return Assertions.anyOf(consumers);
   }
 
-  /**
-   * Creates a new <code>{@link DoesNotHave}</code>.
-   *
-   * @param <T>       the type of object the given condition accept.
-   * @param condition the condition to inverse.
-   * @return The DoesNotHave condition created.
-   * @since 3.20.0
-   */
+  /// Creates a new [DoesNotHave].
+  ///
+  /// @param <T> the type of object the given condition accept.
+  /// @param condition the condition to inverse.
+  /// @return The DoesNotHave condition created.
+  /// @since 3.20.0
   public static <T> DoesNotHave<T> doesNotHave(Condition<? super T> condition) {
     return Assertions.doesNotHave(condition);
   }
 
-  /**
-   * Creates a new <code>{@link Not}</code>.
-   *
-   * @param <T>       the type of object the given condition accept.
-   * @param condition the condition to inverse.
-   * @return The Not condition created.
-   * @since 3.20.0
-   */
+  /// Creates a new [Not].
+  ///
+  /// @param <T> the type of object the given condition accept.
+  /// @param condition the condition to inverse.
+  /// @return The Not condition created.
+  /// @since 3.20.0
   public static <T> Not<T> not(Condition<? super T> condition) {
     return Assertions.not(condition);
   }
@@ -3081,74 +3024,76 @@ public class BDDAssertions extends Assertions {
   // Filter methods : not assertions but here to have a single entry point to all AssertJ features.
   // --------------------------------------------------------------------------------------------------
 
-  /**
-   * Create a {@link FilterOperator} to use in {@link AbstractIterableAssert#filteredOn(String, FilterOperator)
-   * filteredOn(String, FilterOperation)} to express a filter keeping all Iterable elements whose property/field
-   * value matches one of the given values.
-   * <p>
-   * As often, an example helps:
-   * <pre><code class='java'> Employee yoda   = new Employee(1L, new Name("Yoda"), 800);
-   * Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
-   * Employee luke   = new Employee(3L, new Name("Luke", "Skywalker"), 26);
-   * Employee noname = new Employee(4L, null, 50);
-   *
-   * List&lt;Employee&gt; employees = List.of(yoda, luke, obiwan, noname);
-   *
-   * assertThat(employees).filteredOn("age", in(800, 26))
-   *                      .containsOnly(yoda, obiwan, luke);</code></pre>
-   *
-   * @param values values to match (one match is sufficient)
-   * @return the created "in" filter
-   * @since 3.20.0
-   */
+  /// Create a [org.assertj.core.api.filter.FilterOperator] to use in
+  /// [filteredOn(String, FilterOperation)][AbstractIterableAssert#filteredOn(String, org.assertj.core.api.filter.FilterOperator)]
+  /// to express a filter keeping all Iterable elements whose property/field value matches one of the given values.
+  ///
+  /// As often, an example helps:
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
+  /// Employee luke = new Employee(3L, new Name("Luke", "Skywalker"), 26);
+  /// Employee noname = new Employee(4L, null, 50);
+  ///
+  /// List<Employee> employees = List.of(yoda, luke, obiwan, noname);
+  ///
+  /// assertThat(employees).filteredOn("age", in(800, 26))
+  ///                      .containsOnly(yoda, obiwan, luke);
+  /// ```
+  ///
+  /// @param values values to match (one match is sufficient)
+  /// @return the created "in" filter
+  /// @since 3.20.0
   public static InFilter in(Object... values) {
     return Assertions.in(values);
   }
 
-  /**
-   * Create a {@link FilterOperator} to use in {@link AbstractIterableAssert#filteredOn(String, FilterOperator)
-   * filteredOn(String, FilterOperation)} to express a filter keeping all Iterable elements whose property/field
-   * value matches does not match any of the given values.
-   * <p>
-   * As often, an example helps:
-   * <pre><code class='java'> Employee yoda   = new Employee(1L, new Name("Yoda"), 800);
-   * Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
-   * Employee luke   = new Employee(3L, new Name("Luke", "Skywalker"), 26);
-   * Employee noname = new Employee(4L, null, 50);
-   *
-   * List&lt;Employee&gt; employees = List.of(yoda, luke, obiwan, noname);
-   *
-   * assertThat(employees).filteredOn("age", notIn(800, 50))
-   *                      .containsOnly(luke);</code></pre>
-   *
-   * @param valuesNotToMatch values not to match (none of the values must match)
-   * @return the created "not in" filter
-   * @since 3.20.0
-   */
+  /// Create a [org.assertj.core.api.filter.FilterOperator] to use in
+  /// [filteredOn(String, FilterOperation)][AbstractIterableAssert#filteredOn(String, org.assertj.core.api.filter.FilterOperator)]
+  /// to express a filter keeping all Iterable elements whose property/field value matches does not match any of the
+  /// given values.
+  ///
+  /// As often, an example helps:
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
+  /// Employee luke = new Employee(3L, new Name("Luke", "Skywalker"), 26);
+  /// Employee noname = new Employee(4L, null, 50);
+  ///
+  /// List<Employee> employees = List.of(yoda, luke, obiwan, noname);
+  ///
+  /// assertThat(employees).filteredOn("age", notIn(800, 50))
+  ///                      .containsOnly(luke);
+  /// ```
+  ///
+  /// @param valuesNotToMatch values not to match (none of the values must match)
+  /// @return the created "not in" filter
+  /// @since 3.20.0
   public static NotInFilter notIn(Object... valuesNotToMatch) {
     return Assertions.notIn(valuesNotToMatch);
   }
 
-  /**
-   * Create a {@link FilterOperator} to use in {@link AbstractIterableAssert#filteredOn(String, FilterOperator)
-   * filteredOn(String, FilterOperation)} to express a filter keeping all Iterable elements whose property/field
-   * value matches does not match the given value.
-   * <p>
-   * As often, an example helps:
-   * <pre><code class='java'> Employee yoda   = new Employee(1L, new Name("Yoda"), 800);
-   * Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
-   * Employee luke   = new Employee(3L, new Name("Luke", "Skywalker"), 26);
-   * Employee noname = new Employee(4L, null, 50);
-   *
-   * List&lt;Employee&gt; employees = List.of(yoda, luke, obiwan, noname);
-   *
-   * assertThat(employees).filteredOn("age", not(800))
-   *                      .containsOnly(luke, noname);</code></pre>
-   *
-   * @param valueNotToMatch the value not to match
-   * @return the created "not" filter
-   * @since 3.20.0
-   */
+  /// Create a [org.assertj.core.api.filter.FilterOperator] to use in
+  /// [filteredOn(String, FilterOperation)][AbstractIterableAssert#filteredOn(String, org.assertj.core.api.filter.FilterOperator)]
+  /// to express a filter keeping all Iterable elements whose property/field value matches does not match the given
+  /// value.
+  ///
+  /// As often, an example helps:
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
+  /// Employee luke = new Employee(3L, new Name("Luke", "Skywalker"), 26);
+  /// Employee noname = new Employee(4L, null, 50);
+  ///
+  /// List<Employee> employees = List.of(yoda, luke, obiwan, noname);
+  ///
+  /// assertThat(employees).filteredOn("age", not(800))
+  ///                      .containsOnly(luke, noname);
+  /// ```
+  ///
+  /// @param valueNotToMatch the value not to match
+  /// @return the created "not" filter
+  /// @since 3.20.0
   public static NotFilter not(Object valueNotToMatch) {
     return Assertions.not(valueNotToMatch);
   }
@@ -3157,145 +3102,124 @@ public class BDDAssertions extends Assertions {
   // File methods : not assertions but here to have a single entry point to all AssertJ features.
   // --------------------------------------------------------------------------------------------------
 
-  /**
-   * Loads the text content of a file, so that it can be passed to {@link #assertThat(String)}.
-   * <p>
-   * Note that this will load the entire file in memory; for larger files, there might be a more efficient alternative
-   * with {@link #assertThat(File)}.
-   * </p>
-   *
-   * @param file    the file.
-   * @param charset the character set to use.
-   * @return the content of the file.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   * @since 3.20.0
-   */
+  /// Loads the text content of a file, so that it can be passed to [#assertThat(String)].
+  ///
+  /// Note that this will load the entire file in memory; for larger files, there might be a more efficient alternative
+  /// with [#assertThat(File)].
+  ///
+  /// @param file the file.
+  /// @param charset the character set to use.
+  /// @return the content of the file.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.20.0
   public static String contentOf(File file, Charset charset) {
     return Assertions.contentOf(file, charset);
   }
 
-  /**
-   * Loads the text content of a file, so that it can be passed to {@link #assertThat(String)}.
-   * <p>
-   * Note that this will load the entire file in memory; for larger files, there might be a more efficient alternative
-   * with {@link #assertThat(File)}.
-   * </p>
-   *
-   * @param file        the file.
-   * @param charsetName the name of the character set to use.
-   * @return the content of the file.
-   * @throws IllegalArgumentException if the given character set is not supported on this platform.
-   * @throws UncheckedIOException     if an I/O exception occurs.
-   * @since 3.20.0
-   */
+  /// Loads the text content of a file, so that it can be passed to [#assertThat(String)].
+  ///
+  /// Note that this will load the entire file in memory; for larger files, there might be a more efficient alternative
+  /// with [#assertThat(File)].
+  ///
+  /// @param file the file.
+  /// @param charsetName the name of the character set to use.
+  /// @return the content of the file.
+  /// @throws IllegalArgumentException if the given character set is not supported on this platform.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.20.0
   public static String contentOf(File file, String charsetName) {
     return Assertions.contentOf(file, charsetName);
   }
 
-  /**
-   * Loads the text content of a file with the {@link Charset#defaultCharset() default charset}, so that it can be passed to
-   * {@link #assertThat(String)}.
-   * <p>
-   * Note that this will load the entire file in memory; for larger files, there might be a more efficient alternative
-   * with {@link #assertThat(File)}.
-   * </p>
-   *
-   * @param file the file.
-   * @return the content of the file.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   * @since 3.20.0
-   */
+  /// Loads the text content of a file with the [default charset][Charset#defaultCharset()], so that it can be passed to
+  /// [#assertThat(String)].
+  ///
+  /// Note that this will load the entire file in memory; for larger files, there might be a more efficient alternative
+  /// with [#assertThat(File)].
+  ///
+  /// @param file the file.
+  /// @return the content of the file.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.20.0
   public static String contentOf(File file) {
     return Assertions.contentOf(file, Charset.defaultCharset());
   }
 
-  /**
-   * Loads the text content of a file into a list of strings with the {@link Charset#defaultCharset() default charset},
-   * each string corresponding to a line.
-   * The line endings are either \n, \r or \r\n.
-   *
-   * @param file the file.
-   * @return the content of the file.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   * @since 3.20.0
-   */
+  /// Loads the text content of a file into a list of strings with the [default charset][Charset#defaultCharset()],
+  /// each string corresponding to a line.
+  /// The line endings are either \\n, \\r or \\r\\n.
+  ///
+  /// @param file the file.
+  /// @return the content of the file.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.20.0
   public static List<String> linesOf(File file) {
     return Assertions.linesOf(file, Charset.defaultCharset());
   }
 
-  /**
-   * Loads the text content of a file into a list of strings, each string corresponding to a line.
-   * The line endings are either \n, \r or \r\n.
-   *
-   * @param file    the file.
-   * @param charset the character set to use.
-   * @return the content of the file.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   * @since 3.20.0
-   */
+  /// Loads the text content of a file into a list of strings, each string corresponding to a line.
+  /// The line endings are either \\n, \\r or \\r\\n.
+  ///
+  /// @param file the file.
+  /// @param charset the character set to use.
+  /// @return the content of the file.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.20.0
   public static List<String> linesOf(File file, Charset charset) {
     return Assertions.linesOf(file, charset);
   }
 
-  /**
-   * Loads the text content of a file into a list of strings, each string corresponding to a line. The line endings are
-   * either \n, \r or \r\n.
-   *
-   * @param file        the file.
-   * @param charsetName the name of the character set to use.
-   * @return the content of the file.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   * @since 3.20.0
-   */
+  /// Loads the text content of a file into a list of strings, each string corresponding to a line. The line endings are
+  /// either \\n, \\r or \\r\\n.
+  ///
+  /// @param file the file.
+  /// @param charsetName the name of the character set to use.
+  /// @return the content of the file.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.20.0
   public static List<String> linesOf(File file, String charsetName) {
     return Assertions.linesOf(file, charsetName);
   }
 
-  /**
-   * Loads the text content of a file at a given path into a list of strings with the {@link Charset#defaultCharset() default charset},
-   * each string corresponding to a line.
-   * The line endings are either \n, \r or \r\n.
-   *
-   * @param path the path.
-   * @return the content of the file at the given path.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   * @since 3.23.0
-   */
+  /// Loads the text content of a file at a given path into a list of strings with the
+  /// [default charset][Charset#defaultCharset()], each string corresponding to a line. The line endings are either \\n,
+  /// \\r or \\r\\n.
+  ///
+  /// @param path the path.
+  /// @return the content of the file at the given path.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.23.0
   public static List<String> linesOf(Path path) {
     return Assertions.linesOf(path, Charset.defaultCharset());
   }
 
-  /**
-   * Loads the text content of a file at a given path into a list of strings, each string corresponding to a line.
-   * The line endings are either \n, \r or \r\n.
-   *
-   * @param path    the path.
-   * @param charset the character set to use.
-   * @return the content of the file at the given path.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   * @since 3.23.0
-   */
+  /// Loads the text content of a file at a given path into a list of strings, each string corresponding to a line.
+  /// The line endings are either \\n, \\r or \\r\\n.
+  ///
+  /// @param path the path.
+  /// @param charset the character set to use.
+  /// @return the content of the file at the given path.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.23.0
   public static List<String> linesOf(Path path, Charset charset) {
     return Assertions.linesOf(path, charset);
   }
 
-  /**
-   * Loads the text content of a file at a given path into a list of strings, each string corresponding to a line. The line endings are
-   * either \n, \r or \r\n.
-   *
-   * @param path        the path.
-   * @param charsetName the name of the character set to use.
-   * @return the content of the file at the given path.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   * @since 3.23.0
-   */
+  /// Loads the text content of a file at a given path into a list of strings, each string corresponding to a line. The
+  /// line endings are either \\n, \\r or \\r\\n.
+  ///
+  /// @param path the path.
+  /// @param charsetName the name of the character set to use.
+  /// @return the content of the file at the given path.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.23.0
   public static List<String> linesOf(Path path, String charsetName) {
     return Assertions.linesOf(path, charsetName);
   }
@@ -3304,97 +3228,82 @@ public class BDDAssertions extends Assertions {
   // URL/Resource methods : not assertions but here to have a single entry point to all AssertJ features.
   // --------------------------------------------------------------------------------------------------
 
-  /**
-   * Loads the text content of a URL, so that it can be passed to {@link #assertThat(String)}.
-   * <p>
-   * Note that this will load the entire contents in memory.
-   * </p>
-   *
-   * @param url     the URL.
-   * @param charset the character set to use.
-   * @return the content of the URL.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   * @since 3.20.0
-   */
+  /// Loads the text content of a URL, so that it can be passed to [#assertThat(String)].
+  ///
+  /// Note that this will load the entire contents in memory.
+  ///
+  /// @param url the URL.
+  /// @param charset the character set to use.
+  /// @return the content of the URL.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.20.0
   public static String contentOf(URL url, Charset charset) {
     return Assertions.contentOf(url, charset);
   }
 
-  /**
-   * Loads the text content of a URL, so that it can be passed to {@link #assertThat(String)}.
-   * <p>
-   * Note that this will load the entire contents in memory.
-   * </p>
-   *
-   * @param url         the URL.
-   * @param charsetName the name of the character set to use.
-   * @return the content of the URL.
-   * @throws IllegalArgumentException if the given character set is not supported on this platform.
-   * @throws UncheckedIOException     if an I/O exception occurs.
-   * @since 3.20.0
-   */
+  /// Loads the text content of a URL, so that it can be passed to [#assertThat(String)].
+  ///
+  /// Note that this will load the entire contents in memory.
+  ///
+  /// @param url the URL.
+  /// @param charsetName the name of the character set to use.
+  /// @return the content of the URL.
+  /// @throws IllegalArgumentException if the given character set is not supported on this platform.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.20.0
   public static String contentOf(URL url, String charsetName) {
     return Assertions.contentOf(url, charsetName);
   }
 
-  /**
-   * Loads the text content of a URL with the {@link Charset#defaultCharset() default charset}, so that it can be passed to
-   * {@link #assertThat(String)}.
-   * <p>
-   * Note that this will load the entire file in memory; for larger files.
-   * </p>
-   *
-   * @param url the URL.
-   * @return the content of the file.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   * @since 3.20.0
-   */
+  /// Loads the text content of a URL with the [default charset][Charset#defaultCharset()], so that it can be passed to
+  /// [#assertThat(String)].
+  ///
+  /// Note that this will load the entire file in memory; for larger files.
+  ///
+  /// @param url the URL.
+  /// @return the content of the file.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.20.0
   public static String contentOf(URL url) {
     return Assertions.contentOf(url, Charset.defaultCharset());
   }
 
-  /**
-   * Loads the text content of a URL into a list of strings with the {@link Charset#defaultCharset() default charset},
-   * each string corresponding to a line.
-   * The line endings are either \n, \r or \r\n.
-   *
-   * @param url the URL.
-   * @return the content of the file.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   * @since 3.20.0
-   */
+  /// Loads the text content of a URL into a list of strings with the [default charset][Charset#defaultCharset()],
+  /// each string corresponding to a line.
+  /// The line endings are either \\n, \\r or \\r\\n.
+  ///
+  /// @param url the URL.
+  /// @return the content of the file.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.20.0
   public static List<String> linesOf(URL url) {
     return Assertions.linesOf(url, Charset.defaultCharset());
   }
 
-  /**
-   * Loads the text content of a URL into a list of strings, each string corresponding to a line.
-   * The line endings are either \n, \r or \r\n.
-   *
-   * @param url     the URL.
-   * @param charset the character set to use.
-   * @return the content of the file.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   * @since 3.20.0
-   */
+  /// Loads the text content of a URL into a list of strings, each string corresponding to a line.
+  /// The line endings are either \\n, \\r or \\r\\n.
+  ///
+  /// @param url the URL.
+  /// @param charset the character set to use.
+  /// @return the content of the file.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.20.0
   public static List<String> linesOf(URL url, Charset charset) {
     return Assertions.linesOf(url, charset);
   }
 
-  /**
-   * Loads the text content of a URL into a list of strings, each string corresponding to a line. The line endings are
-   * either \n, \r or \r\n.
-   *
-   * @param url         the URL.
-   * @param charsetName the name of the character set to use.
-   * @return the content of the file.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   * @since 3.20.0
-   */
+  /// Loads the text content of a URL into a list of strings, each string corresponding to a line. The line endings are
+  /// either \\n, \\r or \\r\\n.
+  ///
+  /// @param url the URL.
+  /// @param charsetName the name of the character set to use.
+  /// @return the content of the file.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws java.io.UncheckedIOException if an I/O exception occurs.
+  /// @since 3.20.0
   public static List<String> linesOf(URL url, String charsetName) {
     return Assertions.linesOf(url, charsetName);
   }
@@ -3403,129 +3312,123 @@ public class BDDAssertions extends Assertions {
   // Date formatting methods : not assertions but here to have a single entry point to all AssertJ features.
   // --------------------------------------------------------------------------------------------------
 
-  /**
-   * Add the given date format to the ones used to parse date String in String based Date assertions like
-   * {@link org.assertj.core.api.AbstractDateAssert#isEqualTo(String)}.
-   * <p>
-   * User date formats are used before default ones in the order they have been registered (first registered, first
-   * used).
-   * <p>
-   * AssertJ is gonna use any date formats registered with one of these methods :
-   * <ul>
-   * <li>{@link org.assertj.core.api.AbstractDateAssert#withDateFormat(String)}</li>
-   * <li>{@link org.assertj.core.api.AbstractDateAssert#withDateFormat(java.text.DateFormat)}</li>
-   * <li>{@link #registerCustomDateFormat(java.text.DateFormat)}</li>
-   * <li>{@link #registerCustomDateFormat(String)}</li>
-   * </ul>
-   * <p>
-   * Beware that AssertJ will use the newly registered format for <b>all remaining Date assertions in the test suite</b>
-   * <p>
-   * To revert to default formats only, call {@link #useDefaultDateFormatsOnly()} or
-   * {@link org.assertj.core.api.AbstractDateAssert#withDefaultDateFormatsOnly()}.
-   * <p>
-   * Code examples:
-   * <pre><code class='java'> Date date = ... // set to 2003 April the 26th
-   * assertThat(date).isEqualTo("2003-04-26");
-   *
-   * try {
-   *   // date with a custom format : failure since the default formats don't match.
-   *   assertThat(date).isEqualTo("2003/04/26");
-   * } catch (AssertionError e) {
-   *   assertThat(e).hasMessage("Failed to parse 2003/04/26 with any of these date formats: " +
-   *                            "[yyyy-MM-dd'T'HH:mm:ss.SSSX, yyyy-MM-dd'T'HH:mm:ss.SSS, " +
-   *                            "yyyy-MM-dd'T'HH:mm:ssX, " +
-   *                            "yyyy-MM-dd'T'HH:mm:ss, yyyy-MM-dd]");
-   * }
-   *
-   * // registering a custom date format to make the assertion pass
-   * registerCustomDateFormat(new SimpleDateFormat("yyyy/MM/dd")); // registerCustomDateFormat("yyyy/MM/dd") would work to.
-   * assertThat(date).isEqualTo("2003/04/26");
-   *
-   * // the default formats are still available and should work
-   * assertThat(date).isEqualTo("2003-04-26");</code></pre>
-   *
-   * @param userCustomDateFormat the new Date format used for String based Date assertions.
-   * @since 3.20.0
-   */
+  /// Add the given date format to the ones used to parse date String in String based Date assertions like
+  /// [org.assertj.core.api.AbstractDateAssert#isEqualTo(String)].
+  ///
+  /// User date formats are used before default ones in the order they have been registered (first registered, first
+  /// used).
+  ///
+  /// AssertJ is gonna use any date formats registered with one of these methods :
+  ///
+  /// - [org.assertj.core.api.AbstractDateAssert#withDateFormat(String)]
+  /// - [org.assertj.core.api.AbstractDateAssert#withDateFormat(java.text.DateFormat)]
+  /// - [#registerCustomDateFormat(java.text.DateFormat)]
+  /// - [#registerCustomDateFormat(String)]
+  ///
+  /// Beware that AssertJ will use the newly registered format for **all remaining Date assertions in the test suite**
+  ///
+  /// To revert to default formats only, call [#useDefaultDateFormatsOnly()] or
+  /// [org.assertj.core.api.AbstractDateAssert#withDefaultDateFormatsOnly()].
+  ///
+  /// Code examples:
+  /// ```java
+  /// Date date = ... // set to 2003 April the 26th
+  /// assertThat(date).isEqualTo("2003-04-26");
+  ///
+  /// try {
+  ///   // date with a custom format : failure since the default formats don't match.
+  ///   assertThat(date).isEqualTo("2003/04/26");
+  /// } catch (AssertionError e) {
+  ///   assertThat(e).hasMessage("Failed to parse 2003/04/26 with any of these date formats: " +
+  ///                            "[yyyy-MM-dd'T'HH:mm:ss.SSSX, yyyy-MM-dd'T'HH:mm:ss.SSS, " +
+  ///                            "yyyy-MM-dd'T'HH:mm:ssX, " +
+  ///                            "yyyy-MM-dd'T'HH:mm:ss, yyyy-MM-dd]");
+  /// }
+  ///
+  /// // registering a custom date format to make the assertion pass
+  /// registerCustomDateFormat(new SimpleDateFormat("yyyy/MM/dd")); // registerCustomDateFormat("yyyy/MM/dd") would work to.
+  /// assertThat(date).isEqualTo("2003/04/26");
+  ///
+  /// // the default formats are still available and should work
+  /// assertThat(date).isEqualTo("2003-04-26");
+  /// ```
+  ///
+  /// @param userCustomDateFormat the new Date format used for String based Date assertions.
+  /// @since 3.20.0
   public static void registerCustomDateFormat(DateFormat userCustomDateFormat) {
     Assertions.registerCustomDateFormat(userCustomDateFormat);
   }
 
-  /**
-   * Add the given date format to the ones used to parse date String in String based Date assertions like
-   * {@link org.assertj.core.api.AbstractDateAssert#isEqualTo(String)}.
-   * <p>
-   * User date formats are used before default ones in the order they have been registered (first registered, first
-   * used).
-   * <p>
-   * AssertJ is gonna use any date formats registered with one of these methods :
-   * <ul>
-   * <li>{@link org.assertj.core.api.AbstractDateAssert#withDateFormat(String)}</li>
-   * <li>{@link org.assertj.core.api.AbstractDateAssert#withDateFormat(java.text.DateFormat)}</li>
-   * <li>{@link #registerCustomDateFormat(java.text.DateFormat)}</li>
-   * <li>{@link #registerCustomDateFormat(String)}</li>
-   * </ul>
-   * <p>
-   * Beware that AssertJ will use the newly registered format for <b>all remaining Date assertions in the test suite</b>.
-   * <p>
-   * To revert to default formats only, call {@link #useDefaultDateFormatsOnly()} or
-   * {@link org.assertj.core.api.AbstractDateAssert#withDefaultDateFormatsOnly()}.
-   * <p>
-   * Code examples:
-   * <pre><code class='java'> Date date = ... // set to 2003 April the 26th
-   * assertThat(date).isEqualTo("2003-04-26");
-   *
-   * try {
-   *   // date with a custom format : failure since the default formats don't match.
-   *   assertThat(date).isEqualTo("2003/04/26");
-   * } catch (AssertionError e) {
-   *   assertThat(e).hasMessage("Failed to parse 2003/04/26 with any of these date formats: " +
-   *                            "[yyyy-MM-dd'T'HH:mm:ss.SSSX, yyyy-MM-dd'T'HH:mm:ss.SSS, " +
-   *                            "yyyy-MM-dd'T'HH:mm:ssX, " +
-   *                            "yyyy-MM-dd'T'HH:mm:ss, yyyy-MM-dd]");
-   * }
-   *
-   * // registering a custom date format to make the assertion pass
-   * registerCustomDateFormat("yyyy/MM/dd");
-   * assertThat(date).isEqualTo("2003/04/26");
-   *
-   * // the default formats are still available and should work
-   * assertThat(date).isEqualTo("2003-04-26");</code></pre>
-   *
-   * @param userCustomDateFormatPattern the new Date format pattern used for String based Date assertions.
-   * @since 3.20.0
-   */
+  /// Add the given date format to the ones used to parse date String in String based Date assertions like
+  /// [org.assertj.core.api.AbstractDateAssert#isEqualTo(String)].
+  ///
+  /// User date formats are used before default ones in the order they have been registered (first registered, first
+  /// used).
+  ///
+  /// AssertJ is gonna use any date formats registered with one of these methods :
+  ///
+  /// - [org.assertj.core.api.AbstractDateAssert#withDateFormat(String)]
+  /// - [org.assertj.core.api.AbstractDateAssert#withDateFormat(java.text.DateFormat)]
+  /// - [#registerCustomDateFormat(java.text.DateFormat)]
+  /// - [#registerCustomDateFormat(String)]
+  ///
+  /// Beware that AssertJ will use the newly registered format for **all remaining Date assertions in the test suite**.
+  ///
+  /// To revert to default formats only, call [#useDefaultDateFormatsOnly()] or
+  /// [org.assertj.core.api.AbstractDateAssert#withDefaultDateFormatsOnly()].
+  ///
+  /// Code examples:
+  /// ```java
+  /// Date date = ... // set to 2003 April the 26th
+  /// assertThat(date).isEqualTo("2003-04-26");
+  ///
+  /// try {
+  ///   // date with a custom format : failure since the default formats don't match.
+  ///   assertThat(date).isEqualTo("2003/04/26");
+  /// } catch (AssertionError e) {
+  ///   assertThat(e).hasMessage("Failed to parse 2003/04/26 with any of these date formats: " +
+  ///                            "[yyyy-MM-dd'T'HH:mm:ss.SSSX, yyyy-MM-dd'T'HH:mm:ss.SSS, " +
+  ///                            "yyyy-MM-dd'T'HH:mm:ssX, " +
+  ///                            "yyyy-MM-dd'T'HH:mm:ss, yyyy-MM-dd]");
+  /// }
+  ///
+  /// // registering a custom date format to make the assertion pass
+  /// registerCustomDateFormat("yyyy/MM/dd");
+  /// assertThat(date).isEqualTo("2003/04/26");
+  ///
+  /// // the default formats are still available and should work
+  /// assertThat(date).isEqualTo("2003-04-26");
+  /// ```
+  ///
+  /// @param userCustomDateFormatPattern the new Date format pattern used for String based Date assertions.
+  /// @since 3.20.0
   public static void registerCustomDateFormat(String userCustomDateFormatPattern) {
     Assertions.registerCustomDateFormat(userCustomDateFormatPattern);
   }
 
-  /**
-   * Remove all registered custom date formats =&gt; use only the defaults date formats to parse string as date.
-   * <p>
-   * Beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Examples of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   *
-   * @since 3.20.0
-   */
+  /// Remove all registered custom date formats => use only the defaults date formats to parse string as date.
+  ///
+  /// Beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [java.sql.Timestamp] format as supported by [java.sql.Timestamp#valueOf(String)]
+  ///
+  /// Examples of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// @since 3.20.0
   public static void useDefaultDateFormatsOnly() {
     Assertions.useDefaultDateFormatsOnly();
   }
@@ -3581,38 +3484,35 @@ public class BDDAssertions extends Assertions {
     Assertions.useRepresentation(customRepresentation);
   }
 
-  /**
-   * Assertions error messages uses a {@link Representation} to format the different types involved, using this method
-   * you can control the formatting of a given type by providing a specific formatter.
-   *
-   *
-   * <p>
-   * Registering a formatter makes it available for all AssertJ {@link Representation}:
-   * <ul>
-   * <li>{@link StandardRepresentation}</li>
-   * <li>{@link UnicodeRepresentation}</li>
-   * <li>{@link HexadecimalRepresentation}</li>
-   * <li>{@link BinaryRepresentation}</li>
-   * </ul>
-   * <p>
-   * Example :
-   * <pre><code class='java'> // without specific formatter
-   * assertThat(STANDARD_REPRESENTATION.toStringOf(123L)).isEqualTo("123L");
-   *
-   * // register a formatter for Long
-   * Assertions.registerFormatterForType(Long.class, value -&gt; "$" + value + "$");
-   *
-   * // now Long will be formatted between in $$ in error message.
-   * assertThat(STANDARD_REPRESENTATION.toStringOf(longNumber)).isEqualTo("$123$");
-   *
-   * // fails with error : expected:&lt;$456$&gt; but was:&lt;$123$&gt;
-   * assertThat(123L).isEqualTo(456L);</code></pre>
-   *
-   * @param <T>       the type of format.
-   * @param type      the class of the type to format
-   * @param formatter the formatter {@link Function}
-   * @since 3.5.0
-   */
+  /// Assertions error messages uses a [Representation] to format the different types involved, using this method
+  /// you can control the formatting of a given type by providing a specific formatter.
+  ///
+  /// Registering a formatter makes it available for all AssertJ [Representation][Representation]:
+  ///
+  /// - [org.assertj.core.presentation.StandardRepresentation]
+  /// - [org.assertj.core.presentation.UnicodeRepresentation]
+  /// - [org.assertj.core.presentation.HexadecimalRepresentation]
+  /// - [org.assertj.core.presentation.BinaryRepresentation]
+  ///
+  /// Example :
+  /// ```java
+  /// // without specific formatter
+  /// assertThat(STANDARD_REPRESENTATION.toStringOf(123L)).isEqualTo("123L");
+  ///
+  /// // register a formatter for Long
+  /// Assertions.registerFormatterForType(Long.class, value -> "$" + value + "$");
+  ///
+  /// // now Long will be formatted between in $$ in error message.
+  /// assertThat(STANDARD_REPRESENTATION.toStringOf(longNumber)).isEqualTo("$123$");
+  ///
+  /// // fails with error : expected:<$456$> but was:<$123$>
+  /// assertThat(123L).isEqualTo(456L);
+  /// ```
+  ///
+  /// @param <T> the type of format.
+  /// @param type the class of the type to format
+  /// @param formatter the formatter [Function]
+  /// @since 3.5.0
   public static <T> void registerFormatterForType(Class<T> type, Function<T, String> formatter) {
     Assertions.registerFormatterForType(type, formatter);
   }

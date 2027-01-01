@@ -85,7 +85,7 @@ import org.assertj.core.util.Throwables;
 @CheckReturnValue
 public class Assumptions {
 
-  /** Creates a new assumptions entry point. */
+  /// Creates a new assumptions entry point.
   public Assumptions() {}
 
   private static final AssertionErrorHandler ASSUMPTION_ERROR_HANDLER = new AssertionErrorHandler() {
@@ -104,10 +104,8 @@ public class Assumptions {
     }
   };
 
-  /**
-   * Makes the given assertion instance assumption-aware.
-   * When an assertion fails, the error is converted to an assumption exception (skipping the test).
-   */
+  /// Makes the given assertion instance assumption-aware.
+  /// When an assertion fails, the error is converted to an assumption exception (skipping the test).
   @SuppressWarnings("rawtypes")
   private static <T> T assumption(T assertion) {
     if (assertion instanceof AbstractAssert abstractAssert) {
@@ -866,17 +864,15 @@ public class Assumptions {
     return assumption(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ThrowableAssert}</code> assumption.
-   * <p>
-   * This overload's purpose is to disambiguate the call for <code>{@link SQLException}</code>.
-   * Indeed, this class implements <code>{@link Iterable}</code> and is considered ambiguous.
-   *
-   * @param <T> the type of the actual SQL exception.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 4.0.0
-   */
+  /// Creates a new instance of [ThrowableAssert] assumption.
+  ///
+  /// This overload's purpose is to disambiguate the call for [SQLException].
+  /// Indeed, this class implements [Iterable] and is considered ambiguous.
+  ///
+  /// @param <T> the type of the actual SQL exception.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 4.0.0
   @SuppressWarnings("unchecked")
   public static <T extends SQLException> AbstractThrowableAssert<?, T> assumeThat(T actual) {
     return assumption(Assertions.assertThat(actual));
@@ -1307,33 +1303,35 @@ public class Assumptions {
     return assumption(Assertions.assertThat(actual));
   }
 
-  /**
-   * Sets which exception is thrown if an assumption is not met. 
-   * <p>
-   * This method is useful if you are using a testing framework that supports assumptions and expect a specific exception to be thrown when an assumption is not met. 
-   * <p>
-   * You can choose one of:
-   * <ul>
-   * <li>{@link PreferredAssumptionException#TEST_NG} to throw a {@code org.testng.SkipException} if you are using TestNG</li>
-   * <li>{@link PreferredAssumptionException#JUNIT5} a {@code org.opentest4j.TestAbortedException} if you are using JUnit 5</li>
-   * <li>{@link PreferredAssumptionException#AUTO_DETECT} to get the default behavior where AssertJ tries different exception (explained later on)</li>
-   * </ul>
-   * <p>
-   * Make sure that the exception you choose can be found in the classpath otherwise AssertJ will throw an {@link IllegalStateException}.
-   * <p>
-   * For example TestNG expects {@code org.testng.SkipException}, you can tell AssertJ to use it as shown below:
-   * <pre><code class='java'> // after this call, AssertJ will throw an org.testng.SkipException when an assumption is not met
-   * Assertions.setPreferredAssumptionExceptions(PreferredAssumptionException.TEST_NG); </code></pre>
-   * <p>
-   * By default, AssertJ uses the {@link PreferredAssumptionException#AUTO_DETECT AUTO_DETECT} mode and tries to throw one of the following exceptions, in this order:
-   * <ol>
-   * <li>{@code org.testng.SkipException} for TestNG (if available in the classpath)</li>
-   * <li>{@code org.opentest4j.TestAbortedException} for JUnit 5</li>
-   * </ol> 
-   *
-   * @param preferredAssumptionException the preferred exception to use with {@link Assumptions}.
-   * @since 3.21.0
-   */
+  /// Sets which exception is thrown if an assumption is not met.
+  ///
+  /// This method is useful if you are using a testing framework that supports assumptions and expect a specific
+  /// exception to be thrown when an assumption is not met.
+  ///
+  /// You can choose one of:
+  ///
+  /// - [PreferredAssumptionException#TEST_NG] to throw a `org.testng.SkipException` if you are using TestNG
+  /// - [PreferredAssumptionException#JUNIT5] a `org.opentest4j.TestAbortedException` if you are using JUnit 5
+  /// - [PreferredAssumptionException#AUTO_DETECT] to get the default behavior where AssertJ tries different exception
+  ///   (explained later on)
+  ///
+  /// Make sure that the exception you choose can be found in the classpath otherwise AssertJ will throw an
+  /// [IllegalStateException].
+  ///
+  /// For example TestNG expects `org.testng.SkipException`, you can tell AssertJ to use it as shown below:
+  /// ```java
+  /// // after this call, AssertJ will throw an org.testng.SkipException when an assumption is not met
+  /// Assertions.setPreferredAssumptionExceptions(PreferredAssumptionException.TEST_NG);
+  /// ```
+  ///
+  /// By default, AssertJ uses the [AUTO_DETECT][PreferredAssumptionException#AUTO_DETECT] mode and tries to throw one
+  /// of the following exceptions, in this order:
+  ///
+  /// 1. `org.testng.SkipException` for TestNG (if available in the classpath)
+  /// 2. `org.opentest4j.TestAbortedException` for JUnit 5
+  ///
+  /// @param preferredAssumptionException the preferred exception to use with [Assumptions].
+  /// @since 3.21.0
   public static void setPreferredAssumptionException(PreferredAssumptionException preferredAssumptionException) {
     AssumptionExceptionFactory.setPreferredAssumptionException(preferredAssumptionException);
   }

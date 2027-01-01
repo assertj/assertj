@@ -333,44 +333,34 @@ public interface InstanceOfAssertFactories {
     return new InstanceOfAssertFactory<>(type, Assertions::assertThat);
   }
 
-  /**
-   * {@link InstanceOfAssertFactory} for an array of {@link Object}.
-   *
-   * @see #array(Class)
-   */
+  /// [InstanceOfAssertFactory] for an array of [Object].
+  ///
+  /// @see #array(Class)
   InstanceOfAssertFactory<Object[], ObjectArrayAssert<Object>> ARRAY = array(Object.class);
 
-  /**
-   * {@link InstanceOfAssertFactory} for an array of elements.
-   *
-   * @param <COMPONENT> the component type.
-   * @param componentType the component type instance.
-   * @return the factory instance.
-   *
-   * @see #ARRAY
-   */
+  /// [InstanceOfAssertFactory] for an array of elements.
+  ///
+  /// @param <COMPONENT> the component type.
+  /// @param componentType the component type instance.
+  /// @return the factory instance.
+  /// @see #ARRAY
   static <COMPONENT> InstanceOfAssertFactory<COMPONENT[], ObjectArrayAssert<COMPONENT>> array(Class<COMPONENT> componentType) {
     @SuppressWarnings("unchecked")
     Class<COMPONENT[]> arrayType = (Class<COMPONENT[]>) Array.newInstance(componentType, 0).getClass();
     return new InstanceOfAssertFactory<>(arrayType, Assertions::assertThat);
   }
 
-  /**
-   * {@link InstanceOfAssertFactory} for a two-dimensional array of {@link Object}.
-   *
-   * @see #array(Class)
-   */
+  /// [InstanceOfAssertFactory] for a two-dimensional array of [Object].
+  ///
+  /// @see #array(Class)
   InstanceOfAssertFactory<Object[][], Object2DArrayAssert<Object>> ARRAY_2D = array2D(Object.class);
 
-  /**
-   * {@link InstanceOfAssertFactory} for a two-dimensional array of elements.
-   *
-   * @param <COMPONENT> the component type.
-   * @param componentType the component type instance.
-   * @return the factory instance.
-   *
-   * @see #ARRAY
-   */
+  /// [InstanceOfAssertFactory] for a two-dimensional array of elements.
+  ///
+  /// @param <COMPONENT> the component type.
+  /// @param componentType the component type instance.
+  /// @return the factory instance.
+  /// @see #ARRAY
   static <COMPONENT> InstanceOfAssertFactory<COMPONENT[][], Object2DArrayAssert<COMPONENT>> array2D(Class<COMPONENT> componentType) {
     @SuppressWarnings("unchecked")
     Class<COMPONENT[][]> arrayType = (Class<COMPONENT[][]>) Array.newInstance(componentType, 0, 0).getClass();
@@ -608,29 +598,22 @@ public interface InstanceOfAssertFactories {
     return new InstanceOfAssertFactory<>(type, Assertions::assertThat);
   }
 
-  /**
-   * {@link InstanceOfAssertFactory} for a {@link SQLException}.
-   */
+  /// [InstanceOfAssertFactory] for a [SQLException].
   InstanceOfAssertFactory<SQLException, AbstractThrowableAssert<?, SQLException>> SQL_EXCEPTION = new InstanceOfAssertFactory<>(SQLException.class,
                                                                                                                                 Assertions::assertThat);
 
-  /**
-   * {@link InstanceOfAssertFactory} for a {@link SQLException}.
-   *
-   * @param <T>  the {@code SQLException} type.
-   * @param type the element type instance.
-   * @return the factory instance.
-   *
-   * @see #SQL_EXCEPTION
-   * @since 4.0.0
-   */
+  /// [InstanceOfAssertFactory] for a [SQLException].
+  ///
+  /// @param <T> the `SQLException` type.
+  /// @param type the element type instance.
+  /// @return the factory instance.
+  /// @see #SQL_EXCEPTION
+  /// @since 4.0.0
   static <T extends SQLException> InstanceOfAssertFactory<T, AbstractThrowableAssert<?, T>> sqlException(Class<T> type) {
     return new InstanceOfAssertFactory<>(type, Assertions::assertThat);
   }
 
-  /**
-   * {@link InstanceOfAssertFactory} for a {@link CharSequence}.
-   */
+  /// [InstanceOfAssertFactory] for a [CharSequence].
   InstanceOfAssertFactory<CharSequence, AbstractCharSequenceAssert<?, ? extends CharSequence>> CHAR_SEQUENCE = new InstanceOfAssertFactory<>(CharSequence.class,
                                                                                                                                              Assertions::assertThat);
 
@@ -735,35 +718,28 @@ public interface InstanceOfAssertFactories {
     return new InstanceOfAssertFactory<>(Set.class, new Class[] { elementType }, Assertions::<E> assertThat);
   }
 
-  /**
-   * {@link InstanceOfAssertFactory} for a {@link HashSet}, assuming {@code Object} as element type.
-   *
-   * @see #hashSet(Class)
-   * @since 4.0.0
-   */
+  /// [InstanceOfAssertFactory] for a [HashSet], assuming `Object` as element type.
+  ///
+  /// @see #hashSet(Class)
+  /// @since 4.0.0
   @SuppressWarnings("rawtypes")
   InstanceOfAssertFactory<HashSet, HashSetAssert<Object>> HASH_SET = hashSet(Object.class);
 
-  /**
-   * {@link InstanceOfAssertFactory} for a {@link HashSet}.
-   *
-   * @param <E>   the {@code HashSet} element type.
-   * @param elementType the element type instance.
-   * @return the factory instance.
-   *
-   * @see #HASH_SET
-   * @since 3.26.0
-   */
+  /// [InstanceOfAssertFactory] for a [HashSet].
+  ///
+  /// @param <E> the `HashSet` element type.
+  /// @param elementType the element type instance.
+  /// @return the factory instance.
+  /// @see #HASH_SET
+  /// @since 3.26.0
   @SuppressWarnings("rawtypes")
   static <E> InstanceOfAssertFactory<HashSet, HashSetAssert<E>> hashSet(Class<E> elementType) {
     return new InstanceOfAssertFactory<>(HashSet.class, new Class[] { elementType }, Assertions::<E> assertThat);
   }
 
-  /**
-   * {@link InstanceOfAssertFactory} for a {@link Stream}, assuming {@code Object} as element type.
-   *
-   * @see #stream(Class)
-   */
+  /// [InstanceOfAssertFactory] for a [Stream], assuming `Object` as element type.
+  ///
+  /// @see #stream(Class)
   @SuppressWarnings("rawtypes")
   InstanceOfAssertFactory<Stream, ListAssert<Object>> STREAM = stream(Object.class);
 
