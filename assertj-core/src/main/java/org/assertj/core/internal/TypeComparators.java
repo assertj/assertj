@@ -25,12 +25,10 @@ import org.assertj.core.util.DualClass;
 import org.assertj.core.util.FloatComparator;
 import org.assertj.core.util.PathNaturalOrderComparator;
 
-/**
- * An internal holder of the comparators for type. It is used to store comparators for registered classes.
- * When looking for a Comparator for a given class the holder returns the most relevant comparator.
- *
- * @author Filip Hrisafov
- */
+/// An internal holder of the comparators for type. It is used to store comparators for registered classes.
+/// When looking for a Comparator for a given class the holder returns the most relevant comparator.
+///
+/// @author Filip Hrisafov
 public class TypeComparators extends TypeHolder<Comparator<?>> {
 
   /** Creates an empty type comparator holder. */
@@ -57,17 +55,16 @@ public class TypeComparators extends TypeHolder<Comparator<?>> {
     return comparatorByType;
   }
 
-  /**
-   * This method returns the most relevant comparator for the given class. The most relevant comparator is the
-   * comparator which is registered for the class that is closest in the inheritance chain of the given {@code clazz}.
-   * The order of checks is the following:
-   * 1. If there is a registered comparator for {@code clazz} then this one is used
-   * 2. We check if there is a registered comparator for a superclass of {@code clazz}
-   * 3. We check if there is a registered comparator for an interface of {@code clazz}
-   *
-   * @param clazz the class for which to find a comparator
-   * @return the most relevant comparator, or {@code null} if no comparator could be found
-   */
+  /// This method returns the most relevant comparator for the given class. The most relevant comparator is the
+  /// comparator which is registered for the class that is closest in the inheritance chain of the given `clazz`.
+  /// The order of checks is the following:
+  ///
+  /// 1. If there is a registered comparator for `clazz` then this one is used
+  /// 2. We check if there is a registered comparator for a superclass of `clazz`
+  /// 3. We check if there is a registered comparator for an interface of `clazz`
+  ///
+  /// @param clazz the class for which to find a comparator
+  /// @return the most relevant comparator, or `null` if no comparator could be found
   public Comparator<?> getComparatorForType(Class<?> clazz) {
     return getComparatorForDualTypes(clazz, null);
   }
@@ -92,12 +89,10 @@ public class TypeComparators extends TypeHolder<Comparator<?>> {
     return super.get(clazz, otherClazz);
   }
 
-  /**
-   * Checks, whether an any custom comparator is associated with the giving type.
-   *
-   * @param type the type for which to check a comparator
-   * @return is the giving type associated with any custom comparator
-   */
+  /// Checks, whether an any custom comparator is associated with the giving type.
+  ///
+  /// @param type the type for which to check a comparator
+  /// @return is the giving type associated with any custom comparator
   public boolean hasComparatorForType(Class<?> type) {
     return hasComparatorForDualTypes(type, null);
   }
@@ -113,13 +108,11 @@ public class TypeComparators extends TypeHolder<Comparator<?>> {
     return super.hasEntity(type, otherType);
   }
 
-  /**
-   * Puts the {@code comparator} for the given {@code clazz}.
-   *
-   * @param clazz the class for the comparator
-   * @param comparator the comparator itself
-   * @param <T> the type of the objects for the comparator
-   */
+  /// Puts the `comparator` for the given `clazz`.
+  ///
+  /// @param clazz the class for the comparator
+  /// @param comparator the comparator itself
+  /// @param <T> the type of the objects for the comparator
   public <T> void registerComparator(Class<T> clazz, Comparator<? super T> comparator) {
     super.put(clazz, comparator);
   }

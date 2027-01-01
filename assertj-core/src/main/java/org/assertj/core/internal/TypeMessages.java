@@ -44,23 +44,19 @@ public class TypeMessages extends TypeHolder<String> {
     return super.get(clazz);
   }
 
-  /**
-   * Checks, whether an any custom error message is associated with the giving type.
-   *
-   * @param type the type for which to check a error message
-   * @return is the giving type associated with any custom error message
-   */
+  /// Checks, whether an any custom error message is associated with the giving type.
+  ///
+  /// @param type the type for which to check a error message
+  /// @return is the giving type associated with any custom error message
   public boolean hasMessageForType(Class<?> type) {
     return super.hasEntity(type);
   }
 
-  /**
-   * Puts the {@code message} for the given {@code clazz}.
-   *
-   * @param clazz the class for the error message
-   * @param message the error message itself
-   * @param <T> the type of the objects to associate with the message for
-   */
+  /// Puts the `message` for the given `clazz`.
+  ///
+  /// @param clazz the class for the error message
+  /// @param message the error message itself
+  /// @param <T> the type of the objects to associate with the message for
   public <T> void registerMessage(Class<T> clazz, String message) {
     super.put(clazz, message);
   }

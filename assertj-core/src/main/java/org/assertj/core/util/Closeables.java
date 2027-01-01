@@ -19,19 +19,15 @@ import java.io.Closeable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Utility methods related to {@link Closeable}.
- * 
- * @author Yvonne Wang
- */
+/// Utility methods related to [Closeable].
+///
+/// @author Yvonne Wang
 public final class Closeables {
   private static final Logger logger = Logger.getLogger(Closeables.class.getCanonicalName());
 
-  /**
-   * Closes the given {@link Closeable}s, ignoring any thrown exceptions.
-   * 
-   * @param closeables the {@code Closeable}s to close.
-   */
+  /// Closes the given [Closeable]s, ignoring any thrown exceptions.
+  ///
+  /// @param closeables the `Closeable`s to close.
   public static void closeQuietly(Closeable... closeables) {
     for (Closeable c : closeables) {
       closeCloseable(c);

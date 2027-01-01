@@ -36,11 +36,9 @@ import org.assertj.core.util.ClassNameComparator;
 import org.assertj.core.util.DualClass;
 import org.assertj.core.util.DualClassComparator;
 
-/**
- * An abstract type holder which provides to pair a specific entities for types.
- *
- * @param <T> entity type
- */
+/// An abstract type holder which provides to pair a specific entities for types.
+///
+/// @param <T> entity type
 abstract class TypeHolder<T> {
 
   private static final Comparator<DualClass<?, ?>> DEFAULT_DUAL_CLASS_COMPARATOR = new DualClassComparator(ClassNameComparator.INSTANCE,
@@ -117,12 +115,10 @@ abstract class TypeHolder<T> {
     typeHolder.put(dualClass(clazz, otherClazz), entity);
   }
 
-  /**
-   * Checks, whether an entity is associated with the giving type.
-   *
-   * @param type the type for which to check an entity
-   * @return is the giving type associated with any entity
-   */
+  /// Checks, whether an entity is associated with the giving type.
+  ///
+  /// @param type the type for which to check an entity
+  /// @return is the giving type associated with any entity
   public boolean hasEntity(Class<?> type) {
     return hasEntity(type, null);
   }
@@ -147,9 +143,7 @@ abstract class TypeHolder<T> {
     return typeHolder.isEmpty();
   }
 
-  /**
-   * Removes all registered entities.
-   */
+  /// Removes all registered entities.
   public void clear() {
     typeHolder.clear();
   }
@@ -163,20 +157,18 @@ abstract class TypeHolder<T> {
     return typeHolder.entrySet().stream();
   }
 
-  /**
-   * Returns the most relevant class for the given type from the giving collection of types.
-   * <p>
-   * The order of checks is the following:
-   * <ol>
-   * <li>If there is a registered message for {@code clazz} then this one is used</li>
-   * <li>We check if there is a registered message for a superclass of {@code clazz}</li>
-   * <li>We check if there is a registered message for an interface of {@code clazz}</li>
-   * </ol>
-   * If there is no relevant type in the giving collection - {@code null} will be returned.
-   *
-   * @param cls type to find a relevant class.
-   * @return the most relevant class.
-   */
+  /// Returns the most relevant class for the given type from the giving collection of types.
+  ///
+  /// The order of checks is the following:
+  ///
+  /// 1. If there is a registered message for `clazz` then this one is used
+  /// 2. We check if there is a registered message for a superclass of `clazz`
+  /// 3. We check if there is a registered message for an interface of `clazz`
+  ///
+  /// If there is no relevant type in the giving collection - `null` will be returned.
+  ///
+  /// @param cls type to find a relevant class.
+  /// @return the most relevant class.
   private Class<?> getRelevantClass(Class<?> cls) {
     Set<DualClass<?, ?>> dualClasses = typeHolder.keySet();
     if (dualClasses.stream().anyMatch(c -> c.actual() == cls)) return cls;

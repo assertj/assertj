@@ -37,12 +37,10 @@ import org.assertj.core.api.ThrowableAssert;
 import org.assertj.core.presentation.StandardRepresentation;
 import org.assertj.core.util.introspection.IntrospectionError;
 
-/**
- * Utility methods related to <code>{@link Throwable}</code>s.
- *
- * @author Alex Ruiz
- * @author Daniel Zlotin
- */
+/// Utility methods related to [Throwable]s.
+///
+/// @author Alex Ruiz
+/// @author Daniel Zlotin
 public final class Throwables {
 
   private static final String ORG_ASSERTJ = "org.assert";
@@ -226,12 +224,10 @@ public final class Throwables {
     return className.contains(JAVA_BASE) || className.contains(JDK_BASE);
   }
 
-  /**
-   * Get the root cause (i.e., the last non-null cause) from a {@link Throwable}.
-   *
-   * @param throwable the {@code Throwable} to get root cause from.
-   * @return the root cause if any, else {@code null}.
-   */
+  /// Get the root cause (i.e., the last non-null cause) from a [Throwable].
+  ///
+  /// @param throwable the `Throwable` to get root cause from.
+  /// @return the root cause if any, else `null`.
   public static Throwable getRootCause(Throwable throwable) {
     if (throwable.getCause() == null) return null;
     Throwable cause;
@@ -240,18 +236,14 @@ public final class Throwables {
     return throwable;
   }
 
-  /**
-   * Get the stack trace from a {@link Throwable} as a {@link String}.
-   *
-   * <p>
-   * The result of this method vary by JDK version as this method uses
-   * {@link Throwable#printStackTrace(java.io.PrintWriter)}. On JDK1.3 and earlier, the cause exception will not be
-   * shown unless the specified throwable alters printStackTrace.
-   * </p>
-   *
-   * @param throwable the {@code Throwable} to get stack trace from.
-   * @return the stack trace as a {@link String}.
-   */
+  /// Get the stack trace from a [Throwable] as a [String].
+  ///
+  /// The result of this method vary by JDK version as this method uses
+  /// [Throwable#printStackTrace(java.io.PrintWriter)]. On JDK1.3 and earlier, the cause exception will not be
+  /// shown unless the specified throwable alters printStackTrace.
+  ///
+  /// @param throwable the `Throwable` to get stack trace from.
+  /// @return the stack trace as a [String].
   public static String getStackTrace(Throwable throwable) {
     StringWriter sw = null;
     PrintWriter pw = null;

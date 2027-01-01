@@ -20,22 +20,18 @@ import static org.assertj.core.util.Preconditions.checkArgument;
 import java.lang.reflect.Array;
 import java.util.AbstractList;
 
-/**
- * A list-like wrapper for arrays. This class does not provide type-safety in order to handle both arrays of objects
- * and arrays of primitives.
- *
- * @author Alex Ruiz
- * @author Yvonne Wang
- */
+/// A list-like wrapper for arrays. This class does not provide type-safety in order to handle both arrays of objects
+/// and arrays of primitives.
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
 public class ArrayWrapperList extends AbstractList<Object> {
 
-  /**
-   * Wraps a given array with a <code>{@link ArrayWrapperList}</code>
-   *
-   * @param array the array to wrap.
-   * @return the wrapped array or {@code null} if the given array was already {@code null}.
-   * @throws IllegalArgumentException if the {@code array} is not an array.
-   */
+  /// Wraps a given array with a [ArrayWrapperList]
+  ///
+  /// @param array the array to wrap.
+  /// @return the wrapped array or `null` if the given array was already `null`.
+  /// @throws IllegalArgumentException if the `array` is not an array.
   public static ArrayWrapperList wrap(Object array) {
     if (array == null) {
       return null;
@@ -50,9 +46,7 @@ public class ArrayWrapperList extends AbstractList<Object> {
     this.array = array;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public Object get(int index) {
     checkIsInRange(index);
@@ -68,19 +62,15 @@ public class ArrayWrapperList extends AbstractList<Object> {
     throw new IndexOutOfBoundsException(message);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public int size() {
     return Array.getLength(array);
   }
 
-  /**
-   * Returns the component type of the wrapped array.
-   *
-   * @return the component type of the wrapped array.
-   */
+  /// Returns the component type of the wrapped array.
+  ///
+  /// @return the component type of the wrapped array.
   public Class<?> getComponentType() {
     return array.getClass().getComponentType();
   }

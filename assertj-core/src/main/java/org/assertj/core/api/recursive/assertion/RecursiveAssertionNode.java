@@ -17,9 +17,7 @@ package org.assertj.core.api.recursive.assertion;
 
 import java.util.Objects;
 
-/**
- * Immutable class representing a node in the recursive assertion.
- */
+/// Immutable class representing a node in the recursive assertion.
 public final class RecursiveAssertionNode {
   /** The node value. */
   public final Object value;

@@ -30,73 +30,65 @@ import java.util.Objects;
 /** Utility methods for working with iterables. */
 public final class IterableUtil {
 
-  /**
-   * Indicates whether the given {@link Iterable} is {@code null} or empty.
-   * 
-   * @param iterable the given {@code Iterable} to check.
-   * @return {@code true} if the given {@code Iterable} is {@code null} or empty, otherwise {@code false}.
-   */
+  /// Indicates whether the given [Iterable] is `null` or empty.
+  ///
+  /// @param iterable the given `Iterable` to check.
+  /// @return `true` if the given `Iterable` is `null` or empty, otherwise `false`.
   public static boolean isNullOrEmpty(Iterable<?> iterable) {
     if (iterable == null) return true;
     if (iterable instanceof Collection<?> collection && collection.isEmpty()) return true;
     return !iterable.iterator().hasNext();
   }
 
-  /**
-   * Returns the size of the given {@link Iterable}.
-   * 
-   * @param iterable the {@link Iterable} to get size.
-   * @return the size of the given {@link Iterable}.
-   * @throws NullPointerException if given {@link Iterable} is null.
-   */
+  /// Returns the size of the given [Iterable].
+  ///
+  /// @param iterable the [Iterable] to get size.
+  /// @return the size of the given [Iterable].
+  /// @throws NullPointerException if given [Iterable] is null.
   public static int sizeOf(Iterable<?> iterable) {
     requireNonNull(iterable, "Iterable must not be null");
     if (iterable instanceof Collection<?> collection) return collection.size();
     return Math.toIntExact(Streams.stream(iterable).count());
   }
 
-  /**
-   * Returns all the non-{@code null} elements in the given {@link Iterable}.
-   * 
-   * @param <T> the type of elements of the {@code Iterable}.
-   * @param i the given {@code Iterable}.
-   * @return all the non-{@code null} elements in the given {@code Iterable}. An empty list is returned if the given
-   *         {@code Iterable} is {@code null}.
-   */
+  /// Returns all the non-`null` elements in the given [Iterable].
+  ///
+  /// @param <T> the type of elements of the `Iterable`.
+  /// @param i the given `Iterable`.
+  /// @return all the non-`null` elements in the given `Iterable`. An empty list is returned if the given
+  ///         `Iterable` is `null`.
   public static <T> List<T> nonNullElementsIn(Iterable<? extends T> i) {
     if (isNullOrEmpty(i)) return emptyList();
     return Streams.stream(i).filter(Objects::nonNull).collect(toList());
   }
 
-  /**
-   * Create an array from an {@link Iterable}.
-   * <p>
-   * Note: this method will return Object[]. If you require a typed array please use {@link #toArray(Iterable, Class)}.
-   * It's main usage is to keep the generic type for chaining call like in:
-   * <pre><code class='java'> public S containsOnlyElementsOf(Iterable&lt;? extends T&gt; iterable) {
-   *   return containsOnly(toArray(iterable));
-   * }</code></pre>
-   * 
-   * @param iterable an {@link Iterable} to translate in an array.
-   * @param <T> the type of elements of the {@code Iterable}.
-   * @return all the elements from the given {@link Iterable} in an array. {@code null} if given {@link Iterable} is
-   *         null.
-   */
+  /// Create an array from an [Iterable].
+  ///
+  /// Note: this method will return Object[]. If you require a typed array please use [#toArray(Iterable, Class)].
+  /// It's main usage is to keep the generic type for chaining call like in:
+  /// ```java
+  /// public S containsOnlyElementsOf(Iterable<? extends T> iterable) {
+  ///   return containsOnly(toArray(iterable));
+  /// }
+  /// ```
+  ///
+  /// @param iterable an [Iterable] to translate in an array.
+  /// @param <T> the type of elements of the `Iterable`.
+  /// @return all the elements from the given [Iterable] in an array. `null` if given [Iterable] is
+  ///         null.
   @SuppressWarnings("unchecked")
   public static <T> T[] toArray(Iterable<? extends T> iterable) {
     if (iterable == null) return null;
     return (T[]) newArrayList(iterable).toArray();
   }
 
-  /**
-   * Create an typed array from an {@link Iterable}.
-   *
-   * @param iterable an {@link Iterable} to translate in an array.
-   * @param type the type of the resulting array.
-   * @param <T> the type of elements of the {@code Iterable}.
-   * @return all the elements from the given {@link Iterable} in an array. {@code null} if given {@link Iterable} is
-   *         null.
-   */
+  /// Create an typed array from an [Iterable].
+  ///
+  /// @param iterable an [Iterable] to translate in an array.
+  /// @param type the type of the resulting array.
+  /// @param <T> the type of elements of the `Iterable`.
+  /// @return all the elements from the given [Iterable] in an array. `null` if given [Iterable] is
+  ///         null.
   public static <T> T[] toArray(Iterable<? extends T> iterable, Class<T> type) {
     if (iterable == null) return null;
     Collection<? extends T> collection = toCollection(iterable);

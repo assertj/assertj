@@ -25,27 +25,22 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-/**
- * Utility methods related to {@link Path}s.
- *
- * @author Stefan Bratanov
- *
- * @since 3.23.0
- */
+/// Utility methods related to [Path]s.
+///
+/// @author Stefan Bratanov
+/// @since 3.23.0
 public class Paths {
 
   private Paths() {}
 
-  /**
-   * Loads the text content of a file at a given path into a list of strings, each string corresponding to a line. The line endings are
-   * either \n, \r or \r\n.
-   *
-   * @param path the path.
-   * @param charset the character set to use.
-   * @return the content of the file at the given path.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   */
+  /// Loads the text content of a file at a given path into a list of strings, each string corresponding to a line. The
+  /// line endings are either \\n, \\r or \\r\\n.
+  ///
+  /// @param path the path.
+  /// @param charset the character set to use.
+  /// @return the content of the file at the given path.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws UncheckedIOException if an I/O exception occurs.
   public static List<String> linesOf(Path path, Charset charset) {
     requireNonNull(charset, "The charset should not be null");
     try {
@@ -55,16 +50,14 @@ public class Paths {
     }
   }
 
-  /**
-   * Loads the text content of a file at a given path into a list of strings, each string corresponding to a line. The line endings are
-   * either \n, \r or \r\n.
-   *
-   * @param path the path.
-   * @param charsetName the name of the character set to use.
-   * @return the content of the file at the given path.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   */
+  /// Loads the text content of a file at a given path into a list of strings, each string corresponding to a line. The
+  /// line endings are either \\n, \\r or \\r\\n.
+  ///
+  /// @param path the path.
+  /// @param charsetName the name of the character set to use.
+  /// @return the content of the file at the given path.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws UncheckedIOException if an I/O exception occurs.
   public static List<String> linesOf(Path path, String charsetName) {
     checkArgumentCharsetIsSupported(charsetName);
     return linesOf(path, Charset.forName(charsetName));

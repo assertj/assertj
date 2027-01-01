@@ -22,13 +22,11 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-/**
- * Utility methods related to {@link List}s.
- *
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- */
+/// Utility methods related to [List]s.
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
 public final class Lists {
 
   /**
@@ -43,13 +41,11 @@ public final class Lists {
     return newArrayList(elements);
   }
 
-  /**
-   * Creates a <em>mutable</em> {@link ArrayList} containing the given elements.
-   *
-   * @param <T> the generic type of the {@code ArrayList} to create.
-   * @param elements the elements to store in the {@code ArrayList}.
-   * @return the created {@code ArrayList}, of {@code null} if the given array of elements is {@code null}.
-   */
+  /// Creates a _mutable_ [ArrayList] containing the given elements.
+  ///
+  /// @param <T> the generic type of the `ArrayList` to create.
+  /// @param elements the elements to store in the `ArrayList`.
+  /// @return the created `ArrayList`, of `null` if the given array of elements is `null`.
   @SafeVarargs
   public static <T> ArrayList<T> newArrayList(T... elements) {
     if (elements == null) {
@@ -60,13 +56,11 @@ public final class Lists {
     return list;
   }
 
-  /**
-   * Creates a <em>mutable</em> {@link ArrayList} containing the given elements.
-   *
-   * @param <T> the generic type of the {@code ArrayList} to create.
-   * @param elements the elements to store in the {@code ArrayList}.
-   * @return the created {@code ArrayList}, or {@code null} if the given {@code Iterable} is {@code null}.
-   */
+  /// Creates a _mutable_ [ArrayList] containing the given elements.
+  ///
+  /// @param <T> the generic type of the `ArrayList` to create.
+  /// @param elements the elements to store in the `ArrayList`.
+  /// @return the created `ArrayList`, or `null` if the given `Iterable` is `null`.
   public static <T> ArrayList<T> newArrayList(Iterable<? extends T> elements) {
     if (elements == null) {
       return null;
@@ -74,13 +68,11 @@ public final class Lists {
     return Streams.stream(elements).collect(toCollection(ArrayList::new));
   }
 
-  /**
-   * Creates a <em>mutable</em> {@link ArrayList} containing the given elements.
-   *
-   * @param <T> the generic type of the {@code ArrayList} to create.
-   * @param elements the elements to store in the {@code ArrayList}.
-   * @return the created {@code ArrayList}, or {@code null} if the given {@code Iterator} is {@code null}.
-   */
+  /// Creates a _mutable_ [ArrayList] containing the given elements.
+  ///
+  /// @param <T> the generic type of the `ArrayList` to create.
+  /// @param elements the elements to store in the `ArrayList`.
+  /// @return the created `ArrayList`, or `null` if the given `Iterator` is `null`.
   public static <T> ArrayList<T> newArrayList(Iterator<? extends T> elements) {
     if (elements == null) {
       return null;
@@ -88,12 +80,10 @@ public final class Lists {
     return Streams.stream(elements).collect(toCollection(ArrayList::new));
   }
 
-  /**
-   * Creates a <em>mutable</em> {@link ArrayList}.
-   *
-   * @param <T> the generic type of the {@code ArrayList} to create.
-   * @return the created {@code ArrayList}, of {@code null} if the given array of elements is {@code null}.
-   */
+  /// Creates a _mutable_ [ArrayList].
+  ///
+  /// @param <T> the generic type of the `ArrayList` to create.
+  /// @return the created `ArrayList`, of `null` if the given array of elements is `null`.
   public static <T> ArrayList<T> newArrayList() {
     return new ArrayList<>();
   }

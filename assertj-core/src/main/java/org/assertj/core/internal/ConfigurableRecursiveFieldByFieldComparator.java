@@ -25,9 +25,8 @@ import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguratio
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonDifferenceCalculator;
 import org.assertj.core.util.introspection.IntrospectionError;
 
-/**
- * Compares objects field/property by field/property recursively based on the given {@link RecursiveComparisonConfiguration} allowing fine tuning of the comparison.
- */
+/// Compares objects field/property by field/property recursively based on the given [RecursiveComparisonConfiguration]
+/// allowing fine tuning of the comparison.
 public class ConfigurableRecursiveFieldByFieldComparator implements Comparator<Object> {
 
   private RecursiveComparisonConfiguration configuration;

@@ -18,14 +18,12 @@ package org.assertj.core.api.recursive.comparison;
 import static java.lang.Character.isUpperCase;
 import static org.assertj.core.util.introspection.CaseFormatUtils.toCamelCase;
 
-/**
- * A {@link RecursiveComparisonIntrospectionStrategy} that transforms snake case field names into camel case.
- * <p>
- * The normalization also normalize uppercase acronyms by keeping only the first acronym letter uppercase so that
- * {@code profile_url} and {@code profileURL} can be matched, both being normalized to {@code profileUrl}.
- *
- * @since 3.24.0
- */
+/// A [RecursiveComparisonIntrospectionStrategy] that transforms snake case field names into camel case.
+///
+/// The normalization also normalize uppercase acronyms by keeping only the first acronym letter uppercase so that
+/// `profile_url` and `profileURL` can be matched, both being normalized to `profileUrl`.
+///
+/// @since 3.24.0
 public class ComparingSnakeOrCamelCaseFields extends ComparingNormalizedFields {
 
   /** Shared snake-or-camel-case field introspection strategy instance. */
@@ -49,13 +47,11 @@ public class ComparingSnakeOrCamelCaseFields extends ComparingNormalizedFields {
     return normalizeAcronyms(camelCaseName);
   }
 
-  /**
-   * Normalizes uppercase acronyms by keeping only the first acronym letter uppercase, ex: {@code normalizeAcronyms("URl")} gives
-   * {@code "Url"}
-   *
-   * @param name the name to normalize
-   * @return the normalized name
-   */
+  /// Normalizes uppercase acronyms by keeping only the first acronym letter uppercase, ex: `normalizeAcronyms("URl")`
+  /// gives `"Url"`
+  ///
+  /// @param name the name to normalize
+  /// @return the normalized name
   private static String normalizeAcronyms(String name) {
     for (int i = 0; i < name.length(); i++) {
       if (!isUpperCase(name.charAt(i))) continue;

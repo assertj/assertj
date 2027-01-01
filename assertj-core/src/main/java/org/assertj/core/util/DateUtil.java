@@ -24,23 +24,19 @@ import static org.assertj.core.util.Preconditions.checkArgument;
 import java.util.Calendar;
 import java.util.Date;
 
-/**
- * Utility methods related to dates.
- *
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Utility methods related to dates.
+///
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
 public class DateUtil {
 
   /** Creates a new date utility instance. */
   public DateUtil() {}
 
-  /**
-   * Converts the given Date to Calendar, returns null if the given Date is null.
-   *
-   * @param date the date to convert to a Calendar.
-   * @return the Calendar corresponding to the given Date or null if the given Date is null.
-   */
+  /// Converts the given Date to Calendar, returns null if the given Date is null.
+  ///
+  /// @param date the date to convert to a Calendar.
+  /// @return the Calendar corresponding to the given Date or null if the given Date is null.
   public static Calendar toCalendar(Date date) {
     if (date == null) {
       return null;
@@ -50,116 +46,96 @@ public class DateUtil {
     return calendar;
   }
 
-  /**
-   * Extracts the year of the given Date.
-   *
-   * @param date the date to extract the year from - must not be null.
-   * @return the year of the given Date
-   * @throws NullPointerException if given Date is null
-   */
+  /// Extracts the year of the given Date.
+  ///
+  /// @param date the date to extract the year from - must not be null.
+  /// @return the year of the given Date
+  /// @throws NullPointerException if given Date is null
   public static int yearOf(Date date) {
     return toCalendar(date).get(Calendar.YEAR);
   }
 
-  /**
-   * Dates Extracts the month of the given Date <b>starting at 1</b> (January=1, February=2, ...).
-   *
-   * @param date the date to extract the month from - must not be null.
-   * @return the month of the given Date <b>starting at 1</b> (January=1, February=2, ...)
-   * @throws NullPointerException if given Date is null
-   */
+  /// Dates Extracts the month of the given Date **starting at 1** (January=1, February=2, ...).
+  ///
+  /// @param date the date to extract the month from - must not be null.
+  /// @return the month of the given Date **starting at 1** (January=1, February=2, ...)
+  /// @throws NullPointerException if given Date is null
   public static int monthOf(Date date) {
     return toCalendar(date).get(Calendar.MONTH) + 1; // based 1 month (January=1)
   }
 
-  /**
-   * Dates Extracts the day of month of the given Date.
-   *
-   * @param date the date to extract the day of month from - must not be null.
-   * @return the day of month of the given Date
-   * @throws NullPointerException if given Date is null
-   */
+  /// Dates Extracts the day of month of the given Date.
+  ///
+  /// @param date the date to extract the day of month from - must not be null.
+  /// @return the day of month of the given Date
+  /// @throws NullPointerException if given Date is null
   public static int dayOfMonthOf(Date date) {
     return toCalendar(date).get(Calendar.DAY_OF_MONTH);
   }
 
-  /**
-   * Extracts the day of week of the given Date, returned value follows {@link Calendar#DAY_OF_WEEK} .
-   *
-   * @param date the date to extract the day of week from - must not be null.
-   * @return the day of week of the given Date
-   * @throws NullPointerException if given Date is null
-   */
+  /// Extracts the day of week of the given Date, returned value follows [Calendar#DAY_OF_WEEK] .
+  ///
+  /// @param date the date to extract the day of week from - must not be null.
+  /// @return the day of week of the given Date
+  /// @throws NullPointerException if given Date is null
   public static int dayOfWeekOf(Date date) {
     return toCalendar(date).get(Calendar.DAY_OF_WEEK);
   }
 
-  /**
-   * Extracts the hour of day if the given Date (24-hour clock).
-   *
-   * @param date the date to extract the hour of day from - must not be null.
-   * @return the hour of day of the given Date (24-hour clock)
-   * @throws NullPointerException if given Date is null
-   */
+  /// Extracts the hour of day if the given Date (24-hour clock).
+  ///
+  /// @param date the date to extract the hour of day from - must not be null.
+  /// @return the hour of day of the given Date (24-hour clock)
+  /// @throws NullPointerException if given Date is null
   public static int hourOfDayOf(Date date) {
     return toCalendar(date).get(Calendar.HOUR_OF_DAY);
   }
 
-  /**
-   * Dates Extracts the minute of the given Date.
-   *
-   * @param date the date to extract the minute from - must not be null.
-   * @return the minute of the given Date
-   * @throws NullPointerException if given Date is null
-   */
+  /// Dates Extracts the minute of the given Date.
+  ///
+  /// @param date the date to extract the minute from - must not be null.
+  /// @return the minute of the given Date
+  /// @throws NullPointerException if given Date is null
   public static int minuteOf(Date date) {
     return toCalendar(date).get(Calendar.MINUTE);
   }
 
-  /**
-   * Extracts the second of the given Date.
-   *
-   * @param date the date to extract the second from - must not be null.
-   * @return the second of the given Date
-   * @throws NullPointerException if given Date is null
-   */
+  /// Extracts the second of the given Date.
+  ///
+  /// @param date the date to extract the second from - must not be null.
+  /// @return the second of the given Date
+  /// @throws NullPointerException if given Date is null
   public static int secondOf(Date date) {
     return toCalendar(date).get(Calendar.SECOND);
   }
 
-  /**
-   * Extracts the millisecond of the given Date.
-   *
-   * @param date the date to extract the millisecond from - must not be null.
-   * @return the millisecond of the given Date
-   * @throws NullPointerException if given Date is null
-   */
+  /// Extracts the millisecond of the given Date.
+  ///
+  /// @param date the date to extract the millisecond from - must not be null.
+  /// @return the millisecond of the given Date
+  /// @throws NullPointerException if given Date is null
   public static int millisecondOf(Date date) {
     return toCalendar(date).get(Calendar.MILLISECOND);
   }
 
-  /**
-   * Compute the time difference between the two given dates in milliseconds, it always gives a positive result.
-   *
-   * @param date1 the first date.
-   * @param date2 the second date.
-   * @return the difference between the two given dates in milliseconds
-   * @throws IllegalArgumentException if one a the given Date is null.
-   */
+  /// Compute the time difference between the two given dates in milliseconds, it always gives a positive result.
+  ///
+  /// @param date1 the first date.
+  /// @param date2 the second date.
+  /// @return the difference between the two given dates in milliseconds
+  /// @throws IllegalArgumentException if one a the given Date is null.
   public static long timeDifference(Date date1, Date date2) {
     checkArgument(date1 != null && date2 != null, "Expecting date parameter not to be null");
     return Math.abs(date1.getTime() - date2.getTime());
   }
 
-  /**
-   * Returns a copy of the given date without the time part (which is set to 00:00:00), for example :<br>
-   * <code>truncateTime(2008-12-29T23:45:12)</code> will give <code>2008-12-29T00:00:00</code>.
-   * <p>
-   * Returns null if the given Date is null.
-   *
-   * @param date we want to get the day part (the parameter is read only).
-   * @return the truncated date.
-   */
+  /// Returns a copy of the given date without the time part (which is set to 00:00:00), for example :
+  /// `truncateTime(2008-12-29T23:45:12)` will give `2008-12-29T00:00:00`.
+  ///
+  /// Returns null if the given Date is null.
+  ///
+  /// @param date we want to get the day part (the parameter is read only).
+  /// @return the truncated date.
   public static Date truncateTime(Date date) {
     if (date == null) return null;
     Calendar cal = toCalendar(date);
@@ -201,13 +177,11 @@ public class DateUtil {
     return cal.getTime();
   }
 
-  /**
-   * Utility method to display a human readable time difference.
-   *
-   * @param date1 the first date
-   * @param date2 the second date
-   * @return a human readable time difference.
-   */
+  /// Utility method to display a human readable time difference.
+  ///
+  /// @param date1 the first date
+  /// @param date2 the second date
+  /// @return a human readable time difference.
   public static String formatTimeDifference(final Date date1, final Date date2) {
 
     // difference in ms, s, m, h, d

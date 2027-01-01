@@ -18,9 +18,7 @@ package org.assertj.core.api.recursive.comparison;
 import java.util.Map.Entry;
 import java.util.stream.Stream;
 
-/**
- * An internal holder of the custom messages for fields described by their path without element index.
- */
+/// An internal holder of the custom messages for fields described by their path without element index.
 public class FieldMessages extends FieldHolder<String> {
 
   /** Creates an empty field message registry. */
@@ -36,32 +34,26 @@ public class FieldMessages extends FieldHolder<String> {
     super.put(fieldLocation, message);
   }
 
-  /**
-   * Checks, whether an any custom message is associated with the giving field location.
-   *
-   * @param fieldLocation the field location which association need to check
-   * @return is field location contain a custom message
-   */
+  /// Checks, whether an any custom message is associated with the giving field location.
+  ///
+  /// @param fieldLocation the field location which association need to check
+  /// @return is field location contain a custom message
   public boolean hasMessageForField(String fieldLocation) {
     return super.hasEntity(fieldLocation);
   }
 
-  /**
-   * Retrieves a custom message, which is associated with the giving field location. If this location does not
-   * associate with any custom message - this method returns null.
-   *
-   * @param fieldLocation the field location that has to be associated with a message
-   * @return a custom message or null
-   */
+  /// Retrieves a custom message, which is associated with the giving field location. If this location does not
+  /// associate with any custom message - this method returns null.
+  ///
+  /// @param fieldLocation the field location that has to be associated with a message
+  /// @return a custom message or null
   public String getMessageForField(String fieldLocation) {
     return super.get(fieldLocation);
   }
 
-  /**
-   * Returns a sequence of associated field-message pairs.
-   *
-   * @return sequence of field-message pairs
-   */
+  /// Returns a sequence of associated field-message pairs.
+  ///
+  /// @return sequence of field-message pairs
   public Stream<Entry<String, String>> messageByFields() {
     return super.entryByField();
   }

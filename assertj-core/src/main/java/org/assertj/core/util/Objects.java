@@ -18,15 +18,13 @@ package org.assertj.core.util;
 import static org.assertj.core.util.Arrays.isArray;
 import static org.assertj.core.util.Arrays.isNullOrEmpty;
 
-/**
- * Utility methods related to objects.
- *
- * @author Alex Ruiz
- * @author Joel Costigliola
- */
+/// Utility methods related to objects.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
 public final class Objects {
 
-  /** Prime number used to calculate the hash code of objects. */
+  /// Prime number used to calculate the hash code of objects.
   public static final int HASH_CODE_PRIME = 31;
 
   /**
@@ -46,13 +44,11 @@ public final class Objects {
     return names;
   }
 
-  /**
-   * Returns the hash code for the given object. If the object is {@code null}, this method returns zero. Otherwise
-   * calls the method {@code hashCode} of the given object.
-   *
-   * @param o the given object.
-   * @return the hash code for the given object
-   */
+  /// Returns the hash code for the given object. If the object is `null`, this method returns zero. Otherwise
+  /// calls the method `hashCode` of the given object.
+  ///
+  /// @param o the given object.
+  /// @return the hash code for the given object
   public static int hashCodeFor(Object o) {
     if (o == null) return 0;
     return isArray(o) && !o.getClass().getComponentType().isPrimitive()
@@ -60,15 +56,13 @@ public final class Objects {
         : o.hashCode();
   }
 
-  /**
-   * Casts the given object to the given type only if the object is of the given type. If the object is not of the given
-   * type, this method returns {@code null}.
-   *
-   * @param <T> the generic type to cast the given object to.
-   * @param o the object to cast.
-   * @param type the given type.
-   * @return the casted object, or {@code null} if the given object is not to the given type.
-   */
+  /// Casts the given object to the given type only if the object is of the given type. If the object is not of the
+  /// given type, this method returns `null`.
+  ///
+  /// @param <T> the generic type to cast the given object to.
+  /// @param o the object to cast.
+  /// @param type the given type.
+  /// @return the casted object, or `null` if the given object is not to the given type.
   public static <T> T castIfBelongsToType(Object o, Class<T> type) {
     if (o != null && type.isAssignableFrom(o.getClass())) {
       return type.cast(o);

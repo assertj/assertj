@@ -17,28 +17,22 @@ package org.assertj.core.api.recursive.assertion;
 
 import java.util.List;
 
-/**
- * Defines how objects are introspected in the recursive assertion.
- */
+/// Defines how objects are introspected in the recursive assertion.
 public interface RecursiveAssertionIntrospectionStrategy {
 
-  /**
-   * Returns the child nodes of the given object that will be asserted in the recursive assertion.
-   * <p>
-   * A typical implementation could look at the object fields or properties.
-   *
-   * @param node the object to get the child from
-   * @return the child nodes of the given object
-   */
+  /// Returns the child nodes of the given object that will be asserted in the recursive assertion.
+  ///
+  /// A typical implementation could look at the object fields or properties.
+  ///
+  /// @param node the object to get the child from
+  /// @return the child nodes of the given object
   List<RecursiveAssertionNode> getChildNodesOf(Object node);
 
-  /**
-   * Returns a human-readable description of the strategy to be used in error messages.
-   * <p>
-   * Default implementation returns {@code this.getClass().getSimpleName()}.
-   *
-   * @return a description of the strategy
-   */
+  /// Returns a human-readable description of the strategy to be used in error messages.
+  ///
+  /// Default implementation returns `this.getClass().getSimpleName()`.
+  ///
+  /// @return a description of the strategy
   default String getDescription() {
     return this.getClass().getSimpleName();
   }

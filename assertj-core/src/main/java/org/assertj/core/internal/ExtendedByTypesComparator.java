@@ -20,10 +20,9 @@ import static org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonS
 import java.util.Comparator;
 import java.util.Objects;
 
-/**
- * Compares objects using passed or standard default comparator extended with comparators by type.
- * @since 2.9.0 / 3.9.0
- */
+/// Compares objects using passed or standard default comparator extended with comparators by type.
+///
+/// @since 2.9.0 / 3.9.0
 public class ExtendedByTypesComparator implements Comparator<Object> {
 
   private final Comparator<Object> comparator;

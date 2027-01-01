@@ -29,39 +29,33 @@ import java.nio.charset.Charset;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * Utility methods related to URLs.
- *
- * @author Turbo87
- * @author dorzey
- */
+/// Utility methods related to URLs.
+///
+/// @author Turbo87
+/// @author dorzey
 public class URLs {
 
   private URLs() {}
 
-  /**
-   * Loads the text content of a URL into a character string.
-   *
-   * @param url the URL.
-   * @param charsetName the name of the character set to use.
-   * @return the content of the file.
-   * @throws IllegalArgumentException if the given character set is not supported on this platform.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   */
+  /// Loads the text content of a URL into a character string.
+  ///
+  /// @param url the URL.
+  /// @param charsetName the name of the character set to use.
+  /// @return the content of the file.
+  /// @throws IllegalArgumentException if the given character set is not supported on this platform.
+  /// @throws UncheckedIOException if an I/O exception occurs.
   public static String contentOf(URL url, String charsetName) {
     checkArgumentCharsetIsSupported(charsetName);
     return contentOf(url, Charset.forName(charsetName));
   }
 
-  /**
-   * Loads the text content of a URL into a character string.
-   *
-   * @param url the URL.
-   * @param charset the character set to use.
-   * @return the content of the URL.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   */
+  /// Loads the text content of a URL into a character string.
+  ///
+  /// @param url the URL.
+  /// @param charset the character set to use.
+  /// @return the content of the URL.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws UncheckedIOException if an I/O exception occurs.
   public static String contentOf(URL url, Charset charset) {
     requireNonNull(charset, "The charset should not be null");
     try {
@@ -71,16 +65,14 @@ public class URLs {
     }
   }
 
-  /**
-   * Loads the text content of a URL into a list of strings, each string corresponding to a line. The line endings are
-   * either \n, \r or \r\n.
-   *
-   * @param url the URL.
-   * @param charset the character set to use.
-   * @return the content of the URL.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   */
+  /// Loads the text content of a URL into a list of strings, each string corresponding to a line. The line endings are
+  /// either \\n, \\r or \\r\\n.
+  ///
+  /// @param url the URL.
+  /// @param charset the character set to use.
+  /// @return the content of the URL.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws UncheckedIOException if an I/O exception occurs.
   public static List<String> linesOf(URL url, Charset charset) {
     requireNonNull(charset, "The charset should not be null");
     try {
@@ -90,16 +82,14 @@ public class URLs {
     }
   }
 
-  /**
-   * Loads the text content of a URL into a list of strings, each string corresponding to a line. The line endings are
-   * either \n, \r or \r\n.
-   *
-   * @param url the URL.
-   * @param charsetName the name of the character set to use.
-   * @return the content of the URL.
-   * @throws NullPointerException if the given charset is {@code null}.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   */
+  /// Loads the text content of a URL into a list of strings, each string corresponding to a line. The line endings are
+  /// either \\n, \\r or \\r\\n.
+  ///
+  /// @param url the URL.
+  /// @param charsetName the name of the character set to use.
+  /// @return the content of the URL.
+  /// @throws NullPointerException if the given charset is `null`.
+  /// @throws UncheckedIOException if an I/O exception occurs.
   public static List<String> linesOf(URL url, String charsetName) {
     checkArgumentCharsetIsSupported(charsetName);
     return linesOf(url, Charset.forName(charsetName));

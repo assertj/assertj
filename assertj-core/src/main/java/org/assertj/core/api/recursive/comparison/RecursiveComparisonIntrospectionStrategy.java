@@ -20,24 +20,19 @@ import java.util.Set;
 import org.assertj.core.annotation.Beta;
 import org.assertj.core.api.RecursiveComparisonAssert;
 
-/**
- * Defines how objects are introspected in the recursive comparison, the main operations it specifies are:
- * <ul>
- * <li>how to traverse the graph of nodes to compare</li>
- * <li>how to get a child node value</li>
- * </ul>
- */
+/// Defines how objects are introspected in the recursive comparison, the main operations it specifies are:
+///
+/// - how to traverse the graph of nodes to compare
+/// - how to get a child node value
 @Beta
 public interface RecursiveComparisonIntrospectionStrategy {
 
-  /**
-   * Returns the names of the children nodes of the given object that will be used in the recursive comparison.
-   * <p>
-   * A typical implementation could look at the object fields or properties.
-   *
-   * @param node the object to get the child nodes from
-   * @return the names of the children nodes of the given object
-   */
+  /// Returns the names of the children nodes of the given object that will be used in the recursive comparison.
+  ///
+  /// A typical implementation could look at the object fields or properties.
+  ///
+  /// @param node the object to get the child nodes from
+  /// @return the names of the children nodes of the given object
   Set<String> getChildrenNodeNamesOf(Object node);
 
   /**
@@ -53,13 +48,11 @@ public interface RecursiveComparisonIntrospectionStrategy {
    */
   Object getChildNodeValue(String childNodeName, Object object);
 
-  /**
-   * Returns a human-readable description of the strategy to be used in error messages.
-   * <p>
-   * The default implementation returns {@code this.getClass().getSimpleName()}.
-   *
-   * @return a description of the strategy
-   */
+  /// Returns a human-readable description of the strategy to be used in error messages.
+  ///
+  /// The default implementation returns `this.getClass().getSimpleName()`.
+  ///
+  /// @return a description of the strategy
   default String getDescription() {
     return this.getClass().getSimpleName();
   }

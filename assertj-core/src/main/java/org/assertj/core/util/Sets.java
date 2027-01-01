@@ -22,42 +22,34 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.TreeSet;
 
-/**
- * Utility methods related to {@link Set}s.
- *
- * @author Alex Ruiz
- */
+/// Utility methods related to [Set]s.
+///
+/// @author Alex Ruiz
 public final class Sets {
 
-  /**
-   * Creates a <em>mutable</em> {@link LinkedHashSet} containing the given elements.
-   *
-   * @param <T> the generic type of the {@code HashSet} to create.
-   * @param elements the elements to store in the {@code HashSet}.
-   * @return the created {@code HashSet}, or {@code null} if the given array of elements is {@code null}.
-   */
+  /// Creates a _mutable_ [LinkedHashSet] containing the given elements.
+  ///
+  /// @param <T> the generic type of the `HashSet` to create.
+  /// @param elements the elements to store in the `HashSet`.
+  /// @return the created `HashSet`, or `null` if the given array of elements is `null`.
   @SafeVarargs
   public static <T> Set<T> set(T... elements) {
     return newLinkedHashSet(elements);
   }
 
-  /**
-   * Creates a <em>mutable</em> {@code HashSet}.
-   *
-   * @param <T> the generic type of the {@code HashSet} to create.
-   * @return the created {@code HashSet}.
-   */
+  /// Creates a _mutable_ `HashSet`.
+  ///
+  /// @param <T> the generic type of the `HashSet` to create.
+  /// @return the created `HashSet`.
   public static <T> HashSet<T> newHashSet() {
     return new HashSet<>();
   }
 
-  /**
-   * Creates a <em>mutable</em> {@code HashSet} containing the given elements.
-   *
-   * @param <T> the generic type of the {@code HashSet} to create.
-   * @param elements the elements to store in the {@code HashSet}.
-   * @return the created {@code HashSet}, or {@code null} if the given array of elements is {@code null}.
-   */
+  /// Creates a _mutable_ `HashSet` containing the given elements.
+  ///
+  /// @param <T> the generic type of the `HashSet` to create.
+  /// @param elements the elements to store in the `HashSet`.
+  /// @return the created `HashSet`, or `null` if the given array of elements is `null`.
   public static <T> HashSet<T> newHashSet(Iterable<? extends T> elements) {
     if (elements == null) {
       return null;
@@ -89,13 +81,11 @@ public final class Sets {
     return new LinkedHashSet<>();
   }
 
-  /**
-   * Creates a <em>mutable</em> {@link LinkedHashSet} containing the given elements.
-   *
-   * @param <T> the generic type of the {@code LinkedHashSet} to create.
-   * @param elements the elements to store in the {@code LinkedHashSet}.
-   * @return the created {@code LinkedHashSet}, or {@code null} if the given array of elements is {@code null}.
-   */
+  /// Creates a _mutable_ [LinkedHashSet] containing the given elements.
+  ///
+  /// @param <T> the generic type of the `LinkedHashSet` to create.
+  /// @param elements the elements to store in the `LinkedHashSet`.
+  /// @return the created `LinkedHashSet`, or `null` if the given array of elements is `null`.
   @SafeVarargs
   public static <T> LinkedHashSet<T> newLinkedHashSet(T... elements) {
     if (elements == null) {
@@ -106,23 +96,19 @@ public final class Sets {
     return set;
   }
 
-  /**
-   * Creates a <em>mutable</em> {@link TreeSet}.
-   *
-   * @param <T> the generic type of the {@link TreeSet} to create.
-   * @return the created {@link TreeSet}.
-   */
+  /// Creates a _mutable_ [TreeSet].
+  ///
+  /// @param <T> the generic type of the [TreeSet] to create.
+  /// @return the created [TreeSet].
   public static <T> TreeSet<T> newTreeSet() {
     return new TreeSet<>();
   }
 
-  /**
-   * Creates a <em>mutable</em> {@link TreeSet} containing the given elements.
-   *
-   * @param <T> the generic type of the {@link TreeSet} to create.
-   * @param elements the elements to store in the {@link TreeSet}.
-   * @return the created {@link TreeSet}, or {@code null} if the given array of elements is {@code null}.
-   */
+  /// Creates a _mutable_ [TreeSet] containing the given elements.
+  ///
+  /// @param <T> the generic type of the [TreeSet] to create.
+  /// @param elements the elements to store in the [TreeSet].
+  /// @return the created [TreeSet], or `null` if the given array of elements is `null`.
   @SafeVarargs
   public static <T> TreeSet<T> newTreeSet(T... elements) {
     if (elements == null) {

@@ -353,13 +353,12 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return ignoreAllOverriddenEquals;
   }
 
-  /**
-   * Sets whether actual empty optional fields are ignored in the recursive comparison.
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringActualNullFields()} for code examples.
-   *
-   * @param ignoringAllActualEmptyOptionalFields whether to ignore actual empty optional fields in the recursive comparison
-   */
+  /// Sets whether actual empty optional fields are ignored in the recursive comparison.
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringActualNullFields()] for code examples.
+  ///
+  /// @param ignoringAllActualEmptyOptionalFields whether to ignore actual empty optional fields in the recursive
+  ///          comparison
   public void setIgnoreAllActualEmptyOptionalFields(boolean ignoringAllActualEmptyOptionalFields) {
     this.ignoreAllActualEmptyOptionalFields = ignoringAllActualEmptyOptionalFields;
   }
@@ -373,24 +372,20 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return ignoreAllActualEmptyOptionalFields;
   }
 
-  /**
-   * Sets whether actual null fields are ignored in the recursive comparison.
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringActualNullFields()} for code examples.
-   *
-   * @param ignoreAllActualNullFields whether to ignore actual null fields in the recursive comparison
-   */
+  /// Sets whether actual null fields are ignored in the recursive comparison.
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringActualNullFields()] for code examples.
+  ///
+  /// @param ignoreAllActualNullFields whether to ignore actual null fields in the recursive comparison
   public void setIgnoreAllActualNullFields(boolean ignoreAllActualNullFields) {
     this.ignoreAllActualNullFields = ignoreAllActualNullFields;
   }
 
-  /**
-   * Sets whether expected null fields are ignored in the recursive comparison.
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringExpectedNullFields()} for code examples.
-   *
-   * @param ignoreAllExpectedNullFields whether to ignore expected null fields in the recursive comparison
-   */
+  /// Sets whether expected null fields are ignored in the recursive comparison.
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringExpectedNullFields()] for code examples.
+  ///
+  /// @param ignoreAllExpectedNullFields whether to ignore expected null fields in the recursive comparison
   public void setIgnoreAllExpectedNullFields(boolean ignoreAllExpectedNullFields) {
     this.ignoreAllExpectedNullFields = ignoreAllExpectedNullFields;
   }
@@ -427,25 +422,25 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     Stream.of(fieldNamesToCompare).map(FieldLocation::new).forEach(comparedFields::add);
   }
 
-  /**
-   * Adds the given fields of types and their subfields to the set of fields from the object under test to compare (fields of other types will not be compared).
-   * <p>
-   * Specifying a field of type will make all its subfields to be compared, for example specifying {@code Person} will lead to compare {@code Person.name}, {@code Person.address} ...
-   * <p>
-   * See {@link RecursiveComparisonAssert#comparingOnlyFieldsOfTypes(Class...) RecursiveComparisonAssert#comparingOnlyFieldsOfTypes(Class...)} for examples.
-   *
-   * @param typesToCompare the types to compare in the recursive comparison.
-   */
+  /// Adds the given fields of types and their subfields to the set of fields from the object under test to compare
+  /// (fields of other types will not be compared).
+  ///
+  /// Specifying a field of type will make all its subfields to be compared, for example specifying `Person` will lead
+  /// to compare `Person.name`, `Person.address` ...
+  ///
+  /// See
+  /// [RecursiveComparisonAssert#comparingOnlyFieldsOfTypes(Class...)][org.assertj.core.api.RecursiveComparisonAssert#comparingOnlyFieldsOfTypes(Class...)]
+  /// for examples.
+  ///
+  /// @param typesToCompare the types to compare in the recursive comparison.
   public void compareOnlyFieldsOfTypes(Class<?>... typesToCompare) {
     stream(typesToCompare).map(AbstractRecursiveOperationConfiguration::asWrapperIfPrimitiveType)
                           .forEach(comparedTypes::add);
   }
 
-  /**
-   * Returns the set of fields to compare from the object under test (no other fields will be compared).
-   *
-   * @return the set of fields from the object under test to compare.
-   */
+  /// Returns the set of fields to compare from the object under test (no other fields will be compared).
+  ///
+  /// @return the set of fields from the object under test to compare.
   public Set<FieldLocation> getComparedFields() {
     return comparedFields;
   }
@@ -466,65 +461,59 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
                                                     || comparedField.hasChild(currentFieldLocation));
   }
 
-  /**
-   * Returns the set of type to compare from the object under test (fields of other types will not be compared).
-   *
-   * @return the set of types from the object under test to compare.
-   */
+  /// Returns the set of type to compare from the object under test (fields of other types will not be compared).
+  ///
+  /// @return the set of types from the object under test to compare.
   public Set<Class<?>> getComparedTypes() {
     return comparedTypes;
   }
 
-  /**
-   * Force a recursive comparison on all fields (except java types).
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringAllOverriddenEquals()} for examples.
-   */
+  /// Force a recursive comparison on all fields (except java types).
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringAllOverriddenEquals()] for examples.
   public void ignoreAllOverriddenEquals() {
     ignoreAllOverriddenEquals = true;
   }
 
-  /**
-   * Force a recursive comparison on all fields (except java types).
-   * <p>
-   * See {@link RecursiveComparisonAssert#usingOverriddenEquals()} for examples.
-   */
+  /// Force a recursive comparison on all fields (except java types).
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#usingOverriddenEquals()] for examples.
   public void useOverriddenEquals() {
     ignoreAllOverriddenEquals = false;
   }
 
-  /**
-   * Adds the given fields to the list of fields to force a recursive comparison on.
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringOverriddenEqualsForFields(String...) RecursiveComparisonAssert#ignoringOverriddenEqualsForFields(String...)} for examples.
-   *
-   * @param fields the fields to force a recursive comparison on.
-   */
+  /// Adds the given fields to the list of fields to force a recursive comparison on.
+  ///
+  /// See
+  /// [RecursiveComparisonAssert#ignoringOverriddenEqualsForFields(String...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringOverriddenEqualsForFields(String...)]
+  /// for examples.
+  ///
+  /// @param fields the fields to force a recursive comparison on.
   public void ignoreOverriddenEqualsForFields(String... fields) {
     List<String> fieldLocations = list(fields);
     ignoredOverriddenEqualsForFields.addAll(fieldLocations);
   }
 
-  /**
-   * Adds the given regexes to the list of regexes used find the fields to force a recursive comparison on.
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringOverriddenEqualsForFieldsMatchingRegexes(String...) RecursiveComparisonAssert#ignoringOverriddenEqualsForFieldsMatchingRegexes(String...)} for examples.
-   *
-   * @param regexes regexes used to specify the fields we want to force a recursive comparison on.
-   */
+  /// Adds the given regexes to the list of regexes used find the fields to force a recursive comparison on.
+  ///
+  /// See
+  /// [RecursiveComparisonAssert#ignoringOverriddenEqualsForFieldsMatchingRegexes(String...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringOverriddenEqualsForFieldsMatchingRegexes(String...)]
+  /// for examples.
+  ///
+  /// @param regexes regexes used to specify the fields we want to force a recursive comparison on.
   public void ignoreOverriddenEqualsForFieldsMatchingRegexes(String... regexes) {
     ignoredOverriddenEqualsForFieldsMatchingRegexes.addAll(Stream.of(regexes)
                                                                  .map(Pattern::compile)
                                                                  .toList());
   }
 
-  /**
-   * Adds the given types to the list of types to force a recursive comparison on.
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringOverriddenEqualsForTypes(Class...) RecursiveComparisonAssert#ignoringOverriddenEqualsForTypes(Class...)} for examples.
-   *
-   * @param types the types to the list of types to force a recursive comparison on.
-   */
+  /// Adds the given types to the list of types to force a recursive comparison on.
+  ///
+  /// See
+  /// [RecursiveComparisonAssert#ignoringOverriddenEqualsForTypes(Class...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringOverriddenEqualsForTypes(Class...)]
+  /// for examples.
+  ///
+  /// @param types the types to the list of types to force a recursive comparison on.
   public void ignoreOverriddenEqualsForTypes(Class<?>... types) {
     ignoredOverriddenEqualsForTypes.addAll(list(types));
   }
@@ -568,49 +557,50 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     this.ignoreCollectionOrder = ignoreCollectionOrder;
   }
 
-  /**
-   * Adds the given fields to the list fields from the object under test to ignore collection order in the recursive comparison.
-   * <p>
-   * <b>Important:</b> ignoring collection order has a high performance cost because each element of the actual collection must
-   * be compared to each element of the expected collection which is a O(n&sup2;) operation. For example with a collection of 100
-   * elements, the number of comparisons is 100x100 = 10 000!
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringCollectionOrderInFields(String...) RecursiveComparisonAssert#ignoringCollectionOrderInFields(String...)} for examples.
-   *
-   * @param fieldsToIgnoreCollectionOrder the fields of the object under test to ignore collection order in the comparison.
-   */
+  /// Adds the given fields to the list fields from the object under test to ignore collection order in the recursive
+  /// comparison.
+  ///
+  /// **Important:** ignoring collection order has a high performance cost because each element of the actual collection
+  /// must be compared to each element of the expected collection which is a O(n²) operation. For example with a
+  /// collection of 100 elements, the number of comparisons is 100x100 = 10 000!
+  ///
+  /// See
+  /// [RecursiveComparisonAssert#ignoringCollectionOrderInFields(String...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringCollectionOrderInFields(String...)]
+  /// for examples.
+  ///
+  /// @param fieldsToIgnoreCollectionOrder the fields of the object under test to ignore collection order in the
+  ///          comparison.
   public void ignoreCollectionOrderInFields(String... fieldsToIgnoreCollectionOrder) {
     List<String> fieldLocations = list(fieldsToIgnoreCollectionOrder);
     ignoredCollectionOrderInFields.addAll(fieldLocations);
   }
 
-  /**
-   * Returns the list fields from the object under test to ignore collection order in the recursive comparison.
-   *
-   * @return the list fields from the object under test to ignore collection order in the recursive comparison.
-   */
+  /// Returns the list fields from the object under test to ignore collection order in the recursive comparison.
+  ///
+  /// @return the list fields from the object under test to ignore collection order in the recursive comparison.
   public Set<String> getIgnoredCollectionOrderInFields() {
     return ignoredCollectionOrderInFields;
   }
 
-  /**
-   * Adds the given regexes to the list of regexes used to find the object under test fields to ignore collection order in the recursive comparison.
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringCollectionOrderInFieldsMatchingRegexes(String...) RecursiveComparisonAssert#ignoringCollectionOrderInFieldsMatchingRegexes(String...)} for examples.
-   *
-   * @param regexes regexes used to find the object under test fields to ignore collection order in the comparison.
-   */
+  /// Adds the given regexes to the list of regexes used to find the object under test fields to ignore collection order
+  /// in the recursive comparison.
+  ///
+  /// See
+  /// [RecursiveComparisonAssert#ignoringCollectionOrderInFieldsMatchingRegexes(String...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringCollectionOrderInFieldsMatchingRegexes(String...)]
+  /// for examples.
+  ///
+  /// @param regexes regexes used to find the object under test fields to ignore collection order in the comparison.
   public void ignoreCollectionOrderInFieldsMatchingRegexes(String... regexes) {
     ignoredCollectionOrderInFieldsMatchingRegexes.addAll(Stream.of(regexes)
                                                                .map(Pattern::compile)
                                                                .toList());
   }
 
-  /**
-   * Returns the list of regexes used to find the object under test fields to ignore collection order in the recursive comparison.
-   *
-   * @return the list of regexes used to find the object under test fields to ignore collection order in the recursive comparison.
-   */
+  /// Returns the list of regexes used to find the object under test fields to ignore collection order in the recursive
+  /// comparison.
+  ///
+  /// @return the list of regexes used to find the object under test fields to ignore collection order in the recursive
+  ///         comparison.
   public List<Pattern> getIgnoredCollectionOrderInFieldsMatchingRegexes() {
     return ignoredCollectionOrderInFieldsMatchingRegexes;
   }
@@ -880,13 +870,12 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     this.introspectionStrategy = introspectionStrategy;
   }
 
-  /**
-   * Allows the recursive comparison to compare an enum field against a string field.
-   * <p>
-   * See {@link RecursiveComparisonAssert#withEnumStringComparison()} for code examples.
-   *
-   * @param compareEnumAgainstString whether to allow the recursive comparison to compare enum field against string field.
-   */
+  /// Allows the recursive comparison to compare an enum field against a string field.
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#withEnumStringComparison()] for code examples.
+  ///
+  /// @param compareEnumAgainstString whether to allow the recursive comparison to compare enum field against string
+  ///          field.
   public void allowComparingEnumAgainstString(boolean compareEnumAgainstString) {
     this.compareEnumAgainstString = compareEnumAgainstString;
   }
@@ -1713,9 +1702,7 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return !comparedFields.isEmpty();
   }
 
-  /**
-   * Builder to build {@link RecursiveComparisonConfiguration}.
-   */
+  /// Builder to build [RecursiveComparisonConfiguration].
   public static final class Builder extends AbstractBuilder<Builder> {
     private Representation representation;
     private boolean strictTypeChecking;
@@ -1746,12 +1733,10 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
       super(Builder.class);
     }
 
-    /**
-     * Sets the {@link Representation} used when formatting the differences.
-     *
-     * @param representation the {@link Representation} used when formatting the differences.
-     * @return this builder.
-     */
+    /// Sets the [Representation] used when formatting the differences.
+    ///
+    /// @param representation the [Representation] used when formatting the differences.
+    /// @return this builder.
     public Builder withRepresentation(Representation representation) {
       this.representation = representation;
       return this;
@@ -1770,40 +1755,35 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
       return this;
     }
 
-    /**
-     * Sets whether actual null fields are ignored in the recursive comparison.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringActualNullFields()} for code examples.
-     *
-     * @param ignoreAllActualNullFields whether to ignore actual null fields in the recursive comparison
-     * @return this builder.
-     */
+    /// Sets whether actual null fields are ignored in the recursive comparison.
+    ///
+    /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringActualNullFields()] for code examples.
+    ///
+    /// @param ignoreAllActualNullFields whether to ignore actual null fields in the recursive comparison
+    /// @return this builder.
     public Builder withIgnoreAllActualNullFields(boolean ignoreAllActualNullFields) {
       this.ignoreAllActualNullFields = ignoreAllActualNullFields;
       return this;
     }
 
-    /**
-     * Sets whether actual empty optional fields are ignored in the recursive comparison.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringActualEmptyOptionalFields()} for code examples.
-     *
-     * @param ignoreAllActualEmptyOptionalFields whether to ignore actual empty optional fields in the recursive comparison
-     * @return this builder.
-     */
+    /// Sets whether actual empty optional fields are ignored in the recursive comparison.
+    ///
+    /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringActualEmptyOptionalFields()] for code examples.
+    ///
+    /// @param ignoreAllActualEmptyOptionalFields whether to ignore actual empty optional fields in the recursive
+    ///          comparison
+    /// @return this builder.
     public Builder withIgnoreAllActualEmptyOptionalFields(boolean ignoreAllActualEmptyOptionalFields) {
       this.ignoreAllActualEmptyOptionalFields = ignoreAllActualEmptyOptionalFields;
       return this;
     }
 
-    /**
-     * Sets whether expected null fields are ignored in the recursive comparison.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringExpectedNullFields()} for code examples.
-     *
-     * @param ignoreAllExpectedNullFields whether to ignore expected null fields in the recursive comparison
-     * @return this builder.
-     */
+    /// Sets whether expected null fields are ignored in the recursive comparison.
+    ///
+    /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringExpectedNullFields()] for code examples.
+    ///
+    /// @param ignoreAllExpectedNullFields whether to ignore expected null fields in the recursive comparison
+    /// @return this builder.
     public Builder withIgnoreAllExpectedNullFields(boolean ignoreAllExpectedNullFields) {
       this.ignoreAllExpectedNullFields = ignoreAllExpectedNullFields;
       return this;
@@ -1837,78 +1817,73 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
       return this;
     }
 
-    /**
-     * Adds the given types to the set of fields from the object under test to compare in the recursive comparison.
-     * See {@link RecursiveComparisonAssert#comparingOnlyFieldsOfTypes(Class[])} for examples.
-     *
-     * @param comparedTypes the types to compare in the recursive comparison.
-     * @return this builder.
-     */
+    /// Adds the given types to the set of fields from the object under test to compare in the recursive comparison.
+    /// See [org.assertj.core.api.RecursiveComparisonAssert#comparingOnlyFieldsOfTypes(Class\[\])] for examples.
+    ///
+    /// @param comparedTypes the types to compare in the recursive comparison.
+    /// @return this builder.
     public Builder withComparedTypes(Class<?>... comparedTypes) {
       this.comparedTypes = comparedTypes;
       return this;
     }
 
-    /**
-     * Adds the given types to the list of types to force a recursive comparison on.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringOverriddenEqualsForTypes(Class...) RecursiveComparisonAssert#ignoringOverriddenEqualsForTypes(Class...)} for examples.
-     *
-     * @param types the types to the list of types to force a recursive comparison on.
-     * @return this builder.
-     */
+    /// Adds the given types to the list of types to force a recursive comparison on.
+    ///
+    /// See
+    /// [RecursiveComparisonAssert#ignoringOverriddenEqualsForTypes(Class...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringOverriddenEqualsForTypes(Class...)]
+    /// for examples.
+    ///
+    /// @param types the types to the list of types to force a recursive comparison on.
+    /// @return this builder.
     public Builder withIgnoredOverriddenEqualsForTypes(Class<?>... types) {
       this.ignoredOverriddenEqualsForTypes = types;
       return this;
     }
 
-    /**
-     * Adds the given fields to the list of fields to force a recursive comparison on.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringOverriddenEqualsForFields(String...) RecursiveComparisonAssert#ignoringOverriddenEqualsForFields(String...)} for examples.
-     *
-     * @param fields the fields to force a recursive comparison on.
-     * @return this builder.
-     */
+    /// Adds the given fields to the list of fields to force a recursive comparison on.
+    ///
+    /// See
+    /// [RecursiveComparisonAssert#ignoringOverriddenEqualsForFields(String...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringOverriddenEqualsForFields(String...)]
+    /// for examples.
+    ///
+    /// @param fields the fields to force a recursive comparison on.
+    /// @return this builder.
     public Builder withIgnoredOverriddenEqualsForFields(String... fields) {
       this.ignoredOverriddenEqualsForFields = fields;
       return this;
     }
 
-    /**
-     * Adds the given regexes to the list of regexes used find the fields to force a recursive comparison on.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringOverriddenEqualsForFieldsMatchingRegexes(String...) RecursiveComparisonAssert#ignoringOverriddenEqualsForFieldsMatchingRegexes(String...)} for examples.
-     *
-     * @param regexes regexes used to specify the fields we want to force a recursive comparison on.
-     * @return this builder.
-     */
+    /// Adds the given regexes to the list of regexes used find the fields to force a recursive comparison on.
+    ///
+    /// See
+    /// [RecursiveComparisonAssert#ignoringOverriddenEqualsForFieldsMatchingRegexes(String...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringOverriddenEqualsForFieldsMatchingRegexes(String...)]
+    /// for examples.
+    ///
+    /// @param regexes regexes used to specify the fields we want to force a recursive comparison on.
+    /// @return this builder.
     public Builder withIgnoredOverriddenEqualsForFieldsMatchingRegexes(String... regexes) {
       this.ignoredOverriddenEqualsForFieldsMatchingRegexes = regexes;
       return this;
     }
 
-    /**
-     * Force a recursive comparison on all fields (except java types) if true.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringAllOverriddenEquals()} for examples.
-     *
-     * @param ignoreAllOverriddenEquals whether to force a recursive comparison on all fields (except java types) or not.
-     * @return this builder.
-     */
+    /// Force a recursive comparison on all fields (except java types) if true.
+    ///
+    /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringAllOverriddenEquals()] for examples.
+    ///
+    /// @param ignoreAllOverriddenEquals whether to force a recursive comparison on all fields (except java types) or
+    ///          not.
+    /// @return this builder.
     public Builder withIgnoreAllOverriddenEquals(boolean ignoreAllOverriddenEquals) {
       this.ignoreAllOverriddenEquals = ignoreAllOverriddenEquals;
       return this;
     }
 
-    /**
-     * Sets whether to ignore collection order in the comparison.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringCollectionOrder()} for code examples.
-     *
-     * @param ignoreCollectionOrder whether to ignore collection order in the comparison.
-     * @return this builder.
-     */
+    /// Sets whether to ignore collection order in the comparison.
+    ///
+    /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringCollectionOrder()] for code examples.
+    ///
+    /// @param ignoreCollectionOrder whether to ignore collection order in the comparison.
+    /// @return this builder.
     public Builder withIgnoreCollectionOrder(boolean ignoreCollectionOrder) {
       this.ignoreCollectionOrder = ignoreCollectionOrder;
       return this;
@@ -1940,14 +1915,15 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
       return this;
     }
 
-    /**
-     * Adds the given regexes to the list of regexes used to find the object under test fields to ignore collection order in the recursive comparison.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringCollectionOrderInFieldsMatchingRegexes(String...) RecursiveComparisonAssert#ignoringCollectionOrderInFieldsMatchingRegexes(String...)} for examples.
-     *
-     * @param regexes regexes used to find the object under test fields to ignore collection order in the comparison.
-     * @return this builder.
-     */
+    /// Adds the given regexes to the list of regexes used to find the object under test fields to ignore collection
+    /// order in the recursive comparison.
+    ///
+    /// See
+    /// [RecursiveComparisonAssert#ignoringCollectionOrderInFieldsMatchingRegexes(String...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringCollectionOrderInFieldsMatchingRegexes(String...)]
+    /// for examples.
+    ///
+    /// @param regexes regexes used to find the object under test fields to ignore collection order in the comparison.
+    /// @return this builder.
     public Builder withIgnoredCollectionOrderInFieldsMatchingRegexes(String... regexes) {
       this.ignoredCollectionOrderInFieldsMatchingRegexes = regexes;
       return this;
