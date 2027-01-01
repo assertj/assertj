@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** Extracts values from properties, fields, arrays, lists, and maps. */
+/// Extracts values from properties, fields, arrays, lists, and maps.
 public class PropertyOrFieldSupport {
   private static final String SEPARATOR = ".";
   private static final String ARRAY_INDEX_START = "[";
@@ -30,10 +30,10 @@ public class PropertyOrFieldSupport {
   private final PropertySupport propertySupport;
   private final FieldSupport fieldSupport;
 
-  /** Support instance for value extraction. */
+  /// Support instance for value extraction.
   public static final PropertyOrFieldSupport EXTRACTION = new PropertyOrFieldSupport(PropertySupport.instance(),
                                                                                      FieldSupport.extraction());
-  /** Support instance for object comparison. */
+  /// Support instance for object comparison.
   public static final PropertyOrFieldSupport COMPARISON = new PropertyOrFieldSupport(PropertySupport.instance(),
                                                                                      FieldSupport.COMPARISON);
 
@@ -42,11 +42,9 @@ public class PropertyOrFieldSupport {
     this.fieldSupport = fieldSupport;
   }
 
-  /**
-   * Configures whether private fields may be read.
-   *
-   * @param allowUsingPrivateFields whether private fields may be read
-   */
+  /// Configures whether private fields may be read.
+  ///
+  /// @param allowUsingPrivateFields whether private fields may be read
   public void setAllowUsingPrivateFields(boolean allowUsingPrivateFields) {
     fieldSupport.setAllowUsingPrivateFields(allowUsingPrivateFields);
   }
@@ -152,13 +150,11 @@ public class PropertyOrFieldSupport {
     }
   }
 
-  /**
-   * Extracts an indexed array or list value.
-   *
-   * @param name the indexed property or field name
-   * @param input the source object
-   * @return the extracted value
-   */
+  /// Extracts an indexed array or list value.
+  ///
+  /// @param name the indexed property or field name
+  /// @param input the source object
+  /// @return the extracted value
   @SuppressWarnings("rawtypes")
   public Object getArrayOrListValue(String name, Object input) {
     // we could still have a map that has 'name[indexvalue]' as an actual key so we fall back

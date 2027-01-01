@@ -35,18 +35,16 @@ class FieldUtils {
   // use ConcurrentHashMap as FieldUtils can be used in a multi-thread context
   private static final Map<Class<?>, Map<String, Field>> fieldsPerClass = new ConcurrentHashMap<>();
 
-  /**
-   * Gets an accessible <code>Field</code> by name breaking scope if requested. Superclasses/interfaces will be
-   * considered.
-   *
-   * @param cls the class to reflect, must not be null
-   * @param fieldName the field name to obtain
-   * @param forceAccess whether to break scope restrictions using the <code>setAccessible</code> method.
-   *          <code>False</code> will only match public fields.
-   * @return the Field object
-   * @throws IllegalArgumentException if the class or field name is null
-   * @throws IllegalAccessException if field exists but is not public
-   */
+  /// Gets an accessible `Field` by name breaking scope if requested. Superclasses/interfaces will be
+  /// considered.
+  ///
+  /// @param cls the class to reflect, must not be null
+  /// @param fieldName the field name to obtain
+  /// @param forceAccess whether to break scope restrictions using the `setAccessible` method.
+  ///          `False` will only match public fields.
+  /// @return the Field object
+  /// @throws IllegalArgumentException if the class or field name is null
+  /// @throws IllegalAccessException if field exists but is not public
   private static Field getField(final Class<?> cls, String fieldName, boolean forceAccess) throws IllegalAccessException {
     checkArgument(cls != null, "The class must not be null");
     checkArgument(fieldName != null, "The field name must not be null");

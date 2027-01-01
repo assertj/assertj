@@ -28,9 +28,7 @@ import java.lang.reflect.Proxy;
 /// @author Michał Piotrkowski
 public class MethodSupport {
 
-  /**
-   * Creates a method introspection helper.
-   */
+  /// Creates a method introspection helper.
   public MethodSupport() {}
 
   private static final String METHOD_HAS_NO_RETURN_VALUE = "Method '%s' in class %s.class has to return a value!";

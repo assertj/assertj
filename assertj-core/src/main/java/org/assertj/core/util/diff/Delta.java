@@ -30,9 +30,9 @@ import org.assertj.core.configuration.ConfigurationProvider;
 /// @param <T> The type of the compared elements in the 'lines'.
 public abstract class Delta<T> {
 
-  /** Default suffix used when formatting a delta. */
+  /// Default suffix used when formatting a delta.
   public static final String DEFAULT_END = "]";
-  /** Default prefix used when formatting a delta. */
+  /// Default prefix used when formatting a delta.
   public static final String DEFAULT_START = "[";
 
   /// The original chunk.
@@ -79,20 +79,16 @@ public abstract class Delta<T> {
   /// @return the type enum
   public abstract TYPE getType();
 
-  /**
-   * Returns the original text chunk.
-   *
-   * @return The Chunk describing the original text.
-   */
+  /// Returns the original text chunk.
+  ///
+  /// @return The Chunk describing the original text.
   public Chunk<T> getOriginal() {
     return original;
   }
 
-  /**
-   * Returns the revised text chunk.
-   *
-   * @return The Chunk describing the revised text.
-   */
+  /// Returns the revised text chunk.
+  ///
+  /// @return The Chunk describing the revised text.
   public Chunk<T> getRevised() {
     return revised;
   }
@@ -111,11 +107,9 @@ public abstract class Delta<T> {
     return Objects.equals(original, other.original) && Objects.equals(revised, other.revised);
   }
 
-  /**
-   * Returns the one-based original line number.
-   *
-   * @return the original line number
-   */
+  /// Returns the one-based original line number.
+  ///
+  /// @return the original line number
   public int lineNumber() {
     return getOriginal().getPosition() + 1;
   }

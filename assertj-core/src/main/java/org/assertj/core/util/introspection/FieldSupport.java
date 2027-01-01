@@ -35,11 +35,11 @@ import org.assertj.core.configuration.ConfigurationProvider;
 /// @author Joel Costigliola
 public enum FieldSupport {
 
-  /** Field extraction including private fields. */
+  /// Field extraction including private fields.
   EXTRACTION(true),
-  /** Field extraction restricted to public fields. */
+  /// Field extraction restricted to public fields.
   EXTRACTION_OF_PUBLIC_FIELD_ONLY(false),
-  /** Field access for comparison. */
+  /// Field access for comparison.
   COMPARISON(true);
 
   private static final String CHAR = "char";
@@ -76,11 +76,9 @@ public enum FieldSupport {
     this.allowUsingPrivateFields = allowUsingPrivateFields;
   }
 
-  /**
-   * Returns whether private fields may be used.
-   *
-   * @return whether private fields may be used
-   */
+  /// Returns whether private fields may be used.
+  ///
+  /// @return whether private fields may be used
   public boolean isAllowedToUsePrivateFields() {
     return allowUsingPrivateFields;
   }
@@ -118,13 +116,11 @@ public enum FieldSupport {
     return simpleFieldValues(fieldName, fieldClass, target);
   }
 
-  /**
-   * Extracts field values from the given targets.
-   *
-   * @param fieldName the field name
-   * @param target the target objects
-   * @return the extracted values
-   */
+  /// Extracts field values from the given targets.
+  ///
+  /// @param fieldName the field name
+  /// @param target the target objects
+  /// @return the extracted values
   public List<Object> fieldValues(String fieldName, Iterable<?> target) {
     return fieldValues(fieldName, Object.class, target);
   }
@@ -251,12 +247,10 @@ public enum FieldSupport {
     }
   }
 
-  /**
-   * Checks whether the given field may be read.
-   *
-   * @param field the field to check
-   * @return whether the field may be read
-   */
+  /// Checks whether the given field may be read.
+  ///
+  /// @param field the field to check
+  /// @return whether the field may be read
   public boolean isAllowedToRead(Field field) {
     if (allowUsingPrivateFields) return true;
     // only read public field

@@ -54,11 +54,10 @@ abstract class MemberUtils {
     }
   }
 
-  /**
-   * Returns whether a given set of modifiers implies package access.
-   * @param modifiers to test
-   * @return true unless package/protected/private modifier detected
-   */
+  /// Returns whether a given set of modifiers implies package access.
+  ///
+  /// @param modifiers to test
+  /// @return true unless package/protected/private modifier detected
   private static boolean isPackageAccess(int modifiers) {
     return (modifiers & ACCESS_TEST) == 0;
   }

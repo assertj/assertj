@@ -25,54 +25,46 @@ import java.util.List;
 
 import org.assertj.core.api.Condition;
 import org.assertj.core.util.Strings;
-import org.assertj.core.util.introspection.IntrospectionError;
 import org.assertj.core.util.introspection.PropertyOrFieldSupport;
 
-/**
- * Filters the elements of a given <code>{@link Iterable}</code> or array according to the specified filter criteria.
- * <p>
- *  Filter criteria can be expressed using {@link Condition} in two different ways:
- *  <ul>
- *    <li>
- *      on the iterable elements themselves using {@link Filters#being(Condition)} or {@link Filters#having(Condition)}.
- *    </li>
- *    <li>
- *      using a pseudo filter language on element properties or fields using {@link Filters#with(String)} followed by
- *      a call to {@link Filters#matching(Condition)}
- *    </li>
- *  </ul>
- *  Additionally, you can also filter on element properties or fields using {@link Filters#equalsTo(Object)} or
- *  {@link Filters#notEqualsTo(Object)}.
- * <p>
- * Example of usage filtering on the elements themselves using a {@link Condition}:
- * <pre><code class='java'> List&lt;Player&gt; players = ...;
- *
- * Condition&lt;Player&gt; potentialMVP = new Condition&lt;Player&gt;("is a possible MVP") {
- *   public boolean matches(Player player) {
- *     return player.getPointsPerGame() &gt; 20 &amp;&amp; player.getAssistsPerGame() &gt; 7;
- *   };
- * };
- *
- * // use filter static method to build Filters
- * assertThat(filter(players).being(potentialMVP).get()).containsOnly(james, rose);</code></pre>
- * <p>
- * Example of usage with selection of and fields using matches:
- * <pre><code class='java'>
- * Condition&lt;Integer&gt; greaterThan20 = new Condition&lt;&gt;(i -> i &gt; 20, "&gt; 20");
- * Condition&lt;Integer&gt; greaterThan7 = new Condition&lt;&gt;(i -> i &gt; 7, "&gt; 7");
- *
- * assertThat(
- *   filter(players)
- *     .with("pointsPerGame").matches(greaterThan20)
- *     .with("assistsPerGame").matches(greaterThan7)
- *     .get()
- * ).containsOnly(jordan);</code></pre>
- *
- * @param <E> the type of element of the iterable to filter.
- *
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Filters the elements of a given [Iterable] or array according to the specified filter criteria.
+///
+/// Filter criteria can be expressed using [Condition] in two different ways:
+///
+/// - on the iterable elements themselves using [Filters#being(Condition)] or [Filters#having(Condition)].
+/// - using a pseudo filter language on element properties or fields using [Filters#with(String)] followed by
+///   a call to [Filters#matching(Condition)]
+///
+/// Additionally, you can also filter on element properties or fields using [Filters#equalsTo(Object)] or
+/// [Filters#notEqualsTo(Object)].
+///
+/// Example of usage filtering on the elements themselves using a [Condition][Condition]:
+/// ```java
+/// List<Player> players = ...;
+///
+/// Condition<Player> potentialMVP = new Condition<Player>("is a possible MVP") {
+///   public boolean matches(Player player) {
+///     return player.getPointsPerGame() > 20 && player.getAssistsPerGame() > 7;
+///   };
+/// };
+///
+/// // use filter static method to build Filters
+/// assertThat(filter(players).being(potentialMVP).get()).containsOnly(james, rose);
+/// ```
+///
+/// Example of usage with selection of and fields using matches:
+/// ```java
+/// Condition<Integer> greaterThan20 = new Condition<>(i -> i > 20, "> 20");
+/// Condition<Integer> greaterThan7 = new Condition<>(i -> i > 7, "> 7");
+///
+/// List<Player> filtered = filter(players).with("pointsPerGame").matches(greaterThan20)
+///                                        .with("assistsPerGame").matches(greaterThan7).get();
+/// assertThat(filtered).containsOnly(jordan);
+/// ```
+///
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @param <E> the type of element of the iterable to filter.
 public class Filters<E> {
 
   // initialIterable is never modified, it represents the group before any filters have been performed
@@ -218,47 +210,49 @@ public class Filters<E> {
     return this;
   }
 
-  /**
-   * Filter the underlying group, keeping only elements with a property equals to given value, it may be a nested
-   * property like<code>"address.street.name"</code>.
-   * <p>
-   * If the field is an array or a list, you can access a specific elements using brackets notation,
-   * ex: {@code friends[1]} to get the second element of the friends array/list field.
-   * <p>
-   * Let's, for example, filter Employees with name "Alex":
-   * <pre><code class='java'> filter(employees).with("name", "Alex").get();</code></pre>
-   *
-   * which is shortcut of:
-   * <pre><code class='java'> filter(employees).with("name").equalsTo("Alex").get();</code></pre>
-   *
-   * @param propertyOrFieldName the name of the property/field whose value will compared to given value. It may be a
-   *          nested property.
-   * @param propertyValue the expected property value.
-   * @return this {@link Filters} to chain other filter operations.
-   * @throws IntrospectionError if an element in the given {@code Iterable} does not have a property with a given
-   *           propertyOrFieldName.
-   * @throws IllegalArgumentException if the given propertyOrFieldName is {@code null}.
-   */
+  /// Filter the underlying group, keeping only elements with a property equals to given value, it may be a nested
+  /// property like`"address.street.name"`.
+  ///
+  /// If the field is an array or a list, you can access a specific elements using brackets notation,
+  /// ex: `friends[1]` to get the second element of the friends array/list field.
+  ///
+  /// Let's, for example, filter Employees with name "Alex":
+  /// ```java
+  /// filter(employees).with("name", "Alex").get();
+  /// ```
+  ///
+  /// which is shortcut of:
+  /// ```java
+  /// filter(employees).with("name").equalsTo("Alex").get();
+  /// ```
+  ///
+  /// @param propertyOrFieldName the name of the property/field whose value will compared to given value. It may be a
+  ///          nested property.
+  /// @param propertyValue the expected property value.
+  /// @return this [Filters] to chain other filter operations.
+  /// @throws org.assertj.core.util.introspection.IntrospectionError if an element in the given `Iterable` does not have
+  ///           a property with a given propertyOrFieldName.
+  /// @throws IllegalArgumentException if the given propertyOrFieldName is `null`.
   public Filters<E> with(String propertyOrFieldName, Object propertyValue) {
     validatePropertyOrFieldName(propertyOrFieldName);
     propertyOrFieldNameToFilterOn = propertyOrFieldName;
     return equalsTo(propertyValue);
   }
 
-  /**
-   * Sets the name of the property used for filtering, it may be a nested property like
-   * <code>"address.street.name"</code>.
-   * <p>
-   * If the field is an array or a list, you can access a specific elements using brackets notation,
-   * ex: {@code friends[1]} to get the second element of the friends array/list field.
-   * <p>
-   * The typical usage is to chain this call with a comparison method, for example :
-   * <pre><code class='java'> filter(employees).with("name").equalsTo("Alex").get();</code></pre>
-   *
-   * @param propertyOrFieldName the name of the property/field used for filtering. It may be a nested property.
-   * @return this {@link Filters} to chain other filter operation.
-   * @throws IllegalArgumentException if the given propertyOrFieldName is {@code null}.
-   */
+  /// Sets the name of the property used for filtering, it may be a nested property like
+  /// `"address.street.name"`.
+  ///
+  /// If the field is an array or a list, you can access a specific elements using brackets notation,
+  /// ex: `friends[1]` to get the second element of the friends array/list field.
+  ///
+  /// The typical usage is to chain this call with a comparison method, for example :
+  /// ```java
+  /// filter(employees).with("name").equalsTo("Alex").get();
+  /// ```
+  ///
+  /// @param propertyOrFieldName the name of the property/field used for filtering. It may be a nested property.
+  /// @return this [Filters] to chain other filter operation.
+  /// @throws IllegalArgumentException if the given propertyOrFieldName is `null`.
   public Filters<E> with(String propertyOrFieldName) {
     validatePropertyOrFieldName(propertyOrFieldName);
     propertyOrFieldNameToFilterOn = propertyOrFieldName;
@@ -282,54 +276,54 @@ public class Filters<E> {
     return with(propertyOrFieldName);
   }
 
-  /**
-   * Filters the underlying iterable to keep elements with the property (specified by {@link #with(String)}) that are
-   * <b>equal to</b> the given value.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> filter(employees).with("name").equalsTo("Luke").get();</code></pre>
-   *
-   * @param propertyValue the filter value.
-   * @return this {@link Filters} to chain other filter operation.
-   * @throws IllegalArgumentException if the property name to filter on has not been set.
-   */
+  /// Filters the underlying iterable to keep elements with the property (specified by [#with(String)]) that
+  /// are **equal to** the given value.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// filter(employees).with("name").equalsTo("Luke").get();
+  /// ```
+  ///
+  /// @param propertyValue the filter value.
+  /// @return this [Filters] to chain other filter operation.
+  /// @throws IllegalArgumentException if the property name to filter on has not been set.
   public Filters<E> equalsTo(Object propertyValue) {
     checkPropertyNameToFilterOnIsNotNull();
     return matching(new Condition<>(elem -> deepEquals(elem, propertyValue), "equalsTo(%s)", propertyValue));
   }
 
-  /**
-   * Filters the underlying iterable to keep elements with the property (specified by {@link #with(String)}) that are
-   * <b>not equal to</b> the given value.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> filter(employees).with("name").notEqualsTo("Vader").get();</code></pre>
-   *
-   * @param propertyValue the filter value.
-   * @return this {@link Filters} to chain other filter operation.
-   * @throws IllegalArgumentException if the property name to filter on has not been set.
-   */
+  /// Filters the underlying iterable to keep elements with the property (specified by [#with(String)]) that
+  /// are **not equal to** the given value.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// filter(employees).with("name").notEqualsTo("Vader").get();
+  /// ```
+  ///
+  /// @param propertyValue the filter value.
+  /// @return this [Filters] to chain other filter operation.
+  /// @throws IllegalArgumentException if the property name to filter on has not been set.
   public Filters<E> notEqualsTo(Object propertyValue) {
     checkPropertyNameToFilterOnIsNotNull();
     return matching(new Condition<>(elem -> !deepEquals(elem, propertyValue), "notEqualsTo(%s)", propertyValue));
   }
 
-  /**
-   * Filters the underlying iterable to keep elements with the property (specified by {@link #with(String)}) that
-   * <b>match</b> the given condition.
-   * <p>
-   * Typical usage :
-   * <pre><code class='java'> Condition&lt;String&gt; minor = new Condition&lt;&gt;(age -&gt; age &lt; 19, "minor");
-   *
-   * filter(employees).with("age").matching(minor).get();</code></pre>
-   *
-   * @param <T> the condition input type
-   * @param condition the condition to match
-   * @return this {@link Filters} to chain other filter operation.
-   * @throws IllegalArgumentException if the property name to filter on has not been set.
-   * @throws IllegalArgumentException if the given condition is {@code null} or the type does not match
-   * the type of the selected property.
-   */
+  /// Filters the underlying iterable to keep elements with the property (specified by [#with(String)])
+  /// that **match** the given condition.
+  ///
+  /// Typical usage :
+  /// ```java
+  /// Condition<String> minor = new Condition<>(age -> age < 19, "minor");
+  ///
+  /// filter(employees).with("age").matching(minor).get();
+  /// ```
+  ///
+  /// @param <T> the condition input type
+  /// @param condition the condition to match
+  /// @return this [Filters] to chain other filter operation.
+  /// @throws IllegalArgumentException if the property name to filter on has not been set.
+  /// @throws IllegalArgumentException if the given condition is `null` or the type does not match
+  ///           the type of the selected property.
   public <T> Filters<E> matching(Condition<T> condition) {
     checkPropertyNameToFilterOnIsNotNull();
     checkArgument(condition != null, "The filter condition should not be null");

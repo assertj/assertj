@@ -32,7 +32,7 @@ import org.assertj.core.util.diff.myers.MyersDiff;
 /// @author Bill James (tankerbay@gmail.com)
 public class DiffUtils {
 
-  /** Creates a new diff utility instance. */
+  /// Creates a new diff utility instance.
   public DiffUtils() {}
 
   private static Pattern unifiedDiffChunkRe = Pattern.compile("^@@\\s+-(?:(\\d+)(?:,(\\d+))?)\\s+\\+(?:(\\d+)(?:,(\\d+))?)\\s+@@$");

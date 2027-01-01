@@ -19,22 +19,18 @@ import static org.assertj.core.util.Preconditions.checkState;
 
 import java.util.List;
 
-/**
- * Copy from https://code.google.com/p/java-diff-utils/.
- * <p>
- * Holds the information about the part of text involved in the diff process
- * 
- * <p>
- * Text is represented as <code>Object[]</code> because the diff engine is
- * capable of handling more than plain ascii. In fact, arrays or lists of any
- * type that implements {@link Object#hashCode hashCode()} and
- * {@link Object#equals equals()} correctly can be subject to
- * differencing using this library.
- * </p>
- * 
- * @author Dmitry Naumenko
- * @param <T> The type of the compared elements in the 'lines'.
- */
+/// Copy from https://code.google.com/p/java-diff-utils/.
+///
+/// Holds the information about the part of text involved in the diff process
+///
+/// Text is represented as `Object[]` because the diff engine is
+/// capable of handling more than plain ascii. In fact, arrays or lists of any
+/// type that implements [hashCode()][Object#hashCode] and
+/// [equals()][Object#equals] correctly can be subject to
+/// differencing using this library.
+///
+/// @author Dmitry Naumenko
+/// @param <T> The type of the compared elements in the 'lines'.
 public class Chunk<T> {
 
   private final int position;
@@ -61,20 +57,16 @@ public class Chunk<T> {
     }
   }
 
-  /**
-   * Returns the start position of this chunk.
-   *
-   * @return the start position of chunk in the text
-   */
+  /// Returns the start position of this chunk.
+  ///
+  /// @return the start position of chunk in the text
   public int getPosition() {
     return position;
   }
 
-  /**
-   * Returns the lines affected by this chunk.
-   *
-   * @return the affected lines
-   */
+  /// Returns the lines affected by this chunk.
+  ///
+  /// @return the affected lines
   public List<T> getLines() {
     return lines;
   }

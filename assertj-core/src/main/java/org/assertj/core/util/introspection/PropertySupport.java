@@ -27,14 +27,12 @@ import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Utility methods for properties access.
- *
- * @author Joel Costigliola
- * @author Alex Ruiz
- * @author Nicolas François
- * @author Florent Biville
- */
+/// Utility methods for properties access.
+///
+/// @author Joel Costigliola
+/// @author Alex Ruiz
+/// @author Nicolas François
+/// @author Florent Biville
 public class PropertySupport {
 
   private static final String SEPARATOR = ".";
@@ -193,13 +191,11 @@ public class PropertySupport {
     return propertyValues(fieldOrPropertyName, Object.class, target);
   }
 
-  /**
-   * Checks whether a public getter exists for the named field.
-   *
-   * @param fieldName the field name
-   * @param actual the object to inspect
-   * @return whether a public getter exists
-   */
+  /// Checks whether a public getter exists for the named field.
+  ///
+  /// @param fieldName the field name
+  /// @param actual the object to inspect
+  /// @return whether a public getter exists
   public boolean publicGetterExistsFor(String fieldName, Object actual) {
     try {
       getPropertyGetter(fieldName, actual);

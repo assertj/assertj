@@ -33,17 +33,13 @@ import java.util.OptionalInt;
 import java.util.OptionalLong;
 import java.util.Set;
 
-/**
- * Utility methods for working with classes.
- */
+/// Utility methods for working with classes.
 public class ClassUtils {
 
-  /** Creates a new class utility instance. */
+  /// Creates a new class utility instance.
   public ClassUtils() {}
 
-  /**
-   * Lists primitive wrapper {@link Class}es.
-   */
+  /// Lists primitive wrapper [Class]es.
   private static final List<Class<?>> PRIMITIVE_WRAPPER_TYPES = list(Boolean.class, Byte.class, Character.class, Short.class,
                                                                      Integer.class, Long.class, Double.class, Float.class,
                                                                      Void.class);
@@ -85,12 +81,10 @@ public class ClassUtils {
     return new ArrayList<>(interfacesFound);
   }
 
-  /**
-   * Get the interfaces for the specified class.
-   *
-   * @param cls             the class to look up, may be {@code null}
-   * @param interfacesFound the {@code Set} of interfaces for the class
-   */
+  /// Get the interfaces for the specified class.
+  ///
+  /// @param cls the class to look up, may be `null`
+  /// @param interfacesFound the `Set` of interfaces for the class
   private static void getAllInterfaces(Class<?> cls, HashSet<Class<?>> interfacesFound) {
     while (cls != null) {
       Class<?>[] interfaces = cls.getInterfaces();
@@ -105,19 +99,17 @@ public class ClassUtils {
     }
   }
 
-  /**
-   * Returns whether the given {@code type} is a primitive or primitive wrapper ({@link Boolean}, {@link Byte},
-   * {@link Character}, {@link Short}, {@link Integer}, {@link Long}, {@link Double}, {@link Float}, {@link Void}).
-   * <p>
-   * Returns false if passed null since the method can't evaluate the class.
-   * <p>
-   * Inspired from apache commons-lang ClassUtils
-   *
-   * @param type The class to query or null.
-   * @return true if the given {@code type} is a primitive or primitive wrapper ({@link Boolean}, {@link Byte},
-   * {@link Character}, {@link Short}, {@link Integer}, {@link Long}, {@link Double}, {@link Float}, {@link Void}).
-   * @since 3.24.0
-   */
+  /// Returns whether the given `type` is a primitive or primitive wrapper ([Boolean], [Byte],
+  /// [Character], [Short], [Integer], [Long], [Double], [Float], [Void]).
+  ///
+  /// Returns false if passed null since the method can't evaluate the class.
+  ///
+  /// Inspired from apache commons-lang ClassUtils
+  ///
+  /// @param type The class to query or null.
+  /// @return true if the given `type` is a primitive or primitive wrapper ([Boolean], [Byte],
+  ///         [Character], [Short], [Integer], [Long], [Double], [Float], [Void]).
+  /// @since 3.24.0
   public static boolean isPrimitiveOrWrapper(final Class<?> type) {
     if (type == null) {
       return false;
@@ -125,17 +117,15 @@ public class ClassUtils {
     return type.isPrimitive() || PRIMITIVE_WRAPPER_TYPES.contains(type);
   }
 
-  /**
-   * Returns whether the given {@code type} is a primitive or primitive wrapper ({@link Optional}, {@link OptionalInt},
-   * {@link OptionalLong}, {@link OptionalDouble}).
-   * <p>
-   * Returns false if passed null since the method can't evaluate the class.
-   *
-   * @param type The class to query or null.
-   * @return true if the given {@code type} is a primitive or primitive wrapper ({@link Optional}, {@link OptionalInt},
-   * {@link OptionalLong}, {@link OptionalDouble}).
-   * @since 3.24.0
-   */
+  /// Returns whether the given `type` is a primitive or primitive wrapper ([Optional], [OptionalInt],
+  /// [OptionalLong], [OptionalDouble]).
+  ///
+  /// Returns false if passed null since the method can't evaluate the class.
+  ///
+  /// @param type The class to query or null.
+  /// @return true if the given `type` is a primitive or primitive wrapper ([Optional], [OptionalInt],
+  ///         [OptionalLong], [OptionalDouble]).
+  /// @since 3.24.0
   public static boolean isOptionalOrPrimitiveOptional(final Class<?> type) {
     if (type == null) {
       return false;
@@ -152,14 +142,12 @@ public class ClassUtils {
     return type != null && type.getName().startsWith("java.lang");
   }
 
-  /**
-   * Returns whether the given objects types have the same name but are located in different packages
-   *
-   * @param object1 first object to compare
-   * @param object2 the object to compare to
-   * @return true if the given {@code object1} types have the same name as {@code object2} but is
-   * in a different package
-   */
+  /// Returns whether the given objects types have the same name but are located in different packages
+  ///
+  /// @param object1 first object to compare
+  /// @param object2 the object to compare to
+  /// @return true if the given `object1` types have the same name as `object2` but is
+  ///         in a different package
   public static boolean haveSameClassNameInDifferentPackages(Object object1, Object object2) {
     if (object1 != null && object2 != null) {
       Class<?> type1 = object1.getClass();
