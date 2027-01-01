@@ -21,24 +21,20 @@ import java.util.Objects;
 
 import org.assertj.core.presentation.Representation;
 
-/**
- * Utility class around {@link Representation} to provide the {@link Representation#toStringOf(Object) toStringOf}
- * representations of {@code actual} and {@code expected} when they are different, and their
- * {@link Representation#unambiguousToStringOf(Object, boolean) unambiguousToStringOf} representations if not.
- */
+/// Utility class around [Representation] to provide the [toStringOf][Representation#toStringOf(Object)]
+/// representations of `actual` and `expected` when they are different, and their
+/// [unambiguousToStringOf][Representation#unambiguousToStringOf(Object, boolean)] representations if not.
 public class UnambiguousRepresentation {
 
   private final String actual;
 
   private final String expected;
 
-  /**
-   * Creates distinct representations of the actual and expected values.
-   *
-   * @param representation the representation to use
-   * @param actual the actual value
-   * @param expected the expected value
-   */
+  /// Creates distinct representations of the actual and expected values.
+  ///
+  /// @param representation the representation to use
+  /// @param actual the actual value
+  /// @param expected the expected value
   public UnambiguousRepresentation(Representation representation, Object actual, Object expected) {
     String actualRepresentation = representation.toStringOf(actual);
     String expectedRepresentation = representation.toStringOf(expected);
@@ -53,24 +49,20 @@ public class UnambiguousRepresentation {
         : expectedRepresentation;
   }
 
-  /**
-   * Provide a representation of {@code actual} guaranteed to be different
-   * from {@link #getExpected()}.
-   *
-   * @return a suitable representation of the {@code actual} object given at
-   * construction time.
-   */
+  /// Provide a representation of `actual` guaranteed to be different
+  /// from [#getExpected()].
+  ///
+  /// @return a suitable representation of the `actual` object given at
+  ///         construction time.
   public String getActual() {
     return actual;
   }
 
-  /**
-   * Provide a representation of {@code expected} guaranteed to be different
-   * from {@link #getActual()}.
-   *
-   * @return a suitable representation of the {@code expected} object given at
-   * construction time.
-   */
+  /// Provide a representation of `expected` guaranteed to be different
+  /// from [#getActual()].
+  ///
+  /// @return a suitable representation of the `expected` object given at
+  ///         construction time.
   public String getExpected() {
     return expected;
   }

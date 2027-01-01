@@ -17,23 +17,19 @@ package org.assertj.core.util;
 
 import java.util.Comparator;
 
-/**
- * A comparator for {@link DualClass}, allowing comparison based on class of the actual and expected components.
- *
- * @author Alessandro Modolo
- */
+/// A comparator for [DualClass], allowing comparison based on class of the actual and expected components.
+///
+/// @author Alessandro Modolo
 public class DualClassComparator extends NullSafeComparator<DualClass<?, ?>> {
   private static final int NOT_EQUAL = -1;
 
   private final Comparator<Class<?>> actualComparator;
   private final Comparator<Class<?>> expectedComparator;
 
-  /**
-   * Constructs a {@link DualClassComparator} with the specified comparators for actual and expected components class.
-   *
-   * @param actualComparator  Comparator for the actual component
-   * @param expectedComparator Comparator for the expected component
-   */
+  /// Constructs a [DualClassComparator] with the specified comparators for actual and expected components class.
+  ///
+  /// @param actualComparator Comparator for the actual component
+  /// @param expectedComparator Comparator for the expected component
   public DualClassComparator(Comparator<Class<?>> actualComparator, Comparator<Class<?>> expectedComparator) {
     this.actualComparator = actualComparator;
     this.expectedComparator = expectedComparator;

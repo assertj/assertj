@@ -31,7 +31,7 @@ import org.assertj.core.util.PathNaturalOrderComparator;
 /// @author Filip Hrisafov
 public class TypeComparators extends TypeHolder<Comparator<?>> {
 
-  /** Creates an empty type comparator holder. */
+  /// Creates an empty type comparator holder.
   public TypeComparators() {}
 
   private static final double DOUBLE_COMPARATOR_PRECISION = 1e-15;
@@ -42,11 +42,9 @@ public class TypeComparators extends TypeHolder<Comparator<?>> {
 
   private static final Comparator<Path> DEFAULT_PATH_COMPARATOR = PathNaturalOrderComparator.INSTANCE;
 
-  /**
-   * Returns comparators for commonly used types.
-   *
-   * @return the default type comparators
-   */
+  /// Returns comparators for commonly used types.
+  ///
+  /// @return the default type comparators
   public static TypeComparators defaultTypeComparators() {
     TypeComparators comparatorByType = new TypeComparators();
     comparatorByType.registerComparator(Double.class, DEFAULT_DOUBLE_COMPARATOR);
@@ -69,22 +67,21 @@ public class TypeComparators extends TypeHolder<Comparator<?>> {
     return getComparatorForDualTypes(clazz, null);
   }
 
-  /**
-   * This method returns the most relevant comparator for the given class pair. The most relevant comparator is the
-   * comparator which is registered for the class pair that is closest in the inheritance chain of the given {@code clazz} and {@code otherClazz}.
-   * The order of checks is the following:
-   * 1. If there is a registered comparator for {@code clazz} and {@code otherClazz} then this one is used
-   * 2. We check if there is a registered comparator for a superclass of {@code clazz} and {@code otherClazz}
-   * 3. We check if there is a registered comparator for {@code clazz} and a superclass of {@code otherClazz}
-   * 4. We check if there is a registered comparator for a superclass of {@code clazz} and a superclass of {@code otherClazz}
-   * 5. We check if there is a registered comparator for an interface of {@code clazz} and {@code otherClazz}
-   * 6. We check if there is a registered comparator for {@code clazz} and an interface of {@code otherClazz}
-   * 7. We check if there is a registered comparator for an interface of {@code clazz} and an interface of {@code otherClazz}
-   *
-   * @param clazz the class of the left element for which to find a comparator
-   * @param otherClazz the class of the right element for which to find a comparator
-   * @return the most relevant comparator, or {@code null} if no comparator could be found
-   */
+  /// This method returns the most relevant comparator for the given class pair. The most relevant comparator is the
+  /// comparator which is registered for the class pair that is closest in the inheritance chain of the given `clazz`
+  /// and `otherClazz`. The order of checks is the following:
+  ///
+  /// 1. If there is a registered comparator for `clazz` and `otherClazz` then this one is used
+  /// 2. We check if there is a registered comparator for a superclass of `clazz` and `otherClazz`
+  /// 3. We check if there is a registered comparator for `clazz` and a superclass of `otherClazz`
+  /// 4. We check if there is a registered comparator for a superclass of `clazz` and a superclass of `otherClazz`
+  /// 5. We check if there is a registered comparator for an interface of `clazz` and `otherClazz`
+  /// 6. We check if there is a registered comparator for `clazz` and an interface of `otherClazz`
+  /// 7. We check if there is a registered comparator for an interface of `clazz` and an interface of `otherClazz`
+  ///
+  /// @param clazz the class of the left element for which to find a comparator
+  /// @param otherClazz the class of the right element for which to find a comparator
+  /// @return the most relevant comparator, or `null` if no comparator could be found
   public Comparator<?> getComparatorForDualTypes(Class<?> clazz, Class<?> otherClazz) {
     return super.get(clazz, otherClazz);
   }
@@ -97,13 +94,11 @@ public class TypeComparators extends TypeHolder<Comparator<?>> {
     return hasComparatorForDualTypes(type, null);
   }
 
-  /**
-   * Checks, whether an any custom comparator is associated with the giving types.
-   *
-   * @param type the type of the left element for which to check a comparator
-   * @param otherType the type of the right element for which to check a comparator
-   * @return is the giving type associated with any custom comparator
-   */
+  /// Checks, whether an any custom comparator is associated with the giving types.
+  ///
+  /// @param type the type of the left element for which to check a comparator
+  /// @param otherType the type of the right element for which to check a comparator
+  /// @return is the giving type associated with any custom comparator
   public boolean hasComparatorForDualTypes(Class<?> type, Class<?> otherType) {
     return super.hasEntity(type, otherType);
   }
@@ -117,24 +112,20 @@ public class TypeComparators extends TypeHolder<Comparator<?>> {
     super.put(clazz, comparator);
   }
 
-  /**
-   * Puts the {@code comparator} for the given {@code clazz} and {@code otherClazz}.
-   *
-   * @param clazz the class of the left element for the comparator
-   * @param otherClazz the class of the right element for the comparator
-   * @param comparator the comparator itself
-   * @param <T> the type of the left objects for the comparator
-   * @param <U> the type of the right objects for the comparator
-   */
+  /// Puts the `comparator` for the given `clazz` and `otherClazz`.
+  ///
+  /// @param clazz the class of the left element for the comparator
+  /// @param otherClazz the class of the right element for the comparator
+  /// @param comparator the comparator itself
+  /// @param <T> the type of the left objects for the comparator
+  /// @param <U> the type of the right objects for the comparator
   public <T, U> void registerComparator(Class<T> clazz, Class<U> otherClazz, Comparator<? super T> comparator) {
     super.put(clazz, otherClazz, comparator);
   }
 
-  /**
-   * Returns a sequence of all type-comparator pairs which the current holder supplies.
-   *
-   * @return sequence of field-comparator pairs
-   */
+  /// Returns a sequence of all type-comparator pairs which the current holder supplies.
+  ///
+  /// @return sequence of field-comparator pairs
   public Stream<Entry<DualClass<?, ?>, Comparator<?>>> comparatorByTypes() {
     return super.entityByTypes();
   }

@@ -40,12 +40,10 @@ import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Provides validation helpers shared by internal assertion implementations.
- *
- * @author Alex Ruiz
- * @author Joel Costigliola
- */
+/// Provides validation helpers shared by internal assertion implementations.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
 public final class CommonValidations {
 
   private static final AssertionErrorCreator ASSERTION_ERROR_CREATOR = AssertionErrorCreator.instance();
@@ -90,11 +88,9 @@ public final class CommonValidations {
     if (!iterable.iterator().hasNext()) throw iterableOfValuesToLookForIsEmpty();
   }
 
-  /**
-   * Checks that the values array is not {@code null}.
-   *
-   * @param values the values to check
-   */
+  /// Checks that the values array is not `null`.
+  ///
+  /// @param values the values to check
   public static void checkIsNotNull(Object[] values) {
     if (values == null) throw arrayOfValuesToLookForIsNull();
   }
@@ -108,54 +104,46 @@ public final class CommonValidations {
     checkIsNotEmpty(iterable);
   }
 
-  /**
-   * Fails when values are empty while the actual value is not.
-   *
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param actual the actual value
-   * @param values the values to check
-   */
+  /// Fails when values are empty while the actual value is not.
+  ///
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param actual the actual value
+  /// @param values the values to check
   public static void failIfEmptySinceActualIsNotEmpty(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
                                                       Object actual,
                                                       Object values) {
     if (isArrayEmpty(values)) throw assertionErrorCreator.assertionError(info, actualIsNotEmpty(actual));
   }
 
-  /**
-   * Verifies that two arrays have the same size.
-   *
-   * @param info assertion information
-   * @param actual the actual value
-   * @param other the value to compare with
-   * @param sizeOfActual the actual size
-   */
+  /// Verifies that two arrays have the same size.
+  ///
+  /// @param info assertion information
+  /// @param actual the actual value
+  /// @param other the value to compare with
+  /// @param sizeOfActual the actual size
   public static void hasSameSizeAsCheck(AssertionInfo info, Object actual, Object other, int sizeOfActual) {
     checkOtherIsNotNull(other, "Array");
     checkSameSizes(info, actual, other, sizeOfActual, Array.getLength(other));
   }
 
-  /**
-   * Verifies that an actual value and an iterable have the same size.
-   *
-   * @param info assertion information
-   * @param actual the actual value
-   * @param other the iterable to compare with
-   * @param sizeOfActual the actual size
-   */
+  /// Verifies that an actual value and an iterable have the same size.
+  ///
+  /// @param info assertion information
+  /// @param actual the actual value
+  /// @param other the iterable to compare with
+  /// @param sizeOfActual the actual size
   public static void hasSameSizeAsCheck(AssertionInfo info, Object actual, Iterable<?> other, int sizeOfActual) {
     checkOtherIsNotNull(other, "Iterable");
     checkSameSizes(info, actual, other, sizeOfActual, sizeOf(other));
   }
 
-  /**
-   * Verifies that an actual value and a map have the same size.
-   *
-   * @param info assertion information
-   * @param actual the actual value
-   * @param other the map to compare with
-   * @param sizeOfActual the actual size
-   */
+  /// Verifies that an actual value and a map have the same size.
+  ///
+  /// @param info assertion information
+  /// @param actual the actual value
+  /// @param other the map to compare with
+  /// @param sizeOfActual the actual size
   public static void hasSameSizeAsCheck(AssertionInfo info, Object actual, Map<?, ?> other, int sizeOfActual) {
     checkOtherIsNotNull(other, "Map");
     checkSameSizes(info, actual, other, sizeOfActual, other.size());
@@ -170,84 +158,72 @@ public final class CommonValidations {
       throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldHaveSameSizeAs(actual, other, sizeOfActual, sizeOfOther));
   }
 
-  /**
-   * Verifies that two sizes are equal.
-   *
-   * @param actual the actual value
-   * @param sizeOfActual the actual size
-   * @param sizeOfOther the expected size
-   * @param info assertion information
-   */
+  /// Verifies that two sizes are equal.
+  ///
+  /// @param actual the actual value
+  /// @param sizeOfActual the actual size
+  /// @param sizeOfOther the expected size
+  /// @param info assertion information
   public static void checkSizes(Object actual, int sizeOfActual, int sizeOfOther, AssertionInfo info) {
     if (sizeOfActual != sizeOfOther)
       throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldHaveSize(actual, sizeOfActual, sizeOfOther));
   }
 
-  /**
-   * Verifies that the actual size is greater than the boundary.
-   *
-   * @param actual the actual value
-   * @param boundary the size boundary
-   * @param sizeOfActual the actual size
-   * @param info assertion information
-   */
+  /// Verifies that the actual size is greater than the boundary.
+  ///
+  /// @param actual the actual value
+  /// @param boundary the size boundary
+  /// @param sizeOfActual the actual size
+  /// @param info assertion information
   public static void checkSizeGreaterThan(Object actual, int boundary, int sizeOfActual,
                                           AssertionInfo info) {
     if (!(sizeOfActual > boundary))
       throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldHaveSizeGreaterThan(actual, sizeOfActual, boundary));
   }
 
-  /**
-   * Verifies that the actual size is at least the boundary.
-   *
-   * @param actual the actual value
-   * @param boundary the size boundary
-   * @param sizeOfActual the actual size
-   * @param info assertion information
-   */
+  /// Verifies that the actual size is at least the boundary.
+  ///
+  /// @param actual the actual value
+  /// @param boundary the size boundary
+  /// @param sizeOfActual the actual size
+  /// @param info assertion information
   public static void checkSizeGreaterThanOrEqualTo(Object actual, int boundary, int sizeOfActual,
                                                    AssertionInfo info) {
     if (!(sizeOfActual >= boundary))
       throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldHaveSizeGreaterThanOrEqualTo(actual, sizeOfActual, boundary));
   }
 
-  /**
-   * Verifies that the actual size is less than the boundary.
-   *
-   * @param actual the actual value
-   * @param boundary the size boundary
-   * @param sizeOfActual the actual size
-   * @param info assertion information
-   */
+  /// Verifies that the actual size is less than the boundary.
+  ///
+  /// @param actual the actual value
+  /// @param boundary the size boundary
+  /// @param sizeOfActual the actual size
+  /// @param info assertion information
   public static void checkSizeLessThan(Object actual, int boundary, int sizeOfActual,
                                        AssertionInfo info) {
     if (!(sizeOfActual < boundary))
       throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldHaveSizeLessThan(actual, sizeOfActual, boundary));
   }
 
-  /**
-   * Verifies that the actual size is at most the boundary.
-   *
-   * @param actual the actual value
-   * @param boundary the size boundary
-   * @param sizeOfActual the actual size
-   * @param info assertion information
-   */
+  /// Verifies that the actual size is at most the boundary.
+  ///
+  /// @param actual the actual value
+  /// @param boundary the size boundary
+  /// @param sizeOfActual the actual size
+  /// @param info assertion information
   public static void checkSizeLessThanOrEqualTo(Object actual, int boundary, int sizeOfActual,
                                                 AssertionInfo info) {
     if (!(sizeOfActual <= boundary))
       throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldHaveSizeLessThanOrEqualTo(actual, sizeOfActual, boundary));
   }
 
-  /**
-   * Verifies that the actual size is between the given boundaries.
-   *
-   * @param actual the actual value
-   * @param lowerBoundary the lower size boundary
-   * @param higherBoundary the higher size boundary
-   * @param sizeOfActual the actual size
-   * @param info assertion information
-   */
+  /// Verifies that the actual size is between the given boundaries.
+  ///
+  /// @param actual the actual value
+  /// @param lowerBoundary the lower size boundary
+  /// @param higherBoundary the higher size boundary
+  /// @param sizeOfActual the actual size
+  /// @param info assertion information
   public static void checkSizeBetween(Object actual, int lowerBoundary, int higherBoundary,
                                       int sizeOfActual, AssertionInfo info) {
     if (!(higherBoundary >= lowerBoundary))
@@ -260,51 +236,41 @@ public final class CommonValidations {
                                                    shouldHaveSizeBetween(actual, sizeOfActual, lowerBoundary, higherBoundary));
   }
 
-  /**
-   * Verifies that two line counts are equal.
-   *
-   * @param actual the actual value
-   * @param lineCountOfActual the actual line count
-   * @param lineCountOfOther the expected line count
-   * @param info assertion information
-   */
+  /// Verifies that two line counts are equal.
+  ///
+  /// @param actual the actual value
+  /// @param lineCountOfActual the actual line count
+  /// @param lineCountOfOther the expected line count
+  /// @param info assertion information
   public static void checkLineCounts(Object actual, int lineCountOfActual, int lineCountOfOther, AssertionInfo info) {
     if (lineCountOfActual != lineCountOfOther)
       throw ASSERTION_ERROR_CREATOR.assertionError(info, shouldHaveLinesCount(actual, lineCountOfActual, lineCountOfOther));
   }
 
-  /**
-   * Checks that the expected type is not {@code null}.
-   *
-   * @param expectedType the type to check
-   */
+  /// Checks that the expected type is not `null`.
+  ///
+  /// @param expectedType the type to check
   public static void checkTypeIsNotNull(Class<?> expectedType) {
     requireNonNull(expectedType, "The given type should not be null");
   }
 
-  /**
-   * Checks that the iterable is not {@code null}.
-   *
-   * @param set the iterable to check
-   */
+  /// Checks that the iterable is not `null`.
+  ///
+  /// @param set the iterable to check
   public static void checkIterableIsNotNull(Iterable<?> set) {
     requireNonNull(set, "The iterable to look for should not be null");
   }
 
-  /**
-   * Checks that the sequence is not {@code null}.
-   *
-   * @param sequence the sequence to check
-   */
+  /// Checks that the sequence is not `null`.
+  ///
+  /// @param sequence the sequence to check
   public static void checkSequenceIsNotNull(Object sequence) {
     requireNonNull(sequence, "The sequence of values should not be null");
   }
 
-  /**
-   * Checks that the subsequence is not {@code null}.
-   *
-   * @param subsequence the subsequence to check
-   */
+  /// Checks that the subsequence is not `null`.
+  ///
+  /// @param subsequence the subsequence to check
   public static void checkSubsequenceIsNotNull(Object subsequence) {
     requireNonNull(subsequence, "The subsequence of values should not be null");
   }
@@ -325,56 +291,44 @@ public final class CommonValidations {
     requireNonNull(predicate, "The predicate to evaluate should not be null");
   }
 
-  /**
-   * Creates an exception for a null array of values.
-   *
-   * @return the exception
-   */
+  /// Creates an exception for a null array of values.
+  ///
+  /// @return the exception
   public static NullPointerException arrayOfValuesToLookForIsNull() {
     return new NullPointerException("The array of values to look for should not be null");
   }
 
-  /**
-   * Creates an exception for a null iterable.
-   *
-   * @return the exception
-   */
+  /// Creates an exception for a null iterable.
+  ///
+  /// @return the exception
   public static NullPointerException iterableToLookForIsNull() {
     return new NullPointerException("The iterable to look for should not be null");
   }
 
-  /**
-   * Creates an exception for a null iterable of values.
-   *
-   * @return the exception
-   */
+  /// Creates an exception for a null iterable of values.
+  ///
+  /// @return the exception
   public static NullPointerException iterableOfValuesToLookForIsNull() {
     return new NullPointerException("The iterable of values to look for should not be null");
   }
 
-  /**
-   * Creates an exception for an empty array of values.
-   *
-   * @return the exception
-   */
+  /// Creates an exception for an empty array of values.
+  ///
+  /// @return the exception
   public static IllegalArgumentException arrayOfValuesToLookForIsEmpty() {
     return new IllegalArgumentException("The array of values to look for should not be empty");
   }
 
-  /**
-   * Creates an exception for an empty iterable of values.
-   *
-   * @return the exception
-   */
+  /// Creates an exception for an empty iterable of values.
+  ///
+  /// @return the exception
   public static IllegalArgumentException iterableOfValuesToLookForIsEmpty() {
     return new IllegalArgumentException("The iterable of values to look for should not be empty");
   }
 
-  /**
-   * Throws an exception for a value that cannot be flat-extracted.
-   *
-   * @param group the invalid extracted value
-   */
+  /// Throws an exception for a value that cannot be flat-extracted.
+  ///
+  /// @param group the invalid extracted value
   public static void wrongElementTypeForFlatExtracting(Object group) {
     throw new IllegalArgumentException("Flat extracting expects extracted values to be Iterables or arrays but was a "
                                        + group.getClass().getSimpleName());

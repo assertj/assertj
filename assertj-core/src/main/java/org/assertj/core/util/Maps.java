@@ -18,24 +18,20 @@ package org.assertj.core.util;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Utility methods related to maps.
- * 
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author gabga
- */
+/// Utility methods related to maps.
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author gabga
 public class Maps {
 
-  /**
-   * Creates a hash map containing one entry.
-   *
-   * @param <K> the key type
-   * @param <V> the value type
-   * @param key the entry key
-   * @param value the entry value
-   * @return the created map
-   */
+  /// Creates a hash map containing one entry.
+  ///
+  /// @param <K> the key type
+  /// @param <V> the value type
+  /// @param key the entry key
+  /// @param value the entry value
+  /// @return the created map
   public static <K, V> Map<K, V> newHashMap(K key, V value) {
     Map<K, V> map = new HashMap<>();
     map.put(key, value);

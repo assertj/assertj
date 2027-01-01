@@ -72,9 +72,7 @@ import java.util.stream.Stream;
 /// @author Pascal Schumacher
 public class RecursiveComparisonDifferenceCalculator {
 
-  /**
-   * Creates a recursive comparison difference calculator.
-   */
+  /// Creates a recursive comparison difference calculator.
   public RecursiveComparisonDifferenceCalculator() {}
 
   private static final String ACTUAL_FIELD_TYPE_DIFFERENT_FROM_EXPECTED_FIELD_TYPE = "actual field is a %s but expected field is not (%s)";
@@ -275,26 +273,24 @@ public class RecursiveComparisonDifferenceCalculator {
     }
   }
 
-  /**
-   * Compare two objects for differences by doing a 'deep' comparison. This will traverse the
-   * Object graph and perform either a field-by-field comparison on each
-   * object (if not .equals() method has been overridden from Object), or it
-   * will call the customized .equals() method if it exists.
-   * <p>
-   * This method handles cycles correctly, for example A-&gt;B-&gt;C-&gt;A.
-   * Suppose a1 and a2 are two separate instances of the A with the same values
-   * for all fields on A, B, and C. Then a1.deepEquals(a2) will return an empty list. It
-   * uses cycle detection storing visited objects in a Set to prevent endless
-   * loops.
-   *
-   * @param actual                           Object one to compare
-   * @param expected                         Object two to compare
-   * @param recursiveComparisonConfiguration the recursive comparison configuration
-   * @return the list of differences found or an empty list if objects are equivalent.
-   * Equivalent means that all field values of both sub-graphs are the same,
-   * either at the field level or via the respectively encountered overridden
-   * .equals() methods during traversal.
-   */
+  /// Compare two objects for differences by doing a 'deep' comparison. This will traverse the
+  /// Object graph and perform either a field-by-field comparison on each
+  /// object (if not .equals() method has been overridden from Object), or it
+  /// will call the customized .equals() method if it exists.
+  ///
+  /// This method handles cycles correctly, for example A->B->C->A.
+  /// Suppose a1 and a2 are two separate instances of the A with the same values
+  /// for all fields on A, B, and C. Then a1.deepEquals(a2) will return an empty list. It
+  /// uses cycle detection storing visited objects in a Set to prevent endless
+  /// loops.
+  ///
+  /// @param actual Object one to compare
+  /// @param expected Object two to compare
+  /// @param recursiveComparisonConfiguration the recursive comparison configuration
+  /// @return the list of differences found or an empty list if objects are equivalent.
+  ///         Equivalent means that all field values of both sub-graphs are the same,
+  ///         either at the field level or via the respectively encountered overridden
+  ///         .equals() methods during traversal.
   public List<ComparisonDifference> determineDifferences(Object actual, Object expected,
                                                          RecursiveComparisonConfiguration recursiveComparisonConfiguration) {
     DualValue rootDualValue = rootDualValue(actual, expected);
@@ -1530,15 +1526,13 @@ public class RecursiveComparisonDifferenceCalculator {
                                                         dualValue));
   }
 
-  /**
-   * Determine if the passed in class has a non-Object.equals() method. This
-   * method caches its results in static ConcurrentHashMap to benefit
-   * execution performance.
-   *
-   * @param c Class to check.
-   * @return true, if the passed in Class has a .equals() method somewhere
-   * between itself and just below Object in its inheritance.
-   */
+  /// Determine if the passed in class has a non-Object.equals() method. This
+  /// method caches its results in static ConcurrentHashMap to benefit
+  /// execution performance.
+  ///
+  /// @param c Class to check.
+  /// @return true, if the passed in Class has a .equals() method somewhere
+  ///         between itself and just below Object in its inheritance.
   @SuppressWarnings("DuplicatedCode")
   private static boolean hasOverriddenEquals(Class<?> c) {
     if (customEquals.containsKey(c)) {

@@ -57,13 +57,11 @@ public final class Sets {
     return Streams.stream(elements).collect(toCollection(HashSet::new));
   }
 
-  /**
-   * Creates a <em>mutable</em> {@code LinkedHashSet} containing the given elements.
-   *
-   * @param <T> the generic type of the {@code LinkedHashSet} to create.
-   * @param elements the elements to store in the {@code LinkedHashSet}.
-   * @return the created {@code LinkedHashSet}, or {@code null} if the given array of elements is {@code null}.
-   */
+  /// Creates a _mutable_ `LinkedHashSet` containing the given elements.
+  ///
+  /// @param <T> the generic type of the `LinkedHashSet` to create.
+  /// @param elements the elements to store in the `LinkedHashSet`.
+  /// @return the created `LinkedHashSet`, or `null` if the given array of elements is `null`.
   public static <T> LinkedHashSet<T> newLinkedHashSet(Iterable<? extends T> elements) {
     if (elements == null) {
       return null;
@@ -71,12 +69,10 @@ public final class Sets {
     return Streams.stream(elements).collect(toCollection(LinkedHashSet::new));
   }
 
-  /**
-   * Creates a <em>mutable</em> {@code LinkedHashSet}.
-   *
-   * @param <T> the generic type of the {@code LinkedHashSet} to create.
-   * @return the created {@code LinkedHashSet}.
-   */
+  /// Creates a _mutable_ `LinkedHashSet`.
+  ///
+  /// @param <T> the generic type of the `LinkedHashSet` to create.
+  /// @return the created `LinkedHashSet`.
   public static <T> LinkedHashSet<T> newLinkedHashSet() {
     return new LinkedHashSet<>();
   }
@@ -119,14 +115,12 @@ public final class Sets {
     return set;
   }
 
-  /**
-   * Creates a <em>mutable</em> {@code HashSet} containing the reference elements not in the toRemove set.
-   *
-   * @param <T> the generic type of the {@code HashSet} to create.
-   * @param reference the reference elements
-   * @param toRemove the elements to remove from the reference sets
-   * @return the created {@code HashSet} containing the reference elements not in the toRemove set.
-   */
+  /// Creates a _mutable_ `HashSet` containing the reference elements not in the toRemove set.
+  ///
+  /// @param <T> the generic type of the `HashSet` to create.
+  /// @param reference the reference elements
+  /// @param toRemove the elements to remove from the reference sets
+  /// @return the created `HashSet` containing the reference elements not in the toRemove set.
   public static <T> Set<T> removeAll(Set<T> reference, Set<T> toRemove) {
     Set<T> result = newLinkedHashSet(reference);
     result.removeAll(toRemove);

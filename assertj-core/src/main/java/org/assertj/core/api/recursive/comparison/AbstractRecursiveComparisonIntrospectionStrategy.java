@@ -22,17 +22,15 @@ import static org.assertj.core.util.introspection.ClassUtils.getDeclaredFieldsIn
 import java.lang.reflect.Field;
 import java.util.Set;
 
-/**
- * Base introspection strategy for recursive comparison.
- */
+/// Base introspection strategy for recursive comparison.
 public abstract class AbstractRecursiveComparisonIntrospectionStrategy implements RecursiveComparisonIntrospectionStrategy {
 
   private boolean ignoreTransientFields = false;
 
-  /** Creates a new introspection strategy. */
+  /// Creates a new introspection strategy.
   public AbstractRecursiveComparisonIntrospectionStrategy() {}
 
-  /** Configures this strategy to ignore transient fields. */
+  /// Configures this strategy to ignore transient fields.
   public void ignoreTransientFields() {
     ignoreTransientFields = true;
   }
@@ -42,12 +40,10 @@ public abstract class AbstractRecursiveComparisonIntrospectionStrategy implement
     return ignoreTransientFields;
   }
 
-  /**
-   * Returns the names of the fields declared by the given class and its superclasses.
-   *
-   * @param clazz the class to inspect
-   * @return the field names
-   */
+  /// Returns the names of the fields declared by the given class and its superclasses.
+  ///
+  /// @param clazz the class to inspect
+  /// @return the field names
   protected Set<String> getFieldsNames(Class<?> clazz) {
     return getDeclaredFieldsIncludingInherited(clazz).stream()
                                                      .filter(field -> !(ignoreTransientFields

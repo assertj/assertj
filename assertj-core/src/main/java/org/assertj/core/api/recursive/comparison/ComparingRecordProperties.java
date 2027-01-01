@@ -28,9 +28,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.assertj.core.util.introspection.IntrospectionError;
 
-/**
- * A {@link RecursiveComparisonIntrospectionStrategy} that introspects Java records through their record components.
- */
+/// A [RecursiveComparisonIntrospectionStrategy] that introspects Java records through their record components.
 final class ComparingRecordProperties implements RecursiveComparisonIntrospectionStrategy {
 
   // use ConcurrentHashMap in case this strategy instance is used in a multi-thread context

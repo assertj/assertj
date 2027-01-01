@@ -78,12 +78,10 @@ public class Files {
     return scriptNames;
   }
 
-  /**
-   * Returns the path of the system's temporary directory. This method appends the system's file separator at the end of
-   * the path.
-   *
-   * @return the path of the system's temporary directory.
-   */
+  /// Returns the path of the system's temporary directory. This method appends the system's file separator at the end
+  /// of the path.
+  ///
+  /// @return the path of the system's temporary directory.
   public static String temporaryFolderPath() {
     return append(separator).to(System.getProperty("java.io.tmpdir"));
   }
@@ -190,15 +188,13 @@ public class Files {
     }
   }
 
-  /**
-   * Loads the text content of a file into a character string.
-   *
-   * @param file the file.
-   * @param charsetName the name of the character set to use.
-   * @return the content of the file.
-   * @throws IllegalArgumentException if the given character set is not supported on this platform.
-   * @throws UncheckedIOException if an I/O exception occurs.
-   */
+  /// Loads the text content of a file into a character string.
+  ///
+  /// @param file the file.
+  /// @param charsetName the name of the character set to use.
+  /// @return the content of the file.
+  /// @throws IllegalArgumentException if the given character set is not supported on this platform.
+  /// @throws UncheckedIOException if an I/O exception occurs.
   public static String contentOf(File file, String charsetName) {
     checkArgumentCharsetIsSupported(charsetName);
     return contentOf(file, Charset.forName(charsetName));
@@ -248,12 +244,10 @@ public class Files {
     checkArgument(Charset.isSupported(charsetName), "Charset:<'%s'> is not supported on this system", charsetName);
   }
 
-  /**
-   * Returns the extension of the given file name.
-   *
-   * @param fileName the file name
-   * @return the file name extension, if present
-   */
+  /// Returns the extension of the given file name.
+  ///
+  /// @param fileName the file name
+  /// @return the file name extension, if present
   public static Optional<String> getFileNameExtension(String fileName) {
     int dotAt = fileName.lastIndexOf('.');
     if (dotAt == -1) return Optional.empty();

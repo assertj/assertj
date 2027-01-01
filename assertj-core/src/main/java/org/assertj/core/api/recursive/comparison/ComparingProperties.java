@@ -17,19 +17,17 @@ package org.assertj.core.api.recursive.comparison;
 
 import java.util.Set;
 
-/**
- * A {@link RecursiveComparisonIntrospectionStrategy} that introspects properties by looking at public getters like
- * {@code getName()} or {@code isActive()}/{@code getActive()} for regular objects and record components for records.
- */
+/// A [RecursiveComparisonIntrospectionStrategy] that introspects properties by looking at public getters like
+/// `getName()` or `isActive()`/`getActive()` for regular objects and record components for records.
 public class ComparingProperties extends AbstractRecursiveComparisonIntrospectionStrategy {
 
-  /** Shared property introspection strategy instance. */
+  /// Shared property introspection strategy instance.
   public static final ComparingProperties COMPARING_PROPERTIES = new ComparingProperties();
 
   private final ComparingRegularProperties regularProperties = new ComparingRegularProperties();
   private final ComparingRecordProperties recordProperties = new ComparingRecordProperties();
 
-  /** Creates a new property introspection strategy. */
+  /// Creates a new property introspection strategy.
   public ComparingProperties() {}
 
   @Override

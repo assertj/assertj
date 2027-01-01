@@ -125,12 +125,10 @@ public final class ArrayElementsAssertions {
 
   private ArrayElementsAssertions() {}
 
-  /**
-   * Verifies that the given value is an array.
-   *
-   * @param info assertion information
-   * @param array the value to verify
-   */
+  /// Verifies that the given value is an array.
+  ///
+  /// @param info assertion information
+  /// @param array the value to verify
   public static void assertIsArray(AssertionInfo info, Object array) {
     if (!isArray(array)) throw AssertionErrorCreator.instance().assertionError(info, shouldBeAnArray(array));
   }
@@ -185,13 +183,11 @@ public final class ArrayElementsAssertions {
     hasSameSizeAsCheck(info, array, other, sizeOf(array));
   }
 
-  /**
-   * Verifies that two arrays have the same size.
-   *
-   * @param info assertion information
-   * @param array the actual array
-   * @param other the array to compare with
-   */
+  /// Verifies that two arrays have the same size.
+  ///
+  /// @param info assertion information
+  /// @param array the actual array
+  /// @param other the array to compare with
   public static void assertHasSameSizeAs(AssertionInfo info, Object array, Object other) {
     assertNotNull(info, array);
     assertIsArray(info, array);
@@ -199,15 +195,13 @@ public final class ArrayElementsAssertions {
     hasSameSizeAsCheck(info, array, other, sizeOf(array));
   }
 
-  /**
-   * Verifies that the actual array contains the given values.
-   *
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param comparisonStrategy the strategy used to compare the array elements
-   * @param actual the actual array
-   * @param values the expected values
-   */
+  /// Verifies that the actual array contains the given values.
+  ///
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param comparisonStrategy the strategy used to compare the array elements
+  /// @param actual the actual array
+  /// @param values the expected values
   public static void assertContains(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
                                     ComparisonStrategy comparisonStrategy, Object actual, Object values) {
     if (commonChecks(info, assertionErrorCreator, actual, values)) return;
@@ -416,15 +410,13 @@ public final class ArrayElementsAssertions {
     }
   }
 
-  /**
-   * Return true if actualArray contains exactly the given sequence at given starting index, false otherwise.
-   *
-   * @param comparisonStrategy the strategy used to compare the array elements
-   * @param actualStartIndex the index to start looking for sequence in actualArray
-   * @param actualArray the actual array to search sequence in
-   * @param sequence the sequence to look for
-   * @return true if actualArray contains exactly the given sequence at given starting index, false otherwise.
-   */
+  /// Return true if actualArray contains exactly the given sequence at given starting index, false otherwise.
+  ///
+  /// @param comparisonStrategy the strategy used to compare the array elements
+  /// @param actualStartIndex the index to start looking for sequence in actualArray
+  /// @param actualArray the actual array to search sequence in
+  /// @param sequence the sequence to look for
+  /// @return true if actualArray contains exactly the given sequence at given starting index, false otherwise.
   private static boolean containsSequenceAtGivenIndex(ComparisonStrategy comparisonStrategy, int actualStartIndex,
                                                       Object actualArray, Object sequence) {
     int sequenceSize = sizeOf(sequence);
@@ -601,15 +593,13 @@ public final class ArrayElementsAssertions {
     }
   }
 
-  /**
-   * Verifies that the actual array is a subset of the given values.
-   *
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param comparisonStrategy the strategy used to compare the array elements
-   * @param actual the actual array
-   * @param values the values that may be present
-   */
+  /// Verifies that the actual array is a subset of the given values.
+  ///
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param comparisonStrategy the strategy used to compare the array elements
+  /// @param actual the actual array
+  /// @param values the values that may be present
   public static void assertIsSubsetOf(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
                                       ComparisonStrategy comparisonStrategy, Object actual,
                                       Iterable<?> values) {
@@ -642,15 +632,13 @@ public final class ArrayElementsAssertions {
       throw assertionErrorCreator.assertionError(info, shouldNotContainNull(array));
   }
 
-  /**
-   * Verifies that all array elements satisfy the given condition.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param array the actual array
-   * @param condition the condition to satisfy
-   */
+  /// Verifies that all array elements satisfy the given condition.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param array the actual array
+  /// @param condition the condition to satisfy
   public static <E> void assertAre(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
                                    Condition<E> condition) {
     List<E> notMatchingCondition = getElementsNotMatchingCondition(info, assertionErrorCreator, array, condition);
@@ -658,15 +646,13 @@ public final class ArrayElementsAssertions {
       throw assertionErrorCreator.assertionError(info, elementsShouldBe(array, notMatchingCondition, condition));
   }
 
-  /**
-   * Verifies that no array element satisfies the given condition.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param array the actual array
-   * @param condition the condition not to satisfy
-   */
+  /// Verifies that no array element satisfies the given condition.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param array the actual array
+  /// @param condition the condition not to satisfy
   public static <E> void assertAreNot(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
                                       Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
@@ -674,15 +660,13 @@ public final class ArrayElementsAssertions {
       throw assertionErrorCreator.assertionError(info, elementsShouldNotBe(array, matchingElements, condition));
   }
 
-  /**
-   * Verifies that all array elements have the given condition.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param array the actual array
-   * @param condition the condition to have
-   */
+  /// Verifies that all array elements have the given condition.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param array the actual array
+  /// @param condition the condition to have
   public static <E> void assertHave(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
                                     Condition<E> condition) {
     List<E> notMatchingCondition = getElementsNotMatchingCondition(info, assertionErrorCreator, array, condition);
@@ -690,15 +674,13 @@ public final class ArrayElementsAssertions {
       throw assertionErrorCreator.assertionError(info, elementsShouldHave(array, notMatchingCondition, condition));
   }
 
-  /**
-   * Verifies that no array element has the given condition.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param array the actual array
-   * @param condition the condition not to have
-   */
+  /// Verifies that no array element has the given condition.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param array the actual array
+  /// @param condition the condition not to have
   public static <E> void assertHaveNot(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
                                        Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
@@ -706,16 +688,14 @@ public final class ArrayElementsAssertions {
       throw assertionErrorCreator.assertionError(info, elementsShouldNotHave(array, matchingElements, condition));
   }
 
-  /**
-   * Verifies that at least the given number of elements satisfy the condition.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param array the actual array
-   * @param times the minimum number of matches
-   * @param condition the condition to satisfy
-   */
+  /// Verifies that at least the given number of elements satisfy the condition.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param array the actual array
+  /// @param times the minimum number of matches
+  /// @param condition the condition to satisfy
   public static <E> void assertAreAtLeast(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
                                           int times, Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
@@ -723,16 +703,14 @@ public final class ArrayElementsAssertions {
       throw assertionErrorCreator.assertionError(info, elementsShouldBeAtLeast(array, times, condition));
   }
 
-  /**
-   * Verifies that at most the given number of elements satisfy the condition.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param array the actual array
-   * @param times the maximum number of matches
-   * @param condition the condition to satisfy
-   */
+  /// Verifies that at most the given number of elements satisfy the condition.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param array the actual array
+  /// @param times the maximum number of matches
+  /// @param condition the condition to satisfy
   public static <E> void assertAreAtMost(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
                                          int times, Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
@@ -740,16 +718,14 @@ public final class ArrayElementsAssertions {
       throw assertionErrorCreator.assertionError(info, elementsShouldBeAtMost(array, times, condition));
   }
 
-  /**
-   * Verifies that exactly the given number of elements satisfy the condition.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param array the actual array
-   * @param times the expected number of matches
-   * @param condition the condition to satisfy
-   */
+  /// Verifies that exactly the given number of elements satisfy the condition.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param array the actual array
+  /// @param times the expected number of matches
+  /// @param condition the condition to satisfy
   public static <E> void assertAreExactly(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
                                           int times, Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
@@ -757,16 +733,14 @@ public final class ArrayElementsAssertions {
       throw assertionErrorCreator.assertionError(info, elementsShouldBeExactly(array, times, condition));
   }
 
-  /**
-   * Verifies that at least the given number of elements have the condition.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param array the actual array
-   * @param times the minimum number of matches
-   * @param condition the condition to have
-   */
+  /// Verifies that at least the given number of elements have the condition.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param array the actual array
+  /// @param times the minimum number of matches
+  /// @param condition the condition to have
   public static <E> void assertHaveAtLeast(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
                                            int times, Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
@@ -775,16 +749,14 @@ public final class ArrayElementsAssertions {
 
   }
 
-  /**
-   * Verifies that at most the given number of elements have the condition.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param array the actual array
-   * @param times the maximum number of matches
-   * @param condition the condition to have
-   */
+  /// Verifies that at most the given number of elements have the condition.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param array the actual array
+  /// @param times the maximum number of matches
+  /// @param condition the condition to have
   public static <E> void assertHaveAtMost(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
                                           int times, Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
@@ -793,16 +765,14 @@ public final class ArrayElementsAssertions {
 
   }
 
-  /**
-   * Verifies that exactly the given number of elements have the condition.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param array the actual array
-   * @param times the expected number of matches
-   * @param condition the condition to have
-   */
+  /// Verifies that exactly the given number of elements have the condition.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param array the actual array
+  /// @param times the expected number of matches
+  /// @param condition the condition to have
   public static <E> void assertHaveExactly(AssertionInfo info, AssertionErrorCreator assertionErrorCreator, Object array,
                                            int times, Condition<E> condition) {
     List<E> matchingElements = getElementsMatchingCondition(info, assertionErrorCreator, array, condition);
@@ -810,15 +780,13 @@ public final class ArrayElementsAssertions {
       throw assertionErrorCreator.assertionError(info, elementsShouldHaveExactly(array, times, condition));
   }
 
-  /**
-   * Verifies that the actual array contains at least one of the given values.
-   *
-   * @param info assertion information
-   * @param assertionErrorCreator assertionError handler
-   * @param comparisonStrategy the strategy used to compare the array elements
-   * @param actual the actual array
-   * @param values the values of which at least one is expected
-   */
+  /// Verifies that the actual array contains at least one of the given values.
+  ///
+  /// @param info assertion information
+  /// @param assertionErrorCreator assertionError handler
+  /// @param comparisonStrategy the strategy used to compare the array elements
+  /// @param actual the actual array
+  /// @param values the values of which at least one is expected
   public static void assertContainsAnyOf(AssertionInfo info, AssertionErrorCreator assertionErrorCreator,
                                          ComparisonStrategy comparisonStrategy, Object actual, Object values) {
     if (commonChecks(info, assertionErrorCreator, actual, values)) return;

@@ -18,7 +18,6 @@ package org.assertj.core.api.recursive.comparison;
 import java.util.Set;
 
 import org.assertj.core.annotation.Beta;
-import org.assertj.core.api.RecursiveComparisonAssert;
 
 /// Defines how objects are introspected in the recursive comparison, the main operations it specifies are:
 ///
@@ -35,17 +34,15 @@ public interface RecursiveComparisonIntrospectionStrategy {
   /// @return the names of the children nodes of the given object
   Set<String> getChildrenNodeNamesOf(Object node);
 
-  /**
-   * Returns the value of the given object child node, the child node being identified by the childNodeName parameter.
-   * <p>
-   * It's the implementor choice how to resolve the child node value, a typical implementation consists of considering
-   * childNodeName to be a field name and then use introspection to read the field value, but if the object is a Map
-   * the implementation could consider the child node name to be a key of the map.
-   *
-   * @param childNodeName the child node identifier
-   * @param object        the object to read the child node from
-   * @return the object child node value
-   */
+  /// Returns the value of the given object child node, the child node being identified by the childNodeName parameter.
+  ///
+  /// It's the implementor choice how to resolve the child node value, a typical implementation consists of considering
+  /// childNodeName to be a field name and then use introspection to read the field value, but if the object is a Map
+  /// the implementation could consider the child node name to be a key of the map.
+  ///
+  /// @param childNodeName the child node identifier
+  /// @param object the object to read the child node from
+  /// @return the object child node value
   Object getChildNodeValue(String childNodeName, Object object);
 
   /// Returns a human-readable description of the strategy to be used in error messages.
@@ -57,22 +54,19 @@ public interface RecursiveComparisonIntrospectionStrategy {
     return this.getClass().getSimpleName();
   }
 
-  /**
-   * Makes the recursive comparison to ignore <a href="https://docs.oracle.com/javase/specs/jvms/se6/html/Concepts.doc.html#18858">transient</a> fields.
-   * <p>
-   * Inherits from {@link AbstractRecursiveComparisonIntrospectionStrategy} to benefit from the default implementation.
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringTransientFields()} for examples.
-   */
+  /// Makes the recursive comparison to ignore
+  /// [transient](https://docs.oracle.com/javase/specs/jvms/se6/html/Concepts.doc.html#18858) fields.
+  ///
+  /// Inherits from [AbstractRecursiveComparisonIntrospectionStrategy] to benefit from the default implementation.
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringTransientFields()] for examples.
   default void ignoreTransientFields() {
     // do nothing by default
   }
 
-  /**
-   * Returns whether transient fields are ignored in the recursive comparison, this is false by default.
-   *
-   * @return whether transient fields are ignored in the recursive comparison.
-   */
+  /// Returns whether transient fields are ignored in the recursive comparison, this is false by default.
+  ///
+  /// @return whether transient fields are ignored in the recursive comparison.
   default boolean shouldIgnoreTransientFields() {
     return false;
   }

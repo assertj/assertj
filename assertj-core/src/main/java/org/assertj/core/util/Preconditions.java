@@ -25,7 +25,7 @@ import org.assertj.core.api.filter.FilterOperator;
 ///
 /// @author alruiz@google.com (Alex Ruiz)
 public final class Preconditions {
-  /** Message used when an argument is unexpectedly empty. */
+  /// Message used when an argument is unexpectedly empty.
   public static final String ARGUMENT_EMPTY = "Argument expected not to be empty!";
 
   /// Verifies that the given `CharSequence` is not `null` or empty.
@@ -64,13 +64,11 @@ public final class Preconditions {
     return checked;
   }
 
-  /**
-   * Verifies that the given {@link FilterOperator} reference is not {@code null}.
-   * 
-   * @param <T> the type of the FilterOperator to check.
-   * @param filterOperator the given {@link FilterOperator} reference.
-   * @throws IllegalArgumentException if the given {@link FilterOperator} reference is {@code null}.
-   */
+  /// Verifies that the given [FilterOperator] reference is not `null`.
+  ///
+  /// @param <T> the type of the FilterOperator to check.
+  /// @param filterOperator the given [FilterOperator] reference.
+  /// @throws IllegalArgumentException if the given [FilterOperator] reference is `null`.
   public static <T> void checkNotNull(FilterOperator<T> filterOperator) {
     checkArgument(filterOperator != null, "The expected value should not be null.%n"
                                           + "If you were trying to filter on a null value, please use filteredOnNull(String propertyOrFieldName) instead");

@@ -26,18 +26,16 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.assertj.core.util.introspection.IntrospectionError;
 
-/**
- * A {@link RecursiveComparisonIntrospectionStrategy} that introspects fields provided their normalized name.
- * <p>
- * Subclass this and simply provide the normalization to apply by implementing {@link #normalizeFieldName(String)}.
- * <p>
- * It is recommended to override {@link #getDescription()} to get more informative error messages.
- *
- * @since 3.24.0
- */
+/// A [RecursiveComparisonIntrospectionStrategy] that introspects fields provided their normalized name.
+///
+/// Subclass this and simply provide the normalization to apply by implementing [#normalizeFieldName(String)].
+///
+/// It is recommended to override [#getDescription()] to get more informative error messages.
+///
+/// @since 3.24.0
 public abstract class ComparingNormalizedFields extends AbstractRecursiveComparisonIntrospectionStrategy {
 
-  /** Creates a new normalized-field introspection strategy. */
+  /// Creates a new normalized-field introspection strategy.
   public ComparingNormalizedFields() {}
 
   private static final String NO_FIELD_FOUND = "Unable to find field in %s, fields tried: %s and %s";

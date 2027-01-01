@@ -19,13 +19,11 @@ import static java.util.Objects.hash;
 
 import java.util.Objects;
 
-/**
- * Class representing a pair of two generic class reference.
- *
- * @param <A> Type of the actual value
- * @param <E> Type of the expected value
- * @author Alessandro Modolo
- */
+/// Class representing a pair of two generic class reference.
+///
+/// @author Alessandro Modolo
+/// @param <A> Type of the actual value
+/// @param <E> Type of the expected value
 public class DualClass<A, E> {
 
   private final Class<A> actual;
@@ -36,60 +34,48 @@ public class DualClass<A, E> {
     this.expected = expected;
   }
 
-  /**
-   * Create a new instance of {@link DualClass}.
-   *
-   * @param actual  The class of the actual value
-   * @param expected The class of the expected value
-   * @param <A>   Type of the actual value
-   * @param <E>   Type of the expected value
-   * @return A new instance of {@link DualClass} with the specified classes reference
-   */
+  /// Create a new instance of [DualClass].
+  ///
+  /// @param actual The class of the actual value
+  /// @param expected The class of the expected value
+  /// @param <A> Type of the actual value
+  /// @param <E> Type of the expected value
+  /// @return A new instance of [DualClass] with the specified classes reference
   public static <A, E> DualClass<A, E> dualClass(Class<A> actual, Class<E> expected) {
     return new DualClass<>(actual, expected);
   }
 
-  /**
-   * Returns the class of the actual value.
-   *
-   * @return The class whose actual value belongs to
-   */
+  /// Returns the class of the actual value.
+  ///
+  /// @return The class whose actual value belongs to
   public Class<A> actual() {
     return actual;
   }
 
-  /**
-   * Returns the class of the expected value.
-   *
-   * @return The class whose expected value belongs to
-   */
+  /// Returns the class of the expected value.
+  ///
+  /// @return The class whose expected value belongs to
   public Class<E> expected() {
     return expected;
   }
 
-  /**
-   * Checks whether no expected class is available.
-   *
-   * @return whether the expected class is absent
-   */
+  /// Checks whether no expected class is available.
+  ///
+  /// @return whether the expected class is absent
   public boolean hasNoExpected() {
     return expected == null;
   }
 
-  /**
-   * Returns the actual class description.
-   *
-   * @return the actual class name or an empty string
-   */
+  /// Returns the actual class description.
+  ///
+  /// @return the actual class name or an empty string
   public String actualDescription() {
     return actual == null ? "" : actual.getName();
   }
 
-  /**
-   * Returns the expected class description.
-   *
-   * @return the expected class name or an empty string
-   */
+  /// Returns the expected class description.
+  ///
+  /// @return the expected class name or an empty string
   public String expectedDescription() {
     return expected == null ? "" : expected.getName();
   }

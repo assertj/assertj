@@ -44,7 +44,7 @@ abstract class TypeHolder<T> {
   private static final Comparator<DualClass<?, ?>> DEFAULT_DUAL_CLASS_COMPARATOR = new DualClassComparator(ClassNameComparator.INSTANCE,
                                                                                                            ClassNameComparator.INSTANCE);
 
-  /** The entities indexed by type pairs. */
+  /// The entities indexed by type pairs.
   protected final Map<DualClass<?, ?>, T> typeHolder;
 
   public TypeHolder() {
@@ -55,62 +55,56 @@ abstract class TypeHolder<T> {
     typeHolder = new TreeMap<>(requireNonNull(comparator, "Comparator must not be null"));
   }
 
-  /**
-   * This method returns the most relevant entity for the given class. The most relevant entity is the
-   * entity which is registered for the class that is closest in the inheritance chain of the given {@code clazz}.
-   * The order of checks is the following:
-   * 1. If there is a registered entity for {@code clazz} then this one is used
-   * 2. We check if there is a registered entity for a superclass of {@code clazz}
-   * 3. We check if there is a registered entity for an interface of {@code clazz}
-   *
-   * @param clazz the class for which to find an entity
-   * @return the most relevant entity, or {@code null} if on entity could be found
-   */
+  /// This method returns the most relevant entity for the given class. The most relevant entity is the
+  /// entity which is registered for the class that is closest in the inheritance chain of the given `clazz`.
+  /// The order of checks is the following:
+  ///
+  /// 1. If there is a registered entity for `clazz` then this one is used
+  /// 2. We check if there is a registered entity for a superclass of `clazz`
+  /// 3. We check if there is a registered entity for an interface of `clazz`
+  ///
+  /// @param clazz the class for which to find an entity
+  /// @return the most relevant entity, or `null` if on entity could be found
   public T get(Class<?> clazz) {
     return get(clazz, null);
   }
 
-  /**
-   * This method returns the most relevant entity for the given class pair. The most relevant entity is the
-   * entity which is registered for the class pair that is closest in the inheritance chain of the given {@code clazz} and
-   * {@code otherClazz}.
-   * The order of checks is the following:
-   * 1. If there is a registered entity for {@code clazz} and {@code otherClazz} then this one is used
-   * 2. We check if there is a registered entity for a superclass of {@code clazz}
-   * 3. We check if there is a registered entity for an interface of {@code clazz}
-   * 4. Found the closest registered class for {@code clazz},
-   * We check if there is a registered entity for a superclass of {@code otherClazz}
-   * 5. We check if there is a registered entity for an interface of {@code otherClazz}
-   *
-   * @param clazz      the class for which to find an entity
-   * @param otherClazz the additional class for which to find an entity.
-   *                   This may be {@code null} to find the entity bound only to the {@code clazz}
-   * @return the most relevant entity, or {@code null} if on entity could be found
-   */
+  /// This method returns the most relevant entity for the given class pair. The most relevant entity is the
+  /// entity which is registered for the class pair that is closest in the inheritance chain of the given `clazz` and
+  /// `otherClazz`.
+  /// The order of checks is the following:
+  ///
+  /// 1. If there is a registered entity for `clazz` and `otherClazz` then this one is used
+  /// 2. We check if there is a registered entity for a superclass of `clazz`
+  /// 3. We check if there is a registered entity for an interface of `clazz`
+  /// 4. Found the closest registered class for `clazz`,
+  ///    We check if there is a registered entity for a superclass of `otherClazz`
+  /// 5. We check if there is a registered entity for an interface of `otherClazz`
+  ///
+  /// @param clazz the class for which to find an entity
+  /// @param otherClazz the additional class for which to find an entity.
+  ///          This may be `null` to find the entity bound only to the `clazz`
+  /// @return the most relevant entity, or `null` if on entity could be found
   public T get(Class<?> clazz, Class<?> otherClazz) {
     Class<?> relevantType = getRelevantClass(clazz);
     if (relevantType == null) return null;
     return typeHolder.get(dualClass(relevantType, getRelevantClass(relevantType, otherClazz)));
   }
 
-  /**
-   * Puts the {@code entity} for the given {@code clazz}.
-   *
-   * @param clazz  the class for the comparator
-   * @param entity the entity itself
-   */
+  /// Puts the `entity` for the given `clazz`.
+  ///
+  /// @param clazz the class for the comparator
+  /// @param entity the entity itself
   public void put(Class<?> clazz, T entity) {
     put(clazz, null, entity);
   }
 
-  /**
-   * Puts the {@code entity} for the given {@code clazz} and {@code otherClazz}.
-   *
-   * @param clazz      the class for the comparator
-   * @param otherClazz the additional class for the comparator. This may be {@code null} if the entity is bound only to the
-   *                   {@code clazz}
-   * @param entity     the entity itself
-   */
+  /// Puts the `entity` for the given `clazz` and `otherClazz`.
+  ///
+  /// @param clazz the class for the comparator
+  /// @param otherClazz the additional class for the comparator. This may be `null` if the entity is bound only to the
+  ///          `clazz`
+  /// @param entity the entity itself
   public void put(Class<?> clazz, Class<?> otherClazz, T entity) {
     typeHolder.put(dualClass(clazz, otherClazz), entity);
   }
@@ -123,22 +117,18 @@ abstract class TypeHolder<T> {
     return hasEntity(type, null);
   }
 
-  /**
-   * Checks, whether an entity is associated with the giving type pair.
-   *
-   * @param type      the type for which to check an entity
-   * @param otherType the additional type for which to check an entity
-   * @return is the giving type associated with any entity
-   */
+  /// Checks, whether an entity is associated with the giving type pair.
+  ///
+  /// @param type the type for which to check an entity
+  /// @param otherType the additional type for which to check an entity
+  /// @return is the giving type associated with any entity
   public boolean hasEntity(Class<?> type, Class<?> otherType) {
     return get(type, otherType) != null;
   }
 
-  /**
-   * Checks whether no entities are registered.
-   *
-   * @return {@code true} is there are registered entities, {@code false} otherwise
-   */
+  /// Checks whether no entities are registered.
+  ///
+  /// @return `true` is there are registered entities, `false` otherwise
   public boolean isEmpty() {
     return typeHolder.isEmpty();
   }
@@ -148,11 +138,9 @@ abstract class TypeHolder<T> {
     typeHolder.clear();
   }
 
-  /**
-   * Returns a sequence of all type-entity pairs which the current holder supplies.
-   *
-   * @return sequence of field-entity pairs
-   */
+  /// Returns a sequence of all type-entity pairs which the current holder supplies.
+  ///
+  /// @return sequence of field-entity pairs
   public Stream<Entry<DualClass<?, ?>, T>> entityByTypes() {
     return typeHolder.entrySet().stream();
   }

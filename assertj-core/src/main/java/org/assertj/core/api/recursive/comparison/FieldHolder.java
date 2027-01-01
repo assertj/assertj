@@ -31,7 +31,7 @@ import java.util.stream.Stream;
 /// @param <T> entity type
 abstract class FieldHolder<T> {
 
-  /** Entities registered by field path. */
+  /// Entities registered by field path.
   protected final Map<String, T> fieldHolder;
 
   public FieldHolder() {
@@ -63,11 +63,9 @@ abstract class FieldHolder<T> {
     return fieldHolder.containsKey(fieldLocation);
   }
 
-  /**
-   * Checks whether no entities are registered.
-   *
-   * @return {@code true} is there are registered entities, {@code false} otherwise
-   */
+  /// Checks whether no entities are registered.
+  ///
+  /// @return `true` is there are registered entities, `false` otherwise
   public boolean isEmpty() {
     return fieldHolder.isEmpty();
   }

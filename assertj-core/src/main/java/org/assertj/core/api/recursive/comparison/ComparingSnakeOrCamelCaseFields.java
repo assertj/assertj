@@ -26,21 +26,19 @@ import static org.assertj.core.util.introspection.CaseFormatUtils.toCamelCase;
 /// @since 3.24.0
 public class ComparingSnakeOrCamelCaseFields extends ComparingNormalizedFields {
 
-  /** Shared snake-or-camel-case field introspection strategy instance. */
+  /// Shared snake-or-camel-case field introspection strategy instance.
   public static final ComparingSnakeOrCamelCaseFields COMPARING_SNAKE_OR_CAMEL_CASE_FIELDS = new ComparingSnakeOrCamelCaseFields();
 
-  /** Creates a new snake-or-camel-case field introspection strategy. */
+  /// Creates a new snake-or-camel-case field introspection strategy.
   public ComparingSnakeOrCamelCaseFields() {}
 
-  /**
-   * Transforms snake case field names into camel case (leave camel case fields as is).
-   * <p>
-   * For example, this allows to compare {@code Person} object with camel case fields like {@code firstName} to a
-   * {@code PersonDto} object with snake case fields like {@code first_name}.
-   *
-   * @param name the field name to normalize
-   * @return camel case version of the field name
-   */
+  /// Transforms snake case field names into camel case (leave camel case fields as is).
+  ///
+  /// For example, this allows to compare `Person` object with camel case fields like `firstName` to a
+  /// `PersonDto` object with snake case fields like `first_name`.
+  ///
+  /// @param name the field name to normalize
+  /// @return camel case version of the field name
   @Override
   public String normalizeFieldName(String name) {
     String camelCaseName = toCamelCase(name);

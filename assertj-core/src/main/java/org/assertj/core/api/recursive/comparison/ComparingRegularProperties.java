@@ -30,9 +30,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.assertj.core.util.introspection.PropertySupport;
 
-/**
- * Introspects regular objects by looking at public JavaBean-style getters.
- */
+/// Introspects regular objects by looking at public JavaBean-style getters.
 final class ComparingRegularProperties implements RecursiveComparisonIntrospectionStrategy {
 
   private static final String GET_PREFIX = "get";

@@ -97,22 +97,18 @@ public final class Throwables {
     return firstStackTraceElementFromTest == null ? 0 : List.of(stackTrace).indexOf(firstStackTraceElementFromTest);
   }
 
-  /**
-   * Returns descriptions of the given errors.
-   *
-   * @param errors the errors to describe
-   * @return the error descriptions
-   */
+  /// Returns descriptions of the given errors.
+  ///
+  /// @param errors the errors to describe
+  /// @return the error descriptions
   public static List<String> describeErrors(List<? extends Throwable> errors) {
     return extract(errors, ERROR_DESCRIPTION_EXTRACTOR);
   }
 
-  /**
-   * Allows catching a {@link Throwable} more easily when used with Java 8 lambdas.
-   *
-   * @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
-   * @return The captured throwable or null if no throwable was raised.
-   */
+  /// Allows catching a [Throwable] more easily when used with Java 8 lambdas.
+  ///
+  /// @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
+  /// @return The captured throwable or null if no throwable was raised.
   public static Throwable catchThrowable(ThrowableAssert.ThrowingCallable shouldRaiseThrowable) {
     try {
       shouldRaiseThrowable.call();
@@ -122,12 +118,10 @@ public final class Throwables {
     return null;
   }
 
-  /**
-   * Appends the stack trace of the current thread to the one in the given <code>{@link Throwable}</code>.
-   *
-   * @param t                 the given {@code Throwable}.
-   * @param methodToStartFrom the name of the method used as the starting point of the current thread's stack trace.
-   */
+  /// Appends the stack trace of the current thread to the one in the given [Throwable].
+  ///
+  /// @param t the given `Throwable`.
+  /// @param methodToStartFrom the name of the method used as the starting point of the current thread's stack trace.
   public static void appendStackTraceInCurrentThreadToThrowable(Throwable t, String methodToStartFrom) {
     List<StackTraceElement> stackTrace = newArrayList(t.getStackTrace());
     stackTrace.addAll(stackTraceInCurrentThread(methodToStartFrom));
@@ -257,25 +251,21 @@ public final class Throwables {
     }
   }
 
-  /**
-   * Adds source line numbers to the error messages.
-   *
-   * @param errors the errors to update
-   * @param <T> the error type
-   * @return the updated errors
-   */
+  /// Adds source line numbers to the error messages.
+  ///
+  /// @param errors the errors to update
+  /// @param <T> the error type
+  /// @return the updated errors
   public static <T extends Throwable> List<T> addLineNumberToErrorMessages(List<? extends T> errors) {
     return errors.stream()
                  .map(Throwables::addLineNumberToErrorMessage)
                  .collect(toList());
   }
 
-  /**
-   * Finds the first stack trace element belonging to test code.
-   *
-   * @param stacktrace the stack trace
-   * @return the first test stack trace element, or {@code null}
-   */
+  /// Finds the first stack trace element belonging to test code.
+  ///
+  /// @param stacktrace the stack trace
+  /// @return the first test stack trace element, or `null`
   public static StackTraceElement getFirstStackTraceElementFromTest(StackTraceElement[] stacktrace) {
     for (StackTraceElement element : stacktrace) {
       String className = element.getClassName();

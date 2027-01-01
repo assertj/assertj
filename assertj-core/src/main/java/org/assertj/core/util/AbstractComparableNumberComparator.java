@@ -15,14 +15,12 @@
  */
 package org.assertj.core.util;
 
-/**
- * Compares non-null numbers according to their natural ordering.
- *
- * @param <T> the number type
- */
+/// Compares non-null numbers according to their natural ordering.
+///
+/// @param <T> the number type
 public abstract class AbstractComparableNumberComparator<T extends Number & Comparable<T>> extends NullSafeComparator<T> {
 
-  /** Creates a new comparator. */
+  /// Creates a new comparator.
   public AbstractComparableNumberComparator() {}
 
   @Override

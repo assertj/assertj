@@ -27,12 +27,10 @@ public final class Objects {
   /// Prime number used to calculate the hash code of objects.
   public static final int HASH_CODE_PRIME = 31;
 
-  /**
-   * Returns an array containing the names of the given types.
-   *
-   * @param types the given types.
-   * @return the names of the given types stored in an array.
-   */
+  /// Returns an array containing the names of the given types.
+  ///
+  /// @param types the given types.
+  /// @return the names of the given types stored in an array.
   public static String[] namesOf(Class<?>... types) {
     if (isNullOrEmpty(types)) {
       return new String[0];

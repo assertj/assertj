@@ -21,7 +21,6 @@ import static org.assertj.core.api.recursive.assertion.RecursiveAssertionConfigu
 import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION_PROVIDER;
 
 import java.util.Objects;
-import java.util.function.Predicate;
 
 import org.assertj.core.api.recursive.AbstractRecursiveOperationConfiguration;
 
@@ -51,24 +50,24 @@ public class RecursiveAssertionConfiguration extends AbstractRecursiveOperationC
     this.introspectionStrategy = builder.introspectionStrategy;
   }
 
-  /**
-   * Choose between running the {@link Predicate} in use over the primitive fields of an object in an object tree or not,
-   * by default asserting over primitives is <em>enabled</em>.
-   * <p>
-   * For example, consider the following class:
-   * <pre><code class='java'> class Example {
-   *    public int primitiveField;
-   *    public String objectField;
-   *  } </code></pre>
-   * <p>
-   * By default, the assertion being applied recursively is applied to <code>primitiveField</code> and to
-   * <code>objectField</code>. If ignoring primitives it set to true, the assertion will only be applied to <code>objectField</code>.
-   * <p>
-   * If you elect to assert over primitives then it is your own responsibility as a developer to ensure that your
-   * {@link Predicate} can handle (boxed) primitive arguments.</p>
-   *
-   * @param ignorePrimitiveFields whether primitive fields should be ignored
-   */
+  /// Choose between running the [java.util.function.Predicate] in use over the primitive fields of an object in an
+  /// object tree or not, by default asserting over primitives is _enabled_.
+  ///
+  /// For example, consider the following class:
+  /// ```java
+  /// class Example {
+  ///   public int primitiveField;
+  ///   public String objectField;
+  /// }
+  /// ```
+  ///
+  /// By default, the assertion being applied recursively is applied to `primitiveField` and to
+  /// `objectField`. If ignoring primitives it set to true, the assertion will only be applied to `objectField`.
+  ///
+  /// If you elect to assert over primitives then it is your own responsibility as a developer to ensure that your
+  /// [java.util.function.Predicate] can handle (boxed) primitive arguments.
+  ///
+  /// @param ignorePrimitiveFields whether primitive fields should be ignored
   public void ignorePrimitiveFields(boolean ignorePrimitiveFields) {
     this.ignorePrimitiveFields = ignorePrimitiveFields;
   }
@@ -144,13 +143,12 @@ public class RecursiveAssertionConfiguration extends AbstractRecursiveOperationC
     this.iterableAssertionPolicy = iterableAssertionPolicy;
   }
 
-  /**
-   * Defines how objects are introspected in the recursive assertion.
-   * <p>
-   * Default to {@link DefaultRecursiveAssertionIntrospectionStrategy} that introspects all fields (including inherited ones).
-   *
-   * @param introspectionStrategy the {@link RecursiveAssertionIntrospectionStrategy} to use
-   */
+  /// Defines how objects are introspected in the recursive assertion.
+  ///
+  /// Default to [DefaultRecursiveAssertionIntrospectionStrategy] that introspects all fields (including inherited
+  /// ones).
+  ///
+  /// @param introspectionStrategy the [RecursiveAssertionIntrospectionStrategy] to use
   public void setIntrospectionStrategy(RecursiveAssertionIntrospectionStrategy introspectionStrategy) {
     this.introspectionStrategy = introspectionStrategy;
   }
@@ -271,11 +269,10 @@ public class RecursiveAssertionConfiguration extends AbstractRecursiveOperationC
                         getOptionalAssertionPolicy(), getMapAssertionPolicy());
   }
 
-  /**
-   * Creates a recursive assertion configuration builder.
-   *
-   * @return A {@link Builder} that will assist the developer in creating a valid instance of {@link RecursiveAssertionConfiguration}.
-   */
+  /// Creates a recursive assertion configuration builder.
+  ///
+  /// @return A [Builder] that will assist the developer in creating a valid instance of
+  ///         [RecursiveAssertionConfiguration].
   public static Builder builder() {
     return new Builder();
   }
@@ -522,13 +519,11 @@ public class RecursiveAssertionConfiguration extends AbstractRecursiveOperationC
       return this;
     }
 
-    /**
-     * <p>Selects the {@link MapAssertionPolicy} to use for recursive application of a {@link Predicate} to an object tree.
-     * If not set, defaults to {@link MapAssertionPolicy#MAP_VALUES_ONLY}.</p>
-     *
-     * @param policy The policy to use for maps in recursive asserting.
-     * @return This builder.
-     */
+    /// Selects the [MapAssertionPolicy] to use for recursive application of a [java.util.function.Predicate] to an
+    /// object tree. If not set, defaults to [MapAssertionPolicy#MAP_VALUES_ONLY].
+    ///
+    /// @param policy The policy to use for maps in recursive asserting.
+    /// @return This builder.
     public Builder withMapAssertionPolicy(MapAssertionPolicy policy) {
       mapAssertionPolicy = policy;
       return this;
@@ -558,11 +553,9 @@ public class RecursiveAssertionConfiguration extends AbstractRecursiveOperationC
       return this;
     }
 
-    /**
-     * Builds the recursive assertion configuration.
-     *
-     * @return the configured recursive assertion settings
-     */
+    /// Builds the recursive assertion configuration.
+    ///
+    /// @return the configured recursive assertion settings
     public RecursiveAssertionConfiguration build() {
       return new RecursiveAssertionConfiguration(this);
     }
@@ -635,68 +628,66 @@ public class RecursiveAssertionConfiguration extends AbstractRecursiveOperationC
     ITERABLE_OBJECT_AND_ELEMENTS
   }
 
-  /**
-   * Possible policies to use regarding maps when recursively asserting over the fields of an object tree.
-   *
-   * @author bzt
-   */
+  /// Possible policies to use regarding maps when recursively asserting over the fields of an object tree.
+  ///
+  /// @author bzt
   public enum MapAssertionPolicy {
-    /**
-     * Apply the {@link Predicate} to the map but not to its entries.
-     * <p>
-     * Consider the following example:
-     * <pre><code style='java'> class Parent {
-     *   Map&lt;String, String&gt; greetings = new HashMap&lt;&gt;();
-     * }
-     *
-     * Parent parent = new Parent();
-     * parent.greetings.put("english", "Hi");
-     * parent.greetings.put("french", "Salut");
-     *
-     * assertThat(parent).usingRecursiveAssertion()
-     *                   .allFieldsSatisfy(field -> myPredicate(field)); </code></pre>
-     * <p>
-     * With this policy, <code>myPredicate(field)</code> is applied to the {@code greetings} field
-     * but not to the objects contained in the {@code greetings} map entries.
-     */
+    /// Apply the [java.util.function.Predicate] to the map but not to its entries.
+    ///
+    /// Consider the following example:
+    /// ```java
+    /// class Parent {
+    ///   Map<String, String> greetings = new HashMap<>();
+    /// }
+    ///
+    /// Parent parent = new Parent();
+    /// parent.greetings.put("english", "Hi");
+    /// parent.greetings.put("french", "Salut");
+    ///
+    /// assertThat(parent).usingRecursiveAssertion()
+    ///                   .allFieldsSatisfy(field -> myPredicate(field));
+    /// ```
+    ///
+    /// With this policy, `myPredicate(field)` is applied to the `greetings` field
+    /// but not to the objects contained in the `greetings` map entries.
     MAP_OBJECT_ONLY,
 
-    /**
-     * Apply the {@link Predicate} (recursively) to the map values but not to the map itself or its keys.
-     * <pre><code style='java'> class Parent {
-     *   Map&lt;String, String&gt; greetings = new HashMap&lt;&gt;();
-     * }
-     *
-     * Parent parent = new Parent();
-     * parent.greetings.put("english", "Hi");
-     * parent.greetings.put("french", "Salut");
-     *
-     * assertThat(parent).usingRecursiveAssertion()
-     *                   .allFieldsSatisfy(field -> myPredicate(field)); </code></pre>
-     * <p>
-     * With this policy, <code>myPredicate(field)</code> is applied to the {@code greetings} map values {@code "Hi"}
-     * and {@code "Salut"} but not to the {@code greetings} field itself or its keys.
-     */
+    /// Apply the [java.util.function.Predicate] (recursively) to the map values but not to the map itself or its keys.
+    /// ```java
+    /// class Parent {
+    ///   Map<String, String> greetings = new HashMap<>();
+    /// }
+    ///
+    /// Parent parent = new Parent();
+    /// parent.greetings.put("english", "Hi");
+    /// parent.greetings.put("french", "Salut");
+    ///
+    /// assertThat(parent).usingRecursiveAssertion()
+    ///                   .allFieldsSatisfy(field -> myPredicate(field));
+    /// ```
+    ///
+    /// With this policy, `myPredicate(field)` is applied to the `greetings` map values `"Hi"`
+    /// and `"Salut"` but not to the `greetings` field itself or its keys.
     MAP_VALUES_ONLY,
 
-    /**
-     * Apply the {@link Predicate} to the map as well as (recursively) to its keys and values.
-     * <p>
-     * Consider the following example:
-     * <pre><code style='java'> class Parent {
-     *   Map&lt;String, String&gt; greetings = new HashMap&lt;&gt;();
-     * }
-     *
-     * Parent parent = new Parent();
-     * parent.greetings.put("english", "Hi");
-     * parent.greetings.put("french", "Salut");
-     *
-     * assertThat(parent).usingRecursiveAssertion()
-     *                   .allFieldsSatisfy(field -> myPredicate(field)); </code></pre>
-     * <p>
-     * With this policy, <code>myPredicate(field)</code> is applied to the {@code greetings} field and also to
-     * the keys and values of the {@code greetings} map: {@code "english", "Hi", "french"} and {@code "Salut"}.
-     */
+    /// Apply the [java.util.function.Predicate] to the map as well as (recursively) to its keys and values.
+    ///
+    /// Consider the following example:
+    /// ```java
+    /// class Parent {
+    ///   Map<String, String> greetings = new HashMap<>();
+    /// }
+    ///
+    /// Parent parent = new Parent();
+    /// parent.greetings.put("english", "Hi");
+    /// parent.greetings.put("french", "Salut");
+    ///
+    /// assertThat(parent).usingRecursiveAssertion()
+    ///                   .allFieldsSatisfy(field -> myPredicate(field));
+    /// ```
+    ///
+    /// With this policy, `myPredicate(field)` is applied to the `greetings` field and also to
+    /// the keys and values of the `greetings` map: `"english", "Hi", "french"` and `"Salut"`.
     MAP_OBJECT_AND_ENTRIES
   }
 

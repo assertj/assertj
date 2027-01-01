@@ -76,14 +76,12 @@ public final class IterableElementsAssertions {
 
   private IterableElementsAssertions() {}
 
-  /**
-   * Verifies that every element satisfies the given requirements.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param actual the actual iterable
-   * @param requirements the element requirements
-   */
+  /// Verifies that every element satisfies the given requirements.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param actual the actual iterable
+  /// @param requirements the element requirements
   public static <E> void assertAllSatisfy(AssertionInfo info, Iterable<? extends E> actual, Consumer<? super E> requirements) {
     assertNotNull(info, actual);
     assertNotEmpty(info, actual);
@@ -96,14 +94,12 @@ public final class IterableElementsAssertions {
       throw assertionErrorCreator.assertionError(info, elementsShouldSatisfy(actual, unsatisfiedRequirements, info));
   }
 
-  /**
-   * Verifies that each element satisfies its corresponding requirements.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param actual the actual iterable
-   * @param allRequirements the requirements in element order
-   */
+  /// Verifies that each element satisfies its corresponding requirements.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param actual the actual iterable
+  /// @param allRequirements the requirements in element order
   public static <E> void assertSatisfiesExactly(AssertionInfo info, Iterable<? extends E> actual,
                                                 Consumer<? super E>[] allRequirements) {
     assertNotNull(info, actual);
@@ -121,14 +117,12 @@ public final class IterableElementsAssertions {
 
   }
 
-  /**
-   * Verifies that elements satisfy the requirements in any order.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param actual the actual iterable
-   * @param consumers the element requirements
-   */
+  /// Verifies that elements satisfy the requirements in any order.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param actual the actual iterable
+  /// @param consumers the element requirements
   public static <E> void assertSatisfiesExactlyInAnyOrder(AssertionInfo info, Iterable<? extends E> actual,
                                                           Consumer<? super E>[] consumers) {
     assertNotNull(info, actual);
@@ -146,14 +140,12 @@ public final class IterableElementsAssertions {
       throw assertionErrorCreator.assertionError(info, shouldSatisfyExactlyInAnyOrder(actual));
   }
 
-  /**
-   * Verifies that exactly one element satisfies the given requirements.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param actual the actual iterable
-   * @param requirements the element requirements
-   */
+  /// Verifies that exactly one element satisfies the given requirements.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param actual the actual iterable
+  /// @param requirements the element requirements
   public static <E> void assertSatisfiesOnlyOnce(AssertionInfo info, Iterable<? extends E> actual,
                                                  Consumer<? super E> requirements) {
     assertNotNull(info, actual);
@@ -168,16 +160,14 @@ public final class IterableElementsAssertions {
     }
   }
 
-  /**
-   * Verifies requirements against pairs of zipped elements.
-   *
-   * @param <ACTUAL_ELEMENT> the actual element type
-   * @param <OTHER_ELEMENT> the other element type
-   * @param info assertion information
-   * @param actual the actual iterable
-   * @param other the iterable to zip with
-   * @param zipRequirements the pair requirements
-   */
+  /// Verifies requirements against pairs of zipped elements.
+  ///
+  /// @param <ACTUAL_ELEMENT> the actual element type
+  /// @param <OTHER_ELEMENT> the other element type
+  /// @param info assertion information
+  /// @param actual the actual iterable
+  /// @param other the iterable to zip with
+  /// @param zipRequirements the pair requirements
   public static <ACTUAL_ELEMENT, OTHER_ELEMENT> void assertZipSatisfy(AssertionInfo info,
                                                                       Iterable<? extends ACTUAL_ELEMENT> actual,
                                                                       Iterable<OTHER_ELEMENT> other,
@@ -196,14 +186,12 @@ public final class IterableElementsAssertions {
       throw assertionErrorCreator.assertionError(info, zippedElementsShouldSatisfy(info, actual, other, errors));
   }
 
-  /**
-   * Verifies that at least one element satisfies the requirements.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param actual the actual iterable
-   * @param requirements the element requirements
-   */
+  /// Verifies that at least one element satisfies the requirements.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param actual the actual iterable
+  /// @param requirements the element requirements
   public static <E> void assertAnySatisfy(AssertionInfo info, Iterable<? extends E> actual, Consumer<? super E> requirements) {
     assertNotNull(info, actual);
     requireNonNull(requirements, "The Consumer<T> expressing the assertions requirements must not be null");
@@ -218,15 +206,13 @@ public final class IterableElementsAssertions {
     throw assertionErrorCreator.assertionError(info, elementsShouldSatisfyAny(actual, unsatisfiedRequirements, info));
   }
 
-  /**
-   * Verifies that every element matches the predicate.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param actual the actual iterable
-   * @param predicate the predicate to evaluate
-   * @param predicateDescription the predicate description
-   */
+  /// Verifies that every element matches the predicate.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param actual the actual iterable
+  /// @param predicate the predicate to evaluate
+  /// @param predicateDescription the predicate description
   public static <E> void assertAllMatch(AssertionInfo info, Iterable<? extends E> actual, Predicate<? super E> predicate,
                                         PredicateDescription predicateDescription) {
     assertNotNull(info, actual);
@@ -242,14 +228,12 @@ public final class IterableElementsAssertions {
     }
   }
 
-  /**
-   * Verifies that no element satisfies the restrictions.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param actual the actual iterable
-   * @param restrictions the restrictions to evaluate
-   */
+  /// Verifies that no element satisfies the restrictions.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param actual the actual iterable
+  /// @param restrictions the restrictions to evaluate
   public static <E> void assertNoneSatisfy(AssertionInfo info, Iterable<? extends E> actual, Consumer<? super E> restrictions) {
     assertNotNull(info, actual);
     requireNonNull(restrictions, "The Consumer<T> expressing the restrictions must not be null");
@@ -260,15 +244,13 @@ public final class IterableElementsAssertions {
       throw assertionErrorCreator.assertionError(info, noElementsShouldSatisfy(actual, erroneousElements));
   }
 
-  /**
-   * Verifies that at least one element matches the predicate.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param actual the actual iterable
-   * @param predicate the predicate to evaluate
-   * @param predicateDescription the predicate description
-   */
+  /// Verifies that at least one element matches the predicate.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param actual the actual iterable
+  /// @param predicate the predicate to evaluate
+  /// @param predicateDescription the predicate description
   public static <E> void assertAnyMatch(AssertionInfo info, Iterable<? extends E> actual, Predicate<? super E> predicate,
                                         PredicateDescription predicateDescription) {
     assertNotNull(info, actual);
@@ -278,15 +260,13 @@ public final class IterableElementsAssertions {
     }
   }
 
-  /**
-   * Verifies that no element matches the predicate.
-   *
-   * @param <E> the element type
-   * @param info assertion information
-   * @param actual the actual iterable
-   * @param predicate the predicate to evaluate
-   * @param predicateDescription the predicate description
-   */
+  /// Verifies that no element matches the predicate.
+  ///
+  /// @param <E> the element type
+  /// @param info assertion information
+  /// @param actual the actual iterable
+  /// @param predicate the predicate to evaluate
+  /// @param predicateDescription the predicate description
   public static <E> void assertNoneMatch(AssertionInfo info, Iterable<? extends E> actual, Predicate<? super E> predicate,
                                          PredicateDescription predicateDescription) {
     assertNotNull(info, actual);
@@ -298,13 +278,11 @@ public final class IterableElementsAssertions {
                   });
   }
 
-  /**
-   * Creates a predicate that matches when the given assertions pass.
-   *
-   * @param <T> the tested value type
-   * @param assertions the assertions to evaluate
-   * @return the predicate
-   */
+  /// Creates a predicate that matches when the given assertions pass.
+  ///
+  /// @param <T> the tested value type
+  /// @param assertions the assertions to evaluate
+  /// @return the predicate
   public static <T> Predicate<T> byPassingAssertions(Consumer<? super T> assertions) {
     return objectToTest -> {
       try {

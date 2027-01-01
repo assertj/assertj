@@ -21,11 +21,9 @@ import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.util.IllegalFormatException;
 
-/**
- * Utility methods related to {@code String}s.
- * 
- * @author Alex Ruiz
- */
+/// Utility methods related to `String`s.
+///
+/// @author Alex Ruiz
 public final class Strings {
   /// Indicates whether the given `String` is `null` or empty.
   ///

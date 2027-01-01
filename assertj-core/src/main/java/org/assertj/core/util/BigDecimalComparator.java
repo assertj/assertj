@@ -17,22 +17,17 @@ package org.assertj.core.util;
 
 import java.math.BigDecimal;
 
-/**
- * 
- * A {@link BigDecimal} {@link java.util.Comparator} based on {@link BigDecimal#compareTo(BigDecimal)}.<br>
- * Is useful if ones wants to use BigDecimal assertions based on {@link BigDecimal#compareTo(BigDecimal)} instead of
- * {@link BigDecimal#equals(Object)} method.
- * 
- * @author Joel Costigliola
- */
+/// A [BigDecimal] [java.util.Comparator] based on [BigDecimal#compareTo(BigDecimal)].
+/// Is useful if ones wants to use BigDecimal assertions based on [BigDecimal#compareTo(BigDecimal)] instead of
+/// [BigDecimal#equals(Object)] method.
+///
+/// @author Joel Costigliola
 public class BigDecimalComparator extends AbstractComparableNumberComparator<BigDecimal> {
 
-  /** Creates a new decimal comparator. */
+  /// Creates a new decimal comparator.
   public BigDecimalComparator() {}
 
-  /**
-   * an instance of {@link BigDecimalComparator}.
-   */
+  /// an instance of [BigDecimalComparator].
   public static final BigDecimalComparator BIG_DECIMAL_COMPARATOR = new BigDecimalComparator();
 
   @Override

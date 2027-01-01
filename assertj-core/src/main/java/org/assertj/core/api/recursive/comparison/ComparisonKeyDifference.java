@@ -20,9 +20,7 @@ import static java.lang.String.format;
 import org.assertj.core.internal.UnambiguousRepresentation;
 import org.assertj.core.presentation.Representation;
 
-/**
- * Describes a map key difference found during recursive comparison.
- */
+/// Describes a map key difference found during recursive comparison.
 public class ComparisonKeyDifference extends ComparisonDifference {
 
   private static final String TEMPLATE_FOR_KEY_DIFFERENCE = "map key difference:%n" +
@@ -32,13 +30,11 @@ public class ComparisonKeyDifference extends ComparisonDifference {
   private final Object actualKey;
   private final Object expectedKey;
 
-  /**
-   * Creates a map key comparison difference.
-   *
-   * @param dualValue the compared values and their path
-   * @param actualKey the actual map key
-   * @param expectedKey the expected map key
-   */
+  /// Creates a map key comparison difference.
+  ///
+  /// @param dualValue the compared values and their path
+  /// @param actualKey the actual map key
+  /// @param expectedKey the expected map key
   public ComparisonKeyDifference(DualValue dualValue, Object actualKey, Object expectedKey) {
     super(dualValue);
     this.actualKey = actualKey;

@@ -22,17 +22,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.assertj.core.util.introspection.PropertyOrFieldSupport;
-
-/**
- * Introspects all fields (including inherited ones) and get their value according to {@link PropertyOrFieldSupport#getSimpleValue(String, Object)}.
- * <p>
- * There is a bit of discrepancy in this strategy as it looks for fields to compare but gets the value in this order: property
- * first, then field and finally tries as map value if the instance is a map.
- */
+/// Introspects all fields (including inherited ones) and get their value according to
+/// [org.assertj.core.util.introspection.PropertyOrFieldSupport#getSimpleValue(String, Object)].
+///
+/// There is a bit of discrepancy in this strategy as it looks for fields to compare but gets the value in this order:
+/// property first, then field and finally tries as map value if the instance is a map.
 public class LegacyRecursiveComparisonIntrospectionStrategy extends AbstractRecursiveComparisonIntrospectionStrategy {
 
-  /** Creates the legacy recursive comparison introspection strategy. */
+  /// Creates the legacy recursive comparison introspection strategy.
   public LegacyRecursiveComparisonIntrospectionStrategy() {}
 
   // use ConcurrentHashMap in case this strategy instance is used in a multi-thread context

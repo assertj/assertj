@@ -61,24 +61,23 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-import org.assertj.core.api.RecursiveComparisonAssert;
 import org.assertj.core.api.recursive.AbstractRecursiveOperationConfiguration;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.internal.TypeMessages;
 import org.assertj.core.presentation.Representation;
 import org.assertj.core.util.DualClass;
 
-/** Configuration controlling recursive object graph comparison. */
+/// Configuration controlling recursive object graph comparison.
 public class RecursiveComparisonConfiguration extends AbstractRecursiveOperationConfiguration {
 
   private static final boolean DEFAULT_IGNORE_ALL_OVERRIDDEN_EQUALS = true;
   private static final boolean DEFAULT_TREAT_NULL_AND_EMPTY_COLLECTIONS_AS_EQUAL = false;
   private static final String VALUE_FIELD_NAME = "value";
   private static final Pattern ATOMIC_ARRAY_ELEMENT = Pattern.compile("array\\[(0|[1-9]\\d{0,8})]");
-  /** Indentation used for second-level configuration descriptions. */
+  /// Indentation used for second-level configuration descriptions.
   public static final String INDENT_LEVEL_2 = "  -";
   private final Representation representation;
-  /** Default strategy used to introspect recursively compared objects. */
+  /// Default strategy used to introspect recursively compared objects.
   public static final RecursiveComparisonIntrospectionStrategy DEFAULT_RECURSIVE_COMPARISON_INTROSPECTION_STRATEGY = new ComparingFields();
   private boolean strictTypeChecking = false;
 
@@ -148,75 +147,61 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     this.treatNullAndEmptyIterablesAsEqual = builder.treatNullAndEmptyIterablesAsEqual;
   }
 
-  /**
-   * Creates a recursive comparison configuration.
-   *
-   * @param representation the representation used in error messages
-   */
+  /// Creates a recursive comparison configuration.
+  ///
+  /// @param representation the representation used in error messages
   public RecursiveComparisonConfiguration(Representation representation) {
     super();
     this.representation = representation;
   }
 
-  /** Creates a recursive comparison configuration using the configured representation. */
+  /// Creates a recursive comparison configuration using the configured representation.
   public RecursiveComparisonConfiguration() {
     this(CONFIGURATION_PROVIDER.representation());
   }
 
-  /**
-   * Returns the representation used in error messages.
-   *
-   * @return the representation
-   */
+  /// Returns the representation used in error messages.
+  ///
+  /// @return the representation
   public Representation getRepresentation() {
     return representation;
   }
 
-  /**
-   * Checks whether a comparator is registered for a field.
-   *
-   * @param fieldName the field path
-   * @return whether a comparator is registered
-   */
+  /// Checks whether a comparator is registered for a field.
+  ///
+  /// @param fieldName the field path
+  /// @return whether a comparator is registered
   public boolean hasComparatorForField(String fieldName) {
     return fieldComparators.hasComparatorForField(fieldName);
   }
 
-  /**
-   * Returns the comparator registered for a field.
-   *
-   * @param fieldName the field path
-   * @return the registered comparator
-   */
+  /// Returns the comparator registered for a field.
+  ///
+  /// @param fieldName the field path
+  /// @return the registered comparator
   public Comparator<?> getComparatorForField(String fieldName) {
     return fieldComparators.getComparatorForField(fieldName);
   }
 
-  /**
-   * Checks whether a custom message is registered for a field.
-   *
-   * @param fieldName the field path
-   * @return whether a custom message is registered
-   */
+  /// Checks whether a custom message is registered for a field.
+  ///
+  /// @param fieldName the field path
+  /// @return whether a custom message is registered
   public boolean hasCustomMessageForField(String fieldName) {
     return fieldMessages.hasMessageForField(fieldName);
   }
 
-  /**
-   * Returns the custom message registered for a field.
-   *
-   * @param fieldName the field path
-   * @return the registered message
-   */
+  /// Returns the custom message registered for a field.
+  ///
+  /// @param fieldName the field path
+  /// @return the registered message
   public String getMessageForField(String fieldName) {
     return fieldMessages.getMessageForField(fieldName);
   }
 
-  /**
-   * Returns the field comparator registry.
-   *
-   * @return the field comparators
-   */
+  /// Returns the field comparator registry.
+  ///
+  /// @return the field comparators
   public FieldComparators getFieldComparators() {
     return fieldComparators;
   }
@@ -229,21 +214,17 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return typeComparators.hasComparatorForDualTypes(type1, type2);
   }
 
-  /**
-   * Checks whether any custom comparators are registered.
-   *
-   * @return whether custom comparators are registered
-   */
+  /// Checks whether any custom comparators are registered.
+  ///
+  /// @return whether custom comparators are registered
   public boolean hasCustomComparators() {
     return !typeComparators.isEmpty() || !fieldComparators.isEmpty();
   }
 
-  /**
-   * Returns the comparator registered for a field type.
-   *
-   * @param fieldType the field type
-   * @return the registered comparator
-   */
+  /// Returns the comparator registered for a field type.
+  ///
+  /// @param fieldType the field type
+  /// @return the registered comparator
   public Comparator<?> getComparatorForDualType(Class<?> fieldType) {
     return getComparatorForDualType(fieldType, null);
   }
@@ -261,94 +242,75 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return typeComparator;
   }
 
-  /**
-   * Checks whether a custom message is registered for a type.
-   *
-   * @param fieldType the field type
-   * @return whether a custom message is registered
-   */
+  /// Checks whether a custom message is registered for a type.
+  ///
+  /// @param fieldType the field type
+  /// @return whether a custom message is registered
   public boolean hasCustomMessageForType(Class<?> fieldType) {
     return typeMessages.hasMessageForType(fieldType);
   }
 
-  /**
-   * Returns the custom message registered for a type.
-   *
-   * @param fieldType the field type
-   * @return the registered message
-   */
+  /// Returns the custom message registered for a type.
+  ///
+  /// @param fieldType the field type
+  /// @return the registered message
   public String getMessageForType(Class<?> fieldType) {
     return typeMessages.getMessageForType(fieldType);
   }
 
-  /**
-   * Returns the type comparator registry.
-   *
-   * @return the type comparators
-   */
+  /// Returns the type comparator registry.
+  ///
+  /// @return the type comparators
   public TypeComparators getTypeComparators() {
     return typeComparators;
   }
 
-  /**
-   * Returns comparators registered by type pair.
-   *
-   * @return the type comparator entries
-   */
+  /// Returns comparators registered by type pair.
+  ///
+  /// @return the type comparator entries
   public Stream<Entry<DualClass<?, ?>, Comparator<?>>> comparatorByTypes() {
     return typeComparators.comparatorByTypes();
   }
 
-  /**
-   * Returns whether actual null fields are ignored.
-   *
-   * @return whether actual null fields are ignored
-   */
+  /// Returns whether actual null fields are ignored.
+  ///
+  /// @return whether actual null fields are ignored
   public boolean getIgnoreAllActualNullFields() {
     return ignoreAllActualNullFields;
   }
 
-  /**
-   * Returns whether expected null fields are ignored.
-   *
-   * @return whether expected null fields are ignored
-   */
+  /// Returns whether expected null fields are ignored.
+  ///
+  /// @return whether expected null fields are ignored
   public boolean getIgnoreAllExpectedNullFields() {
     return ignoreAllExpectedNullFields;
   }
 
-  /**
-   * Returns whether missing compared fields are ignored.
-   *
-   * @return whether missing fields are ignored
-   */
+  /// Returns whether missing compared fields are ignored.
+  ///
+  /// @return whether missing fields are ignored
   public boolean getIgnoreNonExistentComparedFields() {
     return ignoreNonExistentComparedFields;
   }
 
-  /**
-   * Returns whether transient fields are ignored.
-   *
-   * @return whether transient fields are ignored
-   */
+  /// Returns whether transient fields are ignored.
+  ///
+  /// @return whether transient fields are ignored
   public boolean getIgnoreTransientFields() {
     return introspectionStrategy.shouldIgnoreTransientFields();
   }
 
-  /**
-   * Makes the recursive comparison to ignore <a href="https://docs.oracle.com/javase/specs/jvms/se6/html/Concepts.doc.html#18858">transient</a> fields.
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringTransientFields()} for examples.
-   */
+  /// Makes the recursive comparison to ignore
+  /// [transient](https://docs.oracle.com/javase/specs/jvms/se6/html/Concepts.doc.html#18858) fields.
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringTransientFields()] for examples.
   public void ignoreTransientFields() {
     introspectionStrategy.ignoreTransientFields();
   }
 
-  /**
-   * Returns whether all overridden equals methods are ignored.
-   *
-   * @return whether overridden equals methods are ignored
-   */
+  /// Returns whether all overridden equals methods are ignored.
+  ///
+  /// @return whether overridden equals methods are ignored
   public boolean getIgnoreAllOverriddenEquals() {
     return ignoreAllOverriddenEquals;
   }
@@ -363,11 +325,9 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     this.ignoreAllActualEmptyOptionalFields = ignoringAllActualEmptyOptionalFields;
   }
 
-  /**
-   * Returns whether actual empty optional fields are ignored.
-   *
-   * @return whether actual empty optional fields are ignored
-   */
+  /// Returns whether actual empty optional fields are ignored.
+  ///
+  /// @return whether actual empty optional fields are ignored
   public boolean getIgnoreAllActualEmptyOptionalFields() {
     return ignoreAllActualEmptyOptionalFields;
   }
@@ -390,34 +350,35 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     this.ignoreAllExpectedNullFields = ignoreAllExpectedNullFields;
   }
 
-  /**
-   * Sets whether fields that don't exist in the object should be ignored in the recursive comparison.
-   * <p>
-   * This is useful when comparing polymorphic objects where some fields might not exist in all subtypes.
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringNonExistentComparedFields()} for code examples.
-   *
-   * @param ignoreNonExistentComparedFields whether to ignore non-existent fields in the recursive comparison
-   */
+  /// Sets whether fields that don't exist in the object should be ignored in the recursive comparison.
+  ///
+  /// This is useful when comparing polymorphic objects where some fields might not exist in all subtypes.
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringNonExistentComparedFields()] for code examples.
+  ///
+  /// @param ignoreNonExistentComparedFields whether to ignore non-existent fields in the recursive comparison
   public void setIgnoreNonExistentComparedFields(boolean ignoreNonExistentComparedFields) {
     this.ignoreNonExistentComparedFields = ignoreNonExistentComparedFields;
   }
 
-  /**
-   * Adds the given fields and their subfields to the set of fields from the object under test to compare (no other fields will be compared).
-   * <p>
-   * The fields are specified by name, not by value, you can specify {@code person.name} but not {@code "Jack"} as {@code "Jack"} is not a field value.
-   * <p>
-   * Specifying a field will make all its subfields to be compared, for example specifying {@code person} will lead to compare {@code person.name}, {@code person.address} ...
-   * on the other hand if you specify {@code person.name}, {@code person} won't be compared but {@code person.name} will be.
-   * <p>
-   * See {@link RecursiveComparisonAssert#comparingOnlyFields(String...) RecursiveComparisonAssert#comparingOnlyFields(String...)} for examples.
-   * <p>
-   * Note that the recursive comparison checks whether the fields actually exist and throws an {@link IllegalArgumentException} if some of them don't,
-   * this is done to catch typos.
-   *
-   * @param fieldNamesToCompare the fields of the object under test to compare in the comparison.
-   */
+  /// Adds the given fields and their subfields to the set of fields from the object under test to compare (no other
+  /// fields will be compared).
+  ///
+  /// The fields are specified by name, not by value, you can specify `person.name` but not `"Jack"` as `"Jack"` is not
+  /// a field value.
+  ///
+  /// Specifying a field will make all its subfields to be compared, for example specifying `person` will lead to
+  /// compare `person.name`, `person.address` ... on the other hand if you specify `person.name`, `person` won't be
+  /// compared but `person.name` will be.
+  ///
+  /// See
+  /// [RecursiveComparisonAssert#comparingOnlyFields(String...)][org.assertj.core.api.RecursiveComparisonAssert#comparingOnlyFields(String...)]
+  /// for examples.
+  ///
+  /// Note that the recursive comparison checks whether the fields actually exist and throws an
+  /// [IllegalArgumentException] if some of them don't, this is done to catch typos.
+  ///
+  /// @param fieldNamesToCompare the fields of the object under test to compare in the comparison.
   public void compareOnlyFields(String... fieldNamesToCompare) {
     Stream.of(fieldNamesToCompare).map(FieldLocation::new).forEach(comparedFields::add);
   }
@@ -449,12 +410,10 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return !comparedFields.isEmpty();
   }
 
-  /**
-   * Checks whether a location is a compared field or its child.
-   *
-   * @param currentFieldLocation the field location
-   * @return whether the location is included by compared fields
-   */
+  /// Checks whether a location is a compared field or its child.
+  ///
+  /// @param currentFieldLocation the field location
+  /// @return whether the location is included by compared fields
   public boolean isOrIsChildOfAnyComparedFields(FieldLocation currentFieldLocation) {
     return comparedFields.stream()
                          .anyMatch(comparedField -> comparedField.equals(currentFieldLocation)
@@ -518,41 +477,35 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     ignoredOverriddenEqualsForTypes.addAll(list(types));
   }
 
-  /**
-   * Returns whether collection order is ignored.
-   *
-   * @return whether collection order is ignored
-   */
+  /// Returns whether collection order is ignored.
+  ///
+  /// @return whether collection order is ignored
   public boolean getIgnoreCollectionOrder() {
     return ignoreCollectionOrder;
   }
 
-  /**
-   * Sets whether to ignore array order in the comparison.
-   * <p>
-   * <b>Important:</b> ignoring array order has a high performance cost because each element of the actual array must
-   * be compared to each element of the expected array which is a O(n&sup2;) operation. For example with an array of 100
-   * elements, the number of comparisons is 100x100 = 10 000!
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringArrayOrder()} for code examples.
-   *
-   * @param ignoreArrayOrder whether to ignore array order in the comparison.
-   */
+  /// Sets whether to ignore array order in the comparison.
+  ///
+  /// **Important:** ignoring array order has a high performance cost because each element of the actual array must
+  /// be compared to each element of the expected array which is a O(n²) operation. For example with an array of 100
+  /// elements, the number of comparisons is 100x100 = 10 000!
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringArrayOrder()] for code examples.
+  ///
+  /// @param ignoreArrayOrder whether to ignore array order in the comparison.
   public void ignoreArrayOrder(boolean ignoreArrayOrder) {
     this.ignoreArrayOrder = ignoreArrayOrder;
   }
 
-  /**
-   * Sets whether to ignore collection order in the comparison.
-   * <p>
-   * <b>Important:</b> ignoring collection order has a high performance cost because each element of the actual collection must
-   * be compared to each element of the expected collection which is a O(n&sup2;) operation. For example with a collection of 100
-   * elements, the number of comparisons is 100x100 = 10 000!
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringCollectionOrder()} for code examples.
-   *
-   * @param ignoreCollectionOrder whether to ignore collection order in the comparison.
-   */
+  /// Sets whether to ignore collection order in the comparison.
+  ///
+  /// **Important:** ignoring collection order has a high performance cost because each element of the actual collection
+  /// must be compared to each element of the expected collection which is a O(n²) operation. For example with a
+  /// collection of 100 elements, the number of comparisons is 100x100 = 10 000!
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringCollectionOrder()] for code examples.
+  ///
+  /// @param ignoreCollectionOrder whether to ignore collection order in the comparison.
   public void ignoreCollectionOrder(boolean ignoreCollectionOrder) {
     this.ignoreCollectionOrder = ignoreCollectionOrder;
   }
@@ -605,267 +558,260 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return ignoredCollectionOrderInFieldsMatchingRegexes;
   }
 
-  /**
-   * Returns whether null and empty iterables are treated as equal.
-   *
-   * @return whether null and empty iterables are treated as equal
-   */
+  /// Returns whether null and empty iterables are treated as equal.
+  ///
+  /// @return whether null and empty iterables are treated as equal
   public boolean isTreatingNullAndEmptyIterablesAsEqualEnabled() {
     return treatNullAndEmptyIterablesAsEqual;
   }
 
-  /**
-   * Makes the recursive comparison to consider empty and null iterables as equal.
-   * <p>
-   * See {@link RecursiveComparisonAssert#treatingNullAndEmptyIterablesAsEqual()} for examples.
-   */
+  /// Makes the recursive comparison to consider empty and null iterables as equal.
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#treatingNullAndEmptyIterablesAsEqual()] for examples.
   public void treatNullAndEmptyIterablesAsEqual() {
     treatNullAndEmptyIterablesAsEqual = true;
   }
 
-  /**
-   * Registers the given {@link Comparator} to compare the fields with the given type.
-   * <p>
-   * Comparators registered with this method have less precedence than comparators registered with
-   * {@link #registerComparatorForFields(Comparator, String...)}.
-   * <p>
-   * Note that registering a {@link Comparator} for a given type will override the previously registered BiPredicate/Comparator (if any).
-   * <p>
-   * See {@link RecursiveComparisonAssert#withComparatorForType(Comparator, Class)} for examples.
-   *
-   * @param <T>        the class type to register a comparator for
-   * @param comparator the {@link java.util.Comparator Comparator} to use to compare the given type
-   * @param type       the type to be compared with the given comparator.
-   * @throws NullPointerException if the given comparator is null.
-   */
+  /// Registers the given [Comparator] to compare the fields with the given type.
+  ///
+  /// Comparators registered with this method have less precedence than comparators registered with
+  /// [#registerComparatorForFields(Comparator, String...)].
+  ///
+  /// Note that registering a [Comparator] for a given type will override the previously registered
+  /// BiPredicate/Comparator (if any).
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#withComparatorForType(Comparator, Class)] for examples.
+  ///
+  /// @param <T> the class type to register a comparator for
+  /// @param comparator the [Comparator][java.util.Comparator] to use to compare the given type
+  /// @param type the type to be compared with the given comparator.
+  /// @throws NullPointerException if the given comparator is null.
   public <T> void registerComparatorForType(Comparator<? super T> comparator, Class<T> type) {
     requireNonNull(comparator, "Expecting a non null Comparator");
     typeComparators.registerComparator(type, comparator);
   }
 
-  /**
-   * Registers the given {@link BiPredicate} to compare the fields with the given type.
-   * <p>
-   * BiPredicates specified with this method have less precedence than the ones registered with
-   * {@link #registerEqualsForTypes(BiPredicate, Class, Class)}, {@link #registerEqualsForFields(BiPredicate, String...)}
-   * or comparators registered with {@link #registerComparatorForFields(Comparator, String...)}.
-   * <p>
-   * Note that registering a {@link BiPredicate} for a given type will override the previously registered BiPredicate/Comparator (if any).
-   * <p>
-   * See {@link RecursiveComparisonAssert#withEqualsForType(BiPredicate, Class)} for examples.
-   *
-   * @param <T>    the class type to register a comparator for
-   * @param equals the equals implementation to compare the given type
-   * @param type   the type to be compared with the given equals implementation .
-   * @throws NullPointerException if the given BiPredicate is null.
-   * @since 3.17.0
-   */
+  /// Registers the given [BiPredicate] to compare the fields with the given type.
+  ///
+  /// BiPredicates specified with this method have less precedence than the ones registered with
+  /// [#registerEqualsForTypes(BiPredicate, Class, Class)], [#registerEqualsForFields(BiPredicate, String...)]
+  /// or comparators registered with [#registerComparatorForFields(Comparator, String...)].
+  ///
+  /// Note that registering a [BiPredicate] for a given type will override the previously registered
+  /// BiPredicate/Comparator (if any).
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#withEqualsForType(BiPredicate, Class)] for examples.
+  ///
+  /// @param <T> the class type to register a comparator for
+  /// @param equals the equals implementation to compare the given type
+  /// @param type the type to be compared with the given equals implementation .
+  /// @throws NullPointerException if the given BiPredicate is null.
+  /// @since 3.17.0
   @SuppressWarnings("unchecked")
   public <T> void registerEqualsForType(BiPredicate<? super T, ? super T> equals, Class<T> type) {
     registerComparatorForType(toComparator(equals), type);
   }
 
-  /**
-   * Registers the given {@link BiPredicate} to compare the fields with the given types.
-   * <p>
-   * BiPredicates specified with this method have less precedence than the ones registered with
-   * {@link #registerEqualsForFields(BiPredicate, String...)}
-   * or comparators registered with {@link #registerComparatorForFields(Comparator, String...)}.
-   * <p>
-   * Note that registering a {@link BiPredicate} for a given types will override the previously registered BiPredicate/Comparator (if any).
-   * <p>
-   * See {@link RecursiveComparisonAssert#withEqualsForTypes(BiPredicate, Class, Class)} for examples.
-   *
-   * @param <T>       the class of the left element to register a comparator for
-   * @param <U>       the class of the right element to register a comparator for
-   * @param equals    the equals implementation to compare the given type
-   * @param type      the type of the left element to be compared with the given equals implementation.
-   * @param otherType the type of right left element to be compared with the given equals implementation.
-   * @throws NullPointerException if the given BiPredicate is null.
-   */
+  /// Registers the given [BiPredicate] to compare the fields with the given types.
+  ///
+  /// BiPredicates specified with this method have less precedence than the ones registered with
+  /// [#registerEqualsForFields(BiPredicate, String...)]
+  /// or comparators registered with [#registerComparatorForFields(Comparator, String...)].
+  ///
+  /// Note that registering a [BiPredicate] for a given types will override the previously registered
+  /// BiPredicate/Comparator (if any).
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#withEqualsForTypes(BiPredicate, Class, Class)] for examples.
+  ///
+  /// @param <T> the class of the left element to register a comparator for
+  /// @param <U> the class of the right element to register a comparator for
+  /// @param equals the equals implementation to compare the given type
+  /// @param type the type of the left element to be compared with the given equals implementation.
+  /// @param otherType the type of right left element to be compared with the given equals implementation.
+  /// @throws NullPointerException if the given BiPredicate is null.
   @SuppressWarnings("unchecked")
   public <T, U> void registerEqualsForTypes(BiPredicate<? super T, ? super U> equals, Class<T> type, Class<U> otherType) {
     requireNonNull(equals, "Expecting a non null BiPredicate");
     typeComparators.registerComparator(type, otherType, toComparator(equals));
   }
 
-  /**
-   * Registers the given {@link Comparator} to compare the fields at the given locations.
-   * <p>
-   * The fields must be specified from the root object, for example if {@code Foo} has a {@code Bar} field and both have an {@code id} field,
-   * one can register a comparator for Foo and Bar's {@code id} by calling:
-   * <pre><code class='java'> registerComparatorForFields(idComparator, "foo.id", "foo.bar.id")</code></pre>
-   * <p>
-   * Comparators registered with this method have precedence over comparators registered with {@link #registerComparatorForType(Comparator, Class)}.
-   * <p>
-   * Note that registering a {@link Comparator} for a given field will override the previously registered BiPredicate/Comparator (if any).
-   * <p>
-   * See {@link RecursiveComparisonAssert#withComparatorForFields(Comparator, String...) RecursiveComparisonAssert#withComparatorForFields(Comparator, String...)} for examples.
-   *
-   * @param comparator     the {@link java.util.Comparator Comparator} to use to compare the given field
-   * @param fieldLocations the locations from the root object of the fields the comparator should be used for
-   * @throws NullPointerException if the given comparator is null.
-   */
+  /// Registers the given [Comparator] to compare the fields at the given locations.
+  ///
+  /// The fields must be specified from the root object, for example if `Foo` has a `Bar` field and both have an `id`
+  /// field, one can register a comparator for Foo and Bar's `id` by calling:
+  /// ```java
+  /// registerComparatorForFields(idComparator, "foo.id", "foo.bar.id")
+  /// ```
+  ///
+  /// Comparators registered with this method have precedence over comparators registered with
+  /// [#registerComparatorForType(Comparator, Class)].
+  ///
+  /// Note that registering a [Comparator] for a given field will override the previously registered
+  /// BiPredicate/Comparator (if any).
+  ///
+  /// See
+  /// [RecursiveComparisonAssert#withComparatorForFields(Comparator, String...)][org.assertj.core.api.RecursiveComparisonAssert#withComparatorForFields(Comparator, String...)]
+  /// for examples.
+  ///
+  /// @param comparator the [Comparator][java.util.Comparator] to use to compare the given field
+  /// @param fieldLocations the locations from the root object of the fields the comparator should be used for
+  /// @throws NullPointerException if the given comparator is null.
   public void registerComparatorForFields(Comparator<?> comparator, String... fieldLocations) {
     requireNonNull(comparator, "Expecting a non null Comparator");
     Stream.of(fieldLocations).forEach(fieldLocation -> fieldComparators.registerComparator(fieldLocation, comparator));
   }
 
-  /**
-   * Registers the given {@link BiPredicate} to compare the fields at the given locations.
-   * <p>
-   * The fields must be specified from the root object, for example if {@code Foo} has a {@code Bar} field and both have an {@code id} field,
-   * one can register a BiPredicate for Foo and Bar's {@code id} by calling:
-   * <pre><code class='java'> registerEqualsForFields(idBiPredicate, "foo.id", "foo.bar.id")</code></pre>
-   * <p>
-   * BiPredicates registered with this method have precedence over the ones registered with {@link #registerEqualsForType(BiPredicate, Class)}
-   * or the comparators registered with {@link #registerComparatorForType(Comparator, Class)}.
-   * <p>
-   * Note that registering a {@link BiPredicate} for a given field will override the previously registered BiPredicate/Comparator (if any).
-   * <p>
-   * See {@link RecursiveComparisonAssert#withEqualsForFields(BiPredicate, String...) RecursiveComparisonAssert#withEqualsForFields(BiPredicate, String...)} for examples.
-   *
-   * @param equals         the equals implementation to compare the given fields.
-   * @param fieldLocations the locations from the root object of the fields the comparator should be used for
-   * @throws NullPointerException if the given BiPredicate is null.
-   * @since 3.17.0
-   */
+  /// Registers the given [BiPredicate] to compare the fields at the given locations.
+  ///
+  /// The fields must be specified from the root object, for example if `Foo` has a `Bar` field and both have an `id`
+  /// field, one can register a BiPredicate for Foo and Bar's `id` by calling:
+  /// ```java
+  /// registerEqualsForFields(idBiPredicate, "foo.id", "foo.bar.id")
+  /// ```
+  ///
+  /// BiPredicates registered with this method have precedence over the ones registered with
+  /// [#registerEqualsForType(BiPredicate, Class)] or the comparators registered with
+  /// [#registerComparatorForType(Comparator, Class)].
+  ///
+  /// Note that registering a [BiPredicate] for a given field will override the previously registered
+  /// BiPredicate/Comparator (if any).
+  ///
+  /// See
+  /// [RecursiveComparisonAssert#withEqualsForFields(BiPredicate, String...)][org.assertj.core.api.RecursiveComparisonAssert#withEqualsForFields(BiPredicate, String...)]
+  /// for examples.
+  ///
+  /// @param equals the equals implementation to compare the given fields.
+  /// @param fieldLocations the locations from the root object of the fields the comparator should be used for
+  /// @throws NullPointerException if the given BiPredicate is null.
+  /// @since 3.17.0
   public void registerEqualsForFields(BiPredicate<?, ?> equals, String... fieldLocations) {
     registerComparatorForFields(toComparator(equals), fieldLocations);
   }
 
-  /**
-   * Allows to register a {@link BiPredicate} to compare fields whose location matches the given regexes.
-   * A typical usage is to compare double/float fields with a given precision.
-   * <p>
-   * The fields are evaluated from the root object, for example if {@code Foo} has a {@code Bar} field and both have an {@code id} field,
-   * one can register a BiPredicate for Foo and Bar's {@code id} by calling:
-   * <pre><code class='java'> registerEqualsForFieldsMatchingRegexes(idBiPredicate, ".*id")</code></pre>
-   * or
-   * <pre><code class='java'> registerEqualsForFieldsMatchingRegexes(idBiPredicate, "foo.*id")</code></pre>
-   * <p>
-   * BiPredicates registered with this method have precedence over the ones registered with {@link #registerEqualsForType(BiPredicate, Class)}
-   * or the comparators registered with {@link #registerComparatorForType(Comparator, Class)} but don't have precedence over the
-   * ones registered with exact location match: {@link #registerEqualsForFields(BiPredicate, String...)} or {@link #registerComparatorForFields(Comparator, String...)}
-   * <p>
-   * If registered regexes for different {@link BiPredicate} match a given field, the latest registered regexes {@link BiPredicate} wins.
-   * <p>
-   * Example: see {@link RecursiveComparisonAssert#withEqualsForFieldsMatchingRegexes(BiPredicate, String...)}
-   *
-   * @param equals  the {@link BiPredicate} to use to compare the fields matching the given regexes
-   * @param regexes the regexes from the root object of the fields location the BiPredicate should be used for
-   * @throws NullPointerException if the given BiPredicate is null.
-   * @since 3.24.0
-   */
+  /// Allows to register a [BiPredicate] to compare fields whose location matches the given regexes.
+  /// A typical usage is to compare double/float fields with a given precision.
+  ///
+  /// The fields are evaluated from the root object, for example if `Foo` has a `Bar` field and both have an `id` field,
+  /// one can register a BiPredicate for Foo and Bar's `id` by calling:
+  /// ```java
+  /// registerEqualsForFieldsMatchingRegexes(idBiPredicate, ".*id")
+  /// ```
+  /// or
+  /// ```java
+  /// registerEqualsForFieldsMatchingRegexes(idBiPredicate, "foo.*id")
+  /// ```
+  ///
+  /// BiPredicates registered with this method have precedence over the ones registered with
+  /// [#registerEqualsForType(BiPredicate, Class)] or the comparators registered with
+  /// [#registerComparatorForType(Comparator, Class)] but don't have precedence over the ones registered with exact
+  /// location match: [#registerEqualsForFields(BiPredicate, String...)] or
+  /// [#registerComparatorForFields(Comparator, String...)]
+  ///
+  /// If registered regexes for different [BiPredicate] match a given field, the latest registered regexes [BiPredicate]
+  /// wins.
+  ///
+  /// Example: see
+  /// [org.assertj.core.api.RecursiveComparisonAssert#withEqualsForFieldsMatchingRegexes(BiPredicate, String...)]
+  ///
+  /// @param equals the [BiPredicate] to use to compare the fields matching the given regexes
+  /// @param regexes the regexes from the root object of the fields location the BiPredicate should be used for
+  /// @throws NullPointerException if the given BiPredicate is null.
+  /// @since 3.24.0
   public void registerEqualsForFieldsMatchingRegexes(BiPredicate<?, ?> equals, String... regexes) {
     fieldComparators.registerComparatorForFieldsMatchingRegexes(regexes, toComparator(equals));
   }
 
-  /**
-   * Registers the giving message which would be shown when differences in the given fields while comparison occurred.
-   * <p>
-   * The fields must be specified from the root object, for example if {@code Foo} has a {@code Bar} field and both
-   * have an {@code id} field, one can register a message for Foo and Bar's {@code id} by calling:
-   * <pre><code class='java'> registerErrorMessageForFields("some message", "foo.id", "foo.bar.id")</code></pre>
-   * <p>
-   * Messages registered with this method have precedence over the ones registered with {@link #registerErrorMessageForType(String, Class)}.
-   * <p>
-   * In case of {@code null} as message the default error message will be used (See {@link ComparisonDifference#DEFAULT_TEMPLATE}).
-   *
-   * @param message        the error message that will be thrown when comparison error occurred
-   * @param fieldLocations the field locations the error message should be used for
-   */
+  /// Registers the giving message which would be shown when differences in the given fields while comparison occurred.
+  ///
+  /// The fields must be specified from the root object, for example if `Foo` has a `Bar` field and both
+  /// have an `id` field, one can register a message for Foo and Bar's `id` by calling:
+  /// ```java
+  /// registerErrorMessageForFields("some message", "foo.id", "foo.bar.id")
+  /// ```
+  ///
+  /// Messages registered with this method have precedence over the ones registered with
+  /// [#registerErrorMessageForType(String, Class)].
+  ///
+  /// In case of `null` as message the default error message will be used (See [ComparisonDifference#DEFAULT_TEMPLATE]).
+  ///
+  /// @param message the error message that will be thrown when comparison error occurred
+  /// @param fieldLocations the field locations the error message should be used for
   public void registerErrorMessageForFields(String message, String... fieldLocations) {
     Stream.of(fieldLocations).forEach(fieldLocation -> fieldMessages.registerMessage(fieldLocation, message));
   }
 
-  /**
-   * Registers the giving message which would be shown when differences for the giving type while comparison
-   * occurred.
-   * <p>
-   * Message registered with this method have less precedence than the ones registered with {@link #registerErrorMessageForFields(String, String...)}.
-   * <p>
-   * In case of {@code null} as message the default error message will be used (See {@link ComparisonDifference#DEFAULT_TEMPLATE}).
-   *
-   * @param message the error message that will be thrown when comparison error occurred
-   * @param clazz   the type the error message should be used for
-   */
+  /// Registers the giving message which would be shown when differences for the giving type while comparison
+  /// occurred.
+  ///
+  /// Message registered with this method have less precedence than the ones registered with
+  /// [#registerErrorMessageForFields(String, String...)].
+  ///
+  /// In case of `null` as message the default error message will be used (See [ComparisonDifference#DEFAULT_TEMPLATE]).
+  ///
+  /// @param message the error message that will be thrown when comparison error occurred
+  /// @param clazz the type the error message should be used for
   public void registerErrorMessageForType(String message, Class<?> clazz) {
     typeMessages.registerMessage(clazz, message);
   }
 
-  /**
-   * Sets whether the recursive comparison will fail whenever actual and expected have different types (the same applies for each field).
-   * <p>
-   * See {@link RecursiveComparisonAssert#withStrictTypeChecking()} for code examples.
-   *
-   * @param strictTypeChecking whether the recursive comparison will fail when actual's type is not equal to expected's type.
-   */
+  /// Sets whether the recursive comparison will fail whenever actual and expected have different types (the same
+  /// applies for each field).
+  ///
+  /// See [org.assertj.core.api.RecursiveComparisonAssert#withStrictTypeChecking()] for code examples.
+  ///
+  /// @param strictTypeChecking whether the recursive comparison will fail when actual's type is not equal to expected's
+  ///          type.
   public void strictTypeChecking(boolean strictTypeChecking) {
     this.strictTypeChecking = strictTypeChecking;
   }
 
-  /**
-   * Returns whether strict type checking is enabled.
-   *
-   * @return whether strict type checking is enabled
-   */
+  /// Returns whether strict type checking is enabled.
+  ///
+  /// @return whether strict type checking is enabled
   public boolean isInStrictTypeCheckingMode() {
     return strictTypeChecking;
   }
 
-  /**
-   * Returns types whose overridden equals methods are ignored.
-   *
-   * @return the configured types
-   */
+  /// Returns types whose overridden equals methods are ignored.
+  ///
+  /// @return the configured types
   public List<Class<?>> getIgnoredOverriddenEqualsForTypes() {
     return ignoredOverriddenEqualsForTypes;
   }
 
-  /**
-   * Returns fields whose overridden equals methods are ignored.
-   *
-   * @return the configured field paths
-   */
+  /// Returns fields whose overridden equals methods are ignored.
+  ///
+  /// @return the configured field paths
   public List<String> getIgnoredOverriddenEqualsForFields() {
     return ignoredOverriddenEqualsForFields;
   }
 
-  /**
-   * Returns field patterns whose overridden equals methods are ignored.
-   *
-   * @return the configured field patterns
-   */
+  /// Returns field patterns whose overridden equals methods are ignored.
+  ///
+  /// @return the configured field patterns
   public List<Pattern> getIgnoredOverriddenEqualsForFieldsMatchingRegexes() {
     return ignoredOverriddenEqualsForFieldsMatchingRegexes;
   }
 
-  /**
-   * Returns comparators registered by field path.
-   *
-   * @return the field comparator entries
-   */
+  /// Returns comparators registered by field path.
+  ///
+  /// @return the field comparator entries
   public Stream<Entry<String, Comparator<?>>> comparatorByFields() {
     return fieldComparators.comparatorByFields();
   }
 
-  /**
-   * Returns the recursive comparison introspection strategy.
-   *
-   * @return the introspection strategy
-   */
+  /// Returns the recursive comparison introspection strategy.
+  ///
+  /// @return the introspection strategy
   public RecursiveComparisonIntrospectionStrategy getIntrospectionStrategy() {
     return introspectionStrategy;
   }
 
-  /**
-   * Defines how objects are introspected in the recursive comparison.
-   * <p>
-   * Default to {@link LegacyRecursiveComparisonIntrospectionStrategy}.
-   *
-   * @param introspectionStrategy the {@link RecursiveComparisonIntrospectionStrategy} to use
-   */
+  /// Defines how objects are introspected in the recursive comparison.
+  ///
+  /// Default to [LegacyRecursiveComparisonIntrospectionStrategy].
+  ///
+  /// @param introspectionStrategy the [RecursiveComparisonIntrospectionStrategy] to use
   public void setIntrospectionStrategy(RecursiveComparisonIntrospectionStrategy introspectionStrategy) {
     this.introspectionStrategy = introspectionStrategy;
   }
@@ -880,11 +826,9 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     this.compareEnumAgainstString = compareEnumAgainstString;
   }
 
-  /**
-   * Returns whether enums may be compared with strings.
-   *
-   * @return whether enum-to-string comparison is allowed
-   */
+  /// Returns whether enums may be compared with strings.
+  ///
+  /// @return whether enum-to-string comparison is allowed
   public boolean isComparingEnumAgainstStringAllowed() {
     return this.compareEnumAgainstString;
   }
@@ -937,12 +881,10 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
            && java.util.Objects.equals(typeMessages, other.typeMessages);
   }
 
-  /**
-   * Returns a multiline description of this configuration.
-   *
-   * @param representation the representation used to format values
-   * @return the configuration description
-   */
+  /// Returns a multiline description of this configuration.
+  ///
+  /// @param representation the representation used to format values
+  /// @return the configuration description
   public String multiLineDescription(Representation representation) {
     StringBuilder description = new StringBuilder();
     describeIgnoreAllActualNullFields(description);
@@ -972,23 +914,19 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return description.toString();
   }
 
-  /**
-   * Checks whether a dual value should not be evaluated.
-   *
-   * @param dualValue the dual value
-   * @return whether evaluation should be skipped
-   */
+  /// Checks whether a dual value should not be evaluated.
+  ///
+  /// @param dualValue the dual value
+  /// @return whether evaluation should be skipped
   public boolean shouldNotEvaluate(DualValue dualValue) {
     // don't use the scope of the value: it is only determined once whereas this configuration can change between two calls
     return shouldIgnore(dualValue) || dualValue.hasAncestor(this::shouldIgnore);
   }
 
-  /**
-   * Checks whether a dual value should be ignored.
-   *
-   * @param dualValue the dual value
-   * @return whether the dual value should be ignored
-   */
+  /// Checks whether a dual value should be ignored.
+  ///
+  /// @param dualValue the dual value
+  /// @return whether the dual value should be ignored
   public boolean shouldIgnore(DualValue dualValue) {
     return shouldIgnoreFieldBasedOnFieldLocation(dualValue.fieldLocation)
            || shouldIgnoreFieldBasedOnFieldValue(dualValue);
@@ -1010,12 +948,10 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
                             || field.hasChild(comparedField); // ex: field "name" and "name.first" compared field
   }
 
-  /**
-   * Returns actual child node names eligible for comparison.
-   *
-   * @param dualValue the parent dual value
-   * @return the actual child node names
-   */
+  /// Returns actual child node names eligible for comparison.
+  ///
+  /// @param dualValue the parent dual value
+  /// @return the actual child node names
   public Set<String> getActualChildrenNodeNamesToCompare(DualValue dualValue) {
     Set<String> actualChildrenNodeNames = getChildrenNodeNamesOf(dualValue.actual);
     // if we have some compared types, we can't discard any fields since they could have fields we need to compare.
@@ -1101,12 +1037,10 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return hasComparatorForDualTypes(actualType, expectedType) || hasComparatorForType(actualType);
   }
 
-  /**
-   * Checks whether overridden equals should be ignored for a dual value.
-   *
-   * @param dualValue the dual value
-   * @return whether overridden equals should be ignored
-   */
+  /// Checks whether overridden equals should be ignored for a dual value.
+  ///
+  /// @param dualValue the dual value
+  /// @return whether overridden equals should be ignored
   public boolean shouldIgnoreOverriddenEqualsOf(DualValue dualValue) {
     // root objects are not compared with equals as it makes the recursive comparison pointless (use isEqualsTo instead)
     if (dualValue.fieldLocation.isRoot()) return true;
@@ -1117,12 +1051,10 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return !shouldHonorOverriddenEquals(dualValue);
   }
 
-  /**
-   * Checks whether overridden equals should be honored for a dual value.
-   *
-   * @param dualValue the dual value
-   * @return whether overridden equals should be honored
-   */
+  /// Checks whether overridden equals should be honored for a dual value.
+  ///
+  /// @param dualValue the dual value
+  /// @return whether overridden equals should be honored
   public boolean shouldHonorOverriddenEquals(DualValue dualValue) {
     // root objects are not compared with equals as it makes the recursive comparison pointless (use isEqualsTo instead)
     if (dualValue.fieldLocation.isRoot() && !dualValue.isKeyMapDualValue()) return false;
@@ -1136,33 +1068,27 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
            && !shouldIgnoreOverriddenEqualsOf(dualValue.actual.getClass());
   }
 
-  /**
-   * Checks whether overridden equals should be ignored for a class.
-   *
-   * @param clazz the class
-   * @return whether overridden equals should be ignored
-   */
+  /// Checks whether overridden equals should be ignored for a class.
+  ///
+  /// @param clazz the class
+  /// @return whether overridden equals should be ignored
   public boolean shouldIgnoreOverriddenEqualsOf(Class<?> clazz) {
     return matchesAnIgnoredOverriddenEqualsType(clazz);
   }
 
-  /**
-   * Checks whether collection order should be ignored at a field location.
-   *
-   * @param fieldLocation the field location
-   * @return whether collection order should be ignored
-   */
+  /// Checks whether collection order should be ignored at a field location.
+  ///
+  /// @param fieldLocation the field location
+  /// @return whether collection order should be ignored
   public boolean shouldIgnoreCollectionOrder(FieldLocation fieldLocation) {
     return ignoreCollectionOrder
            || matchesAnIgnoredCollectionOrderInField(fieldLocation)
            || matchesAnIgnoredCollectionOrderInFieldRegex(fieldLocation);
   }
 
-  /**
-   * Returns whether array order should be ignored.
-   *
-   * @return whether array order should be ignored
-   */
+  /// Returns whether array order should be ignored.
+  ///
+  /// @return whether array order should be ignored
   public boolean shouldIgnoreArrayOrder() {
     return ignoreArrayOrder;
   }
@@ -1193,21 +1119,17 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
       description.append("- the transient fields were ignored%n".formatted());
   }
 
-  /**
-   * Appends the actual-null-field setting to a description.
-   *
-   * @param description the destination description
-   */
+  /// Appends the actual-null-field setting to a description.
+  ///
+  /// @param description the destination description
   protected void describeIgnoreAllActualNullFields(StringBuilder description) {
     if (ignoreAllActualNullFields)
       description.append("- all actual null fields were ignored in the comparison%n".formatted());
   }
 
-  /**
-   * Appends the empty-optional-field setting to a description.
-   *
-   * @param description the destination description
-   */
+  /// Appends the empty-optional-field setting to a description.
+  ///
+  /// @param description the destination description
   protected void describeIgnoreAllActualEmptyOptionalFields(StringBuilder description) {
     if (ignoreAllActualEmptyOptionalFields)
       description.append("- all actual empty optional fields were ignored in the comparison (including Optional, OptionalInt, OptionalLong and OptionalDouble)%n".formatted());
@@ -1468,11 +1390,9 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     description.append("%s %s%n".formatted(INDENT_LEVEL_2, types));
   }
 
-  /**
-   * Creates builder to build {@link RecursiveComparisonConfiguration}.
-   *
-   * @return created builder
-   */
+  /// Creates builder to build [RecursiveComparisonConfiguration].
+  ///
+  /// @return created builder
   public static Builder builder() {
     return new Builder();
   }
@@ -1693,11 +1613,9 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
     return comparedFields.stream().noneMatch(comparedField -> comparedField.exactlyMatches(dualValue.fieldLocation));
   }
 
-  /**
-   * Checks whether fields have been explicitly selected for comparison.
-   *
-   * @return whether compared fields are configured
-   */
+  /// Checks whether fields have been explicitly selected for comparison.
+  ///
+  /// @return whether compared fields are configured
   public boolean hasComparedFields() {
     return !comparedFields.isEmpty();
   }
@@ -1742,14 +1660,14 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
       return this;
     }
 
-    /**
-     * Sets whether the recursive comparison will fail whenever actual and expected have different types (the same applies for each field).
-     * <p>
-     * See {@link RecursiveComparisonAssert#withStrictTypeChecking()} for code examples.
-     *
-     * @param strictTypeChecking whether the recursive comparison will fail when actual's type is not equal to expected's type.
-     * @return this builder.
-     */
+    /// Sets whether the recursive comparison will fail whenever actual and expected have different types (the same
+    /// applies for each field).
+    ///
+    /// See [org.assertj.core.api.RecursiveComparisonAssert#withStrictTypeChecking()] for code examples.
+    ///
+    /// @param strictTypeChecking whether the recursive comparison will fail when actual's type is not equal to
+    ///          expected's type.
+    /// @return this builder.
     public Builder withStrictTypeChecking(boolean strictTypeChecking) {
       this.strictTypeChecking = strictTypeChecking;
       return this;
@@ -1789,29 +1707,25 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
       return this;
     }
 
-    /**
-     * Sets whether the field existence check should be ignored during recursive comparison.
-     * <p>
-     * This is useful when comparing polymorphic objects where some fields might not exist in all subtypes.
-     *
-     * @param ignoreNonExistentComparedFields whether to ignore the field existence check
-     * @return this builder.
-     */
+    /// Sets whether the field existence check should be ignored during recursive comparison.
+    ///
+    /// This is useful when comparing polymorphic objects where some fields might not exist in all subtypes.
+    ///
+    /// @param ignoreNonExistentComparedFields whether to ignore the field existence check
+    /// @return this builder.
     public Builder withIgnoreNonExistentComparedFields(boolean ignoreNonExistentComparedFields) {
       this.ignoreNonExistentComparedFields = ignoreNonExistentComparedFields;
       return this;
     }
 
-    /**
-     * Adds the given fields to the set of fields from the object under test to compare in the recursive comparison.
-     * <p>
-     * Nested fields can be specified like this: home.address.street.
-     * <p>
-     * See {@link RecursiveComparisonAssert#comparingOnlyFields(String...)} for examples.
-     *
-     * @param fieldsToCompare the fields of the object under test to compare.
-     * @return this builder.
-     */
+    /// Adds the given fields to the set of fields from the object under test to compare in the recursive comparison.
+    ///
+    /// Nested fields can be specified like this: home.address.street.
+    ///
+    /// See [org.assertj.core.api.RecursiveComparisonAssert#comparingOnlyFields(String...)] for examples.
+    ///
+    /// @param fieldsToCompare the fields of the object under test to compare.
+    /// @return this builder.
     public Builder withComparedFields(String... fieldsToCompare) {
       this.comparedFields = Stream.of(fieldsToCompare).map(FieldLocation::new).toArray(FieldLocation[]::new);
       return this;
@@ -1889,27 +1803,27 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
       return this;
     }
 
-    /**
-     * Sets whether to ignore array order in the comparison.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringArrayOrder()} for code examples.
-     *
-     * @param ignoreArrayOrder whether to ignore array order in the comparison.
-     * @return this builder.
-     */
+    /// Sets whether to ignore array order in the comparison.
+    ///
+    /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringArrayOrder()] for code examples.
+    ///
+    /// @param ignoreArrayOrder whether to ignore array order in the comparison.
+    /// @return this builder.
     public Builder withIgnoreArrayOrder(boolean ignoreArrayOrder) {
       this.ignoreArrayOrder = ignoreArrayOrder;
       return this;
     }
 
-    /**
-     * Adds the given fields to the list fields from the object under test to ignore collection order in the recursive comparison.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringCollectionOrderInFields(String...) RecursiveComparisonAssert#ignoringCollectionOrderInFields(String...)} for examples.
-     *
-     * @param fieldsToIgnoreCollectionOrder the fields of the object under test to ignore collection order in the comparison.
-     * @return this builder.
-     */
+    /// Adds the given fields to the list fields from the object under test to ignore collection order in the recursive
+    /// comparison.
+    ///
+    /// See
+    /// [RecursiveComparisonAssert#ignoringCollectionOrderInFields(String...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringCollectionOrderInFields(String...)]
+    /// for examples.
+    ///
+    /// @param fieldsToIgnoreCollectionOrder the fields of the object under test to ignore collection order in the
+    ///          comparison.
+    /// @return this builder.
     public Builder withIgnoredCollectionOrderInFields(String... fieldsToIgnoreCollectionOrder) {
       this.ignoredCollectionOrderInFields = fieldsToIgnoreCollectionOrder;
       return this;
@@ -1929,163 +1843,182 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
       return this;
     }
 
-    /**
-     * Registers the given {@link Comparator} to compare the fields with the given type.
-     * <p>
-     * Comparators registered with this method have less precedence than comparators registered with {@link #withComparatorForFields(Comparator, String...)}
-     * or BiPredicate registered with  {@link #withEqualsForFields(BiPredicate, String...)}.
-     * <p>
-     * Note that registering a {@link Comparator} for a given type will override the previously registered BiPredicate/Comparator (if any).
-     * <p>
-     * See {@link RecursiveComparisonAssert#withComparatorForType(Comparator, Class)} for examples.
-     *
-     * @param <T>        the class type to register a comparator for
-     * @param comparator the {@link java.util.Comparator Comparator} to use to compare the given field
-     * @param type       the type to be compared with the given comparator.
-     * @return this builder.
-     * @throws NullPointerException if the given Comparator is null.
-     */
+    /// Registers the given [Comparator] to compare the fields with the given type.
+    ///
+    /// Comparators registered with this method have less precedence than comparators registered with
+    /// [#withComparatorForFields(Comparator, String...)] or BiPredicate registered with
+    /// [#withEqualsForFields(BiPredicate, String...)].
+    ///
+    /// Note that registering a [Comparator] for a given type will override the previously registered
+    /// BiPredicate/Comparator (if any).
+    ///
+    /// See [org.assertj.core.api.RecursiveComparisonAssert#withComparatorForType(Comparator, Class)] for examples.
+    ///
+    /// @param <T> the class type to register a comparator for
+    /// @param comparator the [Comparator][java.util.Comparator] to use to compare the given field
+    /// @param type the type to be compared with the given comparator.
+    /// @return this builder.
+    /// @throws NullPointerException if the given Comparator is null.
     public <T> Builder withComparatorForType(Comparator<? super T> comparator, Class<T> type) {
       requireNonNull(comparator, "Expecting a non null Comparator");
       this.typeComparators.registerComparator(type, comparator);
       return this;
     }
 
-    /**
-     * Registers the given {@link BiPredicate} to compare the fields with the given type.
-     * <p>
-     * BiPredicates registered with this method have less precedence than the ones registered with {@link #withEqualsForFields(BiPredicate, String...)}
-     * or the comparators registered with {@link #withComparatorForFields(Comparator, String...)}.
-     * <p>
-     * Note that registering a {@link BiPredicate} for a given type will override the previously registered BiPredicate/Comparator (if any).
-     * <p>
-     * See {@link RecursiveComparisonAssert#withEqualsForType(BiPredicate, Class)} for examples.
-     *
-     * @param <T>    the class type to register a BiPredicate for
-     * @param equals the {@link BiPredicate} to use to compare the given field
-     * @param type   the type to be compared with the given comparator.
-     * @return this builder.
-     * @throws NullPointerException if the given BiPredicate is null.
-     * @since 3.17.0
-     */
+    /// Registers the given [BiPredicate] to compare the fields with the given type.
+    ///
+    /// BiPredicates registered with this method have less precedence than the ones registered with
+    /// [#withEqualsForFields(BiPredicate, String...)] or the comparators registered with
+    /// [#withComparatorForFields(Comparator, String...)].
+    ///
+    /// Note that registering a [BiPredicate] for a given type will override the previously registered
+    /// BiPredicate/Comparator (if any).
+    ///
+    /// See [org.assertj.core.api.RecursiveComparisonAssert#withEqualsForType(BiPredicate, Class)] for examples.
+    ///
+    /// @param <T> the class type to register a BiPredicate for
+    /// @param equals the [BiPredicate] to use to compare the given field
+    /// @param type the type to be compared with the given comparator.
+    /// @return this builder.
+    /// @throws NullPointerException if the given BiPredicate is null.
+    /// @since 3.17.0
     @SuppressWarnings("unchecked")
     public <T> Builder withEqualsForType(BiPredicate<? super T, ? super T> equals, Class<T> type) {
       return withComparatorForType(toComparator(equals), type);
     }
 
-    /**
-     * Registers the given {@link Comparator} to compare the fields at the given locations.
-     * <p>
-     * The fields must be specified from the root object, for example if {@code Foo} has a {@code Bar} field and both have an {@code id} field,
-     * one can register a comparator for Foo and Bar's {@code id} by calling:
-     * <pre><code class='java'> registerComparatorForFields(idComparator, "foo.id", "foo.bar.id")</code></pre>
-     * <p>
-     * Comparators registered with this method have precedence over comparators registered with {@link #withComparatorForType(Comparator, Class)}
-     * or BiPredicate registered with {@link #withEqualsForType(BiPredicate, Class)}.
-     * <p>
-     * Note that registering a {@link Comparator} for a given field will override the previously registered BiPredicate/Comparator (if any).
-     * <p>
-     * See {@link RecursiveComparisonAssert#withComparatorForFields(Comparator, String...) RecursiveComparisonAssert#withComparatorForFields(Comparator comparator, String...fields)} for examples.
-     *
-     * @param comparator the {@link java.util.Comparator Comparator} to use to compare the given field
-     * @param fields     the fields the comparator should be used for
-     * @return this builder.
-     * @throws NullPointerException if the given Comparator is null.
-     */
+    /// Registers the given [Comparator] to compare the fields at the given locations.
+    ///
+    /// The fields must be specified from the root object, for example if `Foo` has a `Bar` field and both have an `id`
+    /// field, one can register a comparator for Foo and Bar's `id` by calling:
+    /// ```java
+    /// registerComparatorForFields(idComparator, "foo.id", "foo.bar.id")
+    /// ```
+    ///
+    /// Comparators registered with this method have precedence over comparators registered with
+    /// [#withComparatorForType(Comparator, Class)] or BiPredicate registered with
+    /// [#withEqualsForType(BiPredicate, Class)].
+    ///
+    /// Note that registering a [Comparator] for a given field will override the previously registered
+    /// BiPredicate/Comparator (if any).
+    ///
+    /// See
+    /// [RecursiveComparisonAssert#withComparatorForFields(Comparator comparator,
+    /// String...fields)][org.assertj.core.api.RecursiveComparisonAssert#withComparatorForFields(Comparator, String...)]
+    /// for examples.
+    ///
+    /// @param comparator the [Comparator][java.util.Comparator] to use to compare the given field
+    /// @param fields the fields the comparator should be used for
+    /// @return this builder.
+    /// @throws NullPointerException if the given Comparator is null.
     public Builder withComparatorForFields(Comparator<?> comparator, String... fields) {
       requireNonNull(comparator, "Expecting a non null Comparator");
       Stream.of(fields).forEach(fieldLocation -> fieldComparators.registerComparator(fieldLocation, comparator));
       return this;
     }
 
-    /**
-     * Registers the given {@link BiPredicate} to compare the fields at the given locations.
-     * <p>
-     * The fields must be specified from the root object, for example if {@code Foo} has a {@code Bar} field and both have an {@code id} field,
-     * one can register a BiPredicate for Foo and Bar's {@code id} by calling:
-     * <pre><code class='java'> withEqualsForFields(idBiPredicate, "foo.id", "foo.bar.id")</code></pre>
-     * <p>
-     * BiPredicates registered with this method have precedence over the ones registered with {@link #withEqualsForType(BiPredicate, Class)}
-     * or the comparators registered with {@link #withComparatorForType(Comparator, Class)}.
-     * <p>
-     * Note that registering a {@link BiPredicate} for a given field will override the previously registered BiPredicate/Comparator (if any).
-     * <p>
-     * See {@link RecursiveComparisonAssert#withEqualsForFields(BiPredicate, String...) RecursiveComparisonAssert#withEqualsForFields(BiPredicate equals, String...fields)} for examples.
-     *
-     * @param equals the {@link BiPredicate} to use to compare the given fields
-     * @param fields the fields the BiPredicate should be used for
-     * @return this builder.
-     * @throws NullPointerException if the given BiPredicate is null.
-     * @since 3.17.0
-     */
+    /// Registers the given [BiPredicate] to compare the fields at the given locations.
+    ///
+    /// The fields must be specified from the root object, for example if `Foo` has a `Bar` field and both have an `id`
+    /// field, one can register a BiPredicate for Foo and Bar's `id` by calling:
+    /// ```java
+    /// withEqualsForFields(idBiPredicate, "foo.id", "foo.bar.id")
+    /// ```
+    ///
+    /// BiPredicates registered with this method have precedence over the ones registered with
+    /// [#withEqualsForType(BiPredicate, Class)] or the comparators registered with
+    /// [#withComparatorForType(Comparator, Class)].
+    ///
+    /// Note that registering a [BiPredicate] for a given field will override the previously registered
+    /// BiPredicate/Comparator (if any).
+    ///
+    /// See
+    /// [RecursiveComparisonAssert#withEqualsForFields(BiPredicate equals,
+    /// String...fields)][org.assertj.core.api.RecursiveComparisonAssert#withEqualsForFields(BiPredicate, String...)]
+    /// for examples.
+    ///
+    /// @param equals the [BiPredicate] to use to compare the given fields
+    /// @param fields the fields the BiPredicate should be used for
+    /// @return this builder.
+    /// @throws NullPointerException if the given BiPredicate is null.
+    /// @since 3.17.0
     public Builder withEqualsForFields(BiPredicate<?, ?> equals, String... fields) {
       return withComparatorForFields(toComparator(equals), fields);
     }
 
-    /**
-     * Allows to register a {@link BiPredicate} to compare fields whose location matches the given regexes.
-     * A typical usage is to compare double/float fields with a given precision.
-     * <p>
-     * The fields are evaluated from the root object, for example if {@code Foo} has a {@code Bar} field and both have an {@code id} field,
-     * one can register a BiPredicate for Foo and Bar's {@code id} by calling:
-     * <pre><code class='java'> withEqualsForFields(idBiPredicate, ".*id")</code></pre>
-     * or
-     * <pre><code class='java'> withEqualsForFields(idBiPredicate, "foo.*id")</code></pre>
-     * <p>
-     * BiPredicates registered with this method have precedence over the ones registered with {@link #registerEqualsForType(BiPredicate, Class)}
-     * or the comparators registered with {@link #registerComparatorForType(Comparator, Class)} but don't have precedence over the
-     * ones registered with exact location match: {@link #registerEqualsForFields(BiPredicate, String...)} or {@link #registerComparatorForFields(Comparator, String...)}
-     * <p>
-     * If registered regexes for different {@link BiPredicate} match a given field, the latest registered regexes {@link BiPredicate} wins.
-     * <p>
-     * See {@link RecursiveComparisonAssert#withEqualsForFieldsMatchingRegexes(BiPredicate, String...) RecursiveComparisonAssert#withEqualsForFieldsMatchingRegexes(BiPredicate equals, String...fields)} for examples.
-     *
-     * @param equals  the {@link BiPredicate} to use to compare the fields matching the given regexes
-     * @param regexes the regexes to match fields against
-     * @return this builder.
-     * @throws NullPointerException if the given BiPredicate is null.
-     * @since 3.24.0
-     */
+    /// Allows to register a [BiPredicate] to compare fields whose location matches the given regexes.
+    /// A typical usage is to compare double/float fields with a given precision.
+    ///
+    /// The fields are evaluated from the root object, for example if `Foo` has a `Bar` field and both have an `id`
+    /// field, one can register a BiPredicate for Foo and Bar's `id` by calling:
+    /// ```java
+    /// withEqualsForFields(idBiPredicate, ".*id")
+    /// ```
+    /// or
+    /// ```java
+    /// withEqualsForFields(idBiPredicate, "foo.*id")
+    /// ```
+    ///
+    /// BiPredicates registered with this method have precedence over the ones registered with
+    /// [#registerEqualsForType(BiPredicate, Class)] or the comparators registered with
+    /// [#registerComparatorForType(Comparator, Class)] but don't have precedence over the ones registered with exact
+    /// location match: [#registerEqualsForFields(BiPredicate, String...)] or
+    /// [#registerComparatorForFields(Comparator, String...)]
+    ///
+    /// If registered regexes for different [BiPredicate] match a given field, the latest registered regexes
+    /// [BiPredicate] wins.
+    ///
+    /// See
+    /// [RecursiveComparisonAssert#withEqualsForFieldsMatchingRegexes(BiPredicate equals,
+    /// String...fields)][org.assertj.core.api.RecursiveComparisonAssert#withEqualsForFieldsMatchingRegexes(BiPredicate, String...)]
+    /// for examples.
+    ///
+    /// @param equals the [BiPredicate] to use to compare the fields matching the given regexes
+    /// @param regexes the regexes to match fields against
+    /// @return this builder.
+    /// @throws NullPointerException if the given BiPredicate is null.
+    /// @since 3.24.0
     public Builder withEqualsForFieldsMatchingRegexes(BiPredicate<?, ?> equals, String... regexes) {
       fieldComparators.registerComparatorForFieldsMatchingRegexes(regexes, toComparator(equals));
       return this;
     }
 
-    /**
-     * Registers the giving message which would be shown when differences in the given fields while comparison occurred.
-     * <p>
-     * The fields must be specified from the root object, for example if {@code Foo} has a {@code Bar} field and both
-     * have an {@code id} field, one can register a message for Foo and Bar's {@code id} by calling:
-     * <pre><code class='java'> withErrorMessageForFields("some message", "foo.id", "foo.bar.id")</code></pre>
-     * <p>
-     * Messages registered with this method have precedence over the ones registered with {@link #withErrorMessageForType(String, Class)}.
-     * <p>
-     * In case of {@code null} as message the default error message will be used (See
-     * {@link ComparisonDifference#DEFAULT_TEMPLATE}).
-     *
-     * @param message the error message that will be thrown when comparison error occurred.
-     * @param fields  the fields the error message should be used for.
-     * @return this builder.
-     * @throws NullPointerException if the giving list of arguments is null.
-     */
+    /// Registers the giving message which would be shown when differences in the given fields while comparison
+    /// occurred.
+    ///
+    /// The fields must be specified from the root object, for example if `Foo` has a `Bar` field and both
+    /// have an `id` field, one can register a message for Foo and Bar's `id` by calling:
+    /// ```java
+    /// withErrorMessageForFields("some message", "foo.id", "foo.bar.id")
+    /// ```
+    ///
+    /// Messages registered with this method have precedence over the ones registered with
+    /// [#withErrorMessageForType(String, Class)].
+    ///
+    /// In case of `null` as message the default error message will be used (See
+    /// [ComparisonDifference#DEFAULT_TEMPLATE]).
+    ///
+    /// @param message the error message that will be thrown when comparison error occurred.
+    /// @param fields the fields the error message should be used for.
+    /// @return this builder.
+    /// @throws NullPointerException if the giving list of arguments is null.
     public Builder withErrorMessageForFields(String message, String... fields) {
       Stream.of(fields).forEach(fieldLocation -> fieldMessages.registerMessage(fieldLocation, message));
       return this;
     }
 
-    /**
-     * Registers the giving message which would be shown when differences for the giving type while comparison
-     * occurred.
-     * <p>
-     * Message registered with this method have less precedence than the ones registered with {@link #withErrorMessageForFields(String, String...)}.
-     * <p>
-     * In case of {@code null} as message the default error message will be used (See
-     * {@link ComparisonDifference#DEFAULT_TEMPLATE}).
-     *
-     * @param message the error message that will be thrown when comparison error occurred
-     * @param type    the type the error message should be used for
-     * @return this builder
-     */
+    /// Registers the giving message which would be shown when differences for the giving type while comparison
+    /// occurred.
+    ///
+    /// Message registered with this method have less precedence than the ones registered with
+    /// [#withErrorMessageForFields(String, String...)].
+    ///
+    /// In case of `null` as message the default error message will be used (See
+    /// [ComparisonDifference#DEFAULT_TEMPLATE]).
+    ///
+    /// @param message the error message that will be thrown when comparison error occurred
+    /// @param type the type the error message should be used for
+    /// @return this builder
     public Builder withErrorMessageForType(String message, Class<?> type) {
       this.typeMessages.registerMessage(type, message);
       return this;
@@ -2106,46 +2039,39 @@ public class RecursiveComparisonConfiguration extends AbstractRecursiveOperation
       return super.withIgnoredFieldsOfTypes(types);
     }
 
-    /**
-     * Defines how objects are introspected in the recursive comparison.
-     * <p>
-     * Default to {@link LegacyRecursiveComparisonIntrospectionStrategy}.
-     *
-     * @param introspectionStrategy the {@link RecursiveComparisonIntrospectionStrategy} to use
-     * @return This builder.
-     */
+    /// Defines how objects are introspected in the recursive comparison.
+    ///
+    /// Default to [LegacyRecursiveComparisonIntrospectionStrategy].
+    ///
+    /// @param introspectionStrategy the [RecursiveComparisonIntrospectionStrategy] to use
+    /// @return This builder.
     public RecursiveComparisonConfiguration.Builder withIntrospectionStrategy(RecursiveComparisonIntrospectionStrategy introspectionStrategy) {
       this.introspectionStrategy = introspectionStrategy;
       return this;
     }
 
-    /**
-     * Makes the recursive comparison to ignore <a href="https://docs.oracle.com/javase/specs/jvms/se6/html/Concepts.doc.html#18858">transient</a> fields.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringTransientFields()} for examples.
-     *
-     * @return this builder
-     */
+    /// Makes the recursive comparison to ignore
+    /// [transient](https://docs.oracle.com/javase/specs/jvms/se6/html/Concepts.doc.html#18858) fields.
+    ///
+    /// See [org.assertj.core.api.RecursiveComparisonAssert#ignoringTransientFields()] for examples.
+    ///
+    /// @return this builder
     public Builder withIgnoredTransientFields() {
       ignoreTransientFields = true;
       return this;
     }
 
-    /**
-     * Configures null and empty iterables to compare as equal.
-     *
-     * @return this builder
-     */
+    /// Configures null and empty iterables to compare as equal.
+    ///
+    /// @return this builder
     public Builder withTreatingNullAndEmptyIterablesAsEqual() {
       this.treatNullAndEmptyIterablesAsEqual = true;
       return this;
     }
 
-    /**
-     * Builds the recursive comparison configuration.
-     *
-     * @return the configured recursive comparison settings
-     */
+    /// Builds the recursive comparison configuration.
+    ///
+    /// @return the configured recursive comparison settings
     public RecursiveComparisonConfiguration build() {
       return new RecursiveComparisonConfiguration(this);
     }

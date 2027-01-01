@@ -21,15 +21,13 @@ import java.util.stream.Stream;
 /// An internal holder of the custom messages for fields described by their path without element index.
 public class FieldMessages extends FieldHolder<String> {
 
-  /** Creates an empty field message registry. */
+  /// Creates an empty field message registry.
   public FieldMessages() {}
 
-  /**
-   * Pairs the giving error {@code message} with the {@code fieldLocation}.
-   *
-   * @param fieldLocation the field location where to apply the giving error message
-   * @param message the error message
-   */
+  /// Pairs the giving error `message` with the `fieldLocation`.
+  ///
+  /// @param fieldLocation the field location where to apply the giving error message
+  /// @param message the error message
   public void registerMessage(String fieldLocation, String message) {
     super.put(fieldLocation, message);
   }

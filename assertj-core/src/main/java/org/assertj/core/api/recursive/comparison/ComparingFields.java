@@ -22,16 +22,14 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.assertj.core.util.introspection.FieldSupport;
 
-/**
- * A {@link RecursiveComparisonIntrospectionStrategy} that introspects fields including inherited ones but ignores static and
- * synthetic fields.
- */
+/// A [RecursiveComparisonIntrospectionStrategy] that introspects fields including inherited ones but ignores static and
+/// synthetic fields.
 public class ComparingFields extends AbstractRecursiveComparisonIntrospectionStrategy {
 
-  /** Shared field introspection strategy instance. */
+  /// Shared field introspection strategy instance.
   public static final ComparingFields COMPARING_FIELDS = new ComparingFields();
 
-  /** Creates a new field introspection strategy. */
+  /// Creates a new field introspection strategy.
   public ComparingFields() {}
 
   // use ConcurrentHashMap in case this strategy instance is used in a multi-thread context

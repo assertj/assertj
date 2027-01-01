@@ -21,13 +21,9 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 
-import org.assertj.core.error.AssertionErrorCreator;
-
-/**
- * Carries the absolute path and full byte contents of a file so that, on assertion assertionError,
- * {@link AssertionErrorCreator} can reflectively build an
- * {@code org.opentest4j.FileInfo} for IDE file-diff rendering. Holds no opentest4j dependency.
- */
+/// Carries the absolute path and full byte contents of a file so that, on assertion assertionError,
+/// [org.assertj.core.error.AssertionErrorCreator] can reflectively build an
+/// `org.opentest4j.FileInfo` for IDE file-diff rendering. Holds no opentest4j dependency.
 public record FileContent(String path, byte[] contents) {
 
   public FileContent(String path, byte[] contents) {

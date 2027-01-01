@@ -21,32 +21,28 @@ import java.util.Spliterators;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
-/** Utility methods for creating streams. */
+/// Utility methods for creating streams.
 public class Streams {
 
-  /** Creates a stream utility instance. */
+  /// Creates a stream utility instance.
   public Streams() {}
 
-  /**
-   * Returns a sequential {@link Stream} of the contents of {@code iterable}, delegating to {@link
-   * Collection#stream} if possible.
-   * @param <T> the stream type
-   * @param iterable the iterable to built the stream from
-   * @return the stream built from the given {@link Iterable}
-   */
+  /// Returns a sequential [Stream] of the contents of `iterable`, delegating to [Collection#stream] if possible.
+  ///
+  /// @param <T> the stream type
+  /// @param iterable the iterable to built the stream from
+  /// @return the stream built from the given [Iterable]
   public static <T> Stream<T> stream(Iterable<T> iterable) {
     return (iterable instanceof Collection)
         ? ((Collection<T>) iterable).stream()
         : StreamSupport.stream(iterable.spliterator(), false);
   }
 
-  /**
-   * Creates a sequential stream from an iterator.
-   *
-   * @param <T> the element type
-   * @param iterator the source iterator
-   * @return the stream
-   */
+  /// Creates a sequential stream from an iterator.
+  ///
+  /// @param <T> the element type
+  /// @param iterator the source iterator
+  /// @return the stream
   public static <T> Stream<T> stream(Iterator<T> iterator) {
     return StreamSupport.stream(Spliterators.spliteratorUnknownSize(iterator, 0), false);
   }
