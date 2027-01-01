@@ -30,13 +30,11 @@ import org.assertj.core.description.JoinDescription;
 import org.assertj.core.util.Streams;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Join of two or more <code>{@link Condition}</code>s.
- * @param <T> the type of object this condition accepts.
- *
- * @author Yvonne Wang
- * @author Mikhail Mazursky
- */
+/// Join of two or more [Condition]s.
+///
+/// @author Yvonne Wang
+/// @author Mikhail Mazursky
+/// @param <T> the type of object this condition accepts.
 public abstract class Join<T> extends Condition<T> {
 
   protected static final String SUFFIX_DELIMITER = "]";
@@ -45,23 +43,21 @@ public abstract class Join<T> extends Condition<T> {
   @VisibleForTesting
   Collection<Condition<? super T>> conditions;
 
-  /**
-   * Creates a new <code>{@link Join}</code>.
-   * @param conditions the conditions to join.
-   * @throws NullPointerException if the given array is {@code null}.
-   * @throws NullPointerException if any of the elements in the given array is {@code null}.
-   */
+  /// Creates a new [Join].
+  ///
+  /// @param conditions the conditions to join.
+  /// @throws NullPointerException if the given array is `null`.
+  /// @throws NullPointerException if any of the elements in the given array is `null`.
   @SafeVarargs
   protected Join(Condition<? super T>... conditions) {
     this(Arrays.stream(checkNotNullConditions(conditions)));
   }
 
-  /**
-   * Creates a new <code>{@link Join}</code>.
-   * @param conditions the conditions to join.
-   * @throws NullPointerException if the given iterable is {@code null}.
-   * @throws NullPointerException if any of the elements in the given iterable is {@code null}.
-   */
+  /// Creates a new [Join].
+  ///
+  /// @param conditions the conditions to join.
+  /// @throws NullPointerException if the given iterable is `null`.
+  /// @throws NullPointerException if any of the elements in the given iterable is `null`.
   protected Join(Iterable<? extends Condition<? super T>> conditions) {
     this(Streams.stream(checkNotNullConditions(conditions)));
   }
@@ -75,15 +71,12 @@ public abstract class Join<T> extends Condition<T> {
     return requireNonNull(conditions, "The given conditions should not be null");
   }
 
-  /**
-   * method used to prefix the subclass join description, ex: "all of"
-   * @return the prefix to use to build the description.
-   */
+  /// method used to prefix the subclass join description, ex: "all of"
+  ///
+  /// @return the prefix to use to build the description.
   public abstract String descriptionPrefix();
 
-  /**
-   * method used to calculate the subclass join description
-   */
+  /// method used to calculate the subclass join description
   private void calculateDescription() {
     List<Description> conditionsDescriptions = conditions.stream()
                                                          .map(Condition::description)
@@ -111,10 +104,9 @@ public abstract class Join<T> extends Condition<T> {
     return requireNonNull(condition, "The given conditions should not have null entries");
   }
 
-  /**
-   * Returns the conditions to join.
-   * @return the conditions to join.
-   */
+  /// Returns the conditions to join.
+  ///
+  /// @return the conditions to join.
   public final Collection<Condition<? super T>> conditions() {
     return unmodifiableCollection(conditions);
   }

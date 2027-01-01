@@ -18,12 +18,10 @@ package org.assertj.core.condition;
 import org.assertj.core.api.Condition;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Inverse the condition.
- * 
- * @author Nicolas François
- * @author Mikhail Mazursky
- */
+/// Inverse the condition.
+///
+/// @author Nicolas François
+/// @author Mikhail Mazursky
 public abstract class Negative<T> extends Condition<T> {
 
   @VisibleForTesting

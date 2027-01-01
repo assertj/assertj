@@ -17,22 +17,18 @@ package org.assertj.core.condition;
 
 import org.assertj.core.api.Condition;
 
-/**
- * Returns {@code true} if the condition is not satisfied.
- * 
- * @author Nicolas François
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Returns `true` if the condition is not satisfied.
+///
+/// @author Nicolas François
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
 public class DoesNotHave<T> extends Negative<T> {
 
-  /**
-   * Creates a new <code>{@link DoesNotHave}</code>.
-   * 
-   * @param <T> the type of value the {@link Condition} applies to.
-   * @param condition the condition to inverse.
-   * @return The Not condition created.
-   */
+  /// Creates a new [DoesNotHave].
+  ///
+  /// @param <T> the type of value the [Condition] applies to.
+  /// @param condition the condition to inverse.
+  /// @return The Not condition created.
   public static <T> DoesNotHave<T> doesNotHave(Condition<? super T> condition) {
     return new DoesNotHave<>(condition);
   }

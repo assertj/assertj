@@ -17,37 +17,32 @@ package org.assertj.core.condition;
 
 import org.assertj.core.api.Condition;
 
-/**
- * Returns {@code true} if any of the joined conditions is satisfied.
- * @param <T> the type of object this condition accepts.
- *
- * @author Yvonne Wang
- * @author Mikhail Mazursky
- */
+/// Returns `true` if any of the joined conditions is satisfied.
+///
+/// @author Yvonne Wang
+/// @author Mikhail Mazursky
+/// @param <T> the type of object this condition accepts.
 public class AnyOf<T> extends Join<T> {
 
-  /**
-   * Creates a new <code>{@link AnyOf}</code>
-   *
-   * @param <T> the type of object the given condition accept.
-   * @param conditions the conditions to evaluate.
-   * @return the created {@code AnyOf}.
-   * @throws NullPointerException if the given array is {@code null}.
-   * @throws NullPointerException if any of the elements in the given array is {@code null}.
-   */
+  /// Creates a new [AnyOf]
+  ///
+  /// @param <T> the type of object the given condition accept.
+  /// @param conditions the conditions to evaluate.
+  /// @return the created `AnyOf`.
+  /// @throws NullPointerException if the given array is `null`.
+  /// @throws NullPointerException if any of the elements in the given array is `null`.
   @SafeVarargs
   public static <T> Condition<T> anyOf(Condition<? super T>... conditions) {
     return new AnyOf<>(conditions);
   }
 
-  /**
-   * Creates a new <code>{@link AnyOf}</code>
-   * @param <T> the type of object the given condition accept.
-   * @param conditions the conditions to evaluate.
-   * @return the created {@code AnyOf}.
-   * @throws NullPointerException if the given iterable is {@code null}.
-   * @throws NullPointerException if any of the elements in the given iterable is {@code null}.
-   */
+  /// Creates a new [AnyOf]
+  ///
+  /// @param <T> the type of object the given condition accept.
+  /// @param conditions the conditions to evaluate.
+  /// @return the created `AnyOf`.
+  /// @throws NullPointerException if the given iterable is `null`.
+  /// @throws NullPointerException if any of the elements in the given iterable is `null`.
   public static <T> Condition<T> anyOf(Iterable<? extends Condition<? super T>> conditions) {
     return new AnyOf<>(conditions);
   }
@@ -61,7 +56,7 @@ public class AnyOf<T> extends Join<T> {
     super(conditions);
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public boolean matches(T value) {
     return conditions.stream().anyMatch(condition -> condition.matches(value));
