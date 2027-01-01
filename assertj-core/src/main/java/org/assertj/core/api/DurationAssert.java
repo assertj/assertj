@@ -17,17 +17,14 @@ package org.assertj.core.api;
 
 import java.time.Duration;
 
-/**
- * Assertion methods for {@link Duration}
- *
- * @author Filip Hrisafov
- * @since 3.15.0
- */
+/// Assertion methods for [Duration]
+///
+/// @author Filip Hrisafov
+/// @since 3.15.0
 public class DurationAssert extends AbstractDurationAssert<DurationAssert> {
-  /**
-   * Creates a new <code>{@link DurationAssert}</code>
-   * @param duration the actual value to verify
-   */
+  /// Creates a new [DurationAssert]
+  ///
+  /// @param duration the actual value to verify
   public DurationAssert(Duration duration) {
     super(duration, DurationAssert.class);
   }

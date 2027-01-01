@@ -17,18 +17,14 @@ package org.assertj.core.api;
 
 import java.time.YearMonth;
 
-/**
- * Assertions for {@link YearMonth} type from new Date &amp; Time API introduced in Java 8.
- * 
- * @since 3.26.0
- */
+/// Assertions for [YearMonth] type from new Date & Time API introduced in Java 8.
+///
+/// @since 3.26.0
 public class YearMonthAssert extends AbstractYearMonthAssert<YearMonthAssert> {
 
-  /**
-   * Creates a new <code>{@link YearMonthAssert}</code>.
-   *
-   * @param actual the actual value to verify
-   */
+  /// Creates a new [YearMonthAssert].
+  ///
+  /// @param actual the actual value to verify
   protected YearMonthAssert(YearMonth actual) {
     super(actual, YearMonthAssert.class);
   }

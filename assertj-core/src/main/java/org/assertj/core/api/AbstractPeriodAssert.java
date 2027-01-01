@@ -25,38 +25,36 @@ import java.time.Period;
 
 import org.assertj.core.internal.Failures;
 
-/**
- * Assertions for {@link Period} type.
- * @author Hayden Meloche
- * @since 3.17.0
- */
+/// Assertions for [Period] type.
+///
+/// @author Hayden Meloche
+/// @since 3.17.0
 public abstract class AbstractPeriodAssert<SELF extends AbstractPeriodAssert<SELF>> extends AbstractAssert<SELF, Period> {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.api.AbstractPeriodAssert}</code>
-   * @param period the actual value to verify
-   * @param selfType the "self type"
-   */
+  /// Creates a new [org.assertj.core.api.AbstractPeriodAssert]
+  ///
+  /// @param period the actual value to verify
+  /// @param selfType the "self type"
   protected AbstractPeriodAssert(Period period, Class<?> selfType) {
     super(period, selfType);
   }
 
-  /**
-   * Verifies that the actual {@code Period} has the given years.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Period.ofYears(5)).hasYears(5);
-   *
-   * // assertion will fail
-   * assertThat(Period.ofYears(5)).hasYears(1);</code></pre>
-   *
-   * @param expectedYears the expected years value
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Period} is {@code null}
-   * @throws AssertionError if the actual {@code Period} does not have the given years
-   * @since 3.17.0
-   */
+  /// Verifies that the actual `Period` has the given years.
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Period.ofYears(5)).hasYears(5);
+  ///
+  /// // assertion will fail
+  /// assertThat(Period.ofYears(5)).hasYears(1);
+  /// ```
+  ///
+  /// @param expectedYears the expected years value
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Period` is `null`
+  /// @throws AssertionError if the actual `Period` does not have the given years
+  /// @since 3.17.0
   public SELF hasYears(int expectedYears) {
     isNotNull();
     int actualYears = actual.getYears();
@@ -66,22 +64,22 @@ public abstract class AbstractPeriodAssert<SELF extends AbstractPeriodAssert<SEL
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code Period} has the given months.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Period.ofMonths(5)).hasMonths(5);
-   *
-   * // assertion will fail
-   * assertThat(Period.ofMonths(5)).hasMonths(1);</code></pre>
-   *
-   * @param expectedMonths the expected months value
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Period} is {@code null}
-   * @throws AssertionError if the actual {@code Period} does not have the given months
-   * @since 3.17.0
-   */
+  /// Verifies that the actual `Period` has the given months.
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Period.ofMonths(5)).hasMonths(5);
+  ///
+  /// // assertion will fail
+  /// assertThat(Period.ofMonths(5)).hasMonths(1);
+  /// ```
+  ///
+  /// @param expectedMonths the expected months value
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Period` is `null`
+  /// @throws AssertionError if the actual `Period` does not have the given months
+  /// @since 3.17.0
   public SELF hasMonths(int expectedMonths) {
     isNotNull();
     int actualMonths = actual.getMonths();
@@ -92,22 +90,22 @@ public abstract class AbstractPeriodAssert<SELF extends AbstractPeriodAssert<SEL
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code Period} has the given days.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Period.ofDays(5)).hasDays(5);
-   *
-   * // assertion will fail
-   * assertThat(Period.ofDays(5)).hasDays(1);</code></pre>
-   *
-   * @param expectedDays the expected days value
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Period} is {@code null}
-   * @throws AssertionError if the actual {@code Period} does not have the given days
-   * @since 3.17.0
-   */
+  /// Verifies that the actual `Period` has the given days.
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Period.ofDays(5)).hasDays(5);
+  ///
+  /// // assertion will fail
+  /// assertThat(Period.ofDays(5)).hasDays(1);
+  /// ```
+  ///
+  /// @param expectedDays the expected days value
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Period` is `null`
+  /// @throws AssertionError if the actual `Period` does not have the given days
+  /// @since 3.17.0
   public SELF hasDays(int expectedDays) {
     isNotNull();
     int actualDays = actual.getDays();
@@ -117,20 +115,21 @@ public abstract class AbstractPeriodAssert<SELF extends AbstractPeriodAssert<SEL
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code Period} is positive (i.e. is greater than {@link Period#ZERO}).
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Period.ofMonths(5)).isPositive();
-   *
-   * // assertion will fail
-   * assertThat(Period.ofMonths(-2)).isPositive();</code></pre>
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Period} is {@code null}
-   * @throws AssertionError if the actual {@code Period} is not greater than {@link Period#ZERO}
-   * @since 3.17.0
-   */
+  /// Verifies that the actual `Period` is positive (i.e. is greater than [Period#ZERO]).
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Period.ofMonths(5)).isPositive();
+  ///
+  /// // assertion will fail
+  /// assertThat(Period.ofMonths(-2)).isPositive();
+  /// ```
+  ///
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Period` is `null`
+  /// @throws AssertionError if the actual `Period` is not greater than [Period#ZERO]
+  /// @since 3.17.0
   public SELF isPositive() {
     isNotNull();
     boolean negative = actual.isNegative();
@@ -138,20 +137,21 @@ public abstract class AbstractPeriodAssert<SELF extends AbstractPeriodAssert<SEL
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code Period} is negative (i.e. is less than {@link Period#ZERO}).
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Period.ofMonths(-5)).isNegative();
-   *
-   * // assertion will fail
-   * assertThat(Period.ofMonths(2)).isNegative();</code></pre>
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Period} is {@code null}
-   * @throws AssertionError if the actual {@code Period} is not greater than {@link Period#ZERO}
-   * @since 3.17.0
-   */
+  /// Verifies that the actual `Period` is negative (i.e. is less than [Period#ZERO]).
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Period.ofMonths(-5)).isNegative();
+  ///
+  /// // assertion will fail
+  /// assertThat(Period.ofMonths(2)).isNegative();
+  /// ```
+  ///
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Period` is `null`
+  /// @throws AssertionError if the actual `Period` is not greater than [Period#ZERO]
+  /// @since 3.17.0
   public SELF isNegative() {
     isNotNull();
     boolean negative = actual.isNegative();

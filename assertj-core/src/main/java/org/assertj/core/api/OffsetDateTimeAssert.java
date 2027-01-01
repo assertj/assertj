@@ -19,11 +19,9 @@ import java.time.OffsetDateTime;
 
 public class OffsetDateTimeAssert extends AbstractOffsetDateTimeAssert<OffsetDateTimeAssert> {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.api.OffsetDateTimeAssert}</code>.
-   *
-   * @param actual the actual value to verify
-   */
+  /// Creates a new [org.assertj.core.api.OffsetDateTimeAssert].
+  ///
+  /// @param actual the actual value to verify
   protected OffsetDateTimeAssert(OffsetDateTime actual) {
     super(actual, OffsetDateTimeAssert.class);
   }

@@ -31,97 +31,98 @@ import org.assertj.core.internal.Failures;
 import org.assertj.core.internal.Objects;
 import org.assertj.core.presentation.StandardRepresentation;
 
-/**
- * Assertions for {@link Duration} type.
- * @author Filip Hrisafov
- * @author Eric Rizzo
- * @since 3.15.0
- */
+/// Assertions for [Duration] type.
+///
+/// @author Filip Hrisafov
+/// @author Eric Rizzo
+/// @since 3.15.0
 public abstract class AbstractDurationAssert<SELF extends AbstractDurationAssert<SELF>>
     extends AbstractComparableAssert<SELF, Duration> {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.api.AbstractDurationAssert}</code>
-   * @param duration the actual value to verify
-   * @param selfType the "self type"
-   */
+  /// Creates a new [org.assertj.core.api.AbstractDurationAssert]
+  ///
+  /// @param duration the actual value to verify
+  /// @param selfType the "self type"
   protected AbstractDurationAssert(Duration duration, Class<?> selfType) {
     super(duration, selfType);
   }
 
-  /**
-   * Verifies that the actual {@code Duration} is equal to {@link Duration#ZERO}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Duration.ZERO).isZero();
-   *
-   * // assertion will fail
-   * assertThat(Duration.ofMinutes(3)).isZero();</code></pre>
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Duration} is {@code null}
-   * @throws AssertionError if the actual {@code Duration} is not {@link Duration#ZERO}
-   * @since 3.15.0
-   */
+  /// Verifies that the actual `Duration` is equal to [Duration#ZERO].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Duration.ZERO).isZero();
+  ///
+  /// // assertion will fail
+  /// assertThat(Duration.ofMinutes(3)).isZero();
+  /// ```
+  ///
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Duration` is `null`
+  /// @throws AssertionError if the actual `Duration` is not [Duration#ZERO]
+  /// @since 3.15.0
   public SELF isZero() {
     isNotNull();
     return isEqualTo(Duration.ZERO);
   }
 
-  /**
-   * Verifies that the actual {@code Duration} is negative (i.e. is less than {@link Duration#ZERO}).
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Duration.ofMinutes(-15)).isNegative();
-   *
-   * // assertion will fail
-   * assertThat(Duration.ofMinutes(10)).isNegative();</code></pre>
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Duration} is {@code null}
-   * @throws AssertionError if the actual {@code Duration} is not less than {@link Duration#ZERO}
-   * @since 3.15.0
-   */
+  /// Verifies that the actual `Duration` is negative (i.e. is less than [Duration#ZERO]).
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Duration.ofMinutes(-15)).isNegative();
+  ///
+  /// // assertion will fail
+  /// assertThat(Duration.ofMinutes(10)).isNegative();
+  /// ```
+  ///
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Duration` is `null`
+  /// @throws AssertionError if the actual `Duration` is not less than [Duration#ZERO]
+  /// @since 3.15.0
   public SELF isNegative() {
     isNotNull();
     return isLessThan(Duration.ZERO);
   }
 
-  /**
-   * Verifies that the actual {@code Duration} is positive (i.e. is greater than {@link Duration#ZERO}).
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Duration.ofHours(5)).isPositive();
-   *
-   * // assertion will fail
-   * assertThat(Duration.ofHours(-2)).isPositive();</code></pre>
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Duration} is {@code null}
-   * @throws AssertionError if the actual {@code Duration} is not greater than {@link Duration#ZERO}
-   * @since 3.15.0
-   */
+  /// Verifies that the actual `Duration` is positive (i.e. is greater than [Duration#ZERO]).
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Duration.ofHours(5)).isPositive();
+  ///
+  /// // assertion will fail
+  /// assertThat(Duration.ofHours(-2)).isPositive();
+  /// ```
+  ///
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Duration` is `null`
+  /// @throws AssertionError if the actual `Duration` is not greater than [Duration#ZERO]
+  /// @since 3.15.0
   public SELF isPositive() {
     isNotNull();
     return isGreaterThan(Duration.ZERO);
   }
 
-  /**
-   * Verifies that the actual {@code Duration} has the given nanos.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Duration.ofNanos(145)).hasNanos(145);
-   *
-   * // assertion will fail
-   * assertThat(Duration.ofNanos(145)).hasNanos(50);</code></pre>
-   *
-   * @param otherNanos the expected nanoseconds value
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Duration} is {@code null}
-   * @throws AssertionError if the actual {@code Duration} does not have the given nanos
-   * @since 3.15.0
-   */
+  /// Verifies that the actual `Duration` has the given nanos.
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Duration.ofNanos(145)).hasNanos(145);
+  ///
+  /// // assertion will fail
+  /// assertThat(Duration.ofNanos(145)).hasNanos(50);
+  /// ```
+  ///
+  /// @param otherNanos the expected nanoseconds value
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Duration` is `null`
+  /// @throws AssertionError if the actual `Duration` does not have the given nanos
+  /// @since 3.15.0
   public SELF hasNanos(long otherNanos) {
     isNotNull();
     long actualNanos = actual.toNanos();
@@ -131,22 +132,22 @@ public abstract class AbstractDurationAssert<SELF extends AbstractDurationAssert
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code Duration} has the given millis.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Duration.ofMillis(250)).hasMillis(250);
-   *
-   * // assertion will fail
-   * assertThat(Duration.ofMillis(250)).hasMillis(700);</code></pre>
-   *
-   * @param otherMillis the expected milliseconds value
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Duration} is {@code null}
-   * @throws AssertionError if the actual {@code Duration} does not have the given millis
-   * @since 3.15.0
-   */
+  /// Verifies that the actual `Duration` has the given millis.
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Duration.ofMillis(250)).hasMillis(250);
+  ///
+  /// // assertion will fail
+  /// assertThat(Duration.ofMillis(250)).hasMillis(700);
+  /// ```
+  ///
+  /// @param otherMillis the expected milliseconds value
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Duration` is `null`
+  /// @throws AssertionError if the actual `Duration` does not have the given millis
+  /// @since 3.15.0
   public SELF hasMillis(long otherMillis) {
     isNotNull();
     long actualMillis = actual.toMillis();
@@ -156,22 +157,22 @@ public abstract class AbstractDurationAssert<SELF extends AbstractDurationAssert
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code Duration} has the given seconds.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Duration.ofSeconds(250)).hasSeconds(250);
-   *
-   * // assertion will fail
-   * assertThat(Duration.ofSeconds(250)).hasSeconds(700);</code></pre>
-   *
-   * @param otherSeconds the expected seconds value
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Duration} is {@code null}
-   * @throws AssertionError if the actual {@code Duration} does not have the given seconds
-   * @since 3.15.0
-   */
+  /// Verifies that the actual `Duration` has the given seconds.
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Duration.ofSeconds(250)).hasSeconds(250);
+  ///
+  /// // assertion will fail
+  /// assertThat(Duration.ofSeconds(250)).hasSeconds(700);
+  /// ```
+  ///
+  /// @param otherSeconds the expected seconds value
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Duration` is `null`
+  /// @throws AssertionError if the actual `Duration` does not have the given seconds
+  /// @since 3.15.0
   public SELF hasSeconds(long otherSeconds) {
     isNotNull();
     long actualSeconds = actual.getSeconds();
@@ -182,22 +183,22 @@ public abstract class AbstractDurationAssert<SELF extends AbstractDurationAssert
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code Duration} has the given minutes.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Duration.ofMinutes(65)).hasMinutes(65);
-   *
-   * // assertion will fail
-   * assertThat(Duration.ofMinutes(65)).hasMinutes(25);</code></pre>
-   *
-   * @param otherMinutes the expected minutes value
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Duration} is {@code null}
-   * @throws AssertionError if the actual {@code Duration} does not have the given minutes
-   * @since 3.15.0
-   */
+  /// Verifies that the actual `Duration` has the given minutes.
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Duration.ofMinutes(65)).hasMinutes(65);
+  ///
+  /// // assertion will fail
+  /// assertThat(Duration.ofMinutes(65)).hasMinutes(25);
+  /// ```
+  ///
+  /// @param otherMinutes the expected minutes value
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Duration` is `null`
+  /// @throws AssertionError if the actual `Duration` does not have the given minutes
+  /// @since 3.15.0
   public SELF hasMinutes(long otherMinutes) {
     isNotNull();
     long actualMinutes = actual.toMinutes();
@@ -208,22 +209,22 @@ public abstract class AbstractDurationAssert<SELF extends AbstractDurationAssert
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code Duration} has the given hours.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Duration.ofHours(15)).hasHours(15);
-   *
-   * // assertion will fail
-   * assertThat(Duration.ofHours(15)).hasHours(5);</code></pre>
-   *
-   * @param otherHours the expected hours value
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Duration} is {@code null}
-   * @throws AssertionError if the actual {@code Duration} does not have the given hours
-   * @since 3.15.0
-   */
+  /// Verifies that the actual `Duration` has the given hours.
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Duration.ofHours(15)).hasHours(15);
+  ///
+  /// // assertion will fail
+  /// assertThat(Duration.ofHours(15)).hasHours(5);
+  /// ```
+  ///
+  /// @param otherHours the expected hours value
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Duration` is `null`
+  /// @throws AssertionError if the actual `Duration` does not have the given hours
+  /// @since 3.15.0
   public SELF hasHours(long otherHours) {
     isNotNull();
     long actualHours = actual.toHours();
@@ -233,22 +234,22 @@ public abstract class AbstractDurationAssert<SELF extends AbstractDurationAssert
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code Duration} has the given days.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(Duration.ofDays(5)).hasDays(5);
-   *
-   * // assertion will fail
-   * assertThat(Duration.ofDays(5)).hasDays(1);</code></pre>
-   *
-   * @param otherDays the expected days value
-   * @return this assertion object
-   * @throws AssertionError if the actual {@code Duration} is {@code null}
-   * @throws AssertionError if the actual {@code Duration} does not have the given days
-   * @since 3.15.0
-   */
+  /// Verifies that the actual `Duration` has the given days.
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(Duration.ofDays(5)).hasDays(5);
+  ///
+  /// // assertion will fail
+  /// assertThat(Duration.ofDays(5)).hasDays(1);
+  /// ```
+  ///
+  /// @param otherDays the expected days value
+  /// @return this assertion object
+  /// @throws AssertionError if the actual `Duration` is `null`
+  /// @throws AssertionError if the actual `Duration` does not have the given days
+  /// @since 3.15.0
   public SELF hasDays(long otherDays) {
     isNotNull();
     long actualDays = actual.toDays();
@@ -258,39 +259,40 @@ public abstract class AbstractDurationAssert<SELF extends AbstractDurationAssert
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@link Duration} is close to the given one within the given allowed difference (assertion succeeds if difference = allowed difference).
-   * <p>
-   * This is equivalent of: {@code abs(actual - expected) <= allowed difference}.
-   * <p>
-   * For readability you can use {@link Assertions#withMarginOf(Duration)} to express the allowed difference.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Duration twoMinutes = Duration.ofMinutes(2);
-   * // assertions succeed:
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), Duration.ofMinutes(5));
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(-3), Duration.ofMinutes(10));
-   *
-   * // assertion succeeds when difference is exactly equals to the allowed difference
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), Duration.ofMinutes(1));
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(-3), Duration.ofMinutes(5));
-   *
-   * // assertions using within syntactic sugar
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), withMarginOf(Duration.ofMinutes(5)));
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), withMarginOf(Duration.ofMinutes(1)));
-   *
-   * // assertions fail
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(5), withMarginOf(Duration.ofMinutes(1)));
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(-3), withMarginOf(Duration.ofMinutes(4)));</code></pre>
-   *
-   * @param expected the given {@link Duration} to compare to actual.
-   * @param allowedDifference a positive {@link Duration} to express the maximum allowed difference.
-   * @return {@code this} assertion object.
-   * @throws IllegalArgumentException if the expected Duration is {@code null}.
-   * @throws IllegalArgumentException if the allowed difference Duration is {@code null} or negative.
-   * @throws AssertionError if the actual value is not close enough to the given one.
-   * @since 3.18.0
-   */
+  /// Verifies that the actual [Duration] is close to the given one within the given allowed difference (assertion
+  /// succeeds if difference = allowed difference).
+  ///
+  /// This is equivalent of: `abs(actual - expected) <= allowed difference`.
+  ///
+  /// For readability you can use [Assertions#withMarginOf(Duration)] to express the allowed difference.
+  ///
+  /// Examples:
+  /// ```java
+  /// Duration twoMinutes = Duration.ofMinutes(2);
+  /// // assertions succeed:
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), Duration.ofMinutes(5));
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(-3), Duration.ofMinutes(10));
+  ///
+  /// // assertion succeeds when difference is exactly equals to the allowed difference
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), Duration.ofMinutes(1));
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(-3), Duration.ofMinutes(5));
+  ///
+  /// // assertions using within syntactic sugar
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), withMarginOf(Duration.ofMinutes(5)));
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), withMarginOf(Duration.ofMinutes(1)));
+  ///
+  /// // assertions fail
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(5), withMarginOf(Duration.ofMinutes(1)));
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(-3), withMarginOf(Duration.ofMinutes(4)));
+  /// ```
+  ///
+  /// @param expected the given [Duration] to compare to actual.
+  /// @param allowedDifference a positive [Duration] to express the maximum allowed difference.
+  /// @return `this` assertion object.
+  /// @throws IllegalArgumentException if the expected Duration is `null`.
+  /// @throws IllegalArgumentException if the allowed difference Duration is `null` or negative.
+  /// @throws AssertionError if the actual value is not close enough to the given one.
+  /// @since 3.18.0
   public SELF isCloseTo(Duration expected, Duration allowedDifference) {
     Objects.instance().assertNotNull(info, actual);
     checkArgument(expected != null, "expected duration should not be null");
@@ -302,38 +304,40 @@ public abstract class AbstractDurationAssert<SELF extends AbstractDurationAssert
     return myself;
   }
 
-  /**
-   * Overrides AssertJ default formatting for <code>Duration</code> objects in failure messages.
-   * <p>
-   * The formatting function is only called if the assertion fails.
-   * <p>
-   * You must set the formatter <b>before</b> calling the assertion, otherwise it is ignored as the failing assertion breaks
-   * the call chain by throwing an {@link AssertionError}.
-   * <p>
-   * Calling this method will override any previous calls to {@link #withRepresentation(org.assertj.core.presentation.Representation)
-   * withRepresentation(Representation)} because this method uses a custom <code>Representation</code> to do the formatting. Similarly,
-   * a <code>Representation</code> specified via {@link #withRepresentation(org.assertj.core.presentation.Representation)
-   * withRepresentation(Representation)} <b>after</b> this method will take precedence over a formatter provided here.
-   * <p>
-   * Example using a lambda:
-   * <pre><code class='java'>Duration timeSpent = Duration.ofDays(3);
-   * Function&lt;Duration, String&gt; formatter = d -> "%s days or %s hours".formatted(d.toDays(), d.toHours());
-   *
-   * // this assertion fails with a message representing timeSpent as: 3 days or 72 hours
-   * assertThat(timeSpent)
-   *     .withFormatter(formatter)
-   *     .isNull();</code></pre>
-   * <p>
-   * Example using <a href="https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/time/DurationFormatUtils.html#formatDuration(long,java.lang.String)">org.apache.commons.lang3.time.DurationFormatUtils.formatDuration(long, String)</a>
-   * <pre><code class='java'>// this assertion succeeds:
-   * assertThat(timeSpent)
-   *     .withFormatter(d -> DurationFormatUtils.formatDuration(d.toMillis(), "HH:mm:ss"));
-   *     .hasDays(3);</code></pre>
-   *
-   * @param formatter the function to format all Duration objects that are included in error messages.
-   * @return this assertion object.
-   * @since 3.28.0
-   */
+  /// Overrides AssertJ default formatting for `Duration` objects in failure messages.
+  ///
+  /// The formatting function is only called if the assertion fails.
+  ///
+  /// You must set the formatter **before** calling the assertion, otherwise it is ignored as the failing assertion
+  /// breaks the call chain by throwing an [AssertionError].
+  ///
+  /// Calling this method will override any previous calls to
+  /// [withRepresentation(Representation)][#withRepresentation(org.assertj.core.presentation.Representation)] because
+  /// this method uses a custom `Representation` to do the formatting. Similarly, a `Representation` specified via
+  /// [withRepresentation(Representation)][#withRepresentation(org.assertj.core.presentation.Representation)] **after**
+  /// this method will take precedence over a formatter provided here.
+  ///
+  /// Example using a lambda:
+  /// ```java
+  /// Duration timeSpent = Duration.ofDays(3);
+  /// Function<Duration, String> formatter = d -> "%s days or %s hours".formatted(d.toDays(), d.toHours());
+  ///
+  /// // this assertion fails with a message representing timeSpent as: 3 days or 72 hours
+  /// assertThat(timeSpent).withFormatter(formatter)
+  ///                      .isNull();
+  /// ```
+  ///
+  /// Example using
+  /// [org.apache.commons.lang3.time.DurationFormatUtils.formatDuration(long, String)](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/time/DurationFormatUtils.html#formatDuration(long,java.lang.String))
+  /// ```java
+  /// // this assertion succeeds:
+  /// assertThat(timeSpent).withFormatter(d -> DurationFormatUtils.formatDuration(d.toMillis(), "HH:mm:ss"))
+  ///                      .hasDays(3);
+  /// ```
+  ///
+  /// @param formatter the function to format all Duration objects that are included in error messages.
+  /// @return this assertion object.
+  /// @since 3.28.0
   public SELF withFormatter(Function<Duration, String> formatter) {
     checkArgument(formatter != null, "formatter should not be null");
     return withRepresentation(new StandardRepresentation() {
