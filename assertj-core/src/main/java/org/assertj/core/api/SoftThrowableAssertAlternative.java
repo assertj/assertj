@@ -17,21 +17,20 @@ package org.assertj.core.api;
 
 import org.assertj.core.description.Description;
 
-/**
- * {@link ThrowableAssertAlternative} subclass used in soft assertions.
- * <p> 
- * Assertion methods for {@link java.lang.Throwable} similar to {@link ThrowableAssert} but with assertions methods named
- * differently to make testing code fluent (ex : <code>withMessage</code> instead of <code>hasMessage</code>).
- * <pre><code class='java'> SoftAssertions softly = new SoftAssertions();
- * 
- * softly.assertThatExceptionOfType(IOException.class)
- *           .isThrownBy(() -&gt; { throw new IOException("boom! tcha!"); });
- *           .withMessage("boom! %s", "tcha!"); </code></pre>
- *           
- * This class is linked with the {@link ThrowableTypeAssert} and allow to check that an exception type is thrown by a lambda.
- * 
- * @since 3.23.0
- */
+/// [ThrowableAssertAlternative] subclass used in soft assertions.
+///
+/// Assertion methods for [java.lang.Throwable] similar to [ThrowableAssert] but with assertions methods named
+/// differently to make testing code fluent (ex : `withMessage` instead of `hasMessage`).
+/// ```java
+/// SoftAssertions softly = new SoftAssertions();
+///
+/// softly.assertThatExceptionOfType(IOException.class).isThrownBy(() -> { throw new IOException("boom! tcha!"); });
+///           .withMessage("boom! %s", "tcha!");
+/// ```
+///
+/// This class is linked with the [ThrowableTypeAssert] and allow to check that an exception type is thrown by a lambda.
+///
+/// @since 3.23.0
 public class SoftThrowableAssertAlternative<ACTUAL extends Throwable> extends ThrowableAssertAlternative<ACTUAL> {
 
   private final ThrowableAssert<ACTUAL> proxiedThrowableAssert;

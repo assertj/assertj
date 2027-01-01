@@ -64,13 +64,11 @@ public class DefaultAssertionErrorCollector implements AssertionErrorCollector {
     callbacks.forEach(callback -> callback.onAssertionErrorCollected(error));
   }
 
-  /**
-   * Returns a list of soft assertions collected errors. If a delegate
-   * has been set (see {@link #setDelegate(AssertionErrorCollector) setDelegate()},
-   * then this method will return the result of the delegate's {@code assertErrorsCollected()}.
-   *
-   * @return A list of soft assertions collected errors.
-   */
+  /// Returns a list of soft assertions collected errors. If a delegate
+  /// has been set (see [setDelegate()][#setDelegate(AssertionErrorCollector)],
+  /// then this method will return the result of the delegate's `assertErrorsCollected()`.
+  ///
+  /// @return A list of soft assertions collected errors.
   @Override
   public List<AssertionError> assertionErrorsCollected() {
     List<AssertionError> errors = delegate != null
@@ -79,60 +77,61 @@ public class DefaultAssertionErrorCollector implements AssertionErrorCollector {
     return decorateErrorsCollected(errors);
   }
 
-  /**
-   * Same as {@link DefaultAssertionErrorCollector#addAfterAssertionErrorCollected(AfterAssertionErrorCollected)}, but
-   * also removes all previously added callbacks.
-   *
-   * @param afterAssertionErrorCollected the callback.
-   *
-   * @since 3.17.0
-   */
+  /// Same as [DefaultAssertionErrorCollector#addAfterAssertionErrorCollected(AfterAssertionErrorCollected)], but
+  /// also removes all previously added callbacks.
+  ///
+  /// @param afterAssertionErrorCollected the callback.
+  /// @since 3.17.0
   public void setAfterAssertionErrorCollected(AfterAssertionErrorCollected afterAssertionErrorCollected) {
     callbacks.clear();
     addAfterAssertionErrorCollected(afterAssertionErrorCollected);
   }
 
-  /**
-   * Register a callback allowing to react after an {@link AssertionError} is collected by the current soft assertions.
-   * <p>
-   * The callback is an instance of {@link AfterAssertionErrorCollected} which can be expressed as a lambda.
-   * <p>
-   * Example:
-   * <pre><code class='java'> SoftAssertions softly = new SoftAssertions();
-   * StringBuilder reportBuilder = new StringBuilder(String.format("Assertion errors report:%n"));
-   *
-   * // register a single callback with:
-   * softly.setAfterAssertionErrorCollected(error -&gt; reportBuilder.append(String.format("------------------%n%s%n", error.getMessage())));
-   * // or as many as needed with:
-   * // softly.addAfterAssertionErrorCollected(error -&gt; reportBuilder.append(String.format("------------------%n%s%n", error.getMessage())));
-   *
-   * // the AssertionErrors corresponding to the failing assertions are registered in the report
-   * softly.assertThat("The Beatles").isEqualTo("The Rolling Stones");
-   * softly.assertThat(123).isEqualTo(123)
-   *                       .isEqualTo(456);</code></pre>
-   * <p>
-   * Resulting {@code reportBuilder}:
-   * <pre><code class='java'> Assertion errors report:
-   * ------------------
-   * Expecting:
-   *  &lt;"The Beatles"&gt;
-   * to be equal to:
-   *  &lt;"The Rolling Stones"&gt;
-   * but was not.
-   * ------------------
-   * Expecting:
-   *  &lt;123&gt;
-   * to be equal to:
-   *  &lt;456&gt;
-   * but was not.</code></pre>
-   * <p>
-   * Alternatively, if you have defined your own SoftAssertions subclass and inherited from {@link AbstractSoftAssertions},
-   * the only thing you have to do is to override {@link AfterAssertionErrorCollected#onAssertionErrorCollected(AssertionError)}.
-   *
-   * @param afterAssertionErrorCollected the callback.
-   *
-   * @since 3.26.0
-   */
+  /// Register a callback allowing to react after an [AssertionError] is collected by the current soft assertions.
+  ///
+  /// The callback is an instance of [AfterAssertionErrorCollected] which can be expressed as a lambda.
+  ///
+  /// Example:
+  /// ```java
+  /// SoftAssertions softly = new SoftAssertions();
+  /// StringBuilder reportBuilder = new StringBuilder(String.format("Assertion errors report:%n"));
+  ///
+  /// // register a single callback with:
+  /// softly.setAfterAssertionErrorCollected(error -> reportBuilder.append(String.format("------------------%n%s%n",
+  ///                                                                                    error.getMessage())));
+  /// // or as many as needed with:
+  /// // softly.addAfterAssertionErrorCollected(error -> reportBuilder.append(String.format("------------------%n%s%n",
+  /// // error.getMessage())));
+  ///
+  /// // the AssertionErrors corresponding to the failing assertions are registered in the report
+  /// softly.assertThat("The Beatles").isEqualTo("The Rolling Stones");
+  /// softly.assertThat(123).isEqualTo(123)
+  ///       .isEqualTo(456);
+  /// ```
+  ///
+  /// Resulting `reportBuilder`:
+  /// ```java
+  /// Assertion errors report:
+  /// ------------------
+  /// Expecting:
+  ///  <"The Beatles">
+  /// to be equal to:
+  ///  <"The Rolling Stones">
+  /// but was not.
+  /// ------------------
+  /// Expecting:
+  ///  <123>
+  /// to be equal to:
+  ///  <456>
+  /// but was not.
+  /// ```
+  ///
+  /// Alternatively, if you have defined your own SoftAssertions subclass and inherited from [AbstractSoftAssertions],
+  /// the only thing you have to do is to override
+  /// [AfterAssertionErrorCollected#onAssertionErrorCollected(AssertionError)].
+  ///
+  /// @param afterAssertionErrorCollected the callback.
+  /// @since 3.26.0
   public void addAfterAssertionErrorCollected(AfterAssertionErrorCollected afterAssertionErrorCollected) {
     callbacks.add(afterAssertionErrorCollected);
   }
@@ -151,12 +150,11 @@ public class DefaultAssertionErrorCollector implements AssertionErrorCollector {
     return delegate == null ? wasSuccess : delegate.wasSuccess();
   }
 
-  /**
-   * Modifies collected errors. Override to customize modification.
-   * @param <T> the supertype to use in the list return value
-   * @param errors list of errors to decorate
-   * @return decorated list
-  */
+  /// Modifies collected errors. Override to customize modification.
+  ///
+  /// @param <T> the supertype to use in the list return value
+  /// @param errors list of errors to decorate
+  /// @return decorated list
   protected <T extends Throwable> List<T> decorateErrorsCollected(List<? extends T> errors) {
     return Throwables.addLineNumberToErrorMessages(errors);
   }

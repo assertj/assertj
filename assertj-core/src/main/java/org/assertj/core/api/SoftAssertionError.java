@@ -19,32 +19,25 @@ import static org.assertj.core.error.AssertionErrorMessagesAggregator.aggregateE
 
 import java.util.List;
 
-/**
- * An AssertionError that contains the error messages of the one or more AssertionErrors that caused this exception to
- * be thrown.
- * 
- * @author Brian Laframboise
- * 
- */
+/// An AssertionError that contains the error messages of the one or more AssertionErrors that caused this exception to
+/// be thrown.
+///
+/// @author Brian Laframboise
 public class SoftAssertionError extends AssertionError {
   private static final long serialVersionUID = 5034494920024670595L;
   private final List<String> errors;
 
-  /**
-   * Creates a new SoftAssertionError.
-   * 
-   * @param errors the causal AssertionError error messages in the order that they were thrown
-   */
+  /// Creates a new SoftAssertionError.
+  ///
+  /// @param errors the causal AssertionError error messages in the order that they were thrown
   public SoftAssertionError(List<String> errors) {
     super(aggregateErrorMessages(errors));
     this.errors = errors;
   }
 
-  /**
-   * Returns the causal AssertionError error messages in the order that they were thrown.
-   * 
-   * @return the list of error messages
-   */
+  /// Returns the causal AssertionError error messages in the order that they were thrown.
+  ///
+  /// @return the list of error messages
   public List<String> getErrors() {
     return errors;
   }

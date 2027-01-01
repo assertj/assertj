@@ -15,20 +15,16 @@
  */
 package org.assertj.core.api;
 
-/**
- * Parent interface for soft assertion implementations.
- *
- * @author Fr Jeremy Krieg
- * @see AbstractSoftAssertions
- * @see SoftAssertions
- */
+/// Parent interface for soft assertion implementations.
+///
+/// @author Fr Jeremy Krieg
+/// @see AbstractSoftAssertions
+/// @see SoftAssertions
 public interface AutoCloseableSoftAssertionsProvider extends SoftAssertionsProvider, AutoCloseable {
 
-  /**
-   * Allows the SoftAssertionsProvider to be used as an {@link AutoCloseable} by calling {@link #assertAll()}.
-   *
-   * @see #assertAll
-   */
+  /// Allows the SoftAssertionsProvider to be used as an [AutoCloseable] by calling [#assertAll()].
+  ///
+  /// @see #assertAll
   @Override
   default void close() {
     assertAll();

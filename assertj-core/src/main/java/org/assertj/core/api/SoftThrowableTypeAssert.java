@@ -18,21 +18,17 @@ package org.assertj.core.api;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.description.Description;
 
-/**
- * ThrowableTypeAssert for soft assertions.
- * 
- * @since 3.23.0
- */
+/// ThrowableTypeAssert for soft assertions.
+///
+/// @since 3.23.0
 public class SoftThrowableTypeAssert<T extends Throwable> extends ThrowableTypeAssert<T> {
 
   private final SoftAssertionsProvider softAssertionsProvider;
 
-  /**
-   * Default constructor.
-   *
-   * @param throwableType class representing the target (expected) exception
-   * @param softAssertionsProvider the soft assertion instance used later on to proxy {@link ThrowableAssert}
-   */
+  /// Default constructor.
+  ///
+  /// @param throwableType class representing the target (expected) exception
+  /// @param softAssertionsProvider the soft assertion instance used later on to proxy [ThrowableAssert]
   public SoftThrowableTypeAssert(final Class<? extends T> throwableType, SoftAssertionsProvider softAssertionsProvider) {
     super(throwableType);
     this.softAssertionsProvider = softAssertionsProvider;

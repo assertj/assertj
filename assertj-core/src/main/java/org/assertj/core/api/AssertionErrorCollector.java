@@ -20,27 +20,23 @@ import java.util.Optional;
 
 public interface AssertionErrorCollector extends AfterAssertionErrorCollected {
 
-  /**
-   * Optionally sets a "delegate" collector into which the collected assertions will be deposited.
-   * <p>
-   * Note that if you set a delegate, this instance will no longer collect or report assertion errors itself but will
-   * forward them all to the delegate for collection.
-   *
-   * @param delegate the {@link AssertionErrorCollector} to which the assertions will be forwarded.
-   */
+  /// Optionally sets a "delegate" collector into which the collected assertions will be deposited.
+  ///
+  /// Note that if you set a delegate, this instance will no longer collect or report assertion errors itself but will
+  /// forward them all to the delegate for collection.
+  ///
+  /// @param delegate the [AssertionErrorCollector] to which the assertions will be forwarded.
   default void setDelegate(AssertionErrorCollector delegate) {}
 
   default Optional<AssertionErrorCollector> getDelegate() {
     return Optional.empty();
   }
 
-  /**
-   * This method can be used to collect soft assertion errors.
-   * <p>
-   * To be able to react after an assertion error is collected, use {@link #onAssertionErrorCollected(AssertionError)}.
-   *
-   * @param error the {@link AssertionError} to collect.
-   */
+  /// This method can be used to collect soft assertion errors.
+  ///
+  /// To be able to react after an assertion error is collected, use [#onAssertionErrorCollected(AssertionError)].
+  ///
+  /// @param error the [AssertionError] to collect.
   void collectAssertionError(AssertionError error);
 
   List<AssertionError> assertionErrorsCollected();
@@ -50,22 +46,20 @@ public interface AssertionErrorCollector extends AfterAssertionErrorCollected {
     // nothing by default
   }
 
-  /**
-   * Indicates/sets that the last assertion was a success.
-   */
+  /// Indicates/sets that the last assertion was a success.
   void succeeded();
 
-  /**
-   * Returns the result of last soft assertion which can be used to decide what the next one should be.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Person person = ...
-   * SoftAssertions soft = new SoftAssertions();
-   * if (soft.assertThat(person.getAddress()).isNotNull().wasSuccess()) {
-   *     soft.assertThat(person.getAddress().getStreet()).isNotNull();
-   * }</code></pre>
-   *
-   * @return true if the last assertion was a success.
-   */
+  /// Returns the result of last soft assertion which can be used to decide what the next one should be.
+  ///
+  /// Example:
+  /// ```java
+  /// Person person = ...
+  /// SoftAssertions soft = new SoftAssertions();
+  /// if (soft.assertThat(person.getAddress()).isNotNull().wasSuccess()) {
+  ///     soft.assertThat(person.getAddress().getStreet()).isNotNull();
+  /// }
+  /// ```
+  ///
+  /// @return true if the last assertion was a success.
   boolean wasSuccess();
 }
