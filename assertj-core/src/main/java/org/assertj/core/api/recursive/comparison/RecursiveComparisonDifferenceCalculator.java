@@ -55,15 +55,12 @@ import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import org.assertj.core.internal.DeepDifference;
-
-/**
- * Based on {@link DeepDifference} but takes a {@link RecursiveComparisonConfiguration}, {@link DeepDifference}
- * being itself based on the deep equals implementation of <a href="https://github.com/jdereg/java-util">https://github.com/jdereg/java-util</a>
- *
- * @author John DeRegnaucourt (john@cedarsoftware.com)
- * @author Pascal Schumacher
- */
+/// Based on [org.assertj.core.internal.DeepDifference] but takes a [RecursiveComparisonConfiguration],
+/// [org.assertj.core.internal.DeepDifference] being itself based on the deep equals implementation of
+/// [https://github.com/jdereg/java-util](https://github.com/jdereg/java-util)
+///
+/// @author John DeRegnaucourt (john@cedarsoftware.com)
+/// @author Pascal Schumacher
 public class RecursiveComparisonDifferenceCalculator {
 
   private static final String DIFFERENT_ACTUAL_AND_EXPECTED_FIELD_TYPES = "expected field is %s but actual field is not (%s)";
@@ -211,26 +208,24 @@ public class RecursiveComparisonDifferenceCalculator {
     }
   }
 
-  /**
-   * Compare two objects for differences by doing a 'deep' comparison. This will traverse the
-   * Object graph and perform either a field-by-field comparison on each
-   * object (if not .equals() method has been overridden from Object), or it
-   * will call the customized .equals() method if it exists.
-   * <p>
-   * This method handles cycles correctly, for example A-&gt;B-&gt;C-&gt;A.
-   * Suppose a and a' are two separate instances of the A with the same values
-   * for all fields on A, B, and C. Then a.deepEquals(a') will return an empty list. It
-   * uses cycle detection storing visited objects in a Set to prevent endless
-   * loops.
-   *
-   * @param actual                           Object one to compare
-   * @param expected                         Object two to compare
-   * @param recursiveComparisonConfiguration the recursive comparison configuration
-   * @return the list of differences found or an empty list if objects are equivalent.
-   * Equivalent means that all field values of both subgraphs are the same,
-   * either at the field level or via the respectively encountered overridden
-   * .equals() methods during traversal.
-   */
+  /// Compare two objects for differences by doing a 'deep' comparison. This will traverse the
+  /// Object graph and perform either a field-by-field comparison on each
+  /// object (if not .equals() method has been overridden from Object), or it
+  /// will call the customized .equals() method if it exists.
+  ///
+  /// This method handles cycles correctly, for example A->B->C->A.
+  /// Suppose a and a' are two separate instances of the A with the same values
+  /// for all fields on A, B, and C. Then a.deepEquals(a') will return an empty list. It
+  /// uses cycle detection storing visited objects in a Set to prevent endless
+  /// loops.
+  ///
+  /// @param actual Object one to compare
+  /// @param expected Object two to compare
+  /// @param recursiveComparisonConfiguration the recursive comparison configuration
+  /// @return the list of differences found or an empty list if objects are equivalent.
+  ///         Equivalent means that all field values of both subgraphs are the same,
+  ///         either at the field level or via the respectively encountered overridden
+  ///         .equals() methods during traversal.
   public List<ComparisonDifference> determineDifferences(Object actual, Object expected,
                                                          RecursiveComparisonConfiguration recursiveComparisonConfiguration) {
     if (recursiveComparisonConfiguration.isInStrictTypeCheckingMode() && expectedTypeIsNotSubtypeOfActualType(actual, expected)) {
@@ -881,15 +876,13 @@ public class RecursiveComparisonDifferenceCalculator {
                                                         dualValue));
   }
 
-  /**
-   * Determine if the passed in class has a non-Object.equals() method. This
-   * method caches its results in static ConcurrentHashMap to benefit
-   * execution performance.
-   *
-   * @param c Class to check.
-   * @return true, if the passed in Class has a .equals() method somewhere
-   * between itself and just below Object in it's inheritance.
-   */
+  /// Determine if the passed in class has a non-Object.equals() method. This
+  /// method caches its results in static ConcurrentHashMap to benefit
+  /// execution performance.
+  ///
+  /// @param c Class to check.
+  /// @return true, if the passed in Class has a .equals() method somewhere
+  ///         between itself and just below Object in it's inheritance.
   static boolean hasOverriddenEquals(Class<?> c) {
     if (customEquals.containsKey(c)) {
       return customEquals.get(c);

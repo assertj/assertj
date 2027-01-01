@@ -15,9 +15,7 @@
  */
 package org.assertj.core.util;
 
-/**
- * @author Alex Ruiz
- */
+/// @author Alex Ruiz
 public final class FailureMessages {
 
   public static String actualIsEmpty() {

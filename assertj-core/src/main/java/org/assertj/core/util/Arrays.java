@@ -31,32 +31,26 @@ import java.util.concurrent.atomic.AtomicIntegerArray;
 import java.util.concurrent.atomic.AtomicLongArray;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/**
- * Utility methods related to arrays.
- *
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Florent Biville
- */
+/// Utility methods related to arrays.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Florent Biville
 public class Arrays {
 
-  /**
-   * Indicates whether the given object is not {@code null} and is an array.
-   *
-   * @param o the given object.
-   * @return {@code true} if the given object is not {@code null} and is an array, otherwise {@code false}.
-   */
+  /// Indicates whether the given object is not `null` and is an array.
+  ///
+  /// @param o the given object.
+  /// @return `true` if the given object is not `null` and is an array, otherwise `false`.
   public static boolean isArray(Object o) {
     return o != null && o.getClass().isArray();
   }
 
-  /**
-   * Get the values of any array (primitive or not) into a {@code Object[]}.
-   *
-   * @param array array passed as an object to support both primitive and Object array
-   * @return the values of the given Object as a {@code Object[]}.
-   * @throws IllegalArgumentException it the given Object is not an array.
-   */
+  /// Get the values of any array (primitive or not) into a `Object[]`.
+  ///
+  /// @param array array passed as an object to support both primitive and Object array
+  /// @return the values of the given Object as a `Object[]`.
+  /// @throws IllegalArgumentException it the given Object is not an array.
   public static Object[] asObjectArray(Object array) {
     checkArgument(isArray(array), "Given object %s is not an array", array);
     int length = Array.getLength(array);
@@ -67,46 +61,38 @@ public class Arrays {
     return objectArray;
   }
 
-  /**
-   * Get the values of any array (primitive or not) into a {@code List<Object>}.
-   *
-   * @param array array passed as an object to support both primitive and Object array
-   * @return the values of the given Object as a {@code List<Object>}.
-   * @throws IllegalArgumentException it the given Object is not an array.
-   */
+  /// Get the values of any array (primitive or not) into a `List<Object>`.
+  ///
+  /// @param array array passed as an object to support both primitive and Object array
+  /// @return the values of the given Object as a `List<Object>`.
+  /// @throws IllegalArgumentException it the given Object is not an array.
   public static List<Object> asList(Object array) {
     return newArrayList(asObjectArray(array));
   }
 
-  /**
-   * Indicates whether the given array is {@code null} or empty.
-   *
-   * @param <T> the type of elements of the array.
-   * @param array the array to check.
-   * @return {@code true} if the given array is {@code null} or empty, otherwise {@code false}.
-   */
+  /// Indicates whether the given array is `null` or empty.
+  ///
+  /// @param <T> the type of elements of the array.
+  /// @param array the array to check.
+  /// @return `true` if the given array is `null` or empty, otherwise `false`.
   public static <T> boolean isNullOrEmpty(T[] array) {
     return array == null || isEmpty(array);
   }
 
-  /**
-   * Returns an array containing the given arguments.
-   *
-   * @param <T> the type of the array to return.
-   * @param values the values to store in the array.
-   * @return an array containing the given arguments.
-   */
+  /// Returns an array containing the given arguments.
+  ///
+  /// @param <T> the type of the array to return.
+  /// @param values the values to store in the array.
+  /// @return an array containing the given arguments.
   @SafeVarargs
   public static <T> T[] array(T... values) {
     return values;
   }
 
-  /**
-   * Returns an int[] from the {@link AtomicIntegerArray}, null if the given atomic array is null.
-   *
-   * @param atomicIntegerArray the {@link AtomicIntegerArray} to convert to int[].
-   * @return an int[].
-   */
+  /// Returns an int[] from the [AtomicIntegerArray], null if the given atomic array is null.
+  ///
+  /// @param atomicIntegerArray the [AtomicIntegerArray] to convert to int[].
+  /// @return an int[].
   public static int[] array(AtomicIntegerArray atomicIntegerArray) {
     if (atomicIntegerArray == null) return null;
     int[] array = new int[atomicIntegerArray.length()];
@@ -116,12 +102,10 @@ public class Arrays {
     return array;
   }
 
-  /**
-   * Returns an long[] from the {@link AtomicLongArray}, null if the given atomic array is null.
-   *
-   * @param atomicLongArray the {@link AtomicLongArray} to convert to long[].
-   * @return an long[].
-   */
+  /// Returns an long[] from the [AtomicLongArray], null if the given atomic array is null.
+  ///
+  /// @param atomicLongArray the [AtomicLongArray] to convert to long[].
+  /// @return an long[].
   public static long[] array(AtomicLongArray atomicLongArray) {
     if (atomicLongArray == null) return null;
     long[] array = new long[atomicLongArray.length()];
@@ -131,13 +115,11 @@ public class Arrays {
     return array;
   }
 
-  /**
-   * Returns an T[] from the {@link AtomicReferenceArray}, null if the given atomic array is null.
-   *
-   * @param <T> the type of elements of the array.
-   * @param atomicReferenceArray the {@link AtomicReferenceArray} to convert to T[].
-   * @return an T[].
-   */
+  /// Returns an T[] from the [AtomicReferenceArray], null if the given atomic array is null.
+  ///
+  /// @param <T> the type of elements of the array.
+  /// @param atomicReferenceArray the [AtomicReferenceArray] to convert to T[].
+  /// @return an T[].
   @SuppressWarnings("unchecked")
   public static <T> T[] array(AtomicReferenceArray<T> atomicReferenceArray) {
     if (atomicReferenceArray == null) return null;
@@ -150,28 +132,24 @@ public class Arrays {
     return list.toArray((T[]) Array.newInstance(Object.class, length));
   }
 
-  /**
-   * Returns all the non-{@code null} elements in the given array.
-   *
-   * @param <T> the type of elements of the array.
-   * @param array the given array.
-   * @return all the non-{@code null} elements in the given array. An empty list is returned if the given array is
-   *         {@code null}.
-   */
+  /// Returns all the non-`null` elements in the given array.
+  ///
+  /// @param <T> the type of elements of the array.
+  /// @param array the given array.
+  /// @return all the non-`null` elements in the given array. An empty list is returned if the given array is
+  ///         `null`.
   public static <T> List<T> nonNullElementsIn(T[] array) {
     if (array == null) return emptyList();
     return stream(array).filter(Objects::nonNull).collect(toList());
   }
 
-  /**
-   * Returns {@code true} if the given array has only {@code null} elements, {@code false} otherwise. If given array is
-   * empty, this method returns {@code true}.
-   *
-   * @param <T> the type of elements of the array.
-   * @param array the given array. <b>It must not be null</b>.
-   * @return {@code true} if the given array has only {@code null} elements or is empty, {@code false} otherwise.
-   * @throws NullPointerException if the given array is {@code null}.
-   */
+  /// Returns `true` if the given array has only `null` elements, `false` otherwise. If given array is
+  /// empty, this method returns `true`.
+  ///
+  /// @param <T> the type of elements of the array.
+  /// @param array the given array. **It must not be null**.
+  /// @return `true` if the given array has only `null` elements or is empty, `false` otherwise.
+  /// @throws NullPointerException if the given array is `null`.
   public static <T> boolean hasOnlyNullElements(T[] array) {
     requireNonNull(array);
     if (isEmpty(array)) return false;

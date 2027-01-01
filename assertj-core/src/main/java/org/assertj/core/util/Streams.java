@@ -23,13 +23,11 @@ import java.util.stream.StreamSupport;
 
 public class Streams {
 
-  /**
-   * Returns a sequential {@link Stream} of the contents of {@code iterable}, delegating to {@link
-   * Collection#stream} if possible.
-   * @param <T> the stream type
-   * @param iterable the iterable to built the stream from
-   * @return the stream built from the given {@link Iterable}
-   */
+  /// Returns a sequential [Stream] of the contents of `iterable`, delegating to [Collection#stream] if possible.
+  ///
+  /// @param <T> the stream type
+  /// @param iterable the iterable to built the stream from
+  /// @return the stream built from the given [Iterable]
   public static <T> Stream<T> stream(Iterable<T> iterable) {
     return (iterable instanceof Collection)
         ? ((Collection<T>) iterable).stream()

@@ -35,17 +35,15 @@ import org.assertj.core.util.diff.Delta;
 import org.assertj.core.util.diff.DiffUtils;
 import org.assertj.core.util.diff.Patch;
 
-/**
- * Compares the contents of two files, inputStreams or paths.
- * 
- * @author David DIDIER
- * @author Alex Ruiz
- * @author Yvonne Wang
- * @author Matthieu Baechler
- * @author Olivier Michallat
- * @author Joel Costigliola
- * @author Stephan Windmüller
- */
+/// Compares the contents of two files, inputStreams or paths.
+///
+/// @author David DIDIER
+/// @author Alex Ruiz
+/// @author Yvonne Wang
+/// @author Matthieu Baechler
+/// @author Olivier Michallat
+/// @author Joel Costigliola
+/// @author Stephan Windmüller
 @VisibleForTesting
 public class Diff {
 

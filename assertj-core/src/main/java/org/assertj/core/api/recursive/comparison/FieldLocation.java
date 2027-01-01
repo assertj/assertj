@@ -29,9 +29,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/**
- * Represents the path to a given field. Immutable
- */
+/// Represents the path to a given field. Immutable
 // TODO should understand Map keys as field
 // TODO rename to FieldPath?
 public final class FieldLocation implements Comparable<FieldLocation> {
@@ -94,81 +92,73 @@ public final class FieldLocation implements Comparable<FieldLocation> {
     return pathToUseInRules.equals(fieldPath);
   }
 
-  /**
-   * Reruns true if it exactly matches this field, false otherwise.
-   *
-   * @param fieldPath field path to check
-   * @return true if it exactly matches this field, false otherwise
-   * @deprecated use {@link #exactlyMatches(String)} instead.
-   */
+  /// Reruns true if it exactly matches this field, false otherwise.
+  ///
+  /// @param fieldPath field path to check
+  /// @return true if it exactly matches this field, false otherwise
+  /// @deprecated use [#exactlyMatches(String)] instead.
   @Deprecated
   public boolean matches(String fieldPath) {
     return exactlyMatches(fieldPath);
   }
 
-  /**
-   * Reruns true if it exactly matches this field, false otherwise.
-   *
-   * @param field field to check
-   * @return true if it exactly matches this field, false otherwise
-   * @deprecated use {@link #exactlyMatches(String)} instead.
-   */
+  /// Reruns true if it exactly matches this field, false otherwise.
+  ///
+  /// @param field field to check
+  /// @return true if it exactly matches this field, false otherwise
+  /// @deprecated use [#exactlyMatches(String)] instead.
   @Deprecated
   public boolean matches(FieldLocation field) {
     return exactlyMatches(field);
   }
 
-  /**
-   * Checks whether this fieldLocation or any of its parents matches the given fieldPath.
-   * <p>
-   * Examples:
-   * <pre><code class='java'>
-   * | fieldLocation       | fieldPath    | matches?
-   * -----------------------------------------------
-   * | name.first          | "name"       | true
-   * | name.first.nickname | "name"       | true
-   * | name.first          | "name.first" | true
-   * | name.first.nickname | "name.first" | true
-   * | name                | "name"       | true
-   * | name                | "name.first" | false
-   * | person.name         | "name"       | false
-   * | names               | "name"       | false
-   * | nickname            | "name"       | false
-   * | name                | "nickname"   | false
-   * | first.nickname      | "name"       | false
-   * </code></pre>
-   *
-   * @param fieldPath the field path to test
-   * @return true if this fieldLocation is the given fieldPath or a child of it, false otherwise.
-   */
+  /// Checks whether this fieldLocation or any of its parents matches the given fieldPath.
+  ///
+  /// Examples:
+  /// ```java
+  /// | fieldLocation       | fieldPath    | matches?
+  /// -----------------------------------------------
+  /// | name.first          | "name"       | true
+  /// | name.first.nickname | "name"       | true
+  /// | name.first          | "name.first" | true
+  /// | name.first.nickname | "name.first" | true
+  /// | name                | "name"       | true
+  /// | name                | "name.first" | false
+  /// | person.name         | "name"       | false
+  /// | names               | "name"       | false
+  /// | nickname            | "name"       | false
+  /// | name                | "nickname"   | false
+  /// | first.nickname      | "name"       | false
+  /// ```
+  ///
+  /// @param fieldPath the field path to test
+  /// @return true if this fieldLocation is the given fieldPath or a child of it, false otherwise.
   public boolean hierarchyMatches(String fieldPath) {
     return pathsHierarchyToUseInRules.contains(fieldPath);
   }
 
-  /**
-   * Checks whether this fieldLocation or any of its parents matches the given regex.
-   * <p>
-   * Examples:
-   * <pre><code class='java'>
-   * | fieldLocation       | regex        | matches?
-   * -----------------------------------------------
-   * | name.first          | "name"       | true
-   * | name.first          | "..me"       | true
-   * | name.first.nickname | "name"       | true
-   * | name.first          | "name.first" | true
-   * | name.first.nickname | "name.first" | true
-   * | name                | "name"       | true
-   * | name                | "name.first" | false
-   * | person.name         | "name"       | false
-   * | names               | "name"       | false
-   * | nickname            | "name"       | false
-   * | name                | "nickname"   | false
-   * | first.nickname      | "name"       | false
-   * </code></pre>
-   *
-   * @param regex the regex to test
-   * @return true, this fieldLocation or any of its parent matches the given regex., false otherwise.
-   */
+  /// Checks whether this fieldLocation or any of its parents matches the given regex.
+  ///
+  /// Examples:
+  /// ```java
+  /// | fieldLocation       | regex        | matches?
+  /// -----------------------------------------------
+  /// | name.first          | "name"       | true
+  /// | name.first          | "..me"       | true
+  /// | name.first.nickname | "name"       | true
+  /// | name.first          | "name.first" | true
+  /// | name.first.nickname | "name.first" | true
+  /// | name                | "name"       | true
+  /// | name                | "name.first" | false
+  /// | person.name         | "name"       | false
+  /// | names               | "name"       | false
+  /// | nickname            | "name"       | false
+  /// | name                | "nickname"   | false
+  /// | first.nickname      | "name"       | false
+  /// ```
+  ///
+  /// @param regex the regex to test
+  /// @return true, this fieldLocation or any of its parent matches the given regex., false otherwise.
   public boolean hierarchyMatchesRegex(Pattern regex) {
     return pathsHierarchyToUseInRules.stream().anyMatch(path -> regex.matcher(path).matches());
   }
@@ -219,52 +209,48 @@ public final class FieldLocation implements Comparable<FieldLocation> {
     return new FieldLocation(emptyList());
   }
 
-  /**
-   * Returns true if this has the given parent (direct or indirect), false otherwise.
-   * <p>
-   * Examples:
-   * <pre><code class='java'>
-   * | field                 | parent       | hasParent?
-   * -----------------------------------------------  
-   * | "name.first"          | "name"       | true       
-   * | "name.first.nickname" | "name"       | true       
-   * | "name.first.nickname" | "name.first" | true       
-   * | "name"                | "name"       | false      
-   * | "names"               | "name"       | false      
-   * | "nickname"            | "name"       | false      
-   * | "name"                | "nickname"   | false      
-   * | "first.nickname"      | "name"       | false      
-   * </code></pre>
-   *  
-   * @param parent the field to check for being a parent
-   * @return true if this has the given parent (direct or indirect), false otherwise.
-   */
+  /// Returns true if this has the given parent (direct or indirect), false otherwise.
+  ///
+  /// Examples:
+  /// ```java
+  /// | field                 | parent       | hasParent?
+  /// -----------------------------------------------
+  /// | "name.first"          | "name"       | true
+  /// | "name.first.nickname" | "name"       | true
+  /// | "name.first.nickname" | "name.first" | true
+  /// | "name"                | "name"       | false
+  /// | "names"               | "name"       | false
+  /// | "nickname"            | "name"       | false
+  /// | "name"                | "nickname"   | false
+  /// | "first.nickname"      | "name"       | false
+  /// ```
+  ///
+  /// @param parent the field to check for being a parent
+  /// @return true if this has the given parent (direct or indirect), false otherwise.
   public boolean hasParent(FieldLocation parent) {
     // FIELD_SEPARATOR guarantees that we compare path elements, this avoids making "name" a parent of "names"
     return pathToUseInRules.startsWith(parent.pathToUseInRules + FIELD_SEPARATOR);
   }
 
-  /**
-   * Returns true if this field has the given child (direct or indirect), false otherwise.
-   * <p>
-   * Examples:
-   * <pre><code class='java'>
-   * | field                 | child           | hasChild?
-   * -----------------------------------------------  
-   * | "name"                | "name.first"    | true       
-   * | "name"                | "name.last"     | true       
-   * | "one"                 | "one.two.three" | true
-   * | "name.first"          | "name "         | false       
-   * | "name"                | "name"          | false      
-   * | "names"               | "name"          | false      
-   * | "nickname"            | "name"          | false      
-   * | "name"                | "nickname"      | false      
-   * | "first.nickname"      | "name"          | false      
-   * </code></pre>
-   *  
-   * @param child the field to check for being a child
-   * @return true if this has the given child (direct or indirect), false otherwise.
-   */
+  /// Returns true if this field has the given child (direct or indirect), false otherwise.
+  ///
+  /// Examples:
+  /// ```java
+  /// | field                 | child           | hasChild?
+  /// -----------------------------------------------
+  /// | "name"                | "name.first"    | true
+  /// | "name"                | "name.last"     | true
+  /// | "one"                 | "one.two.three" | true
+  /// | "name.first"          | "name "         | false
+  /// | "name"                | "name"          | false
+  /// | "names"               | "name"          | false
+  /// | "nickname"            | "name"          | false
+  /// | "name"                | "nickname"      | false
+  /// | "first.nickname"      | "name"          | false
+  /// ```
+  ///
+  /// @param child the field to check for being a child
+  /// @return true if this has the given child (direct or indirect), false otherwise.
   public boolean hasChild(FieldLocation child) {
     return child.hasParent(this);
   }

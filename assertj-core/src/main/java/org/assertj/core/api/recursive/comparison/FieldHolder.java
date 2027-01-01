@@ -26,12 +26,10 @@ import java.util.Objects;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
-/**
- * An abstract field holder which provides to pair a specific entities for fields described by their path without
- * element index.
- *
- * @param <T> entity type
- */
+/// An abstract field holder which provides to pair a specific entities for fields described by their path without
+/// element index.
+///
+/// @param <T> entity type
 abstract class FieldHolder<T> {
 
   protected final Map<String, T> fieldHolder;
@@ -40,49 +38,39 @@ abstract class FieldHolder<T> {
     fieldHolder = new TreeMap<>();
   }
 
-  /**
-   * Pairs the giving {@code entity} with the {@code fieldLocation}.
-   *
-   * @param fieldLocation the field location where to apply the giving entity
-   * @param entity the entity to pair
-   */
+  /// Pairs the giving `entity` with the `fieldLocation`.
+  ///
+  /// @param fieldLocation the field location where to apply the giving entity
+  /// @param entity the entity to pair
   public void put(String fieldLocation, T entity) {
     fieldHolder.put(fieldLocation, entity);
   }
 
-  /**
-   * Retrieves a specific entity which is associated with the giving {@code filedLocation} from the field holder, if it
-   * presents. Otherwise, this method returns {@code null}.
-   *
-   * @param fieldLocation the field location which has to be associated with an entity
-   * @return entity or null
-   */
+  /// Retrieves a specific entity which is associated with the giving `filedLocation` from the field holder, if it
+  /// presents. Otherwise, this method returns `null`.
+  ///
+  /// @param fieldLocation the field location which has to be associated with an entity
+  /// @return entity or null
   public T get(String fieldLocation) {
     return fieldHolder.get(fieldLocation);
   }
 
-  /**
-   * Checks, whether an any entity associated with the giving field location.
-   *
-   * @param fieldLocation the field location which association need to check
-   * @return is entity associated with field location
-   */
+  /// Checks, whether an any entity associated with the giving field location.
+  ///
+  /// @param fieldLocation the field location which association need to check
+  /// @return is entity associated with field location
   public boolean hasEntity(String fieldLocation) {
     return fieldHolder.containsKey(fieldLocation);
   }
 
-  /**
-   * @return {@code true} is there are registered entities, {@code false} otherwise
-   */
+  /// @return `true` is there are registered entities, `false` otherwise
   public boolean isEmpty() {
     return fieldHolder.isEmpty();
   }
 
-  /**
-   * Returns a sequence of all field-entry pairs which the current holder supplies.
-   *
-   * @return sequence of field-entry pairs
-   */
+  /// Returns a sequence of all field-entry pairs which the current holder supplies.
+  ///
+  /// @return sequence of field-entry pairs
   public Stream<Entry<String, T>> entryByField() {
     return fieldHolder.entrySet().stream();
   }

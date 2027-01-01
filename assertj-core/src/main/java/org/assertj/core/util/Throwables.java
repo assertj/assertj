@@ -35,12 +35,10 @@ import java.util.stream.Stream;
 
 import org.assertj.core.util.introspection.IntrospectionError;
 
-/**
- * Utility methods related to <code>{@link Throwable}</code>s.
- *
- * @author Alex Ruiz
- * @author Daniel Zlotin
- */
+/// Utility methods related to [Throwable]s.
+///
+/// @author Alex Ruiz
+/// @author Daniel Zlotin
 public final class Throwables {
 
   private static final String ORG_ASSERTJ = "org.assert";
@@ -69,12 +67,10 @@ public final class Throwables {
     return extract(errors, ERROR_DESCRIPTION_EXTRACTOR);
   }
 
-  /**
-   * Appends the stack trace of the current thread to the one in the given <code>{@link Throwable}</code>.
-   *
-   * @param t the given {@code Throwable}.
-   * @param methodToStartFrom the name of the method used as the starting point of the current thread's stack trace.
-   */
+  /// Appends the stack trace of the current thread to the one in the given [Throwable].
+  ///
+  /// @param t the given `Throwable`.
+  /// @param methodToStartFrom the name of the method used as the starting point of the current thread's stack trace.
   public static void appendStackTraceInCurrentThreadToThrowable(Throwable t, String methodToStartFrom) {
     List<StackTraceElement> stackTrace = newArrayList(t.getStackTrace());
     stackTrace.addAll(stackTraceInCurrentThread(methodToStartFrom));
@@ -98,31 +94,34 @@ public final class Throwables {
     return newArrayList(Thread.currentThread().getStackTrace());
   }
 
-  /**
-   * Removes the AssertJ-related elements from the <code>{@link Throwable}</code> stack trace that have little value for
-   * end user, that is assertj elements and the ones coming from assertj (for example assertj calling some java jdk
-   * classes to build assertion errors dynamically).
-   * <p>
-   * Therefore, instead of seeing this:
-   * <pre><code class='java'> org.junit.ComparisonFailure: expected:&lt;'[Ronaldo]'&gt; but was:&lt;'[Messi]'&gt;
-   *   at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-   *   at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:39)
-   *   at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:27)
-   *   at java.lang.reflect.Constructor.newInstance(Constructor.java:501)
-   *   at org.assertj.core.error.ConstructorInvoker.newInstance(ConstructorInvoker.java:34)
-   *   at org.assertj.core.error.ShouldBeEqual.newComparisonFailure(ShouldBeEqual.java:111)
-   *   at org.assertj.core.error.ShouldBeEqual.comparisonFailure(ShouldBeEqual.java:103)
-   *   at org.assertj.core.error.ShouldBeEqual.newAssertionError(ShouldBeEqual.java:81)
-   *   at org.assertj.core.internal.Failures.failure(Failures.java:76)
-   *   at org.assertj.core.internal.Objects.assertEqual(Objects.java:116)
-   *   at org.assertj.core.api.AbstractAssert.isEqualTo(AbstractAssert.java:74)
-   *   at examples.StackTraceFilterExample.main(StackTraceFilterExample.java:13)</code></pre>
-   *
-   * We get this:
-   * <pre><code class='java'> org.junit.ComparisonFailure: expected:&lt;'[Ronaldo]'&gt; but was:&lt;'[Messi]'&gt;
-   *   at examples.StackTraceFilterExample.main(StackTraceFilterExample.java:20)</code></pre>
-   * @param throwable the {@code Throwable} to filter stack trace.
-   */
+  /// Removes the AssertJ-related elements from the [Throwable] stack trace that have little value for
+  /// end user, that is assertj elements and the ones coming from assertj (for example assertj calling some java jdk
+  /// classes to build assertion errors dynamically).
+  ///
+  /// Therefore, instead of seeing this:
+  /// ```java
+  /// org.junit.ComparisonFailure: expected:<'[Ronaldo]'> but was:<'[Messi]'>
+  ///   at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+  ///   at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:39)
+  ///   at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:27)
+  ///   at java.lang.reflect.Constructor.newInstance(Constructor.java:501)
+  ///   at org.assertj.core.error.ConstructorInvoker.newInstance(ConstructorInvoker.java:34)
+  ///   at org.assertj.core.error.ShouldBeEqual.newComparisonFailure(ShouldBeEqual.java:111)
+  ///   at org.assertj.core.error.ShouldBeEqual.comparisonFailure(ShouldBeEqual.java:103)
+  ///   at org.assertj.core.error.ShouldBeEqual.newAssertionError(ShouldBeEqual.java:81)
+  ///   at org.assertj.core.internal.Failures.failure(Failures.java:76)
+  ///   at org.assertj.core.internal.Objects.assertEqual(Objects.java:116)
+  ///   at org.assertj.core.api.AbstractAssert.isEqualTo(AbstractAssert.java:74)
+  ///   at examples.StackTraceFilterExample.main(StackTraceFilterExample.java:13)
+  /// ```
+  ///
+  /// We get this:
+  /// ```java
+  /// org.junit.ComparisonFailure: expected:<'[Ronaldo]'> but was:<'[Messi]'>
+  ///   at examples.StackTraceFilterExample.main(StackTraceFilterExample.java:20)
+  /// ```
+  ///
+  /// @param throwable the `Throwable` to filter stack trace.
   public static void removeAssertJRelatedElementsFromStackTrace(Throwable throwable) {
     if (throwable == null) return;
     List<StackTraceElement> purgedStack = list();
@@ -157,12 +156,10 @@ public final class Throwables {
     return className.contains(JAVA_BASE) || className.contains(JDK_BASE);
   }
 
-  /**
-   * Get the root cause (i.e., the last non-null cause) from a {@link Throwable}.
-   *
-   * @param throwable the {@code Throwable} to get root cause from.
-   * @return the root cause if any, else {@code null}.
-   */
+  /// Get the root cause (i.e., the last non-null cause) from a [Throwable].
+  ///
+  /// @param throwable the `Throwable` to get root cause from.
+  /// @return the root cause if any, else `null`.
   public static Throwable getRootCause(Throwable throwable) {
     if (throwable.getCause() == null) return null;
     Throwable cause;
@@ -171,18 +168,14 @@ public final class Throwables {
     return throwable;
   }
 
-  /**
-   * Get the stack trace from a {@link Throwable} as a {@link String}.
-   *
-   * <p>
-   * The result of this method vary by JDK version as this method uses
-   * {@link Throwable#printStackTrace(java.io.PrintWriter)}. On JDK1.3 and earlier, the cause exception will not be
-   * shown unless the specified throwable alters printStackTrace.
-   * </p>
-   *
-   * @param throwable the {@code Throwable} to get stack trace from.
-   * @return the stack trace as a {@link String}.
-   */
+  /// Get the stack trace from a [Throwable] as a [String].
+  ///
+  /// The result of this method vary by JDK version as this method uses
+  /// [Throwable#printStackTrace(java.io.PrintWriter)]. On JDK1.3 and earlier, the cause exception will not be
+  /// shown unless the specified throwable alters printStackTrace.
+  ///
+  /// @param throwable the `Throwable` to get stack trace from.
+  /// @return the stack trace as a [String].
   public static String getStackTrace(Throwable throwable) {
     StringWriter sw = null;
     PrintWriter pw = null;

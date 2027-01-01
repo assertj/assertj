@@ -27,42 +27,34 @@ import java.util.Objects;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-/**
- * An internal holder of the comparators for fields described by their path without element index.
- * <p>
- * Examples: {@code name.first} or {@code names.first} but not {@code names[1].first} or {@code names.[1].first}
- */
+/// An internal holder of the comparators for fields described by their path without element index.
+///
+/// Examples: `name.first` or `names.first` but not `names[1].first` or `names.[1].first`
 public class FieldComparators extends FieldHolder<Comparator<?>> {
 
   protected final LinkedList<ComparatorForPatterns> comparatorByPatterns = new LinkedList<>();
 
-  /**
-   * Registers the {@code comparator} for the given {@code fieldLocation}.
-   *
-   * @param fieldLocation the location where to apply the comparator
-   * @param comparator the comparator itself
-   */
+  /// Registers the `comparator` for the given `fieldLocation`.
+  ///
+  /// @param fieldLocation the location where to apply the comparator
+  /// @param comparator the comparator itself
   public void registerComparator(String fieldLocation, Comparator<?> comparator) {
     super.put(fieldLocation, comparator);
   }
 
-  /**
-   * Registers the {@code comparator} for the given regexes field location.
-   *
-   * @param regexes the regexes field location where to apply the comparator
-   * @param comparator the comparator to use for the regexes
-   */
+  /// Registers the `comparator` for the given regexes field location.
+  ///
+  /// @param regexes the regexes field location where to apply the comparator
+  /// @param comparator the comparator to use for the regexes
   public void registerComparatorForFieldsMatchingRegexes(String[] regexes, Comparator<?> comparator) {
     List<Pattern> patterns = Stream.of(regexes).map(Pattern::compile).collect(toList());
     comparatorByPatterns.addFirst(new ComparatorForPatterns(patterns, comparator));
   }
 
-  /**
-   * Checks, whether an any comparator is associated with the giving field location.
-   *
-   * @param fieldLocation the field location which association need to check
-   * @return is field location contain a custom comparator
-   */
+  /// Checks, whether an any comparator is associated with the giving field location.
+  ///
+  /// @param fieldLocation the field location which association need to check
+  /// @return is field location contain a custom comparator
   public boolean hasComparatorForField(String fieldLocation) {
     // TODO sanitize here?
     boolean hasComparatorForExactFieldLocation = super.hasEntity(fieldLocation);
@@ -73,13 +65,11 @@ public class FieldComparators extends FieldHolder<Comparator<?>> {
                                .anyMatch(comparatorForPatterns -> comparatorForPatterns.hasComparatorForField(fieldLocation));
   }
 
-  /**
-   * Retrieves a custom comparator, which is associated with the giving field location. If this location does not
-   * associate with any custom comparators - this method returns null.
-   *
-   * @param fieldLocation the field location that has to be associated with a comparator
-   * @return a custom comparator or null
-   */
+  /// Retrieves a custom comparator, which is associated with the giving field location. If this location does not
+  /// associate with any custom comparators - this method returns null.
+  ///
+  /// @param fieldLocation the field location that has to be associated with a comparator
+  /// @return a custom comparator or null
   public Comparator<?> getComparatorForField(String fieldLocation) {
     Comparator<?> exactFieldLocationComparator = super.get(fieldLocation);
     if (exactFieldLocationComparator != null) return exactFieldLocationComparator;
@@ -91,11 +81,9 @@ public class FieldComparators extends FieldHolder<Comparator<?>> {
                                .orElse(null);
   }
 
-  /**
-   * Returns a sequence of associated field-comparator pairs.
-   *
-   * @return sequence of field-comparator pairs
-   */
+  /// Returns a sequence of associated field-comparator pairs.
+  ///
+  /// @return sequence of field-comparator pairs
   public Stream<Entry<String, Comparator<?>>> comparatorByFields() {
     return super.entryByField();
   }
@@ -119,9 +107,7 @@ public class FieldComparators extends FieldHolder<Comparator<?>> {
   }
 }
 
-/**
- * Data structure holding the list of field patterns that will lead to use the given comparator.
- */
+/// Data structure holding the list of field patterns that will lead to use the given comparator.
 class ComparatorForPatterns {
   final List<Pattern> fieldPatterns;
   final Comparator<?> comparator;

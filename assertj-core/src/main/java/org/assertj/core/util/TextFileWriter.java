@@ -22,10 +22,8 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.nio.charset.Charset;
 
-/**
- * @author Yvonne Wang
- * @author Olivier Michallat
- */
+/// @author Yvonne Wang
+/// @author Olivier Michallat
 public class TextFileWriter {
   private static final TextFileWriter INSTANCE = new TextFileWriter();
 

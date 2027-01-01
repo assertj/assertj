@@ -28,15 +28,13 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.assertj.core.internal.Objects;
 import org.assertj.core.util.introspection.IntrospectionError;
 
-/**
- * A {@link RecursiveComparisonIntrospectionStrategy} that introspects fields provided their normalized name.
- * <p>
- * Subclass this and simply provide the normalization to apply by implementing {@link #normalizeFieldName(String)}.
- * <p>
- * It is recommended to override {@link #getDescription()} to get more informative error messages.
- *
- * @since 3.24.0
- */
+/// A [RecursiveComparisonIntrospectionStrategy] that introspects fields provided their normalized name.
+///
+/// Subclass this and simply provide the normalization to apply by implementing [#normalizeFieldName(String)].
+///
+/// It is recommended to override [#getDescription()] to get more informative error messages.
+///
+/// @since 3.24.0
 public abstract class ComparingNormalizedFields implements RecursiveComparisonIntrospectionStrategy {
 
   private static final String NO_FIELD_FOUND = "Unable to find field in %s, fields tried: %s and %s";
@@ -47,14 +45,13 @@ public abstract class ComparingNormalizedFields implements RecursiveComparisonIn
   // use ConcurrentHashMap in case this strategy instance is used in a multi-thread context
   private final Map<Class<?>, Set<String>> fieldNamesPerClass = new ConcurrentHashMap<>();
 
-  /**
-   * Returns the <b>normalized</b> names of the children nodes of the given object that will be used in the recursive comparison.
-   * <p>
-   * The names are normalized according to {@link #normalizeFieldName(String)}.
-   *
-   * @param node the object to get the child nodes from
-   * @return the normalized names of the children nodes of the given object
-   */
+  /// Returns the **normalized** names of the children nodes of the given object that will be used in the recursive
+  /// comparison.
+  ///
+  /// The names are normalized according to [#normalizeFieldName(String)].
+  ///
+  /// @param node the object to get the child nodes from
+  /// @return the normalized names of the children nodes of the given object
   @Override
   public Set<String> getChildrenNodeNamesOf(Object node) {
     if (node == null) return new HashSet<>();
@@ -69,34 +66,33 @@ public abstract class ComparingNormalizedFields implements RecursiveComparisonIn
                                                                    .collect(toSet()));
   }
 
-  /**
-   * Returns the normalized version of the given field name to allow actual and expected fields to be matched.
-   * <p>
-   * For example, let's assume {@code actual} is a {@code Person} with camel case fields like {@code firstName} and
-   * {@code expected} is a {@code PersonDto} with snake case field like {@code first_name}.
-   * <p>
-   * The default recursive comparison gathers all {@code actual} and {@code expected} fields to compare them but fails as it can't
-   * know that {@code actual.firstName} must be compared to {@code expected.first_name}.<br/> By normalizing fields names first,
-   * the recursive comparison can now operate on fields that can be matched.
-   * <p>
-   * In our example, we can either normalize fields to be camel case or snake case (camel case would be more natural though).
-   * <p>
-   * Note that {@link #getChildNodeValue(String, Object)} receives the normalized field name, it tries to get its value first and
-   * if failing to do so, it tries the original field name.<br/>
-   * In our example, if we normalize to camel case, getting {@code firstName} works fine for {@code actual} but not for
-   * {@code expected}, we have to get the original field name {@code first_name} to get the value ({@code ComparingNormalizedFields}
-   * implementation tracks which original field names resulted in a specific normalized field name).
-   *
-   * @param fieldName the field name to normalize
-   * @return the normalized field name
-   */
+  /// Returns the normalized version of the given field name to allow actual and expected fields to be matched.
+  ///
+  /// For example, let's assume `actual` is a `Person` with camel case fields like `firstName` and
+  /// `expected` is a `PersonDto` with snake case field like `first_name`.
+  ///
+  /// The default recursive comparison gathers all `actual` and `expected` fields to compare them but fails as it can't
+  /// know that `actual.firstName` must be compared to `expected.first_name`.
+  /// By normalizing fields names first,
+  /// the recursive comparison can now operate on fields that can be matched.
+  ///
+  /// In our example, we can either normalize fields to be camel case or snake case (camel case would be more natural
+  /// though).
+  ///
+  /// Note that [#getChildNodeValue(String, Object)] receives the normalized field name, it tries to get its value first
+  /// and if failing to do so, it tries the original field name.
+  /// In our example, if we normalize to camel case, getting `firstName` works fine for `actual` but not for
+  /// `expected`, we have to get the original field name `first_name` to get the value (`ComparingNormalizedFields`
+  /// implementation tracks which original field names resulted in a specific normalized field name).
+  ///
+  /// @param fieldName the field name to normalize
+  /// @return the normalized field name
   protected abstract String normalizeFieldName(String fieldName);
 
-  /**
-   * Normalize the field name and keep track of the normalized name -> original name
-   * @param fieldName the field name to normalize
-   * @return the normalized field name
-   */
+  /// Normalize the field name and keep track of the normalized name -> original name
+  ///
+  /// @param fieldName the field name to normalize
+  /// @return the normalized field name
   private String normalize(Class<?> nodeClass, String fieldName) {
     if (!originalFieldNameByNormalizedFieldNameByType.containsKey(nodeClass)) {
       originalFieldNameByNormalizedFieldNameByType.put(nodeClass, new HashMap<>());
@@ -106,22 +102,20 @@ public abstract class ComparingNormalizedFields implements RecursiveComparisonIn
     return normalizedFieldName;
   }
 
-  /**
-   * Returns the value of the given object field identified by the fieldName parameter.
-   * <p>
-   * Note that this method receives the normalized field name with (see {@link #normalizeFieldName(String)}), it tries to get
-   * its value first and if failing to do so, it tries the original field name ({@code ComparingNormalizedFields} implementation
-   * tracks which original field names resulted in a specific normalized field name).
-   * <p>
-   * For example, let's assume {@code actual} is a {@code Person} with camel case fields like {@code firstName} and {@code expected} is a
-   * {@code PersonDto} with snake case field like {@code first_name} and we normalize all fields names to be camel case. In this
-   * case, getting {@code firstName} works fine for {@code actual} but not for {@code expected}, for the latter it succeeds with
-   * the original field name {@code first_name}.
-   *
-   * @param fieldName the field name
-   * @param instance the object to read the field from
-   * @return the object field value
-   */
+  /// Returns the value of the given object field identified by the fieldName parameter.
+  ///
+  /// Note that this method receives the normalized field name with (see [#normalizeFieldName(String)]), it tries to get
+  /// its value first and if failing to do so, it tries the original field name (`ComparingNormalizedFields`
+  /// implementation tracks which original field names resulted in a specific normalized field name).
+  ///
+  /// For example, let's assume `actual` is a `Person` with camel case fields like `firstName` and `expected` is a
+  /// `PersonDto` with snake case field like `first_name` and we normalize all fields names to be camel case. In this
+  /// case, getting `firstName` works fine for `actual` but not for `expected`, for the latter it succeeds with
+  /// the original field name `first_name`.
+  ///
+  /// @param fieldName the field name
+  /// @param instance the object to read the field from
+  /// @return the object field value
   @Override
   public Object getChildNodeValue(String fieldName, Object instance) {
     // fieldName was normalized usually matching actual or expected field naming convention but not both, we first try

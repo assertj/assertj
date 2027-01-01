@@ -21,40 +21,31 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.assertj.core.presentation.Representation;
-import org.assertj.core.presentation.StandardRepresentation;
 
-/**
- * Utility methods related to maps.
- * 
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author gabga
- */
+/// Utility methods related to maps.
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author gabga
 public class Maps {
 
-  /**
-   * Returns the {@code String} {@link org.assertj.core.presentation.StandardRepresentation standard representation} of
-   * the given map, or {@code null} if the given map is {@code null}.
-   * 
-   * @param map the map to format.
-   * @return the {@code String} representation of the given map.
-   * 
-   * @deprecated use {@link StandardRepresentation#toStringOf(Map)} instead.
-   */
+  /// Returns the `String` [standard representation][org.assertj.core.presentation.StandardRepresentation] of
+  /// the given map, or `null` if the given map is `null`.
+  ///
+  /// @param map the map to format.
+  /// @return the `String` representation of the given map.
+  /// @deprecated use [org.assertj.core.presentation.StandardRepresentation#toStringOf(Map)] instead.
   @Deprecated
   public static String format(Map<?, ?> map) {
     return CONFIGURATION_PROVIDER.representation().toStringOf(map);
   }
 
-  /**
-   * Returns the {@code String} representation of the given map, or {@code null} if the given map is {@code null}.
-   *
-   * @param p the {@link Representation} to use.
-   * @param map the map to format.
-   * @return the {@code String} representation of the given map.
-   * 
-   * @deprecated use {@link StandardRepresentation#toStringOf(Map)} instead.
-   */
+  /// Returns the `String` representation of the given map, or `null` if the given map is `null`.
+  ///
+  /// @param p the [Representation] to use.
+  /// @param map the map to format.
+  /// @return the `String` representation of the given map.
+  /// @deprecated use [org.assertj.core.presentation.StandardRepresentation#toStringOf(Map)] instead.
   @Deprecated
   public static String format(Representation p, Map<?, ?> map) {
     return CONFIGURATION_PROVIDER.representation().toStringOf(map);

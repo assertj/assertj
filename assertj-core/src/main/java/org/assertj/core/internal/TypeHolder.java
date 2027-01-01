@@ -33,11 +33,9 @@ import java.util.stream.Stream;
 
 import org.assertj.core.util.ClassNameComparator;
 
-/**
- * An abstract type holder which provides to pair a specific entities for types.
- *
- * @param <T> entity type
- */
+/// An abstract type holder which provides to pair a specific entities for types.
+///
+/// @param <T> entity type
 abstract class TypeHolder<T> {
 
   private static final Comparator<Class<?>> DEFAULT_CLASS_COMPARATOR = ClassNameComparator.INSTANCE;
@@ -52,79 +50,66 @@ abstract class TypeHolder<T> {
     typeHolder = new TreeMap<>(requireNonNull(comparator, "Comparator must not be null"));
   }
 
-  /**
-   * This method returns the most relevant entity for the given class. The most relevant entity is the
-   * entity which is registered for the class that is closest in the inheritance chain of the given {@code clazz}.
-   * The order of checks is the following:
-   * 1. If there is a registered entity for {@code clazz} then this one is used
-   * 2. We check if there is a registered entity for a superclass of {@code clazz}
-   * 3. We check if there is a registered entity for an interface of {@code clazz}
-   *
-   * @param clazz the class for which to find a entity
-   * @return the most relevant entity, or {@code null} if on entity could be found
-   */
+  /// This method returns the most relevant entity for the given class. The most relevant entity is the
+  /// entity which is registered for the class that is closest in the inheritance chain of the given `clazz`.
+  /// The order of checks is the following:
+  ///
+  /// 1. If there is a registered entity for `clazz` then this one is used
+  /// 2. We check if there is a registered entity for a superclass of `clazz`
+  /// 3. We check if there is a registered entity for an interface of `clazz`
+  ///
+  /// @param clazz the class for which to find a entity
+  /// @return the most relevant entity, or `null` if on entity could be found
   public T get(Class<?> clazz) {
     Class<?> relevantType = getRelevantClass(clazz);
     return relevantType == null ? null : typeHolder.get(relevantType);
   }
 
-  /**
-   * Puts the {@code entity} for the given {@code clazz}.
-   *
-   * @param clazz the class for the comparator
-   * @param entity the entity itself
-   */
+  /// Puts the `entity` for the given `clazz`.
+  ///
+  /// @param clazz the class for the comparator
+  /// @param entity the entity itself
   public void put(Class<?> clazz, T entity) {
     typeHolder.put(clazz, entity);
   }
 
-  /**
-   * Checks, whether an entity is associated with the giving type.
-   *
-   * @param type the type for which to check an entity
-   * @return is the giving type associated with any entity
-   */
+  /// Checks, whether an entity is associated with the giving type.
+  ///
+  /// @param type the type for which to check an entity
+  /// @return is the giving type associated with any entity
   public boolean hasEntity(Class<?> type) {
     return get(type) != null;
   }
 
-  /**
-   * @return {@code true} is there are registered entities, {@code false} otherwise
-   */
+  /// @return `true` is there are registered entities, `false` otherwise
   public boolean isEmpty() {
     return typeHolder.isEmpty();
   }
 
-  /**
-   * Removes all registered entities.
-   */
+  /// Removes all registered entities.
   public void clear() {
     typeHolder.clear();
   }
 
-  /**
-   * Returns a sequence of all type-entity pairs which the current holder supplies.
-   *
-   * @return sequence of field-entity pairs
-   */
+  /// Returns a sequence of all type-entity pairs which the current holder supplies.
+  ///
+  /// @return sequence of field-entity pairs
   public Stream<Entry<Class<?>, T>> entityByTypes() {
     return typeHolder.entrySet().stream();
   }
 
-  /**
-   * Returns the most relevant class for the given type from the giving collection of types.
-   * <p>
-   * The order of checks is the following:
-   * <ol>
-   * <li>If there is a registered message for {@code clazz} then this one is used</li>
-   * <li>We check if there is a registered message for a superclass of {@code clazz}</li>
-   * <li>We check if there is a registered message for an interface of {@code clazz}</li>
-   * </ol>
-   * If there is no relevant type in the giving collection - {@code null} will be returned.
-   *
-   * @param cls type to find a relevant class.
-   * @return the most relevant class.
-   */
+  /// Returns the most relevant class for the given type from the giving collection of types.
+  ///
+  /// The order of checks is the following:
+  ///
+  /// 1. If there is a registered message for `clazz` then this one is used
+  /// 2. We check if there is a registered message for a superclass of `clazz`
+  /// 3. We check if there is a registered message for an interface of `clazz`
+  ///
+  /// If there is no relevant type in the giving collection - `null` will be returned.
+  ///
+  /// @param cls type to find a relevant class.
+  /// @return the most relevant class.
   private Class<?> getRelevantClass(Class<?> cls) {
     Set<Class<?>> keys = typeHolder.keySet();
     if (keys.contains(cls)) return cls;

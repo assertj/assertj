@@ -20,35 +20,29 @@ import static java.lang.String.format;
 import java.util.Comparator;
 import java.util.List;
 
-/**
- * {@code Comparator} comparing objects recursively as in {@link org.assertj.core.api.RecursiveComparisonAssert}.
- * <p>
- * This comparator does not enforce any ordering and returns zero if the compared objects are equals,
- * according to the recursive comparison, or a non-zero value otherwise.
- *
- * @since 3.24.0
- */
+/// `Comparator` comparing objects recursively as in [org.assertj.core.api.RecursiveComparisonAssert].
+///
+/// This comparator does not enforce any ordering and returns zero if the compared objects are equals,
+/// according to the recursive comparison, or a non-zero value otherwise.
+///
+/// @since 3.24.0
 public class RecursiveComparator implements Comparator<Object> {
 
   private final RecursiveComparisonConfiguration recursiveComparisonConfiguration;
   private final RecursiveComparisonDifferenceCalculator recursiveComparisonDifferenceCalculator;
 
-  /**
-   * Returns a new {@code RecursiveComparator} that uses the default {@link RecursiveComparisonConfiguration}
-   * when comparing objects with the recursive comparison.
-   *
-   * @since 3.25.0
-   */
+  /// Returns a new `RecursiveComparator` that uses the default [RecursiveComparisonConfiguration]
+  /// when comparing objects with the recursive comparison.
+  ///
+  /// @since 3.25.0
   public RecursiveComparator() {
     this(new RecursiveComparisonConfiguration());
   }
 
-  /**
-   * Returns a new {@code RecursiveComparator} that uses the given {@link RecursiveComparisonConfiguration}
-   * when comparing objects with the recursive comparison.
-   *
-   * @param recursiveComparisonConfiguration the {@code RecursiveComparisonConfiguration} instance to be used
-   */
+  /// Returns a new `RecursiveComparator` that uses the given [RecursiveComparisonConfiguration]
+  /// when comparing objects with the recursive comparison.
+  ///
+  /// @param recursiveComparisonConfiguration the `RecursiveComparisonConfiguration` instance to be used
   public RecursiveComparator(RecursiveComparisonConfiguration recursiveComparisonConfiguration) {
     this.recursiveComparisonConfiguration = recursiveComparisonConfiguration;
     this.recursiveComparisonDifferenceCalculator = new RecursiveComparisonDifferenceCalculator();
@@ -63,13 +57,11 @@ public class RecursiveComparator implements Comparator<Object> {
                   recursiveComparisonConfiguration);
   }
 
-  /**
-   * Returns zero if the arguments are recursively equal to each other, or non-zero otherwise (no ordering enforced).
-   *
-   * @param actual the object to compare to {@code other}
-   * @param other the object to compare to {@code actual}
-   * @return zero if the arguments are recursively equal to each other, or non-zero otherwise.
-   */
+  /// Returns zero if the arguments are recursively equal to each other, or non-zero otherwise (no ordering enforced).
+  ///
+  /// @param actual the object to compare to `other`
+  /// @param other the object to compare to `actual`
+  /// @return zero if the arguments are recursively equal to each other, or non-zero otherwise.
   @Override
   public int compare(Object actual, Object other) {
     if (actual == other) return 0;

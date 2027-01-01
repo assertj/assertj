@@ -15,9 +15,7 @@
  */
 package org.assertj.core.util;
 
-/**
- * @author Mariusz Smykula
- */
+/// @author Mariusz Smykula
 public class Hexadecimals {
 
   protected static final char[] HEX_ARRAY = "0123456789ABCDEF".toCharArray();

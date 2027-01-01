@@ -25,11 +25,9 @@ import java.nio.file.Path;
 
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Compares the binary content of two inputStreams/paths.
- * 
- * @author Olivier Michallat
- */
+/// Compares the binary content of two inputStreams/paths.
+///
+/// @author Olivier Michallat
 @VisibleForTesting
 public class BinaryDiff {
 

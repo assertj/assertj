@@ -23,10 +23,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.assertj.core.internal.Objects;
 import org.assertj.core.util.introspection.FieldSupport;
 
-/**
- * A {@link RecursiveComparisonIntrospectionStrategy} that introspects fields including inherited ones but ignores static and
- * synthetic fields.
- */
+/// A [RecursiveComparisonIntrospectionStrategy] that introspects fields including inherited ones but ignores static and
+/// synthetic fields.
 public class ComparingFields implements RecursiveComparisonIntrospectionStrategy {
 
   public static final ComparingFields COMPARING_FIELDS = new ComparingFields();

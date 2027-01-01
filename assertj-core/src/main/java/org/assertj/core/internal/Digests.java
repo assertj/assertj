@@ -23,11 +23,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.security.MessageDigest;
 
-/**
- * Reusable utils for digest processing
- *
- * @author Valeriy Vyrva
- */
+/// Reusable utils for digest processing
+///
+/// @author Valeriy Vyrva
 public final class Digests {
 
   private static final int BUFFER_SIZE = 1024 * 8;

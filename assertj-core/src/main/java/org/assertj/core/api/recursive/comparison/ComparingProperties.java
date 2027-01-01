@@ -30,10 +30,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.assertj.core.util.introspection.PropertySupport;
 
-/**
- * A {@link RecursiveComparisonIntrospectionStrategy} that introspects properties by looking at public getters like
- * {@code getName()} or {@code isActive()}/{@code getActive()} for boolean properties.
- */
+/// A [RecursiveComparisonIntrospectionStrategy] that introspects properties by looking at public getters like
+/// `getName()` or `isActive()`/`getActive()` for boolean properties.
 public class ComparingProperties implements RecursiveComparisonIntrospectionStrategy {
 
   public static final ComparingProperties COMPARING_PROPERTIES = new ComparingProperties();

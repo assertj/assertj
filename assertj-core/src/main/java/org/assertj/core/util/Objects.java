@@ -18,48 +18,40 @@ package org.assertj.core.util;
 import static org.assertj.core.util.Arrays.isArray;
 import static org.assertj.core.util.Arrays.isNullOrEmpty;
 
-/**
- * Utility methods related to objects.
- *
- * @author Alex Ruiz
- * @author Joel Costigliola
- */
+/// Utility methods related to objects.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
 public final class Objects {
 
-  /** Prime number used to calculate the hash code of objects. */
+  /// Prime number used to calculate the hash code of objects.
   public static final int HASH_CODE_PRIME = 31;
 
-  /**
-   * Returns {@code true} if the arguments are deeply equal to each other, {@code false} otherwise.
-   * <p>
-   * Two {@code null} values are deeply equal. If both arguments are arrays, the algorithm in
-   * {@link java.util.Arrays#deepEquals} is used to determine equality.
-   * Otherwise, equality is determined by using the {@link Object#equals} method of the first argument.
-   *
-   * @param o1 an object.
-   * @param o2 an object to be compared with {@code o1} for deep equality.
-   * @return {@code true} if the arguments are deeply equal to each other, {@code false} otherwise.
-   * 
-   * @deprecated Use {@link java.util.Objects#deepEquals(Object, Object)} instead.
-   */
+  /// Returns `true` if the arguments are deeply equal to each other, `false` otherwise.
+  ///
+  /// Two `null` values are deeply equal. If both arguments are arrays, the algorithm in
+  /// [java.util.Arrays#deepEquals] is used to determine equality.
+  /// Otherwise, equality is determined by using the [Object#equals] method of the first argument.
+  ///
+  /// @param o1 an object.
+  /// @param o2 an object to be compared with `o1` for deep equality.
+  /// @return `true` if the arguments are deeply equal to each other, `false` otherwise.
+  /// @deprecated Use [java.util.Objects#deepEquals(Object, Object)] instead.
   @Deprecated
   public static boolean areEqual(Object o1, Object o2) {
     return java.util.Objects.deepEquals(o1, o2);
   }
 
-  /**
-   * Returns {@code true} if the arguments are arrays and deeply equal to each other, {@code false} otherwise.
-   * <p>
-   * Once verified that the arguments are arrays, the algorithm in {@link java.util.Arrays#deepEquals} is used
-   * to determine equality.
-   *
-   * @param o1 an object.
-   * @param o2 an object to be compared with {@code o1} for deep equality.
-   * @return {@code true} if the arguments are arrays and deeply equal to each other, {@code false} otherwise.
-   *
-   * @deprecated Use either {@link java.util.Objects#deepEquals(Object, Object)} or
-   *             {@link java.util.Arrays#deepEquals(Object[], Object[])}.
-   */
+  /// Returns `true` if the arguments are arrays and deeply equal to each other, `false` otherwise.
+  ///
+  /// Once verified that the arguments are arrays, the algorithm in [java.util.Arrays#deepEquals] is used
+  /// to determine equality.
+  ///
+  /// @param o1 an object.
+  /// @param o2 an object to be compared with `o1` for deep equality.
+  /// @return `true` if the arguments are arrays and deeply equal to each other, `false` otherwise.
+  /// @deprecated Use either [java.util.Objects#deepEquals(Object, Object)] or
+  ///             [java.util.Arrays#deepEquals(Object\[\], Object\[\])].
   @Deprecated
   public static boolean areEqualArrays(Object o1, Object o2) {
     if (!isArray(o1) || !isArray(o2)) {
@@ -68,12 +60,10 @@ public final class Objects {
     return java.util.Objects.deepEquals(o1, o2);
   }
 
-  /**
-   * Returns an array containing the names of the given types.
-   *
-   * @param types the given types.
-   * @return the names of the given types stored in an array.
-   */
+  /// Returns an array containing the names of the given types.
+  ///
+  /// @param types the given types.
+  /// @return the names of the given types stored in an array.
   public static String[] namesOf(Class<?>... types) {
     if (isNullOrEmpty(types)) {
       return new String[0];
@@ -85,13 +75,11 @@ public final class Objects {
     return names;
   }
 
-  /**
-   * Returns the hash code for the given object. If the object is {@code null}, this method returns zero. Otherwise
-   * calls the method {@code hashCode} of the given object.
-   *
-   * @param o the given object.
-   * @return the hash code for the given object
-   */
+  /// Returns the hash code for the given object. If the object is `null`, this method returns zero. Otherwise
+  /// calls the method `hashCode` of the given object.
+  ///
+  /// @param o the given object.
+  /// @return the hash code for the given object
   public static int hashCodeFor(Object o) {
     if (o == null) return 0;
     return isArray(o) && !o.getClass().getComponentType().isPrimitive()
@@ -99,15 +87,13 @@ public final class Objects {
         : o.hashCode();
   }
 
-  /**
-   * Casts the given object to the given type only if the object is of the given type. If the object is not of the given
-   * type, this method returns {@code null}.
-   *
-   * @param <T> the generic type to cast the given object to.
-   * @param o the object to cast.
-   * @param type the given type.
-   * @return the casted object, or {@code null} if the given object is not to the given type.
-   */
+  /// Casts the given object to the given type only if the object is of the given type. If the object is not of the
+  /// given type, this method returns `null`.
+  ///
+  /// @param <T> the generic type to cast the given object to.
+  /// @param o the object to cast.
+  /// @param type the given type.
+  /// @return the casted object, or `null` if the given object is not to the given type.
   public static <T> T castIfBelongsToType(Object o, Class<T> type) {
     if (o != null && type.isAssignableFrom(o.getClass())) {
       return type.cast(o);
