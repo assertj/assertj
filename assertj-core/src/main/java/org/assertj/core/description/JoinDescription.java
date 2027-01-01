@@ -34,27 +34,22 @@ import java.util.Iterator;
 public class JoinDescription extends Description {
   private static final int DEFAULT_INDENTATION = 3;
   private static final String LINE_SEPARATOR = System.lineSeparator();
-  /**
-   * Delimiter string between {@code descriptions}.
-   */
+  /// Delimiter string between `descriptions`.
   private static final String DELIMITER = ',' + LINE_SEPARATOR;
 
   private final Collection<Description> descriptions;
   private final String prefix;
   private final String suffix;
 
-  /**
-   * Creates a new <code>{@link JoinDescription}</code>.
-   *
-   * @param prefix       The beginning part of this description.
-   * @param suffix       The ending part of this description.
-   * @param descriptions The descriptions to combine.
-   *
-   * @throws NullPointerException if the given prefix is {@code null}.
-   * @throws NullPointerException if the given suffix is {@code null}.
-   * @throws NullPointerException if the given descriptions contains {@code null} elements or descriptions itself is
-   *                              {@code null}.
-   */
+  /// Creates a new [JoinDescription].
+  ///
+  /// @param prefix The beginning part of this description.
+  /// @param suffix The ending part of this description.
+  /// @param descriptions The descriptions to combine.
+  /// @throws NullPointerException if the given prefix is `null`.
+  /// @throws NullPointerException if the given suffix is `null`.
+  /// @throws NullPointerException if the given descriptions contains `null` elements or descriptions itself is
+  ///           `null`.
   public JoinDescription(String prefix, String suffix, Collection<Description> descriptions) {
     this.prefix = requireNonNull(prefix);
     this.suffix = requireNonNull(suffix);
@@ -119,9 +114,7 @@ public class JoinDescription extends Description {
                             .append(suffix);
   }
 
-  /**
-   * The wrapper for {@code StringBuilder} aware of indentation.
-   */
+  /// The wrapper for `StringBuilder` aware of indentation.
   private static class IndentedAppendable implements Appendable {
     private final StringBuilder stringBuilder;
     private int currentIndentation;
@@ -149,23 +142,18 @@ public class JoinDescription extends Description {
       return this;
     }
 
-    /**
-     * Adjusts the indentation size by {@code indentation}.
-     *
-     * @param indentation The indentation adjustment.
-     *
-     * @return a this instance.
-     */
+    /// Adjusts the indentation size by `indentation`.
+    ///
+    /// @param indentation The indentation adjustment.
+    /// @return a this instance.
     IndentedAppendable changeIndentationBy(int indentation) {
       this.currentIndentation += indentation;
       return this;
     }
 
-    /**
-     * Appends the indentation according to current size.
-     *
-     * @return a this instance.
-     */
+    /// Appends the indentation according to current size.
+    ///
+    /// @return a this instance.
     IndentedAppendable indent() {
       for (int i = 0; i < currentIndentation; i++) {
         stringBuilder.append(' ');
@@ -173,13 +161,10 @@ public class JoinDescription extends Description {
       return this;
     }
 
-    /**
-     * Shortcut method from {@link #changeIndentationBy(int)} and {@link #indent()}
-     *
-     * @param indentation The indentation adjustment.
-     *
-     * @return a this instance.
-     */
+    /// Shortcut method from [#changeIndentationBy(int)] and [#indent()]
+    ///
+    /// @param indentation The indentation adjustment.
+    /// @return a this instance.
     IndentedAppendable indentBy(int indentation) {
       return changeIndentationBy(indentation).indent();
     }

@@ -19,10 +19,9 @@ import java.time.Duration;
 import java.time.temporal.Temporal;
 import java.time.temporal.TemporalUnit;
 
-/**
- * {@link TemporalUnitOffset} with less than or equal condition.
- * @since 3.7.0
- */
+/// [TemporalUnitOffset] with less than or equal condition.
+///
+/// @since 3.7.0
 public class TemporalUnitWithinOffset extends TemporalUnitOffset {
 
   /**
@@ -35,12 +34,11 @@ public class TemporalUnitWithinOffset extends TemporalUnitOffset {
     super(value, unit);
   }
 
-  /**
-   * Checks if difference between temporal values is less then or equal to offset.
-   * @param temporal1 first temporal value to be validated against second temporal value.
-   * @param temporal2 second temporal value.
-   * @return true if difference between temporal values is more than offset value.
-   */
+  /// Checks if difference between temporal values is less then or equal to offset.
+  ///
+  /// @param temporal1 first temporal value to be validated against second temporal value.
+  /// @param temporal2 second temporal value.
+  /// @return true if difference between temporal values is more than offset value.
   @Override
   public boolean isBeyondOffset(Temporal temporal1, Temporal temporal2) {
     try {
@@ -50,9 +48,7 @@ public class TemporalUnitWithinOffset extends TemporalUnitOffset {
     }
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public String getBeyondOffsetDifferenceDescription(Temporal temporal1, Temporal temporal2) {
     return "within " + super.getBeyondOffsetDifferenceDescription(temporal1, temporal2);

@@ -15,12 +15,10 @@
  */
 package org.assertj.core.description;
 
-/**
- * A description containing empty text.
- * 
- * @author Alex Ruiz
- * @author Yvonne Wang
- */
+/// A description containing empty text.
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
 public class EmptyTextDescription extends TextDescription {
   private static final Description INSTANCE = new EmptyTextDescription();
 

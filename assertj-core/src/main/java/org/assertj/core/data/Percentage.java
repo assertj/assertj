@@ -17,11 +17,9 @@ package org.assertj.core.data;
 
 import static org.assertj.core.util.Preconditions.checkArgument;
 
-/**
- * A positive percentage value.
- *
- * @author Alexander Bishcof
- */
+/// A positive percentage value.
+///
+/// @author Alexander Bishcof
 public final class Percentage {
 
   /** The percentage value. */

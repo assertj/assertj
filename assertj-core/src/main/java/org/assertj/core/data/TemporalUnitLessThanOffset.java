@@ -18,10 +18,9 @@ package org.assertj.core.data;
 import java.time.temporal.Temporal;
 import java.time.temporal.TemporalUnit;
 
-/**
- * {@link TemporalUnitOffset} with strict less than condition.
- * @since 3.7.0
- */
+/// [TemporalUnitOffset] with strict less than condition.
+///
+/// @since 3.7.0
 public class TemporalUnitLessThanOffset extends TemporalUnitOffset {
 
   /**
@@ -45,9 +44,7 @@ public class TemporalUnitLessThanOffset extends TemporalUnitOffset {
     return getDifference(temporal1, temporal2) >= value;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public String getBeyondOffsetDifferenceDescription(Temporal temporal1, Temporal temporal2) {
     return "by less than " + super.getBeyondOffsetDifferenceDescription(temporal1, temporal2);
