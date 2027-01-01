@@ -15,21 +15,17 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@code CharSequence} matches given regular
- * expression.
- *
- * @author Libor Ondrusek
- */
+/// Creates an error message indicating that an assertion that verifies that a `CharSequence` matches given regular
+/// expression.
+///
+/// @author Libor Ondrusek
 public class ShouldHaveMessageMatchingRegex extends BasicErrorMessageFactory {
 
-  /**
-   * Creates an error for a throwable message not matching a regex.
-   *
-   * @param actual the actual throwable
-   * @param regex the expected regular expression
-   * @return the error message factory
-   */
+  /// Creates an error for a throwable message not matching a regex.
+  ///
+  /// @param actual the actual throwable
+  /// @param regex the expected regular expression
+  /// @return the error message factory
   public static ErrorMessageFactory shouldHaveMessageMatchingRegex(Throwable actual, CharSequence regex) {
     return new ShouldHaveMessageMatchingRegex(actual, regex);
   }

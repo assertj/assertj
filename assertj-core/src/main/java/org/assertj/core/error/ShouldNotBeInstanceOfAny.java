@@ -15,12 +15,10 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that an object is not an instance of one or more types
- * failed.
- * 
- * @author Nicolas François
- */
+/// Creates an error message indicating that an assertion that verifies that an object is not an instance of one or more
+/// types failed.
+///
+/// @author Nicolas François
 public class ShouldNotBeInstanceOfAny extends BasicErrorMessageFactory {
 
   /// Creates a new [ShouldNotBeInstanceOfAny].

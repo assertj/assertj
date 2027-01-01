@@ -15,12 +15,10 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion - that verifies that size of a value is
- * between two given values - failed.
- *
- * @author Martin Tarjányi
- */
+/// Creates an error message indicating that an assertion - that verifies that size of a value is
+/// between two given values - failed.
+///
+/// @author Martin Tarjányi
 public class ShouldHaveSizeBetween extends BasicErrorMessageFactory {
 
   /// Creates a new [ShouldHaveSizeBetween].

@@ -18,34 +18,28 @@ package org.assertj.core.error;
 import java.io.File;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link File} or {@link Path} is an
- * existing directory failed
- *
- * @author Yvonne Wang
- * @author Francis Galiegue
- */
+/// Creates an error message indicating that an assertion that verifies that a [File] or [Path] is an
+/// existing directory failed
+///
+/// @author Yvonne Wang
+/// @author Francis Galiegue
 public class ShouldBeDirectory extends BasicErrorMessageFactory {
 
   private static final String PATH_SHOULD_BE_DIRECTORY = "%nExpecting path:%n  %s%nto be a directory.";
   private static final String FILE_SHOULD_BE_DIRECTORY = "%nExpecting file:%n  %s%nto be an existing directory.";
 
-  /**
-   * Creates an error for a path expected to be a directory.
-   *
-   * @param actual the actual path
-   * @return the error message factory
-   */
+  /// Creates an error for a path expected to be a directory.
+  ///
+  /// @param actual the actual path
+  /// @return the error message factory
   public static ErrorMessageFactory shouldBeDirectory(final Path actual) {
     return new ShouldBeDirectory(actual);
   }
 
-  /**
-   * Creates an error for a file expected to be a directory.
-   *
-   * @param actual the actual file
-   * @return the error message factory
-   */
+  /// Creates an error for a file expected to be a directory.
+  ///
+  /// @param actual the actual file
+  /// @return the error message factory
   public static ErrorMessageFactory shouldBeDirectory(final File actual) {
     return new ShouldBeDirectory(actual);
   }

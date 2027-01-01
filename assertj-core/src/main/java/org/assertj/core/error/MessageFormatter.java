@@ -31,11 +31,9 @@ import org.assertj.core.presentation.StandardRepresentation;
 public class MessageFormatter {
   private static final MessageFormatter INSTANCE = new MessageFormatter();
 
-  /**
-   * Returns the shared message formatter.
-   *
-   * @return the shared formatter
-   */
+  /// Returns the shared message formatter.
+  ///
+  /// @return the shared formatter
   public static MessageFormatter instance() {
     return INSTANCE;
   }

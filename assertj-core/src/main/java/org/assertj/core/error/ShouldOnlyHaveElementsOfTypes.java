@@ -28,14 +28,12 @@ public class ShouldOnlyHaveElementsOfTypes extends BasicErrorMessageFactory {
   private final Class<?>[] types;
   private final Iterable<?> nonMatchingElements;
 
-  /**
-   * Creates a new <code>{@link ShouldOnlyHaveElementsOfTypes}</code>.
-   * 
-   * @param actual the object value in the failed assertion.
-   * @param types the expected classes and interfaces.
-   * @param mismatches elements that are not an instance of one of the given types.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldOnlyHaveElementsOfTypes].
+  ///
+  /// @param actual the object value in the failed assertion.
+  /// @param types the expected classes and interfaces.
+  /// @param mismatches elements that are not an instance of one of the given types.
+  /// @return the created `ErrorMessageFactory`.
   public static ShouldOnlyHaveElementsOfTypes shouldOnlyHaveElementsOfTypes(Object actual, Class<?>[] types,
                                                                             Iterable<?> mismatches) {
     return new ShouldOnlyHaveElementsOfTypes(actual, types, mismatches);

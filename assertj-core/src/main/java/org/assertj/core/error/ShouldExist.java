@@ -18,12 +18,10 @@ package org.assertj.core.error;
 import java.io.File;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link File} or {@link Path} exists
- * failed.
- *
- * @author Yvonne Wang
- */
+/// Creates an error message indicating that an assertion that verifies that a [File] or [Path] exists
+/// failed.
+///
+/// @author Yvonne Wang
 public class ShouldExist extends BasicErrorMessageFactory {
 
   private static final String PATH_SHOULD_EXIST = "%nExpecting path:%n  %s%nto exist (symbolic links were followed).";
@@ -38,22 +36,18 @@ public class ShouldExist extends BasicErrorMessageFactory {
     return new ShouldExist(actual);
   }
 
-  /**
-   * Creates an error for a path expected to exist.
-   *
-   * @param actual the actual path
-   * @return the error message factory
-   */
+  /// Creates an error for a path expected to exist.
+  ///
+  /// @param actual the actual path
+  /// @return the error message factory
   public static ErrorMessageFactory shouldExist(final Path actual) {
     return new ShouldExist(actual, true);
   }
 
-  /**
-   * Creates an error for a path expected to exist without following links.
-   *
-   * @param actual the actual path
-   * @return the error message factory
-   */
+  /// Creates an error for a path expected to exist without following links.
+  ///
+  /// @param actual the actual path
+  /// @return the error message factory
   public static ErrorMessageFactory shouldExistNoFollowLinks(final Path actual) {
     return new ShouldExist(actual, false);
   }

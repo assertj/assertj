@@ -17,23 +17,20 @@ package org.assertj.core.error;
 
 import java.util.Objects;
 
-/**
- * Immutable class modeling the actual and expected elements at a given index.
- */
+/// Immutable class modeling the actual and expected elements at a given index.
 public class IndexedDiff {
-  /** The actual differing value. */
+  /// The actual differing value.
   public final Object actual;
-  /** The expected differing value. */
+  /// The expected differing value.
   public final Object expected;
-  /** The index where the difference occurred. */
+  /// The index where the difference occurred.
   public final int index;
 
-  /**
-   * Create a {@link IndexedDiff}.
-   * @param actual the actual value of the diff.
-   * @param expected the expected value of the diff.
-   * @param index the index the diff occurred at.
-   */
+  /// Create a [IndexedDiff].
+  ///
+  /// @param actual the actual value of the diff.
+  /// @param expected the expected value of the diff.
+  /// @param index the index the diff occurred at.
   public IndexedDiff(Object actual, Object expected, int index) {
     this.actual = actual;
     this.expected = expected;

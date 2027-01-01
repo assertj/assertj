@@ -34,14 +34,12 @@ public class ShouldBeGreater extends BasicErrorMessageFactory {
     return new ShouldBeGreater(actual, other, StandardComparisonStrategy.instance());
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeGreater}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param other the value used in the failed assertion to compare the actual value to.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeGreater].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeGreater(Object actual, Object other, ComparisonStrategy comparisonStrategy) {
     return new ShouldBeGreater(actual, other, comparisonStrategy);
   }

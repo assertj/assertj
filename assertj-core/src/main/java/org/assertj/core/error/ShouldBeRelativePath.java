@@ -18,10 +18,8 @@ package org.assertj.core.error;
 import java.io.File;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a <code>{@link File}</code> or a
- * {@link Path} is a relative path failed.
- */
+/// Creates an error message indicating that an assertion that verifies that a [File] or a
+/// [Path] is a relative path failed.
 public class ShouldBeRelativePath extends BasicErrorMessageFactory {
 
   private static final String SHOULD_BE_RELATIVE_PATH = "%nExpecting actual:%n  %s%nto be a relative path.";
@@ -34,12 +32,10 @@ public class ShouldBeRelativePath extends BasicErrorMessageFactory {
     return new ShouldBeRelativePath(actual);
   }
 
-  /**
-   * Creates an error for a path expected to be relative.
-   *
-   * @param actual the actual path
-   * @return the error message factory
-   */
+  /// Creates an error for a path expected to be relative.
+  ///
+  /// @param actual the actual path
+  /// @return the error message factory
   public static ErrorMessageFactory shouldBeRelativePath(final Path actual) {
     return new ShouldBeRelativePath(actual);
   }

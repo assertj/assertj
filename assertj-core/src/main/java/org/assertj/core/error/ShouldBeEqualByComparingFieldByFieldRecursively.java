@@ -24,19 +24,17 @@ import org.assertj.core.api.recursive.comparison.ComparisonDifference;
 import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguration;
 import org.assertj.core.presentation.Representation;
 
-/** Creates errors for recursive field-by-field comparison failures. */
+/// Creates errors for recursive field-by-field comparison failures.
 public class ShouldBeEqualByComparingFieldByFieldRecursively extends BasicErrorMessageFactory {
 
-  /**
-   * Creates an error from recursive comparison differences.
-   *
-   * @param actual the actual object
-   * @param other the expected object
-   * @param differences the comparison differences
-   * @param recursiveComparisonConfiguration the comparison configuration
-   * @param representation the value representation
-   * @return the error message factory
-   */
+  /// Creates an error from recursive comparison differences.
+  ///
+  /// @param actual the actual object
+  /// @param other the expected object
+  /// @param differences the comparison differences
+  /// @param recursiveComparisonConfiguration the comparison configuration
+  /// @param representation the value representation
+  /// @return the error message factory
   public static ErrorMessageFactory shouldBeEqualByComparingFieldByFieldRecursively(Object actual, Object other,
                                                                                     List<ComparisonDifference> differences,
                                                                                     RecursiveComparisonConfiguration recursiveComparisonConfiguration,

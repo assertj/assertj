@@ -15,22 +15,19 @@
  */
 package org.assertj.core.error;
 
-/** .
- * Creates an error message indicating that an assertion
- * that verifies that a {@link Throwable} have a certain cause
- * reference
- *
- * @author weiyilei
- */
+/// .
+/// Creates an error message indicating that an assertion
+/// that verifies that a [Throwable] have a certain cause
+/// reference
+///
+/// @author weiyilei
 public class ShouldHaveCauseReference extends BasicErrorMessageFactory {
 
-  /**
-   * Creates an error for a throwable with the wrong cause reference.
-   *
-   * @param actualCause the actual cause
-   * @param expectedCause the expected cause
-   * @return the error message factory
-   */
+  /// Creates an error for a throwable with the wrong cause reference.
+  ///
+  /// @param actualCause the actual cause
+  /// @param expectedCause the expected cause
+  /// @return the error message factory
   public static ErrorMessageFactory shouldHaveCauseReference(Throwable actualCause, Throwable expectedCause) {
     return actualCause == null
         ? new ShouldHaveCauseReference(expectedCause)

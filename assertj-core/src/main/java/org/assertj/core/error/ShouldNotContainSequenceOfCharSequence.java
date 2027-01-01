@@ -18,34 +18,28 @@ package org.assertj.core.error;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that {@link CharSequence} does not contain
- * a sequence of several {@code CharSequence} in order failed.
- */
+/// Creates an error message indicating that an assertion that verifies that [CharSequence] does not contain
+/// a sequence of several `CharSequence` in order failed.
 public class ShouldNotContainSequenceOfCharSequence extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new {@link ShouldNotContainSequenceOfCharSequence}.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param sequence the sequence of {@link CharSequence} expected not to be in {@code actual}.
-   * @param index the index where the sequence was found in {@code actual}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@link ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotContainSequenceOfCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the sequence of [CharSequence] expected not to be in `actual`.
+  /// @param index the index where the sequence was found in `actual`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created [ErrorMessageFactory].
   public static ErrorMessageFactory shouldNotContainSequence(CharSequence actual, CharSequence[] sequence, int index,
                                                              ComparisonStrategy comparisonStrategy) {
     return new ShouldNotContainSequenceOfCharSequence(actual, sequence, index, comparisonStrategy);
   }
 
-  /**
-   * Creates a new {@link ShouldNotContainSequenceOfCharSequence}.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param sequence the sequence of {@link CharSequence} expected not to be in {@code actual}.
-   * @param index the index where the sequence was found in {@code actual}.
-   * @return the created {@link ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotContainSequenceOfCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the sequence of [CharSequence] expected not to be in `actual`.
+  /// @param index the index where the sequence was found in `actual`.
+  /// @return the created [ErrorMessageFactory].
   public static ErrorMessageFactory shouldNotContainSequence(CharSequence actual, CharSequence[] sequence, int index) {
     return new ShouldNotContainSequenceOfCharSequence(actual, sequence, index, StandardComparisonStrategy.instance());
   }

@@ -15,11 +15,9 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message that indicates an assertion that verifies that an object is not {@code null} failed.
- *
- * @author Alex Ruiz
- */
+/// Creates an error message that indicates an assertion that verifies that an object is not `null` failed.
+///
+/// @author Alex Ruiz
 public class ShouldNotBeNull extends BasicErrorMessageFactory {
 
   private static final ShouldNotBeNull INSTANCE = new ShouldNotBeNull("%nExpecting actual not to be null");

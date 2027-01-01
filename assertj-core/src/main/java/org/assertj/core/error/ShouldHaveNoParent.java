@@ -18,11 +18,9 @@ package org.assertj.core.error;
 import java.io.File;
 import java.nio.file.Path;
 
-/**
- * Creates an error message when a {@code File} should not have a parent.
- * 
- * @author Jean-Christophe Gay
- */
+/// Creates an error message when a `File` should not have a parent.
+///
+/// @author Jean-Christophe Gay
 public class ShouldHaveNoParent extends BasicErrorMessageFactory {
 
   private static final String PATH_HAS_PARENT = "%nExpected actual path:%n  %s%n not to have a parent, but parent was:%n  %s";
@@ -37,12 +35,10 @@ public class ShouldHaveNoParent extends BasicErrorMessageFactory {
     return new ShouldHaveNoParent(actual);
   }
 
-  /**
-   * Creates an error for a path unexpectedly having a parent.
-   *
-   * @param actual the actual path
-   * @return the error message factory
-   */
+  /// Creates an error for a path unexpectedly having a parent.
+  ///
+  /// @param actual the actual path
+  /// @return the error message factory
   public static ShouldHaveNoParent shouldHaveNoParent(Path actual) {
     return new ShouldHaveNoParent(actual);
   }

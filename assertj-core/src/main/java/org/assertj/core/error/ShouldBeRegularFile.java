@@ -17,19 +17,14 @@ package org.assertj.core.error;
 
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Path} is a regular file has failed.
- *
- */
+/// Creates an error message indicating that an assertion that verifies that a [Path] is a regular file has failed.
 public class ShouldBeRegularFile extends BasicErrorMessageFactory {
   private static final String SHOULD_BE_REGULAR_FILE = "%nExpecting path:%n  %s%nto be a regular file.";
 
-  /**
-   * Creates an error for a path expected to be a regular file.
-   *
-   * @param actual the actual path
-   * @return the error message factory
-   */
+  /// Creates an error for a path expected to be a regular file.
+  ///
+  /// @param actual the actual path
+  /// @return the error message factory
   public static ErrorMessageFactory shouldBeRegularFile(final Path actual) {
     return new ShouldBeRegularFile(actual);
   }

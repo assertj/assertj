@@ -17,11 +17,9 @@ package org.assertj.core.error;
 
 import java.nio.file.Path;
 
-/**
- * Assertion error message delivered when a {@link Path} is not normalized
- *
- * @see Path#normalize()
- */
+/// Assertion error message delivered when a [Path] is not normalized
+///
+/// @see Path#normalize()
 public class ShouldBeNormalized extends BasicErrorMessageFactory {
   private static final String SHOULD_BE_NORMALIZED = "Expected path:%n  %s%nto be normalized.";
 
@@ -29,12 +27,10 @@ public class ShouldBeNormalized extends BasicErrorMessageFactory {
     super(SHOULD_BE_NORMALIZED, actual);
   }
 
-  /**
-   * Creates an error for a path expected to be normalized.
-   *
-   * @param actual the actual path
-   * @return the error message factory
-   */
+  /// Creates an error for a path expected to be normalized.
+  ///
+  /// @param actual the actual path
+  /// @return the error message factory
   public static ErrorMessageFactory shouldBeNormalized(Path actual) {
     return new ShouldBeNormalized(actual);
   }

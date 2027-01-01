@@ -28,28 +28,24 @@ import java.util.List;
 /// @author Joel Costigliola
 public class ShouldContainRecursively extends BasicErrorMessageFactory {
 
-  /**
-   * Creates an error for a file directory tree missing a matching entry.
-   *
-   * @param actual the actual directory
-   * @param directoryContent the recursive directory content
-   * @param filterDescription the filter description
-   * @return the error message factory
-   */
+  /// Creates an error for a file directory tree missing a matching entry.
+  ///
+  /// @param actual the actual directory
+  /// @param directoryContent the recursive directory content
+  /// @param filterDescription the filter description
+  /// @return the error message factory
   public static ErrorMessageFactory directoryShouldContainRecursively(File actual, List<File> directoryContent,
                                                                       String filterDescription) {
     return new ShouldContainRecursively(actual, directoryContent.stream().map(File::toString).collect(toList()),
                                         filterDescription);
   }
 
-  /**
-   * Creates an error for a path directory tree missing a matching entry.
-   *
-   * @param actual the actual directory
-   * @param directoryContent the recursive directory content
-   * @param filterDescription the filter description
-   * @return the error message factory
-   */
+  /// Creates an error for a path directory tree missing a matching entry.
+  ///
+  /// @param actual the actual directory
+  /// @param directoryContent the recursive directory content
+  /// @param filterDescription the filter description
+  /// @return the error message factory
   public static ErrorMessageFactory directoryShouldContainRecursively(Path actual, List<Path> directoryContent,
                                                                       String filterDescription) {
     return new ShouldContainRecursively(actual, directoryContent.stream().map(Path::toString).collect(toList()),

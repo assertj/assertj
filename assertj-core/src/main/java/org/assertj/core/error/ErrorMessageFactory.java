@@ -26,29 +26,24 @@ import org.assertj.core.presentation.Representation;
 /// @author Alex Ruiz
 public interface ErrorMessageFactory {
 
-  /**
-   * Creates a new error message as a result of a failed assertion.
-   * @param description the description of the failed assertion.
-   * @param representation the representation used
-   * @return the created error message.
-   */
+  /// Creates a new error message as a result of a failed assertion.
+  ///
+  /// @param description the description of the failed assertion.
+  /// @param representation the representation used
+  /// @return the created error message.
   String create(Description description, Representation representation);
 
-  /**
-   * Creates an error message using the configured representation.
-   *
-   * @param d the assertion description
-   * @return the created error message
-   */
+  /// Creates an error message using the configured representation.
+  ///
+  /// @param d the assertion description
+  /// @return the created error message
   default String create(Description d) {
     return create(d, CONFIGURATION_PROVIDER.representation());
   }
 
-  /**
-   * Creates an error message without an assertion description.
-   *
-   * @return the created error message
-   */
+  /// Creates an error message without an assertion description.
+  ///
+  /// @return the created error message
   default String create() {
     return create(emptyDescription());
   }

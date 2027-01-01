@@ -32,17 +32,15 @@ import org.assertj.core.presentation.Representation;
 /// @author Alex Ruiz
 public class BasicErrorMessageFactory implements ErrorMessageFactory {
 
-  /** The error message format. */
+  /// The error message format.
   protected final String format;
-  /** The error message arguments. */
+  /// The error message arguments.
   protected final Object[] arguments;
 
-  /**
-   * Creates a new <code>{@link BasicErrorMessageFactory}</code>.
-   *
-   * @param format the format string.
-   * @param arguments arguments referenced by the format specifiers in the format string.
-   */
+  /// Creates a new [BasicErrorMessageFactory].
+  ///
+  /// @param format the format string.
+  /// @param arguments arguments referenced by the format specifiers in the format string.
   public BasicErrorMessageFactory(String format, Object... arguments) {
     this.format = format;
     this.arguments = arguments;

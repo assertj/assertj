@@ -15,12 +15,10 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that an object is not exactly an instance of some type
- * failed.
- * 
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that an object is not exactly an instance of
+/// some type failed.
+///
+/// @author Joel Costigliola
 public class ShouldNotBeExactlyInstanceOf extends BasicErrorMessageFactory {
 
   /// Creates a new [ShouldNotBeExactlyInstanceOf].

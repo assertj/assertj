@@ -23,15 +23,14 @@ import org.assertj.core.data.Offset;
 /// @author Chris Arnott
 public class ShouldNotBeEqualWithinOffset extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeEqualWithinOffset}</code>.
-   * @param <T> guarantees that the values used in this factory have the same type.
-   * @param actual the actual value in the failed assertion.
-   * @param expected the expected value in the failed assertion.
-   * @param offset the given positive offset.
-   * @param difference the effective difference between actual and expected.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotBeEqualWithinOffset].
+  ///
+  /// @param <T> guarantees that the values used in this factory have the same type.
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @param offset the given positive offset.
+  /// @param difference the effective difference between actual and expected.
+  /// @return the created `ErrorMessageFactory`.
   public static <T extends Number> ErrorMessageFactory shouldNotBeEqual(T actual, T expected, Offset<T> offset,
                                                                         Number difference) {
     return new ShouldNotBeEqualWithinOffset(actual, expected, offset, difference);

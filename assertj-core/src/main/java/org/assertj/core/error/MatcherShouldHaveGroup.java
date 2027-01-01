@@ -17,23 +17,19 @@ package org.assertj.core.error;
 
 import java.util.regex.Matcher;
 
-/**
- * Build error message when an {@link Matcher} should have a named or numbered group.
- *
- * @author Harry Dent
- */
+/// Build error message when an [Matcher] should have a named or numbered group.
+///
+/// @author Harry Dent
 public class MatcherShouldHaveGroup extends BasicErrorMessageFactory {
   private MatcherShouldHaveGroup(Matcher matcher, Object groupIdentifier) {
     super("%nExpecting %s to have group %s", matcher, groupIdentifier);
   }
 
-  /**
-   * Indicates that the provided {@link Matcher} was expected to have a named or numbered group.
-   *
-   * @param matcher the actual {@link Matcher} to test.
-   * @param groupIdentifier the group name or index
-   * @return an error message factory.
-   */
+  /// Indicates that the provided [Matcher] was expected to have a named or numbered group.
+  ///
+  /// @param matcher the actual [Matcher] to test.
+  /// @param groupIdentifier the group name or index
+  /// @return an error message factory.
   public static MatcherShouldHaveGroup shouldHaveGroup(Matcher matcher, Object groupIdentifier) {
     return new MatcherShouldHaveGroup(matcher, groupIdentifier);
   }

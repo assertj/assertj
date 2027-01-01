@@ -26,36 +26,30 @@ import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 /// @author Joel Costigliola
 public class ShouldBeAfter extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeAfter}</code>.
-   *
-   * @param actual             the actual value in the failed assertion.
-   * @param other              the value used in the failed assertion to compare the actual value to.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeAfter].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeAfter(Object actual, Object other, ComparisonStrategy comparisonStrategy) {
     return new ShouldBeAfter(actual, other, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeAfter}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param other  the value used in the failed assertion to compare the actual value to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeAfter].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeAfter(Object actual, Object other) {
     return new ShouldBeAfter(actual, other, StandardComparisonStrategy.instance());
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeAfter}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param year   the year to compare the actual date's year to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeAfter].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param year the year to compare the actual date's year to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeAfter(Date actual, int year) {
     return new ShouldBeAfter(actual, LocalDate.of(year, 1, 1), StandardComparisonStrategy.instance());
   }

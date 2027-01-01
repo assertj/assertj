@@ -149,39 +149,34 @@ public class AssertionErrorCreator {
     return assertionError;
   }
 
-  /**
-   * Creates an assertion error with the given message, printing a thread dump if the assertion info requests it.
-   *
-   * @param info the assertion information
-   * @param message the error message
-   * @return the assertion error
-   */
+  /// Creates an assertion error with the given message, printing a thread dump if the assertion info requests it.
+  ///
+  /// @param info the assertion information
+  /// @param message the error message
+  /// @return the assertion error
   public AssertionError assertionError(AssertionInfo info, String message) {
     var assertionError = assertionError(message);
     printThreadDumpIfNeeded(info);
     return assertionError;
   }
 
-  /**
-   * Creates an assertion error with actual and expected values, printing a thread dump if the assertion info requests it.
-   *
-   * @param info the assertion information, its representation is used to format the values
-   * @param message the error message
-   * @param actual the actual value
-   * @param expected the expected value
-   * @return the assertion error
-   */
+  /// Creates an assertion error with actual and expected values, printing a thread dump if the assertion info requests
+  /// it.
+  ///
+  /// @param info the assertion information, its representation is used to format the values
+  /// @param message the error message
+  /// @param actual the actual value
+  /// @param expected the expected value
+  /// @return the assertion error
   public AssertionError assertionError(AssertionInfo info, String message, Object actual, Object expected) {
     var assertionError = assertionError(message, actual, expected, info.representation());
     printThreadDumpIfNeeded(info);
     return assertionError;
   }
 
-  /**
-   * Returns a description of all current threads.
-   *
-   * @return the thread dump description
-   */
+  /// Returns a description of all current threads.
+  ///
+  /// @return the thread dump description
   public static String threadDumpDescription() {
     var lineSeparator = System.lineSeparator();
     var threadDumpDescription = new StringBuilder();
@@ -264,25 +259,21 @@ public class AssertionErrorCreator {
     }
   }
 
-  /**
-   * Creates an assertion error when an overriding message is configured.
-   *
-   * @param info     assertion information
-   * @return the assertion error or {@code null}
-   */
+  /// Creates an assertion error when an overriding message is configured.
+  ///
+  /// @param info assertion information
+  /// @return the assertion error or `null`
   public AssertionError errorWithOverriddenMessage(AssertionInfo info) {
     String overridingErrorMessage = info.overridingErrorMessage();
     if (isNullOrEmpty(overridingErrorMessage)) return null;
     return assertionError(info, DescriptionFormatter.instance().format(info.description()) + overridingErrorMessage);
   }
 
-  /**
-   * Creates the assertion error message.
-   *
-   * @param info           assertion information
-   * @param messageFactory the error message factory
-   * @return the assertion error message
-   */
+  /// Creates the assertion error message.
+  ///
+  /// @param info assertion information
+  /// @param messageFactory the error message factory
+  /// @return the assertion error message
   public String assertionErrorMessage(AssertionInfo info, ErrorMessageFactory messageFactory) {
     String overridingErrorMessage = info.overridingErrorMessage();
     return isNullOrEmpty(overridingErrorMessage)
@@ -290,13 +281,11 @@ public class AssertionErrorCreator {
         : DescriptionFormatter.instance().format(info.description()) + overridingErrorMessage;
   }
 
-  /**
-   * Creates a <code>{@link AssertionError}</code> for a {@link Throwable} class that was expected to be thrown.
-   *
-   * @param throwableClass the Throwable class that was expected to be thrown.
-   * @return the created <code>{@link AssertionError}</code>.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Creates a [AssertionError] for a [Throwable] class that was expected to be thrown.
+  ///
+  /// @param throwableClass the Throwable class that was expected to be thrown.
+  /// @return the created [AssertionError].
+  /// @since 2.6.0 / 3.6.0
   public AssertionError expectedThrowableNotThrown(Class<? extends Throwable> throwableClass) {
     return assertionError(format("%s should have been thrown", throwableClass.getSimpleName()));
   }
@@ -318,13 +307,11 @@ public class AssertionErrorCreator {
     return assertionError(info, assertionErrorMessage);
   }
 
-  /**
-   * Creates an assertion error for an equality failure.
-   *
-   * @param info          assertion information
-   * @param shouldBeEqual the equality error message
-   * @return the assertion error
-   */
+  /// Creates an assertion error for an equality failure.
+  ///
+  /// @param info assertion information
+  /// @param shouldBeEqual the equality error message
+  /// @return the assertion error
   public AssertionError assertionError(AssertionInfo info, ShouldBeEqual shouldBeEqual) {
     AssertionError error = errorWithOverriddenMessage(info);
     if (error != null) return error;
@@ -332,15 +319,13 @@ public class AssertionErrorCreator {
     return assertionError(info, message, shouldBeEqual.actual, shouldBeEqual.expected);
   }
 
-  /**
-   * Creates an assertion error with actual and expected values.
-   *
-   * @param info           assertion information
-   * @param messageFactory the error message factory
-   * @param actual         the actual value
-   * @param expected       the expected value
-   * @return the assertion error
-   */
+  /// Creates an assertion error with actual and expected values.
+  ///
+  /// @param info assertion information
+  /// @param messageFactory the error message factory
+  /// @param actual the actual value
+  /// @param expected the expected value
+  /// @return the assertion error
   public AssertionError assertionError(AssertionInfo info, ErrorMessageFactory messageFactory, Object actual, Object expected) {
     String assertionErrorMessage = assertionErrorMessage(info, messageFactory);
     return assertionError(info, assertionErrorMessage, actual, expected);

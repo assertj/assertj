@@ -19,11 +19,10 @@ import java.io.File;
 import java.io.InputStream;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a file/path has a given binary content failed.
- *
- * @author Olivier Michallat
- */
+/// Creates an error message indicating that an assertion that verifies that a file/path has a given binary content
+/// failed.
+///
+/// @author Olivier Michallat
 public class ShouldHaveBinaryContent extends BasicErrorMessageFactory {
 
   /// Creates a new [ShouldHaveBinaryContent].

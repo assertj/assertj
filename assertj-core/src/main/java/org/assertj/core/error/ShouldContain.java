@@ -71,26 +71,22 @@ public class ShouldContain extends BasicErrorMessageFactory {
     return new ShouldContain(actual, expected, notFound, StandardComparisonStrategy.instance(), groupTypeDescription);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContain}</code>.
-   *
-   * @param actual   the actual value in the failed assertion.
-   * @param expected values expected to be in {@code actual}.
-   * @param notFound the values in {@code expected} not found in {@code actual}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContain].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be in `actual`.
+  /// @param notFound the values in `expected` not found in `actual`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContain(Object actual, Object expected, Object notFound) {
     return shouldContain(actual, expected, notFound, StandardComparisonStrategy.instance());
   }
 
-  /**
-   * Creates an error for a file directory missing a matching entry.
-   *
-   * @param actual the actual directory
-   * @param directoryContent the directory content
-   * @param filterDescription the filter description
-   * @return the error message factory
-   */
+  /// Creates an error for a file directory missing a matching entry.
+  ///
+  /// @param actual the actual directory
+  /// @param directoryContent the directory content
+  /// @param filterDescription the filter description
+  /// @return the error message factory
   public static ErrorMessageFactory directoryShouldContain(File actual, List<File> directoryContent, String filterDescription) {
     return new ShouldContain(actual, toFileNames(directoryContent), filterDescription);
   }
@@ -102,14 +98,12 @@ public class ShouldContain extends BasicErrorMessageFactory {
                 .collect(toList());
   }
 
-  /**
-   * Creates an error for a path directory missing a matching entry.
-   *
-   * @param actual the actual directory
-   * @param directoryContent the directory content
-   * @param filterDescription the filter description
-   * @return the error message factory
-   */
+  /// Creates an error for a path directory missing a matching entry.
+  ///
+  /// @param actual the actual directory
+  /// @param directoryContent the directory content
+  /// @param filterDescription the filter description
+  /// @return the error message factory
   public static ErrorMessageFactory directoryShouldContain(Path actual, List<Path> directoryContent, String filterDescription) {
     return new ShouldContain(actual, toPathNames(directoryContent), filterDescription);
   }

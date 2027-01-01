@@ -18,13 +18,11 @@ package org.assertj.core.error;
 import java.io.File;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link File} or {@link Path} does not
- * exist failed.
- * 
- * @author Yvonne Wang
- * @author Francis Galiegue
- */
+/// Creates an error message indicating that an assertion that verifies that a [File] or [Path] does not
+/// exist failed.
+///
+/// @author Yvonne Wang
+/// @author Francis Galiegue
 public class ShouldNotExist extends BasicErrorMessageFactory {
 
   private static final String PATH_SHOULD_NOT_EXIST = "%nExpecting path:%n  %s%nnot to exist";
@@ -38,12 +36,10 @@ public class ShouldNotExist extends BasicErrorMessageFactory {
     return new ShouldNotExist(actual);
   }
 
-  /**
-   * Creates an error for a path expected not to exist.
-   *
-   * @param actual the actual path
-   * @return the error message factory
-   */
+  /// Creates an error for a path expected not to exist.
+  ///
+  /// @param actual the actual path
+  /// @return the error message factory
   public static ErrorMessageFactory shouldNotExist(final Path actual) {
     return new ShouldNotExist(actual);
   }

@@ -19,28 +19,24 @@ import static java.lang.System.lineSeparator;
 import static java.util.Objects.deepEquals;
 import static org.assertj.core.util.Objects.hashCodeFor;
 
-/**
- * Wrapper record for values that should have all lines indented in error messages.
- * <p>
- * When a value is wrapped with {@link #of(Object)}, each line of its string representation
- * will be indented with 2 spaces. This is useful for multi-line values where only the first line
- * would otherwise be indented.
- *
- * @param value the value
- */
+/// Wrapper record for values that should have all lines indented in error messages.
+///
+/// When a value is wrapped with [#of(Object)], each line of its string representation
+/// will be indented with 2 spaces. This is useful for multi-line values where only the first line
+/// would otherwise be indented.
+///
+/// @param value the value
 public record IndentWrapper(Object value) {
 
   private static final String INDENTATION = "  ";
 
-  /**
-   * Wraps a value so that all lines of its string representation will be indented in the error message.
-   * <p>
-   * This is useful for multi-line values in error messages. Without this wrapper, only the first line
-   * would be indented according to the format string, while subsequent lines would have no indentation.
-   *
-   * @param value the value to wrap for indentation
-   * @return an {@link IndentWrapper} instance
-   */
+  /// Wraps a value so that all lines of its string representation will be indented in the error message.
+  ///
+  /// This is useful for multi-line values in error messages. Without this wrapper, only the first line
+  /// would be indented according to the format string, while subsequent lines would have no indentation.
+  ///
+  /// @param value the value to wrap for indentation
+  /// @return an [IndentWrapper] instance
   public static IndentWrapper of(Object value) {
     return new IndentWrapper(value);
   }

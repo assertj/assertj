@@ -15,11 +15,9 @@
  */
 package org.assertj.core.error;
 
-/**
- * Build error message when a value should be present in an {@link java.util.Optional}.
- *
- * @author Jean-Christophe Gay
- */
+/// Build error message when a value should be present in an [java.util.Optional].
+///
+/// @author Jean-Christophe Gay
 public class OptionalShouldBePresent extends BasicErrorMessageFactory {
 
   private OptionalShouldBePresent(Object optional) {

@@ -29,69 +29,61 @@ import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.description.Description;
 import org.assertj.core.presentation.Representation;
 
-/**
- * Creates an <code>{@link AssertionError}</code> indicating that an assertion that verifies that two objects are equal
- * failed.
- * <p>
- * The built {@link AssertionError}'s message differentiates {@link #actual} and {@link #expected} description if their
- * string representation is the same (e.g. 42 float and 42 double). It also mentions the comparator in case of a custom
- * comparator is used (instead of equals method).
- *
- * @author Alex Ruiz
- * @author Yvonne Wang
- * @author Joel Costigliola
- */
+/// Creates an [AssertionError] indicating that an assertion that verifies that two objects are equal
+/// failed.
+///
+/// The built [AssertionError]'s message differentiates [#actual] and [#expected] description if their
+/// string representation is the same (e.g. 42 float and 42 double). It also mentions the comparator in case of a custom
+/// comparator is used (instead of equals method).
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
+/// @author Joel Costigliola
 public class ShouldBeEqual {
 
   private static final String EXPECTED_BUT_WAS_MESSAGE = "%nexpected: %s%n but was: %s";
   private static final String EXPECTED_BUT_WAS_MESSAGE_USING_COMPARATOR = EXPECTED_BUT_WAS_MESSAGE + "%n%s";
-  /** The actual value. */
+  /// The actual value.
   protected final Object actual;
-  /** The expected value. */
+  /// The expected value.
   protected final Object expected;
-  /** Whether the values have matching class names from different packages. */
+  /// Whether the values have matching class names from different packages.
   protected final boolean haveSameClassNameInDifferentPackages;
-  /** Formatter used to build the assertionError message. */
+  /// Formatter used to build the assertionError message.
   protected final MessageFormatter messageFormatter = MessageFormatter.instance();
-  /** Strategy used to compare the values. */
+  /// Strategy used to compare the values.
   protected final ComparisonStrategy comparisonStrategy;
   private final Representation representation;
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqual}</code>.
-   *
-   * @param actual         the actual value in the failed assertion.
-   * @param expected       the expected value in the failed assertion.
-   * @param representation the {@link Representation} used to format values.
-   * @return the created {@code AssertionErrorFactory}.
-   */
+  /// Creates a new [ShouldBeEqual].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @param representation the [Representation] used to format values.
+  /// @return the created `AssertionErrorFactory`.
   public static ShouldBeEqual shouldBeEqual(Object actual, Object expected, Representation representation) {
     return new ShouldBeEqual(actual, expected, StandardComparisonStrategy.instance(), representation);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqual}</code>.
-   *
-   * @param actual             the actual value in the failed assertion.
-   * @param expected           the expected value in the failed assertion.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to compare actual with expected.
-   * @param representation     the {@link Representation} used to format values.
-   * @return the created {@code AssertionErrorFactory}.
-   */
+  /// Creates a new [ShouldBeEqual].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to compare actual with expected.
+  /// @param representation the [Representation] used to format values.
+  /// @return the created `AssertionErrorFactory`.
   public static ShouldBeEqual shouldBeEqual(Object actual, Object expected,
                                             ComparisonStrategy comparisonStrategy,
                                             Representation representation) {
     return new ShouldBeEqual(actual, expected, comparisonStrategy, representation);
   }
 
-  /**
-   * Creates an equality error factory.
-   *
-   * @param actual the actual value
-   * @param expected the expected value
-   * @param comparisonStrategy the comparison strategy
-   * @param representation the value representation
-   */
+  /// Creates an equality error factory.
+  ///
+  /// @param actual the actual value
+  /// @param expected the expected value
+  /// @param comparisonStrategy the comparison strategy
+  /// @param representation the value representation
   protected ShouldBeEqual(Object actual, Object expected, ComparisonStrategy comparisonStrategy, Representation representation) {
     this.actual = actual;
     this.expected = expected;
@@ -100,25 +92,21 @@ public class ShouldBeEqual {
     this.haveSameClassNameInDifferentPackages = haveSameClassNameInDifferentPackages(actual, expected);
   }
 
-  /**
-   * Checks whether actual and expected have the same string representation.
-   *
-   * @return whether both representations are equal
-   */
+  /// Checks whether actual and expected have the same string representation.
+  ///
+  /// @return whether both representations are equal
   protected boolean actualAndExpectedHaveSameStringRepresentation() {
     return Objects.equals(representation.toStringOf(actual), representation.toStringOf(expected));
   }
 
-  /**
-   * Builds and returns an error message from the given description using {@link #expected} and {@link #actual} basic
-   * representation if their description differs otherwise use
-   * {@link #defaultDetailedErrorMessage(Description, Representation)} to represent them differently.
-   *
-   * @param description    the {@link Description} used to build the returned error message
-   * @param representation the {@link org.assertj.core.presentation.Representation} used to build String representation
-   *                       of actual and expected.
-   * @return the error message from description using {@link #expected} and {@link #actual} "smart" representation.
-   */
+  /// Builds and returns an error message from the given description using [#expected] and [#actual] basic
+  /// representation if their description differs otherwise use
+  /// [#defaultDetailedErrorMessage(Description, Representation)] to represent them differently.
+  ///
+  /// @param description the [Description] used to build the returned error message
+  /// @param representation the [org.assertj.core.presentation.Representation] used to build String representation
+  ///          of actual and expected.
+  /// @return the error message from description using [#expected] and [#actual] "smart" representation.
   protected String smartErrorMessage(Description description, Representation representation) {
     if (actualAndExpectedHaveSameStringRepresentation()) {
       // This happens, for example, when actual = 42f and expected = 42d, which will give this error:
@@ -160,26 +148,22 @@ public class ShouldBeEqual {
                                                               comparisonStrategy.asText(representation));
   }
 
-  /**
-   * Indents a multiline value representation.
-   *
-   * @param valueRepresentation the representation to indent
-   * @return the indented representation
-   */
+  /// Indents a multiline value representation.
+  ///
+  /// @param valueRepresentation the representation to indent
+  /// @return the indented representation
   protected String indent(String valueRepresentation) {
     return "%n%s".formatted(valueRepresentation).replace(lineSeparator(), lineSeparator() + "  ");
   }
 
-  /**
-   * Builds and returns an error message from description using {@link #detailedExpected()} and
-   * {@link #detailedActual()} detailed representation.
-   *
-   * @param description    the {@link Description} used to build the returned error message
-   * @param representation the {@link org.assertj.core.presentation.Representation} used to build String representation
-   *                       of actual and expected
-   * @return the error message from description using {@link #detailedExpected()} and {@link #detailedActual()}
-   * <b>detailed</b> representation.
-   */
+  /// Builds and returns an error message from description using [#detailedExpected()] and
+  /// [#detailedActual()] detailed representation.
+  ///
+  /// @param description the [Description] used to build the returned error message
+  /// @param representation the [org.assertj.core.presentation.Representation] used to build String representation
+  ///          of actual and expected
+  /// @return the error message from description using [#detailedExpected()] and
+  ///         [#detailedActual()] **detailed** representation.
   protected String defaultDetailedErrorMessage(Description description, Representation representation) {
     String actualRepresentation = detailedActual();
     String expectedRepresentation = detailedExpected();
@@ -194,20 +178,16 @@ public class ShouldBeEqual {
                                   actualRepresentation);
   }
 
-  /**
-   * Returns an unambiguous actual value representation.
-   *
-   * @return the detailed actual representation
-   */
+  /// Returns an unambiguous actual value representation.
+  ///
+  /// @return the detailed actual representation
   protected String detailedActual() {
     return representation.unambiguousToStringOf(actual, haveSameClassNameInDifferentPackages);
   }
 
-  /**
-   * Returns an unambiguous expected value representation.
-   *
-   * @return the detailed expected representation
-   */
+  /// Returns an unambiguous expected value representation.
+  ///
+  /// @return the detailed expected representation
   protected String detailedExpected() {
     return representation.unambiguousToStringOf(expected, haveSameClassNameInDifferentPackages);
   }

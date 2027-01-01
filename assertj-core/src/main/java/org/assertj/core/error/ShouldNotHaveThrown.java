@@ -15,14 +15,12 @@
  */
 package org.assertj.core.error;
 
-/** Creates errors for unexpected throwables. */
+/// Creates errors for unexpected throwables.
 public class ShouldNotHaveThrown extends BasicErrorMessageFactory {
-  /**
-   * Creates an error for an unexpected throwable.
-   *
-   * @param throwable the unexpected throwable
-   * @return the error message factory
-   */
+  /// Creates an error for an unexpected throwable.
+  ///
+  /// @param throwable the unexpected throwable
+  /// @return the error message factory
   public static ErrorMessageFactory shouldNotHaveThrown(Throwable throwable) {
     return new ShouldNotHaveThrown(throwable);
   }

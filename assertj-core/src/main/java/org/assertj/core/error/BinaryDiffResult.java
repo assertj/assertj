@@ -15,57 +15,47 @@
  */
 package org.assertj.core.error;
 
-/**
- * Value class to hold the result of comparing two binary streams.
- *
- * @author Olivier Michallat
- */
+/// Value class to hold the result of comparing two binary streams.
+///
+/// @author Olivier Michallat
 public class BinaryDiffResult {
   private static final int EOF = -1;
 
-  /** The offset of the first difference. */
+  /// The offset of the first difference.
   public final int offset;
-  /** The expected byte description. */
+  /// The expected byte description.
   public final String expected;
-  /** The actual byte description. */
+  /// The actual byte description.
   public final String actual;
 
-  /**
-   * Builds a new instance.
-   *
-   * @param offset the offset at which the difference occurred.
-   * @param expected the expected byte as an int in the range 0 to 255, or -1 for EOF.
-   * @param actual the actual byte in the same format.
-   */
+  /// Builds a new instance.
+  ///
+  /// @param offset the offset at which the difference occurred.
+  /// @param expected the expected byte as an int in the range 0 to 255, or -1 for EOF.
+  /// @param actual the actual byte in the same format.
   public BinaryDiffResult(int offset, int expected, int actual) {
     this.offset = offset;
     this.expected = describe(expected);
     this.actual = describe(actual);
   }
 
-  /**
-   * Checks whether no difference was found.
-   *
-   * @return whether no difference was found
-   */
+  /// Checks whether no difference was found.
+  ///
+  /// @return whether no difference was found
   public boolean hasNoDiff() {
     return offset == EOF;
   }
 
-  /**
-   * Checks whether a difference was found.
-   *
-   * @return whether a difference was found
-   */
+  /// Checks whether a difference was found.
+  ///
+  /// @return whether a difference was found
   public boolean hasDiff() {
     return !hasNoDiff();
   }
 
-  /**
-   * Creates a result indicating no difference.
-   *
-   * @return a no-difference result
-   */
+  /// Creates a result indicating no difference.
+  ///
+  /// @return a no-difference result
   public static BinaryDiffResult noDiff() {
     return new BinaryDiffResult(EOF, 0, 0);
   }

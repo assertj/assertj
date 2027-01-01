@@ -77,11 +77,11 @@ public class ShouldContainExactlyInAnyOrder extends BasicErrorMessageFactory {
     // @format:on
   }
 
-  /** Difference categories used to select the error format. */
+  /// Difference categories used to select the error format.
   public enum ErrorType {
-    /** Only expected elements were missing. */
+    /// Only expected elements were missing.
     NOT_FOUND_ONLY,
-    /** Only unexpected elements were present. */
+    /// Only unexpected elements were present.
     NOT_EXPECTED_ONLY
   }
 }

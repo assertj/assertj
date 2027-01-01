@@ -15,10 +15,9 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Throwable} have certain message failed.
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a [Throwable] have certain message failed.
+///
+/// @author Joel Costigliola
 public class ShouldHaveMessage extends BasicErrorMessageFactory {
 
   /// Creates a new [ShouldHaveMessage].

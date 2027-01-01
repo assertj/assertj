@@ -21,19 +21,19 @@ package org.assertj.core.error;
 /// @author hezean
 public class ShouldBeNumeric extends BasicErrorMessageFactory {
 
-  /** Numeric types supported by this error factory. */
+  /// Numeric types supported by this error factory.
   public enum NumericType {
-    /** Byte values. */
+    /// Byte values.
     BYTE("byte"),
-    /** Short values. */
+    /// Short values.
     SHORT("short"),
-    /** Integer values. */
+    /// Integer values.
     INTEGER("int"),
-    /** Long values. */
+    /// Long values.
     LONG("long"),
-    /** Float values. */
+    /// Float values.
     FLOAT("float"),
-    /** Double values. */
+    /// Double values.
     DOUBLE("double");
 
     private final String typeName;

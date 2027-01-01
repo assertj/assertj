@@ -15,12 +15,10 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Throwable} have a cause
- * <b>exactly</b> instance of a certain type.
- * 
- * @author Jean-Christophe Gay
- */
+/// Creates an error message indicating that an assertion that verifies that a [Throwable] have a
+/// cause **exactly** instance of a certain type.
+///
+/// @author Jean-Christophe Gay
 public class ShouldHaveCauseExactlyInstance extends BasicErrorMessageFactory {
 
   /// Creates a new [BasicErrorMessageFactory].

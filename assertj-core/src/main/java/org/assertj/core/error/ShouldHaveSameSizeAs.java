@@ -15,11 +15,9 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a value have certain size failed.
- *
- * @author Nicolas François
- */
+/// Creates an error message indicating that an assertion that verifies that a value have certain size failed.
+///
+/// @author Nicolas François
 public class ShouldHaveSameSizeAs extends BasicErrorMessageFactory {
 
   /// Creates a new [ShouldHaveSameSizeAs].
