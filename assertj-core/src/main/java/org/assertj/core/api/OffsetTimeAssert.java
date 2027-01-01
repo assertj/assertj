@@ -17,7 +17,7 @@ package org.assertj.core.api;
 
 import java.time.OffsetTime;
 
-/** Assertions for offset time values. */
+/// Assertions for offset time values.
 public class OffsetTimeAssert extends AbstractOffsetTimeAssert<OffsetTimeAssert> {
 
   /// Creates a new [org.assertj.core.api.OffsetTimeAssert].

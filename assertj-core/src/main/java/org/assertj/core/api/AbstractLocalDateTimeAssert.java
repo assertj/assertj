@@ -33,375 +33,388 @@ import static org.assertj.core.util.Preconditions.checkArgument;
 import java.time.LocalDateTime;
 import java.time.Month;
 import java.time.chrono.ChronoLocalDateTime;
-import java.time.format.DateTimeParseException;
-import java.time.temporal.TemporalUnit;
 import java.util.Arrays;
-import java.util.Comparator;
 
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.data.TemporalUnitOffset;
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Assertions for {@link LocalDateTime} type from new Date &amp; Time API introduced in Java 8.
- *
- * @param <SELF> the "self" type of this assertion class.
- * @author Paweł Stawicki
- * @author Joel Costigliola
- * @author Marcin Zajączkowski
- * @author Nikolaos Georgiou
- */
+/// Assertions for [LocalDateTime] type from new Date & Time API introduced in Java 8.
+///
+/// @author Paweł Stawicki
+/// @author Joel Costigliola
+/// @author Marcin Zajączkowski
+/// @author Nikolaos Georgiou
+/// @param <SELF> the "self" type of this assertion class.
 public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDateTimeAssert<SELF>> extends
     AbstractTemporalAssert<SELF, LocalDateTime> {
 
   private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = timeLineComparisonStrategy(ChronoLocalDateTime.timeLineOrder(),
                                                                                                    "ChronoLocalDateTime.timeLineOrder()");
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.api.AbstractLocalDateTimeAssert}</code>.
-   *
-   * @param selfType the "self type"
-   * @param actual   the actual value to verify
-   */
+  /// Creates a new [org.assertj.core.api.AbstractLocalDateTimeAssert].
+  ///
+  /// @param selfType the "self type"
+  /// @param actual the actual value to verify
   protected AbstractLocalDateTimeAssert(LocalDateTime actual, Class<?> selfType) {
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the actual {@code LocalDateTime} is <b>strictly</b> before the given one according to the {@link ChronoLocalDateTime#timeLineOrder()} comparator
-   * which is consistent with {@link LocalDateTime#isBefore(ChronoLocalDateTime)}.
-   * <p>
-   * {@link ChronoLocalDateTime#timeLineOrder()} compares {@code LocalDateTime} in time-line order <b>ignoring the chronology</b>, this is equivalent to comparing the epoch-day and nano-of-day.
-   * <p>
-   * This behaviour can be overridden by {@link AbstractLocalDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2000-01-01T23:59:59")).isBefore(parse("2000-01-02T00:00:00"));</code></pre>
-   *
-   * @param other the given {@link LocalDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is not strictly before the given one.
-   */
+  /// Verifies that the actual `LocalDateTime` is **strictly** before the given one according to the
+  /// [ChronoLocalDateTime#timeLineOrder()] comparator which is consistent with
+  /// [LocalDateTime#isBefore(ChronoLocalDateTime)].
+  ///
+  /// [ChronoLocalDateTime#timeLineOrder()] compares `LocalDateTime` in time-line order **ignoring the chronology**,
+  /// this is equivalent to comparing the epoch-day and nano-of-day.
+  ///
+  /// This behaviour can be overridden by [AbstractLocalDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2000-01-01T23:59:59")).isBefore(parse("2000-01-02T00:00:00"));
+  /// ```
+  ///
+  /// @param other the given [LocalDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws IllegalArgumentException if other `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not strictly before the given one.
   public SELF isBefore(LocalDateTime other) {
     assertLocalDateTimeParameterIsNotNull(other);
     return executeAssertion(() -> assertIsBefore(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Same assertion as {@link #isBefore(LocalDateTime)} but the {@link LocalDateTime} is built from given String, which
-   * must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME"
-   * >ISO LocalDateTime format</a> to allow calling {@link LocalDateTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String in comparison to avoid writing the code to perform the conversion
-   * assertThat(parse("2000-01-01T23:59:59")).isBefore("2000-01-02T00:00:00");</code></pre>
-   *
-   * @param localDateTimeAsString String representing a {@link LocalDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDateTime}.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is not strictly before the {@link LocalDateTime} built
-   *                                  from given String.
-   */
+  /// Same assertion as [#isBefore(LocalDateTime)] but the [LocalDateTime] is built from given String, which must follow
+  /// [ISO LocalDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME)
+  /// to allow calling [LocalDateTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String in comparison to avoid writing the code to perform the conversion
+  /// assertThat(parse("2000-01-01T23:59:59")).isBefore("2000-01-02T00:00:00");
+  /// ```
+  ///
+  /// @param localDateTimeAsString String representing a [LocalDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDateTime].
+  /// @throws AssertionError if the actual `LocalDateTime` is not strictly before the [LocalDateTime] built
+  ///           from given String.
   public SELF isBefore(String localDateTimeAsString) {
     assertLocalDateTimeAsStringParameterIsNotNull(localDateTimeAsString);
     return isBefore(parse(localDateTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@code LocalDateTime} is before or equals to the given one according to the {@link ChronoLocalDateTime#timeLineOrder()} comparator
-   * which is consistent with {@link LocalDateTime#isBefore(ChronoLocalDateTime)}.
-   * <p>
-   * {@link ChronoLocalDateTime#timeLineOrder()} compares {@code LocalDateTime} in time-line order <b>ignoring the chronology</b>, this is equivalent to comparing the epoch-day and nano-of-day.
-   * <p>
-   * This behaviour can be overridden by {@link AbstractLocalDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2000-01-01T23:59:59")).isBeforeOrEqualTo(parse("2000-01-01T23:59:59"))
-   *                                         .isBeforeOrEqualTo(parse("2000-01-02T00:00:00"));</code></pre>
-   *
-   * @param other the given {@link LocalDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is not before or equals to the given one.
-   */
+  /// Verifies that the actual `LocalDateTime` is before or equals to the given one according to the
+  /// [ChronoLocalDateTime#timeLineOrder()] comparator which is consistent with
+  /// [LocalDateTime#isBefore(ChronoLocalDateTime)].
+  ///
+  /// [ChronoLocalDateTime#timeLineOrder()] compares `LocalDateTime` in time-line order **ignoring the chronology**,
+  /// this is equivalent to comparing the epoch-day and nano-of-day.
+  ///
+  /// This behaviour can be overridden by [AbstractLocalDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2000-01-01T23:59:59")).isBeforeOrEqualTo(parse("2000-01-01T23:59:59"))
+  ///                                         .isBeforeOrEqualTo(parse("2000-01-02T00:00:00"));
+  /// ```
+  ///
+  /// @param other the given [LocalDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws IllegalArgumentException if other `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not before or equals to the given one.
   public SELF isBeforeOrEqualTo(LocalDateTime other) {
     assertLocalDateTimeParameterIsNotNull(other);
     return executeAssertion(() -> assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Same assertion as {@link #isBeforeOrEqualTo(LocalDateTime)} but the {@link LocalDateTime} is built from given
-   * String, which must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME"
-   * >ISO LocalDateTime format</a> to allow calling {@link LocalDateTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String in comparison to avoid conversion
-   * assertThat(parse("2000-01-01T23:59:59")).isBeforeOrEqualTo("2000-01-01T23:59:59")
-   *                                         .isBeforeOrEqualTo("2000-01-02T00:00:00");</code></pre>
-   *
-   * @param localDateTimeAsString String representing a {@link LocalDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDateTime}.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is not before or equals to the {@link LocalDateTime}
-   *                                  built from given String.
-   */
+  /// Same assertion as [#isBeforeOrEqualTo(LocalDateTime)] but the [LocalDateTime] is built from given String, which
+  /// must follow
+  /// [ISO LocalDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME)
+  /// to allow calling [LocalDateTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String in comparison to avoid conversion
+  /// assertThat(parse("2000-01-01T23:59:59")).isBeforeOrEqualTo("2000-01-01T23:59:59")
+  ///                                         .isBeforeOrEqualTo("2000-01-02T00:00:00");
+  /// ```
+  ///
+  /// @param localDateTimeAsString String representing a [LocalDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDateTime].
+  /// @throws AssertionError if the actual `LocalDateTime` is not before or equals to the [LocalDateTime]
+  ///           built from given String.
   public SELF isBeforeOrEqualTo(String localDateTimeAsString) {
     assertLocalDateTimeAsStringParameterIsNotNull(localDateTimeAsString);
     return isBeforeOrEqualTo(parse(localDateTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@code LocalDateTime} is after or equals to the given one according to the {@link ChronoLocalDateTime#timeLineOrder()} comparator
-   * which is consistent with {@link LocalDateTime#isAfter(ChronoLocalDateTime)}.
-   * <p>
-   * {@link ChronoLocalDateTime#timeLineOrder()} compares {@code LocalDateTime} in time-line order <b>ignoring the chronology</b>, this is equivalent to comparing the epoch-day and nano-of-day.
-   * <p>
-   * This behaviour can be overridden by {@link AbstractLocalDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2000-01-01T00:00:00")).isAfterOrEqualTo(parse("2000-01-01T00:00:00"))
-   *                                         .isAfterOrEqualTo(parse("1999-12-31T23:59:59"));</code></pre>
-   *
-   * @param other the given {@link LocalDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is not after or equals to the given one.
-   */
+  /// Verifies that the actual `LocalDateTime` is after or equals to the given one according to the
+  /// [ChronoLocalDateTime#timeLineOrder()] comparator which is consistent with
+  /// [LocalDateTime#isAfter(ChronoLocalDateTime)].
+  ///
+  /// [ChronoLocalDateTime#timeLineOrder()] compares `LocalDateTime` in time-line order **ignoring the chronology**,
+  /// this is equivalent to comparing the epoch-day and nano-of-day.
+  ///
+  /// This behaviour can be overridden by [AbstractLocalDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2000-01-01T00:00:00")).isAfterOrEqualTo(parse("2000-01-01T00:00:00"))
+  ///                                         .isAfterOrEqualTo(parse("1999-12-31T23:59:59"));
+  /// ```
+  ///
+  /// @param other the given [LocalDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws IllegalArgumentException if other `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not after or equals to the given one.
   public SELF isAfterOrEqualTo(LocalDateTime other) {
     assertLocalDateTimeParameterIsNotNull(other);
     return executeAssertion(() -> assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Same assertion as {@link #isAfterOrEqualTo(LocalDateTime)} but the {@link LocalDateTime} is built from given
-   * String, which must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME"
-   * >ISO LocalDateTime format</a> to allow calling {@link LocalDateTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String in comparison to avoid conversion
-   * assertThat(parse("2000-01-01T00:00:00")).isAfterOrEqualTo("2000-01-01T00:00:00")
-   *                                         .isAfterOrEqualTo("1999-12-31T23:59:59");</code></pre>
-   *
-   * @param localDateTimeAsString String representing a {@link LocalDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDateTime}.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is not after or equals to the {@link LocalDateTime}
-   *                                  built from given String.
-   */
+  /// Same assertion as [#isAfterOrEqualTo(LocalDateTime)] but the [LocalDateTime] is built from given String, which
+  /// must follow
+  /// [ISO LocalDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME)
+  /// to allow calling [LocalDateTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String in comparison to avoid conversion
+  /// assertThat(parse("2000-01-01T00:00:00")).isAfterOrEqualTo("2000-01-01T00:00:00")
+  ///                                         .isAfterOrEqualTo("1999-12-31T23:59:59");
+  /// ```
+  ///
+  /// @param localDateTimeAsString String representing a [LocalDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDateTime].
+  /// @throws AssertionError if the actual `LocalDateTime` is not after or equals to the [LocalDateTime]
+  ///           built from given String.
   public SELF isAfterOrEqualTo(String localDateTimeAsString) {
     assertLocalDateTimeAsStringParameterIsNotNull(localDateTimeAsString);
     return isAfterOrEqualTo(parse(localDateTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@code LocalDateTime} is <b>strictly</b> after the given one according to the {@link ChronoLocalDateTime#timeLineOrder()} comparator
-   * which is consistent with {@link LocalDateTime#isAfter(ChronoLocalDateTime)}.
-   * <p>
-   * {@link ChronoLocalDateTime#timeLineOrder()} compares {@code LocalDateTime} in time-line order <b>ignoring the chronology</b>, this is equivalent to comparing the epoch-day and nano-of-day.
-   * <p>
-   * This behaviour can be overridden by {@link AbstractLocalDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2000-01-01T00:00:00")).isAfter(parse("1999-12-31T23:59:59"));</code></pre>
-   *
-   * @param other the given {@link LocalDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is not strictly after the given one.
-   */
+  /// Verifies that the actual `LocalDateTime` is **strictly** after the given one according to the
+  /// [ChronoLocalDateTime#timeLineOrder()] comparator which is consistent with
+  /// [LocalDateTime#isAfter(ChronoLocalDateTime)].
+  ///
+  /// [ChronoLocalDateTime#timeLineOrder()] compares `LocalDateTime` in time-line order **ignoring the chronology**,
+  /// this is equivalent to comparing the epoch-day and nano-of-day.
+  ///
+  /// This behaviour can be overridden by [AbstractLocalDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2000-01-01T00:00:00")).isAfter(parse("1999-12-31T23:59:59"));
+  /// ```
+  ///
+  /// @param other the given [LocalDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws IllegalArgumentException if other `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not strictly after the given one.
   public SELF isAfter(LocalDateTime other) {
     assertLocalDateTimeParameterIsNotNull(other);
     return executeAssertion(() -> assertIsAfter(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Same assertion as {@link #isAfter(LocalDateTime)} but the {@link LocalDateTime} is built from given a String that
-   * must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME"
-   * >ISO LocalDateTime format</a> to allow calling {@link LocalDateTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String in comparison to avoid conversion
-   * assertThat(parse("2000-01-01T00:00:00")).isAfter("1999-12-31T23:59:59");</code></pre>
-   *
-   * @param localDateTimeAsString String representing a {@link LocalDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDateTime}.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is not strictly after the {@link LocalDateTime} built
-   *                                  from given String.
-   */
+  /// Same assertion as [#isAfter(LocalDateTime)] but the [LocalDateTime] is built from given a String that must follow
+  /// [ISO LocalDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME)
+  /// to allow calling [LocalDateTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String in comparison to avoid conversion
+  /// assertThat(parse("2000-01-01T00:00:00")).isAfter("1999-12-31T23:59:59");
+  /// ```
+  ///
+  /// @param localDateTimeAsString String representing a [LocalDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDateTime].
+  /// @throws AssertionError if the actual `LocalDateTime` is not strictly after the [LocalDateTime] built
+  ///           from given String.
   public SELF isAfter(String localDateTimeAsString) {
     assertLocalDateTimeAsStringParameterIsNotNull(localDateTimeAsString);
     return isAfter(parse(localDateTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@code LocalDateTime} is equal to the given one according to the {@link ChronoLocalDateTime#timeLineOrder()} comparator
-   * which is consistent with {@link LocalDateTime#isEqual(ChronoLocalDateTime)}.
-   * <p>
-   * {@link ChronoLocalDateTime#timeLineOrder()} compares {@code LocalDateTime} in time-line order <b>ignoring the chronology</b>, this is equivalent to comparing the epoch-day and nano-of-day.
-   * <p>
-   * This behaviour can be overridden by {@link AbstractLocalDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2000-01-01T00:00:00")).isEqualTo(parse("2000-01-01T00:00:00"));</code></pre>
-   *
-   * @param other the given {@link LocalDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDateTime} differs from the given {@code LocalDateTime}
-   *                        according to the comparator in use.
-   */
+  /// Verifies that the actual `LocalDateTime` is equal to the given one according to the
+  /// [ChronoLocalDateTime#timeLineOrder()] comparator which is consistent with
+  /// [LocalDateTime#isEqual(ChronoLocalDateTime)].
+  ///
+  /// [ChronoLocalDateTime#timeLineOrder()] compares `LocalDateTime` in time-line order **ignoring the chronology**,
+  /// this is equivalent to comparing the epoch-day and nano-of-day.
+  ///
+  /// This behaviour can be overridden by [AbstractLocalDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2000-01-01T00:00:00")).isEqualTo(parse("2000-01-01T00:00:00"));
+  /// ```
+  ///
+  /// @param other the given [LocalDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` differs from the given `LocalDateTime`
+  ///           according to the comparator in use.
   @Override
   public SELF isEqualTo(Object other) {
     return super.isEqualTo(other);
   }
 
-  /**
-   * Same assertion as {@link #isEqualTo(Object)} (where Object is expected to be {@link LocalDateTime}) but here you
-   * pass {@link LocalDateTime} String representation that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME"
-   * >ISO LocalDateTime format</a> to allow calling {@link LocalDateTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String in comparison to avoid writing the code to perform the conversion
-   * assertThat(parse("2000-01-01T00:00:00")).isEqualTo("2000-01-01T00:00:00");</code></pre>
-   *
-   * @param dateTimeAsString String representing a {@link LocalDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDateTime}.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is not equal to the {@link LocalDateTime} built from
-   *                                  given String.
-   */
+  /// Same assertion as [#isEqualTo(Object)] (where Object is expected to be [LocalDateTime]) but here you pass
+  /// [LocalDateTime] String representation that must follow
+  /// [ISO LocalDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME)
+  /// to allow calling [LocalDateTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String in comparison to avoid writing the code to perform the conversion
+  /// assertThat(parse("2000-01-01T00:00:00")).isEqualTo("2000-01-01T00:00:00");
+  /// ```
+  ///
+  /// @param dateTimeAsString String representing a [LocalDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDateTime].
+  /// @throws AssertionError if the actual `LocalDateTime` is not equal to the [LocalDateTime] built from
+  ///           given String.
   public SELF isEqualTo(String dateTimeAsString) {
     assertLocalDateTimeAsStringParameterIsNotNull(dateTimeAsString);
     return isEqualTo(parse(dateTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@code LocalDateTime} is not equal to the given one according to the {@link ChronoLocalDateTime#timeLineOrder()} comparator
-   * which is consistent with {@link LocalDateTime#isEqual(ChronoLocalDateTime)}.
-   * <p>
-   * {@link ChronoLocalDateTime#timeLineOrder()} compares {@code LocalDateTime} in time-line order <b>ignoring the chronology</b>, this is equivalent to comparing the epoch-day and nano-of-day.
-   * <p>
-   * This behaviour can be overridden by {@link AbstractLocalDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(parse("2000-01-01T00:00:00")).isEqualTo(parse("2000-01-01T00:00:00"));</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDateTime} equals to the given {@code LocalDateTime}
-   *                        according to the comparator in use.
-   */
+  /// Verifies that the actual `LocalDateTime` is not equal to the given one according to the
+  /// [ChronoLocalDateTime#timeLineOrder()] comparator which is consistent with
+  /// [LocalDateTime#isEqual(ChronoLocalDateTime)].
+  ///
+  /// [ChronoLocalDateTime#timeLineOrder()] compares `LocalDateTime` in time-line order **ignoring the chronology**,
+  /// this is equivalent to comparing the epoch-day and nano-of-day.
+  ///
+  /// This behaviour can be overridden by [AbstractLocalDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(parse("2000-01-01T00:00:00")).isEqualTo(parse("2000-01-01T00:00:00"));
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` equals to the given `LocalDateTime`
+  ///           according to the comparator in use.
   @Override
   public SELF isNotEqualTo(Object other) {
     return super.isNotEqualTo(other);
   }
 
-  /**
-   * Same assertion as {@link #isNotEqualTo(Object)} (where Object is expected to be {@link LocalDateTime}) but here you
-   * pass {@link LocalDateTime} String representation that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME"
-   * >ISO LocalDateTime format</a> to allow calling {@link LocalDateTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String in comparison to avoid writing the code to perform the conversion
-   * assertThat(parse("2000-01-01T00:00:00")).isNotEqualTo("2000-01-15T00:00:00");</code></pre>
-   *
-   * @param dateTimeAsString String representing a {@link LocalDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDateTime}.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is equal to the {@link LocalDateTime} built from given
-   *                                  String.
-   */
+  /// Same assertion as [#isNotEqualTo(Object)] (where Object is expected to be [LocalDateTime]) but here you pass
+  /// [LocalDateTime] String representation that must follow
+  /// [ISO LocalDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME)
+  /// to allow calling [LocalDateTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String in comparison to avoid writing the code to perform the conversion
+  /// assertThat(parse("2000-01-01T00:00:00")).isNotEqualTo("2000-01-15T00:00:00");
+  /// ```
+  ///
+  /// @param dateTimeAsString String representing a [LocalDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDateTime].
+  /// @throws AssertionError if the actual `LocalDateTime` is equal to the [LocalDateTime] built from given
+  ///           String.
   public SELF isNotEqualTo(String dateTimeAsString) {
     assertLocalDateTimeAsStringParameterIsNotNull(dateTimeAsString);
     return isNotEqualTo(parse(dateTimeAsString));
   }
 
-  /**
-   * Same assertion as {@link #isIn(Object...)} (where Objects are expected to be {@link LocalDateTime}) but here you
-   * pass {@link LocalDateTime} String representations that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME"
-   * >ISO LocalDateTime format</a> to allow calling {@link LocalDateTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String based representation of LocalDateTime
-   * assertThat(parse("2000-01-01T00:00:00")).isIn("1999-12-31T00:00:00", "2000-01-01T00:00:00");</code></pre>
-   *
-   * @param dateTimesAsString String array representing {@link LocalDateTime}s.
-   * @return this assertion object.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDateTime}.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is not in the {@link LocalDateTime}s built from given
-   *                                  Strings.
-   */
+  /// Same assertion as [#isIn(Object...)] (where Objects are expected to be [LocalDateTime]) but here you pass
+  /// [LocalDateTime] String representations that must follow
+  /// [ISO LocalDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME)
+  /// to allow calling [LocalDateTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String based representation of LocalDateTime
+  /// assertThat(parse("2000-01-01T00:00:00")).isIn("1999-12-31T00:00:00", "2000-01-01T00:00:00");
+  /// ```
+  ///
+  /// @param dateTimesAsString String array representing [LocalDateTime]s.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDateTime].
+  /// @throws AssertionError if the actual `LocalDateTime` is not in the [LocalDateTime]s built from given
+  ///           Strings.
   public SELF isIn(String... dateTimesAsString) {
     checkIsNotNullAndNotEmpty(dateTimesAsString);
     return isIn(convertToLocalDateTimeArray(dateTimesAsString));
   }
 
-  /**
-   * Same assertion as {@link #isNotIn(Object...)} (where Objects are expected to be {@link LocalDateTime}) but here you
-   * pass {@link LocalDateTime} String representations that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME"
-   * >ISO LocalDateTime format</a> to allow calling {@link LocalDateTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String based representation of LocalDateTime
-   * assertThat(parse("2000-01-01T00:00:00")).isNotIn("1999-12-31T00:00:00", "2000-01-02T00:00:00");</code></pre>
-   *
-   * @param dateTimesAsString Array of String representing a {@link LocalDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDateTime}.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is in the {@link LocalDateTime}s built from given
-   *                                  Strings.
-   */
+  /// Same assertion as [#isNotIn(Object...)] (where Objects are expected to be [LocalDateTime]) but here you pass
+  /// [LocalDateTime] String representations that must follow
+  /// [ISO LocalDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME)
+  /// to allow calling [LocalDateTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String based representation of LocalDateTime
+  /// assertThat(parse("2000-01-01T00:00:00")).isNotIn("1999-12-31T00:00:00", "2000-01-02T00:00:00");
+  /// ```
+  ///
+  /// @param dateTimesAsString Array of String representing a [LocalDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDateTime].
+  /// @throws AssertionError if the actual `LocalDateTime` is in the [LocalDateTime]s built from given
+  ///           Strings.
   public SELF isNotIn(String... dateTimesAsString) {
     checkIsNotNullAndNotEmpty(dateTimesAsString);
     return isNotIn(convertToLocalDateTimeArray(dateTimesAsString));
   }
 
-  /**
-   * Verifies that the actual {@link LocalDateTime} is close to the current date and time on the UTC timezone,
-   * according to the given {@link TemporalUnitOffset}.
-   * You can build the offset parameter using {@link Assertions#within(long, TemporalUnit)} or {@link Assertions#byLessThan(long, TemporalUnit)}.
-   * <p>
-   * If the difference is equal to the offset, the assertion succeeds.
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalDateTime actual = LocalDateTime.now(Clock.systemUTC());
-   *
-   * // assertion will pass as if executed less than one second after actual was built
-   * assertThat(actual).isCloseToUtcNow(within(1, ChronoUnit.SECONDS));
-   *
-   * // assertion will fail
-   * assertThat(actual.plusSeconds(2)).isCloseToUtcNow(within(1, ChronoUnit.SECONDS));</code></pre>
-   *
-   * @param offset The offset used for comparison
-   * @return this assertion object
-   * @throws NullPointerException if {@code offset} parameter is {@code null}.
-   * @throws AssertionError       if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError       if the actual {@code LocalDateTime} is not close to the current time by less than the given offset.
-   */
+  /// Verifies that the actual [LocalDateTime] is close to the current date and time on the UTC timezone, according to
+  /// the given [TemporalUnitOffset]. You can build the offset parameter using
+  /// [Assertions#within(long, java.time.temporal.TemporalUnit)] or
+  /// [Assertions#byLessThan(long, java.time.temporal.TemporalUnit)].
+  ///
+  /// If the difference is equal to the offset, the assertion succeeds.
+  ///
+  /// Example:
+  /// ```java
+  /// LocalDateTime actual = LocalDateTime.now(Clock.systemUTC());
+  ///
+  /// // assertion will pass as if executed less than one second after actual was built
+  /// assertThat(actual).isCloseToUtcNow(within(1, ChronoUnit.SECONDS));
+  ///
+  /// // assertion will fail
+  /// assertThat(actual.plusSeconds(2)).isCloseToUtcNow(within(1, ChronoUnit.SECONDS));
+  /// ```
+  ///
+  /// @param offset The offset used for comparison
+  /// @return this assertion object
+  /// @throws NullPointerException if `offset` parameter is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not close to the current time by less than the given
+  ///           offset.
   public SELF isCloseToUtcNow(TemporalUnitOffset offset) {
     return isCloseTo(now(systemUTC()), offset);
   }
@@ -441,18 +454,18 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
     checkArgument(other != null, "The LocalDateTime to compare actual with should not be null");
   }
 
-  /**
-   * Verifies that the actual {@code LocalDateTime} is strictly in the past.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds:
-   * assertThat(LocalDateTime.now().minusMinutes(1)).isInThePast();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDateTime} is not in the past.
-   * @since 3.25.0
-   */
+  /// Verifies that the actual `LocalDateTime` is strictly in the past.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(LocalDateTime.now().minusMinutes(1)).isInThePast();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not in the past.
+  /// @since 3.25.0
   public SELF isInThePast() {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -461,18 +474,18 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
     });
   }
 
-  /**
-   * Verifies that the actual {@code LocalDateTime} is strictly in the future.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds:
-   * assertThat(LocalDateTime.now().plusMinutes(1)).isInTheFuture();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDateTime} is not in the future.
-   * @since 3.25.0
-   */
+  /// Verifies that the actual `LocalDateTime` is strictly in the future.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(LocalDateTime.now().plusMinutes(1)).isInTheFuture();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not in the future.
+  /// @since 3.25.0
   public SELF isInTheFuture() {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -481,148 +494,158 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
     });
   }
 
-  /**
-   * Verifies that the actual {@link LocalDateTime} is in the [start, end] period (start and end included) according to the {@link ChronoLocalDateTime#timeLineOrder()} comparator.
-   * <p>
-   * {@link ChronoLocalDateTime#timeLineOrder()} compares {@code LocalDateTime} in time-line order <b>ignoring the chronology</b>, this is equivalent to comparing the epoch-day and nano-of-day.
-   * <p>
-   * This behaviour can be overridden by {@link AbstractLocalDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalDateTime localDateTime = LocalDateTime.now();
-   *
-   * // assertions succeed:
-   * assertThat(localDateTime).isBetween(localDateTime.minusSeconds(1), localDateTime.plusSeconds(1))
-   *                          .isBetween(localDateTime, localDateTime.plusSeconds(1))
-   *                          .isBetween(localDateTime.minusSeconds(1), localDateTime)
-   *                          .isBetween(localDateTime, localDateTime);
-   *
-   * // assertions fail:
-   * assertThat(localDateTime).isBetween(localDateTime.minusSeconds(10), localDateTime.minusSeconds(1));
-   * assertThat(localDateTime).isBetween(localDateTime.plusSeconds(1), localDateTime.plusSeconds(10));</code></pre>
-   *
-   * @param startInclusive the start value (inclusive), expected not to be null.
-   * @param endInclusive   the end value (inclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError       if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws AssertionError       if the actual value is not in [start, end] period.
-   * @since 3.7.1
-   */
+  /// Verifies that the actual [LocalDateTime] is in the \[start, end] period (start and end included) according to the
+  /// [ChronoLocalDateTime#timeLineOrder()] comparator.
+  ///
+  /// [ChronoLocalDateTime#timeLineOrder()] compares `LocalDateTime` in time-line order **ignoring the chronology**,
+  /// this is equivalent to comparing the epoch-day and nano-of-day.
+  ///
+  /// This behaviour can be overridden by [AbstractLocalDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example:
+  /// ```java
+  /// LocalDateTime localDateTime = LocalDateTime.now();
+  ///
+  /// // assertions succeed:
+  /// assertThat(localDateTime).isBetween(localDateTime.minusSeconds(1), localDateTime.plusSeconds(1))
+  ///                          .isBetween(localDateTime, localDateTime.plusSeconds(1))
+  ///                          .isBetween(localDateTime.minusSeconds(1), localDateTime)
+  ///                          .isBetween(localDateTime, localDateTime);
+  ///
+  /// // assertions fail:
+  /// assertThat(localDateTime).isBetween(localDateTime.minusSeconds(10), localDateTime.minusSeconds(1));
+  /// assertThat(localDateTime).isBetween(localDateTime.plusSeconds(1), localDateTime.plusSeconds(10));
+  /// ```
+  ///
+  /// @param startInclusive the start value (inclusive), expected not to be null.
+  /// @param endInclusive the end value (inclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws AssertionError if the actual value is not in \[start, end] period.
+  /// @since 3.7.1
   public SELF isBetween(LocalDateTime startInclusive, LocalDateTime endInclusive) {
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
-  /**
-   * Same assertion as {@link #isBetween(LocalDateTime, LocalDateTime)} but here you pass {@link LocalDateTime} String representations
-   * which must follow <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME">ISO LocalDateTime format</a>
-   * to allow calling {@link LocalDateTime#parse(CharSequence)} method.
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalDateTime firstOfJanuary2000 = LocalDateTime.parse("2000-01-01T00:00:00");
-   *
-   * // assertions succeed:
-   * assertThat(firstOfJanuary2000).isBetween("1999-12-31T23:59:59", "2000-01-01T00:00:01")
-   *                               .isBetween("2000-01-01T00:00:00", "2000-01-01T00:00:01")
-   *                               .isBetween("1999-12-31T23:59:59", "2000-01-01T00:00:00")
-   *                               .isBetween("2000-01-01T00:00:00", "2000-01-01T00:00:00");
-   *
-   * // assertion fails:
-   * assertThat(firstOfJanuary2000).isBetween("1999-01-01T00:00:01", "1999-12-31T23:59:59");</code></pre>
-   *
-   * @param startInclusive the start value (inclusive), expected not to be null.
-   * @param endInclusive   the end value (inclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError         if the actual value is {@code null}.
-   * @throws NullPointerException   if start value is {@code null}.
-   * @throws NullPointerException   if end value is {@code null}.
-   * @throws DateTimeParseException if any of the given String can't be converted to a {@link LocalDateTime}.
-   * @throws AssertionError         if the actual value is not in [start, end] period.
-   * @since 3.7.1
-   */
+  /// Same assertion as [#isBetween(LocalDateTime, LocalDateTime)] but here you pass [LocalDateTime] String
+  /// representations which must follow
+  /// [ISO LocalDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME)
+  /// to allow calling [LocalDateTime#parse(CharSequence)] method.
+  ///
+  /// Example:
+  /// ```java
+  /// LocalDateTime firstOfJanuary2000 = LocalDateTime.parse("2000-01-01T00:00:00");
+  ///
+  /// // assertions succeed:
+  /// assertThat(firstOfJanuary2000).isBetween("1999-12-31T23:59:59", "2000-01-01T00:00:01")
+  ///                               .isBetween("2000-01-01T00:00:00", "2000-01-01T00:00:01")
+  ///                               .isBetween("1999-12-31T23:59:59", "2000-01-01T00:00:00")
+  ///                               .isBetween("2000-01-01T00:00:00", "2000-01-01T00:00:00");
+  ///
+  /// // assertion fails:
+  /// assertThat(firstOfJanuary2000).isBetween("1999-01-01T00:00:01", "1999-12-31T23:59:59");
+  /// ```
+  ///
+  /// @param startInclusive the start value (inclusive), expected not to be null.
+  /// @param endInclusive the end value (inclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws java.time.format.DateTimeParseException if any of the given String can't be converted to a
+  ///           [LocalDateTime].
+  /// @throws AssertionError if the actual value is not in \[start, end] period.
+  /// @since 3.7.1
   public SELF isBetween(String startInclusive, String endInclusive) {
     return isBetween(parse(startInclusive), parse(endInclusive));
   }
 
-  /**
-   * Verifies that the actual {@link LocalDateTime} is in the ]start, end[ period (start and end excluded) according to the {@link ChronoLocalDateTime#timeLineOrder()} comparator.
-   * <p>
-   * {@link ChronoLocalDateTime#timeLineOrder()} compares {@code LocalDateTime} in time-line order <b>ignoring the chronology</b>, this is equivalent to comparing the epoch-day and nano-of-day.
-   * <p>
-   * This behaviour can be overridden by {@link AbstractLocalDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalDateTime localDateTime = LocalDateTime.now();
-   *
-   * // assertion succeeds:
-   * assertThat(localDateTime).isStrictlyBetween(localDateTime.minusSeconds(1), localDateTime.plusSeconds(1));
-   *
-   * // assertions fail:
-   * assertThat(localDateTime).isStrictlyBetween(localDateTime.minusSeconds(10), localDateTime.minusSeconds(1));
-   * assertThat(localDateTime).isStrictlyBetween(localDateTime.plusSeconds(1), localDateTime.plusSeconds(10));
-   * assertThat(localDateTime).isStrictlyBetween(localDateTime, localDateTime.plusSeconds(1));
-   * assertThat(localDateTime).isStrictlyBetween(localDateTime.minusSeconds(1), localDateTime);</code></pre>
-   *
-   * @param startExclusive the start value (exclusive), expected not to be null.
-   * @param endExclusive   the end value (exclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError       if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws AssertionError       if the actual value is not in ]start, end[ period.
-   * @since 3.7.1
-   */
+  /// Verifies that the actual [LocalDateTime] is in the `]start, end[` period (start and end excluded) according to the
+  /// [ChronoLocalDateTime#timeLineOrder()] comparator.
+  ///
+  /// [ChronoLocalDateTime#timeLineOrder()] compares `LocalDateTime` in time-line order **ignoring the chronology**,
+  /// this is equivalent to comparing the epoch-day and nano-of-day.
+  ///
+  /// This behaviour can be overridden by [AbstractLocalDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example:
+  /// ```java
+  /// LocalDateTime localDateTime = LocalDateTime.now();
+  ///
+  /// // assertion succeeds:
+  /// assertThat(localDateTime).isStrictlyBetween(localDateTime.minusSeconds(1), localDateTime.plusSeconds(1));
+  ///
+  /// // assertions fail:
+  /// assertThat(localDateTime).isStrictlyBetween(localDateTime.minusSeconds(10), localDateTime.minusSeconds(1));
+  /// assertThat(localDateTime).isStrictlyBetween(localDateTime.plusSeconds(1), localDateTime.plusSeconds(10));
+  /// assertThat(localDateTime).isStrictlyBetween(localDateTime, localDateTime.plusSeconds(1));
+  /// assertThat(localDateTime).isStrictlyBetween(localDateTime.minusSeconds(1), localDateTime);
+  /// ```
+  ///
+  /// @param startExclusive the start value (exclusive), expected not to be null.
+  /// @param endExclusive the end value (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws AssertionError if the actual value is not in `]start, end[` period.
+  /// @since 3.7.1
   public SELF isStrictlyBetween(LocalDateTime startExclusive, LocalDateTime endExclusive) {
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
-  /**
-   * Same assertion as {@link #isStrictlyBetween(LocalDateTime, LocalDateTime)} but here you pass {@link LocalDateTime} String representations
-   * which must follow <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME">ISO LocalDateTime format</a>
-   * to allow calling {@link LocalDateTime#parse(CharSequence)} method.
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalDateTime firstOfJanuary2000 = LocalDateTime.parse("2000-01-01T00:00:00");
-   *
-   * // assertion succeeds:
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("1999-12-31T23:59:59", "2000-01-01T00:00:01");
-   *
-   * // assertions fail:
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("1999-01-01T00:00:01", "1999-12-31T23:59:59");
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("2000-01-01T00:00:00", "2000-01-01T00:00:01");
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("1999-12-31T23:59:59", "2000-01-01T00:00:00");</code></pre>
-   *
-   * @param startExclusive the start value (exclusive), expected not to be null.
-   * @param endExclusive   the end value (exclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError         if the actual value is {@code null}.
-   * @throws NullPointerException   if start value is {@code null}.
-   * @throws NullPointerException   if end value is {@code null}.
-   * @throws DateTimeParseException if any of the given String can't be converted to a {@link LocalDateTime}.
-   * @throws AssertionError         if the actual value is not in ]start, end[ period.
-   * @since 3.7.1
-   */
+  /// Same assertion as [#isStrictlyBetween(LocalDateTime, LocalDateTime)] but here you pass [LocalDateTime] String
+  /// representations which must follow
+  /// [ISO LocalDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME)
+  /// to allow calling [LocalDateTime#parse(CharSequence)] method.
+  ///
+  /// Example:
+  /// ```java
+  /// LocalDateTime firstOfJanuary2000 = LocalDateTime.parse("2000-01-01T00:00:00");
+  ///
+  /// // assertion succeeds:
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("1999-12-31T23:59:59", "2000-01-01T00:00:01");
+  ///
+  /// // assertions fail:
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("1999-01-01T00:00:01", "1999-12-31T23:59:59");
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("2000-01-01T00:00:00", "2000-01-01T00:00:01");
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("1999-12-31T23:59:59", "2000-01-01T00:00:00");
+  /// ```
+  ///
+  /// @param startExclusive the start value (exclusive), expected not to be null.
+  /// @param endExclusive the end value (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws java.time.format.DateTimeParseException if any of the given String can't be converted to a
+  ///           [LocalDateTime].
+  /// @throws AssertionError if the actual value is not in `]start, end[` period.
+  /// @since 3.7.1
   public SELF isStrictlyBetween(String startExclusive, String endExclusive) {
     return isStrictlyBetween(parse(startExclusive), parse(endExclusive));
   }
 
-  /**
-   * Verifies that actual {@code LocalDateTime} is in the given year.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalDateTime.of(2002, 1, 1, 0, 0, 0)).hasYear(2002);
-   *
-   * // Assertion fails:
-   * assertThat(LocalDate.of(2002, 1, 1, 0, 0, 0)).hasYear(2001);</code></pre>
-   *
-   * @param year the given year.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDateTime} is not in the given year.
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalDateTime` is in the given year.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalDateTime.of(2002, 1, 1, 0, 0, 0)).hasYear(2002);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalDate.of(2002, 1, 1, 0, 0, 0)).hasYear(2001);
+  /// ```
+  ///
+  /// @param year the given year.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not in the given year.
+  /// @since 3.23.0
   public SELF hasYear(int year) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -632,23 +655,23 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
     });
   }
 
-  /**
-   * Verifies that actual {@link LocalDateTime} is in the given {@link Month}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalDateTime.of(2022, Month.APRIL, 16, 20, 18, 59)).hasMonth(Month.APRIL);
-   *
-   * // Assertion fails:
-   * assertThat(LocalDateTime.of(2022, Month.APRIL, 16, 20, 18, 59)).hasMonth(Month.MAY); </code></pre>
-   *
-   * @param month the given {@link Month}.
-   * @return this assertion object.
-   * @throws IllegalArgumentException if the given Month is null.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError           if the actual {@code LocalDateTime} is not in the given {@code Month}.
-   * @since 3.23.0
-   */
+  /// Verifies that actual [LocalDateTime] is in the given [Month].
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalDateTime.of(2022, Month.APRIL, 16, 20, 18, 59)).hasMonth(Month.APRIL);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalDateTime.of(2022, Month.APRIL, 16, 20, 18, 59)).hasMonth(Month.MAY);
+  /// ```
+  ///
+  /// @param month the given [Month].
+  /// @return this assertion object.
+  /// @throws IllegalArgumentException if the given Month is null.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not in the given `Month`.
+  /// @since 3.23.0
   public SELF hasMonth(Month month) {
     checkArgument(month != null, "The given Month should not be null");
     return executeAssertion(() -> {
@@ -659,22 +682,22 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
     });
   }
 
-  /**
-   * Verifies that actual {@link LocalDateTime} has same month value.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalDateTime.of(2000, 12, 31, 23, 59, 59)).hasMonthValue(12);
-   *
-   * // Assertion fails:
-   * assertThat(LocalDateTime.of(2000, 12, 31, 23, 59, 59)).hasMonthValue(3); </code></pre>
-   *
-   * @param monthVal the given month value between 1 and 12 inclusive.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDateTime} is not equal with month field.
-   * @since 3.23.0
-   */
+  /// Verifies that actual [LocalDateTime] has same month value.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalDateTime.of(2000, 12, 31, 23, 59, 59)).hasMonthValue(12);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalDateTime.of(2000, 12, 31, 23, 59, 59)).hasMonthValue(3);
+  /// ```
+  ///
+  /// @param monthVal the given month value between 1 and 12 inclusive.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not equal with month field.
+  /// @since 3.23.0
   public SELF hasMonthValue(int monthVal) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -684,22 +707,22 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
     });
   }
 
-  /**
-   * Verifies that actual {@code LocalDateTime} is in the given day of month.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalDateTime.of(2002, 1, 1, 0, 0, 0)).hasDayOfMonth(1);
-   *
-   * // Assertion fails:
-   * assertThat(LocalDate.of(2002, 1, 1, 0, 0, 0)).hasDayOfMonth(2);</code></pre>
-   *
-   * @param dayOfMonth the given numeric day.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDateTime} is not in the given day of month.
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalDateTime` is in the given day of month.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalDateTime.of(2002, 1, 1, 0, 0, 0)).hasDayOfMonth(1);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalDate.of(2002, 1, 1, 0, 0, 0)).hasDayOfMonth(2);
+  /// ```
+  ///
+  /// @param dayOfMonth the given numeric day.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not in the given day of month.
+  /// @since 3.23.0
   public SELF hasDayOfMonth(int dayOfMonth) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -709,22 +732,22 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
     });
   }
 
-  /**
-   * Verifies that actual {@code LocalDateTime} is in the given hour.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 59)).hasHour(23);
-   *
-   * // Assertion fails:
-   * assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 59)).hasHour(22);</code></pre>
-   *
-   * @param hour the given hour.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDateTime} is not in the given hour.
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalDateTime` is in the given hour.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 59)).hasHour(23);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 59)).hasHour(22);
+  /// ```
+  ///
+  /// @param hour the given hour.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not in the given hour.
+  /// @since 3.23.0
   public SELF hasHour(int hour) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -734,22 +757,22 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
     });
   }
 
-  /**
-   * Verifies that actual {@code LocalDateTime} is in the given minute.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 00)).hasMinute(59);
-   *
-   * // Assertion fails:
-   * assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 00)).hasMinute(58);</code></pre>
-   *
-   * @param minute the given minute.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDateTime} is not in the given minute.
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalDateTime` is in the given minute.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 00)).hasMinute(59);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 00)).hasMinute(58);
+  /// ```
+  ///
+  /// @param minute the given minute.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not in the given minute.
+  /// @since 3.23.0
   public SELF hasMinute(int minute) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -759,22 +782,22 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
     });
   }
 
-  /**
-   * Verifies that actual {@code LocalDateTime} is in the given second.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 00)).hasSecond(00);
-   *
-   * // Assertion fails:
-   * assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 00)).hasSecond(17);</code></pre>
-   *
-   * @param second the given second.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDateTime} is not in the given second.
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalDateTime` is in the given second.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 00)).hasSecond(00);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 00)).hasSecond(17);
+  /// ```
+  ///
+  /// @param second the given second.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not in the given second.
+  /// @since 3.23.0
   public SELF hasSecond(int second) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -784,22 +807,22 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
     });
   }
 
-  /**
-   * Verifies that actual {@code LocalDateTime} is in the given nanosecond.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 15)).hasNano(15);
-   *
-   * // Assertion fails:
-   * assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 00)).hasNano(15);</code></pre>
-   *
-   * @param nano the given second.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalDateTime} is not in the given nanosecond.
-   * @since 3.23.0
-   */
+  /// Verifies that actual `LocalDateTime` is in the given nanosecond.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 15)).hasNano(15);
+  ///
+  /// // Assertion fails:
+  /// assertThat(LocalDateTime.of(2021, 12, 31, 23, 59, 00)).hasNano(15);
+  /// ```
+  ///
+  /// @param nano the given second.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not in the given nanosecond.
+  /// @since 3.23.0
   public SELF hasNano(int nano) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -809,27 +832,28 @@ public abstract class AbstractLocalDateTimeAssert<SELF extends AbstractLocalDate
     });
   }
 
-  /**
-   * Verifies that the actual {@link LocalDateTime} is close to the other according to the given {@link TemporalOffset}.
-   * <p>
-   * You can build the offset parameter using {@link Assertions#within(long, TemporalUnit)} or {@link Assertions#byLessThan(long, TemporalUnit)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalDateTime localDateTime = LocalDateTime.now();
-   *
-   * // assertion succeeds:
-   * assertThat(localDateTime).isCloseTo(localDateTime.plusHours(1), within(32, ChronoUnit.MINUTES));
-   *
-   * // assertion fails:
-   * assertThat(localDateTime).isCloseTo(localDateTime.plusHours(1), within(10, ChronoUnit.SECONDS));</code></pre>
-   *
-   * @param other  the localDateTime to compare actual to
-   * @param offset the offset used for comparison
-   * @return this assertion object
-   * @throws NullPointerException if {@code LocalDateTime} or {@code TemporalOffset} parameter is {@code null}.
-   * @throws AssertionError       if the actual {@code LocalDateTime} is {@code null}.
-   * @throws AssertionError       if the actual {@code LocalDateTime} is not close to the given one for a provided offset.
-   */
+  /// Verifies that the actual [LocalDateTime] is close to the other according to the given [TemporalOffset].
+  ///
+  /// You can build the offset parameter using [Assertions#within(long, java.time.temporal.TemporalUnit)] or
+  /// [Assertions#byLessThan(long, java.time.temporal.TemporalUnit)].
+  ///
+  /// Example:
+  /// ```java
+  /// LocalDateTime localDateTime = LocalDateTime.now();
+  ///
+  /// // assertion succeeds:
+  /// assertThat(localDateTime).isCloseTo(localDateTime.plusHours(1), within(32, ChronoUnit.MINUTES));
+  ///
+  /// // assertion fails:
+  /// assertThat(localDateTime).isCloseTo(localDateTime.plusHours(1), within(10, ChronoUnit.SECONDS));
+  /// ```
+  ///
+  /// @param other the localDateTime to compare actual to
+  /// @param offset the offset used for comparison
+  /// @return this assertion object
+  /// @throws NullPointerException if `LocalDateTime` or `TemporalOffset` parameter is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is `null`.
+  /// @throws AssertionError if the actual `LocalDateTime` is not close to the given one for a provided offset.
   @Override
   public SELF isCloseTo(LocalDateTime other, TemporalOffset<? super LocalDateTime> offset) {
     return super.isCloseTo(other, offset);

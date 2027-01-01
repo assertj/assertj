@@ -37,13 +37,11 @@ import java.time.Month;
 import java.time.YearMonth;
 import java.util.Arrays;
 
-/**
- * Base class for all implementations of assertions for {@link YearMonth} type
- * from new Date &amp; Time API introduced in Java 8.
- *
- * @param <SELF> the "self" type of this assertion class.
- * @since 3.26.0
- */
+/// Base class for all implementations of assertions for [YearMonth] type
+/// from new Date & Time API introduced in Java 8.
+///
+/// @param <SELF> the "self" type of this assertion class.
+/// @since 3.26.0
 @SuppressWarnings("GrazieInspection")
 public abstract class AbstractYearMonthAssert<SELF extends AbstractYearMonthAssert<SELF>>
     extends AbstractTemporalAssert<SELF, YearMonth> {

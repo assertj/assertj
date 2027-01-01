@@ -29,13 +29,11 @@ import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Base class for all implementations of assertions for {@link Temporal}s.
- *
- * @param <SELF>  the "self" type of this assertion class.
- * @param <TEMPORAL>>  the Temporal type of this assertion class.
- * @since 3.7.0
- */
+/// Base class for all implementations of assertions for [Temporal]s.
+///
+/// @param <SELF> the "self" type of this assertion class.
+/// @param <TEMPORAL> the Temporal type of this assertion class.
+/// @since 3.7.0
 public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert<SELF, TEMPORAL>, TEMPORAL extends Temporal>
     extends AbstractAssertWithComparator<SELF, TEMPORAL> {
 
@@ -86,22 +84,23 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
     });
   }
 
-  /**
-   * Same assertion as {@link #isCloseTo(Temporal, TemporalOffset)} but the {@code TEMPORAL} is built from a given String that
-   * follows predefined ISO date format <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html"
-   * >Predefined Formatters</a> to allow calling {@link #parse(String)})} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThat(LocalTime.parse("07:10:30")).isCloseTo("07:12:11", within(5, ChronoUnit.MINUTES));</code></pre>
-   * @param otherAsString String representing a {@code TEMPORAL}.
-   * @param offset the offset used for comparison
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Temporal} is {@code null}.
-   * @throws NullPointerException if temporal string representation or {@code TemporalOffset} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Temporal} is {@code null}.
-   * @throws AssertionError if the actual {@code Temporal} is not close to the given within the provided offset.
-   */
+  /// Same assertion as [#isCloseTo(Temporal, TemporalOffset)] but the `TEMPORAL` is built from a given String that
+  /// follows predefined ISO date format
+  /// [Predefined Formatters](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html) to
+  /// allow calling [#parse(String)])} method.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThat(LocalTime.parse("07:10:30")).isCloseTo("07:12:11", within(5, ChronoUnit.MINUTES));
+  /// ```
+  ///
+  /// @param otherAsString String representing a `TEMPORAL`.
+  /// @param offset the offset used for comparison
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Temporal` is `null`.
+  /// @throws NullPointerException if temporal string representation or `TemporalOffset` parameter is `null`.
+  /// @throws AssertionError if the actual `Temporal` is `null`.
+  /// @throws AssertionError if the actual `Temporal` is not close to the given within the provided offset.
   public SELF isCloseTo(String otherAsString, TemporalOffset<? super TEMPORAL> offset) {
     requireNonNull(otherAsString, "The String representing of the temporal object to compare actual with should not be null");
     return isCloseTo(parse(otherAsString), offset);

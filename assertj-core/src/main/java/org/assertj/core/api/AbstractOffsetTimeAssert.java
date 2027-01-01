@@ -33,22 +33,18 @@ import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBet
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.OffsetTime;
-import java.time.format.DateTimeParseException;
 
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Assertions for {@link java.time.OffsetTime} type from new Date &amp; Time API introduced in Java 8.
- *
- * @param <SELF>  the "self" type of this assertion class.
- *
- * @author Alexander Bischof
- */
+/// Assertions for [java.time.OffsetTime] type from new Date & Time API introduced in Java 8.
+///
+/// @author Alexander Bischof
+/// @param <SELF> the "self" type of this assertion class.
 public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAssert<SELF>>
     extends AbstractTemporalAssert<SELF, OffsetTime> {
 
-  /** Error message used when the offset time to compare is {@code null}. */
+  /// Error message used when the offset time to compare is `null`.
   public static final String NULL_OFFSET_TIME_PARAMETER_MESSAGE = "The OffsetTime to compare actual with should not be null";
 
   /// Creates a new [org.assertj.core.api.AbstractOffsetTimeAssert].
@@ -85,25 +81,24 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
     });
   }
 
-  /**
-   * Same assertion as {@link #isBefore(java.time.OffsetTime)} but the {@link java.time.OffsetTime} is built from given
-   * String, which
-   * must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME"
-   * >ISO OffsetTime format</a> to allow calling {@link java.time.OffsetTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected OffsetTime as String (AssertJ taking care of the conversion)
-   * assertThat(parse("12:59Z")).isBefore("13:00Z");</code></pre>
-   *
-   * @param offsetTimeAsString String representing a {@link java.time.OffsetTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link java.time.OffsetTime}.
-   * @throws AssertionError if the actual {@code OffsetTime} is not strictly before the {@link java.time.OffsetTime}
-   *           built
-   *           from given String.
-   */
+  /// Same assertion as [#isBefore(java.time.OffsetTime)] but the [java.time.OffsetTime] is built from given String,
+  /// which must follow
+  /// [ISO OffsetTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME)
+  /// to allow calling [java.time.OffsetTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected OffsetTime as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("12:59Z")).isBefore("13:00Z");
+  /// ```
+  ///
+  /// @param offsetTimeAsString String representing a [java.time.OffsetTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [java.time.OffsetTime].
+  /// @throws AssertionError if the actual `OffsetTime` is not strictly before the [java.time.OffsetTime]
+  ///           built
+  ///           from given String.
   public SELF isBefore(String offsetTimeAsString) {
     assertOffsetTimeAsStringParameterIsNotNull(offsetTimeAsString);
     return isBefore(parse(offsetTimeAsString));
@@ -136,25 +131,24 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
     });
   }
 
-  /**
-   * Same assertion as {@link #isBeforeOrEqualTo(java.time.OffsetTime)} but the {@link java.time.OffsetTime} is built
-   * from given
-   * String, which must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME"
-   * >ISO OffsetTime format</a> to allow calling {@link java.time.OffsetTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected OffsetTime as String (AssertJ taking care of the conversion)
-   * assertThat(parse("12:00:00Z")).isBeforeOrEqualTo("12:00:00Z")
-   *                               .isBeforeOrEqualTo("13:00:00Z");</code></pre>
-   *
-   * @param offsetTimeAsString String representing a {@link java.time.OffsetTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link java.time.OffsetTime}.
-   * @throws AssertionError if the actual {@code OffsetTime} is not before or equals to the {@link java.time.OffsetTime}
-   *           built from given String.
-   */
+  /// Same assertion as [#isBeforeOrEqualTo(java.time.OffsetTime)] but the [java.time.OffsetTime] is built from given
+  /// String, which must follow
+  /// [ISO OffsetTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME)
+  /// to allow calling [java.time.OffsetTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected OffsetTime as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("12:00:00Z")).isBeforeOrEqualTo("12:00:00Z")
+  ///                               .isBeforeOrEqualTo("13:00:00Z");
+  /// ```
+  ///
+  /// @param offsetTimeAsString String representing a [java.time.OffsetTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [java.time.OffsetTime].
+  /// @throws AssertionError if the actual `OffsetTime` is not before or equals to the [java.time.OffsetTime]
+  ///           built from given String.
   public SELF isBeforeOrEqualTo(String offsetTimeAsString) {
     assertOffsetTimeAsStringParameterIsNotNull(offsetTimeAsString);
     return isBeforeOrEqualTo(parse(offsetTimeAsString));
@@ -187,26 +181,25 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
     });
   }
 
-  /**
-   * Same assertion as {@link #isAfterOrEqualTo(java.time.OffsetTime)} but the {@link java.time.OffsetTime} is built
-   * from given
-   * String, which must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME"
-   * >ISO OffsetTime format</a> to allow calling {@link java.time.OffsetTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected OffsetTime as String (AssertJ taking care of the conversion)
-   * assertThat(parse("13:00:00Z")).isAfterOrEqualTo("13:00:00Z")
-   *                               .isAfterOrEqualTo("12:00:00Z");</code></pre>
-   *
-   * @param offsetTimeAsString String representing a {@link java.time.OffsetTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link java.time.OffsetTime}.
-   * @throws AssertionError if the actual {@code OffsetTime} is not after or equals to the {@link java.time.OffsetTime}
-   *           built from
-   *           given String.
-   */
+  /// Same assertion as [#isAfterOrEqualTo(java.time.OffsetTime)] but the [java.time.OffsetTime] is built from given
+  /// String, which must follow
+  /// [ISO OffsetTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME)
+  /// to allow calling [java.time.OffsetTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected OffsetTime as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("13:00:00Z")).isAfterOrEqualTo("13:00:00Z")
+  ///                               .isAfterOrEqualTo("12:00:00Z");
+  /// ```
+  ///
+  /// @param offsetTimeAsString String representing a [java.time.OffsetTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [java.time.OffsetTime].
+  /// @throws AssertionError if the actual `OffsetTime` is not after or equals to the [java.time.OffsetTime]
+  ///           built from
+  ///           given String.
   public SELF isAfterOrEqualTo(String offsetTimeAsString) {
     assertOffsetTimeAsStringParameterIsNotNull(offsetTimeAsString);
     return isAfterOrEqualTo(parse(offsetTimeAsString));
@@ -238,116 +231,111 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
     });
   }
 
-  /**
-   * Same assertion as {@link #isAfter(java.time.OffsetTime)} but the {@link java.time.OffsetTime} is built from given a
-   * String that
-   * must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME"
-   * >ISO OffsetTime format</a> to allow calling {@link java.time.OffsetTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected OffsetTime as String (AssertJ taking care of the conversion)
-   * assertThat(parse("13:00:00Z")).isAfter("12:00:00Z");</code></pre>
-   *
-   * @param offsetTimeAsString String representing a {@link java.time.OffsetTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link java.time.OffsetTime}.
-   * @throws AssertionError if the actual {@code OffsetTime} is not strictly after the {@link java.time.OffsetTime}
-   *           built from given String.
-   */
+  /// Same assertion as [#isAfter(java.time.OffsetTime)] but the [java.time.OffsetTime] is built from given a String
+  /// that must follow
+  /// [ISO OffsetTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME)
+  /// to allow calling [java.time.OffsetTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected OffsetTime as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("13:00:00Z")).isAfter("12:00:00Z");
+  /// ```
+  ///
+  /// @param offsetTimeAsString String representing a [java.time.OffsetTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [java.time.OffsetTime].
+  /// @throws AssertionError if the actual `OffsetTime` is not strictly after the [java.time.OffsetTime]
+  ///           built from given String.
   public SELF isAfter(String offsetTimeAsString) {
     assertOffsetTimeAsStringParameterIsNotNull(offsetTimeAsString);
     return isAfter(parse(offsetTimeAsString));
   }
 
-  /**
-   * Same assertion as {@link #isEqualTo(Object)} (where Object is expected to be {@link java.time.OffsetTime}) but here
-   * you
-   * pass {@link java.time.OffsetTime} String representation that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME"
-   * >ISO OffsetTime format</a> to allow calling {@link java.time.OffsetTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected OffsetTime as String (AssertJ taking care of the conversion)
-   * assertThat(parse("13:00:00Z")).isEqualTo("13:00:00Z");</code></pre>
-   *
-   * @param offsetTimeAsString String representing a {@link java.time.OffsetTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link java.time.OffsetTime}.
-   * @throws AssertionError if the actual {@code OffsetTime} is not equal to the {@link java.time.OffsetTime} built from
-   *           given String.
-   */
+  /// Same assertion as [#isEqualTo(Object)] (where Object is expected to be [java.time.OffsetTime]) but here you pass
+  /// [java.time.OffsetTime] String representation that must follow
+  /// [ISO OffsetTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME)
+  /// to allow calling [java.time.OffsetTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected OffsetTime as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("13:00:00Z")).isEqualTo("13:00:00Z");
+  /// ```
+  ///
+  /// @param offsetTimeAsString String representing a [java.time.OffsetTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [java.time.OffsetTime].
+  /// @throws AssertionError if the actual `OffsetTime` is not equal to the [java.time.OffsetTime] built from
+  ///           given String.
   public SELF isEqualTo(String offsetTimeAsString) {
     assertOffsetTimeAsStringParameterIsNotNull(offsetTimeAsString);
     return isEqualTo(parse(offsetTimeAsString));
   }
 
-  /**
-   * Same assertion as {@link #isNotEqualTo(Object)} (where Object is expected to be {@link java.time.OffsetTime}) but
-   * here you
-   * pass {@link java.time.OffsetTime} String representation that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME"
-   * >ISO OffsetTime format</a> to allow calling {@link java.time.OffsetTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected OffsetTime as String (AssertJ taking care of the conversion)
-   * assertThat(parse("13:00:00Z")).isNotEqualTo("12:00:00Z");</code></pre>
-   *
-   * @param offsetTimeAsString String representing a {@link java.time.OffsetTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link java.time.OffsetTime}.
-   * @throws AssertionError if the actual {@code OffsetTime} is equal to the {@link java.time.OffsetTime} built from
-   *           given String.
-   */
+  /// Same assertion as [#isNotEqualTo(Object)] (where Object is expected to be [java.time.OffsetTime]) but here you
+  /// pass [java.time.OffsetTime] String representation that must follow
+  /// [ISO OffsetTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME)
+  /// to allow calling [java.time.OffsetTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected OffsetTime as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("13:00:00Z")).isNotEqualTo("12:00:00Z");
+  /// ```
+  ///
+  /// @param offsetTimeAsString String representing a [java.time.OffsetTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [java.time.OffsetTime].
+  /// @throws AssertionError if the actual `OffsetTime` is equal to the [java.time.OffsetTime] built from
+  ///           given String.
   public SELF isNotEqualTo(String offsetTimeAsString) {
     assertOffsetTimeAsStringParameterIsNotNull(offsetTimeAsString);
     return isNotEqualTo(parse(offsetTimeAsString));
   }
 
-  /**
-   * Same assertion as {@link #isIn(Object...)} (where Objects are expected to be {@link java.time.OffsetTime}) but here
-   * you
-   * pass {@link java.time.OffsetTime} String representations that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME"
-   * >ISO OffsetTime format</a> to allow calling {@link java.time.OffsetTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected OffsetTimes as String (AssertJ taking care of the conversion)
-   * assertThat(parse("13:00:00Z")).isIn("12:00:00Z", "13:00:00Z");</code></pre>
-   *
-   * @param offsetTimesAsString String array representing {@link java.time.OffsetTime}s.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link java.time.OffsetTime}.
-   * @throws AssertionError if the actual {@code OffsetTime} is not in the {@link java.time.OffsetTime}s built from
-   *           given Strings.
-   */
+  /// Same assertion as [#isIn(Object...)] (where Objects are expected to be [java.time.OffsetTime]) but here you pass
+  /// [java.time.OffsetTime] String representations that must follow
+  /// [ISO OffsetTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME)
+  /// to allow calling [java.time.OffsetTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected OffsetTimes as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("13:00:00Z")).isIn("12:00:00Z", "13:00:00Z");
+  /// ```
+  ///
+  /// @param offsetTimesAsString String array representing [java.time.OffsetTime]s.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [java.time.OffsetTime].
+  /// @throws AssertionError if the actual `OffsetTime` is not in the [java.time.OffsetTime]s built from
+  ///           given Strings.
   public SELF isIn(String... offsetTimesAsString) {
     checkIsNotNullAndNotEmpty(offsetTimesAsString);
     return isIn(convertToOffsetTimeArray(offsetTimesAsString));
   }
 
-  /**
-   * Same assertion as {@link #isNotIn(Object...)} (where Objects are expected to be {@link java.time.OffsetTime}) but
-   * here you
-   * pass {@link java.time.OffsetTime} String representations that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME"
-   * >ISO OffsetTime format</a> to allow calling {@link java.time.OffsetTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected OffsetTimes as String (AssertJ taking care of the conversion)
-   * assertThat(parse("13:00:00Z")).isNotIn("12:00:00Z", "14:00:00Z");</code></pre>
-   *
-   * @param offsetTimesAsString Array of String representing a {@link java.time.OffsetTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link java.time.OffsetTime}.
-   * @throws AssertionError if the actual {@code OffsetTime} is in the {@link java.time.OffsetTime}s built from given
-   *           Strings.
-   */
+  /// Same assertion as [#isNotIn(Object...)] (where Objects are expected to be [java.time.OffsetTime]) but here you
+  /// pass [java.time.OffsetTime] String representations that must follow
+  /// [ISO OffsetTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME)
+  /// to allow calling [java.time.OffsetTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected OffsetTimes as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("13:00:00Z")).isNotIn("12:00:00Z", "14:00:00Z");
+  /// ```
+  ///
+  /// @param offsetTimesAsString Array of String representing a [java.time.OffsetTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [java.time.OffsetTime].
+  /// @throws AssertionError if the actual `OffsetTime` is in the [java.time.OffsetTime]s built from given
+  ///           Strings.
   public SELF isNotIn(String... offsetTimesAsString) {
     checkIsNotNullAndNotEmpty(offsetTimesAsString);
     return isNotIn(convertToOffsetTimeArray(offsetTimesAsString));
@@ -386,26 +374,26 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
     checkArgument(other != null, "The OffsetTime to compare actual with should not be null");
   }
 
-  /**
-   * Verifies that actual and given {@link java.time.OffsetTime} have same hour, minute, second and nanosecond fields).
-   * <p>
-   * Code examples :
-   * <pre><code class='java'> // successful assertions
-   * OffsetTime offsetTime = OffsetTime.of(12, 0, 0, 0, ZoneOffset.UTC);
-   * OffsetTime offsetTime2 = OffsetTime.of(12, 0, 0, 0, ZoneOffset.MAX);
-   * assertThat(offsetTime).isEqualToIgnoringTimezone(offsetTime2);
-   *
-   * // failing assertions (even if time difference is only 1ms)
-   * OffsetTime offsetTime = OffsetTime.of(12, 0, 0, 0, ZoneOffset.UTC);
-   * OffsetTime offsetTime2 = OffsetTime.of(12, 1, 0, 0, ZoneOffset.UTC);
-   * assertThat(offsetTime).isEqualToIgnoringTimezone(offsetTime2); </code></pre>
-   *
-   * @param other the given {@link java.time.OffsetTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code OffsetTime} is {@code null}.
-   * @throws AssertionError if the actual {@code OffsetTime} is not equal with timezone ignored.
-   */
+  /// Verifies that actual and given [java.time.OffsetTime] have same hour, minute, second and nanosecond fields).
+  ///
+  /// Code examples :
+  /// ```java
+  /// // successful assertions
+  /// OffsetTime offsetTime = OffsetTime.of(12, 0, 0, 0, ZoneOffset.UTC);
+  /// OffsetTime offsetTime2 = OffsetTime.of(12, 0, 0, 0, ZoneOffset.MAX);
+  /// assertThat(offsetTime).isEqualToIgnoringTimezone(offsetTime2);
+  ///
+  /// // failing assertions (even if time difference is only 1ms)
+  /// OffsetTime offsetTime = OffsetTime.of(12, 0, 0, 0, ZoneOffset.UTC);
+  /// OffsetTime offsetTime2 = OffsetTime.of(12, 1, 0, 0, ZoneOffset.UTC);
+  /// assertThat(offsetTime).isEqualToIgnoringTimezone(offsetTime2);
+  /// ```
+  ///
+  /// @param other the given [java.time.OffsetTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetTime` is `null`.
+  /// @throws IllegalArgumentException if other `OffsetTime` is `null`.
+  /// @throws AssertionError if the actual `OffsetTime` is not equal with timezone ignored.
   public SELF isEqualToIgnoringTimezone(OffsetTime other) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -494,35 +482,34 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
     });
   }
 
-  /**
-   * Same assertion as {@link #isBetween(OffsetTime, OffsetTime)} but here you pass {@link OffsetTime} String representations
-   * which must follow <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME">ISO OffsetTime format</a>
-   * to allow calling {@link OffsetTime#parse(CharSequence)} method.
-   * <p>
-   * Example:
-   * <pre><code class='java'> OffsetTime oneAm = OffsetTime.parse("01:00:00+02:00");
-   *
-   * // assertions succeed:
-   * assertThat(oneAm).isBetween("00:59:59+02:00", "01:00:01+02:00")
-   *                  .isBetween("01:00:00+02:00", "01:00:01+02:00")
-   *                  .isBetween("00:59:59+02:00", "01:00:00+02:00")
-   *                  .isBetween("01:00:00+02:00", "01:00:00+02:00")
-   *
-   * // assertion fails:
-   * assertThat(oneAm).isBetween("01:00:01+02:00", "02:00:01+02:00");</code></pre>
-   *
-   * @param startInclusive the start value (inclusive), expected not to be null.
-   * @param endInclusive the end value (inclusive), expected not to be null.
-   * @return this assertion object.
-   *
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws DateTimeParseException if any of the given String can't be converted to a {@link OffsetTime}.
-   * @throws AssertionError if the actual value is not in [start, end] period.
-   *
-   * @since 3.7.1
-   */
+  /// Same assertion as [#isBetween(OffsetTime, OffsetTime)] but here you pass [OffsetTime] String representations which
+  /// must follow
+  /// [ISO OffsetTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME)
+  /// to allow calling [OffsetTime#parse(CharSequence)] method.
+  ///
+  /// Example:
+  /// ```java
+  /// OffsetTime oneAm = OffsetTime.parse("01:00:00+02:00");
+  ///
+  /// // assertions succeed:
+  /// assertThat(oneAm).isBetween("00:59:59+02:00", "01:00:01+02:00")
+  ///                  .isBetween("01:00:00+02:00", "01:00:01+02:00")
+  ///                  .isBetween("00:59:59+02:00", "01:00:00+02:00")
+  ///                  .isBetween("01:00:00+02:00", "01:00:00+02:00")
+  ///
+  /// // assertion fails:
+  /// assertThat(oneAm).isBetween("01:00:01+02:00", "02:00:01+02:00");
+  /// ```
+  ///
+  /// @param startInclusive the start value (inclusive), expected not to be null.
+  /// @param endInclusive the end value (inclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws java.time.format.DateTimeParseException if any of the given String can't be converted to a [OffsetTime].
+  /// @throws AssertionError if the actual value is not in \[start, end] period.
+  /// @since 3.7.1
   public SELF isBetween(String startInclusive, String endInclusive) {
     return isBetween(parse(startInclusive), parse(endInclusive));
   }
@@ -583,34 +570,33 @@ public abstract class AbstractOffsetTimeAssert<SELF extends AbstractOffsetTimeAs
     }
   }
 
-  /**
-   * Same assertion as {@link #isStrictlyBetween(OffsetTime, OffsetTime)} but here you pass {@link OffsetTime} String representations
-   * which must follow <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME">ISO OffsetTime format</a>
-   * to allow calling {@link OffsetTime#parse(CharSequence)} method.
-   * <p>
-   * Example:
-   * <pre><code class='java'> OffsetTime oneAm = OffsetTime.parse("01:00:00+02:00");
-   *
-   * // assertion succeeds:
-   * assertThat(oneAm).isStrictlyBetween("00:59:59+02:00", "01:00:01+02:00");
-   *
-   * // assertions fail:
-   * assertThat(oneAm).isStrictlyBetween("02:00:00+02:00", "03:00:00+02:00");
-   * assertThat(oneAm).isStrictlyBetween("00:59:59+02:00", "01:00:00+02:00");
-   * assertThat(oneAm).isStrictlyBetween("01:00:00+02:00", "01:00:01+02:00");</code></pre>
-   *
-   * @param startExclusive the start value (exclusive), expected not to be null.
-   * @param endExclusive the end value (exclusive), expected not to be null.
-   * @return this assertion object.
-   *
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws DateTimeParseException if any of the given String can't be converted to a {@link OffsetTime}.
-   * @throws AssertionError if the actual value is not in ]start, end[ period.
-   *
-   * @since 3.7.1
-   */
+  /// Same assertion as [#isStrictlyBetween(OffsetTime, OffsetTime)] but here you pass [OffsetTime] String
+  /// representations which must follow
+  /// [ISO OffsetTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_TIME)
+  /// to allow calling [OffsetTime#parse(CharSequence)] method.
+  ///
+  /// Example:
+  /// ```java
+  /// OffsetTime oneAm = OffsetTime.parse("01:00:00+02:00");
+  ///
+  /// // assertion succeeds:
+  /// assertThat(oneAm).isStrictlyBetween("00:59:59+02:00", "01:00:01+02:00");
+  ///
+  /// // assertions fail:
+  /// assertThat(oneAm).isStrictlyBetween("02:00:00+02:00", "03:00:00+02:00");
+  /// assertThat(oneAm).isStrictlyBetween("00:59:59+02:00", "01:00:00+02:00");
+  /// assertThat(oneAm).isStrictlyBetween("01:00:00+02:00", "01:00:01+02:00");
+  /// ```
+  ///
+  /// @param startExclusive the start value (exclusive), expected not to be null.
+  /// @param endExclusive the end value (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws java.time.format.DateTimeParseException if any of the given String can't be converted to a [OffsetTime].
+  /// @throws AssertionError if the actual value is not in `]start, end[` period.
+  /// @since 3.7.1
   public SELF isStrictlyBetween(String startExclusive, String endExclusive) {
     return isStrictlyBetween(parse(startExclusive), parse(endExclusive));
   }

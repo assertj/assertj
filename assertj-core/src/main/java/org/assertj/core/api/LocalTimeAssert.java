@@ -17,7 +17,7 @@ package org.assertj.core.api;
 
 import java.time.LocalTime;
 
-/** Assertions for {@link LocalTime} values. */
+/// Assertions for [LocalTime] values.
 public class LocalTimeAssert extends AbstractLocalTimeAssert<LocalTimeAssert> {
 
   /// Creates a new [LocalTimeAssert].

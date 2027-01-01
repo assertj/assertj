@@ -25,14 +25,11 @@ import java.time.Period;
 
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Assertions for {@link Period} type.
- *
- * @param <SELF>  the "self" type of this assertion class.
- *
- * @author Hayden Meloche
- * @since 3.17.0
- */
+/// Assertions for [Period] type.
+///
+/// @author Hayden Meloche
+/// @param <SELF> the "self" type of this assertion class.
+/// @since 3.17.0
 public abstract class AbstractPeriodAssert<SELF extends AbstractPeriodAssert<SELF>>
     extends AbstractAssertWithComparator<SELF, Period> {
 

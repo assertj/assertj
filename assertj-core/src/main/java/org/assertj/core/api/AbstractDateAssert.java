@@ -72,34 +72,31 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.configuration.ConfigurationProvider;
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Base class for all implementations of assertions for {@link Date}s.
- * <p>
- * Note that assertions with date parameter come with two flavors, one is obviously a {@link Date} and the other is a
- * {@link String} representing a Date.<br>
- * For the latter, the default format follows ISO 8901: "yyyy-MM-dd", user can override it with a custom format by
- * calling {@link #withDateFormat(DateFormat)}.<br>
- * The user custom format will then be used for all next Date assertions (i.e. not limited to the current assertion) in
- * the test suite.<br>
- * To turn back to default format, simply call {@link #withDefaultDateFormatsOnly()}.
- *
- * @param <SELF> the "self" type of this assertion class. Please read "<a href="https://bit.ly/1IZIRcY"
- *          target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>" for
- *          more details.
- * @author Tomasz Nurkiewicz (thanks for giving assertions idea)
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author William Delanoue
- * @author Michal Kordas
- * @author Eddú Meléndez
- */
+/// Base class for all implementations of assertions for [Date]s.
+///
+/// Note that assertions with date parameter come with two flavors, one is obviously a [Date] and the other is a
+/// [String] representing a Date.
+/// For the latter, the default format follows ISO 8901: "yyyy-MM-dd", user can override it with a custom format by
+/// calling [#withDateFormat(DateFormat)].
+/// The user custom format will then be used for all next Date assertions (i.e. not limited to the current assertion) in
+/// the test suite.
+/// To turn back to default format, simply call [#withDefaultDateFormatsOnly()].
+///
+/// @author Tomasz Nurkiewicz (thanks for giving assertions idea)
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author William Delanoue
+/// @author Michal Kordas
+/// @author Eddú Meléndez
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
 public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> extends AbstractAssertWithComparator<SELF, Date> {
 
   private static final String DATE_FORMAT_PATTERN_SHOULD_NOT_BE_NULL = "Given date format pattern should not be null";
@@ -123,68 +120,63 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
                                                                                "yyyy-MM-dd HH:mm:ss",
                                                                                "yyyy-MM-dd");
 
-  /**
-   * Used in String based Date assertions - like {@link #isAfter(String)} - to convert input date represented as string
-   * to Date.<br>
-   * It keeps the insertion order, so the first format added will be the first format used.
-   */
+  /// Used in String based Date assertions - like [#isAfter(String)] - to convert input date represented as string
+  /// to Date.
+  /// It keeps the insertion order, so the first format added will be the first format used.
   private static final ThreadLocal<LinkedHashSet<DateFormat>> userDateFormats = ThreadLocal.withInitial(LinkedHashSet::new);
 
-  /**
-   * Creates a new {@link Date} assertion.
-   *
-   * @param actual the actual date to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [Date] assertion.
+  ///
+  /// @param actual the actual date to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractDateAssert(Date actual, Class<?> selfType) {
     super(actual, selfType);
   }
 
-  /**
-   * Same assertion as {@link AbstractAssert#isEqualTo(Object) isEqualTo(Date date)} but given date is represented as
-   * a {@code String} either with one of the supported default date formats or a user custom date format set with method
-   * {@link #withDateFormat(DateFormat)}.
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isEqualTo("2002-12-18");
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isEqualTo("2002-12-19");</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param dateAsString the given Date represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws AssertionError if actual and given Date represented as String are not equal.
-   * @throws AssertionError if the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [isEqualTo(Date date)][AbstractAssert#isEqualTo(Object)] but given date is represented as
+  /// a `String` either with one of the supported default date formats or a user custom date format set with method
+  /// [#withDateFormat(DateFormat)].
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isEqualTo("2002-12-18");
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isEqualTo("2002-12-19");
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given Date represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws AssertionError if actual and given Date represented as String are not equal.
+  /// @throws AssertionError if the given date as String could not be converted to a Date.
   public SELF isEqualTo(String dateAsString) {
     return isEqualTo(parse(dateAsString));
   }
@@ -206,51 +198,50 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isEqualTo(dateFrom(instant));
   }
 
-  /**
-   * Same assertion as {@link AbstractAssert#isNotEqualTo(Object) isNotEqualTo(Date date)} but given date is
-   * represented as String either with one of the supported default date formats or a user custom date format (set with
-   * method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isNotEqualTo("2002-12-19");
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isNotEqualTo("2002-12-18")</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param dateAsString the given Date represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws AssertionError if actual and given Date represented as String are equal.
-   * @throws AssertionError if the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [isNotEqualTo(Date date)][AbstractAssert#isNotEqualTo(Object)] but given date is
+  /// represented as String either with one of the supported default date formats or a user custom date format (set with
+  /// method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isNotEqualTo("2002-12-19");
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isNotEqualTo("2002-12-18")
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given Date represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws AssertionError if actual and given Date represented as String are equal.
+  /// @throws AssertionError if the given date as String could not be converted to a Date.
   public SELF isNotEqualTo(String dateAsString) {
     return isNotEqualTo(parse(dateAsString));
   }
@@ -273,50 +264,49 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isNotEqualTo(dateFrom(instant));
   }
 
-  /**
-   * Same assertion as {@link Assert#isIn(Object...)}but given dates are represented as String either with one of the
-   * supported default date formats or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isIn("2002-12-17", "2002-12-18", "2002-12-19");
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isIn("2002-12-17", "2002-12-19", "2002-12-20")</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param datesAsString the given Dates represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws AssertionError if actual is not in given Dates represented as String.
-   * @throws AssertionError if one of the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [Assert#isIn(Object...)]but given dates are represented as String either with one of the
+  /// supported default date formats or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isIn("2002-12-17", "2002-12-18", "2002-12-19");
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isIn("2002-12-17", "2002-12-19", "2002-12-20")
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param datesAsString the given Dates represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws AssertionError if actual is not in given Dates represented as String.
+  /// @throws AssertionError if one of the given date as String could not be converted to a Date.
   public SELF isIn(String... datesAsString) {
     Date[] dates = toDateArray(datesAsString, this::parse);
     return isIn((Object[]) dates);
@@ -340,101 +330,99 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isIn((Object[]) dates);
   }
 
-  /**
-   * Same assertion as {@link Assert#isIn(Iterable)} but given dates are represented as String either with one of the
-   * supported defaults date format or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format take precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isInWithStringDateCollection(asList("2002-12-17", "2002-12-18", "2002-12-19"));
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isInWithStringDateCollection(asList("2002-12-17", "2002-12-19", "2002-12-20"))</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   * <p>
-   * Method signature could not be <code>isIn(Collection&lt;String&gt;)</code> because it would be same signature as
-   * <code>isIn(Collection&lt;Date&gt;)</code> since java collection type are erased at runtime.
-   *
-   * @param datesAsString the given Dates represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws AssertionError if actual is not in given Dates represented as String.
-   * @throws AssertionError if one of the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [Assert#isIn(Iterable)] but given dates are represented as String either with one of the
+  /// supported defaults date format or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format take precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isInWithStringDateCollection(asList("2002-12-17", "2002-12-18", "2002-12-19"));
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isInWithStringDateCollection(asList("2002-12-17", "2002-12-19", "2002-12-20"))
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// Method signature could not be `isIn(Collection<String>)` because it would be same signature as
+  /// `isIn(Collection<Date>)` since java collection type are erased at runtime.
+  ///
+  /// @param datesAsString the given Dates represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws AssertionError if actual is not in given Dates represented as String.
+  /// @throws AssertionError if one of the given date as String could not be converted to a Date.
   public SELF isInWithStringDateCollection(Collection<String> datesAsString) {
     return isIn(datesAsString.stream().map(this::parse).collect(toList()));
   }
 
-  /**
-   * Same assertion as {@link Assert#isNotIn(Object...)} but given dates are represented as String either with one of the
-   * supported defaults date format or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format take precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isNotIn("2002-12-17", "2002-12-19");
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isNotIn("2002-12-17", "2002-12-18")</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param datesAsString the given Dates represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws AssertionError if actual is in given Dates represented as String.
-   * @throws AssertionError if one of the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [Assert#isNotIn(Object...)] but given dates are represented as String either with one of the
+  /// supported defaults date format or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format take precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isNotIn("2002-12-17", "2002-12-19");
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isNotIn("2002-12-17", "2002-12-18")
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param datesAsString the given Dates represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws AssertionError if actual is in given Dates represented as String.
+  /// @throws AssertionError if one of the given date as String could not be converted to a Date.
   public SELF isNotIn(String... datesAsString) {
     Date[] dates = toDateArray(datesAsString, this::parse);
     return isNotIn((Object[]) dates);
@@ -459,52 +447,50 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isNotIn((Object[]) dates);
   }
 
-  /**
-   * Same assertion as {@link Assert#isNotIn(Iterable)} but given date is represented as String either with one of the
-   * supported default date formats or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isNotInWithStringDateCollection(Arrays.asList("2002-12-17", "2002-12-19"));
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isNotInWithStringDateCollection(Arrays.asList("2002-12-17", "2002-12-18"))</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   * Method signature could not be <code>isNotIn(Collection&lt;String&gt;)</code> because it would be same signature as
-   * <code>isNotIn(Collection&lt;Date&gt;)</code> since java collection type are erased at runtime.
-   *
-   * @param datesAsString the given Dates represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws AssertionError if actual is in given Dates represented as String.
-   * @throws AssertionError if one of the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [Assert#isNotIn(Iterable)] but given date is represented as String either with one of the
+  /// supported default date formats or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isNotInWithStringDateCollection(Arrays.asList("2002-12-17", "2002-12-19"));
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isNotInWithStringDateCollection(Arrays.asList("2002-12-17", "2002-12-18"))
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed. Method signature could not be `isNotIn(Collection<String>)` because it would be same signature as
+  /// `isNotIn(Collection<Date>)` since java collection type are erased at runtime.
+  ///
+  /// @param datesAsString the given Dates represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws AssertionError if actual is in given Dates represented as String.
+  /// @throws AssertionError if one of the given date as String could not be converted to a Date.
   public SELF isNotInWithStringDateCollection(Collection<String> datesAsString) {
     return isNotIn(datesAsString.stream().map(this::parse).collect(toList()));
   }
@@ -553,77 +539,76 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsBefore(dateFrom(other)));
   }
 
-  /**
-   * Same assertion as {@link #isBefore(Date)} but given date is represented as String either with one of the
-   * supported default date formats or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isBefore("2002-12-19");
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isBefore("2002-12-17");
-   * assertThat(theTwoTowers.getReleaseDate()).isBefore("2002-12-18")</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param dateAsString the given Date represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if given date as String is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not strictly before the given Date represented as
-   *           String.
-   * @throws AssertionError if the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [#isBefore(Date)] but given date is represented as String either with one of the
+  /// supported default date formats or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isBefore("2002-12-19");
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isBefore("2002-12-17");
+  /// assertThat(theTwoTowers.getReleaseDate()).isBefore("2002-12-18")
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given Date represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if given date as String is `null`.
+  /// @throws AssertionError if the actual `Date` is not strictly before the given Date represented as
+  ///           String.
+  /// @throws AssertionError if the given date as String could not be converted to a Date.
   public SELF isBefore(String dateAsString) {
     return isBefore(parse(dateAsString));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is before or equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> SimpleDateFormat dateFormat = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);
-   *
-   * // assertions will pass
-   * assertThat(dateFormat.parse(&quot;1990-12-01&quot;)).isBeforeOrEqualTo(dateFormat.parse(&quot;2000-12-01&quot;));
-   * assertThat(dateFormat.parse(&quot;2000-12-01&quot;)).isBeforeOrEqualTo(dateFormat.parse(&quot;2000-12-01&quot;));
-   *
-   * // assertion will fail
-   * assertThat(dateFormat.parse(&quot;2000-12-01&quot;)).isBeforeOrEqualTo(dateFormat.parse(&quot;1990-12-01&quot;));</code></pre>
-   *
-   * @param other the given Date.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if other {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not before or equals to the given one.
-   */
+  /// Verifies that the actual `Date` is before or equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+  ///
+  /// // assertions will pass
+  /// assertThat(dateFormat.parse("1990-12-01")).isBeforeOrEqualTo(dateFormat.parse("2000-12-01"));
+  /// assertThat(dateFormat.parse("2000-12-01")).isBeforeOrEqualTo(dateFormat.parse("2000-12-01"));
+  ///
+  /// // assertion will fail
+  /// assertThat(dateFormat.parse("2000-12-01")).isBeforeOrEqualTo(dateFormat.parse("1990-12-01"));
+  /// ```
+  ///
+  /// @param other the given Date.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if other `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is not before or equals to the given one.
   public SELF isBeforeOrEqualTo(Date other) {
     return executeAssertion(() -> assertIsBeforeOrEqualTo(other));
   }
@@ -651,54 +636,53 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsBeforeOrEqualTo(dateFrom(other)));
   }
 
-  /**
-   * Same assertion as {@link #isBeforeOrEqualTo(Date)} but given date is represented as String either with one of the
-   * supported defaults date format or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format take precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isBeforeOrEqualTo("2002-12-19");
-   * assertThat(theTwoTowers.getReleaseDate()).isBeforeOrEqualTo("2002-12-18");
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isBeforeOrEqualTo("2002-12-17")</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param dateAsString the given Date represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if given date as String is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not before or equals to the given Date represented as
-   *           String.
-   * @throws AssertionError if the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [#isBeforeOrEqualTo(Date)] but given date is represented as String either with one of the
+  /// supported defaults date format or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format take precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isBeforeOrEqualTo("2002-12-19");
+  /// assertThat(theTwoTowers.getReleaseDate()).isBeforeOrEqualTo("2002-12-18");
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isBeforeOrEqualTo("2002-12-17")
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given Date represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if given date as String is `null`.
+  /// @throws AssertionError if the actual `Date` is not before or equals to the given Date represented as
+  ///           String.
+  /// @throws AssertionError if the given date as String could not be converted to a Date.
   public SELF isBeforeOrEqualTo(String dateAsString) {
     return isBeforeOrEqualTo(parse(dateAsString));
   }
@@ -747,77 +731,76 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsAfter(dateFrom(other)));
   }
 
-  /**
-   * Same assertion as {@link #isAfter(Date)} but given date is represented as String either with one of the
-   * supported default date formats or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isAfter("2002-12-17");
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isAfter("2002-12-18");
-   * assertThat(theTwoTowers.getReleaseDate()).isAfter("2002-12-19")</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param dateAsString the given Date represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if given date as String is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not strictly after the given Date represented as
-   *           String.
-   * @throws AssertionError if the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [#isAfter(Date)] but given date is represented as String either with one of the
+  /// supported default date formats or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfter("2002-12-17");
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfter("2002-12-18");
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfter("2002-12-19")
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given Date represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if given date as String is `null`.
+  /// @throws AssertionError if the actual `Date` is not strictly after the given Date represented as
+  ///           String.
+  /// @throws AssertionError if the given date as String could not be converted to a Date.
   public SELF isAfter(String dateAsString) {
     return isAfter(parse(dateAsString));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is after or equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> SimpleDateFormat dateFormat = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);
-   *
-   * // assertions will pass
-   * assertThat(dateFormat.parse(&quot;2000-12-01&quot;)).isAfterOrEqualTo(dateFormat.parse(&quot;1990-12-01&quot;));
-   * assertThat(dateFormat.parse(&quot;2000-12-01&quot;)).isAfterOrEqualTo(dateFormat.parse(&quot;2000-12-01&quot;));
-   *
-   * // assertion will fail
-   * assertThat(dateFormat.parse(&quot;1990-12-01&quot;)).isAfterOrEqualTo(dateFormat.parse(&quot;2000-12-01&quot;));</code></pre>
-   *
-   * @param other the given Date.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if other {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not after or equals to the given one.
-   */
+  /// Verifies that the actual `Date` is after or equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+  ///
+  /// // assertions will pass
+  /// assertThat(dateFormat.parse("2000-12-01")).isAfterOrEqualTo(dateFormat.parse("1990-12-01"));
+  /// assertThat(dateFormat.parse("2000-12-01")).isAfterOrEqualTo(dateFormat.parse("2000-12-01"));
+  ///
+  /// // assertion will fail
+  /// assertThat(dateFormat.parse("1990-12-01")).isAfterOrEqualTo(dateFormat.parse("2000-12-01"));
+  /// ```
+  ///
+  /// @param other the given Date.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if other `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is not after or equals to the given one.
   public SELF isAfterOrEqualTo(Date other) {
     return executeAssertion(() -> assertIsAfterOrEqualTo(other));
   }
@@ -844,54 +827,53 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsAfterOrEqualTo(dateFrom(other)));
   }
 
-  /**
-   * Same assertion as {@link #isAfterOrEqualTo(Date)} but given date is represented as String either with one of the
-   * supported defaults date format or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format take precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isAfterOrEqualTo("2002-12-17");
-   * assertThat(theTwoTowers.getReleaseDate()).isAfterOrEqualTo("2002-12-18");
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isAfterOrEqualTo("2002-12-19")</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param dateAsString the given Date represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if given date as String is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not after or equals to the given Date represented as
-   *           String.
-   * @throws AssertionError if the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [#isAfterOrEqualTo(Date)] but given date is represented as String either with one of the
+  /// supported defaults date format or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format take precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfterOrEqualTo("2002-12-17");
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfterOrEqualTo("2002-12-18");
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isAfterOrEqualTo("2002-12-19")
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given Date represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if given date as String is `null`.
+  /// @throws AssertionError if the actual `Date` is not after or equals to the given Date represented as
+  ///           String.
+  /// @throws AssertionError if the given date as String could not be converted to a Date.
   public SELF isAfterOrEqualTo(String dateAsString) {
     return isAfterOrEqualTo(parse(dateAsString));
   }
@@ -921,54 +903,53 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isBetween(start, end, true, false);
   }
 
-  /**
-   * Same assertion as {@link #isBetween(Date, Date)} but given date is represented as String either with one of the
-   * supported defaults date format or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format take precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isBetween("2002-12-17", "2002-12-19");
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isBetween("2002-12-15", "2002-12-17")</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param start the period start (inclusive), expected not to be null.
-   * @param end the period end (exclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if start Date as String is {@code null}.
-   * @throws NullPointerException if end Date as String is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not in [start, end[ period.
-   * @throws AssertionError if one of the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [#isBetween(Date, Date)] but given date is represented as String either with one of the
+  /// supported defaults date format or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format take precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isBetween("2002-12-17", "2002-12-19");
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isBetween("2002-12-15", "2002-12-17")
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param start the period start (inclusive), expected not to be null.
+  /// @param end the period end (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if start Date as String is `null`.
+  /// @throws NullPointerException if end Date as String is `null`.
+  /// @throws AssertionError if the actual `Date` is not in `[start, end[` period.
+  /// @throws AssertionError if one of the given date as String could not be converted to a Date.
   public SELF isBetween(String start, String end) {
     return isBetween(parse(start), parse(end));
   }
@@ -1024,58 +1005,57 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsBetween(start, end, inclusiveStart, inclusiveEnd));
   }
 
-  /**
-   * Same assertion as {@link #isBetween(Date, Date, boolean, boolean)} but given date is represented as String either
-   * with one of the supported default date formats or a user custom date format (set with method
-   * {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isBetween("2002-12-17", "2002-12-18", false, true);
-   * assertThat(theTwoTowers.getReleaseDate()).isBetween("2002-12-18", "2002-12-19", true, false);
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isBetween("2002-12-17", "2002-12-18", false, false)</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param start the period start, expected not to be null.
-   * @param end the period end, expected not to be null.
-   * @param inclusiveStart whether to include start date in period.
-   * @param inclusiveEnd whether to include end date in period.
-   * @return this assertion object.
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws NullPointerException if start Date as String is {@code null}.
-   * @throws NullPointerException if end Date as String is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not in (start, end) period.
-   * @throws AssertionError if one of the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [#isBetween(Date, Date, boolean, boolean)] but given date is represented as String either
+  /// with one of the supported default date formats or a user custom date format (set with method
+  /// [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isBetween("2002-12-17", "2002-12-18", false, true);
+  /// assertThat(theTwoTowers.getReleaseDate()).isBetween("2002-12-18", "2002-12-19", true, false);
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isBetween("2002-12-17", "2002-12-18", false, false)
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param start the period start, expected not to be null.
+  /// @param end the period end, expected not to be null.
+  /// @param inclusiveStart whether to include start date in period.
+  /// @param inclusiveEnd whether to include end date in period.
+  /// @return this assertion object.
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws NullPointerException if start Date as String is `null`.
+  /// @throws NullPointerException if end Date as String is `null`.
+  /// @throws AssertionError if the actual `Date` is not in (start, end) period.
+  /// @throws AssertionError if one of the given date as String could not be converted to a Date.
   public SELF isBetween(String start, String end, boolean inclusiveStart, boolean inclusiveEnd) {
     return executeAssertion(() -> assertIsBetween(parse(start), parse(end), inclusiveStart, inclusiveEnd));
   }
@@ -1170,58 +1150,57 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
                                                      inclusiveEnd));
   }
 
-  /**
-   * Same assertion as {@link #isNotBetween(Date, Date, boolean, boolean)} but given date is represented as String
-   * either with one of the supported default date formats or a user custom date format (set with method
-   * {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * // theTwoTowers release date : 2002-12-18
-   * assertThat(theTwoTowers.getReleaseDate()).isNotBetween("2002-12-17", "2002-12-18", false, false);
-   *
-   * // assertion will fail
-   * assertThat(theTwoTowers.getReleaseDate()).isNotBetween("2002-12-17", "2002-12-18", false, true);
-   * assertThat(theTwoTowers.getReleaseDate()).isNotBetween("2002-12-18", "2002-12-19", true, false)</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param start the period start (inclusive), expected not to be null.
-   * @param end the period end (exclusive), expected not to be null.
-   * @param inclusiveStart whether to include start date in period.
-   * @param inclusiveEnd whether to include end date in period.
-   * @return this assertion object.
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws NullPointerException if start Date as String is {@code null}.
-   * @throws NullPointerException if end Date as String is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not in (start, end) period.
-   * @throws AssertionError if one of the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [#isNotBetween(Date, Date, boolean, boolean)] but given date is represented as String
+  /// either with one of the supported default date formats or a user custom date format (set with method
+  /// [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// // theTwoTowers release date : 2002-12-18
+  /// assertThat(theTwoTowers.getReleaseDate()).isNotBetween("2002-12-17", "2002-12-18", false, false);
+  ///
+  /// // assertion will fail
+  /// assertThat(theTwoTowers.getReleaseDate()).isNotBetween("2002-12-17", "2002-12-18", false, true);
+  /// assertThat(theTwoTowers.getReleaseDate()).isNotBetween("2002-12-18", "2002-12-19", true, false)
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param start the period start (inclusive), expected not to be null.
+  /// @param end the period end (exclusive), expected not to be null.
+  /// @param inclusiveStart whether to include start date in period.
+  /// @param inclusiveEnd whether to include end date in period.
+  /// @return this assertion object.
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws NullPointerException if start Date as String is `null`.
+  /// @throws NullPointerException if end Date as String is `null`.
+  /// @throws AssertionError if the actual `Date` is not in (start, end) period.
+  /// @throws AssertionError if one of the given date as String could not be converted to a Date.
   public SELF isNotBetween(String start, String end, boolean inclusiveStart, boolean inclusiveEnd) {
     return isNotBetween(parse(start), parse(end), inclusiveStart, inclusiveEnd);
   }
@@ -1284,53 +1263,52 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return isNotBetween(dateFrom(start), dateFrom(end), true, false);
   }
 
-  /**
-   * Same assertion as {@link #isNotBetween(Date, Date)} but given date is represented as String either with one of the
-   * supported default date formats or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(theFellowshipOfTheRing.getReleaseDate()).isNotBetween("2002-12-01", "2002-12-10");
-   *
-   * // assertion will fail
-   * assertThat(theFellowshipOfTheRing.getReleaseDate()).isNotBetween("2002-12-01", "2002-12-19")</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param start the period start (inclusive), expected not to be null.
-   * @param end the period end (exclusive), expected not to be null.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if start Date as String is {@code null}.
-   * @throws NullPointerException if end Date as String is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is in [start, end[ period.
-   * @throws AssertionError if one of the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [#isNotBetween(Date, Date)] but given date is represented as String either with one of the
+  /// supported default date formats or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(theFellowshipOfTheRing.getReleaseDate()).isNotBetween("2002-12-01", "2002-12-10");
+  ///
+  /// // assertion will fail
+  /// assertThat(theFellowshipOfTheRing.getReleaseDate()).isNotBetween("2002-12-01", "2002-12-19")
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param start the period start (inclusive), expected not to be null.
+  /// @param end the period end (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if start Date as String is `null`.
+  /// @throws NullPointerException if end Date as String is `null`.
+  /// @throws AssertionError if the actual `Date` is in `[start, end[` period.
+  /// @throws AssertionError if one of the given date as String could not be converted to a Date.
   public SELF isNotBetween(String start, String end) {
     return isNotBetween(parse(start), parse(end), true, false);
   }
@@ -1644,48 +1622,47 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsInSameYearAs(dateFrom(other)));
   }
 
-  /**
-   * Same assertion as {@link #isInSameYearAs(Date)} but given date is represented as String either with one of the
-   * supported defaults date format or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format take precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date1 = parse("2003-04-26");
-   * assertThat(date1).isInSameYearAs("2003-05-27")</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param dateAsString the given Date represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws NullPointerException if dateAsString parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual and given Date represented as String are not in the same year.
-   * @throws AssertionError if the given date as String could not be converted to a Date.
-   */
+  /// Same assertion as [#isInSameYearAs(Date)] but given date is represented as String either with one of the
+  /// supported defaults date format or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format take precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// Date date1 = parse("2003-04-26");
+  /// assertThat(date1).isInSameYearAs("2003-05-27")
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given Date represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws NullPointerException if dateAsString parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual and given Date represented as String are not in the same year.
+  /// @throws AssertionError if the given date as String could not be converted to a Date.
   public SELF isInSameYearAs(String dateAsString) {
     return isInSameYearAs(parse(dateAsString));
   }
@@ -1733,132 +1710,133 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsInSameMonthAs(dateFrom(other)));
   }
 
-  /**
-   * Same assertion as {@link #isInSameMonthAs(Date)}but given date is represented as String either with one of the
-   * supported default date formats or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date1 = parse("2003-04-26");
-   * assertThat(date1).isInSameMonthAs("2003-04-27")</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param dateAsString the given Date represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws NullPointerException if dateAsString parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual and given {@code Date} are not in the same month.
-   */
+  /// Same assertion as [#isInSameMonthAs(Date)]but given date is represented as String either with one of the
+  /// supported default date formats or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// Date date1 = parse("2003-04-26");
+  /// assertThat(date1).isInSameMonthAs("2003-04-27")
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given Date represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws NullPointerException if dateAsString parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual and given `Date` are not in the same month.
   public SELF isInSameMonthAs(String dateAsString) {
     return isInSameMonthAs(parse(dateAsString));
   }
 
-  /**
-   * Verifies that actual and given {@code Date} have the same day of month, month and year fields values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date1 = parseDatetime("2003-04-26T23:17:00");
-   * Date date2 = parseDatetime("2003-04-26T12:30:00");
-   *
-   * assertThat(date1).isInSameDayAs(date2);</code></pre>
-   * <p>
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   * @param other the given {@code Date} to compare actual {@code Date} to.
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Date} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual and given {@code Date} are not in the same day, month and year.
-   */
+  /// Verifies that actual and given `Date` have the same day of month, month and year fields values.
+  ///
+  /// Example:
+  /// ```java
+  /// Date date1 = parseDatetime("2003-04-26T23:17:00");
+  /// Date date2 = parseDatetime("2003-04-26T12:30:00");
+  ///
+  /// assertThat(date1).isInSameDayAs(date2);
+  /// ```
+  ///
+  /// Note that using a [custom comparator][#usingComparator(java.util.Comparator)] has no effect on this assertion.
+  ///
+  /// @param other the given `Date` to compare actual `Date` to.
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Date` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual and given `Date` are not in the same day, month and year.
   public SELF isInSameDayAs(Date other) {
     return executeAssertion(() -> assertIsInSameDayAs(other));
   }
 
-  /**
-   * Verifies that actual {@code Date} and given {@code Instant} have the same day of month, month and year fields values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date = parseDatetime("2003-04-26T23:17:00");
-   * Instant instant = Instant.parse("2003-04-26T12:30:00Z");
-   *
-   * assertThat(date).isInSameDayAs(instant);</code></pre>
-   *
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   * @param other the given {@code Date} to compare actual {@code Date} to.
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Instant} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual {@code Date} and given {@code Instant} are not in the same day, month and year.
-   * @since 3.19.0
-   */
+  /// Verifies that actual `Date` and given `Instant` have the same day of month, month and year fields values.
+  ///
+  /// Example:
+  /// ```java
+  /// Date date = parseDatetime("2003-04-26T23:17:00");
+  /// Instant instant = Instant.parse("2003-04-26T12:30:00Z");
+  ///
+  /// assertThat(date).isInSameDayAs(instant);
+  /// ```
+  ///
+  /// Note that using a [custom comparator][#usingComparator(java.util.Comparator)] has no effect on this assertion.
+  ///
+  /// @param other the given `Date` to compare actual `Date` to.
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Instant` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual `Date` and given `Instant` are not in the same day, month and year.
+  /// @since 3.19.0
   public SELF isInSameDayAs(Instant other) {
     return executeAssertion(() -> assertIsInSameDayAs(dateFrom(other)));
   }
 
-  /**
-   * Same assertion as {@link #isInSameDayAs(Date)} but given date is represented as String either with one of the
-   * supported default date formats or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date1 = parseDatetime("2003-04-26T23:17:00");
-   * assertThat(date1).isInSameDayAs("2003-04-26")</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   * @param dateAsString the given Date represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws NullPointerException if dateAsString parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual and given {@code Date} are not in the same day of month.
-   */
+  /// Same assertion as [#isInSameDayAs(Date)] but given date is represented as String either with one of the
+  /// supported default date formats or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// Date date1 = parseDatetime("2003-04-26T23:17:00");
+  /// assertThat(date1).isInSameDayAs("2003-04-26")
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given Date represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws NullPointerException if dateAsString parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual and given `Date` are not in the same day of month.
   public SELF isInSameDayAs(String dateAsString) {
     return isInSameDayAs(parse(dateAsString));
   }
@@ -1939,79 +1917,80 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsInSameHourWindowAs(dateFrom(other)));
   }
 
-  /**
-   * Same assertion as {@link #isInSameHourWindowAs(java.util.Date)} but given date is represented as String either
-   * with one of the supported default date formats or a user custom date format (set with method
-   * {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param dateAsString the given Date represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws NullPointerException if dateAsString parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual and given {@code Date} are not in the same day of month.
-   */
+  /// Same assertion as [#isInSameHourWindowAs(java.util.Date)] but given date is represented as String either
+  /// with one of the supported default date formats or a user custom date format (set with method
+  /// [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given Date represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws NullPointerException if dateAsString parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual and given `Date` are not in the same day of month.
   public SELF isInSameHourWindowAs(String dateAsString) {
     return isInSameHourWindowAs(parse(dateAsString));
   }
 
-  /**
-   * Verifies that actual and given {@code Date} are chronologically in the same minute (i.e. their time difference &lt; 1
-   * minute).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date1 = parseDatetime("2003-01-01T12:01:00");
-   * Date date2 = parseDatetime("2003-01-01T12:01:30");
-   *
-   * // succeeds because date time difference &lt; 1 min
-   * assertThat(date1).isInSameMinuteWindowAs(date2);</code></pre>
-   *
-   * Two dates can have different minute fields and yet be in the same chronological minute, example:
-   * <pre><code class='java'> Date date1 = parseDatetime("2003-01-01T12:01:00");
-   * Date date3 = parseDatetime("2003-01-01T12:00:59");
-   *
-   * // succeeds as time difference == 1s even though minute fields differ
-   * assertThat(date1).isInSameMinuteWindowAs(date3);</code></pre>
-   *
-   * This assertion fails as time difference is &ge; 1 min:
-   * <pre><code class='java'> Date date1 = parseDatetime("2003-01-01T12:01:00");
-   * Date date2 = parseDatetime("2003-01-01T12:02:00");
-   * assertThat(date1).isInSameMinuteWindowAs(date2);</code></pre>
-   *
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   *
-   * @param other the given {@code Date} to compare actual {@code Date} to.
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Date} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual and given {@code Date} are not in the same minute.
-   */
+  /// Verifies that actual and given `Date` are chronologically in the same minute (i.e. their time difference < 1
+  /// minute).
+  ///
+  /// Example:
+  /// ```java
+  /// Date date1 = parseDatetime("2003-01-01T12:01:00");
+  /// Date date2 = parseDatetime("2003-01-01T12:01:30");
+  ///
+  /// // succeeds because date time difference < 1 min
+  /// assertThat(date1).isInSameMinuteWindowAs(date2);
+  /// ```
+  ///
+  /// Two dates can have different minute fields and yet be in the same chronological minute, example:
+  /// ```java
+  /// Date date1 = parseDatetime("2003-01-01T12:01:00");
+  /// Date date3 = parseDatetime("2003-01-01T12:00:59");
+  ///
+  /// // succeeds as time difference == 1s even though minute fields differ
+  /// assertThat(date1).isInSameMinuteWindowAs(date3);
+  /// ```
+  ///
+  /// This assertion fails as time difference is ≥ 1 min:
+  /// ```java
+  /// Date date1 = parseDatetime("2003-01-01T12:01:00");
+  /// Date date2 = parseDatetime("2003-01-01T12:02:00");
+  /// assertThat(date1).isInSameMinuteWindowAs(date2);
+  /// ```
+  ///
+  /// Note that using a [custom comparator][#usingComparator(java.util.Comparator)] has no effect on this assertion.
+  ///
+  /// @param other the given `Date` to compare actual `Date` to.
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Date` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual and given `Date` are not in the same minute.
   public SELF isInSameMinuteWindowAs(Date other) {
     return executeAssertion(() -> assertIsInSameMinuteWindowAs(other));
   }
@@ -2056,85 +2035,86 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsInSameMinuteWindowAs(dateFrom(other)));
   }
 
-  /**
-   * Same assertion as {@link #isInSameMinuteWindowAs(Date)} but given date is represented as String either with one of
-   * the supported default date formats or a user custom date format (set with method
-   * {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param dateAsString the given Date represented as String in default or custom date format.
-   * @return this assertion object.
-   * @throws NullPointerException if dateAsString parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual and given {@code Date} are not in the same minute.
-   */
+  /// Same assertion as [#isInSameMinuteWindowAs(Date)] but given date is represented as String either with one of
+  /// the supported default date formats or a user custom date format (set with method
+  /// [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given Date represented as String in default or custom date format.
+  /// @return this assertion object.
+  /// @throws NullPointerException if dateAsString parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual and given `Date` are not in the same minute.
   public SELF isInSameMinuteWindowAs(String dateAsString) {
     return isInSameMinuteWindowAs(parse(dateAsString));
   }
 
-  /**
-   * Verifies that actual and given {@code Date} are chronologically strictly in the same second (i.e. their time
-   * difference &lt; 1 second).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date1 = parseDatetimeWithMs("2003-04-26T13:01:02.123");
-   * Date date2 = parseDatetimeWithMs("2003-04-26T13:01:02.456");
-   *
-   * // succeeds as time difference is &lt; 1s
-   * assertThat(date1).isInSameSecondWindowAs(date2);</code></pre>
-   *
-   * Two dates can have different second fields and yet be in the same chronological second, example:
-   * <pre><code class='java'> Date date1 = parseDatetimeWithMs("2003-04-26T13:01:02.999");
-   * Date date2 = parseDatetimeWithMs("2003-04-26T13:01:03.000");
-   *
-   * // succeeds as time difference is 1ms &lt; 1s
-   * assertThat(date1).isInSameSecondWindowAs(date2);</code></pre>
-   *
-   * Those assertions fail as time difference is greater or equal to one second:
-   * <pre><code class='java'> Date date1 = parseDatetimeWithMs("2003-04-26T13:01:01.000");
-   * Date date2 = parseDatetimeWithMs("2003-04-26T13:01:02.000");
-   *
-   * // fails as time difference = 1s
-   * assertThat(date1).isInSameSecondWindowAs(date2);
-   *
-   * Date date3 = parseDatetimeWithMs("2003-04-26T13:01:02.001");
-   * // fails as time difference &gt; 1s
-   * assertThat(date1).isInSameSecondWindowAs(date3);</code></pre>
-   *
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   *
-   * @param other the given {@code Date} to compare actual {@code Date} to.
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Date} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual and given {@code Date} are not in the same second.
-   */
+  /// Verifies that actual and given `Date` are chronologically strictly in the same second (i.e. their time
+  /// difference < 1 second).
+  ///
+  /// Example:
+  /// ```java
+  /// Date date1 = parseDatetimeWithMs("2003-04-26T13:01:02.123");
+  /// Date date2 = parseDatetimeWithMs("2003-04-26T13:01:02.456");
+  ///
+  /// // succeeds as time difference is < 1s
+  /// assertThat(date1).isInSameSecondWindowAs(date2);
+  /// ```
+  ///
+  /// Two dates can have different second fields and yet be in the same chronological second, example:
+  /// ```java
+  /// Date date1 = parseDatetimeWithMs("2003-04-26T13:01:02.999");
+  /// Date date2 = parseDatetimeWithMs("2003-04-26T13:01:03.000");
+  ///
+  /// // succeeds as time difference is 1ms < 1s
+  /// assertThat(date1).isInSameSecondWindowAs(date2);
+  /// ```
+  ///
+  /// Those assertions fail as time difference is greater or equal to one second:
+  /// ```java
+  /// Date date1 = parseDatetimeWithMs("2003-04-26T13:01:01.000");
+  /// Date date2 = parseDatetimeWithMs("2003-04-26T13:01:02.000");
+  ///
+  /// // fails as time difference = 1s
+  /// assertThat(date1).isInSameSecondWindowAs(date2);
+  ///
+  /// Date date3 = parseDatetimeWithMs("2003-04-26T13:01:02.001");
+  /// // fails as time difference > 1s
+  /// assertThat(date1).isInSameSecondWindowAs(date3);
+  /// ```
+  ///
+  /// Note that using a [custom comparator][#usingComparator(java.util.Comparator)] has no effect on this assertion.
+  ///
+  /// @param other the given `Date` to compare actual `Date` to.
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Date` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual and given `Date` are not in the same second.
   public SELF isInSameSecondWindowAs(Date other) {
     return executeAssertion(() -> assertIsInSameSecondWindowAs(other));
   }
@@ -2185,76 +2165,73 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsInSameSecondWindowAs(dateFrom(other)));
   }
 
-  /**
-   * Same assertion as {@link #isInSameSecondWindowAs(Date)} but given date is represented as String either with one of
-   * the supported default date formats or a user custom date format (set with method
-   * {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param dateAsString the given Date represented as String.
-   * @return this assertion object.
-   * @throws NullPointerException if dateAsString parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if actual and given {@code Date} are not in the same second.
-   */
+  /// Same assertion as [#isInSameSecondWindowAs(Date)] but given date is represented as String either with one of
+  /// the supported default date formats or a user custom date format (set with method
+  /// [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given Date represented as String.
+  /// @return this assertion object.
+  /// @throws NullPointerException if dateAsString parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if actual and given `Date` are not in the same second.
   public SELF isInSameSecondWindowAs(String dateAsString) {
     return isInSameSecondWindowAs(parse(dateAsString));
   }
 
-  /**
-   * Verifies that the actual {@code Date} is close to the other date by less than delta (expressed in milliseconds),
-   * if
-   * difference is equal to delta it's ok.
-   * <p>
-   * One can use handy {@link TimeUnit} to convert a duration in milliseconds, for example you can express a delta of 5
-   * seconds with <code>TimeUnit.SECONDS.toMillis(5)</code>.
-   * <p>
-   * Note that using a {@link #usingComparator(Comparator) custom comparator}  has no effect on this assertion.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date1 = new Date();
-   * Date date2 = new Date(date1.getTime() + 100);
-   *
-   * // assertion succeeds
-   * assertThat(date1).isCloseTo(date2, 101)
-   *                  .isCloseTo(date2, 100);
-   *
-   * // assertion fails
-   * assertThat(date1).isCloseTo(date2, 80);</code></pre>
-   *
-   * @param other the date to compare actual to
-   * @param deltaInMilliseconds the delta used for date comparison, expressed in milliseconds
-   * @return this assertion object.
-   * @throws NullPointerException if {@code Date} parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not close to the given date by less than delta.
-   */
+  /// Verifies that the actual `Date` is close to the other date by less than delta (expressed in milliseconds),
+  /// if
+  /// difference is equal to delta it's ok.
+  ///
+  /// One can use handy [java.util.concurrent.TimeUnit] to convert a duration in milliseconds, for example you can
+  /// express a delta of 5 seconds with `TimeUnit.SECONDS.toMillis(5)`.
+  ///
+  /// Note that using a [custom comparator][#usingComparator(java.util.Comparator)] has no effect on this assertion.
+  ///
+  /// Example:
+  /// ```java
+  /// Date date1 = new Date();
+  /// Date date2 = new Date(date1.getTime() + 100);
+  ///
+  /// // assertion succeeds
+  /// assertThat(date1).isCloseTo(date2, 101)
+  ///                  .isCloseTo(date2, 100);
+  ///
+  /// // assertion fails
+  /// assertThat(date1).isCloseTo(date2, 80);
+  /// ```
+  ///
+  /// @param other the date to compare actual to
+  /// @param deltaInMilliseconds the delta used for date comparison, expressed in milliseconds
+  /// @return this assertion object.
+  /// @throws NullPointerException if `Date` parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is not close to the given date by less than delta.
   public SELF isCloseTo(Date other, long deltaInMilliseconds) {
     return executeAssertion(() -> assertIsCloseTo(other, deltaInMilliseconds));
   }
@@ -2290,44 +2267,41 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertIsCloseTo(dateFrom(other), deltaInMilliseconds));
   }
 
-  /**
-   * Same assertion as {@link #isCloseTo(Date, long)} but given date is represented as String either with one of the
-   * supported defaults date format or a user custom date format (set with method {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format take precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Examples of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param dateAsString the given Date represented as String in default or custom date format.
-   * @param deltaInMilliseconds the delta used for date comparison, expressed in milliseconds
-   * @return this assertion object.
-   * @throws NullPointerException if dateAsString parameter is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws AssertionError if the actual {@code Date} is not close to the given date by less than delta.
-   */
+  /// Same assertion as [#isCloseTo(Date, long)] but given date is represented as String either with one of the
+  /// supported defaults date format or a user custom date format (set with method [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format take precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Examples of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given Date represented as String in default or custom date format.
+  /// @param deltaInMilliseconds the delta used for date comparison, expressed in milliseconds
+  /// @return this assertion object.
+  /// @throws NullPointerException if dateAsString parameter is `null`.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws AssertionError if the actual `Date` is not close to the given date by less than delta.
   public SELF isCloseTo(String dateAsString, long deltaInMilliseconds) {
     return isCloseTo(parse(dateAsString), deltaInMilliseconds);
   }
@@ -2375,58 +2349,57 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return executeAssertion(() -> assertHasSameTime(date));
   }
 
-  /**
-   * Verifies that the actual {@code Date} represents the same time as the given date in {@code String} format.
-   * <p>
-   * It is the same assertion as {@link #hasSameTimeAs(Date)} but given date is represented as String either with one of
-   * the supported default date formats or a user custom date format (set with method
-   * {@link #withDateFormat(DateFormat)}).
-   * <p>
-   * User custom date format take precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Date date = parseDatetime("2003-04-26T12:00:00");
-   *
-   * // assertion will pass
-   * assertThat(date).hasSameTimeAs("2003-04-26T12:00:00");
-   *
-   * // assertion will fail
-   * assertThat(date).hasSameTimeAs("2003-04-26T12:00:01");
-   * assertThat(date).hasSameTimeAs("2003-04-27T12:00:00")</code></pre>
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   *
-   * @param dateAsString the given {@code Date} represented as {@code String} in default or custom date format.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Date} is {@code null}.
-   * @throws NullPointerException if given date as String is {@code null}.
-   * @throws AssertionError if the actual {@code Date} time is not equal to the time from date represented as
-   *           String.
-   * @throws AssertionError if the given date as String could not be converted to a Date.
-   */
+  /// Verifies that the actual `Date` represents the same time as the given date in `String` format.
+  ///
+  /// It is the same assertion as [#hasSameTimeAs(Date)] but given date is represented as String either with one of
+  /// the supported default date formats or a user custom date format (set with method
+  /// [#withDateFormat(DateFormat)]).
+  ///
+  /// User custom date format take precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Example:
+  /// ```java
+  /// Date date = parseDatetime("2003-04-26T12:00:00");
+  ///
+  /// // assertion will pass
+  /// assertThat(date).hasSameTimeAs("2003-04-26T12:00:00");
+  ///
+  /// // assertion will fail
+  /// assertThat(date).hasSameTimeAs("2003-04-26T12:00:01");
+  /// assertThat(date).hasSameTimeAs("2003-04-27T12:00:00")
+  /// ```
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
+  ///
+  /// @param dateAsString the given `Date` represented as `String` in default or custom date format.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Date` is `null`.
+  /// @throws NullPointerException if given date as String is `null`.
+  /// @throws AssertionError if the actual `Date` time is not equal to the time from date represented as
+  ///           String.
+  /// @throws AssertionError if the given date as String could not be converted to a Date.
   public SELF hasSameTimeAs(String dateAsString) {
     return executeAssertion(() -> assertHasSameTime(parse(dateAsString)));
   }
@@ -2477,177 +2450,166 @@ public abstract class AbstractDateAssert<SELF extends AbstractDateAssert<SELF>> 
     return withDateFormat(new SimpleDateFormat(userCustomDateFormatPattern));
   }
 
-  /**
-   * Add the given date format to the ones used to parse date String in String based Date assertions like
-   * {@link #isEqualTo(String)}.
-   * <p>
-   * User date formats are used before default ones in the order they have been registered (first registered, first
-   * used).
-   * <p>
-   * AssertJ is going to use any date formats registered with one of these methods :
-   * <ul>
-   * <li>{@link #withDateFormat(String)}</li>
-   * <li>{@link #withDateFormat(java.text.DateFormat)}</li>
-   * <li>this method</li>
-   * <li>{@link #registerCustomDateFormat(String)}</li>
-   * </ul>
-   * <p>
-   * Beware that AssertJ will use the newly registered format for <b>all remaining Date assertions in the test suite</b>
-   * <p>
-   * To revert to default formats only, call {@link #useDefaultDateFormatsOnly()} or
-   * {@link #withDefaultDateFormatsOnly()}.
-   * <p>
-   * Code examples:
-   * <pre><code class='java'> Date date = ... // set to 2003 April the 26th
-   * assertThat(date).isEqualTo("2003-04-26");
-   *
-   * try {
-   *   // date with a custom format : assertionError since the default formats don't match.
-   *   assertThat(date).isEqualTo("2003/04/26");
-   * } catch (AssertionError e) {
-   *   assertThat(e).hasMessage("Failed to parse 2003/04/26 with any of these date formats: " +
-   *                            "[yyyy-MM-dd'T'HH:mm:ss.SSS, yyyy-MM-dd'T'HH:mm:ss, yyyy-MM-dd]");
-   * }
-   *
-   * // registering a custom date format to make the assertion pass
-   * registerCustomDateFormat(new SimpleDateFormat("yyyy/MM/dd")); // registerCustomDateFormat("yyyy/MM/dd") would work to.
-   * assertThat(date).isEqualTo("2003/04/26");
-   *
-   * // the default formats are still available and should work
-   * assertThat(date).isEqualTo("2003-04-26");</code></pre>
-   *
-   * @param userCustomDateFormat the new Date format used for String based Date assertions.
-   */
+  /// Add the given date format to the ones used to parse date String in String based Date assertions like
+  /// [#isEqualTo(String)].
+  ///
+  /// User date formats are used before default ones in the order they have been registered (first registered, first
+  /// used).
+  ///
+  /// AssertJ is going to use any date formats registered with one of these methods :
+  ///
+  /// - [#withDateFormat(String)]
+  /// - [#withDateFormat(java.text.DateFormat)]
+  /// - this method
+  /// - [#registerCustomDateFormat(String)]
+  ///
+  /// Beware that AssertJ will use the newly registered format for **all remaining Date assertions in the test suite**
+  ///
+  /// To revert to default formats only, call [#useDefaultDateFormatsOnly()] or
+  /// [#withDefaultDateFormatsOnly()].
+  ///
+  /// Code examples:
+  /// ```java
+  /// Date date = ... // set to 2003 April the 26th
+  /// assertThat(date).isEqualTo("2003-04-26");
+  ///
+  /// try {
+  ///   // date with a custom format : assertionError since the default formats don't match.
+  ///   assertThat(date).isEqualTo("2003/04/26");
+  /// } catch (AssertionError e) {
+  ///   assertThat(e).hasMessage("Failed to parse 2003/04/26 with any of these date formats: " +
+  ///                            "[yyyy-MM-dd'T'HH:mm:ss.SSS, yyyy-MM-dd'T'HH:mm:ss, yyyy-MM-dd]");
+  /// }
+  ///
+  /// // registering a custom date format to make the assertion pass
+  /// registerCustomDateFormat(new SimpleDateFormat("yyyy/MM/dd")); // registerCustomDateFormat("yyyy/MM/dd") would work to.
+  /// assertThat(date).isEqualTo("2003/04/26");
+  ///
+  /// // the default formats are still available and should work
+  /// assertThat(date).isEqualTo("2003-04-26");
+  /// ```
+  ///
+  /// @param userCustomDateFormat the new Date format used for String based Date assertions.
   public static void registerCustomDateFormat(DateFormat userCustomDateFormat) {
     ConfigurationProvider.loadRegisteredConfiguration();
     requireNonNull(userCustomDateFormat, DATE_FORMAT_SHOULD_NOT_BE_NULL);
     userDateFormats.get().add(userCustomDateFormat);
   }
 
-  /**
-   * Add the given date format to the ones used to parse date String in String based Date assertions like
-   * {@link #isEqualTo(String)}.
-   * <p>
-   * User date formats are used before default ones in the order they have been registered (first registered, first
-   * used).
-   * <p>
-   * AssertJ is going to use any date formats registered with one of these methods:
-   * <ul>
-   * <li>{@link #withDateFormat(String)}</li>
-   * <li>{@link #withDateFormat(java.text.DateFormat)}</li>
-   * <li>{@link #registerCustomDateFormat(java.text.DateFormat)}</li>
-   * <li>this method</li>
-   * </ul>
-   * <p>
-   * Beware that AssertJ will use the newly registered format for <b>all remaining Date assertions in the test suite</b>
-   * <p>
-   * To revert to default formats only, call {@link #useDefaultDateFormatsOnly()} or
-   * {@link #withDefaultDateFormatsOnly()}.
-   * <p>
-   * Code examples:
-   * <pre><code class='java'> Date date = ... // set to 2003 April the 26th
-   * assertThat(date).isEqualTo("2003-04-26");
-   *
-   * try {
-   *   // date with a custom format : assertionError since the default formats don't match.
-   *   assertThat(date).isEqualTo("2003/04/26");
-   * } catch (AssertionError e) {
-   *   assertThat(e).hasMessage("Failed to parse 2003/04/26 with any of these date formats: " +
-   *                            "[yyyy-MM-dd'T'HH:mm:ss.SSS, yyyy-MM-dd'T'HH:mm:ss, yyyy-MM-dd]");
-   * }
-   *
-   * // registering a custom date format to make the assertion pass
-   * registerCustomDateFormat("yyyy/MM/dd");
-   * assertThat(date).isEqualTo("2003/04/26");
-   *
-   * // the default formats are still available and should work
-   * assertThat(date).isEqualTo("2003-04-26");</code></pre>
-   *
-   * @param userCustomDateFormatPattern the new Date format pattern used for String based Date assertions.
-   */
+  /// Add the given date format to the ones used to parse date String in String based Date assertions like
+  /// [#isEqualTo(String)].
+  ///
+  /// User date formats are used before default ones in the order they have been registered (first registered, first
+  /// used).
+  ///
+  /// AssertJ is going to use any date formats registered with one of these methods:
+  ///
+  /// - [#withDateFormat(String)]
+  /// - [#withDateFormat(java.text.DateFormat)]
+  /// - [#registerCustomDateFormat(java.text.DateFormat)]
+  /// - this method
+  ///
+  /// Beware that AssertJ will use the newly registered format for **all remaining Date assertions in the test suite**
+  ///
+  /// To revert to default formats only, call [#useDefaultDateFormatsOnly()] or
+  /// [#withDefaultDateFormatsOnly()].
+  ///
+  /// Code examples:
+  /// ```java
+  /// Date date = ... // set to 2003 April the 26th
+  /// assertThat(date).isEqualTo("2003-04-26");
+  ///
+  /// try {
+  ///   // date with a custom format : assertionError since the default formats don't match.
+  ///   assertThat(date).isEqualTo("2003/04/26");
+  /// } catch (AssertionError e) {
+  ///   assertThat(e).hasMessage("Failed to parse 2003/04/26 with any of these date formats: " +
+  ///                            "[yyyy-MM-dd'T'HH:mm:ss.SSS, yyyy-MM-dd'T'HH:mm:ss, yyyy-MM-dd]");
+  /// }
+  ///
+  /// // registering a custom date format to make the assertion pass
+  /// registerCustomDateFormat("yyyy/MM/dd");
+  /// assertThat(date).isEqualTo("2003/04/26");
+  ///
+  /// // the default formats are still available and should work
+  /// assertThat(date).isEqualTo("2003-04-26");
+  /// ```
+  ///
+  /// @param userCustomDateFormatPattern the new Date format pattern used for String based Date assertions.
   public static void registerCustomDateFormat(String userCustomDateFormatPattern) {
     requireNonNull(userCustomDateFormatPattern, DATE_FORMAT_PATTERN_SHOULD_NOT_BE_NULL);
     registerCustomDateFormat(new SimpleDateFormat(userCustomDateFormatPattern));
   }
 
-  /**
-   * Remove all registered custom date formats =&gt; use only the defaults date formats to parse string as date.
-   * <p>
-   * User custom date format take precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Examples of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   * <p>
-   * If you are getting an {@code IllegalArgumentException} with <i>"Unknown pattern character 'X'"</i> message (some Android versions don't support it),
-   * you can explicitly specify the date format to use so that the default ones are bypassed.
-   */
+  /// Remove all registered custom date formats => use only the defaults date formats to parse string as date.
+  ///
+  /// User custom date format take precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Examples of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// If you are getting an `IllegalArgumentException` with _"Unknown pattern character 'X'"_ message (some Android
+  /// versions don't support it), you can explicitly specify the date format to use so that the default ones are
+  /// bypassed.
   public static void useDefaultDateFormatsOnly() {
     userDateFormats.get().clear();
   }
 
-  /**
-   * Remove all registered custom date formats =&gt; use only the default date formats to parse string as date.
-   * <p>
-   * User custom date format takes precedence over the default ones.
-   * <p>
-   * Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
-   * <p>
-   * Defaults date format are:
-   * <ul>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME ISO_OFFSET_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME ISO_LOCAL_DATE_TIME}</li>
-   * <li>{@link java.time.format.DateTimeFormatter#ISO_LOCAL_DATE ISO_LOCAL_DATE}</li>
-   * <li>{@link Timestamp} format as supported by {@link Timestamp#valueOf(String)}</li>
-   * </ul>
-   * <p>
-   * Example of valid string date representations:
-   * <ul>
-   * <li><code>2003-04-26T03:01:02.000000001Z</code> (nanos precision)</li>
-   * <li><code>2003-04-26T03:01:02.758+02:00</code></li>
-   * <li><code>2003-04-26T03:01:02.999</code></li>
-   * <li><code>2003-04-26 03:01:02.999</code></li>
-   * <li><code>2003-04-26T03:01:02+05:00</code></li>
-   * <li><code>2003-04-26T03:01:02</code></li>
-   * <li><code>2003-04-26 03:01:02</code></li>
-   * <li><code>2003-04-26</code></li>
-   * </ul>
-   *
-   * @return this assertion
-   */
+  /// Remove all registered custom date formats => use only the default date formats to parse string as date.
+  ///
+  /// User custom date format takes precedence over the default ones.
+  ///
+  /// Unless specified otherwise, beware that the default formats are expressed in the current local timezone.
+  ///
+  /// Defaults date format are:
+  ///
+  /// - [ISO_OFFSET_DATE_TIME][java.time.format.DateTimeFormatter#ISO_OFFSET_DATE_TIME]
+  /// - [ISO_LOCAL_DATE_TIME][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE_TIME]
+  /// - [ISO_LOCAL_DATE][java.time.format.DateTimeFormatter#ISO_LOCAL_DATE]
+  /// - [Timestamp] format as supported by [Timestamp#valueOf(String)]
+  ///
+  /// Example of valid string date representations:
+  ///
+  /// - `2003-04-26T03:01:02.000000001Z` (nanos precision)
+  /// - `2003-04-26T03:01:02.758+02:00`
+  /// - `2003-04-26T03:01:02.999`
+  /// - `2003-04-26 03:01:02.999`
+  /// - `2003-04-26T03:01:02+05:00`
+  /// - `2003-04-26T03:01:02`
+  /// - `2003-04-26 03:01:02`
+  /// - `2003-04-26`
+  ///
+  /// @return this assertion
   @CheckReturnValue
   public SELF withDefaultDateFormatsOnly() {
     useDefaultDateFormatsOnly();
     return myself;
   }
 
-  /**
-   * Thread safe utility method to parse a Date with {@link #userDateFormats} first, then {@link #DEFAULT_DATE_PARSERS}.
-   * <p>
-   * Returns <code>null</code> if dateAsString parameter is <code>null</code>.
-   *
-   * @param dateAsString the string to parse as a Date with {@link #userDateFormats}
-   * @return the corresponding Date, null if dateAsString parameter is null.
-   * @throws AssertionError if the string can't be parsed as a Date
-   */
+  /// Thread safe utility method to parse a Date with [#userDateFormats] first, then [#DEFAULT_DATE_PARSERS].
+  ///
+  /// Returns `null` if dateAsString parameter is `null`.
+  ///
+  /// @param dateAsString the string to parse as a Date with [#userDateFormats]
+  /// @return the corresponding Date, null if dateAsString parameter is null.
+  /// @throws AssertionError if the string can't be parsed as a Date
   private Date parse(String dateAsString) {
     if (dateAsString == null) return null;
     // parse with date format specified by user if any, otherwise use default formats

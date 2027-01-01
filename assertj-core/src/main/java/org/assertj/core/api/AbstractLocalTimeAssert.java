@@ -31,21 +31,18 @@ import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBet
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.LocalTime;
-import java.time.format.DateTimeParseException;
 import java.util.Arrays;
 
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Assertions for {@link LocalTime} type from new Date &amp; Time API introduced in Java 8.
- *
- * @param <SELF>  the "self" type of this assertion class.
- */
+/// Assertions for [LocalTime] type from new Date & Time API introduced in Java 8.
+///
+/// @param <SELF> the "self" type of this assertion class.
 public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAssert<SELF>>
     extends AbstractTemporalAssert<SELF, LocalTime> {
 
-  /** Error message used when the time to compare is {@code null}. */
+  /// Error message used when the time to compare is `null`.
   public static final String NULL_LOCAL_TIME_PARAMETER_MESSAGE = "The LocalTime to compare actual with should not be null";
 
   /// Creates a new [org.assertj.core.api.AbstractLocalTimeAssert].
@@ -82,23 +79,22 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     });
   }
 
-  /**
-   * Same assertion as {@link #isBefore(LocalTime)} but the {@link LocalTime} is built from given String, which
-   * must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME"
-   * >ISO LocalTime format</a> to allow calling {@link LocalTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected LocalTime as String (AssertJ taking care of the conversion)
-   * assertThat(parse("12:59")).isBefore("13:00");</code></pre>
-   *
-   * @param localTimeAsString String representing a {@link LocalTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalTime}.
-   * @throws AssertionError if the actual {@code LocalTime} is not strictly before the {@link LocalTime} built
-   *           from given String.
-   */
+  /// Same assertion as [#isBefore(LocalTime)] but the [LocalTime] is built from given String, which must follow
+  /// [ISO LocalTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME)
+  /// to allow calling [LocalTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected LocalTime as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("12:59")).isBefore("13:00");
+  /// ```
+  ///
+  /// @param localTimeAsString String representing a [LocalTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalTime].
+  /// @throws AssertionError if the actual `LocalTime` is not strictly before the [LocalTime] built
+  ///           from given String.
   public SELF isBefore(String localTimeAsString) {
     assertLocalTimeAsStringParameterIsNotNull(localTimeAsString);
     return isBefore(parse(localTimeAsString));
@@ -131,24 +127,24 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     });
   }
 
-  /**
-   * Same assertion as {@link #isBeforeOrEqualTo(LocalTime)} but the {@link LocalTime} is built from given
-   * String, which must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME"
-   * >ISO LocalTime format</a> to allow calling {@link LocalTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected LocalTime as String (AssertJ taking care of the conversion)
-   * assertThat(parse("12:00:00")).isBeforeOrEqualTo("12:00:00")
-   *                              .isBeforeOrEqualTo("13:00:00");</code></pre>
-   *
-   * @param localTimeAsString String representing a {@link LocalTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalTime}.
-   * @throws AssertionError if the actual {@code LocalTime} is not before or equals to the {@link LocalTime} built from
-   *           given String.
-   */
+  /// Same assertion as [#isBeforeOrEqualTo(LocalTime)] but the [LocalTime] is built from given String, which must
+  /// follow
+  /// [ISO LocalTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME)
+  /// to allow calling [LocalTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected LocalTime as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("12:00:00")).isBeforeOrEqualTo("12:00:00")
+  ///                              .isBeforeOrEqualTo("13:00:00");
+  /// ```
+  ///
+  /// @param localTimeAsString String representing a [LocalTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalTime].
+  /// @throws AssertionError if the actual `LocalTime` is not before or equals to the [LocalTime] built from
+  ///           given String.
   public SELF isBeforeOrEqualTo(String localTimeAsString) {
     assertLocalTimeAsStringParameterIsNotNull(localTimeAsString);
     return isBeforeOrEqualTo(parse(localTimeAsString));
@@ -181,24 +177,23 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     });
   }
 
-  /**
-   * Same assertion as {@link #isAfterOrEqualTo(LocalTime)} but the {@link LocalTime} is built from given
-   * String, which must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME"
-   * >ISO LocalTime format</a> to allow calling {@link LocalTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected LocalTime as String (AssertJ taking care of the conversion)
-   * assertThat(parse("13:00:00")).isAfterOrEqualTo("13:00:00")
-   *                              .isAfterOrEqualTo("12:00:00");</code></pre>
-   *
-   * @param localTimeAsString String representing a {@link LocalTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalTime}.
-   * @throws AssertionError if the actual {@code LocalTime} is not after or equals to the {@link LocalTime} built from
-   *           given String.
-   */
+  /// Same assertion as [#isAfterOrEqualTo(LocalTime)] but the [LocalTime] is built from given String, which must follow
+  /// [ISO LocalTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME)
+  /// to allow calling [LocalTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected LocalTime as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("13:00:00")).isAfterOrEqualTo("13:00:00")
+  ///                              .isAfterOrEqualTo("12:00:00");
+  /// ```
+  ///
+  /// @param localTimeAsString String representing a [LocalTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalTime].
+  /// @throws AssertionError if the actual `LocalTime` is not after or equals to the [LocalTime] built from
+  ///           given String.
   public SELF isAfterOrEqualTo(String localTimeAsString) {
     assertLocalTimeAsStringParameterIsNotNull(localTimeAsString);
     return isAfterOrEqualTo(parse(localTimeAsString));
@@ -230,111 +225,110 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     });
   }
 
-  /**
-   * Same assertion as {@link #isAfter(LocalTime)} but the {@link LocalTime} is built from given a String that
-   * must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME"
-   * >ISO LocalTime format</a> to allow calling {@link LocalTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected LocalTime as String (AssertJ taking care of the conversion)
-   * assertThat(parse("13:00:00")).isAfter("12:00:00");</code></pre>
-   *
-   * @param localTimeAsString String representing a {@link LocalTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalTime}.
-   * @throws AssertionError if the actual {@code LocalTime} is not strictly after the {@link LocalTime} built
-   *           from given String.
-   */
+  /// Same assertion as [#isAfter(LocalTime)] but the [LocalTime] is built from given a String that must follow
+  /// [ISO LocalTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME)
+  /// to allow calling [LocalTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected LocalTime as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("13:00:00")).isAfter("12:00:00");
+  /// ```
+  ///
+  /// @param localTimeAsString String representing a [LocalTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalTime].
+  /// @throws AssertionError if the actual `LocalTime` is not strictly after the [LocalTime] built
+  ///           from given String.
   public SELF isAfter(String localTimeAsString) {
     assertLocalTimeAsStringParameterIsNotNull(localTimeAsString);
     return isAfter(parse(localTimeAsString));
   }
 
-  /**
-   * Same assertion as {@link #isEqualTo(Object)} (where Object is expected to be {@link LocalTime}) but here you
-   * pass {@link LocalTime} String representation that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME"
-   * >ISO LocalTime format</a> to allow calling {@link LocalTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected LocalTime as String (AssertJ taking care of the conversion)
-   * assertThat(parse("13:00:00")).isEqualTo("13:00:00");</code></pre>
-   *
-   * @param localTimeAsString String representing a {@link LocalTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalTime}.
-   * @throws AssertionError if the actual {@code LocalTime} is not equal to the {@link LocalTime} built from
-   *           given String.
-   */
+  /// Same assertion as [#isEqualTo(Object)] (where Object is expected to be [LocalTime]) but here you pass [LocalTime]
+  /// String representation that must follow
+  /// [ISO LocalTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME)
+  /// to allow calling [LocalTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected LocalTime as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("13:00:00")).isEqualTo("13:00:00");
+  /// ```
+  ///
+  /// @param localTimeAsString String representing a [LocalTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalTime].
+  /// @throws AssertionError if the actual `LocalTime` is not equal to the [LocalTime] built from
+  ///           given String.
   public SELF isEqualTo(String localTimeAsString) {
     assertLocalTimeAsStringParameterIsNotNull(localTimeAsString);
     return isEqualTo(parse(localTimeAsString));
   }
 
-  /**
-   * Same assertion as {@link #isNotEqualTo(Object)} (where Object is expected to be {@link LocalTime}) but here you
-   * pass {@link LocalTime} String representation that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME"
-   * >ISO LocalTime format</a> to allow calling {@link LocalTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected LocalTime as String (AssertJ taking care of the conversion)
-   * assertThat(parse("13:00:00")).isNotEqualTo("12:00:00");</code></pre>
-   *
-   * @param localTimeAsString String representing a {@link LocalTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalTime}.
-   * @throws AssertionError if the actual {@code LocalTime} is equal to the {@link LocalTime} built from given
-   *           String.
-   */
+  /// Same assertion as [#isNotEqualTo(Object)] (where Object is expected to be [LocalTime]) but here you pass
+  /// [LocalTime] String representation that must follow
+  /// [ISO LocalTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME)
+  /// to allow calling [LocalTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected LocalTime as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("13:00:00")).isNotEqualTo("12:00:00");
+  /// ```
+  ///
+  /// @param localTimeAsString String representing a [LocalTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalTime].
+  /// @throws AssertionError if the actual `LocalTime` is equal to the [LocalTime] built from given
+  ///           String.
   public SELF isNotEqualTo(String localTimeAsString) {
     assertLocalTimeAsStringParameterIsNotNull(localTimeAsString);
     return isNotEqualTo(parse(localTimeAsString));
   }
 
-  /**
-   * Same assertion as {@link #isIn(Object...)} (where Objects are expected to be {@link LocalTime}) but here you
-   * pass {@link LocalTime} String representations that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME"
-   * >ISO LocalTime format</a> to allow calling {@link LocalTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected LocalTimes as String (AssertJ taking care of the conversion)
-   * assertThat(parse("13:00:00")).isIn("12:00:00", "13:00:00");</code></pre>
-   *
-   * @param localTimesAsString String array representing {@link LocalTime}s.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalTime}.
-   * @throws AssertionError if the actual {@code LocalTime} is not in the {@link LocalTime}s built from given
-   *           Strings.
-   */
+  /// Same assertion as [#isIn(Object...)] (where Objects are expected to be [LocalTime]) but here you pass [LocalTime]
+  /// String representations that must follow
+  /// [ISO LocalTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME)
+  /// to allow calling [LocalTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected LocalTimes as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("13:00:00")).isIn("12:00:00", "13:00:00");
+  /// ```
+  ///
+  /// @param localTimesAsString String array representing [LocalTime]s.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalTime].
+  /// @throws AssertionError if the actual `LocalTime` is not in the [LocalTime]s built from given
+  ///           Strings.
   public SELF isIn(String... localTimesAsString) {
     checkIsNotNullAndNotEmpty(localTimesAsString);
     return isIn(convertToLocalTimeArray(localTimesAsString));
   }
 
-  /**
-   * Same assertion as {@link #isNotIn(Object...)} (where Objects are expected to be {@link LocalTime}) but here you
-   * pass {@link LocalTime} String representations that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME"
-   * >ISO LocalTime format</a> to allow calling {@link LocalTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // you can express expected LocalTimes as String (AssertJ taking care of the conversion)
-   * assertThat(parse("13:00:00")).isNotIn("12:00:00", "14:00:00");</code></pre>
-   *
-   * @param localTimesAsString Array of String representing a {@link LocalTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalTime}.
-   * @throws AssertionError if the actual {@code LocalTime} is in the {@link LocalTime}s built from given
-   *           Strings.
-   */
+  /// Same assertion as [#isNotIn(Object...)] (where Objects are expected to be [LocalTime]) but here you pass
+  /// [LocalTime] String representations that must follow
+  /// [ISO LocalTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME)
+  /// to allow calling [LocalTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // you can express expected LocalTimes as String (AssertJ taking care of the conversion)
+  /// assertThat(parse("13:00:00")).isNotIn("12:00:00", "14:00:00");
+  /// ```
+  ///
+  /// @param localTimesAsString Array of String representing a [LocalTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalTime].
+  /// @throws AssertionError if the actual `LocalTime` is in the [LocalTime]s built from given
+  ///           Strings.
   public SELF isNotIn(String... localTimesAsString) {
     checkIsNotNullAndNotEmpty(localTimesAsString);
     return isNotIn(convertToLocalTimeArray(localTimesAsString));
@@ -368,34 +362,34 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     checkArgument(other != null, "The LocalTime to compare actual with should not be null");
   }
 
-  /**
-   * Verifies that actual and given {@code LocalTime} have same hour fields (minute, second and nanosecond fields are
-   * ignored in comparison).
-   * <p>
-   * Assertion can fail with localTimes in same chronological second time window, e.g :
-   * <p>
-   * <b>01:00</b>:00.000 and <b>00:59:59</b>.000.
-   * <p>
-   * Time difference is only 1s but hour fields differ.
-   * <p>
-   * Code example :
-   * <pre><code class='java'> // successful assertions
-   * LocalTime localTime1 = LocalTime.of(23, 50, 0, 0);
-   * LocalTime localTime2 = LocalTime.of(23, 00, 2, 7);
-   * assertThat(localTime1).hasSameHourAs(localTime2);
-   *
-   * // failing assertions (even if time difference is only 1ms)
-   * LocalTime localTimeA = LocalTime.of(01, 00, 00, 000);
-   * LocalTime localTimeB = LocalTime.of(00, 59, 59, 999);
-   * assertThat(localTimeA).hasSameHourAs(localTimeB);</code></pre>
-   *
-   * @param other the given {@link LocalTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code LocalTime} is {@code null}.
-   * @throws AssertionError if the actual {@code LocalTime} is are not equal ignoring minute, second and nanosecond
-   *           fields.
-   */
+  /// Verifies that actual and given `LocalTime` have same hour fields (minute, second and nanosecond fields are
+  /// ignored in comparison).
+  ///
+  /// Assertion can fail with localTimes in same chronological second time window, e.g :
+  ///
+  /// **01:00**:00.000 and **00:59:59**.000.
+  ///
+  /// Time difference is only 1s but hour fields differ.
+  ///
+  /// Code example :
+  /// ```java
+  /// // successful assertions
+  /// LocalTime localTime1 = LocalTime.of(23, 50, 0, 0);
+  /// LocalTime localTime2 = LocalTime.of(23, 00, 2, 7);
+  /// assertThat(localTime1).hasSameHourAs(localTime2);
+  ///
+  /// // failing assertions (even if time difference is only 1ms)
+  /// LocalTime localTimeA = LocalTime.of(01, 00, 00, 000);
+  /// LocalTime localTimeB = LocalTime.of(00, 59, 59, 999);
+  /// assertThat(localTimeA).hasSameHourAs(localTimeB);
+  /// ```
+  ///
+  /// @param other the given [LocalTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalTime` is `null`.
+  /// @throws IllegalArgumentException if other `LocalTime` is `null`.
+  /// @throws AssertionError if the actual `LocalTime` is are not equal ignoring minute, second and nanosecond
+  ///           fields.
   public SELF hasSameHourAs(LocalTime other) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -435,35 +429,34 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
-  /**
-   * Same assertion as {@link #isBetween(LocalTime, LocalTime)} but here you pass {@link LocalTime} String representations
-   * which must follow <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME">ISO LocalTime format</a>
-   * to allow calling {@link LocalTime#parse(CharSequence)} method.
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalTime oneAm = LocalTime.parse("01:00:00");
-   *
-   * // assertions succeed:
-   * assertThat(oneAm).isBetween("00:59:59", "01:00:01")
-   *                  .isBetween("01:00:00", "01:00:01")
-   *                  .isBetween("00:59:59", "01:00:00")
-   *                  .isBetween("01:00:00", "01:00:00");
-   *
-   * // assertion fails:
-   * assertThat(oneAm).isBetween("00:59:00", "00:59:59");</code></pre>
-   *
-   * @param startInclusive the start value (inclusive), expected not to be null.
-   * @param endInclusive the end value (inclusive), expected not to be null.
-   * @return this assertion object.
-   *
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws DateTimeParseException if any of the given String can't be converted to a {@link LocalTime}.
-   * @throws AssertionError if the actual value is not in [start, end] period.
-   *
-   * @since 3.7.1
-   */
+  /// Same assertion as [#isBetween(LocalTime, LocalTime)] but here you pass [LocalTime] String representations which
+  /// must follow
+  /// [ISO LocalTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME)
+  /// to allow calling [LocalTime#parse(CharSequence)] method.
+  ///
+  /// Example:
+  /// ```java
+  /// LocalTime oneAm = LocalTime.parse("01:00:00");
+  ///
+  /// // assertions succeed:
+  /// assertThat(oneAm).isBetween("00:59:59", "01:00:01")
+  ///                  .isBetween("01:00:00", "01:00:01")
+  ///                  .isBetween("00:59:59", "01:00:00")
+  ///                  .isBetween("01:00:00", "01:00:00");
+  ///
+  /// // assertion fails:
+  /// assertThat(oneAm).isBetween("00:59:00", "00:59:59");
+  /// ```
+  ///
+  /// @param startInclusive the start value (inclusive), expected not to be null.
+  /// @param endInclusive the end value (inclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws java.time.format.DateTimeParseException if any of the given String can't be converted to a [LocalTime].
+  /// @throws AssertionError if the actual value is not in \[start, end] period.
+  /// @since 3.7.1
   public SELF isBetween(String startInclusive, String endInclusive) {
     return isBetween(parse(startInclusive), parse(endInclusive));
   }
@@ -496,34 +489,33 @@ public abstract class AbstractLocalTimeAssert<SELF extends AbstractLocalTimeAsse
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
-  /**
-   * Same assertion as {@link #isStrictlyBetween(LocalTime, LocalTime)} but here you pass {@link LocalTime} String representations
-   * which must follow <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME">ISO LocalTime format</a>
-   * to allow calling {@link LocalTime#parse(CharSequence)} method.
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalTime oneAm = LocalTime.parse("01:00:00");
-   *
-   * // assertion succeeds:
-   * assertThat(oneAm).isStrictlyBetween("00:59:59", "01:00:01");
-   *
-   * // assertion fails:
-   * assertThat(oneAm).isStrictlyBetween("00:59:00", "00:59:59");
-   * assertThat(oneAm).isStrictlyBetween("01:00:00", "01:00:01");
-   * assertThat(oneAm).isStrictlyBetween("00:59:59", "01:00:00");</code></pre>
-   *
-   * @param startExclusive the start value (exclusive), expected not to be null.
-   * @param endExclusive the end value (exclusive), expected not to be null.
-   * @return this assertion object.
-   *
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws DateTimeParseException if any of the given String can't be converted to a {@link LocalTime}.
-   * @throws AssertionError if the actual value is not in ]start, end[ period.
-   *
-   * @since 3.7.1
-   */
+  /// Same assertion as [#isStrictlyBetween(LocalTime, LocalTime)] but here you pass [LocalTime] String representations
+  /// which must follow
+  /// [ISO LocalTime format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME)
+  /// to allow calling [LocalTime#parse(CharSequence)] method.
+  ///
+  /// Example:
+  /// ```java
+  /// LocalTime oneAm = LocalTime.parse("01:00:00");
+  ///
+  /// // assertion succeeds:
+  /// assertThat(oneAm).isStrictlyBetween("00:59:59", "01:00:01");
+  ///
+  /// // assertion fails:
+  /// assertThat(oneAm).isStrictlyBetween("00:59:00", "00:59:59");
+  /// assertThat(oneAm).isStrictlyBetween("01:00:00", "01:00:01");
+  /// assertThat(oneAm).isStrictlyBetween("00:59:59", "01:00:00");
+  /// ```
+  ///
+  /// @param startExclusive the start value (exclusive), expected not to be null.
+  /// @param endExclusive the end value (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws java.time.format.DateTimeParseException if any of the given String can't be converted to a [LocalTime].
+  /// @throws AssertionError if the actual value is not in `]start, end[` period.
+  /// @since 3.7.1
   public SELF isStrictlyBetween(String startExclusive, String endExclusive) {
     return isStrictlyBetween(parse(startExclusive), parse(endExclusive));
   }

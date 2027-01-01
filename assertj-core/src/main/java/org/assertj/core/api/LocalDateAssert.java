@@ -17,7 +17,7 @@ package org.assertj.core.api;
 
 import java.time.LocalDate;
 
-/** Assertions for {@link LocalDate} values. */
+/// Assertions for [LocalDate] values.
 public class LocalDateAssert extends AbstractLocalDateAssert<LocalDateAssert> {
 
   /// Creates a new [LocalDateAssert].

@@ -29,25 +29,21 @@ import static org.assertj.core.util.Preconditions.checkArgument;
 import java.time.ZonedDateTime;
 import java.time.chrono.ChronoZonedDateTime;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
-import java.util.Comparator;
 
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Base class for assertions on {@link ZonedDateTime} values.
- *
- * @param <SELF> the "self" type of this assertion class
- */
+/// Base class for assertions on [ZonedDateTime] values.
+///
+/// @param <SELF> the "self" type of this assertion class
 public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDateTimeAssert<SELF>> extends
     AbstractTemporalAssert<SELF, ZonedDateTime> {
 
   private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = timeLineComparisonStrategy(ChronoZonedDateTime.timeLineOrder(),
                                                                                                    "ChronoZonedDateTime.timeLineOrder()");
 
-  /** Error message used when the date-time to compare is {@code null}. */
+  /// Error message used when the date-time to compare is `null`.
   public static final String NULL_DATE_TIME_PARAMETER_MESSAGE = "The ZonedDateTime to compare actual with should not be null";
 
   /// Check that the [ZonedDateTime] to compare actual [ZonedDateTime] to is not null, otherwise throws a
@@ -92,37 +88,37 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return executeAssertion(() -> assertIsBefore(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Same assertion as {@link #isBefore(ZonedDateTime)} but the {@link ZonedDateTime} is built from given String, which
-   * must follow <a
-   * href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME"
-   * >ISO date-time format</a> to allow calling {@link ZonedDateTime#parse(CharSequence, DateTimeFormatter)} method.
-   * <p>
-   * <b>Breaking change</b>: since 3.15.0 the default comparator uses {@link ChronoZonedDateTime#timeLineOrder()} which only
-   * compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the epoch-second and nano-of-second.<br>
-   * This behaviour can be overridden by {@link AbstractZonedDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion succeeds
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBefore("2020-01-01T01:00:00Z");
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBefore("1999-01-01T01:00:00Z");
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBefore("2000-01-01T01:00:00Z");
-   * // fails because both ZonedDateTime refer to the same instant (on different offsets)
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBefore("2000-01-01T00:00:00-01:00");
-   *
-   * // succeeds because both ZonedDateTime refer to the same instant and ZonedDateTime natural comparator is used.
-   * assertThat(parse("2000-01-02T00:00:00Z")).usingComparator(ZonedDateTime::compareTo)
-   *                                          .isBefore("2000-01-02T01:00:00+01:00"); </code></pre>
-   *
-   * @param dateTimeAsString String representing a {@link ZonedDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link ZonedDateTime}.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is not strictly before the {@link ZonedDateTime} built
-   *           from given String.
-   */
+  /// Same assertion as [#isBefore(ZonedDateTime)] but the [ZonedDateTime] is built from given String, which must follow
+  /// [ISO date-time format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME)
+  /// to allow calling [ZonedDateTime#parse(CharSequence, DateTimeFormatter)] method.
+  ///
+  /// **Breaking change**: since 3.15.0 the default comparator uses [ChronoZonedDateTime#timeLineOrder()] which only
+  /// compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the
+  /// epoch-second and nano-of-second.
+  /// This behaviour can be overridden by [AbstractZonedDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion succeeds
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBefore("2020-01-01T01:00:00Z");
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBefore("1999-01-01T01:00:00Z");
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBefore("2000-01-01T01:00:00Z");
+  /// // fails because both ZonedDateTime refer to the same instant (on different offsets)
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBefore("2000-01-01T00:00:00-01:00");
+  ///
+  /// // succeeds because both ZonedDateTime refer to the same instant and ZonedDateTime natural comparator is used.
+  /// assertThat(parse("2000-01-02T00:00:00Z")).usingComparator(ZonedDateTime::compareTo)
+  ///                                          .isBefore("2000-01-02T01:00:00+01:00");
+  /// ```
+  ///
+  /// @param dateTimeAsString String representing a [ZonedDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `ZonedDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [ZonedDateTime].
+  /// @throws AssertionError if the actual `ZonedDateTime` is not strictly before the [ZonedDateTime] built
+  ///           from given String.
   public SELF isBefore(String dateTimeAsString) {
     assertDateTimeAsStringParameterIsNotNull(dateTimeAsString);
     return isBefore(parse(dateTimeAsString));
@@ -161,36 +157,38 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return executeAssertion(() -> assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Same assertion as {@link #isBeforeOrEqualTo(ZonedDateTime)} but the {@link ZonedDateTime} is built from given
-   * String which must follow <a
-   * href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME"
-   * >ISO date-time format</a> to allow calling {@link ZonedDateTime#parse(CharSequence, DateTimeFormatter)} method.
-   * <p>
-   * <b>Breaking change</b>: since 3.15.0 the default comparator uses {@link ChronoZonedDateTime#timeLineOrder()} which only
-   * compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the epoch-second and nano-of-second.<br>
-   * This behaviour can be overridden by {@link AbstractZonedDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBeforeOrEqualTo("2020-01-01T01:00:00Z")
-   *                                          .isBeforeOrEqualTo("2000-01-01T01:00:00Z")
-   *                                          // same instant (on different offsets)
-   *                                          .isBeforeOrEqualTo("2000-01-01T00:00:00-01:00");
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBeforeOrEqualTo("1999-01-01T01:00:00Z");
-   * // even though the same instant, fails because of ZonedDateTime natural comparator is used and ZonedDateTime are on different offsets
-   * assertThat(parse("2000-01-01T01:00:00Z")).usingComparator(ZonedDateTime::compareTo)
-   *                                          .isBeforeOrEqualTo("2000-01-01T00:00:00-01:00"); </code></pre>
-   *
-   * @param dateTimeAsString String representing a {@link ZonedDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link ZonedDateTime}.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is not before or equals to the {@link ZonedDateTime}
-   *           built from given String.
-   */
+  /// Same assertion as [#isBeforeOrEqualTo(ZonedDateTime)] but the [ZonedDateTime] is built from given String which
+  /// must follow
+  /// [ISO date-time format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME)
+  /// to allow calling [ZonedDateTime#parse(CharSequence, DateTimeFormatter)] method.
+  ///
+  /// **Breaking change**: since 3.15.0 the default comparator uses [ChronoZonedDateTime#timeLineOrder()] which only
+  /// compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the
+  /// epoch-second and nano-of-second.
+  /// This behaviour can be overridden by [AbstractZonedDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertions succeed
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBeforeOrEqualTo("2020-01-01T01:00:00Z")
+  ///                                          .isBeforeOrEqualTo("2000-01-01T01:00:00Z")
+  ///                                          // same instant (on different offsets)
+  ///                                          .isBeforeOrEqualTo("2000-01-01T00:00:00-01:00");
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBeforeOrEqualTo("1999-01-01T01:00:00Z");
+  /// // even though the same instant, fails because of ZonedDateTime natural comparator is used and ZonedDateTime are on different
+  /// // offsets
+  /// assertThat(parse("2000-01-01T01:00:00Z")).usingComparator(ZonedDateTime::compareTo)
+  ///                                          .isBeforeOrEqualTo("2000-01-01T00:00:00-01:00");
+  /// ```
+  ///
+  /// @param dateTimeAsString String representing a [ZonedDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `ZonedDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [ZonedDateTime].
+  /// @throws AssertionError if the actual `ZonedDateTime` is not before or equals to the [ZonedDateTime]
+  ///           built from given String.
   public SELF isBeforeOrEqualTo(String dateTimeAsString) {
     assertDateTimeAsStringParameterIsNotNull(dateTimeAsString);
     return isBeforeOrEqualTo(parse(dateTimeAsString));
@@ -228,36 +226,37 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return executeAssertion(() -> assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Same assertion as {@link #isAfterOrEqualTo(ZonedDateTime)} but the {@link ZonedDateTime} is built from given
-   * String which must follow <a
-   * href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME"
-   * >ISO date-time format</a> to allow calling {@link ZonedDateTime#parse(CharSequence, DateTimeFormatter)} method.
-   * <p>
-   * <b>Breaking change</b>: since 3.15.0 the default comparator uses {@link ChronoZonedDateTime#timeLineOrder()} which only
-   * compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the epoch-second and nano-of-second.<br>
-   * This behaviour can be overridden by {@link AbstractZonedDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(parse("2000-01-01T00:00:00Z")).isAfterOrEqualTo("2000-01-01T00:00:00Z")
-   *                                          .isAfterOrEqualTo("1999-12-31T23:59:59Z")
-   *                                          // same instant in different offset
-   *                                          .isAfter("2000-01-01T00:00:00-01:00");
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T00:00:00Z")).isAfterOrEqualTo("2001-01-01T00:00:00Z");
-   * // fails even though they refer to the same instant due to ZonedDateTime natural comparator
-   * assertThat(parse("2000-01-01T00:00:00Z")).usingComparator(ZonedDateTime::compareTo)
-   *                                          .isAfterOrEqualTo("2000-01-01T01:00:00+01:00");</code></pre>
-   *
-   * @param dateTimeAsString String representing a {@link ZonedDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link ZonedDateTime}.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is not after or equals to the {@link ZonedDateTime}
-   *           built from given String.
-   */
+  /// Same assertion as [#isAfterOrEqualTo(ZonedDateTime)] but the [ZonedDateTime] is built from given String which must
+  /// follow
+  /// [ISO date-time format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME)
+  /// to allow calling [ZonedDateTime#parse(CharSequence, DateTimeFormatter)] method.
+  ///
+  /// **Breaking change**: since 3.15.0 the default comparator uses [ChronoZonedDateTime#timeLineOrder()] which only
+  /// compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the
+  /// epoch-second and nano-of-second.
+  /// This behaviour can be overridden by [AbstractZonedDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertions succeed
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isAfterOrEqualTo("2000-01-01T00:00:00Z")
+  ///                                          .isAfterOrEqualTo("1999-12-31T23:59:59Z")
+  ///                                          // same instant in different offset
+  ///                                          .isAfter("2000-01-01T00:00:00-01:00");
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isAfterOrEqualTo("2001-01-01T00:00:00Z");
+  /// // fails even though they refer to the same instant due to ZonedDateTime natural comparator
+  /// assertThat(parse("2000-01-01T00:00:00Z")).usingComparator(ZonedDateTime::compareTo)
+  ///                                          .isAfterOrEqualTo("2000-01-01T01:00:00+01:00");
+  /// ```
+  ///
+  /// @param dateTimeAsString String representing a [ZonedDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `ZonedDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [ZonedDateTime].
+  /// @throws AssertionError if the actual `ZonedDateTime` is not after or equals to the [ZonedDateTime]
+  ///           built from given String.
   public SELF isAfterOrEqualTo(String dateTimeAsString) {
     assertDateTimeAsStringParameterIsNotNull(dateTimeAsString);
     return isAfterOrEqualTo(parse(dateTimeAsString));
@@ -296,101 +295,105 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return executeAssertion(() -> assertIsAfter(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Same assertion as {@link #isAfter(ZonedDateTime)} but the {@link ZonedDateTime} is built from given String, which
-   * must follow <a
-   * href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME"
-   * >ISO date-time format</a> to allow calling {@link ZonedDateTime#parse(CharSequence, DateTimeFormatter)} method.
-   * <p>
-   * <b>Breaking change</b>: since 3.15.0 the default comparator uses {@link ChronoZonedDateTime#timeLineOrder()} which only
-   * compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the epoch-second and nano-of-second.<br>
-   * This behaviour can be overridden by {@link AbstractZonedDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion succeeds
-   * assertThat(parse("2000-01-01T01:00:00Z")).isAfter("1999-01-01T00:00:00Z");
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T01:00:00Z")).isAfter("2001-01-01T01:00:00Z");
-   * assertThat(parse("2000-01-01T01:00:00Z")).isAfter("2000-01-01T01:00:00Z");
-   * // fails because both ZonedDateTime refer to the same instant (on different offsets)
-   * assertThat(parse("2000-01-01T01:00:00Z")).isAfter("2000-01-01T00:00:00-01:00");
-   *
-   * // even though they refer to the same instant assertion succeeds because of different offset
-   * assertThat(parse("2000-01-01T01:00:00Z")).usingComparator(ZonedDateTime::compareTo)
-   *                                          .isAfter("2000-01-01T00:00:00-01:00");</code></pre>
-   *
-   * @param dateTimeAsString String representing a {@link ZonedDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link ZonedDateTime}.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is not strictly after the {@link ZonedDateTime} built from the given String.
-   */
+  /// Same assertion as [#isAfter(ZonedDateTime)] but the [ZonedDateTime] is built from given String, which must follow
+  /// [ISO date-time format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME)
+  /// to allow calling [ZonedDateTime#parse(CharSequence, DateTimeFormatter)] method.
+  ///
+  /// **Breaking change**: since 3.15.0 the default comparator uses [ChronoZonedDateTime#timeLineOrder()] which only
+  /// compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the
+  /// epoch-second and nano-of-second.
+  /// This behaviour can be overridden by [AbstractZonedDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion succeeds
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isAfter("1999-01-01T00:00:00Z");
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isAfter("2001-01-01T01:00:00Z");
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isAfter("2000-01-01T01:00:00Z");
+  /// // fails because both ZonedDateTime refer to the same instant (on different offsets)
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isAfter("2000-01-01T00:00:00-01:00");
+  ///
+  /// // even though they refer to the same instant assertion succeeds because of different offset
+  /// assertThat(parse("2000-01-01T01:00:00Z")).usingComparator(ZonedDateTime::compareTo)
+  ///                                          .isAfter("2000-01-01T00:00:00-01:00");
+  /// ```
+  ///
+  /// @param dateTimeAsString String representing a [ZonedDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `ZonedDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [ZonedDateTime].
+  /// @throws AssertionError if the actual `ZonedDateTime` is not strictly after the [ZonedDateTime] built from the
+  ///           given String.
   public SELF isAfter(String dateTimeAsString) {
     assertDateTimeAsStringParameterIsNotNull(dateTimeAsString);
     return isAfter(parse(dateTimeAsString));
   }
 
-  /**
-   * Verifies that the actual {@link ZonedDateTime} is equal to the given one according to the comparator in use.
-   * <p>
-   * <b>Breaking change</b>: since 3.15.0 the default comparator uses {@link ChronoZonedDateTime#timeLineOrder()} which only
-   * compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the epoch-second and nano-of-second.<br>
-   * This behaviour can be overridden by {@link AbstractZonedDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> ZonedDateTime firstOfJanuary2000InUTC = ZonedDateTime.parse("2000-01-01T00:00:00Z");
-   *
-   * // both assertions succeed, the second one because the comparison based on the instant they are referring to
-   * // 2000-01-01T01:00:00+01:00 = 2000-01-01T00:00:00 in UTC
-   * assertThat(firstOfJanuary2000InUTC).isEqualTo(parse("2000-01-01T00:00:00Z"))
-   *                                    .isEqualTo(parse("2000-01-01T01:00:00+01:00"));
-   *
-   * // assertions fail
-   * assertThat(firstOfJanuary2000InUTC).isEqualTo(parse("1999-01-01T01:00:00Z"));
-   * // fails as the comparator compares the offsets
-   * assertThat(firstOfJanuary2000InUTC).usingComparator(ZonedDateTime::compareTo)
-   *                                    .isEqualTo(parse("2000-01-01T01:00:00+01:00"));</code></pre>
-   *
-   * @param expected the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is not equal to the {@link ZonedDateTime} according
-   *                      to the comparator in use.
-   */
+  /// Verifies that the actual [ZonedDateTime] is equal to the given one according to the comparator in use.
+  ///
+  /// **Breaking change**: since 3.15.0 the default comparator uses [ChronoZonedDateTime#timeLineOrder()] which only
+  /// compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the
+  /// epoch-second and nano-of-second.
+  /// This behaviour can be overridden by [AbstractZonedDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// ZonedDateTime firstOfJanuary2000InUTC = ZonedDateTime.parse("2000-01-01T00:00:00Z");
+  ///
+  /// // both assertions succeed, the second one because the comparison based on the instant they are referring to
+  /// // 2000-01-01T01:00:00+01:00 = 2000-01-01T00:00:00 in UTC
+  /// assertThat(firstOfJanuary2000InUTC).isEqualTo(parse("2000-01-01T00:00:00Z"))
+  ///                                    .isEqualTo(parse("2000-01-01T01:00:00+01:00"));
+  ///
+  /// // assertions fail
+  /// assertThat(firstOfJanuary2000InUTC).isEqualTo(parse("1999-01-01T01:00:00Z"));
+  /// // fails as the comparator compares the offsets
+  /// assertThat(firstOfJanuary2000InUTC).usingComparator(ZonedDateTime::compareTo)
+  ///                                    .isEqualTo(parse("2000-01-01T01:00:00+01:00"));
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `ZonedDateTime` is not equal to the [ZonedDateTime] according
+  ///           to the comparator in use.
   @Override
   public SELF isEqualTo(Object expected) {
     return super.isEqualTo(expected);
   }
 
-  /**
-   * Same assertion as {@link #isEqualTo(Object)} but the {@link ZonedDateTime} is built from given String which must follow
-   * <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME"
-   * >ISO date-time format</a> to allow calling {@link ZonedDateTime#parse(CharSequence, DateTimeFormatter)} method.
-   * <p>
-   * <b>Breaking change</b>: since 3.15.0 the default comparator uses {@link ChronoZonedDateTime#timeLineOrder()} which only
-   * compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the epoch-second and nano-of-second.<br>
-   * This behaviour can be overridden by {@link AbstractZonedDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> ZonedDateTime firstOfJanuary2000InUTC = ZonedDateTime.parse("2000-01-01T00:00:00Z");
-   *
-   * // both assertions succeed, the second one because the comparison based on the instant they are referring to
-   * // 2000-01-01T01:00:00+01:00 = 2000-01-01T00:00:00 in UTC
-   * assertThat(firstOfJanuary2000InUTC).isEqualTo("2000-01-01T00:00:00Z")
-   *                                    .isEqualTo("2000-01-01T01:00:00+01:00");
-   *
-   * // assertions fail
-   * assertThat(firstOfJanuary2000InUTC).isEqualTo("1999-01-01T01:00:00Z");
-   * // fails as the comparator compares the offsets
-   * assertThat(firstOfJanuary2000InUTC).usingComparator(ZonedDateTime::compareTo)
-   *                                    .isEqualTo("2000-01-01T01:00:00+01:00");</code></pre>
-   *
-   * @param dateTimeAsString String representing a {@link ZonedDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link ZonedDateTime}.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is not equal to the {@link ZonedDateTime} built from the given String.
-   */
+  /// Same assertion as [#isEqualTo(Object)] but the [ZonedDateTime] is built from given String which must follow
+  /// [ISO date-time format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME)
+  /// to allow calling [ZonedDateTime#parse(CharSequence, DateTimeFormatter)] method.
+  ///
+  /// **Breaking change**: since 3.15.0 the default comparator uses [ChronoZonedDateTime#timeLineOrder()] which only
+  /// compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the
+  /// epoch-second and nano-of-second.
+  /// This behaviour can be overridden by [AbstractZonedDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// ZonedDateTime firstOfJanuary2000InUTC = ZonedDateTime.parse("2000-01-01T00:00:00Z");
+  ///
+  /// // both assertions succeed, the second one because the comparison based on the instant they are referring to
+  /// // 2000-01-01T01:00:00+01:00 = 2000-01-01T00:00:00 in UTC
+  /// assertThat(firstOfJanuary2000InUTC).isEqualTo("2000-01-01T00:00:00Z")
+  ///                                    .isEqualTo("2000-01-01T01:00:00+01:00");
+  ///
+  /// // assertions fail
+  /// assertThat(firstOfJanuary2000InUTC).isEqualTo("1999-01-01T01:00:00Z");
+  /// // fails as the comparator compares the offsets
+  /// assertThat(firstOfJanuary2000InUTC).usingComparator(ZonedDateTime::compareTo)
+  ///                                    .isEqualTo("2000-01-01T01:00:00+01:00");
+  /// ```
+  ///
+  /// @param dateTimeAsString String representing a [ZonedDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `ZonedDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [ZonedDateTime].
+  /// @throws AssertionError if the actual `ZonedDateTime` is not equal to the [ZonedDateTime] built from the given
+  ///           String.
   public SELF isEqualTo(String dateTimeAsString) {
     assertDateTimeAsStringParameterIsNotNull(dateTimeAsString);
     return isEqualTo(parse(dateTimeAsString));
@@ -426,33 +429,34 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return super.isNotEqualTo(expected);
   }
 
-  /**
-   * Same assertion as {@code #isNotEqualTo(Object)} but the {@link ZonedDateTime} is built from given String which must follow
-   * <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME">ISO date-time format</a>
-   * to allow calling {@link ZonedDateTime#parse(CharSequence, DateTimeFormatter)} method.
-   * <p>
-   * <b>Breaking change</b>: since 3.15.0 the default comparator uses {@link ChronoZonedDateTime#timeLineOrder()} which only
-   * compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the epoch-second and nano-of-second.<br>
-   * This behaviour can be overridden by {@link AbstractZonedDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo("2020-01-01T00:00:00Z");
-   * // even though they refer to the same instant, succeeds as the ZonedDateTime comparator checks the offsets
-   * assertThat(parse("2000-01-01T00:00:00Z")).usingComparator(ZonedDateTime::compareTo)
-   *                                          .isNotEqualTo("2000-01-01T02:00:00+02:00");
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo("2000-01-01T00:00:00Z");
-   * // fails because the default comparator only checks the instant and they refer to the same
-   * assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo("2000-01-01T02:00:00+02:00");</code></pre>
-   *
-   * @param dateTimeAsString String representing a {@link ZonedDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link ZonedDateTime}.
-   * @throws AssertionError if the actual {@code ZonedDateTime} is equal to the {@link ZonedDateTime} built from given {@link String}.
-   */
+  /// Same assertion as `#isNotEqualTo(Object)` but the [ZonedDateTime] is built from given String which must follow
+  /// [ISO date-time format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_DATE_TIME)
+  /// to allow calling [ZonedDateTime#parse(CharSequence, DateTimeFormatter)] method.
+  ///
+  /// **Breaking change**: since 3.15.0 the default comparator uses [ChronoZonedDateTime#timeLineOrder()] which only
+  /// compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the
+  /// epoch-second and nano-of-second.
+  /// This behaviour can be overridden by [AbstractZonedDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertions succeed
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo("2020-01-01T00:00:00Z");
+  /// // even though they refer to the same instant, succeeds as the ZonedDateTime comparator checks the offsets
+  /// assertThat(parse("2000-01-01T00:00:00Z")).usingComparator(ZonedDateTime::compareTo)
+  ///                                          .isNotEqualTo("2000-01-01T02:00:00+02:00");
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo("2000-01-01T00:00:00Z");
+  /// // fails because the default comparator only checks the instant and they refer to the same
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo("2000-01-01T02:00:00+02:00");
+  /// ```
+  ///
+  /// @param dateTimeAsString String representing a [ZonedDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `ZonedDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [ZonedDateTime].
+  /// @throws AssertionError if the actual `ZonedDateTime` is equal to the [ZonedDateTime] built from given [String].
   public SELF isNotEqualTo(String dateTimeAsString) {
     assertDateTimeAsStringParameterIsNotNull(dateTimeAsString);
     return isNotEqualTo(parse(dateTimeAsString));
@@ -626,41 +630,43 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
-  /**
-   * Same assertion as {@link #isBetween(ZonedDateTime, ZonedDateTime)} but here you pass {@link ZonedDateTime} String representations
-   * which must follow <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_ZONED_DATE_TIME">ISO ZonedDateTime format</a>
-   * to allow calling {@link ZonedDateTime#parse(CharSequence)} method.
-   * <p>
-   * <b>Breaking change</b>: since 3.15.0 the default comparator uses {@link ChronoZonedDateTime#timeLineOrder()} which only
-   * compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the epoch-second and nano-of-second.<br>
-   * This behaviour can be overridden by {@link AbstractZonedDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> ZonedDateTime firstOfJanuary2000 = ZonedDateTime.parse("2000-01-01T00:00:00Z");
-   *
-   * // assertions succeed:
-   * assertThat(firstOfJanuary2000).isBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:01Z")
-   *                               .isBetween("2000-01-01T00:00:00Z", "2000-01-01T00:00:01Z")
-   *                               .isBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:00Z")
-   *                               .isBetween("2000-01-01T00:00:00Z", "2000-01-01T00:00:00Z")
-   *                               // same instant as firstOfJanuary2000 but on a different offset
-   *                               .isBetween("2000-01-01T01:00:00+01:00", "2000-01-01T01:00:00+01:00");
-   *
-   * // assertion fails:
-   * assertThat(firstOfJanuary2000).isBetween("1999-01-01T00:00:01Z", "1999-12-31T23:59:59Z");</code></pre>
-   *
-   * @param startInclusive the start value (inclusive), expected not to be null.
-   * @param endInclusive the end value (inclusive), expected not to be null.
-   * @return this assertion object.
-   *
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws DateTimeParseException if any of the given String can't be converted to a {@link ZonedDateTime}.
-   * @throws AssertionError if the actual value is not in [start, end] period.
-   *
-   * @since 3.7.1
-   */
+  /// Same assertion as [#isBetween(ZonedDateTime, ZonedDateTime)] but here you pass [ZonedDateTime] String
+  /// representations which must follow
+  /// [ISO ZonedDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_ZONED_DATE_TIME)
+  /// to allow calling [ZonedDateTime#parse(CharSequence)] method.
+  ///
+  /// **Breaking change**: since 3.15.0 the default comparator uses [ChronoZonedDateTime#timeLineOrder()] which only
+  /// compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the
+  /// epoch-second and nano-of-second.
+  /// This behaviour can be overridden by [AbstractZonedDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example:
+  /// ```java
+  /// ZonedDateTime firstOfJanuary2000 = ZonedDateTime.parse("2000-01-01T00:00:00Z");
+  ///
+  /// // assertions succeed:
+  /// assertThat(firstOfJanuary2000).isBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:01Z")
+  ///                               .isBetween("2000-01-01T00:00:00Z", "2000-01-01T00:00:01Z")
+  ///                               .isBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:00Z")
+  ///                               .isBetween("2000-01-01T00:00:00Z", "2000-01-01T00:00:00Z")
+  ///                               // same instant as firstOfJanuary2000 but on a different offset
+  ///                               .isBetween("2000-01-01T01:00:00+01:00", "2000-01-01T01:00:00+01:00");
+  ///
+  /// // assertion fails:
+  /// assertThat(firstOfJanuary2000).isBetween("1999-01-01T00:00:01Z", "1999-12-31T23:59:59Z");
+  /// ```
+  ///
+  /// @param startInclusive the start value (inclusive), expected not to be null.
+  /// @param endInclusive the end value (inclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws java.time.format.DateTimeParseException if any of the given String can't be converted to a
+  ///           [ZonedDateTime].
+  /// @throws AssertionError if the actual value is not in \[start, end] period.
+  /// @since 3.7.1
   public SELF isBetween(String startInclusive, String endInclusive) {
     return isBetween(parse(startInclusive), parse(endInclusive));
   }
@@ -706,43 +712,46 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
-  /**
-   * Same assertion as {@link #isStrictlyBetween(ZonedDateTime, ZonedDateTime)} but here you pass {@link ZonedDateTime} String representations
-   * which must follow <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_ZONED_DATE_TIME">ISO ZonedDateTime format</a>
-   * to allow calling {@link ZonedDateTime#parse(CharSequence)} method.
-   * <p>
-   * <b>Breaking change</b>: since 3.15.0 the default comparator uses {@link ChronoZonedDateTime#timeLineOrder()} which only
-   * compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the epoch-second and nano-of-second.<br>
-   * This behaviour can be overridden by {@link AbstractZonedDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> ZonedDateTime firstOfJanuary2000 = ZonedDateTime.parse("2000-01-01T00:00:00Z");
-   *
-   * // assertions succeed:
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:01Z")
-   *                               // succeeds with a different comparator even though the end value refers to the same instant as the actual
-   *                               .usingComparator(ZonedDateTime::compareTo)
-   *                               .isStrictlyBetween("1999-12-31T23:59:59Z", "2000-01-01T01:00:00+01:00");
-   *
-   * // assertions fail:
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("1999-01-01T00:00:01Z", "1999-12-31T23:59:59Z");
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("2000-01-01T00:00:00Z", "2000-01-01T00:00:01Z");
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:00Z");
-   * // fails with default comparator since the end value refers to the same instant as the actual
-   * assertThat(parse("2010-01-01T12:00:00Z")).isStrictlyBetween("2010-01-01T12:59:59+01:00", "2010-01-01T13:00:00+01:00");</code></pre>
-   *
-   * @param startExclusive the start value (exclusive), expected not to be null.
-   * @param endExclusive the end value (exclusive), expected not to be null.
-   * @return this assertion object.
-   *
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws DateTimeParseException if any of the given String can't be converted to a {@link ZonedDateTime}.
-   * @throws AssertionError if the actual value is not in ]start, end[ period.
-   *
-   * @since 3.7.1
-   */
+  /// Same assertion as [#isStrictlyBetween(ZonedDateTime, ZonedDateTime)] but here you pass [ZonedDateTime] String
+  /// representations which must follow
+  /// [ISO ZonedDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_ZONED_DATE_TIME)
+  /// to allow calling [ZonedDateTime#parse(CharSequence)] method.
+  ///
+  /// **Breaking change**: since 3.15.0 the default comparator uses [ChronoZonedDateTime#timeLineOrder()] which only
+  /// compares the underlying instant and not the chronology. The underlying comparison is equivalent to comparing the
+  /// epoch-second and nano-of-second.
+  /// This behaviour can be overridden by [AbstractZonedDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example:
+  /// ```java
+  /// ZonedDateTime firstOfJanuary2000 = ZonedDateTime.parse("2000-01-01T00:00:00Z");
+  ///
+  /// // assertions succeed:
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:01Z")
+  ///                               // succeeds with a different comparator even though the end value refers to the same instant as
+  ///                               // the actual
+  ///                               .usingComparator(ZonedDateTime::compareTo)
+  ///                               .isStrictlyBetween("1999-12-31T23:59:59Z", "2000-01-01T01:00:00+01:00");
+  ///
+  /// // assertions fail:
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("1999-01-01T00:00:01Z", "1999-12-31T23:59:59Z");
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("2000-01-01T00:00:00Z", "2000-01-01T00:00:01Z");
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:00Z");
+  /// // fails with default comparator since the end value refers to the same instant as the actual
+  /// assertThat(parse("2010-01-01T12:00:00Z")).isStrictlyBetween("2010-01-01T12:59:59+01:00", "2010-01-01T13:00:00+01:00");
+  /// ```
+  ///
+  /// @param startExclusive the start value (exclusive), expected not to be null.
+  /// @param endExclusive the end value (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws java.time.format.DateTimeParseException if any of the given String can't be converted to a
+  ///           [ZonedDateTime].
+  /// @throws AssertionError if the actual value is not in `]start, end[` period.
+  /// @since 3.7.1
   public SELF isStrictlyBetween(String startExclusive, String endExclusive) {
     return isStrictlyBetween(parse(startExclusive), parse(endExclusive));
   }
@@ -802,24 +811,20 @@ public abstract class AbstractZonedDateTimeAssert<SELF extends AbstractZonedDate
     return ZonedDateTime.parse(dateTimeAsString, DateTimeFormatter.ISO_DATE_TIME);
   }
 
-  /**
-   * Check that the {@link ZonedDateTime} string representation to compare actual {@link ZonedDateTime} to is not null,
-   * otherwise throws a {@link IllegalArgumentException} with an explicit message
-   *
-   * @param dateTimeAsString String representing the ZonedDateTime to compare actual with
-   * @throws IllegalArgumentException with an explicit message if the given {@link String} is null
-   */
+  /// Check that the [ZonedDateTime] string representation to compare actual [ZonedDateTime] to is not null,
+  /// otherwise throws a [IllegalArgumentException] with an explicit message
+  ///
+  /// @param dateTimeAsString String representing the ZonedDateTime to compare actual with
+  /// @throws IllegalArgumentException with an explicit message if the given [String] is null
   private static void assertDateTimeAsStringParameterIsNotNull(String dateTimeAsString) {
     checkArgument(dateTimeAsString != null,
                   "The String representing the ZonedDateTime to compare actual with should not be null");
   }
 
-  /**
-   * Creates a new {@link ZonedDateTime} assertion.
-   *
-   * @param actual the actual date-time to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [ZonedDateTime] assertion.
+  ///
+  /// @param actual the actual date-time to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractZonedDateTimeAssert(ZonedDateTime actual, Class<?> selfType) {
     super(actual, selfType);
   }

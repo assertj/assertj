@@ -35,7 +35,6 @@ import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.LocalDate;
 import java.time.Month;
-import java.time.format.DateTimeParseException;
 import java.util.Arrays;
 
 import org.assertj.core.error.AssertionErrorCreator;
@@ -46,7 +45,7 @@ import org.assertj.core.error.AssertionErrorCreator;
 public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAssert<SELF>>
     extends AbstractTemporalAssert<SELF, LocalDate> {
 
-  /** Error message used when the date to compare is {@code null}. */
+  /// Error message used when the date to compare is `null`.
   public static final String NULL_LOCAL_DATE_TIME_PARAMETER_MESSAGE = "The LocalDate to compare actual with should not be null";
 
   /// Creates a new [org.assertj.core.api.AbstractLocalDateAssert].
@@ -81,23 +80,22 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     });
   }
 
-  /**
-   * Same assertion as {@link #isBefore(LocalDate)} but the {@link LocalDate} is built from given String, which
-   * must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE"
-   * >ISO LocalDate format</a> to allow calling {@link LocalDate#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String in comparison to avoid writing the code to perform the conversion
-   * assertThat(parse("2000-01-01")).isBefore("2000-01-02");</code></pre>
-   *
-   * @param localDateAsString String representing a {@link LocalDate}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDate}.
-   * @throws AssertionError if the actual {@code LocalDate} is not strictly before the {@link LocalDate} built
-   *           from given String.
-   */
+  /// Same assertion as [#isBefore(LocalDate)] but the [LocalDate] is built from given String, which must follow
+  /// [ISO LocalDate format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE)
+  /// to allow calling [LocalDate#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String in comparison to avoid writing the code to perform the conversion
+  /// assertThat(parse("2000-01-01")).isBefore("2000-01-02");
+  /// ```
+  ///
+  /// @param localDateAsString String representing a [LocalDate].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDate].
+  /// @throws AssertionError if the actual `LocalDate` is not strictly before the [LocalDate] built
+  ///           from given String.
   public SELF isBefore(String localDateAsString) {
     assertLocalDateAsStringParameterIsNotNull(localDateAsString);
     return isBefore(parse(localDateAsString));
@@ -130,24 +128,24 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     });
   }
 
-  /**
-   * Same assertion as {@link #isBeforeOrEqualTo(LocalDate)} but the {@link LocalDate} is built from given
-   * String, which must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE"
-   * >ISO LocalDate format</a> to allow calling {@link LocalDate#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String in comparison to avoid conversion
-   * assertThat(parse("2000-01-01")).isBeforeOrEqualTo("2000-01-01")
-   *                                .isBeforeOrEqualTo("2000-01-02");</code></pre>
-   *
-   * @param localDateAsString String representing a {@link LocalDate}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDate}.
-   * @throws AssertionError if the actual {@code LocalDate} is not before or equals to the {@link LocalDate} built from
-   *           given String.
-   */
+  /// Same assertion as [#isBeforeOrEqualTo(LocalDate)] but the [LocalDate] is built from given String, which must
+  /// follow
+  /// [ISO LocalDate format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE)
+  /// to allow calling [LocalDate#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String in comparison to avoid conversion
+  /// assertThat(parse("2000-01-01")).isBeforeOrEqualTo("2000-01-01")
+  ///                                .isBeforeOrEqualTo("2000-01-02");
+  /// ```
+  ///
+  /// @param localDateAsString String representing a [LocalDate].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDate].
+  /// @throws AssertionError if the actual `LocalDate` is not before or equals to the [LocalDate] built from
+  ///           given String.
   public SELF isBeforeOrEqualTo(String localDateAsString) {
     assertLocalDateAsStringParameterIsNotNull(localDateAsString);
     return isBeforeOrEqualTo(parse(localDateAsString));
@@ -180,24 +178,23 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     });
   }
 
-  /**
-   * Same assertion as {@link #isAfterOrEqualTo(LocalDate)} but the {@link LocalDate} is built from given
-   * String, which must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE"
-   * >ISO LocalDate format</a> to allow calling {@link LocalDate#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String in comparison to avoid conversion
-   * assertThat(parse("2000-01-01")).isAfterOrEqualTo("2000-01-01")
-   *                                .isAfterOrEqualTo("1999-12-31");</code></pre>
-   *
-   * @param localDateAsString String representing a {@link LocalDate}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDate}.
-   * @throws AssertionError if the actual {@code LocalDate} is not after or equals to the {@link LocalDate} built from
-   *           given String.
-   */
+  /// Same assertion as [#isAfterOrEqualTo(LocalDate)] but the [LocalDate] is built from given String, which must follow
+  /// [ISO LocalDate format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE)
+  /// to allow calling [LocalDate#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String in comparison to avoid conversion
+  /// assertThat(parse("2000-01-01")).isAfterOrEqualTo("2000-01-01")
+  ///                                .isAfterOrEqualTo("1999-12-31");
+  /// ```
+  ///
+  /// @param localDateAsString String representing a [LocalDate].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDate].
+  /// @throws AssertionError if the actual `LocalDate` is not after or equals to the [LocalDate] built from
+  ///           given String.
   public SELF isAfterOrEqualTo(String localDateAsString) {
     assertLocalDateAsStringParameterIsNotNull(localDateAsString);
     return isAfterOrEqualTo(parse(localDateAsString));
@@ -229,111 +226,110 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     });
   }
 
-  /**
-   * Same assertion as {@link #isAfter(LocalDate)} but the {@link LocalDate} is built from given a String that
-   * must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE"
-   * >ISO LocalDate format</a> to allow calling {@link LocalDate#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String in comparison to avoid conversion
-   * assertThat(parse("2000-01-01")).isAfter("1999-12-31");</code></pre>
-   *
-   * @param localDateAsString String representing a {@link LocalDate}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDate}.
-   * @throws AssertionError if the actual {@code LocalDate} is not strictly after the {@link LocalDate} built
-   *           from given String.
-   */
+  /// Same assertion as [#isAfter(LocalDate)] but the [LocalDate] is built from given a String that must follow
+  /// [ISO LocalDate format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE)
+  /// to allow calling [LocalDate#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String in comparison to avoid conversion
+  /// assertThat(parse("2000-01-01")).isAfter("1999-12-31");
+  /// ```
+  ///
+  /// @param localDateAsString String representing a [LocalDate].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDate].
+  /// @throws AssertionError if the actual `LocalDate` is not strictly after the [LocalDate] built
+  ///           from given String.
   public SELF isAfter(String localDateAsString) {
     assertLocalDateAsStringParameterIsNotNull(localDateAsString);
     return isAfter(parse(localDateAsString));
   }
 
-  /**
-   * Same assertion as {@link #isEqualTo(Object)} (where Object is expected to be {@link LocalDate}) but here you
-   * pass {@link LocalDate} String representation that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE"
-   * >ISO LocalDate format</a> to allow calling {@link LocalDate#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String in comparison to avoid writing the code to perform the conversion
-   * assertThat(parse("2000-01-01")).isEqualTo("2000-01-01");</code></pre>
-   *
-   * @param localDateAsString String representing a {@link LocalDate}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDate}.
-   * @throws AssertionError if the actual {@code LocalDate} is not equal to the {@link LocalDate} built from
-   *           given String.
-   */
+  /// Same assertion as [#isEqualTo(Object)] (where Object is expected to be [LocalDate]) but here you pass [LocalDate]
+  /// String representation that must follow
+  /// [ISO LocalDate format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE)
+  /// to allow calling [LocalDate#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String in comparison to avoid writing the code to perform the conversion
+  /// assertThat(parse("2000-01-01")).isEqualTo("2000-01-01");
+  /// ```
+  ///
+  /// @param localDateAsString String representing a [LocalDate].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDate].
+  /// @throws AssertionError if the actual `LocalDate` is not equal to the [LocalDate] built from
+  ///           given String.
   public SELF isEqualTo(String localDateAsString) {
     assertLocalDateAsStringParameterIsNotNull(localDateAsString);
     return isEqualTo(parse(localDateAsString));
   }
 
-  /**
-   * Same assertion as {@link #isNotEqualTo(Object)} (where Object is expected to be {@link LocalDate}) but here you
-   * pass {@link LocalDate} String representation that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE"
-   * >ISO LocalDate format</a> to allow calling {@link LocalDate#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String in comparison to avoid writing the code to perform the conversion
-   * assertThat(parse("2000-01-01")).isNotEqualTo("2000-01-15");</code></pre>
-   *
-   * @param localDateAsString String representing a {@link LocalDate}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDate}.
-   * @throws AssertionError if the actual {@code LocalDate} is equal to the {@link LocalDate} built from given
-   *           String.
-   */
+  /// Same assertion as [#isNotEqualTo(Object)] (where Object is expected to be [LocalDate]) but here you pass
+  /// [LocalDate] String representation that must follow
+  /// [ISO LocalDate format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE)
+  /// to allow calling [LocalDate#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String in comparison to avoid writing the code to perform the conversion
+  /// assertThat(parse("2000-01-01")).isNotEqualTo("2000-01-15");
+  /// ```
+  ///
+  /// @param localDateAsString String representing a [LocalDate].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDate].
+  /// @throws AssertionError if the actual `LocalDate` is equal to the [LocalDate] built from given
+  ///           String.
   public SELF isNotEqualTo(String localDateAsString) {
     assertLocalDateAsStringParameterIsNotNull(localDateAsString);
     return isNotEqualTo(parse(localDateAsString));
   }
 
-  /**
-   * Same assertion as {@link #isIn(Object...)} (where Objects are expected to be {@link LocalDate}) but here you
-   * pass {@link LocalDate} String representations that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE"
-   * >ISO LocalDate format</a> to allow calling {@link LocalDate#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String based representation of LocalDate
-   * assertThat(parse("2000-01-01")).isIn("1999-12-31", "2000-01-01");</code></pre>
-   *
-   * @param localDatesAsString String array representing {@link LocalDate}s.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDate}.
-   * @throws AssertionError if the actual {@code LocalDate} is not in the {@link LocalDate}s built from given
-   *           Strings.
-   */
+  /// Same assertion as [#isIn(Object...)] (where Objects are expected to be [LocalDate]) but here you pass [LocalDate]
+  /// String representations that must follow
+  /// [ISO LocalDate format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE)
+  /// to allow calling [LocalDate#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String based representation of LocalDate
+  /// assertThat(parse("2000-01-01")).isIn("1999-12-31", "2000-01-01");
+  /// ```
+  ///
+  /// @param localDatesAsString String array representing [LocalDate]s.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDate].
+  /// @throws AssertionError if the actual `LocalDate` is not in the [LocalDate]s built from given
+  ///           Strings.
   public SELF isIn(String... localDatesAsString) {
     checkIsNotNullAndNotEmpty(localDatesAsString);
     return isIn(convertToLocalDateArray(localDatesAsString));
   }
 
-  /**
-   * Same assertion as {@link #isNotIn(Object...)} (where Objects are expected to be {@link LocalDate}) but here you
-   * pass {@link LocalDate} String representations that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE"
-   * >ISO LocalDate format</a> to allow calling {@link LocalDate#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String based representation of LocalDate
-   * assertThat(parse("2000-01-01")).isNotIn("1999-12-31", "2000-01-02");</code></pre>
-   *
-   * @param localDatesAsString Array of String representing a {@link LocalDate}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code LocalDate} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a {@link LocalDate}.
-   * @throws AssertionError if the actual {@code LocalDate} is in the {@link LocalDate}s built from given
-   *           Strings.
-   */
+  /// Same assertion as [#isNotIn(Object...)] (where Objects are expected to be [LocalDate]) but here you pass
+  /// [LocalDate] String representations that must follow
+  /// [ISO LocalDate format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE)
+  /// to allow calling [LocalDate#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String based representation of LocalDate
+  /// assertThat(parse("2000-01-01")).isNotIn("1999-12-31", "2000-01-02");
+  /// ```
+  ///
+  /// @param localDatesAsString Array of String representing a [LocalDate].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `LocalDate` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a [LocalDate].
+  /// @throws AssertionError if the actual `LocalDate` is in the [LocalDate]s built from given
+  ///           Strings.
   public SELF isNotIn(String... localDatesAsString) {
     checkIsNotNullAndNotEmpty(localDatesAsString);
     return isNotIn(convertToLocalDateArray(localDatesAsString));
@@ -429,35 +425,34 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
-  /**
-   * Same assertion as {@link #isBetween(LocalDate, LocalDate)} but here you pass {@link LocalDate} String representations
-   * which must follow <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE">ISO LocalDate format</a>
-   * to allow calling {@link LocalDate#parse(CharSequence)} method.
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalDate firstOfJanuary2000 = LocalDate.parse("2000-01-01");
-   *
-   * // assertions succeed:
-   * assertThat(firstOfJanuary2000).isBetween("1999-01-01", "2001-01-01")
-   *                               .isBetween("2000-01-01", "2001-01-01")
-   *                               .isBetween("1999-01-01", "2000-01-01")
-   *                               .isBetween("2000-01-01", "2000-01-01");
-   *
-   * // assertion fails:
-   * assertThat(firstOfJanuary2000).isBetween("1999-01-01", "1999-12-31");</code></pre>
-   *
-   * @param startInclusive the start value (inclusive), expected not to be null.
-   * @param endInclusive the end value (inclusive), expected not to be null.
-   * @return this assertion object.
-   *
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws DateTimeParseException if any of the given String can't be converted to a {@link LocalDate}.
-   * @throws AssertionError if the actual value is not in [start, end] period.
-   *
-   * @since 3.7.1
-   */
+  /// Same assertion as [#isBetween(LocalDate, LocalDate)] but here you pass [LocalDate] String representations which
+  /// must follow
+  /// [ISO LocalDate format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE)
+  /// to allow calling [LocalDate#parse(CharSequence)] method.
+  ///
+  /// Example:
+  /// ```java
+  /// LocalDate firstOfJanuary2000 = LocalDate.parse("2000-01-01");
+  ///
+  /// // assertions succeed:
+  /// assertThat(firstOfJanuary2000).isBetween("1999-01-01", "2001-01-01")
+  ///                               .isBetween("2000-01-01", "2001-01-01")
+  ///                               .isBetween("1999-01-01", "2000-01-01")
+  ///                               .isBetween("2000-01-01", "2000-01-01");
+  ///
+  /// // assertion fails:
+  /// assertThat(firstOfJanuary2000).isBetween("1999-01-01", "1999-12-31");
+  /// ```
+  ///
+  /// @param startInclusive the start value (inclusive), expected not to be null.
+  /// @param endInclusive the end value (inclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws java.time.format.DateTimeParseException if any of the given String can't be converted to a [LocalDate].
+  /// @throws AssertionError if the actual value is not in \[start, end] period.
+  /// @since 3.7.1
   public SELF isBetween(String startInclusive, String endInclusive) {
     return isBetween(parse(startInclusive), parse(endInclusive));
   }
@@ -490,34 +485,33 @@ public abstract class AbstractLocalDateAssert<SELF extends AbstractLocalDateAsse
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
-  /**
-   * Same assertion as {@link #isStrictlyBetween(LocalDate, LocalDate)} but here you pass {@link LocalDate} String representations
-   * which must follow <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE">ISO LocalDate format</a>
-   * to allow calling {@link LocalDate#parse(CharSequence)} method.
-   * <p>
-   * Example:
-   * <pre><code class='java'> LocalDate firstOfJanuary2000 = LocalDate.parse("2000-01-01");
-   *
-   * // assertion succeeds:
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("1999-01-01", "2001-01-01");
-   *
-   * // assertions fail:
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("1999-01-01", "1999-12-31");
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("2000-01-01", "2001-01-01");
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("1999-01-01", "2000-01-01");</code></pre>
-   *
-   * @param startExclusive the start value (exclusive), expected not to be null.
-   * @param endExclusive the end value (exclusive), expected not to be null.
-   * @return this assertion object.
-   *
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws DateTimeParseException if any of the given String can't be converted to a {@link LocalDate}.
-   * @throws AssertionError if the actual value is not in ]start, end[ period.
-   *
-   * @since 3.7.1
-   */
+  /// Same assertion as [#isStrictlyBetween(LocalDate, LocalDate)] but here you pass [LocalDate] String representations
+  /// which must follow
+  /// [ISO LocalDate format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE)
+  /// to allow calling [LocalDate#parse(CharSequence)] method.
+  ///
+  /// Example:
+  /// ```java
+  /// LocalDate firstOfJanuary2000 = LocalDate.parse("2000-01-01");
+  ///
+  /// // assertion succeeds:
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("1999-01-01", "2001-01-01");
+  ///
+  /// // assertions fail:
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("1999-01-01", "1999-12-31");
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("2000-01-01", "2001-01-01");
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("1999-01-01", "2000-01-01");
+  /// ```
+  ///
+  /// @param startExclusive the start value (exclusive), expected not to be null.
+  /// @param endExclusive the end value (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws java.time.format.DateTimeParseException if any of the given String can't be converted to a [LocalDate].
+  /// @throws AssertionError if the actual value is not in `]start, end[` period.
+  /// @since 3.7.1
   public SELF isStrictlyBetween(String startExclusive, String endExclusive) {
     return isStrictlyBetween(parse(startExclusive), parse(endExclusive));
   }

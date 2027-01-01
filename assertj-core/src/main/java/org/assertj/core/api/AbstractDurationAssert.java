@@ -31,14 +31,12 @@ import java.util.function.Function;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.presentation.StandardRepresentation;
 
-/**
- * Assertions for {@link Duration} type.
- *
- * @param <SELF>  the "self" type of this assertion class.
- * @author Filip Hrisafov
- * @author Eric Rizzo
- * @since 3.15.0
- */
+/// Assertions for [Duration] type.
+///
+/// @author Filip Hrisafov
+/// @author Eric Rizzo
+/// @param <SELF> the "self" type of this assertion class.
+/// @since 3.15.0
 public abstract class AbstractDurationAssert<SELF extends AbstractDurationAssert<SELF>>
     extends AbstractComparableAssert<SELF, Duration> {
 
@@ -272,39 +270,40 @@ public abstract class AbstractDurationAssert<SELF extends AbstractDurationAssert
     });
   }
 
-  /**
-   * Verifies that the actual {@link Duration} is close to the given one within the given allowed difference (assertion succeeds if difference = allowed difference).
-   * <p>
-   * This is equivalent of: {@code abs(actual - expected) <= allowed difference}.
-   * <p>
-   * For readability, you can use {@link Assertions#withMarginOf(Duration)} to express the allowed difference.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Duration twoMinutes = Duration.ofMinutes(2);
-   * // assertions succeed:
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), Duration.ofMinutes(5));
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(-3), Duration.ofMinutes(10));
-   *
-   * // assertion succeeds when difference is exactly equals to the allowed difference
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), Duration.ofMinutes(1));
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(-3), Duration.ofMinutes(5));
-   *
-   * // assertions using within syntactic sugar
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), withMarginOf(Duration.ofMinutes(5)));
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), withMarginOf(Duration.ofMinutes(1)));
-   *
-   * // assertions fail
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(5), withMarginOf(Duration.ofMinutes(1)));
-   * assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(-3), withMarginOf(Duration.ofMinutes(4)));</code></pre>
-   *
-   * @param expected the given {@link Duration} to compare to actual.
-   * @param allowedDifference a positive {@link Duration} to express the maximum allowed difference.
-   * @return {@code this} assertion object.
-   * @throws IllegalArgumentException if the expected Duration is {@code null}.
-   * @throws IllegalArgumentException if the allowed difference Duration is {@code null} or negative.
-   * @throws AssertionError if the actual value is not close enough to the given one.
-   * @since 3.18.0
-   */
+  /// Verifies that the actual [Duration] is close to the given one within the given allowed difference (assertion
+  /// succeeds if difference = allowed difference).
+  ///
+  /// This is equivalent of: `abs(actual - expected) <= allowed difference`.
+  ///
+  /// For readability, you can use [Assertions#withMarginOf(Duration)] to express the allowed difference.
+  ///
+  /// Examples:
+  /// ```java
+  /// Duration twoMinutes = Duration.ofMinutes(2);
+  /// // assertions succeed:
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), Duration.ofMinutes(5));
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(-3), Duration.ofMinutes(10));
+  ///
+  /// // assertion succeeds when difference is exactly equals to the allowed difference
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), Duration.ofMinutes(1));
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(-3), Duration.ofMinutes(5));
+  ///
+  /// // assertions using within syntactic sugar
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), withMarginOf(Duration.ofMinutes(5)));
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(3), withMarginOf(Duration.ofMinutes(1)));
+  ///
+  /// // assertions fail
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(5), withMarginOf(Duration.ofMinutes(1)));
+  /// assertThat(twoMinutes).isCloseTo(Duration.ofMinutes(-3), withMarginOf(Duration.ofMinutes(4)));
+  /// ```
+  ///
+  /// @param expected the given [Duration] to compare to actual.
+  /// @param allowedDifference a positive [Duration] to express the maximum allowed difference.
+  /// @return `this` assertion object.
+  /// @throws IllegalArgumentException if the expected Duration is `null`.
+  /// @throws IllegalArgumentException if the allowed difference Duration is `null` or negative.
+  /// @throws AssertionError if the actual value is not close enough to the given one.
+  /// @since 3.18.0
   public SELF isCloseTo(Duration expected, Duration allowedDifference) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);

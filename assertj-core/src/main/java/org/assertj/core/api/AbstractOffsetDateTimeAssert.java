@@ -31,8 +31,6 @@ import static org.assertj.core.internal.ComparableAssertions.assertIsStrictlyBet
 import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.time.OffsetDateTime;
-import java.time.format.DateTimeParseException;
-import java.util.Comparator;
 
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.TemporalOffset;
@@ -52,7 +50,7 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
   private static final ComparisonStrategy DEFAULT_COMPARISON_STRATEGY = timeLineComparisonStrategy(OffsetDateTime.timeLineOrder(),
                                                                                                    "OffsetDateTime.timeLineOrder()");
 
-  /** Error message used when the date-time to compare is {@code null}. */
+  /// Error message used when the date-time to compare is `null`.
   public static final String NULL_OFFSET_DATE_TIME_PARAMETER_MESSAGE = "The OffsetDateTime to compare actual with should not be null";
 
   /// Creates a new [org.assertj.core.api.AbstractOffsetDateTimeAssert].
@@ -96,40 +94,40 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return executeAssertion(() -> assertIsBefore(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Same assertion as {@link #isBefore(java.time.OffsetDateTime)} but the {@link java.time.OffsetDateTime} is built
-   * from given String, which
-   * must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME"
-   * >ISO OffsetDateTime format</a> to allow calling {@link java.time.OffsetDateTime#parse(CharSequence)} method.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion succeeds
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBefore("2020-01-01T01:00:00Z");
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBefore("1999-01-01T01:00:00Z");
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBefore("2000-01-01T01:00:00Z");
-   * // fails because both OffsetDateTime refer to the same instant (on different offsets)
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBefore("2000-01-01T00:00:00-01:00");
-   *
-   * // succeeds because both OffsetDateTime refer to the same instant and OffsetDateTime natural comparator is used.
-   * assertThat(parse("2000-01-02T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
-   *                                          .isBefore("2000-01-02T01:00:00+01:00"); </code></pre>
-   *
-   * @param offsetDateTimeAsString String representing a {@link java.time.OffsetDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a
-   *           {@link java.time.OffsetDateTime}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not strictly before the
-   *           {@link java.time.OffsetDateTime} built
-   *           from given String.
-   */
+  /// Same assertion as [#isBefore(java.time.OffsetDateTime)] but the [java.time.OffsetDateTime] is built from given
+  /// String, which must follow
+  /// [ISO OffsetDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME)
+  /// to allow calling [java.time.OffsetDateTime#parse(CharSequence)] method.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion succeeds
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBefore("2020-01-01T01:00:00Z");
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBefore("1999-01-01T01:00:00Z");
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBefore("2000-01-01T01:00:00Z");
+  /// // fails because both OffsetDateTime refer to the same instant (on different offsets)
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBefore("2000-01-01T00:00:00-01:00");
+  ///
+  /// // succeeds because both OffsetDateTime refer to the same instant and OffsetDateTime natural comparator is used.
+  /// assertThat(parse("2000-01-02T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
+  ///                                          .isBefore("2000-01-02T01:00:00+01:00");
+  /// ```
+  ///
+  /// @param offsetDateTimeAsString String representing a [java.time.OffsetDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a
+  ///           [java.time.OffsetDateTime].
+  /// @throws AssertionError if the actual `OffsetDateTime` is not strictly before the
+  ///           [java.time.OffsetDateTime] built
+  ///           from given String.
   public SELF isBefore(String offsetDateTimeAsString) {
     assertOffsetDateTimeAsStringParameterIsNotNull(offsetDateTimeAsString);
     return isBefore(parse(offsetDateTimeAsString));
@@ -168,38 +166,39 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return executeAssertion(() -> assertIsBeforeOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Same assertion as {@link #isBeforeOrEqualTo(java.time.OffsetDateTime)} but the {@link java.time.OffsetDateTime} is
-   * built from given
-   * String, which must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME"
-   * >ISO OffsetDateTime format</a> to allow calling {@link java.time.OffsetDateTime#parse(CharSequence)} method.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBeforeOrEqualTo("2020-01-01T01:00:00Z")
-   *                                          .isBeforeOrEqualTo("2000-01-01T01:00:00Z")
-   *                                          // same instant (on different offsets)
-   *                                          .isBeforeOrEqualTo("2000-01-01T00:00:00-01:00");
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T01:00:00Z")).isBeforeOrEqualTo("1999-01-01T01:00:00Z");
-   * // even though the same instant, fails because of OffsetDateTime natural comparator is used and OffsetDateTime are on different offsets
-   * assertThat(parse("2000-01-01T01:00:00Z")).usingComparator(OffsetDateTime::compareTo)
-   *                                          .isBeforeOrEqualTo("2000-01-01T00:00:00-01:00"); </code></pre>
-   *
-   * @param offsetDateTimeAsString String representing a {@link java.time.OffsetDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a
-   *           {@link java.time.OffsetDateTime}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not before or equals to the
-   *           {@link java.time.OffsetDateTime} built from given String.
-   */
+  /// Same assertion as [#isBeforeOrEqualTo(java.time.OffsetDateTime)] but the [java.time.OffsetDateTime] is built from
+  /// given String, which must follow
+  /// [ISO OffsetDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME)
+  /// to allow calling [java.time.OffsetDateTime#parse(CharSequence)] method.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertions succeed
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBeforeOrEqualTo("2020-01-01T01:00:00Z")
+  ///                                          .isBeforeOrEqualTo("2000-01-01T01:00:00Z")
+  ///                                          // same instant (on different offsets)
+  ///                                          .isBeforeOrEqualTo("2000-01-01T00:00:00-01:00");
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isBeforeOrEqualTo("1999-01-01T01:00:00Z");
+  /// // even though the same instant, fails because of OffsetDateTime natural comparator is used and OffsetDateTime are on
+  /// // different offsets
+  /// assertThat(parse("2000-01-01T01:00:00Z")).usingComparator(OffsetDateTime::compareTo)
+  ///                                          .isBeforeOrEqualTo("2000-01-01T00:00:00-01:00");
+  /// ```
+  ///
+  /// @param offsetDateTimeAsString String representing a [java.time.OffsetDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a
+  ///           [java.time.OffsetDateTime].
+  /// @throws AssertionError if the actual `OffsetDateTime` is not before or equals to the
+  ///           [java.time.OffsetDateTime] built from given String.
   public SELF isBeforeOrEqualTo(String offsetDateTimeAsString) {
     assertOffsetDateTimeAsStringParameterIsNotNull(offsetDateTimeAsString);
     return isBeforeOrEqualTo(parse(offsetDateTimeAsString));
@@ -237,38 +236,38 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return executeAssertion(() -> assertIsAfterOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Same assertion as {@link #isAfterOrEqualTo(java.time.OffsetDateTime)} but the {@link java.time.OffsetDateTime} is
-   * built from given
-   * String, which must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME"
-   * >ISO OffsetDateTime format</a> to allow calling {@link java.time.OffsetDateTime#parse(CharSequence)} method.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(parse("2000-01-01T00:00:00Z")).isAfterOrEqualTo("2000-01-01T00:00:00Z")
-   *                                          .isAfterOrEqualTo("1999-12-31T23:59:59Z")
-   *                                          // same instant in different offset
-   *                                          .isAfterOrEqualTo("2000-01-01T00:00:00-01:00");
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T00:00:00Z")).isAfterOrEqualTo("2001-01-01T00:00:00Z");
-   * // fails even though they refer to the same instant due to OffsetDateTime natural comparator
-   * assertThat(parse("2000-01-01T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
-   *                                          .isAfterOrEqualTo("2000-01-01T01:00:00+01:00");</code></pre>
-   *
-   * @param offsetDateTimeAsString String representing a {@link java.time.OffsetDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a
-   *           {@link java.time.OffsetDateTime}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not after or equals to the
-   *           {@link java.time.OffsetDateTime} built from given String.
-   */
+  /// Same assertion as [#isAfterOrEqualTo(java.time.OffsetDateTime)] but the [java.time.OffsetDateTime] is built from
+  /// given String, which must follow
+  /// [ISO OffsetDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME)
+  /// to allow calling [java.time.OffsetDateTime#parse(CharSequence)] method.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertions succeed
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isAfterOrEqualTo("2000-01-01T00:00:00Z")
+  ///                                          .isAfterOrEqualTo("1999-12-31T23:59:59Z")
+  ///                                          // same instant in different offset
+  ///                                          .isAfterOrEqualTo("2000-01-01T00:00:00-01:00");
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isAfterOrEqualTo("2001-01-01T00:00:00Z");
+  /// // fails even though they refer to the same instant due to OffsetDateTime natural comparator
+  /// assertThat(parse("2000-01-01T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
+  ///                                          .isAfterOrEqualTo("2000-01-01T01:00:00+01:00");
+  /// ```
+  ///
+  /// @param offsetDateTimeAsString String representing a [java.time.OffsetDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a
+  ///           [java.time.OffsetDateTime].
+  /// @throws AssertionError if the actual `OffsetDateTime` is not after or equals to the
+  ///           [java.time.OffsetDateTime] built from given String.
   public SELF isAfterOrEqualTo(String offsetDateTimeAsString) {
     assertOffsetDateTimeAsStringParameterIsNotNull(offsetDateTimeAsString);
     return isAfterOrEqualTo(parse(offsetDateTimeAsString));
@@ -307,39 +306,39 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return executeAssertion(() -> assertIsAfter(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Same assertion as {@link #isAfter(java.time.OffsetDateTime)} but the {@link java.time.OffsetDateTime} is built from
-   * given a String that
-   * must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME"
-   * >ISO OffsetDateTime format</a> to allow calling {@link java.time.OffsetDateTime#parse(CharSequence)} method.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion succeeds
-   * assertThat(parse("2000-01-01T01:00:00Z")).isAfter("1999-01-01T00:00:00Z");
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T01:00:00Z")).isAfter("2001-01-01T01:00:00Z");
-   * assertThat(parse("2000-01-01T01:00:00Z")).isAfter("2000-01-01T01:00:00Z");
-   * // fails because both OffsetDateTime refer to the same instant (on different offsets)
-   * assertThat(parse("2000-01-01T01:00:00Z")).isAfter("2000-01-01T00:00:00-01:00");
-   *
-   * // even though they refer to the same instant assertion succeeds because of different offset
-   * assertThat(parse("2000-01-01T01:00:00Z")).usingComparator(OffsetDateTime::compareTo)
-   *                                          .isAfter("2000-01-01T00:00:00-01:00");</code></pre>
-   *
-   * @param offsetDateTimeAsString String representing a {@link java.time.OffsetDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a
-   *           {@link java.time.OffsetDateTime}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not strictly after the
-   *           {@link java.time.OffsetDateTime} built from given String.
-   */
+  /// Same assertion as [#isAfter(java.time.OffsetDateTime)] but the [java.time.OffsetDateTime] is built from given a
+  /// String that must follow
+  /// [ISO OffsetDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME)
+  /// to allow calling [java.time.OffsetDateTime#parse(CharSequence)] method.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion succeeds
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isAfter("1999-01-01T00:00:00Z");
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isAfter("2001-01-01T01:00:00Z");
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isAfter("2000-01-01T01:00:00Z");
+  /// // fails because both OffsetDateTime refer to the same instant (on different offsets)
+  /// assertThat(parse("2000-01-01T01:00:00Z")).isAfter("2000-01-01T00:00:00-01:00");
+  ///
+  /// // even though they refer to the same instant assertion succeeds because of different offset
+  /// assertThat(parse("2000-01-01T01:00:00Z")).usingComparator(OffsetDateTime::compareTo)
+  ///                                          .isAfter("2000-01-01T00:00:00-01:00");
+  /// ```
+  ///
+  /// @param offsetDateTimeAsString String representing a [java.time.OffsetDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a
+  ///           [java.time.OffsetDateTime].
+  /// @throws AssertionError if the actual `OffsetDateTime` is not strictly after the
+  ///           [java.time.OffsetDateTime] built from given String.
   public SELF isAfter(String offsetDateTimeAsString) {
     assertOffsetDateTimeAsStringParameterIsNotNull(offsetDateTimeAsString);
     return isAfter(parse(offsetDateTimeAsString));
@@ -432,39 +431,39 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return super.isCloseTo(other, offset);
   }
 
-  /**
-   * Same assertion as {@link #isEqualTo(Object)} (where Object is expected to be {@link java.time.OffsetDateTime}) but
-   * here you
-   * pass {@link java.time.OffsetDateTime} String representation that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME"
-   * >ISO OffsetDateTime format</a> to allow calling {@link java.time.OffsetDateTime#parse(CharSequence)} method.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> OffsetDateTime firstOfJanuary2000InUTC = OffsetDateTime.parse("2000-01-01T00:00:00Z");
-   *
-   * // both assertions succeed, the second one because the comparison based on the instant they are referring to
-   * // 2000-01-01T01:00:00+01:00 = 2000-01-01T00:00:00 in UTC
-   * assertThat(firstOfJanuary2000InUTC).isEqualTo("2000-01-01T00:00:00Z")
-   *                                    .isEqualTo("2000-01-01T01:00:00+01:00");
-   *
-   * // assertions fail
-   * assertThat(firstOfJanuary2000InUTC).isEqualTo("1999-01-01T01:00:00Z");
-   * // fails as the comparator compares the offsets
-   * assertThat(firstOfJanuary2000InUTC).usingComparator(OffsetDateTime::compareTo)
-   *                                    .isEqualTo("2000-01-01T01:00:00+01:00");</code></pre>
-   *
-   * @param dateTimeAsString String representing a {@link java.time.OffsetDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a
-   *           {@link java.time.OffsetDateTime}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not equal to the {@link java.time.OffsetDateTime}
-   *           built from given String.
-   */
+  /// Same assertion as [#isEqualTo(Object)] (where Object is expected to be [java.time.OffsetDateTime]) but here you
+  /// pass [java.time.OffsetDateTime] String representation that must follow
+  /// [ISO OffsetDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME)
+  /// to allow calling [java.time.OffsetDateTime#parse(CharSequence)] method.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// OffsetDateTime firstOfJanuary2000InUTC = OffsetDateTime.parse("2000-01-01T00:00:00Z");
+  ///
+  /// // both assertions succeed, the second one because the comparison based on the instant they are referring to
+  /// // 2000-01-01T01:00:00+01:00 = 2000-01-01T00:00:00 in UTC
+  /// assertThat(firstOfJanuary2000InUTC).isEqualTo("2000-01-01T00:00:00Z")
+  ///                                    .isEqualTo("2000-01-01T01:00:00+01:00");
+  ///
+  /// // assertions fail
+  /// assertThat(firstOfJanuary2000InUTC).isEqualTo("1999-01-01T01:00:00Z");
+  /// // fails as the comparator compares the offsets
+  /// assertThat(firstOfJanuary2000InUTC).usingComparator(OffsetDateTime::compareTo)
+  ///                                    .isEqualTo("2000-01-01T01:00:00+01:00");
+  /// ```
+  ///
+  /// @param dateTimeAsString String representing a [java.time.OffsetDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a
+  ///           [java.time.OffsetDateTime].
+  /// @throws AssertionError if the actual `OffsetDateTime` is not equal to the [java.time.OffsetDateTime]
+  ///           built from given String.
   public SELF isEqualTo(String dateTimeAsString) {
     assertOffsetDateTimeAsStringParameterIsNotNull(dateTimeAsString);
     return isEqualTo(parse(dateTimeAsString));
@@ -499,113 +498,113 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return super.isNotEqualTo(other);
   }
 
-  /**
-   * Same assertion as {@link #isNotEqualTo(Object)} (where Object is expected to be {@link java.time.OffsetDateTime})
-   * but here you
-   * pass {@link java.time.OffsetDateTime} String representation that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME"
-   * >ISO OffsetDateTime format</a> to allow calling {@link java.time.OffsetDateTime#parse(CharSequence)} method.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo("2020-01-01T00:00:00Z");
-   * // even though they refer to the same instant, succeeds as the OffsetDateTime comparator checks the offsets
-   * assertThat(parse("2000-01-01T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
-   *                                          .isNotEqualTo("2000-01-01T02:00:00+02:00");
-   *
-   * // assertions fail
-   * assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo("2000-01-01T00:00:00Z");
-   * // fails because the default comparator only checks the instant and they refer to the same
-   * assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo("2000-01-01T02:00:00+02:00");</code></pre>
-   *
-   * @param dateTimeAsString String representing a {@link java.time.OffsetDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a
-   *           {@link java.time.OffsetDateTime}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is equal to the {@link java.time.OffsetDateTime} built
-   *           from given String.
-   */
+  /// Same assertion as [#isNotEqualTo(Object)] (where Object is expected to be [java.time.OffsetDateTime]) but here you
+  /// pass [java.time.OffsetDateTime] String representation that must follow
+  /// [ISO OffsetDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME)
+  /// to allow calling [java.time.OffsetDateTime#parse(CharSequence)] method.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example :
+  /// ```java
+  /// // assertions succeed
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo("2020-01-01T00:00:00Z");
+  /// // even though they refer to the same instant, succeeds as the OffsetDateTime comparator checks the offsets
+  /// assertThat(parse("2000-01-01T00:00:00Z")).usingComparator(OffsetDateTime::compareTo)
+  ///                                          .isNotEqualTo("2000-01-01T02:00:00+02:00");
+  ///
+  /// // assertions fail
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo("2000-01-01T00:00:00Z");
+  /// // fails because the default comparator only checks the instant and they refer to the same
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isNotEqualTo("2000-01-01T02:00:00+02:00");
+  /// ```
+  ///
+  /// @param dateTimeAsString String representing a [java.time.OffsetDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a
+  ///           [java.time.OffsetDateTime].
+  /// @throws AssertionError if the actual `OffsetDateTime` is equal to the [java.time.OffsetDateTime] built
+  ///           from given String.
   public SELF isNotEqualTo(String dateTimeAsString) {
     assertOffsetDateTimeAsStringParameterIsNotNull(dateTimeAsString);
     return isNotEqualTo(parse(dateTimeAsString));
   }
 
-  /**
-   * Same assertion as {@link #isIn(Object...)} (where Objects are expected to be {@link java.time.OffsetDateTime}) but
-   * here you
-   * pass {@link java.time.OffsetDateTime} String representations that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME"
-   * >ISO OffsetDateTime format</a> to allow calling {@link java.time.OffsetDateTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String based representation of OffsetDateTime
-   * assertThat(parse("2000-01-01T00:00:00Z")).isIn("1999-12-31T00:00:00Z",
-   *                                                "2000-01-01T00:00:00Z");</code></pre>
-   *
-   * @param dateTimesAsString String array representing {@link java.time.OffsetDateTime}s.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a
-   *           {@link java.time.OffsetDateTime}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is not in the {@link java.time.OffsetDateTime}s built
-   *           from given Strings.
-   */
+  /// Same assertion as [#isIn(Object...)] (where Objects are expected to be [java.time.OffsetDateTime]) but here you
+  /// pass [java.time.OffsetDateTime] String representations that must follow
+  /// [ISO OffsetDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME)
+  /// to allow calling [java.time.OffsetDateTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String based representation of OffsetDateTime
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isIn("1999-12-31T00:00:00Z",
+  ///                                                "2000-01-01T00:00:00Z");
+  /// ```
+  ///
+  /// @param dateTimesAsString String array representing [java.time.OffsetDateTime]s.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a
+  ///           [java.time.OffsetDateTime].
+  /// @throws AssertionError if the actual `OffsetDateTime` is not in the [java.time.OffsetDateTime]s built
+  ///           from given Strings.
   public SELF isIn(String... dateTimesAsString) {
     checkIsNotNullAndNotEmpty(dateTimesAsString);
     return isIn(convertToOffsetDateTimeArray(dateTimesAsString));
   }
 
-  /**
-   * Same assertion as {@link #isNotIn(Object...)} (where Objects are expected to be {@link java.time.OffsetDateTime})
-   * but here you
-   * pass {@link java.time.OffsetDateTime} String representations that must follow <a href=
-   * "https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME"
-   * >ISO OffsetDateTime format</a> to allow calling {@link java.time.OffsetDateTime#parse(CharSequence)} method.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // use String based representation of OffsetDateTime
-   * assertThat(parse("2000-01-01T00:00:00Z")).isNotIn("1999-12-31T00:00:00Z",
-   *                                                   "2000-01-02T00:00:00Z");</code></pre>
-   *
-   * @param dateTimesAsString Array of String representing a {@link java.time.OffsetDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if given String is null or can't be converted to a
-   *           {@link java.time.OffsetDateTime}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is in the {@link java.time.OffsetDateTime}s built from
-   *           given Strings.
-   */
+  /// Same assertion as [#isNotIn(Object...)] (where Objects are expected to be [java.time.OffsetDateTime]) but here you
+  /// pass [java.time.OffsetDateTime] String representations that must follow
+  /// [ISO OffsetDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME)
+  /// to allow calling [java.time.OffsetDateTime#parse(CharSequence)] method.
+  ///
+  /// Example :
+  /// ```java
+  /// // use String based representation of OffsetDateTime
+  /// assertThat(parse("2000-01-01T00:00:00Z")).isNotIn("1999-12-31T00:00:00Z",
+  ///                                                   "2000-01-02T00:00:00Z");
+  /// ```
+  ///
+  /// @param dateTimesAsString Array of String representing a [java.time.OffsetDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if given String is null or can't be converted to a
+  ///           [java.time.OffsetDateTime].
+  /// @throws AssertionError if the actual `OffsetDateTime` is in the [java.time.OffsetDateTime]s built from
+  ///           given Strings.
   public SELF isNotIn(String... dateTimesAsString) {
     checkIsNotNullAndNotEmpty(dateTimesAsString);
     return isNotIn(convertToOffsetDateTimeArray(dateTimesAsString));
   }
 
-  /**
-   * Verifies that actual and given {@code OffsetDateTime} have same year, month, day, hour, minute, second and
-   * nanosecond fields (timezone fields are ignored in comparison).
-   * <p>
-   * Code example :
-   * <pre><code class='java'> // successful assertions
-   * OffsetDateTime OffsetDateTime1 = OffsetDateTime.of(2000, 1, 1, 0, 0, 1, 0, ZoneOffset.UTC);
-   * OffsetDateTime OffsetDateTime2 = OffsetDateTime.of(2000, 1, 1, 0, 0, 1, 0, ZoneOffset.MAX);
-   * assertThat(OffsetDateTime1).isEqualToIgnoringTimezone(OffsetDateTime2);
-   *
-   * // failing assertions
-   * OffsetDateTime OffsetDateTimeA = OffsetDateTime.of(2000, 1, 1, 0, 0, 1, 0, ZoneOffset.UTC);
-   * OffsetDateTime OffsetDateTimeB = OffsetDateTime.of(2000, 1, 1, 0, 0, 0, 999999999, ZoneOffset.UTC);
-   * assertThat(OffsetDateTimeA).isEqualToIgnoringTimezone(OffsetDateTimeB);</code></pre>
-   *
-   * @param other the given {@link java.time.OffsetDateTime}.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is {@code null}.
-   * @throws IllegalArgumentException if other {@code OffsetDateTime} is {@code null}.
-   * @throws AssertionError if the actual {@code OffsetDateTime} is are not equal with timezone ignored.
-   */
+  /// Verifies that actual and given `OffsetDateTime` have same year, month, day, hour, minute, second and
+  /// nanosecond fields (timezone fields are ignored in comparison).
+  ///
+  /// Code example :
+  /// ```java
+  /// // successful assertions
+  /// OffsetDateTime OffsetDateTime1 = OffsetDateTime.of(2000, 1, 1, 0, 0, 1, 0, ZoneOffset.UTC);
+  /// OffsetDateTime OffsetDateTime2 = OffsetDateTime.of(2000, 1, 1, 0, 0, 1, 0, ZoneOffset.MAX);
+  /// assertThat(OffsetDateTime1).isEqualToIgnoringTimezone(OffsetDateTime2);
+  ///
+  /// // failing assertions
+  /// OffsetDateTime OffsetDateTimeA = OffsetDateTime.of(2000, 1, 1, 0, 0, 1, 0, ZoneOffset.UTC);
+  /// OffsetDateTime OffsetDateTimeB = OffsetDateTime.of(2000, 1, 1, 0, 0, 0, 999999999, ZoneOffset.UTC);
+  /// assertThat(OffsetDateTimeA).isEqualToIgnoringTimezone(OffsetDateTimeB);
+  /// ```
+  ///
+  /// @param other the given [java.time.OffsetDateTime].
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `OffsetDateTime` is `null`.
+  /// @throws IllegalArgumentException if other `OffsetDateTime` is `null`.
+  /// @throws AssertionError if the actual `OffsetDateTime` is are not equal with timezone ignored.
   public SELF isEqualToIgnoringTimezone(OffsetDateTime other) {
     return executeAssertion(() -> {
       assertNotNull(info, actual);
@@ -701,41 +700,42 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
-  /**
-   * Same assertion as {@link #isBetween(OffsetDateTime, OffsetDateTime)} but here you pass {@link OffsetDateTime} String representations
-   * which must follow <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME">ISO OffsetDateTime format</a>
-   * to allow calling {@link OffsetDateTime#parse(CharSequence)} method.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> OffsetDateTime firstOfJanuary2000 = OffsetDateTime.parse("2000-01-01T00:00:00Z");
-   *
-   * // assertions succeed:
-   * assertThat(firstOfJanuary2000).isBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:01Z")
-   *                               .isBetween("2000-01-01T00:00:00Z", "2000-01-01T00:00:01Z")
-   *                               .isBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:00Z")
-   *                               .isBetween("2000-01-01T00:00:00Z", "2000-01-01T00:00:00Z")
-   *                               // same instant as firstOfJanuary2000 but on a different offset
-   *                               .isBetween("2000-01-01T01:00:00+01:00", "2000-01-01T01:00:00+01:00");
-   *
-   * // assertion fails:
-   * assertThat(firstOfJanuary2000).isBetween("1999-01-01T00:00:01Z", "1999-12-31T23:59:59Z");</code></pre>
-   *
-   * @param startInclusive the start value (inclusive), expected not to be null.
-   * @param endInclusive the end value (inclusive), expected not to be null.
-   * @return this assertion object.
-   *
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws DateTimeParseException if any of the given String can't be converted to a {@link OffsetDateTime}.
-   * @throws AssertionError if the actual value is not in [start, end] period.
-   *
-   * @since 3.7.1
-   */
+  /// Same assertion as [#isBetween(OffsetDateTime, OffsetDateTime)] but here you pass [OffsetDateTime] String
+  /// representations which must follow
+  /// [ISO OffsetDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME)
+  /// to allow calling [OffsetDateTime#parse(CharSequence)] method.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example:
+  /// ```java
+  /// OffsetDateTime firstOfJanuary2000 = OffsetDateTime.parse("2000-01-01T00:00:00Z");
+  ///
+  /// // assertions succeed:
+  /// assertThat(firstOfJanuary2000).isBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:01Z")
+  ///                               .isBetween("2000-01-01T00:00:00Z", "2000-01-01T00:00:01Z")
+  ///                               .isBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:00Z")
+  ///                               .isBetween("2000-01-01T00:00:00Z", "2000-01-01T00:00:00Z")
+  ///                               // same instant as firstOfJanuary2000 but on a different offset
+  ///                               .isBetween("2000-01-01T01:00:00+01:00", "2000-01-01T01:00:00+01:00");
+  ///
+  /// // assertion fails:
+  /// assertThat(firstOfJanuary2000).isBetween("1999-01-01T00:00:01Z", "1999-12-31T23:59:59Z");
+  /// ```
+  ///
+  /// @param startInclusive the start value (inclusive), expected not to be null.
+  /// @param endInclusive the end value (inclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws java.time.format.DateTimeParseException if any of the given String can't be converted to a
+  ///           [OffsetDateTime].
+  /// @throws AssertionError if the actual value is not in \[start, end] period.
+  /// @since 3.7.1
   public SELF isBetween(String startInclusive, String endInclusive) {
     return isBetween(parse(startInclusive), parse(endInclusive));
   }
@@ -781,43 +781,45 @@ public abstract class AbstractOffsetDateTimeAssert<SELF extends AbstractOffsetDa
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));
   }
 
-  /**
-   * Same assertion as {@link #isStrictlyBetween(OffsetDateTime, OffsetDateTime)} but here you pass {@link OffsetDateTime} String representations
-   * which must follow <a href="https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME">ISO OffsetDateTime format</a>
-   * to allow calling {@link OffsetDateTime#parse(CharSequence)} method.
-   * <p>
-   * <b>Breaking change</b> since 3.15.0 The default comparator uses {@link OffsetDateTime#timeLineOrder()}
-   * which only compares the underlying instant and ignores different timezones / offsets / chronologies.<br>
-   * This behaviour can be overridden by {@link AbstractOffsetDateTimeAssert#usingComparator(Comparator)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> OffsetDateTime firstOfJanuary2000 = OffsetDateTime.parse("2000-01-01T00:00:00Z");
-   *
-   * // assertion succeeds:
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:01Z")
-   *                               // succeeds with a different comparator even though the end value refers to the same instant as the actual
-   *                               .usingComparator(OffsetDateTime::compareTo)
-   *                               .isStrictlyBetween("1999-12-31T23:59:59Z", "2000-01-01T01:00:00+01:00");
-   *
-   * // assertions fail:
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("1999-01-01T00:00:01Z", "1999-12-31T23:59:59Z");
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("2000-01-01T00:00:00Z", "2000-01-01T00:00:01Z");
-   * assertThat(firstOfJanuary2000).isStrictlyBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:00Z");
-   * // fails with default comparator since the end value refers to the same instant as the actual
-   * assertThat(parse("2010-01-01T12:00:00Z")).isStrictlyBetween("2010-01-01T12:59:59+01:00", "2010-01-01T13:00:00+01:00");</code></pre>
-   *
-   * @param startExclusive the start value (exclusive), expected not to be null.
-   * @param endExclusive the end value (exclusive), expected not to be null.
-   * @return this assertion object.
-   *
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws NullPointerException if start value is {@code null}.
-   * @throws NullPointerException if end value is {@code null}.
-   * @throws DateTimeParseException if any of the given String can't be converted to a {@link OffsetDateTime}.
-   * @throws AssertionError if the actual value is not in ]start, end[ period.
-   *
-   * @since 3.7.1
-   */
+  /// Same assertion as [#isStrictlyBetween(OffsetDateTime, OffsetDateTime)] but here you pass [OffsetDateTime] String
+  /// representations which must follow
+  /// [ISO OffsetDateTime
+  /// format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME)
+  /// to allow calling [OffsetDateTime#parse(CharSequence)] method.
+  ///
+  /// **Breaking change** since 3.15.0 The default comparator uses [OffsetDateTime#timeLineOrder()]
+  /// which only compares the underlying instant and ignores different timezones / offsets / chronologies.
+  /// This behaviour can be overridden by [AbstractOffsetDateTimeAssert#usingComparator(java.util.Comparator)].
+  ///
+  /// Example:
+  /// ```java
+  /// OffsetDateTime firstOfJanuary2000 = OffsetDateTime.parse("2000-01-01T00:00:00Z");
+  ///
+  /// // assertion succeeds:
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:01Z")
+  ///                               // succeeds with a different comparator even though the end value refers to the same instant as
+  ///                               // the actual
+  ///                               .usingComparator(OffsetDateTime::compareTo)
+  ///                               .isStrictlyBetween("1999-12-31T23:59:59Z", "2000-01-01T01:00:00+01:00");
+  ///
+  /// // assertions fail:
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("1999-01-01T00:00:01Z", "1999-12-31T23:59:59Z");
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("2000-01-01T00:00:00Z", "2000-01-01T00:00:01Z");
+  /// assertThat(firstOfJanuary2000).isStrictlyBetween("1999-12-31T23:59:59Z", "2000-01-01T00:00:00Z");
+  /// // fails with default comparator since the end value refers to the same instant as the actual
+  /// assertThat(parse("2010-01-01T12:00:00Z")).isStrictlyBetween("2010-01-01T12:59:59+01:00", "2010-01-01T13:00:00+01:00");
+  /// ```
+  ///
+  /// @param startExclusive the start value (exclusive), expected not to be null.
+  /// @param endExclusive the end value (exclusive), expected not to be null.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws NullPointerException if start value is `null`.
+  /// @throws NullPointerException if end value is `null`.
+  /// @throws java.time.format.DateTimeParseException if any of the given String can't be converted to a
+  ///           [OffsetDateTime].
+  /// @throws AssertionError if the actual value is not in `]start, end[` period.
+  /// @since 3.7.1
   public SELF isStrictlyBetween(String startExclusive, String endExclusive) {
     return isStrictlyBetween(parse(startExclusive), parse(endExclusive));
   }
