@@ -18,13 +18,11 @@ package org.assertj.core.error.array2d;
 import org.assertj.core.error.BasicErrorMessageFactory;
 import org.assertj.core.error.ErrorMessageFactory;
 
-/**
- * Creates an <code>{@link AssertionError}</code> indicating that an assertion that verifies that two 2D arrays are deeply equal
- * failed.
- *
- * @author Maciej Wajcht
- * @since 3.17.0
- */
+/// Creates an [AssertionError] indicating that an assertion that verifies that two 2D arrays are deeply equal
+/// failed.
+///
+/// @author Maciej Wajcht
+/// @since 3.17.0
 public class Array2dElementShouldBeDeepEqual extends BasicErrorMessageFactory {
 
   private static final String MESSAGE = "%n" +

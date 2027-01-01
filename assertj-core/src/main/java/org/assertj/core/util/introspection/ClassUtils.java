@@ -28,22 +28,18 @@ import java.util.OptionalLong;
 
 public class ClassUtils {
 
-  /**
-   * Lists primitive wrapper {@link Class}es.
-   */
+  /// Lists primitive wrapper [Class]es.
   private static final List<Class<?>> PRIMITIVE_WRAPPER_TYPES = list(Boolean.class, Byte.class, Character.class, Short.class,
                                                                      Integer.class, Long.class, Double.class, Float.class,
                                                                      Void.class);
   private static final List<Class<?>> OPTIONAL_TYPES = list(Optional.class, OptionalLong.class, OptionalDouble.class,
                                                             OptionalInt.class);
 
-  /**
-   * <p>Gets a {@code List} of superclasses for the given class.</p>
-   *
-   * @param cls the class to look up, may be {@code null}
-   * @return the {@code List} of superclasses in order going up from this one
-   * {@code null} if null input
-   */
+  /// Gets a `List` of superclasses for the given class.
+  ///
+  /// @param cls the class to look up, may be `null`
+  /// @return the `List` of superclasses in order going up from this one
+  ///         `null` if null input
   public static List<Class<?>> getAllSuperclasses(final Class<?> cls) {
     if (cls == null) {
       return null;
@@ -57,20 +53,14 @@ public class ClassUtils {
     return classes;
   }
 
-  /**
-   * <p>
-   * Gets a {@code List} of all interfaces implemented by the given class and its superclasses.
-   * </p>
-   *
-   * <p>
-   * The order is determined by looking through each interface in turn as declared in the source file and following its
-   * hierarchy up. Then each superclass is considered in the same way. Later duplicates are ignored, so the order is
-   * maintained.
-   * </p>
-   *
-   * @param cls the class to look up, may be {@code null}
-   * @return the {@code List} of interfaces in order, {@code null} if null input
-   */
+  /// Gets a `List` of all interfaces implemented by the given class and its superclasses.
+  ///
+  /// The order is determined by looking through each interface in turn as declared in the source file and following its
+  /// hierarchy up. Then each superclass is considered in the same way. Later duplicates are ignored, so the order is
+  /// maintained.
+  ///
+  /// @param cls the class to look up, may be `null`
+  /// @return the `List` of interfaces in order, `null` if null input
   public static List<Class<?>> getAllInterfaces(Class<?> cls) {
     if (cls == null) return null;
 
@@ -80,12 +70,10 @@ public class ClassUtils {
     return new ArrayList<>(interfacesFound);
   }
 
-  /**
-   * Get the interfaces for the specified class.
-   *
-   * @param cls the class to look up, may be {@code null}
-   * @param interfacesFound the {@code Set} of interfaces for the class
-   */
+  /// Get the interfaces for the specified class.
+  ///
+  /// @param cls the class to look up, may be `null`
+  /// @param interfacesFound the `Set` of interfaces for the class
   static void getAllInterfaces(Class<?> cls, HashSet<Class<?>> interfacesFound) {
     while (cls != null) {
       Class<?>[] interfaces = cls.getInterfaces();
@@ -100,19 +88,17 @@ public class ClassUtils {
     }
   }
 
-  /**
-   * Returns whether the given {@code type} is a primitive or primitive wrapper ({@link Boolean}, {@link Byte},
-   * {@link Character}, {@link Short}, {@link Integer}, {@link Long}, {@link Double}, {@link Float}, {@link Void}).
-   * <p>
-   * Returns false if passed null since the method can't evaluate the class.
-   * <p>
-   * Inspired from apache commons-lang ClassUtils
-   *
-   * @param type The class to query or null.
-   * @return true if the given {@code type} is a primitive or primitive wrapper ({@link Boolean}, {@link Byte},
-   *         {@link Character}, {@link Short}, {@link Integer}, {@link Long}, {@link Double}, {@link Float}, {@link Void}).
-   * @since 3.24.0
-   */
+  /// Returns whether the given `type` is a primitive or primitive wrapper ([Boolean], [Byte],
+  /// [Character], [Short], [Integer], [Long], [Double], [Float], [Void]).
+  ///
+  /// Returns false if passed null since the method can't evaluate the class.
+  ///
+  /// Inspired from apache commons-lang ClassUtils
+  ///
+  /// @param type The class to query or null.
+  /// @return true if the given `type` is a primitive or primitive wrapper ([Boolean], [Byte],
+  ///         [Character], [Short], [Integer], [Long], [Double], [Float], [Void]).
+  /// @since 3.24.0
   public static boolean isPrimitiveOrWrapper(final Class<?> type) {
     if (type == null) {
       return false;
@@ -120,17 +106,15 @@ public class ClassUtils {
     return type.isPrimitive() || PRIMITIVE_WRAPPER_TYPES.contains(type);
   }
 
-  /**
-   * Returns whether the given {@code type} is a primitive or primitive wrapper ({@link Optional}, {@link OptionalInt},
-   * {@link OptionalLong}, {@link OptionalDouble}).
-   * <p>
-   * Returns false if passed null since the method can't evaluate the class.
-   *
-   * @param type The class to query or null.
-   * @return true if the given {@code type} is a primitive or primitive wrapper ({@link Optional}, {@link OptionalInt},
-   *              {@link OptionalLong}, {@link OptionalDouble}).
-   * @since 3.24.0
-   */
+  /// Returns whether the given `type` is a primitive or primitive wrapper ([Optional], [OptionalInt],
+  /// [OptionalLong], [OptionalDouble]).
+  ///
+  /// Returns false if passed null since the method can't evaluate the class.
+  ///
+  /// @param type The class to query or null.
+  /// @return true if the given `type` is a primitive or primitive wrapper ([Optional], [OptionalInt],
+  ///         [OptionalLong], [OptionalDouble]).
+  /// @since 3.24.0
   public static boolean isOptionalOrPrimitiveOptional(final Class<?> type) {
     if (type == null) {
       return false;
@@ -138,13 +122,11 @@ public class ClassUtils {
     return OPTIONAL_TYPES.contains(type);
   }
 
-  /**
-   * Returns whether the given {@code type} belongs to the java.lang package itself or one of its subpackage.
-   *
-   * @param type The class to check or null.
-   * @return true the given {@code type} belongs to the java.lang package itself or one of its subpackage, false otherwise.
-   * @since 3.25.0
-   */
+  /// Returns whether the given `type` belongs to the java.lang package itself or one of its subpackage.
+  ///
+  /// @param type The class to check or null.
+  /// @return true the given `type` belongs to the java.lang package itself or one of its subpackage, false otherwise.
+  /// @since 3.25.0
   public static boolean isInJavaLangPackage(final Class<?> type) {
     return type != null && type.getName().startsWith("java.lang");
   }

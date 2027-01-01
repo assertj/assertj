@@ -15,36 +15,30 @@
  */
 package org.assertj.core.util.diff.myers;
 
-/**
- * Copy from https://code.google.com/p/java-diff-utils/.
- * <p>
- *  Represents a snake in a diffpath.
- * <p>
- *
- * {@link DiffNode DiffNodes} and {@link Snake Snakes} allow for compression
- * of diffpaths, as each snake is represented by a single {@link Snake Snake}
- * node and each contiguous series of insertions and deletions is represented
- * by a single {@link DiffNode DiffNodes}.
- *
- * @author <a href="mailto:juanco@suigeneris.org">Juanco Anez</a>
- */
+/// Copy from https://code.google.com/p/java-diff-utils/.
+///
+/// Represents a snake in a diffpath.
+///
+/// [DiffNodes][DiffNode] and [Snakes][Snake] allow for compression
+/// of diffpaths, as each snake is represented by a single [Snake][Snake]
+/// node and each contiguous series of insertions and deletions is represented
+/// by a single [DiffNodes][DiffNode].
+///
+/// @author [Juanco Anez](mailto:juanco@suigeneris.org)
 public final class Snake extends PathNode {
 
-  /**
-   * Constructs a snake node.
-   *
-   * @param i the position in the original sequence
-   * @param j the position in the revised sequence
-   * @param prev the previous node in the path.
-   */
+  /// Constructs a snake node.
+  ///
+  /// @param i the position in the original sequence
+  /// @param j the position in the revised sequence
+  /// @param prev the previous node in the path.
   public Snake(int i, int j, PathNode prev) {
     super(i, j, prev);
   }
 
-  /**
-   * {@inheritDoc}
-   * @return true always
-   */
+  /// {@inheritDoc}
+  ///
+  /// @return true always
   @Override
   public boolean isSnake() {
     return true;

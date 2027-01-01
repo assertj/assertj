@@ -20,23 +20,20 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 
-/**
- * Copy from https://code.google.com/p/java-diff-utils/.
- * <p>
- * Describes the patch holding all deltas between the original and revised texts.
- * 
- * @author <a href="dm.naumenko@gmail.com">Dmitry Naumenko</a>
- * @param <T> The type of the compared elements in the 'lines'.
- */
+/// Copy from https://code.google.com/p/java-diff-utils/.
+///
+/// Describes the patch holding all deltas between the original and revised texts.
+///
+/// @author [Dmitry Naumenko](dm.naumenko@gmail.com)
+/// @param <T> The type of the compared elements in the 'lines'.
 public class Patch<T> {
   private List<Delta<T>> deltas = new LinkedList<>();
 
-  /**
-   * Apply this patch to the given target
-   * @param target the list to patch
-   * @return the patched text
-   * @throws IllegalStateException if can't apply patch
-   */
+  /// Apply this patch to the given target
+  ///
+  /// @param target the list to patch
+  /// @return the patched text
+  /// @throws IllegalStateException if can't apply patch
   public List<T> applyTo(List<T> target) throws IllegalStateException {
     List<T> result = new LinkedList<>(target);
     ListIterator<Delta<T>> it = getDeltas().listIterator(deltas.size());
@@ -47,18 +44,16 @@ public class Patch<T> {
     return result;
   }
 
-  /**
-   * Add the given delta to this patch
-   * @param delta the given delta
-   */
+  /// Add the given delta to this patch
+  ///
+  /// @param delta the given delta
   public void addDelta(Delta<T> delta) {
     deltas.add(delta);
   }
 
-  /**
-   * Get the list of computed deltas
-   * @return the deltas
-   */
+  /// Get the list of computed deltas
+  ///
+  /// @return the deltas
   public List<Delta<T>> getDeltas() {
     Collections.sort(deltas, DeltaComparator.INSTANCE);
     return deltas;

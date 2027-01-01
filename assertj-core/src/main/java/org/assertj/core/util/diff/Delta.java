@@ -22,44 +22,37 @@ import java.util.Objects;
 
 import org.assertj.core.configuration.ConfigurationProvider;
 
-/**
- * Initially copied from https://code.google.com/p/java-diff-utils/.
- * <p>
- * Describes the delta between original and revised texts.
- *
- * @author <a href="dm.naumenko@gmail.com">Dmitry Naumenko</a>
- * @param <T> The type of the compared elements in the 'lines'.
- */
+/// Initially copied from https://code.google.com/p/java-diff-utils/.
+///
+/// Describes the delta between original and revised texts.
+///
+/// @author [Dmitry Naumenko](dm.naumenko@gmail.com)
+/// @param <T> The type of the compared elements in the 'lines'.
 public abstract class Delta<T> {
 
   public static final String DEFAULT_END = "]";
   public static final String DEFAULT_START = "[";
 
-  /** The original chunk. */
+  /// The original chunk.
   private Chunk<T> original;
 
-  /** The revised chunk. */
+  /// The revised chunk.
   private Chunk<T> revised;
 
-  /**
-   * Specifies the type of the delta.
-   *
-   */
+  /// Specifies the type of the delta.
   public enum TYPE {
-    /** A change in the original. */
+    /// A change in the original.
     CHANGE,
-    /** A delete from the original. */
+    /// A delete from the original.
     DELETE,
-    /** An insert into the original. */
+    /// An insert into the original.
     INSERT
   }
 
-  /**
-   * Construct the delta for original and revised chunks
-   *
-   * @param original Chunk describing the original text. Must not be {@code null}.
-   * @param revised Chunk describing the revised text. Must not be {@code null}.
-   */
+  /// Construct the delta for original and revised chunks
+  ///
+  /// @param original Chunk describing the original text. Must not be `null`.
+  /// @param revised Chunk describing the revised text. Must not be `null`.
   public Delta(Chunk<T> original, Chunk<T> revised) {
     checkArgument(original != null, "original must not be null");
     checkArgument(revised != null, "revised must not be null");
@@ -67,38 +60,29 @@ public abstract class Delta<T> {
     this.revised = revised;
   }
 
-  /**
-   * Verifies that this delta can be used to patch the given text.
-   *
-   * @param target the text to patch.
-   * @throws IllegalStateException if the patch cannot be applied.
-   */
+  /// Verifies that this delta can be used to patch the given text.
+  ///
+  /// @param target the text to patch.
+  /// @throws IllegalStateException if the patch cannot be applied.
   public abstract void verify(List<T> target) throws IllegalStateException;
 
-  /**
-   * Applies this delta as the patch for a given target
-   *
-   * @param target the given target
-   * @throws IllegalStateException if {@link #verify(List)} fails
-   */
+  /// Applies this delta as the patch for a given target
+  ///
+  /// @param target the given target
+  /// @throws IllegalStateException if [#verify(List)] fails
   public abstract void applyTo(List<T> target) throws IllegalStateException;
 
-  /**
-   * Returns the type of delta
-   * @return the type enum
-   */
+  /// Returns the type of delta
+  ///
+  /// @return the type enum
   public abstract TYPE getType();
 
-  /**
-   * @return The Chunk describing the original text.
-   */
+  /// @return The Chunk describing the original text.
   public Chunk<T> getOriginal() {
     return original;
   }
 
-  /**
-   * @return The Chunk describing the revised text.
-   */
+  /// @return The Chunk describing the revised text.
   public Chunk<T> getRevised() {
     return revised;
   }

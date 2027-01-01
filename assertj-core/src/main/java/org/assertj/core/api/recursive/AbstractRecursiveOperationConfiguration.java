@@ -28,7 +28,6 @@ import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-import org.assertj.core.api.RecursiveComparisonAssert;
 import org.assertj.core.api.recursive.comparison.FieldLocation;
 import org.assertj.core.util.Strings;
 
@@ -49,36 +48,35 @@ public abstract class AbstractRecursiveOperationConfiguration {
 
   protected AbstractRecursiveOperationConfiguration() {}
 
-  /**
-   * Adds the given fields to the set of fields from the object under test to ignore in the recursive comparison.
-   * <p>
-   * The fields are ignored by name, not by value.
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringFields(String...) RecursiveComparisonAssert#ignoringFields(String...)} for examples.
-   *
-   * @param fieldsToIgnore the fields of the object under test to ignore in the comparison.
-   */
+  /// Adds the given fields to the set of fields from the object under test to ignore in the recursive comparison.
+  ///
+  /// The fields are ignored by name, not by value.
+  ///
+  /// See
+  /// [RecursiveComparisonAssert#ignoringFields(String...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringFields(String...)]
+  /// for examples.
+  ///
+  /// @param fieldsToIgnore the fields of the object under test to ignore in the comparison.
   public void ignoreFields(String... fieldsToIgnore) {
     List<String> fieldLocations = list(fieldsToIgnore);
     ignoredFields.addAll(fieldLocations);
   }
 
-  /**
-   * Returns the set of fields from the object under test to ignore in the recursive comparison.
-   *
-   * @return the set of fields from the object under test to ignore in the recursive comparison.
-   */
+  /// Returns the set of fields from the object under test to ignore in the recursive comparison.
+  ///
+  /// @return the set of fields from the object under test to ignore in the recursive comparison.
   public Set<String> getIgnoredFields() {
     return ignoredFields;
   }
 
-  /**
-   * Allows to ignore in the recursive comparison the object under test fields matching the given regexes. The given regexes are added to the already registered ones.
-   * <p>
-   * See {@link RecursiveComparisonAssert#ignoringFieldsMatchingRegexes(String...) RecursiveComparisonAssert#ignoringFieldsMatchingRegexes(String...)} for examples.
-   *
-   * @param regexes regexes used to ignore fields in the comparison.
-   */
+  /// Allows to ignore in the recursive comparison the object under test fields matching the given regexes. The given
+  /// regexes are added to the already registered ones.
+  ///
+  /// See
+  /// [RecursiveComparisonAssert#ignoringFieldsMatchingRegexes(String...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringFieldsMatchingRegexes(String...)]
+  /// for examples.
+  ///
+  /// @param regexes regexes used to ignore fields in the comparison.
   public void ignoreFieldsMatchingRegexes(String... regexes) {
     List<Pattern> patterns = toPatterns(regexes);
     ignoredFieldsRegexes.addAll(patterns);
@@ -88,40 +86,39 @@ public abstract class AbstractRecursiveOperationConfiguration {
     return ignoredFieldsRegexes;
   }
 
-  /**
-   * Makes the recursive assertion to ignore the object under test fields of the given types.
-   * The fields are ignored if their types <b>exactly match one of the ignored types</b>, for example if a field is a subtype of an ignored type it is not ignored.
-   * <p>
-   * If some object under test fields are null it is not possible to evaluate their types and thus these fields are not ignored.
-   * <p>
-   * Example: see {@link RecursiveComparisonAssert#ignoringFieldsOfTypes(Class[])}.
-   *
-   * @param types the types of the object under test to ignore in the comparison.
-   */
+  /// Makes the recursive assertion to ignore the object under test fields of the given types. The fields are ignored if
+  /// their types **exactly match one of the ignored types**, for example if a field is a subtype of an ignored type it
+  /// is not ignored.
+  ///
+  /// If some object under test fields are null it is not possible to evaluate their types and thus these fields are not
+  /// ignored.
+  ///
+  /// Example: see [org.assertj.core.api.RecursiveComparisonAssert#ignoringFieldsOfTypes(Class\[\])].
+  ///
+  /// @param types the types of the object under test to ignore in the comparison.
   public void ignoreFieldsOfTypes(Class<?>... types) {
     stream(types).map(AbstractRecursiveOperationConfiguration::asWrapperIfPrimitiveType).forEach(ignoredTypes::add);
   }
 
-  /**
-   * Makes the recursive comparison to ignore the fields of the object under test having types matching one of the given regexes.
-   * The fields are ignored if their types <b>exactly match one of the regexes</b>, if a field is a subtype of a matched type it is not ignored.
-   * <p>
-   * One use case of this method is to ignore types that can't be introspected.
-   * <p>
-   * If {@code strictTypeChecking} mode is enabled and a field of the object under test is null, the recursive
-   * comparison evaluates the corresponding expected field's type (if not null), if it is disabled then the field is evaluated as
-   * usual (i.e. it is not ignored).
-   * <p>
-   * <b>Warning</b>: primitive types are not directly supported because under the hood they are converted to their
-   * corresponding wrapping types, for example {@code int} to {@code java.lang.Integer}. The preferred way to ignore
-   * primitive types is to use {@link #ignoreFieldsOfTypes(Class[])}.
-   * Another way is to ignore the wrapping type, for example ignoring {@code java.lang.Integer} ignores both
-   * {@code java.lang.Integer} and {@code int} fields.
-   * <p>
-   * Example: see {@link RecursiveComparisonAssert#ignoringFieldsOfTypesMatchingRegexes(String...)}.
-   *
-   * @param regexes regexes specifying the types to ignore.
-   */
+  /// Makes the recursive comparison to ignore the fields of the object under test having types matching one of the
+  /// given regexes. The fields are ignored if their types **exactly match one of the regexes**, if a field is a subtype
+  /// of a matched type it is not ignored.
+  ///
+  /// One use case of this method is to ignore types that can't be introspected.
+  ///
+  /// If `strictTypeChecking` mode is enabled and a field of the object under test is null, the recursive comparison
+  /// evaluates the corresponding expected field's type (if not null), if it is disabled then the field is evaluated as
+  /// usual (i.e. it is not ignored).
+  ///
+  /// **Warning**: primitive types are not directly supported because under the hood they are converted to their
+  /// corresponding wrapping types, for example `int` to `java.lang.Integer`. The preferred way to ignore
+  /// primitive types is to use [#ignoreFieldsOfTypes(Class\[\])].
+  /// Another way is to ignore the wrapping type, for example ignoring `java.lang.Integer` ignores both
+  /// `java.lang.Integer` and `int` fields.
+  ///
+  /// Example: see [org.assertj.core.api.RecursiveComparisonAssert#ignoringFieldsOfTypesMatchingRegexes(String...)].
+  ///
+  /// @param regexes regexes specifying the types to ignore.
   public void ignoreFieldsOfTypesMatchingRegexes(String... regexes) {
     List<Pattern> patterns = toPatterns(regexes);
     ignoredTypesRegexes.addAll(patterns);
@@ -140,20 +137,18 @@ public abstract class AbstractRecursiveOperationConfiguration {
     return type;
   }
 
-  /**
-   * Returns the set of fields from the object under test types to ignore in the recursive comparison.
-   *
-   * @return the set of fields from the object under test types to ignore in the recursive comparison.
-   */
+  /// Returns the set of fields from the object under test types to ignore in the recursive comparison.
+  ///
+  /// @return the set of fields from the object under test types to ignore in the recursive comparison.
   public Set<Class<?>> getIgnoredTypes() {
     return ignoredTypes;
   }
 
-  /**
-   * Returns the regexes that will be used to ignore fields with types matching these regexes in the recursive comparison.
-   *
-   * @return the regexes that will be used to ignore fields with types matching these regexes in the recursive comparison.
-   */
+  /// Returns the regexes that will be used to ignore fields with types matching these regexes in the recursive
+  /// comparison.
+  ///
+  /// @return the regexes that will be used to ignore fields with types matching these regexes in the recursive
+  ///         comparison.
   public List<Pattern> getIgnoredTypesRegexes() {
     return ignoredTypesRegexes;
   }
@@ -213,43 +208,47 @@ public abstract class AbstractRecursiveOperationConfiguration {
       thisBuilder = (BUILDER_TYPE) selfType.cast(this);
     }
 
-    /**
-     * Adds the given fields to the set of fields from the object under test to ignore in the recursive comparison. Nested fields can be specified like this: home.address.street.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringFields(String...) RecursiveComparisonAssert#ignoringFields(String...)} for examples.
-     *
-     * @param fieldsToIgnore the fields of the object under test to ignore in the comparison.
-     * @return this builder.
-     */
+    /// Adds the given fields to the set of fields from the object under test to ignore in the recursive comparison.
+    /// Nested fields can be specified like this: home.address.street.
+    ///
+    /// See
+    /// [RecursiveComparisonAssert#ignoringFields(String...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringFields(String...)]
+    /// for examples.
+    ///
+    /// @param fieldsToIgnore the fields of the object under test to ignore in the comparison.
+    /// @return this builder.
     public BUILDER_TYPE withIgnoredFields(String... fieldsToIgnore) {
       this.ignoredFields = fieldsToIgnore;
       return thisBuilder;
     }
 
-    /**
-     * Allows to ignore in the recursive comparison the object under test fields matching the given regexes. The given regexes are added to the already registered ones.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringFieldsMatchingRegexes(String...) RecursiveComparisonAssert#ignoringFieldsMatchingRegexes(String...)} for examples.
-     *
-     * @param regexes regexes used to ignore fields in the comparison.
-     * @return this builder.
-     */
+    /// Allows to ignore in the recursive comparison the object under test fields matching the given regexes. The given
+    /// regexes are added to the already registered ones.
+    ///
+    /// See
+    /// [RecursiveComparisonAssert#ignoringFieldsMatchingRegexes(String...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringFieldsMatchingRegexes(String...)]
+    /// for examples.
+    ///
+    /// @param regexes regexes used to ignore fields in the comparison.
+    /// @return this builder.
     public BUILDER_TYPE withIgnoredFieldsMatchingRegexes(String... regexes) {
       this.ignoredFieldsMatchingRegexes = regexes;
       return thisBuilder;
     }
 
-    /**
-     * Adds the given types to the list fields from the object under test types to ignore in the recursive comparison.
-     * The fields are ignored if their types exactly match one of the ignored types, if a field is a subtype of an ignored type it won't be ignored.
-     * <p>
-     * Note that if some object under test fields are null, they are not ignored by this method as their type can't be evaluated.
-     * <p>
-     * See {@link RecursiveComparisonAssert#ignoringFields(String...) RecursiveComparisonAssert#ignoringFieldsOfTypes(Class...)} for examples.
-     *
-     * @param types the types of the object under test to ignore in the comparison.
-     * @return this builder.
-     */
+    /// Adds the given types to the list fields from the object under test types to ignore in the recursive comparison.
+    /// The fields are ignored if their types exactly match one of the ignored types, if a field is a subtype of an
+    /// ignored type it won't be ignored.
+    ///
+    /// Note that if some object under test fields are null, they are not ignored by this method as their type can't be
+    /// evaluated.
+    ///
+    /// See
+    /// [RecursiveComparisonAssert#ignoringFieldsOfTypes(Class...)][org.assertj.core.api.RecursiveComparisonAssert#ignoringFields(String...)]
+    /// for examples.
+    ///
+    /// @param types the types of the object under test to ignore in the comparison.
+    /// @return this builder.
     public BUILDER_TYPE withIgnoredFieldsOfTypes(Class<?>... types) {
       this.ignoredTypes = types;
       return thisBuilder;

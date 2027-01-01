@@ -33,12 +33,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.assertj.core.configuration.ConfigurationProvider;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Utility methods related to <a
- * href="http://java.sun.com/docs/books/tutorial/javabeans/introspection/index.html">JavaBeans Introspection</a>.
- *
- * @author Alex Ruiz
- */
+/// Utility methods related to
+/// [JavaBeans Introspection](http://java.sun.com/docs/books/tutorial/javabeans/introspection/index.html).
+///
+/// @author Alex Ruiz
 public final class Introspection {
 
   // We want to cache negative results (i.e. absence of methods) to avoid same overhead on subsequent lookups
@@ -48,17 +46,15 @@ public final class Introspection {
   // set false by default to follow the principle of least surprise as usual property getter are getX() isX(), not x().
   private static boolean bareNamePropertyMethods = false;
 
-  /**
-   * Returns the getter {@link Method} for a property matching the given name in the given object.
-   *
-   * @param propertyName the given property name.
-   * @param target       the given object.
-   * @return the getter {@code Method} for a property matching the given name in the given object.
-   * @throws NullPointerException     if the given property name is {@code null}.
-   * @throws IllegalArgumentException if the given property name is empty.
-   * @throws NullPointerException     if the given object is {@code null}.
-   * @throws IntrospectionError       if the getter for the matching property cannot be found or accessed.
-   */
+  /// Returns the getter [Method] for a property matching the given name in the given object.
+  ///
+  /// @param propertyName the given property name.
+  /// @param target the given object.
+  /// @return the getter `Method` for a property matching the given name in the given object.
+  /// @throws NullPointerException if the given property name is `null`.
+  /// @throws IllegalArgumentException if the given property name is empty.
+  /// @throws NullPointerException if the given object is `null`.
+  /// @throws IntrospectionError if the getter for the matching property cannot be found or accessed.
   public static Method getPropertyGetter(String propertyName, Object target) {
     checkNotNullOrEmpty(propertyName);
     requireNonNull(target);

@@ -18,11 +18,9 @@ package org.assertj.core.util.diff;
 import java.io.Serializable;
 import java.util.Comparator;
 
-/**
- * Copy from https://code.google.com/p/java-diff-utils/.
- * <p>
- * @author mksenzov
- */
+/// Copy from https://code.google.com/p/java-diff-utils/.
+///
+/// @author mksenzov
 public class DeltaComparator implements Comparator<Delta<?>>, Serializable {
   private static final long serialVersionUID = 1L;
   public static final Comparator<Delta<?>> INSTANCE = new DeltaComparator();

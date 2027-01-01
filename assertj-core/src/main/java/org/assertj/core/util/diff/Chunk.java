@@ -19,47 +19,36 @@ import static org.assertj.core.util.Preconditions.checkState;
 
 import java.util.List;
 
-/**
- * Copy from https://code.google.com/p/java-diff-utils/.
- * <p>
- * Holds the information about the part of text involved in the diff process
- * 
- * <p>
- * Text is represented as <code>Object[]</code> because the diff engine is
- * capable of handling more than plain ascci. In fact, arrays or lists of any
- * type that implements {@link Object#hashCode hashCode()} and
- * {@link Object#equals equals()} correctly can be subject to
- * differencing using this library.
- * </p>
- * 
- * @author Dmitry Naumenko
- * @param <T> The type of the compared elements in the 'lines'.
- */
+/// Copy from https://code.google.com/p/java-diff-utils/.
+///
+/// Holds the information about the part of text involved in the diff process
+///
+/// Text is represented as `Object[]` because the diff engine is
+/// capable of handling more than plain ascci. In fact, arrays or lists of any
+/// type that implements [hashCode()][Object#hashCode] and
+/// [equals()][Object#equals] correctly can be subject to
+/// differencing using this library.
+///
+/// @author Dmitry Naumenko
+/// @param <T> The type of the compared elements in the 'lines'.
 public class Chunk<T> {
 
   private final int position;
   private List<T> lines;
 
-  /**
-   * Creates a chunk and saves a copy of affected lines
-   * 
-   * @param position
-   *            the start position
-   * @param lines
-   *            the affected lines
-   */
+  /// Creates a chunk and saves a copy of affected lines
+  ///
+  /// @param position the start position
+  /// @param lines the affected lines
   public Chunk(int position, List<T> lines) {
     this.position = position;
     this.lines = lines;
   }
 
-  /**
-   * Verifies that this chunk's saved text matches the corresponding text in
-   * the given sequence.
-   * 
-   * @param target
-   *            the sequence to verify against.
-   */
+  /// Verifies that this chunk's saved text matches the corresponding text in
+  /// the given sequence.
+  ///
+  /// @param target the sequence to verify against.
   public void verify(List<T> target) throws IllegalStateException {
     checkState(last() <= target.size(), "Incorrect Chunk: the position of chunk > target size");
     for (int i = 0; i < size(); i++) {
@@ -68,32 +57,26 @@ public class Chunk<T> {
     }
   }
 
-  /**
-   * @return the start position of chunk in the text
-   */
+  /// @return the start position of chunk in the text
   public int getPosition() {
     return position;
   }
 
-  /**
-   * @return the affected lines
-   */
+  /// @return the affected lines
   public List<T> getLines() {
     return lines;
   }
 
-  /**
-   * Return the chunk size
-   * @return the chunk size
-   */
+  /// Return the chunk size
+  ///
+  /// @return the chunk size
   public int size() {
     return lines.size();
   }
 
-  /**
-   * Returns the index of the last line of the chunk.
-   * @return the index of the last line of the chunk.
-   */
+  /// Returns the index of the last line of the chunk.
+  ///
+  /// @return the index of the last line of the chunk.
   public int last() {
     return getPosition() + size() - 1;
   }

@@ -31,10 +31,8 @@ import java.lang.annotation.Target;
 @Target(ElementType.METHOD)
 public @interface Contract {
 
-  /**
-   * Contains the contract clauses describing causal relations between call
-   * arguments and the returned value.
-   */
+  /// Contains the contract clauses describing causal relations between call
+  /// arguments and the returned value.
   String value();
 
 }

@@ -32,11 +32,9 @@ import java.util.List;
 import org.assertj.core.configuration.ConfigurationProvider;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Utility methods for fields access.
- *
- * @author Joel Costigliola
- */
+/// Utility methods for fields access.
+///
+/// @author Joel Costigliola
 public enum FieldSupport {
 
   EXTRACTION(true), EXTRACTION_OF_PUBLIC_FIELD_ONLY(false), COMPARISON(true);
@@ -54,29 +52,23 @@ public enum FieldSupport {
 
   private boolean allowUsingPrivateFields;
 
-  /**
-   * Returns the instance dedicated to extraction of fields.
-   *
-   * @return the instance dedicated to extraction of fields.
-   */
+  /// Returns the instance dedicated to extraction of fields.
+  ///
+  /// @return the instance dedicated to extraction of fields.
   public static FieldSupport extraction() {
     return EXTRACTION;
   }
 
-  /**
-   * Returns the instance dedicated to comparison of fields.
-   *
-   * @return the instance dedicated to comparison of fields.
-   */
+  /// Returns the instance dedicated to comparison of fields.
+  ///
+  /// @return the instance dedicated to comparison of fields.
   public static FieldSupport comparison() {
     return COMPARISON;
   }
 
-  /**
-   * Build a new {@link FieldSupport}
-   *
-   * @param allowUsingPrivateFields whether to read private fields or not.
-   */
+  /// Build a new [FieldSupport]
+  ///
+  /// @param allowUsingPrivateFields whether to read private fields or not.
   FieldSupport(boolean allowUsingPrivateFields) {
     this.allowUsingPrivateFields = allowUsingPrivateFields;
   }
@@ -86,31 +78,27 @@ public enum FieldSupport {
     return allowUsingPrivateFields;
   }
 
-  /**
-   * Sets whether the use of private fields is allowed.
-   * If a method tries to extract/compare private fields and is not allowed to, it will fail with an exception.
-   *
-   * @param allowUsingPrivateFields allow private fields extraction and comparison. Default {@code true}.
-   */
+  /// Sets whether the use of private fields is allowed.
+  /// If a method tries to extract/compare private fields and is not allowed to, it will fail with an exception.
+  ///
+  /// @param allowUsingPrivateFields allow private fields extraction and comparison. Default `true`.
   public void setAllowUsingPrivateFields(boolean allowUsingPrivateFields) {
     ConfigurationProvider.loadRegisteredConfiguration();
     this.allowUsingPrivateFields = allowUsingPrivateFields;
   }
 
-  /**
-   * Returns a <code>{@link List}</code> containing the values of the given field name, from the elements of the given
-   * <code>{@link Iterable}</code>. If the given {@code Iterable} is empty or {@code null}, this method will return an
-   * empty {@code List}. This method supports nested fields (e.g. "address.street.number").
-   *
-   * @param <T> the type of the extracted elements.
-   * @param fieldName the name of the field. It may be a nested field. It is left to the clients to validate for
-   *          {@code null} or empty.
-   * @param fieldClass the expected type of the given field.
-   * @param target the given {@code Iterable}.
-   * @return an {@code Iterable} containing the values of the given field name, from the elements of the given
-   *         {@code Iterable}.
-   * @throws IntrospectionError if an element in the given {@code Iterable} does not have a field with a matching name.
-   */
+  /// Returns a [List] containing the values of the given field name, from the elements of the given
+  /// [Iterable]. If the given `Iterable` is empty or `null`, this method will return an
+  /// empty `List`. This method supports nested fields (e.g. "address.street.number").
+  ///
+  /// @param <T> the type of the extracted elements.
+  /// @param fieldName the name of the field. It may be a nested field. It is left to the clients to validate for
+  ///          `null` or empty.
+  /// @param fieldClass the expected type of the given field.
+  /// @param target the given `Iterable`.
+  /// @return an `Iterable` containing the values of the given field name, from the elements of the given
+  ///         `Iterable`.
+  /// @throws IntrospectionError if an element in the given `Iterable` does not have a field with a matching name.
   public <T> List<T> fieldValues(String fieldName, Class<T> fieldClass, Iterable<?> target) {
     if (isNullOrEmpty(target)) return emptyList();
 
@@ -127,20 +115,18 @@ public enum FieldSupport {
     return fieldValues(fieldName, Object.class, target);
   }
 
-  /**
-   * Returns a <code>{@link List}</code> containing the values of the given field name, from the elements of the given
-   * <code>{@link Iterable}</code>. If the given {@code Iterable} is empty or {@code null}, this method will return an
-   * empty {@code List}. This method supports nested fields (e.g. "address.street.number").
-   *
-   * @param <T> the type of the extracted elements.
-   * @param fieldName the name of the field. It may be a nested field. It is left to the clients to validate for
-   *          {@code null} or empty.
-   * @param fieldClass the expected type of the given field.
-   * @param target the given {@code Iterable}.
-   * @return an {@code Iterable} containing the values of the given field name, from the elements of the given
-   *         {@code Iterable}.
-   * @throws IntrospectionError if an element in the given {@code Iterable} does not have a field with a matching name.
-   */
+  /// Returns a [List] containing the values of the given field name, from the elements of the given
+  /// [Iterable]. If the given `Iterable` is empty or `null`, this method will return an
+  /// empty `List`. This method supports nested fields (e.g. "address.street.number").
+  ///
+  /// @param <T> the type of the extracted elements.
+  /// @param fieldName the name of the field. It may be a nested field. It is left to the clients to validate for
+  ///          `null` or empty.
+  /// @param fieldClass the expected type of the given field.
+  /// @param target the given `Iterable`.
+  /// @return an `Iterable` containing the values of the given field name, from the elements of the given
+  ///         `Iterable`.
+  /// @throws IntrospectionError if an element in the given `Iterable` does not have a field with a matching name.
   public <T> List<T> fieldValues(String fieldName, Class<T> fieldClass, Object[] target) {
     return fieldValues(fieldName, fieldClass, wrap(target));
   }
@@ -179,20 +165,20 @@ public enum FieldSupport {
     return fieldName.contains(SEPARATOR) && !fieldName.startsWith(SEPARATOR) && !fieldName.endsWith(SEPARATOR);
   }
 
-  /**
-   * Return the value of field from a target object. The field must not be static or synthetic (since 3.19.0).
-   * <p>
-   * Return null if field is nested and one of the nested value is null, ex :
-   * <pre><code class='java'> fieldValue(race.name, String.class, frodo); // will return null if frodo.race is null</code></pre>
-   *
-   * @param <T> the type of the extracted value.
-   * @param fieldName the name of the field. It may be a nested field. It is left to the clients to validate for
-   *          {@code null} or empty.
-   * @param target the given object
-   * @param fieldClass type of field
-   * @return the value of the given field name
-   * @throws IntrospectionError if the given target does not have a field with a matching name.
-   */
+  /// Return the value of field from a target object. The field must not be static or synthetic (since 3.19.0).
+  ///
+  /// Return null if field is nested and one of the nested value is null, ex :
+  /// ```java
+  /// fieldValue(race.name, String.class, frodo); // will return null if frodo.race is null
+  /// ```
+  ///
+  /// @param <T> the type of the extracted value.
+  /// @param fieldName the name of the field. It may be a nested field. It is left to the clients to validate for
+  ///          `null` or empty.
+  /// @param target the given object
+  /// @param fieldClass type of field
+  /// @return the value of the given field name
+  /// @throws IntrospectionError if the given target does not have a field with a matching name.
   public <T> T fieldValue(String fieldName, Class<T> fieldClass, Object target) {
     if (target == null) return null;
 
