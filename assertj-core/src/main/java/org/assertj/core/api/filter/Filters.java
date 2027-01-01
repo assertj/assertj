@@ -86,6 +86,7 @@ public class Filters<E> {
   ///
   /// With [Condition] :
   /// ```java
+  /// Condition<Player> potentialMVP = new Condition<Player>("is a possible MVP") {
   ///   public boolean matches(Player player) {
   ///     return player.getPointsPerGame() > 20 && player.getAssistsPerGame() > 7;
   ///   };
