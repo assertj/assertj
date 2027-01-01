@@ -881,20 +881,20 @@ public interface WithAssumptions {
     return Assumptions.assumeThat(offsetDateTime);
   }
 
-  /**
-   * Allows to capture and then assume on a {@link Throwable} (easier done with lambdas).
-   * <p>
-   * Example :
-   * <pre><code class='java'>  {@literal @}Test
-   *  public void testException() {
-   *    assumeThatThrownBy(() -&gt; { throw new Exception("boom!") }).isInstanceOf(Exception.class)
-   *                                                              .hasMessageContaining("boom");
-   * }</code></pre>
-   *
-   * @param shouldRaiseThrowable The {@link ThrowingCallable} or lambda with the code that should raise the throwable.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Allows to capture and then assume on a [Throwable] (easier done with lambdas).
+  ///
+  /// Example :
+  /// ```java annotated
+  /// @Test
+  /// public void testException() {
+  ///   assumeThatThrownBy(() -> { throw new Exception("boom!") }).isInstanceOf(Exception.class)
+  ///                                                             .hasMessageContaining("boom");
+  /// }
+  /// ```
+  ///
+  /// @param shouldRaiseThrowable The [ThrowingCallable] or lambda with the code that should raise the throwable.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   default AbstractThrowableAssert<?, ? extends Throwable> assumeThatThrownBy(final ThrowingCallable shouldRaiseThrowable) {
     return Assumptions.assumeThatThrownBy(shouldRaiseThrowable);
   }

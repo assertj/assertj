@@ -18,8 +18,6 @@ package org.assertj.core.api;
 import java.lang.reflect.Constructor;
 import java.util.function.Consumer;
 
-import org.opentest4j.MultipleFailuresError;
-
 /// Parent interface for soft assertion implementations.
 ///
 /// @author Fr Jeremy Krieg
@@ -124,31 +122,32 @@ public interface SoftAssertionsProvider extends AssertionErrorCollector {
     }
   }
 
-  /**
-  * Use this to avoid having to call assertAll manually.
-  *
-  * <pre><code class='java'> &#064;Test
-  * public void host_dinner_party_where_nobody_dies() {
-  *   Mansion mansion = new Mansion();
-  *   mansion.hostPotentiallyMurderousDinnerParty();
-  *   SoftAssertion.assertSoftly(SoftAssertions.class, softly -&gt; {
-  *     softly.assertThat(mansion.guests()).as(&quot;Living Guests&quot;).isEqualTo(7);
-  *     softly.assertThat(mansion.kitchen()).as(&quot;Kitchen&quot;).isEqualTo(&quot;clean&quot;);
-  *     softly.assertThat(mansion.library()).as(&quot;Library&quot;).isEqualTo(&quot;clean&quot;);
-  *     softly.assertThat(mansion.revolverAmmo()).as(&quot;Revolver Ammo&quot;).isEqualTo(6);
-  *     softly.assertThat(mansion.candlestick()).as(&quot;Candlestick&quot;).isEqualTo(&quot;pristine&quot;);
-  *     softly.assertThat(mansion.colonel()).as(&quot;Colonel&quot;).isEqualTo(&quot;well kempt&quot;);
-  *     softly.assertThat(mansion.professor()).as(&quot;Professor&quot;).isEqualTo(&quot;well kempt&quot;);
-  *   });
-  * }</code></pre>
-  *
-  * @param <S> the concrete type of soft assertions to use.
-  * @param type the class object of the concrete type of soft assertions to use.
-  * @param softly the Consumer containing the code that will make the soft assertions.
-  *     Takes one parameter (the SoftAssertion instance used to make the assertions).
-  * @throws MultipleFailuresError if possible or SoftAssertionError if any proxied assertion objects threw an {@link AssertionError}
-  * @since 3.16.0
-  */
+  /// Use this to avoid having to call assertAll manually.
+  ///
+  /// ```java annotated
+  /// @Test
+  /// public void host_dinner_party_where_nobody_dies() {
+  ///   Mansion mansion = new Mansion();
+  ///   mansion.hostPotentiallyMurderousDinnerParty();
+  ///   SoftAssertion.assertSoftly(SoftAssertions.class, softly -> {
+  ///     softly.assertThat(mansion.guests()).as("Living Guests").isEqualTo(7);
+  ///     softly.assertThat(mansion.kitchen()).as("Kitchen").isEqualTo("clean");
+  ///     softly.assertThat(mansion.library()).as("Library").isEqualTo("clean");
+  ///     softly.assertThat(mansion.revolverAmmo()).as("Revolver Ammo").isEqualTo(6);
+  ///     softly.assertThat(mansion.candlestick()).as("Candlestick").isEqualTo("pristine");
+  ///     softly.assertThat(mansion.colonel()).as("Colonel").isEqualTo("well kempt");
+  ///     softly.assertThat(mansion.professor()).as("Professor").isEqualTo("well kempt");
+  ///   });
+  /// }
+  /// ```
+  ///
+  /// @param <S> the concrete type of soft assertions to use.
+  /// @param type the class object of the concrete type of soft assertions to use.
+  /// @param softly the Consumer containing the code that will make the soft assertions.
+  ///          Takes one parameter (the SoftAssertion instance used to make the assertions).
+  /// @throws org.opentest4j.MultipleFailuresError if possible or SoftAssertionError if any proxied assertion objects
+  ///           threw an [AssertionError]
+  /// @since 3.16.0
   static <S extends SoftAssertionsProvider> void assertSoftly(Class<S> type, Consumer<S> softly) {
     S assertions;
     try {

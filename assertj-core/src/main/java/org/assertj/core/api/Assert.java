@@ -15,11 +15,9 @@
  */
 package org.assertj.core.api;
 
-import java.util.Date;
 import java.util.function.Consumer;
 
 import org.assertj.core.presentation.Representation;
-import org.assertj.core.presentation.StandardRepresentation;
 
 /// Base contract of all assertion objects: the minimum functionality that any assertion object should provide.
 ///
@@ -722,53 +720,55 @@ public interface Assert<SELF extends Assert<SELF, ACTUAL>, ACTUAL> extends Descr
   /// @return this assertion object.
   SELF withThreadDumpOnError();
 
-  /**
-   * Use the given {@link Representation} to describe/represent values in AssertJ error messages.
-   * <p>
-   * The usual way to introduce a new {@link Representation} is to extend {@link StandardRepresentation}
-   * and override any existing {@code toStringOf} methods that don't suit you. For example you can control
-   * {@link Date} formatting by overriding {@link StandardRepresentation#toStringOf(Date)}).
-   * <p>
-   * You can also control other types format by overriding {@link StandardRepresentation#toStringOf(Object)})
-   * calling your formatting method first and then fall back to the default representation by calling {@code super.toStringOf(Object)}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> private class Example {}
-   *
-   * private class CustomRepresentation extends StandardRepresentation {
-   *
-   *   // override needed to hook specific formatting
-   *   {@literal @}Override
-   *   public String toStringOf(Object o) {
-   *     if (o instanceof Example) return "Example";
-   *     // fall back to default formatting
-   *     return super.toStringOf(o);
-   *   }
-   *
-   *   // change String representation
-   *   {@literal @}Override
-   *   protected String toStringOf(String s) {
-   *     return "$" + s + "$";
-   *   }
-   * }
-   *
-   * // next assertion fails with error : "expected:&lt;[null]&gt; but was:&lt;[Example]&gt;"
-   * Example example = new Example();
-   * assertThat(example).withRepresentation(new CustomRepresentation())
-   *                    .isNull(); // example is not null !
-   *
-   * // next assertion fails ...
-   * assertThat("foo").withRepresentation(new CustomRepresentation())
-   *                  .startsWith("bar");
-   * // ... with error :
-   * Expecting:
-   *  &lt;$foo$&gt;
-   * to start with:
-   *  &lt;$bar$&gt;</code></pre>
-   *
-   * @param representation Describe/represent values in AssertJ error messages.
-   * @return this assertion object.
-   */
+  /// Use the given [Representation] to describe/represent values in AssertJ error messages.
+  ///
+  /// The usual way to introduce a new [Representation] is to extend
+  /// [org.assertj.core.presentation.StandardRepresentation] and override any existing `toStringOf` methods that don't
+  /// suit you. For example you can control [java.util.Date] formatting by overriding
+  /// [org.assertj.core.presentation.StandardRepresentation#toStringOf(java.util.Date)]).
+  ///
+  /// You can also control other types format by overriding
+  /// [org.assertj.core.presentation.StandardRepresentation#toStringOf(Object)]) calling your formatting method first
+  /// and then fall back to the default representation by calling `super.toStringOf(Object)`.
+  ///
+  /// Example :
+  /// ```java annotated
+  /// private class Example {}
+  ///
+  /// private class CustomRepresentation extends StandardRepresentation {
+  ///
+  ///   // override needed to hook specific formatting
+  ///   @Override
+  ///   public String toStringOf(Object o) {
+  ///     if (o instanceof Example) return "Example";
+  ///     // fall back to default formatting
+  ///     return super.toStringOf(o);
+  ///   }
+  ///
+  ///   // change String representation
+  ///   @Override
+  ///   protected String toStringOf(String s) {
+  ///     return "$" + s + "$";
+  ///   }
+  /// }
+  ///
+  /// // next assertion fails with error : "expected:<[null]> but was:<[Example]>"
+  /// Example example = new Example();
+  /// assertThat(example).withRepresentation(new CustomRepresentation())
+  ///                    .isNull(); // example is not null !
+  ///
+  /// // next assertion fails ...
+  /// assertThat("foo").withRepresentation(new CustomRepresentation())
+  ///                  .startsWith("bar");
+  /// // ... with error :
+  /// Expecting:
+  ///  <$foo$>
+  /// to start with:
+  ///  <$bar$>
+  /// ```
+  ///
+  /// @param representation Describe/represent values in AssertJ error messages.
+  /// @return this assertion object.
   SELF withRepresentation(Representation representation);
 
   /// Verifies that the actual object has the same hashCode as the given object.

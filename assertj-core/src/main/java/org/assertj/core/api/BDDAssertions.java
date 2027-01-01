@@ -139,46 +139,48 @@ public class BDDAssertions extends Assertions {
   /// Creates a new [org.assertj.core.api.BDDAssertions].
   protected BDDAssertions() {}
 
-  /**
-   * A <code>BDDAssertions</code> which allows to blend assertions with other libraries when the name '<code>then</code>' cause clash.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> import static org.assertj.core.api.BDDAssertions.and;
-   * import static org.mockito.BDDMockito.then;
-   * import static org.mockito.Mockito.mock;
-   * import static org.mockito.Mockito.times;
-   *
-   * // suppress and.then warning: The static method BDDAssertions.then() should be accessed in a static way
-   * {@literal @SuppressWarnings}("static-access")
-   * {@literal @Test}
-   * public void bdd_assertions_with_bdd_mockito() {
-   *   // GIVEN
-   *   Person person = mock(Person.class)
-   *   // WHEN
-   *   person.ride(bike);
-   *   person.ride(bike);
-   *   // THEN
-   *   // mockito then()
-   *   then(person).should(times(2)).ride(bike);
-   *   // use AssertJ and.then(person) as then(person) would clash with mockito then(person)
-   *   and.then(person.hasBike()).isTrue();
-   * }</code></pre>
-   * <p>
-   * Can also be used to add extra readability:
-   * <pre><code class='java'> import static org.assertj.core.api.BDDAssertions.and;
-   * import static org.assertj.core.api.BDDAssertions.then;
-   *
-   * // suppress and.then warning: The static method BDDAssertions.then() should be accessed in a static way
-   * {@literal @SuppressWarnings}("static-access")
-   * {@literal @Test}
-   * public void bdd_assertions_with_and_field() {
-   *   // ...
-   *   then(person.hasBike()).isTrue()
-   *   and.then(bike.isNew()).isFalse();
-   * }</code></pre>
-   *
-   * @since 3.14.0
-   */
+  /// A `BDDAssertions` which allows to blend assertions with other libraries when the name '`then`' cause clash.
+  ///
+  /// Examples:
+  /// ```java annotated
+  /// import static org.assertj.core.api.BDDAssertions.and;
+  /// import static org.mockito.BDDMockito.then;
+  /// import static org.mockito.Mockito.mock;
+  /// import static org.mockito.Mockito.times;
+  ///
+  /// // suppress and.then warning: The static method BDDAssertions.then() should be accessed in a static way
+  /// @SuppressWarnings("static-access")
+  /// @Test
+  /// public void bdd_assertions_with_bdd_mockito() {
+  ///   // GIVEN
+  ///   Person person = mock(Person.class)
+  ///   // WHEN
+  ///   person.ride(bike);
+  ///   person.ride(bike);
+  ///   // THEN
+  ///   // mockito then()
+  ///   then(person).should(times(2)).ride(bike);
+  ///   // use AssertJ and.then(person) as then(person) would clash with mockito then(person)
+  ///   and.then(person.hasBike()).isTrue();
+  /// }
+  /// ```
+  ///
+  /// Can also be used to add extra readability:
+  /// ```java annotated
+  /// import static org.assertj.core.api.BDDAssertions.and;
+  /// import static org.assertj.core.api.BDDAssertions.then;
+  ///
+  /// // suppress and.then warning: The static method BDDAssertions.then() should be accessed in a static way
+  /// @SuppressWarnings("static-access")
+  /// @Test
+  /// public void bdd_assertions_with_and_field() {
+  ///   // ...
+  ///   then(person.hasBike()).isTrue()
+  ///   and.then(bike.isNew()).isFalse();
+  /// }
+  /// ```
+  ///
+  /// @since 3.14.0
   public static final BDDAssertions and = new BDDAssertions();
 
   /// Create assertion for [Predicate].
