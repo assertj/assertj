@@ -24,9 +24,7 @@ public class IterableSizeAssert<ELEMENT>
     super(originAssert);
   }
 
-  /**
-   * @deprecated use {@link #IterableSizeAssert(AbstractIterableAssert)} instead.
-   */
+  /// @deprecated use [#IterableSizeAssert(AbstractIterableAssert)] instead.
   @Deprecated
   public IterableSizeAssert(AbstractIterableAssert<IterableAssert<ELEMENT>, Iterable<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> originAssert,
                             @SuppressWarnings("unused") Integer size) {

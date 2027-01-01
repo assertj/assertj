@@ -17,67 +17,66 @@ package org.assertj.core.api;
 
 import org.assertj.core.data.Index;
 
-/**
- * Assertions methods applicable to indexed groups of objects (e.g. arrays or lists.)
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="http://bit.ly/1IZIRcY" target="_blank">Emulating
- *          'self types' using Java Generics to simplify fluent API implementation</a>&quot; for more details.
- * @param <ELEMENT> the type of elements of the "actual" value.
- * 
- * @author Alex Ruiz
- * @author Mikhail Mazursky
- */
+/// Assertions methods applicable to indexed groups of objects (e.g. arrays or lists.)
+///
+/// @author Alex Ruiz
+/// @author Mikhail Mazursky
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](http://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ELEMENT> the type of elements of the "actual" value.
 public interface IndexedObjectEnumerableAssert<SELF extends IndexedObjectEnumerableAssert<SELF, ELEMENT>, ELEMENT> extends
     ObjectEnumerableAssert<SELF, ELEMENT> {
 
-  /**
-   * Verifies that the actual group contains the given object at the given index.
-   * <p>
-   * Example:
-   * <pre><code class='java'> List&lt;Ring&gt; elvesRings = List.of(vilya, nenya, narya);
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).contains(vilya, atIndex(0));
-   * assertThat(elvesRings).contains(nenya, atIndex(1));
-   * assertThat(elvesRings).contains(narya, atIndex(2));
-   *
-   * // assertions will fail
-   * assertThat(elvesRings).contains(vilya, atIndex(1));
-   * assertThat(elvesRings).contains(nenya, atIndex(2));
-   * assertThat(elvesRings).contains(narya, atIndex(0));</code></pre>
-   *
-   * @param value the object to look for.
-   * @param index the index where the object should be stored in the actual group.
-   * @return this assertion object.
-   * @throws AssertionError if the actual group is {@code null} or empty.
-   * @throws NullPointerException if the given {@code Index} is {@code null}.
-   * @throws IndexOutOfBoundsException if the value of the given {@code Index} is equal to or greater than the size of the actual
-   *           group.
-   * @throws AssertionError if the actual group does not contain the given object at the given index.
-   */
+  /// Verifies that the actual group contains the given object at the given index.
+  ///
+  /// Example:
+  /// ```java
+  /// List<Ring> elvesRings = List.of(vilya, nenya, narya);
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).contains(vilya, atIndex(0));
+  /// assertThat(elvesRings).contains(nenya, atIndex(1));
+  /// assertThat(elvesRings).contains(narya, atIndex(2));
+  ///
+  /// // assertions will fail
+  /// assertThat(elvesRings).contains(vilya, atIndex(1));
+  /// assertThat(elvesRings).contains(nenya, atIndex(2));
+  /// assertThat(elvesRings).contains(narya, atIndex(0));
+  /// ```
+  ///
+  /// @param value the object to look for.
+  /// @param index the index where the object should be stored in the actual group.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual group is `null` or empty.
+  /// @throws NullPointerException if the given `Index` is `null`.
+  /// @throws IndexOutOfBoundsException if the value of the given `Index` is equal to or greater than the size of the
+  ///           actual group.
+  /// @throws AssertionError if the actual group does not contain the given object at the given index.
   SELF contains(ELEMENT value, Index index);
 
-  /**
-   * Verifies that the actual group does not contain the given object at the given index.
-   * <p>
-   * Example:
-   * <pre><code class='java'> List&lt;Ring&gt; elvesRings = List.of(vilya, nenya, narya);
-   *
-   * // assertions will pass
-   * assertThat(elvesRings).contains(vilya, atIndex(1));
-   * assertThat(elvesRings).contains(nenya, atIndex(2));
-   * assertThat(elvesRings).contains(narya, atIndex(0));
-   *
-   * // assertions will fail
-   * assertThat(elvesRings).contains(vilya, atIndex(0));
-   * assertThat(elvesRings).contains(nenya, atIndex(1));
-   * assertThat(elvesRings).contains(narya, atIndex(2));</code></pre>
-   *
-   * @param value the object to look for.
-   * @param index the index where the object should not be stored in the actual group.
-   * @return this assertion object.
-   * @throws AssertionError if the actual group is {@code null}.
-   * @throws NullPointerException if the given {@code Index} is {@code null}.
-   * @throws AssertionError if the actual group contains the given object at the given index.
-   */
+  /// Verifies that the actual group does not contain the given object at the given index.
+  ///
+  /// Example:
+  /// ```java
+  /// List<Ring> elvesRings = List.of(vilya, nenya, narya);
+  ///
+  /// // assertions will pass
+  /// assertThat(elvesRings).contains(vilya, atIndex(1));
+  /// assertThat(elvesRings).contains(nenya, atIndex(2));
+  /// assertThat(elvesRings).contains(narya, atIndex(0));
+  ///
+  /// // assertions will fail
+  /// assertThat(elvesRings).contains(vilya, atIndex(0));
+  /// assertThat(elvesRings).contains(nenya, atIndex(1));
+  /// assertThat(elvesRings).contains(narya, atIndex(2));
+  /// ```
+  ///
+  /// @param value the object to look for.
+  /// @param index the index where the object should not be stored in the actual group.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws NullPointerException if the given `Index` is `null`.
+  /// @throws AssertionError if the actual group contains the given object at the given index.
   SELF doesNotContain(ELEMENT value, Index index);
 }

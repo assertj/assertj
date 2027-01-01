@@ -19,16 +19,12 @@ import static org.assertj.core.util.Lists.newArrayList;
 
 import java.util.Collection;
 
-/**
- * Assertion methods for {@link Collection}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Collection)}</code>.
- * <p>
- *
- * @param <ELEMENT> the type of elements of the "actual" value.
- *
- * @since 3.21.0
- */
+/// Assertion methods for [Collection]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Collection)].
+///
+/// @param <ELEMENT> the type of elements of the "actual" value.
+/// @since 3.21.0
 public class CollectionAssert<ELEMENT> extends
     AbstractCollectionAssert<CollectionAssert<ELEMENT>, Collection<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> {
 

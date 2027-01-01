@@ -31,19 +31,15 @@ import java.util.stream.Stream;
 import org.assertj.core.internal.Failures;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Assertion methods for {@link List}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(List)}</code>.
- * <p>
- *
- * @param <ELEMENT> the type of elements of the "actual" value.
- *
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Assertion methods for [List]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(List)].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @param <ELEMENT> the type of elements of the "actual" value.
 public class ListAssert<ELEMENT> extends
     FactoryBasedNavigableListAssert<ListAssert<ELEMENT>, List<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> {
 

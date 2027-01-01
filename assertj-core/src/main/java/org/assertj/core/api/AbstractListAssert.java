@@ -27,21 +27,19 @@ import org.assertj.core.internal.ComparisonStrategy;
 import org.assertj.core.internal.Lists;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Base class for all implementations of assertions for {@link List}s.
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="http://bit.ly/1IZIRcY"
- *          target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *          for more details.
- * @param <ACTUAL> the type of the "actual" value.
- * @param <ELEMENT> the type of elements of the "actual" value.
- * @param <ELEMENT_ASSERT> used for navigational assertions to return the right assert type.
- *
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Jacek Jackowiak
- */
+/// Base class for all implementations of assertions for [List]s.
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Jacek Jackowiak
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](http://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
+/// @param <ELEMENT> the type of elements of the "actual" value.
+/// @param <ELEMENT_ASSERT> used for navigational assertions to return the right assert type.
 //@format:off
 public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, ACTUAL, ELEMENT, ELEMENT_ASSERT>,
                                          ACTUAL extends List<? extends ELEMENT>,
@@ -58,151 +56,138 @@ public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, A
     super(actual, selfType);
   }
 
-  /**
-   * {@inheritDoc}
-   *
-   * @param <ASSERT> the type of the assertion to be created when a navigation method is invoked
-   * @param assertFactory the factory responsible for creating an {@link ASSERT} instance from an {@link ELEMENT};
-   *                      must not be {@code null}.
-   * @return an {@link AbstractListAssert} whose element assertions are created using the given {@code assertFactory};
-   *         the returned instance allows fluent type-specific assertions when navigating to a specific element.
-   * @since 3.28.0
-   */
+  /// {@inheritDoc}
+  ///
+  /// @param <ASSERT> the type of the assertion to be created when a navigation method is invoked
+  /// @param assertFactory the factory responsible for creating an [ASSERT] instance from an [ELEMENT];
+  ///          must not be `null`.
+  /// @return an [AbstractListAssert] whose element assertions are created using the given `assertFactory`;
+  ///         the returned instance allows fluent type-specific assertions when navigating to a specific element.
+  /// @since 3.28.0
   @Override
   public <ASSERT extends AbstractAssert<? extends ASSERT, ELEMENT>> AbstractListAssert<?, ACTUAL, ELEMENT, ASSERT> withElementAssert(AssertFactory<ELEMENT, ASSERT> assertFactory) {
     return new FactoryBasedAssert<>(actual, assertFactory);
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF contains(ELEMENT value, Index index) {
     lists.assertContains(info, actual, value, index);
     return myself;
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF doesNotContain(ELEMENT value, Index index) {
     lists.assertDoesNotContain(info, actual, value, index);
     return myself;
   }
 
-  /**
-   * Verifies that the actual object at the given index in the actual group satisfies the given condition.
-   *
-   * @param condition the given condition.
-   * @param index the index where the object should be stored in the actual group.
-   * @return this assertion object.
-   * @throws AssertionError if the given {@code List} is {@code null} or empty.
-   * @throws NullPointerException if the given {@code Index} is {@code null}.
-   * @throws IndexOutOfBoundsException if the value of the given {@code Index} is equal to or greater than the size of
-   *           the given {@code List}.
-   * @throws NullPointerException if the given {@code Condition} is {@code null}.
-   * @throws AssertionError if the value in the given {@code List} at the given index does not satisfy the given
-   *           {@code Condition} .
-   */
+  /// Verifies that the actual object at the given index in the actual group satisfies the given condition.
+  ///
+  /// @param condition the given condition.
+  /// @param index the index where the object should be stored in the actual group.
+  /// @return this assertion object.
+  /// @throws AssertionError if the given `List` is `null` or empty.
+  /// @throws NullPointerException if the given `Index` is `null`.
+  /// @throws IndexOutOfBoundsException if the value of the given `Index` is equal to or greater than the size of
+  ///           the given `List`.
+  /// @throws NullPointerException if the given `Condition` is `null`.
+  /// @throws AssertionError if the value in the given `List` at the given index does not satisfy the given
+  ///           `Condition` .
   public SELF has(Condition<? super ELEMENT> condition, Index index) {
     lists.assertHas(info, actual, condition, index);
     return myself;
   }
 
-  /**
-   * Verifies that the actual object at the given index in the actual group satisfies the given condition.
-   *
-   * @param condition the given condition.
-   * @param index the index where the object should be stored in the actual group.
-   * @return this assertion object.
-   * @throws AssertionError if the given {@code List} is {@code null} or empty.
-   * @throws NullPointerException if the given {@code Index} is {@code null}.
-   * @throws IndexOutOfBoundsException if the value of the given {@code Index} is equal to or greater than the size of
-   *           the given {@code List}.
-   * @throws NullPointerException if the given {@code Condition} is {@code null}.
-   * @throws AssertionError if the value in the given {@code List} at the given index does not satisfy the given
-   *           {@code Condition} .
-   */
+  /// Verifies that the actual object at the given index in the actual group satisfies the given condition.
+  ///
+  /// @param condition the given condition.
+  /// @param index the index where the object should be stored in the actual group.
+  /// @return this assertion object.
+  /// @throws AssertionError if the given `List` is `null` or empty.
+  /// @throws NullPointerException if the given `Index` is `null`.
+  /// @throws IndexOutOfBoundsException if the value of the given `Index` is equal to or greater than the size of
+  ///           the given `List`.
+  /// @throws NullPointerException if the given `Condition` is `null`.
+  /// @throws AssertionError if the value in the given `List` at the given index does not satisfy the given
+  ///           `Condition` .
   public SELF is(Condition<? super ELEMENT> condition, Index index) {
     lists.assertIs(info, actual, condition, index);
     return myself;
   }
 
-  /**
-   * Verifies that the actual list is sorted in ascending order according to the natural ordering of its elements.
-   * <p>
-   * All list elements must implement the {@link Comparable} interface and must be mutually comparable (that is,
-   * e1.compareTo(e2) must not throw a ClassCastException for any elements e1 and e2 in the list), examples :
-   * <ul>
-   * <li>a list composed of {"a1", "a2", "a3"} is ok because the element type (String) is Comparable</li>
-   * <li>a list composed of Rectangle {r1, r2, r3} is <b>NOT ok</b> because Rectangle is not Comparable</li>
-   * <li>a list composed of {True, "abc", False} is <b>NOT ok</b> because elements are not mutually comparable</li>
-   * </ul>
-   * Empty lists are considered sorted.<br> Unique element lists are considered sorted unless the element type is not Comparable.
-   *
-   * @return {@code this} assertion object.
-   *
-   * @throws AssertionError if the actual list is not sorted in ascending order according to the natural ordering of its
-   *           elements.
-   * @throws AssertionError if the actual list is <code>null</code>.
-   * @throws AssertionError if the actual list element type does not implement {@link Comparable}.
-   * @throws AssertionError if the actual list elements are not mutually {@link Comparable}.
-   */
+  /// Verifies that the actual list is sorted in ascending order according to the natural ordering of its elements.
+  ///
+  /// All list elements must implement the [Comparable] interface and must be mutually comparable (that is,
+  /// e1.compareTo(e2) must not throw a ClassCastException for any elements e1 and e2 in the list), examples :
+  ///
+  /// - a list composed of {"a1", "a2", "a3"} is ok because the element type (String) is Comparable
+  /// - a list composed of Rectangle {r1, r2, r3} is **NOT ok** because Rectangle is not Comparable
+  /// - a list composed of {True, "abc", False} is **NOT ok** because elements are not mutually comparable
+  ///
+  /// Empty lists are considered sorted.
+  /// Unique element lists are considered sorted unless the element type is not Comparable.
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual list is not sorted in ascending order according to the natural ordering of
+  ///           its elements.
+  /// @throws AssertionError if the actual list is `null`.
+  /// @throws AssertionError if the actual list element type does not implement [Comparable].
+  /// @throws AssertionError if the actual list elements are not mutually [Comparable].
   public SELF isSorted() {
     lists.assertIsSorted(info, actual);
     return myself;
   }
 
-  /**
-   * Verifies that the actual list is sorted according to the given comparator.<br> Empty lists are considered sorted whatever
-   * the comparator is.<br> One element lists are considered sorted if the element is compatible with comparator.
-   *
-   * @param comparator the {@link Comparator} used to compare list elements
-   *
-   * @return {@code this} assertion object.
-   *
-   * @throws AssertionError if the actual list is not sorted according to the given comparator.
-   * @throws AssertionError if the actual list is <code>null</code>.
-   * @throws NullPointerException if the given comparator is <code>null</code>.
-   * @throws AssertionError if the actual list elements are not mutually comparable according to given Comparator.
-   */
+  /// Verifies that the actual list is sorted according to the given comparator.
+  /// Empty lists are considered sorted whatever
+  /// the comparator is.
+  /// One element lists are considered sorted if the element is compatible with comparator.
+  ///
+  /// @param comparator the [Comparator] used to compare list elements
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual list is not sorted according to the given comparator.
+  /// @throws AssertionError if the actual list is `null`.
+  /// @throws NullPointerException if the given comparator is `null`.
+  /// @throws AssertionError if the actual list elements are not mutually comparable according to given Comparator.
   public SELF isSortedAccordingTo(Comparator<? super ELEMENT> comparator) {
     lists.assertIsSortedAccordingToComparator(info, actual, comparator);
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@link List} contains a value at given {@code Index} that satisfies the given {@code requirements}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> List&lt;TolkienCharacter&gt; ringBearers = List.of(frodo, elrond, gandalf);
-   *
-   * // this assertion will pass
-   * assertThat(ringBearers).satisfies(
-   *     ringBearer -&gt; {
-   *         assertThat(ringBearer.getAge()).isGreaterThan(200);
-   *         assertThat(ringBearer.getRace()).isEqualTo(ELF);
-   *     },
-   *     atIndex(1));
-   *
-   * // this assertion will fail
-   * assertThat(ringBearers).satisfies(
-   *     ringBearer -&gt; {
-   *         assertThat(ringBearer.getRace()).isEqualTo(ELF);
-   *     },
-   *     atIndex(0);</code></pre>
-   *
-   * @param requirements the given requirements for the element at {@code Index} to meet.
-   * @param index the index where the object should be stored in the actual {@code List}.
-   *
-   * @return {@code this} assertion object.
-   *
-   * @throws AssertionError if the value at given {@code Index} does not satisfy the {@code requirements}.
-   * @throws AssertionError if the actual list is {@code null}.
-   * @throws NullPointerException if the given {@code requirements} are {@code null}.
-   * @throws NullPointerException if the given {@code Index} is {@code null}.
-   * @throws IndexOutOfBoundsException if the value of the given {@code Index} is equal to or greater than the size
-   *            of the actual {@code List}.
-   *
-   * @since 3.10.0
-   */
+  /// Verifies that the actual [List] contains a value at given `Index` that satisfies the given `requirements`.
+  ///
+  /// Example:
+  /// ```java
+  /// List<TolkienCharacter> ringBearers = List.of(frodo, elrond, gandalf);
+  ///
+  /// // this assertion will pass
+  /// assertThat(ringBearers).satisfies(
+  ///     ringBearer -> {
+  ///         assertThat(ringBearer.getAge()).isGreaterThan(200);
+  ///         assertThat(ringBearer.getRace()).isEqualTo(ELF);
+  ///     },
+  ///     atIndex(1));
+  ///
+  /// // this assertion will fail
+  /// assertThat(ringBearers).satisfies(
+  ///     ringBearer -> {
+  ///         assertThat(ringBearer.getRace()).isEqualTo(ELF);
+  ///     },
+  ///     atIndex(0);
+  /// ```
+  ///
+  /// @param requirements the given requirements for the element at `Index` to meet.
+  /// @param index the index where the object should be stored in the actual `List`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the value at given `Index` does not satisfy the `requirements`.
+  /// @throws AssertionError if the actual list is `null`.
+  /// @throws NullPointerException if the given `requirements` are `null`.
+  /// @throws NullPointerException if the given `Index` is `null`.
+  /// @throws IndexOutOfBoundsException if the value of the given `Index` is equal to or greater than the size
+  ///           of the actual `List`.
+  /// @since 3.10.0
   public SELF satisfies(Consumer<? super ELEMENT> requirements, Index index) {
     lists.satisfies(info, actual, requirements, index);
     return myself;
@@ -415,10 +400,8 @@ public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, A
     return super.withThreadDumpOnError();
   }
 
-  /**
-   * This class exists to maintain binary compatibility in version 3 and will be merged into {@link ListAssert}
-   * in version 4.
-   */
+  /// This class exists to maintain binary compatibility in version 3 and will be merged into [ListAssert]
+  /// in version 4.
   // @format:off
   private static class FactoryBasedAssert<SELF extends FactoryBasedAssert<SELF, ACTUAL, ELEMENT, ELEMENT_ASSERT>,
                                           ACTUAL extends List<? extends ELEMENT>,

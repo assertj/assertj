@@ -19,20 +19,16 @@ import static org.assertj.core.util.Arrays.array;
 
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/**
- * Assertion methods for arrays of objects.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Object[])}</code>.
- * </p>
- *
- * @param <ELEMENT> the type of elements of the "actual" value.
- *
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Nicolas François
- * @author Mikhail Mazursky
- */
+/// Assertion methods for arrays of objects.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Object\[\])].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Nicolas François
+/// @author Mikhail Mazursky
+/// @param <ELEMENT> the type of elements of the "actual" value.
 public class ObjectArrayAssert<ELEMENT> extends AbstractObjectArrayAssert<ObjectArrayAssert<ELEMENT>, ELEMENT> {
 
   public ObjectArrayAssert(ELEMENT[] actual) {

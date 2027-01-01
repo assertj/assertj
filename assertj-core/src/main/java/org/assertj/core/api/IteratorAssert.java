@@ -17,16 +17,12 @@ package org.assertj.core.api;
 
 import java.util.Iterator;
 
-/**
- * Assertion methods for {@link Iterator}.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Iterator)}</code>.
- * </p>
- *
- * @param <ELEMENT> the type of elements of the "actual" value.
- *
- * @author Stephan Windmüller
- */
+/// Assertion methods for [Iterator].
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Iterator)].
+///
+/// @author Stephan Windmüller
+/// @param <ELEMENT> the type of elements of the "actual" value.
 public class IteratorAssert<ELEMENT> extends AbstractIteratorAssert<IteratorAssert<ELEMENT>, ELEMENT> {
 
   public static <ELEMENT> IteratorAssert<ELEMENT> assertThatIterator(Iterator<? extends ELEMENT> actual) {

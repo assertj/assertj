@@ -23,21 +23,18 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.NavigableSet;
-import java.util.Set;
 
 import org.assertj.core.annotation.Beta;
 
-/**
- * Base class for all implementations of assertions for {@link Collection}s.
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="http://bit.ly/1IZIRcY"
- *          target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *          for more details.
- * @param <ACTUAL> the type of the "actual" value.
- * @param <ELEMENT> the type of elements of the "actual" value.
- * @param <ELEMENT_ASSERT> used for navigational assertions to return the right assert type.
- *
- * @since 3.21.0
- */
+/// Base class for all implementations of assertions for [Collection]s.
+///
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](http://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
+/// @param <ELEMENT> the type of elements of the "actual" value.
+/// @param <ELEMENT_ASSERT> used for navigational assertions to return the right assert type.
+/// @since 3.21.0
 //@format:off
 public abstract class AbstractCollectionAssert<SELF extends AbstractCollectionAssert<SELF, ACTUAL, ELEMENT, ELEMENT_ASSERT>,
                                                ACTUAL extends Collection<? extends ELEMENT>,
@@ -50,41 +47,39 @@ public abstract class AbstractCollectionAssert<SELF extends AbstractCollectionAs
     super(actual, selfType);
   }
 
-  /**
-   * {@inheritDoc}
-   *
-   * @param <ASSERT> the type of the assertion to be created when a navigation method is invoked
-   * @param assertFactory the factory responsible for creating an {@link ASSERT} instance from an {@link ELEMENT};
-   *                      must not be {@code null}.
-   * @return an {@link AbstractCollectionAssert} whose element assertions are created using the given {@code assertFactory};
-   *         the returned instance allows fluent type-specific assertions when navigating to a specific element.
-   * @since 3.28.0
-   */
+  /// {@inheritDoc}
+  ///
+  /// @param <ASSERT> the type of the assertion to be created when a navigation method is invoked
+  /// @param assertFactory the factory responsible for creating an [ASSERT] instance from an [ELEMENT];
+  ///          must not be `null`.
+  /// @return an [AbstractCollectionAssert] whose element assertions are created using the given `assertFactory`;
+  ///         the returned instance allows fluent type-specific assertions when navigating to a specific element.
+  /// @since 3.28.0
   @Override
   public <ASSERT extends AbstractAssert<? extends ASSERT, ELEMENT>> AbstractCollectionAssert<?, ACTUAL, ELEMENT, ASSERT> withElementAssert(AssertFactory<ELEMENT, ASSERT> assertFactory) {
     return new FactoryBasedAssert<>(actual, assertFactory);
   }
 
-  /**
-   * Verifies that the actual collection is unmodifiable, i.e., throws an {@link UnsupportedOperationException} with
-   * any attempt to modify the collection.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(Collections.unmodifiableCollection(new ArrayList&lt;&gt;())).isUnmodifiable();
-   * assertThat(Collections.unmodifiableList(new ArrayList&lt;&gt;())).isUnmodifiable();
-   * assertThat(Collections.unmodifiableSet(new HashSet&lt;&gt;())).isUnmodifiable();
-   *
-   * // assertions will fail
-   * assertThat(new ArrayList&lt;&gt;()).isUnmodifiable();
-   * assertThat(new HashSet&lt;&gt;()).isUnmodifiable();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual collection is modifiable.
-   * @see Collections#unmodifiableCollection(Collection)
-   * @see Collections#unmodifiableList(List)
-   * @see Collections#unmodifiableSet(Set)
-   */
+  /// Verifies that the actual collection is unmodifiable, i.e., throws an [UnsupportedOperationException] with
+  /// any attempt to modify the collection.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(Collections.unmodifiableCollection(new ArrayList<>())).isUnmodifiable();
+  /// assertThat(Collections.unmodifiableList(new ArrayList<>())).isUnmodifiable();
+  /// assertThat(Collections.unmodifiableSet(new HashSet<>())).isUnmodifiable();
+  ///
+  /// // assertions will fail
+  /// assertThat(new ArrayList<>()).isUnmodifiable();
+  /// assertThat(new HashSet<>()).isUnmodifiable();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual collection is modifiable.
+  /// @see Collections#unmodifiableCollection(Collection)
+  /// @see Collections#unmodifiableList(List)
+  /// @see Collections#unmodifiableSet(java.util.Set)
   @Beta
   public SELF isUnmodifiable() {
     isNotNull();
@@ -150,10 +145,8 @@ public abstract class AbstractCollectionAssert<SELF extends AbstractCollectionAs
     return Collections.emptyList();
   }
 
-  /**
-   * This class exists to maintain binary compatibility in version 3 and will be merged into {@link CollectionAssert}
-   * in version 4.
-   */
+  /// This class exists to maintain binary compatibility in version 3 and will be merged into [CollectionAssert]
+  /// in version 4.
   // @format:off
   private static class FactoryBasedAssert<SELF extends FactoryBasedAssert<SELF, ACTUAL, ELEMENT, ELEMENT_ASSERT>,
                                           ACTUAL extends Collection<? extends ELEMENT>,

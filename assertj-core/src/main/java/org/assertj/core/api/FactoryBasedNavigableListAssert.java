@@ -19,13 +19,11 @@ import static org.assertj.core.util.Preconditions.checkArgument;
 
 import java.util.List;
 
-/**
- * Provides helper methods for navigating a list property in a generated assertion class so we can chain assertions
- * through deeply nested models more easily.
- * 
- * @since 2.5.0 / 3.5.0
- * @deprecated Use {@link AbstractListAssert#withElementAssert(AssertFactory)} instead.
- */
+/// Provides helper methods for navigating a list property in a generated assertion class so we can chain assertions
+/// through deeply nested models more easily.
+///
+/// @since 2.5.0 / 3.5.0
+/// @deprecated Use [AbstractListAssert#withElementAssert(AssertFactory)] instead.
 // @format:off
 @Deprecated
 public class FactoryBasedNavigableListAssert<SELF extends FactoryBasedNavigableListAssert<SELF, ACTUAL, ELEMENT, ELEMENT_ASSERT>, 
@@ -37,30 +35,33 @@ public class FactoryBasedNavigableListAssert<SELF extends FactoryBasedNavigableL
 
   private final AssertFactory<ELEMENT, ELEMENT_ASSERT> assertFactory;
 
-  /**
-   * @deprecated
-   * This was added to help create type-specific assertions for the elements of a {@link List} instance.
-   * However, there are better ways to reach the same goal.
-   * <p>
-   * The preferred way is to use navigation method overload that expects an {@link InstanceOfAssertFactory} parameter.
-   * For example, one of them is
-   * {@link AbstractListAssert#first(InstanceOfAssertFactory) first(InstanceOfAssertFactory)}:
-   * <pre><code class='java'>assertThat(hobbits).first(STRING) // static import of InstanceOfAssertFactories.STRING
-   *                    .startsWith("fro")
-   *                    .endsWith("do");</code></pre>
-   *
-   * Its main advantage is easier discoverability and the use of {@code InstanceOfAssertFactory}, which is the
-   * preferred way to create type-specific assertions in AssertJ API.
-   * <p>
-   * Otherwise, the element assertion factory can be configured on the assertion object via
-   * {@link AbstractListAssert#withElementAssert(AssertFactory) withElementAssert}:
-   * <pre><code class='java'>assertThat(hobbits).withElementAssert(Assertions::assertThat)
-   *                   .first()
-   *                   .startsWith("fro")
-   *                   .endsWith("do");</code></pre>
-   *
-   * This ensures that all navigation methods return element-specific assertions without needing additional parameters.
-   */
+  /// This was added to help create type-specific assertions for the elements of a [List] instance.
+  /// However, there are better ways to reach the same goal.
+  ///
+  /// The preferred way is to use navigation method overload that expects an [InstanceOfAssertFactory] parameter.
+  /// For example, one of them is
+  /// [first(InstanceOfAssertFactory)][AbstractListAssert#first(InstanceOfAssertFactory)]:
+  /// ```java
+  /// assertThat(hobbits).first(STRING) // static import of InstanceOfAssertFactories.STRING
+  ///                    .startsWith("fro")
+  ///                    .endsWith("do");
+  /// ```
+  ///
+  /// Its main advantage is easier discoverability and the use of `InstanceOfAssertFactory`, which is the
+  /// preferred way to create type-specific assertions in AssertJ API.
+  ///
+  /// Otherwise, the element assertion factory can be configured on the assertion object via
+  /// [withElementAssert][AbstractListAssert#withElementAssert(AssertFactory)]:
+  /// ```java
+  /// assertThat(hobbits).withElementAssert(Assertions::assertThat)
+  ///                    .first()
+  ///                    .startsWith("fro")
+  ///                    .endsWith("do");
+  /// ```
+  ///
+  /// This ensures that all navigation methods return element-specific assertions without needing additional parameters.
+  ///
+  /// @deprecated use [AbstractListAssert#withElementAssert(AssertFactory)] instead.
   // @format:off
   @Deprecated
   @SuppressWarnings({ "unchecked", "rawtypes" })
