@@ -23,14 +23,12 @@ import java.lang.reflect.Array;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-/**
- * Base implementation of {@link ComparisonStrategy} contract.
- *
- * @author Joel Costigliola
- */
+/// Base implementation of [ComparisonStrategy] contract.
+///
+/// @author Joel Costigliola
 public abstract class AbstractComparisonStrategy implements ComparisonStrategy {
 
-  /** Creates a new comparison strategy. */
+  /// Creates a new comparison strategy.
   public AbstractComparisonStrategy() {}
 
   @Override
@@ -49,11 +47,9 @@ public abstract class AbstractComparisonStrategy implements ComparisonStrategy {
     return duplicatesWithOrderPreserved;
   }
 
-  /**
-   * Returns a {@link Set} honoring the comparison strategy used.
-   *
-   * @return a {@link Set} honoring the comparison strategy used.
-   */
+  /// Returns a [Set] honoring the comparison strategy used.
+  ///
+  /// @return a [Set] honoring the comparison strategy used.
   protected abstract Set<Object> newSetUsingComparisonStrategy();
 
   @Override

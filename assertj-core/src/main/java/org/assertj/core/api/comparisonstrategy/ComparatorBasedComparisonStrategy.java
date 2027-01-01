@@ -26,14 +26,12 @@ import java.util.TreeSet;
 
 import org.assertj.core.presentation.Representation;
 
-/**
- * Implements {@link ComparisonStrategy} contract with a comparison strategy based on a {@link Comparator}.
- *
- * @author Joel Costigliola
- */
+/// Implements [ComparisonStrategy] contract with a comparison strategy based on a [Comparator].
+///
+/// @author Joel Costigliola
 public class ComparatorBasedComparisonStrategy extends AbstractComparisonStrategy {
 
-  /** Comparison result used for values that are not equal. */
+  /// Comparison result used for values that are not equal.
   public static final int NOT_EQUAL = -1;
 
   // A raw type is necessary because we can't make assumptions on object to be compared.
@@ -43,38 +41,32 @@ public class ComparatorBasedComparisonStrategy extends AbstractComparisonStrateg
   // Comparator description used in assertion messages.
   private final String comparatorDescription;
 
-  /**
-   * Creates a new <code>{@link ComparatorBasedComparisonStrategy}</code> specifying the comparison strategy with given
-   * comparator.
-   *
-   * @param comparator the comparison strategy to use.
-   */
+  /// Creates a new [ComparatorBasedComparisonStrategy] specifying the comparison strategy with given
+  /// comparator.
+  ///
+  /// @param comparator the comparison strategy to use.
   public ComparatorBasedComparisonStrategy(@SuppressWarnings("rawtypes") Comparator comparator) {
     this(comparator, null);
 
   }
 
-  /**
-   * Creates a new <code>{@link ComparatorBasedComparisonStrategy}</code> specifying the comparison strategy with given
-   * comparator and comparator description
-   *
-   * @param comparator the comparison strategy to use.
-   * @param comparatorDescription the comparator description to use in assertion messages.
-   */
+  /// Creates a new [ComparatorBasedComparisonStrategy] specifying the comparison strategy with given
+  /// comparator and comparator description
+  ///
+  /// @param comparator the comparison strategy to use.
+  /// @param comparatorDescription the comparator description to use in assertion messages.
   public ComparatorBasedComparisonStrategy(@SuppressWarnings("rawtypes") Comparator comparator,
                                            String comparatorDescription) {
     this.comparator = comparator;
     this.comparatorDescription = comparatorDescription;
   }
 
-  /**
-   * Returns true if given {@link Iterable} contains given value according to {@link #comparator}, false otherwise.<br>
-   * If given {@link Iterable} is null or empty, return false.
-   *
-   * @param iterable the {@link Iterable} to search value in
-   * @param value the object to look for in given {@link Iterable}
-   * @return true if given {@link Iterable} contains given value according to {@link #comparator}, false otherwise.
-   */
+  /// Returns true if given [Iterable] contains given value according to [#comparator], false otherwise.
+  /// If given [Iterable] is null or empty, return false.
+  ///
+  /// @param iterable the [Iterable] to search value in
+  /// @param value the object to look for in given [Iterable]
+  /// @return true if given [Iterable] contains given value according to [#comparator], false otherwise.
   @Override
   @SuppressWarnings("unchecked")
   public boolean iterableContains(Iterable<?> iterable, Object value) {
@@ -89,14 +81,12 @@ public class ComparatorBasedComparisonStrategy extends AbstractComparisonStrateg
     return false;
   }
 
-  /**
-   * Look for given value in given {@link Iterable} according to the {@link Comparator}, if value is found it is removed
-   * from it.<br>
-   * Does nothing if given {@link Iterable} is null (meaning no exception thrown).
-   *
-   * @param iterable the {@link Iterable} we want remove value from
-   * @param value object to remove from given {@link Iterable}
-   */
+  /// Look for given value in given [Iterable] according to the [Comparator], if value is found it is removed
+  /// from it.
+  /// Does nothing if given [Iterable] is null (meaning no exception thrown).
+  ///
+  /// @param iterable the [Iterable] we want remove value from
+  /// @param value object to remove from given [Iterable]
   @Override
   @SuppressWarnings("unchecked")
   public void iterableRemoves(Iterable<?> iterable, Object value) {
@@ -127,14 +117,12 @@ public class ComparatorBasedComparisonStrategy extends AbstractComparisonStrateg
     }
   }
 
-  /**
-   * Returns true if actual and other are equal according to {@link #comparator}, false otherwise.<br>
-   * Handles the cases where one of the parameter is null so that internal {@link #comparator} does not have too.
-   *
-   * @param actual the object to compare to other
-   * @param other the object to compare to actual
-   * @return true if actual and other are equal according to {@link #comparator}, false otherwise.
-   */
+  /// Returns true if actual and other are equal according to [#comparator], false otherwise.
+  /// Handles the cases where one of the parameter is null so that internal [#comparator] does not have too.
+  ///
+  /// @param actual the object to compare to other
+  /// @param other the object to compare to actual
+  /// @return true if actual and other are equal according to [#comparator], false otherwise.
   @Override
   @SuppressWarnings("unchecked")
   public boolean areEqual(Object actual, Object other) {
@@ -143,13 +131,11 @@ public class ComparatorBasedComparisonStrategy extends AbstractComparisonStrateg
     return comparator.compare(actual, other) == 0;
   }
 
-  /**
-   * Returns any duplicate elements from the given {@link Iterable} according to {@link #comparator}.
-   *
-   * @param iterable the given {@link Iterable} we want to extract duplicate elements.
-   * @return an {@link Iterable} containing the duplicate elements of the given one. If no duplicates are found, an
-   *         empty {@link Iterable} is returned.
-   */
+  /// Returns any duplicate elements from the given [Iterable] according to [#comparator].
+  ///
+  /// @param iterable the given [Iterable] we want to extract duplicate elements.
+  /// @return an [Iterable] containing the duplicate elements of the given one. If no duplicates are found, an
+  ///         empty [Iterable] is returned.
   // overridden to write javadoc.
   @Override
   public Iterable<?> duplicatesFrom(Iterable<?> iterable) {
@@ -177,20 +163,16 @@ public class ComparatorBasedComparisonStrategy extends AbstractComparisonStrateg
     return CONFIGURATION_PROVIDER.representation().toStringOf(this);
   }
 
-  /**
-   * Returns the configured comparator.
-   *
-   * @return the comparator
-   */
+  /// Returns the configured comparator.
+  ///
+  /// @return the comparator
   public Comparator<?> getComparator() {
     return comparator;
   }
 
-  /**
-   * Returns the configured comparator description.
-   *
-   * @return the comparator description
-   */
+  /// Returns the configured comparator description.
+  ///
+  /// @return the comparator description
   public String getComparatorDescription() {
     return comparatorDescription;
   }

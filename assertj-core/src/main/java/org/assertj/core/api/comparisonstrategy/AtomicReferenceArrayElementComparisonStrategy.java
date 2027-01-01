@@ -23,20 +23,16 @@ import java.util.concurrent.atomic.AtomicReferenceArray;
 
 import org.assertj.core.presentation.Representation;
 
-/**
- * Comparison strategy using a comparator for atomic reference array elements.
- *
- * @param <T> the array element type
- */
+/// Comparison strategy using a comparator for atomic reference array elements.
+///
+/// @param <T> the array element type
 public class AtomicReferenceArrayElementComparisonStrategy<T> extends StandardComparisonStrategy {
 
   private final Comparator<? super T> elementComparator;
 
-  /**
-   * Creates a comparison strategy using the given element comparator.
-   *
-   * @param elementComparator the element comparator
-   */
+  /// Creates a comparison strategy using the given element comparator.
+  ///
+  /// @param elementComparator the element comparator
   public AtomicReferenceArrayElementComparisonStrategy(Comparator<? super T> elementComparator) {
     this.elementComparator = elementComparator;
   }

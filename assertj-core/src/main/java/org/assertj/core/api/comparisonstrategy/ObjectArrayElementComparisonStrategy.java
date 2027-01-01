@@ -22,20 +22,16 @@ import java.util.Comparator;
 
 import org.assertj.core.presentation.Representation;
 
-/**
- * Comparison strategy applying a comparator to object array elements.
- *
- * @param <T> the element type
- */
+/// Comparison strategy applying a comparator to object array elements.
+///
+/// @param <T> the element type
 public class ObjectArrayElementComparisonStrategy<T> extends StandardComparisonStrategy {
 
   private final Comparator<? super T> elementComparator;
 
-  /**
-   * Creates a strategy using the given element comparator.
-   *
-   * @param elementComparator the element comparator
-   */
+  /// Creates a strategy using the given element comparator.
+  ///
+  /// @param elementComparator the element comparator
   public ObjectArrayElementComparisonStrategy(Comparator<? super T> elementComparator) {
     this.elementComparator = elementComparator;
   }

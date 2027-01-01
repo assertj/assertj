@@ -13,9 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-/**
- * AssertJ extension for Guava assertions.
- */
+/// AssertJ extension for Guava assertions.
 module org.assertj.guava {
   requires transitive org.assertj.core;
   requires com.google.common;

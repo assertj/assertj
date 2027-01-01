@@ -13,9 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-/**
- * Helpful assertions for the JVM.
- */
+/// Helpful assertions for the JVM.
 module org.assertj.core {
   // AssertJ Core's package API
   exports org.assertj.core.annotation;

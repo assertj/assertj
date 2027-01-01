@@ -23,30 +23,24 @@ import java.util.TreeSet;
 import org.assertj.core.util.Objects;
 import org.assertj.core.util.Streams;
 
-/**
- * Implements {@link ComparisonStrategy} contract with a comparison strategy based on
- * {@link java.util.Objects#deepEquals(Object, Object)} method, it is also based on {@link Comparable#compareTo(Object)} when Object
- * are {@link Comparable} method.
- *
- * @author Joel Costigliola
- */
+/// Implements [ComparisonStrategy] contract with a comparison strategy based on
+/// [java.util.Objects#deepEquals(Object, Object)] method, it is also based on [Comparable#compareTo(Object)] when
+/// Object are [Comparable] method.
+///
+/// @author Joel Costigliola
 public class StandardComparisonStrategy extends AbstractComparisonStrategy {
 
   private static final StandardComparisonStrategy INSTANCE = new StandardComparisonStrategy();
 
-  /**
-   * Returns the singleton instance of this class.
-   *
-   * @return the singleton instance of this class.
-   */
+  /// Returns the singleton instance of this class.
+  ///
+  /// @return the singleton instance of this class.
   public static StandardComparisonStrategy instance() {
     return INSTANCE;
   }
 
-  /**
-   * Creates a new <code>{@link StandardComparisonStrategy}</code>, comparison strategy being based on
-   * {@link java.util.Objects#deepEquals(Object, Object)}.
-   */
+  /// Creates a new [StandardComparisonStrategy], comparison strategy being based on
+  /// [java.util.Objects#deepEquals(Object, Object)].
   protected StandardComparisonStrategy() {
     // empty
   }
@@ -61,21 +55,17 @@ public class StandardComparisonStrategy extends AbstractComparisonStrategy {
     });
   }
 
-  /**
-   * Returns {@code true} if the arguments are deeply equal to each other, {@code false} otherwise.
-   * <p>
-   * It mimics the behavior of {@link java.util.Objects#deepEquals(Object, Object)}, but without performing a reference
-   * check between the two arguments. According to {@code deepEquals} javadoc, the reference check should be delegated
-   * to the {@link Object#equals equals} method of the first argument, but this is not happening. Bug JDK-8196069 also
-   * mentions this gap.
-   *
-   * @param actual the object to compare to {@code other}
-   * @param other the object to compare to {@code actual}
-   * @return {@code true} if the arguments are deeply equal to each other, {@code false} otherwise
-   *
-   * @see <a href="https://bugs.java.com/bugdatabase/view_bug.do?bug_id=8196069">JDK-8196069</a>
-   *
-   */
+  /// Returns `true` if the arguments are deeply equal to each other, `false` otherwise.
+  ///
+  /// It mimics the behavior of [java.util.Objects#deepEquals(Object, Object)], but without performing a reference
+  /// check between the two arguments. According to `deepEquals` javadoc, the reference check should be delegated
+  /// to the [equals][Object#equals] method of the first argument, but this is not happening. Bug JDK-8196069 also
+  /// mentions this gap.
+  ///
+  /// @param actual the object to compare to `other`
+  /// @param other the object to compare to `actual`
+  /// @return `true` if the arguments are deeply equal to each other, `false` otherwise
+  /// @see <a href="https://bugs.java.com/bugdatabase/view_bug.do?bug_id=8196069">JDK-8196069</a>
   @Override
   public boolean areEqual(Object actual, Object other) {
     if (actual == null) return other == null;
@@ -109,16 +99,14 @@ public class StandardComparisonStrategy extends AbstractComparisonStrategy {
     return actual.equals(other);
   }
 
-  /**
-   * Returns true if given {@link Iterable} contains given value based on {@link java.util.Objects#deepEquals(Object, Object)},
-   * false otherwise.<br>
-   * If given {@link Iterable} is null, return false.
-   *
-   * @param iterable the {@link Iterable} to search value in
-   * @param value the object to look for in given {@link Iterable}
-   * @return true if given {@link Iterable} contains given value based on {@link java.util.Objects#deepEquals(Object, Object)},
-   *         false otherwise.
-   */
+  /// Returns true if given [Iterable] contains given value based on [java.util.Objects#deepEquals(Object, Object)],
+  /// false otherwise.
+  /// If given [Iterable] is null, return false.
+  ///
+  /// @param iterable the [Iterable] to search value in
+  /// @param value the object to look for in given [Iterable]
+  /// @return true if given [Iterable] contains given value based on [java.util.Objects#deepEquals(Object, Object)],
+  ///         false otherwise.
   @Override
   public boolean iterableContains(Iterable<?> iterable, Object value) {
     if (iterable == null) {
@@ -127,9 +115,7 @@ public class StandardComparisonStrategy extends AbstractComparisonStrategy {
     return Streams.stream(iterable).anyMatch(object -> areEqual(object, value));
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public void iterableRemoves(Iterable<?> iterable, Object value) {
     if (iterable == null) {
@@ -148,9 +134,7 @@ public class StandardComparisonStrategy extends AbstractComparisonStrategy {
     }
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public void iterablesRemoveFirst(Iterable<?> iterable, Object value) {
     if (iterable == null) {
@@ -165,14 +149,12 @@ public class StandardComparisonStrategy extends AbstractComparisonStrategy {
     }
   }
 
-  /**
-   * Returns any duplicate elements from the given collection according to {@link java.util.Objects#deepEquals(Object, Object)}
-   * comparison strategy.
-   *
-   * @param iterable the given {@link Iterable} we want to extract duplicate elements.
-   * @return an {@link Iterable} containing the duplicate elements of the given one. If no duplicates are found, an
-   *         empty {@link Iterable} is returned.
-   */
+  /// Returns any duplicate elements from the given collection according to
+  /// [java.util.Objects#deepEquals(Object, Object)] comparison strategy.
+  ///
+  /// @param iterable the given [Iterable] we want to extract duplicate elements.
+  /// @return an [Iterable] containing the duplicate elements of the given one. If no duplicates are found, an
+  ///         empty [Iterable] is returned.
   // overridden to write Javadoc.
   @Override
   public Iterable<?> duplicatesFrom(Iterable<?> iterable) {
