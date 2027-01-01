@@ -286,57 +286,66 @@ public interface WithAssertions extends InstanceOfAssertFactories {
     return Assertions.assertThat(actual);
   }
 
-  /**
-   * Returns the given assertion. This method improves code readability by surrounding the given assertion with
-   * <code>assertThat</code>.
-   * <p>
-   * Consider for example the following MyButton and MyButtonAssert classes:
-   * <pre><code class='java'> public class MyButton extends JButton {
-   *
-   *   private boolean blinking;
-   *
-   *   public boolean isBlinking() { return this.blinking; }
-   *
-   *   public void setBlinking(boolean blink) { this.blinking = blink; }
-   *
-   * }
-   *
-   * private static class MyButtonAssert implements AssertDelegateTarget {
-   *
-   *   private MyButton button;
-   *   MyButtonAssert(MyButton button) { this.button = button; }
-   *
-   *   void isBlinking() {
-   *     // standard assertion from core Assertions.assertThat
-   *     assertThat(button.isBlinking()).isTrue();
-   *   }
-   *
-   *   void isNotBlinking() {
-   *     // standard assertion from core Assertions.assertThat
-   *     assertThat(button.isBlinking()).isFalse();
-   *   }
-   * }</code></pre>
-   *
-   * As MyButtonAssert implements AssertDelegateTarget, you can use <code>assertThat(buttonAssert).isBlinking();</code>
-   * instead of <code>buttonAssert.isBlinking();</code> to have easier to read assertions:
-   * <pre><code class='java'> {@literal @}Test
-   * public void AssertDelegateTarget_example() {
-   *
-   *   MyButton button = new MyButton();
-   *   MyButtonAssert buttonAssert = new MyButtonAssert(button);
-   *
-   *   // you can encapsulate MyButtonAssert assertions methods within assertThat
-   *   assertThat(buttonAssert).isNotBlinking(); // same as : buttonAssert.isNotBlinking();
-   *
-   *   button.setBlinking(true);
-   *
-   *   assertThat(buttonAssert).isBlinking(); // same as : buttonAssert.isBlinking();
-   * }</code></pre>
-   *
-   * @param <T> the generic type of the user-defined assert.
-   * @param assertion the assertion to return.
-   * @return the given assertion.
-   */
+  /// Returns the given assertion. This method improves code readability by surrounding the given assertion with
+  /// `assertThat`.
+  ///
+  /// Consider for example the following MyButton and MyButtonAssert classes:
+  /// ```java
+  /// public class MyButton extends JButton {
+  ///
+  ///   private boolean blinking;
+  ///
+  ///   public boolean isBlinking() {
+  ///     return this.blinking;
+  ///   }
+  ///
+  ///   public void setBlinking(boolean blink) {
+  ///     this.blinking = blink;
+  ///   }
+  ///
+  /// }
+  ///
+  /// private static class MyButtonAssert implements AssertDelegateTarget {
+  ///
+  ///   private MyButton button;
+  /// 
+  ///   MyButtonAssert(MyButton button) {
+  ///     this.button = button;
+  ///   }
+  ///
+  ///   void isBlinking() {
+  ///     // standard assertion from core Assertions.assertThat
+  ///     assertThat(button.isBlinking()).isTrue();
+  ///   }
+  ///
+  ///   void isNotBlinking() {
+  ///     // standard assertion from core Assertions.assertThat
+  ///     assertThat(button.isBlinking()).isFalse();
+  ///   }
+  /// }
+  /// ```
+  ///
+  /// As MyButtonAssert implements AssertDelegateTarget, you can use `assertThat(buttonAssert).isBlinking();`
+  /// instead of `buttonAssert.isBlinking();` to have easier to read assertions:
+  /// ```java annotated
+  /// @Test
+  /// public void AssertDelegateTarget_example() {
+  ///
+  ///   MyButton button = new MyButton();
+  ///   MyButtonAssert buttonAssert = new MyButtonAssert(button);
+  ///
+  ///   // you can encapsulate MyButtonAssert assertions methods within assertThat
+  ///   assertThat(buttonAssert).isNotBlinking(); // same as : buttonAssert.isNotBlinking();
+  ///
+  ///   button.setBlinking(true);
+  ///
+  ///   assertThat(buttonAssert).isBlinking(); // same as : buttonAssert.isBlinking();
+  /// }
+  /// ```
+  ///
+  /// @param <T> the generic type of the user-defined assert.
+  /// @param assertion the assertion to return.
+  /// @return the given assertion.
   default <T extends AssertDelegateTarget> T assertThat(final T assertion) {
     return Assertions.assertThat(assertion);
   }
@@ -742,65 +751,71 @@ public interface WithAssertions extends InstanceOfAssertFactories {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link FactoryBasedNavigableIterableAssert}</code> allowing to navigate to any {@code Iterable} element
-   * in order to perform assertions on it.
-   * <p>
-   * Navigational methods provided:<ul>
-   * <li>{@link AbstractIterableAssert#first() first()}</li>
-   * <li>{@link AbstractIterableAssert#last() last()}</li>
-   * <li>{@link AbstractIterableAssert#element(int) element(index)}</li>
-   * <li>{@link AbstractIterableAssert#elements(int...) elements(int...)}</li>
-   * </ul>
-   * <p>
-   * The available assertions after navigating to an element depend on the {@code ELEMENT_ASSERT} parameter of the given
-   * {@link AssertFactory AssertFactory&lt;ELEMENT, ELEMENT_ASSERT&gt;} (AssertJ can't figure it out because of Java type erasure).
-   * <p>
-   * Example with {@code String} element assertions:
-   * <pre><code class='java'> Iterable&lt;String&gt; hobbits = newHashSet("frodo", "sam", "pippin");
-   *
-   * // build an AssertFactory for StringAssert (much nicer with Java 8 lambdas)
-   * AssertFactory&lt;String, StringAssert&gt; stringAssertFactory = new AssertFactory&lt;String, StringAssert&gt;() {
-   *   {@literal @}Override
-   *   public StringAssert createAssert(String string) {
-   *     return new StringAssert(string);
-   *   }
-   * };
-   *
-   * // assertion succeeds with String assertions chained after first()
-   * assertThat(hobbits, stringAssertFactory).first()
-   *                                         .startsWith("fro")
-   *                                         .endsWith("do");</code></pre>
-   *
-   * @param <ACTUAL> The actual type
-   * @param <ELEMENT> The actual elements type
-   * @param <ELEMENT_ASSERT> The actual elements AbstractAssert type
-   * @param actual the actual value.
-   * @param assertFactory the factory used to create the elements assert instance.
-   * @return the created assertion object.
-   * @deprecated
-   * This was added to help create type-specific assertions for the elements of an {@link Iterable} instance.
-   * However, there are better ways to reach the same goal.
-   * <p>
-   * The preferred way is to use navigation method overload that expects an {@link InstanceOfAssertFactory} parameter.
-   * For example, one of them is
-   * {@link AbstractIterableAssert#first(InstanceOfAssertFactory) first(InstanceOfAssertFactory)}:
-   * <pre><code class='java'>assertThat(hobbits).first(STRING) // static import of InstanceOfAssertFactories.STRING
-   *                    .startsWith("fro")
-   *                    .endsWith("do");</code></pre>
-   *
-   * Its main advantage is easier discoverability and the use of {@code InstanceOfAssertFactory}, which is the
-   * preferred way to create type-specific assertions in AssertJ API.
-   * <p>
-   * Otherwise, the element assertion factory can be configured on the assertion object via
-   * {@link AbstractIterableAssert#withElementAssert(AssertFactory) withElementAssert}:
-   * <pre><code class='java'>assertThat(hobbits).withElementAssert(Assertions::assertThat)
-   *                   .first()
-   *                   .startsWith("fro")
-   *                   .endsWith("do");</code></pre>
-   *
-   * This ensures that all navigation methods return element-specific assertions without needing additional parameters.
-   */
+  /// Creates a new instance of [FactoryBasedNavigableIterableAssert] allowing to navigate to any `Iterable` element
+  /// in order to perform assertions on it.
+  ///
+  /// Navigational methods provided:
+  ///
+  /// - [first()][AbstractIterableAssert#first()]
+  /// - [last()][AbstractIterableAssert#last()]
+  /// - [element(index)][AbstractIterableAssert#element(int)]
+  /// - [elements(int...)][AbstractIterableAssert#elements(int...)]
+  ///
+  /// The available assertions after navigating to an element depend on the `ELEMENT_ASSERT` parameter of the given
+  /// [AssertFactory\<ELEMENT, ELEMENT_ASSERT>][AssertFactory] (AssertJ can't figure it out because of Java type
+  /// erasure).
+  ///
+  /// Example with `String` element assertions:
+  /// ```java annotated
+  /// Iterable<String> hobbits = newHashSet("frodo", "sam", "pippin");
+  ///
+  /// // build an AssertFactory for StringAssert (much nicer with Java 8 lambdas)
+  /// AssertFactory<String, StringAssert> stringAssertFactory = new AssertFactory<String, StringAssert>() {
+  ///   @Override
+  ///   public StringAssert createAssert(String string) {
+  ///     return new StringAssert(string);
+  ///   }
+  /// };
+  ///
+  /// // assertion succeeds with String assertions chained after first()
+  /// assertThat(hobbits, stringAssertFactory).first()
+  ///                                         .startsWith("fro")
+  ///                                         .endsWith("do");
+  /// ```
+  ///
+  /// This was added to help create type-specific assertions for the elements of an [Iterable] instance.
+  /// However, there are better ways to reach the same goal.
+  ///
+  /// The preferred way is to use navigation method overload that expects an [InstanceOfAssertFactory] parameter.
+  /// For example, one of them is
+  /// [first(InstanceOfAssertFactory)][AbstractIterableAssert#first(InstanceOfAssertFactory)]:
+  /// ```java
+  /// assertThat(hobbits).first(STRING) // static import of InstanceOfAssertFactories.STRING
+  ///                    .startsWith("fro")
+  ///                    .endsWith("do");
+  /// ```
+  ///
+  /// Its main advantage is easier discoverability and the use of `InstanceOfAssertFactory`, which is the
+  /// preferred way to create type-specific assertions in AssertJ API.
+  ///
+  /// Otherwise, the element assertion factory can be configured on the assertion object via
+  /// [withElementAssert][AbstractIterableAssert#withElementAssert(AssertFactory)]:
+  /// ```java
+  /// assertThat(hobbits).withElementAssert(Assertions::assertThat)
+  ///                    .first()
+  ///                    .startsWith("fro")
+  ///                    .endsWith("do");
+  /// ```
+  ///
+  /// This ensures that all navigation methods return element-specific assertions without needing additional parameters.
+  ///
+  /// @param <ACTUAL> The actual type
+  /// @param <ELEMENT> The actual elements type
+  /// @param <ELEMENT_ASSERT> The actual elements AbstractAssert type
+  /// @param actual the actual value.
+  /// @param assertFactory the factory used to create the elements assert instance.
+  /// @return the created assertion object.
+  /// @deprecated use [AbstractIterableAssert#withElementAssert(AssertFactory)] instead.
   @Deprecated
   default <ACTUAL extends Iterable<? extends ELEMENT>, ELEMENT, ELEMENT_ASSERT extends AbstractAssert<ELEMENT_ASSERT, ELEMENT>> FactoryBasedNavigableIterableAssert<?, ACTUAL, ELEMENT, ELEMENT_ASSERT> assertThat(Iterable<? extends ELEMENT> actual,
                                                                                                                                                                                                                    AssertFactory<ELEMENT, ELEMENT_ASSERT> assertFactory) {
@@ -1219,65 +1234,71 @@ public interface WithAssertions extends InstanceOfAssertFactories {
     return Assertions.assertThat(actual, assertClass);
   }
 
-  /**
-   * Creates a new instance of <code>{@link FactoryBasedNavigableListAssert}</code> allowing to navigate to any {@code List} element
-   * in order to perform assertions on it.
-   * <p>
-   * Navigational methods provided:<ul>
-   * <li>{@link AbstractIterableAssert#first() first()}</li>
-   * <li>{@link AbstractIterableAssert#last() last()}</li>
-   * <li>{@link AbstractIterableAssert#element(int) element(index)}</li>
-   * <li>{@link AbstractIterableAssert#elements(int...) elements(int...)}</li>
-   * </ul>
-   * <p>
-   * The available assertions after navigating to an element depend on the {@code ELEMENT_ASSERT} parameter of the given
-   * {@link AssertFactory AssertFactory&lt;ELEMENT, ELEMENT_ASSERT&gt;} (AssertJ can't figure it out because of Java type erasure).
-   * <p>
-   * Example with {@code String} element assertions:
-   * <pre><code class='java'> List&lt;String&gt; hobbits = List.of("frodo", "sam", "pippin");
-   *
-   * // build an AssertFactory for StringAssert (much nicer with Java 8 lambdas)
-   * AssertFactory&lt;String, StringAssert&gt; stringAssertFactory = new AssertFactory&lt;String, StringAssert&gt;() {
-   *   {@literal @}Override
-   *   public StringAssert createAssert(String string) {
-   *     return new StringAssert(string);
-   *   }
-   * };
-   *
-   * // assertion succeeds with String assertions chained after first()
-   * assertThat(hobbits, stringAssertFactory).first()
-   *                                         .startsWith("fro")
-   *                                         .endsWith("do");</code></pre>
-   *
-   * @param <ACTUAL> The actual type
-   * @param <ELEMENT> The actual elements type
-   * @param <ELEMENT_ASSERT> The actual elements AbstractAssert type
-   * @param actual the actual value.
-   * @param assertFactory the factory used to create the elements assert instance.
-   * @return the created assertion object.
-   * @deprecated
-   * This was added to help create type-specific assertions for the elements of a {@link List} instance.
-   * However, there are better ways to reach the same goal.
-   * <p>
-   * The preferred way is to use navigation method overload that expects an {@link InstanceOfAssertFactory} parameter.
-   * For example, one of them is
-   * {@link AbstractListAssert#first(InstanceOfAssertFactory) first(InstanceOfAssertFactory)}:
-   * <pre><code class='java'>assertThat(hobbits).first(STRING) // static import of InstanceOfAssertFactories.STRING
-   *                    .startsWith("fro")
-   *                    .endsWith("do");</code></pre>
-   *
-   * Its main advantage is easier discoverability and the use of {@code InstanceOfAssertFactory}, which is the
-   * preferred way to create type-specific assertions in AssertJ API.
-   * <p>
-   * Otherwise, the element assertion factory can be configured on the assertion object via
-   * {@link AbstractListAssert#withElementAssert(AssertFactory) withElementAssert}:
-   * <pre><code class='java'>assertThat(hobbits).withElementAssert(Assertions::assertThat)
-   *                   .first()
-   *                   .startsWith("fro")
-   *                   .endsWith("do");</code></pre>
-   *
-   * This ensures that all navigation methods return element-specific assertions without needing additional parameters.
-   */
+  /// Creates a new instance of [FactoryBasedNavigableListAssert] allowing to navigate to any `List` element
+  /// in order to perform assertions on it.
+  ///
+  /// Navigational methods provided:
+  ///
+  /// - [first()][AbstractIterableAssert#first()]
+  /// - [last()][AbstractIterableAssert#last()]
+  /// - [element(index)][AbstractIterableAssert#element(int)]
+  /// - [elements(int...)][AbstractIterableAssert#elements(int...)]
+  ///
+  /// The available assertions after navigating to an element depend on the `ELEMENT_ASSERT` parameter of the given
+  /// [AssertFactory\<ELEMENT, ELEMENT_ASSERT>][AssertFactory] (AssertJ can't figure it out because of Java type
+  /// erasure).
+  ///
+  /// Example with `String` element assertions:
+  /// ```java annotated
+  /// List<String> hobbits = List.of("frodo", "sam", "pippin");
+  ///
+  /// // build an AssertFactory for StringAssert (much nicer with Java 8 lambdas)
+  /// AssertFactory<String, StringAssert> stringAssertFactory = new AssertFactory<String, StringAssert>() {
+  ///   @Override
+  ///   public StringAssert createAssert(String string) {
+  ///     return new StringAssert(string);
+  ///   }
+  /// };
+  ///
+  /// // assertion succeeds with String assertions chained after first()
+  /// assertThat(hobbits, stringAssertFactory).first()
+  ///                                         .startsWith("fro")
+  ///                                         .endsWith("do");
+  /// ```
+  ///
+  /// This was added to help create type-specific assertions for the elements of a [List] instance.
+  /// However, there are better ways to reach the same goal.
+  ///
+  /// The preferred way is to use navigation method overload that expects an [InstanceOfAssertFactory] parameter.
+  /// For example, one of them is
+  /// [first(InstanceOfAssertFactory)][AbstractListAssert#first(InstanceOfAssertFactory)]:
+  /// ```java
+  /// assertThat(hobbits).first(STRING) // static import of InstanceOfAssertFactories.STRING
+  ///                    .startsWith("fro")
+  ///                    .endsWith("do");
+  /// ```
+  ///
+  /// Its main advantage is easier discoverability and the use of `InstanceOfAssertFactory`, which is the
+  /// preferred way to create type-specific assertions in AssertJ API.
+  ///
+  /// Otherwise, the element assertion factory can be configured on the assertion object via
+  /// [withElementAssert][AbstractListAssert#withElementAssert(AssertFactory)]:
+  /// ```java
+  /// assertThat(hobbits).withElementAssert(Assertions::assertThat)
+  ///                    .first()
+  ///                    .startsWith("fro")
+  ///                    .endsWith("do");
+  /// ```
+  ///
+  /// This ensures that all navigation methods return element-specific assertions without needing additional parameters.
+  ///
+  /// @param <ACTUAL> The actual type
+  /// @param <ELEMENT> The actual elements type
+  /// @param <ELEMENT_ASSERT> The actual elements AbstractAssert type
+  /// @param actual the actual value.
+  /// @param assertFactory the factory used to create the elements assert instance.
+  /// @return the created assertion object.
+  /// @deprecated use [AbstractListAssert#withElementAssert(AssertFactory)] instead.
   @Deprecated
   default <ACTUAL extends List<? extends ELEMENT>, ELEMENT, ELEMENT_ASSERT extends AbstractAssert<ELEMENT_ASSERT, ELEMENT>> FactoryBasedNavigableListAssert<?, ACTUAL, ELEMENT, ELEMENT_ASSERT> assertThat(List<? extends ELEMENT> actual,
                                                                                                                                                                                                            AssertFactory<ELEMENT, ELEMENT_ASSERT> assertFactory) {
@@ -2696,71 +2717,75 @@ public interface WithAssertions extends InstanceOfAssertFactories {
     return Assertions.assertThat(offsetDateTime);
   }
 
-  /**
-   * Allows to capture and then assert on a {@link Throwable} (easier done with lambdas).
-   * <p>
-   * Example :
-   * <pre><code class='java'>  {@literal @}Test
-   *  public void testException() {
-   *    assertThatThrownBy(() -&gt; { throw new Exception("boom!") }).isInstanceOf(Exception.class)
-   *                                                              .hasMessageContaining("boom");
-   * }</code></pre>
-   *
-   * If the provided {@link ThrowingCallable} does not raise an exception, an error is immediately thrown,
-   * in that case the test description provided with {@link AbstractAssert#as(String, Object...) as(String, Object...)} is not honored.<br>
-   * To use a test description, use {@link #catchThrowable(ThrowingCallable)} as shown below:
-   * <pre><code class='java'> // assertion will fail but "display me" won't appear in the error
-   * assertThatThrownBy(() -&gt; {}).as("display me")
-   *                             .isInstanceOf(Exception.class);
-   *
-   * // assertion will fail AND "display me" will appear in the error
-   * Throwable thrown = catchThrowable(() -&gt; {});
-   * assertThat(thrown).as("display me")
-   *                   .isInstanceOf(Exception.class);</code></pre>
-   *
-   * Alternatively you can also use <code>assertThatCode(ThrowingCallable)</code> for the test description provided
-   * with {@link AbstractAssert#as(String, Object...) as(String, Object...)} to always be honored.
-   *
-   * @param shouldRaiseThrowable The {@link ThrowingCallable} or lambda with the code that should raise the throwable.
-   * @return the created {@link ThrowableAssert}.
-   */
+  /// Allows to capture and then assert on a [Throwable] (easier done with lambdas).
+  ///
+  /// Example :
+  /// ```java annotated
+  /// @Test
+  /// public void testException() {
+  ///   assertThatThrownBy(() -> { throw new Exception("boom!") }).isInstanceOf(Exception.class)
+  ///                                                             .hasMessageContaining("boom");
+  /// }
+  /// ```
+  ///
+  /// If the provided [ThrowingCallable] does not raise an exception, an error is immediately thrown, in that case the
+  /// test description provided with [as(String, Object...)][AbstractAssert#as(String, Object...)] is not honored.
+  /// To use a test description, use [#catchThrowable(ThrowingCallable)] as shown below:
+  /// ```java
+  /// // assertion will fail but "display me" won't appear in the error
+  /// assertThatThrownBy(() -> {}).as("display me")
+  ///                             .isInstanceOf(Exception.class);
+  ///
+  /// // assertion will fail AND "display me" will appear in the error
+  /// Throwable thrown = catchThrowable(() -> {});
+  /// assertThat(thrown).as("display me")
+  ///                   .isInstanceOf(Exception.class);
+  /// ```
+  ///
+  /// Alternatively you can also use `assertThatCode(ThrowingCallable)` for the test description provided
+  /// with [as(String, Object...)][AbstractAssert#as(String, Object...)] to always be honored.
+  ///
+  /// @param shouldRaiseThrowable The [ThrowingCallable] or lambda with the code that should raise the throwable.
+  /// @return the created [ThrowableAssert].
   @CanIgnoreReturnValue
   default AbstractThrowableAssert<?, ? extends Throwable> assertThatThrownBy(final ThrowingCallable shouldRaiseThrowable) {
     return Assertions.assertThatThrownBy(shouldRaiseThrowable);
   }
 
-  /**
-   * Allows to capture and then assert on a {@link Throwable} like {@code assertThatThrownBy(ThrowingCallable)} but this method
-   * let you set the assertion description the same way you do with {@link AbstractAssert#as(String, Object...) as(String, Object...)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> {@literal @}Test
-   *  public void testException() {
-   *    // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
-   *    assertThatThrownBy(() -&gt; { throw new IOException("boom!") }, "Test explosive code")
-   *             .isInstanceOf(IOException.class)
-   *             .hasMessageContaining("boom");
-   * }</code></pre>
-   *
-   * If the provided {@link ThrowingCallable ThrowingCallable} does not raise an exception, an error is immediately thrown.
-   * <p>
-   * The test description provided is honored but not the one with {@link AbstractAssert#as(String, Object...) as(String, Object...)}, example:
-   * <pre><code class='java'> // assertion will fail but "display me" won't appear in the error message
-   * assertThatThrownBy(() -&gt; {}).as("display me")
-   *                             .isInstanceOf(Exception.class);
-   *
-   * // assertion will fail AND "display me" will appear in the error message
-   * assertThatThrownBy(() -&gt; {}, "display me")
-   *                             .isInstanceOf(Exception.class);</code></pre>
-   *
-   * @param shouldRaiseThrowable The {@link ThrowingCallable} or lambda with the code that should raise the throwable.
-   * @param description the new description to set.
-   * @param args optional parameter if description is a format String.
-   *
-   * @return the created {@link ThrowableAssert}.
-   *
-   * @since 3.9.0
-   */
+  /// Allows to capture and then assert on a [Throwable] like `assertThatThrownBy(ThrowingCallable)` but this method let
+  /// you set the assertion description the same way you do with
+  /// [as(String, Object...)][AbstractAssert#as(String, Object...)].
+  ///
+  /// Example:
+  /// ```java annotated
+  /// @Test
+  /// public void testException() {
+  ///   // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
+  ///   assertThatThrownBy(() -> { throw new IOException("boom!") }, "Test explosive code")
+  ///            .isInstanceOf(IOException.class)
+  ///            .hasMessageContaining("boom");
+  /// }
+  /// ```
+  ///
+  /// If the provided [ThrowingCallable][ThrowingCallable] does not raise an exception, an error is immediately thrown.
+  ///
+  /// The test description provided is honored but not the one with
+  /// [as(String, Object...)][AbstractAssert#as(String, Object...)], example:
+  /// ```java
+  /// // assertion will fail but "display me" won't appear in the error message
+  /// assertThatThrownBy(() -> {}).as("display me")
+  ///                             .isInstanceOf(Exception.class);
+  ///
+  /// // assertion will fail AND "display me" will appear in the error message
+  /// assertThatThrownBy(() -> {}, "display me")
+  ///                                           .isInstanceOf(Exception.class);
+  /// ```
+  ///
+  /// @param shouldRaiseThrowable The [ThrowingCallable] or lambda with the code that should raise the throwable.
+  /// @param description the new description to set.
+  /// @param args optional parameter if description is a format String.
+  /// @return the created [ThrowableAssert].
+  /// @since 3.9.0
   @CanIgnoreReturnValue
   default AbstractThrowableAssert<?, ? extends Throwable> assertThatThrownBy(ThrowingCallable shouldRaiseThrowable,
                                                                              String description, Object... args) {
@@ -2865,31 +2890,27 @@ public interface WithAssertions extends InstanceOfAssertFactories {
     return assertThat(actual).satisfies(requirements);
   }
 
-  /**
-   * Allows to catch an {@link Throwable} more easily when used with Java 8 lambdas.
-   *
-   * <p>
-   * This caught {@link Throwable} can then be asserted.
-   * </p>
-   *
-   * <p>
-   * Example:
-   * </p>
-   *
-   * <pre><code class='java'>{@literal @}Test
-   * public void testException() {
-   *   // when
-   *   Throwable thrown = catchThrowable(() -&gt; { throw new Exception("boom!"); });
-   *
-   *   // then
-   *   assertThat(thrown).isInstanceOf(Exception.class)
-   *                     .hasMessageContaining("boom");
-   * } </code></pre>
-   *
-   * @param shouldRaiseThrowable The lambda with the code that should raise the exception.
-   * @return The captured exception or <code>null</code> if none was raised by the callable.
-   * @see #catchThrowableOfType(Class, ThrowingCallable)
-   */
+  /// Allows to catch an [Throwable] more easily when used with Java 8 lambdas.
+  ///
+  /// This caught [Throwable] can then be asserted.
+  ///
+  /// Example:
+  ///
+  /// ```java annotated
+  /// @Test
+  /// public void testException() {
+  ///   // when
+  ///   Throwable thrown = catchThrowable(() -> { throw new Exception("boom!"); });
+  ///
+  ///   // then
+  ///   assertThat(thrown).isInstanceOf(Exception.class)
+  ///                     .hasMessageContaining("boom");
+  /// }
+  /// ```
+  ///
+  /// @param shouldRaiseThrowable The lambda with the code that should raise the exception.
+  /// @return The captured exception or `null` if none was raised by the callable.
+  /// @see #catchThrowableOfType(Class, ThrowingCallable)
   default Throwable catchThrowable(final ThrowingCallable shouldRaiseThrowable) {
     return Assertions.catchThrowable(shouldRaiseThrowable);
   }
@@ -3633,53 +3654,53 @@ public interface WithAssertions extends InstanceOfAssertFactories {
     return Assertions.linesOf(url, charsetName);
   }
 
-  /**
-   * Register a {@link Representation} that will be used in all following assertions.
-   * <p>
-   * {@link Representation} are used to format types in assertions error messages.
-   * <p>
-   * An alternative way of using a different representation is to register one as a service,
-   * this approach is described in {@link Representation}, it requires more work than this method
-   * but has the advantage of not having to do anything in your tests and it would be applied to all the tests globally
-   * <p>
-   * Example :
-   * <pre><code class='java'> private class Example {}
-   *
-   * private class CustomRepresentation extends StandardRepresentation {
-   *
-   *   // override needed to hook specific formatting
-   *   {@literal @}Override
-   *   public String toStringOf(Object o) {
-   *     if (o instanceof Example) return "Example";
-   *     // fallback to default formatting.
-   *     return super.toStringOf(o);
-   *   }
-   *
-   *   // change String representation
-   *   {@literal @}Override
-   *   protected String toStringOf(String s) {
-   *     return "$" + s + "$";
-   *   }
-   * }
-   *
-   * Assertions.useRepresentation(new CustomRepresentation());
-   *
-   * // this assertion fails ...
-   * assertThat(new Example()).isNull();
-   * // ... with error :
-   * // "expected:&lt;[null]&gt; but was:&lt;[Example]&gt;"
-   *
-   * // this one fails ...
-   * assertThat("foo").startsWith("bar");
-   * // ... with error :
-   * // Expecting:
-   * //   &lt;$foo$&gt;
-   * // to start with:
-   * //   &lt;$bar$&gt;</code></pre>
-   *
-   * @param customRepresentation the {@link Representation} to use
-   * @since 3.9.0
-   */
+  /// Register a [Representation] that will be used in all following assertions.
+  ///
+  /// [Representation] are used to format types in assertions error messages.
+  ///
+  /// An alternative way of using a different representation is to register one as a service,
+  /// this approach is described in [Representation], it requires more work than this method
+  /// but has the advantage of not having to do anything in your tests and it would be applied to all the tests globally
+  ///
+  /// Example :
+  /// ```java annotated
+  /// private class Example {}
+  ///
+  /// private class CustomRepresentation extends StandardRepresentation {
+  ///
+  ///   // override needed to hook specific formatting
+  ///   @Override
+  ///   public String toStringOf(Object o) {
+  ///     if (o instanceof Example) return "Example";
+  ///     // fallback to default formatting.
+  ///     return super.toStringOf(o);
+  ///   }
+  ///
+  ///   // change String representation
+  ///   @Override
+  ///   protected String toStringOf(String s) {
+  ///     return "$" + s + "$";
+  ///   }
+  /// }
+  ///
+  /// Assertions.useRepresentation(new CustomRepresentation());
+  ///
+  /// // this assertion fails ...
+  /// assertThat(new Example()).isNull();
+  /// // ... with error :
+  /// // "expected:<[null]> but was:<[Example]>"
+  ///
+  /// // this one fails ...
+  /// assertThat("foo").startsWith("bar");
+  /// // ... with error :
+  /// // Expecting:
+  /// //   <$foo$>
+  /// // to start with:
+  /// //   <$bar$>
+  /// ```
+  ///
+  /// @param customRepresentation the [Representation] to use
+  /// @since 3.9.0
   default void useRepresentation(Representation customRepresentation) {
     Assertions.useRepresentation(customRepresentation);
   }

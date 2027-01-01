@@ -18,31 +18,29 @@ package org.assertj.core.matcher;
 import org.assertj.core.util.Throwables;
 import org.hamcrest.BaseMatcher;
 import org.hamcrest.Description;
-import org.hamcrest.Matcher;
 
-/**
- * Generic Hamcrest {@link Matcher} that reuses AssertJ assertions.
- * <p>
- * Overriding classes should only implement {@link AssertionMatcher#assertion(Object)} method as  
- * {@link Matcher#matches(Object)} and {@link Matcher#describeTo(Description)} are provided. 
- * <p>
- * If the matcher fails, the description will contain the stacktrace of the first failed assertion.
- * <p>
- * Example with Mockito:
- * <pre><code class='java'> verify(customerRepository).save(argThat(new AssertionMatcher&lt;Customer&gt;() {
- *     &#64;Override
- *     public void assertion(Customer actual) throws AssertionError {
- *       assertThat(actual).hasName(&quot;John&quot;)
- *                         .hasAge(30);
- *     }
- *   })
- * );</code></pre>
- * 
- * @param <T> the type of the object to test
- *
- * @author Tomasz Kalkosiński
- * @since 2.7.0 / 3.7.0
- */
+/// Generic Hamcrest [org.hamcrest.Matcher] that reuses AssertJ assertions.
+///
+/// Overriding classes should only implement [AssertionMatcher#assertion(Object)] method as
+/// [org.hamcrest.Matcher#matches(Object)] and [org.hamcrest.Matcher#describeTo(Description)] are provided.
+///
+/// If the matcher fails, the description will contain the stacktrace of the first failed assertion.
+///
+/// Example with Mockito:
+/// ```java annotated
+/// verify(customerRepository).save(argThat(new AssertionMatcher<Customer>() {
+///     @Override
+///     public void assertion(Customer actual) throws AssertionError {
+///       assertThat(actual).hasName("John")
+///                         .hasAge(30);
+///     }
+///   })
+/// );
+/// ```
+///
+/// @author Tomasz Kalkosiński
+/// @param <T> the type of the object to test
+/// @since 2.7.0 / 3.7.0
 public abstract class AssertionMatcher<T> extends BaseMatcher<T> {
   private AssertionError firstError;
 
@@ -60,24 +58,25 @@ public abstract class AssertionMatcher<T> extends BaseMatcher<T> {
     }
   }
 
-  /**
-   * Perform the assertions implemented in this method when the {@link AssertionMatcher} is used as an Hamcrest {@link Matcher}.
-   *
-   * If the matcher fails, the description will contain the stacktrace of the first failed assertion.
-   * <p>
-   * Example with Mockito:
-   * <pre><code class='java'> verify(customerRepository).save(argThat(new AssertionMatcher&lt;Customer&gt;() {
-   *     &#64;Override
-   *     public void assertion(Customer actual) throws AssertionError {
-   *       assertThat(actual).hasName(&quot;John&quot;)
-   *                         .hasAge(30);
-   *     }
-   *   })
-   * );</code></pre>
-   *
-   * @param actual assertion object
-   * @throws AssertionError if the assertion object fails assertion
-   */
+  /// Perform the assertions implemented in this method when the [AssertionMatcher] is used as an Hamcrest
+  /// [org.hamcrest.Matcher].
+  ///
+  /// If the matcher fails, the description will contain the stacktrace of the first failed assertion.
+  ///
+  /// Example with Mockito:
+  /// ```java annotated
+  /// verify(customerRepository).save(argThat(new AssertionMatcher<Customer>() {
+  ///     @Override
+  ///     public void assertion(Customer actual) throws AssertionError {
+  ///       assertThat(actual).hasName("John")
+  ///                         .hasAge(30);
+  ///     }
+  ///   })
+  /// );
+  /// ```
+  ///
+  /// @param actual assertion object
+  /// @throws AssertionError if the assertion object fails assertion
   public abstract void assertion(T actual) throws AssertionError;
 
   /// {@inheritDoc}

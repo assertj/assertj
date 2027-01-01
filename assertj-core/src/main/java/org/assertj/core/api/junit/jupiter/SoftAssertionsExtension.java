@@ -34,9 +34,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import org.assertj.core.annotation.Beta;
 import org.assertj.core.api.AbstractSoftAssertions;
 import org.assertj.core.api.AssertionErrorCollector;
-import org.assertj.core.api.BDDSoftAssertions;
 import org.assertj.core.api.DefaultAssertionErrorCollector;
-import org.assertj.core.api.SoftAssertions;
 import org.assertj.core.api.SoftAssertionsProvider;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
 import org.junit.jupiter.api.extension.AfterTestExecutionCallback;
@@ -55,135 +53,135 @@ import org.junit.platform.commons.annotation.Testable;
 import org.junit.platform.commons.support.HierarchyTraversalMode;
 import org.junit.platform.commons.support.ReflectionSupport;
 
-/**
- * Extension for JUnit Jupiter that provides support for injecting a concrete implementation of {@link SoftAssertionsProvider}
- * into test methods and (since 3.18.0) into test fields annotated with {@code @InjectSoftAssertions}.
- * <p>
- * Two examples of {@code SoftAssertionsProvider}s that come packaged with AssertJ are {@link SoftAssertions} and
- * {@link BDDSoftAssertions}, but custom implementations are also supported as long as they are non-abstract and have a default
- * constructor.
- *
- * <h2>Applicability</h2>
- *
- * <p>
- * In this context, the term "test method" refers to any method annotated with {@code @Test}, {@code @RepeatedTest},
- * {@code @ParameterizedTest}, {@code @TestFactory}, or {@code @TestTemplate}.<br>
- * This extension does not inject {@code SoftAssertionsProvider} arguments into test constructors or lifecycle methods.
- *
- * <h2>Scope</h2>
- *
- * Annotated {@code SoftAssertionsProvider} fields become valid from the `@BeforeEach` lifecycle phase.
- * For parameters, they become valid when the parameter is resolved.<br>
- * In the {@code afterTestExecution} phase (immediately after the test has returned, but before the {@code AfterEach} phase) all
- * collected errors (if any) will be wrapped in a single multiple-failures error.<br>
- * All {@code SoftAssertionsProvider} instances (fields &amp; parameters) created within the scope of the same test method
- * (including its {@code BeforeEach} phase) will share the same state object to collect the failed assertions, so that all
- * assertion failures from all {@link SoftAssertionsProvider}s will be reported in the order that they failed.
- *
- * <h2>Integration with third-party extensions</h2>
- *
- * Sometimes a third-party extension may wish to softly assert something as part of the main test. Or sometimes a third-party
- * extension may be a wrapper around another assertion library (eg, Mockito) and it would be nice for that library's soft
- * assertions to mix well with AssertJ's. This can be achieved through the use of the {@code SoftAssertionExtension}'s API.
- * Calling {@link #getAssertionErrorCollector(ExtensionContext)} will return a handle to the error collector used for the current
- * context into which a third-party extension can directly store its assertion failures. Alternatively, calling
- * {@link #getSoftAssertionsProvider(ExtensionContext, Class) getSoftAssertionsProvider()} will instantiate a
- * {@link SoftAssertionsProvider} for the given context that can then be used to make assertions.
- *
- * <h2>Examples</h2>
- *
- * <h3>Example parameter injection</h3>
- *
- * <pre>
- * <code class='java'> {@literal @}ExtendWith(SoftAssertionsExtension.class)
- * class ExampleTestCase {
- *
- *    {@literal @}InjectSoftAssertions
- *    BDDSoftAssertions bdd;
- *
- *    {@literal @}Test
- *    void multipleFailures(SoftAssertions softly) {
- *       softly.assertThat(2 * 3).isEqualTo(0);
- *       softly.assertThat(Arrays.asList(1, 2)).containsOnly(1);
- *       softly.assertThat(1 + 1).isEqualTo(2);
- *    }
- * }</code>
- * </pre>
- *
- * <h3>Example field injection</h3>
- * <pre><code> {@literal @}ExtendWith(SoftlyExtension.class)
- * public class SoftlyExtensionExample {
- *
- *   // initialized by the SoftlyExtension extension
- *   {@literal @}InjectSoftAssertions
- *   private SoftAssertions soft;
- *
- *   {@literal @}Test
- *   public void chained_soft_assertions_example() {
- *     String name = "Michael Jordan - Bulls";
- *     soft.assertThat(name)
- *         .startsWith("Mi")
- *         .contains("Bulls");
- *     // no need to call softly.assertAll(), this is done by the extension
- *   }
- *
- *   // nested classes test work too
- *   {@literal @}Nested
- *   class NestedExample {
- *
- *     {@literal @}Test
- *     public void football_assertions_example() {
- *       String kylian = "Kylian Mbappé";
- *       soft.assertThat(kylian)
- *           .startsWith("Ky")
- *           .contains("bap");
- *       // no need to call softly.assertAll(), this is done by the extension
- *     }
- *   }
- * } </code></pre>
- *
- * <h3>Example using a mix of field and parameter injection</h3>
- *
- * <pre>
- * <code class='java'> {@literal @}ExtendWith(SoftAssertionsExtension.class)
- * class ExampleTestCase {
- *
- *    {@literal @}InjectSoftAssertions
- *    SoftAssertions softly
- *
- *    {@literal @}Test
- *    void multipleFailures(BDDSoftAssertions bdd) {
- *       bdd.then(2 * 3).isEqualTo(0);
- *       softly.assertThat(Arrays.asList(1, 2)).containsOnly(1);
- *       bdd.then(1 + 1).isEqualTo(2);
- *       // When SoftAssertionsExtension calls assertAll(), the three
- *       // above failures above will be reported in-order.
- *    }
- * }</code>
- * </pre>
- *
- * <h3>Example third-party extension using {@code SoftAssertionsExtension}</h3>
- *
- * <pre>
- * <code class='java'>
- * class ExampleTestCase implements BeforeEachCallback {
- *
- *    {@literal @}Override
- *    public void beforeEach(ExtensionContext context) {
- *      SoftAssertions softly = SoftAssertionsExtension
- *        .getSoftAssertionsProvider(context, SoftAssertions.class);
- *      softly.assertThat(false).isTrue();
- *      // When SoftAssertionsExtension calls assertAll(), the
- *      // above failure will be included in the list of reported failures.
- *    }
- * }</code>
- * </pre>
- *
- * @author Sam Brannen
- * @author Arthur Mita (author of {@link SoftlyExtension})
- * @author Fr Jeremy Krieg
- * @since 3.13
- */
+/// Extension for JUnit Jupiter that provides support for injecting a concrete implementation of
+/// [SoftAssertionsProvider] into test methods and (since 3.18.0) into test fields annotated with
+/// `@InjectSoftAssertions`.
+///
+/// Two examples of `SoftAssertionsProvider`s that come packaged with AssertJ are [org.assertj.core.api.SoftAssertions]
+/// and [org.assertj.core.api.BDDSoftAssertions], but custom implementations are also supported as long as they are
+/// non-abstract and have a default constructor.
+///
+/// ## Applicability
+///
+/// In this context, the term "test method" refers to any method annotated with `@Test`, `@RepeatedTest`,
+/// `@ParameterizedTest`, `@TestFactory`, or `@TestTemplate`.
+/// This extension does not inject `SoftAssertionsProvider` arguments into test constructors or lifecycle methods.
+///
+/// ## Scope
+///
+/// Annotated `SoftAssertionsProvider` fields become valid from the `@BeforeEach` lifecycle phase.
+/// For parameters, they become valid when the parameter is resolved.
+/// In the `afterTestExecution` phase (immediately after the test has returned, but before the `AfterEach` phase) all
+/// collected errors (if any) will be wrapped in a single multiple-failures error.
+/// All `SoftAssertionsProvider` instances (fields & parameters) created within the scope of the same test method
+/// (including its `BeforeEach` phase) will share the same state object to collect the failed assertions, so that all
+/// assertion failures from all [SoftAssertionsProvider]s will be reported in the order that they failed.
+///
+/// ## Integration with third-party extensions
+///
+/// Sometimes a third-party extension may wish to softly assert something as part of the main test. Or sometimes a
+/// third-party extension may be a wrapper around another assertion library (eg, Mockito) and it would be nice for that
+/// library's soft assertions to mix well with AssertJ's. This can be achieved through the use of the
+/// `SoftAssertionExtension`'s API. Calling [#getAssertionErrorCollector(ExtensionContext)] will return a handle to the
+/// error collector used for the current context into which a third-party extension can directly store its assertion
+/// failures. Alternatively, calling [getSoftAssertionsProvider()][#getSoftAssertionsProvider(ExtensionContext, Class)]
+/// will instantiate a [SoftAssertionsProvider] for the given context that can then be used to make assertions.
+///
+/// ## Examples
+///
+/// ### Example parameter injection
+///
+/// ```java annotated
+/// @ExtendWith(SoftAssertionsExtension.class)
+/// class ExampleTestCase {
+///
+///    @InjectSoftAssertions
+///    BDDSoftAssertions bdd;
+///
+///    @Test
+///    void multipleFailures(SoftAssertions softly) {
+///       softly.assertThat(2 * 3).isEqualTo(0);
+///       softly.assertThat(Arrays.asList(1, 2)).containsOnly(1);
+///       softly.assertThat(1 + 1).isEqualTo(2);
+///    }
+/// }
+/// ```
+///
+/// ### Example field injection
+///
+/// ```java annotated
+/// @ExtendWith(SoftlyExtension.class)
+/// public class SoftlyExtensionExample {
+///
+///   // initialized by the SoftlyExtension extension
+///   @InjectSoftAssertions
+///   private SoftAssertions soft;
+///
+///   @Test
+///   public void chained_soft_assertions_example() {
+///     String name = "Michael Jordan - Bulls";
+///     soft.assertThat(name)
+///         .startsWith("Mi")
+///         .contains("Bulls");
+///     // no need to call softly.assertAll(), this is done by the extension
+///   }
+///
+///   // nested classes test work too
+///   @Nested
+///   class NestedExample {
+///
+///     @Test
+///     public void football_assertions_example() {
+///       String kylian = "Kylian Mbappé";
+///       soft.assertThat(kylian)
+///           .startsWith("Ky")
+///           .contains("bap");
+///       // no need to call softly.assertAll(), this is done by the extension
+///     }
+///   }
+/// }
+/// ```
+///
+/// ### Example using a mix of field and parameter injection
+///
+/// ```java annotated
+/// @ExtendWith(SoftAssertionsExtension.class)
+/// class ExampleTestCase {
+///
+///    @InjectSoftAssertions
+///    SoftAssertions softly
+///
+///    @Test
+///    void multipleFailures(BDDSoftAssertions bdd) {
+///       bdd.then(2 * 3).isEqualTo(0);
+///       softly.assertThat(Arrays.asList(1, 2)).containsOnly(1);
+///       bdd.then(1 + 1).isEqualTo(2);
+///       // When SoftAssertionsExtension calls assertAll(), the three
+///       // above failures above will be reported in-order.
+///    }
+/// }
+/// ```
+///
+/// ### Example third-party extension using `SoftAssertionsExtension`
+///
+/// ```java annotated
+/// class ExampleTestCase implements BeforeEachCallback {
+///
+///    @Override
+///    public void beforeEach(ExtensionContext context) {
+///      SoftAssertions softly = SoftAssertionsExtension
+///        .getSoftAssertionsProvider(context, SoftAssertions.class);
+///      softly.assertThat(false).isTrue();
+///      // When SoftAssertionsExtension calls assertAll(), the
+///      // above failure will be included in the list of reported failures.
+///    }
+/// }
+/// ```
+///
+/// @author Sam Brannen
+/// @author Arthur Mita (author of [SoftlyExtension])
+/// @author Fr Jeremy Krieg
+/// @since 3.13
 public class SoftAssertionsExtension
     implements TestInstancePostProcessor, BeforeEachCallback, ParameterResolver, AfterTestExecutionCallback {
 
@@ -394,38 +392,37 @@ public class SoftAssertionsExtension
     return softAssertions;
   }
 
-  /**
-   * Returns a {@link SoftAssertionsProvider} instance of the given type for the given extension context.
-   * If no instance of the given type exists for the supplied context, then one is created.<br>
-   * Note that the given type must be a concrete type with an accessible no-arg constructor for this method to work.
-   * <p>
-   * This method is thread safe - all extensions attempting to access the {@code SoftAssertionsProvider} for a
-   * given context through this method will receive end up getting a reference to the same
-   * {@code SoftAssertionsProvider} instance of that same type, regardless of the order in which they are called.
-   * <p>
-   * Third party extensions that wish to use soft assertions in their own implementation can use this
-   * to get a {@code SoftAssertionsProvider} instance that interoperates with other soft-asserting
-   * extensions (including {@code SoftAssertionsExtension}).
-   * <p>
-   * The {@code SoftAssertionExtension} will take care of initialising this provider instance's delegate
-   * at the appropriate time, so that collected soft assertions are routed to the {@link AssertionErrorCollector}
-   * instance for the current context.
-   *
-   * <pre><code class='java'> public class CustomExtension implements BeforeEachCallback {
-   *
-   *   {@literal @}Override
-   *   public void beforeEach(ExtensionContext context) {
-   *     CustomSoftAssertions softly = SoftAssertionsExtension.getSoftAssertionsProvider(context, CustomSoftAssertions.class);
-   *     softly.assertThat(1).isOne();
-   *   }
-   * }</code>
-   * </pre>
-   *
-   * @param <T> the type of {@link SoftAssertionsProvider} to instantiate.
-   * @param context the {@code ExtensionContext} whose error collector we are attempting to retrieve.
-   * @param concreteSoftAssertionsProviderType the class instance for the type of soft assertions
-   * @return The {@code AssertionErrorCollector} for the given context.
-   */
+  /// Returns a [SoftAssertionsProvider] instance of the given type for the given extension context.
+  /// If no instance of the given type exists for the supplied context, then one is created.
+  /// Note that the given type must be a concrete type with an accessible no-arg constructor for this method to work.
+  ///
+  /// This method is thread safe - all extensions attempting to access the `SoftAssertionsProvider` for a
+  /// given context through this method will receive end up getting a reference to the same
+  /// `SoftAssertionsProvider` instance of that same type, regardless of the order in which they are called.
+  ///
+  /// Third party extensions that wish to use soft assertions in their own implementation can use this
+  /// to get a `SoftAssertionsProvider` instance that interoperates with other soft-asserting
+  /// extensions (including `SoftAssertionsExtension`).
+  ///
+  /// The `SoftAssertionExtension` will take care of initialising this provider instance's delegate
+  /// at the appropriate time, so that collected soft assertions are routed to the [AssertionErrorCollector]
+  /// instance for the current context.
+  ///
+  /// ```java annotated
+  /// public class CustomExtension implements BeforeEachCallback {
+  ///
+  ///   @Override
+  ///   public void beforeEach(ExtensionContext context) {
+  ///     CustomSoftAssertions softly = SoftAssertionsExtension.getSoftAssertionsProvider(context, CustomSoftAssertions.class);
+  ///     softly.assertThat(1).isOne();
+  ///   }
+  /// }
+  /// ```
+  ///
+  /// @param <T> the type of [SoftAssertionsProvider] to instantiate.
+  /// @param context the `ExtensionContext` whose error collector we are attempting to retrieve.
+  /// @param concreteSoftAssertionsProviderType the class instance for the type of soft assertions
+  /// @return The `AssertionErrorCollector` for the given context.
   @Beta
   public static <T extends SoftAssertionsProvider> T getSoftAssertionsProvider(ExtensionContext context,
                                                                                Class<T> concreteSoftAssertionsProviderType) {

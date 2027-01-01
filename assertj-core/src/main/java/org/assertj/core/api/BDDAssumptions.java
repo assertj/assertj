@@ -72,1051 +72,1122 @@ import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.assertj.core.configuration.PreferredAssumptionException;
 
-/**
- * Behavior-driven development style entry point for assumption methods for different types, which allow to skip test execution when assumptions are not met.
- * <p>
- * The difference with the {@link Assumptions} class is that entry point methods are named <b><code>given</code></b> instead of
- * <code>assumeThat</code>.
- * <p>
- * {@link BDDAssumptions} and {@link BDDAssertions} complement each other to allow a fluent Behavior-driven development.
- * <p>
- * Examples:
- * <pre><code class='java'> String hobbit = "HOBBIT";
- * List&lt;String&gt; fellowshipOfTheRing = list("Aragorn", "Gandalf", "Frodo", "Legolas"); // and more
- *
- * {@literal @Test}
- * public void given_the_assumption_is_not_met_the_test_is_skipped() {
- *   given(hobbit).isEqualTo("ORC");
- *   // ... following code is not executed
- *   then(fellowshipOfTheRing).contains("Sauron");
- * }
- *
- * {@literal @Test}
- * public void given_the_assumption_is_met_the_test_is_executed() {
- *   given(hobbit).isEqualTo("HOBBIT");
- *   // ... following code is executed
- *   then(fellowshipOfTheRing).doesNotContain("Sauron");
- * }</code></pre>
- *
- * @since 3.14.0
- * @author Gonzalo Müller
- */
+/// Behavior-driven development style entry point for assumption methods for different types, which allow to skip test
+/// execution when assumptions are not met.
+///
+/// The difference with the [Assumptions] class is that entry point methods are named **`given`** instead of
+/// `assumeThat`.
+///
+/// [BDDAssumptions] and [BDDAssertions] complement each other to allow a fluent Behavior-driven development.
+///
+/// Examples:
+/// ```java annotated
+/// String hobbit = "HOBBIT";
+/// List<String> fellowshipOfTheRing = list("Aragorn", "Gandalf", "Frodo", "Legolas"); // and more
+///
+/// @Test
+/// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+///   given(hobbit).isEqualTo("ORC");
+///   // ... following code is not executed
+///   then(fellowshipOfTheRing).contains("Sauron");
+/// }
+///
+/// @Test
+/// public void given_the_assumption_is_met_the_test_is_executed() {
+///   given(hobbit).isEqualTo("HOBBIT");
+///   // ... following code is executed
+///   then(fellowshipOfTheRing).doesNotContain("Sauron");
+/// }
+/// ```
+///
+/// @author Gonzalo Müller
+/// @since 3.14.0
 @CheckReturnValue
 public final class BDDAssumptions extends Assumptions {
 
   private BDDAssumptions() {}
 
-  /**
-   * Creates a new assumption's instance for a <code>boolean</code> value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(true).isTrue();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(true).isFalse();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>boolean</code> value to be validated.
-   * @return the {@link AbstractBooleanAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a `boolean` value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(true).isTrue();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(true).isFalse();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `boolean` value to be validated.
+  /// @return the [AbstractBooleanAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractBooleanAssert<?> given(boolean actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Boolean} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Boolean.valueOf(true)).isTrue();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Boolean.valueOf(true)).isFalse();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link Boolean} value to be validated.
-   * @return the {@link AbstractBooleanAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Boolean] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Boolean.valueOf(true)).isTrue();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Boolean.valueOf(true)).isFalse();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [Boolean] value to be validated.
+  /// @return the [AbstractBooleanAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractBooleanAssert<?> given(Boolean actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>boolean</code>s' array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new boolean[] { true, true }).contains(true);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new boolean[] { true, true }).contains(false);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>boolean</code>s' array to be validated.
-   * @return the {@link AbstractBooleanArrayAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a `boolean`s' array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new boolean[] { true, true }).contains(true);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new boolean[] { true, true }).contains(false);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `boolean`s' array to be validated.
+  /// @return the [AbstractBooleanArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractBooleanArrayAssert<?> given(boolean[] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>boolean</code>s' two-dimensional array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new boolean[][] {{true, true}, {false, false}}).contains(new boolean[] {true, true}, atIndex(0));
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new boolean[][] {{true, true}, {false, false}}).contains(new boolean[] {true, true}, atIndex(1));
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>boolean</code>s' two-dimensional array to be validated.
-   * @return the {@link Boolean2DArrayAssert} assertion object to be used for assumptions.
-   * @since 3.17.0
-   */
+  /// Creates a new assumption's instance for a `boolean`s' two-dimensional array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new boolean[][] {{true, true}, {false, false}}).contains(new boolean[] {true, true}, atIndex(0));
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new boolean[][] {{true, true}, {false, false}}).contains(new boolean[] {true, true}, atIndex(1));
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `boolean`s' two-dimensional array to be validated.
+  /// @return the [Boolean2DArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.17.0
   public static Boolean2DArrayAssert given(boolean[][] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>byte</code> value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given((byte) 1).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given((byte) 1).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>byte</code> value to be validated.
-   * @return the {@link AbstractByteAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a `byte` value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given((byte) 1).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given((byte) 1).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `byte` value to be validated.
+  /// @return the [AbstractByteAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractByteAssert<?> given(byte actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Byte} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Byte.valueOf("1")).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Byte.valueOf("1")).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link Byte} value to be validated.
-   * @return the {@link AbstractByteAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Byte] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Byte.valueOf("1")).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Byte.valueOf("1")).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [Byte] value to be validated.
+  /// @return the [AbstractByteAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractByteAssert<?> given(Byte actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>byte</code>s' array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new byte[] { 1, 2 }).contains((byte) 1);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new byte[] { 1, 2 }).contains((byte) 0);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual bytes' array to be validated.
-   * @return the {@link AbstractByteArrayAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a `byte`s' array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new byte[] { 1, 2 }).contains((byte) 1);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new byte[] { 1, 2 }).contains((byte) 0);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual bytes' array to be validated.
+  /// @return the [AbstractByteArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractByteArrayAssert<?> given(byte[] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>byte</code>s' two-dimensional array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new byte[][] {{1, 2}, {3, 4}}).contains(new byte[] {1, 2)}, atIndex(0));
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new byte[][] {{1, 2}, {3, 4}}).contains(new byte[] {1, 2)}, atIndex(1));
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual bytes' two-dimensional array to be validated.
-   * @return the {@link Byte2DArrayAssert} assertion object to be used for assumptions.
-   * @since 3.17.0
-   */
+  /// Creates a new assumption's instance for a `byte`s' two-dimensional array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new byte[][] {{1, 2}, {3, 4}}).contains(new byte[] {1, 2)}, atIndex(0));
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new byte[][] {{1, 2}, {3, 4}}).contains(new byte[] {1, 2)}, atIndex(1));
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual bytes' two-dimensional array to be validated.
+  /// @return the [Byte2DArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.17.0
   public static Byte2DArrayAssert given(byte[][] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>short</code> value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given((short) 1).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given((short) 1).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>short</code> value to be validated.
-   * @return the {@link AbstractShortAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a `short` value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given((short) 1).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given((short) 1).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `short` value to be validated.
+  /// @return the [AbstractShortAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractShortAssert<?> given(short actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Short} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Short.valueOf("1")).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Short.valueOf("1")).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link Short} value to be validated.
-   * @return the {@link AbstractShortAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Short] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Short.valueOf("1")).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Short.valueOf("1")).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [Short] value to be validated.
+  /// @return the [AbstractShortAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractShortAssert<?> given(Short actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>short</code>s' array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new short[] { 1, 2 }).contains((short) 1);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new short[] { 1, 2 }).contains((short) 0);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>short</code>s' array to be validated.
-   * @return the {@link AbstractShortArrayAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a `short`s' array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new short[] { 1, 2 }).contains((short) 1);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new short[] { 1, 2 }).contains((short) 0);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `short`s' array to be validated.
+  /// @return the [AbstractShortArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractShortArrayAssert<?> given(short[] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>short</code>s' two-dimensional array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new short[][] {{1, 2}, {3, 4}}).contains(new short[] {1, 2}, atIndex(0));
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new short[][] {{1, 2}, {3, 4}}).contains(new short[] {1, 2}, atIndex(1));
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>short</code>s' two-dimensional array to be validated.
-   * @return the {@link Short2DArrayAssert} assertion object to be used for assumptions.
-   * @since 3.17.0
-   */
+  /// Creates a new assumption's instance for a `short`s' two-dimensional array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new short[][] {{1, 2}, {3, 4}}).contains(new short[] {1, 2}, atIndex(0));
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new short[][] {{1, 2}, {3, 4}}).contains(new short[] {1, 2}, atIndex(1));
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `short`s' two-dimensional array to be validated.
+  /// @return the [Short2DArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.17.0
   public static Short2DArrayAssert given(short[][] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an <code>int</code> value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(1).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(1).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>int</code> value to be validated.
-   * @return the {@link AbstractIntegerAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an `int` value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(1).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(1).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `int` value to be validated.
+  /// @return the [AbstractIntegerAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractIntegerAssert<?> given(int actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link Integer} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Integer.valueOf("1")).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Integer.valueOf("1")).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link Integer} value to be validated.
-   * @return the {@link AbstractIntegerAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [Integer] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Integer.valueOf("1")).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Integer.valueOf("1")).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [Integer] value to be validated.
+  /// @return the [AbstractIntegerAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractIntegerAssert<?> given(Integer actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an <code>int</code>s' array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new int[] { 1, 2 }).contains((short) 1);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new int[] { 1, 2 }).contains((short) 0);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>int</code>s' array to be validated.
-   * @return the {@link AbstractIntArrayAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an `int`s' array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new int[] { 1, 2 }).contains((short) 1);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new int[] { 1, 2 }).contains((short) 0);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `int`s' array to be validated.
+  /// @return the [AbstractIntArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractIntArrayAssert<?> given(int[] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an <code>int</code>s' two-dimensional array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new int[][] {{1, 2}, {3, 4}}).contains(new int[] {1, 2}, atIndex(0));
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new int[][] {{1, 2}, {3, 4}}).contains(new int[] {1, 2}, atIndex(1));
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>int</code>s' two-dimensional array to be validated.
-   * @return the {@link Int2DArrayAssert} assertion object to be used for assumptions.
-   * @since 3.17.0
-   */
+  /// Creates a new assumption's instance for an `int`s' two-dimensional array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new int[][] {{1, 2}, {3, 4}}).contains(new int[] {1, 2}, atIndex(0));
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new int[][] {{1, 2}, {3, 4}}).contains(new int[] {1, 2}, atIndex(1));
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `int`s' two-dimensional array to be validated.
+  /// @return the [Int2DArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.17.0
   public static Int2DArrayAssert given(int[][] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link BigInteger} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(BigInteger.valueOf(1L)).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(BigInteger.valueOf(1L)).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link BigInteger} value to be validated.
-   * @return the {@link AbstractBigIntegerAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [BigInteger] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(BigInteger.valueOf(1L)).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(BigInteger.valueOf(1L)).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [BigInteger] value to be validated.
+  /// @return the [AbstractBigIntegerAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractBigIntegerAssert<?> given(BigInteger actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>long</code> value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(1L).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(1L).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>long</code> value to be validated.
-   * @return the {@link AbstractLongAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a `long` value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(1L).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(1L).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `long` value to be validated.
+  /// @return the [AbstractLongAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractLongAssert<?> given(long actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Long} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Long.valueOf(1L)).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Long.valueOf(1L)).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link Long} value to be validated.
-   * @return the {@link AbstractLongAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Long] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Long.valueOf(1L)).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Long.valueOf(1L)).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [Long] value to be validated.
+  /// @return the [AbstractLongAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractLongAssert<?> given(Long actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>long</code>s' array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new long[] { 1, 2 }).contains(1L);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new long[] { 1, 2 }).contains(0L);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>long</code>s' array to be validated.
-   * @return the {@link AbstractLongArrayAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a `long`s' array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new long[] { 1, 2 }).contains(1L);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new long[] { 1, 2 }).contains(0L);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `long`s' array to be validated.
+  /// @return the [AbstractLongArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractLongArrayAssert<?> given(long[] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>long</code>s' two-dimensional array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new long[][] {{1, 2}, {3, 4}}).contains(new long[] {1, 2}, atIndex(0));
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new long[][] {{1, 2}, {3, 4}}).contains(new long[] {1, 2}, atIndex(1));
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>long</code>s' two-dimensional array to be validated.
-   * @return the {@link Long2DArrayAssert} assertion object to be used for assumptions.
-   * @since 3.17.0
-   */
+  /// Creates a new assumption's instance for a `long`s' two-dimensional array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new long[][] {{1, 2}, {3, 4}}).contains(new long[] {1, 2}, atIndex(0));
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new long[][] {{1, 2}, {3, 4}}).contains(new long[] {1, 2}, atIndex(1));
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `long`s' two-dimensional array to be validated.
+  /// @return the [Long2DArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.17.0
   public static Long2DArrayAssert given(long[][] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>float</code> value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(1.0f).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(1.0f).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>float</code> value to be validated.
-   * @return the {@link AbstractFloatAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a `float` value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(1.0f).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(1.0f).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `float` value to be validated.
+  /// @return the [AbstractFloatAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractFloatAssert<?> given(float actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Float} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Float.valueOf(1.0f)).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Float.valueOf(1.0f)).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link Float} value to be validated.
-   * @return the {@link AbstractFloatAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Float] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Float.valueOf(1.0f)).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Float.valueOf(1.0f)).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [Float] value to be validated.
+  /// @return the [AbstractFloatAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractFloatAssert<?> given(Float actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>float</code>s' array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new float[] { 1.0f, 2.0f }).contains(1.0f);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new float[] { 1.0f, 2.0f }).contains(0.0f);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>float</code>s' array to be validated.
-   * @return the {@link AbstractFloatArrayAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a `float`s' array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new float[] { 1.0f, 2.0f }).contains(1.0f);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new float[] { 1.0f, 2.0f }).contains(0.0f);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `float`s' array to be validated.
+  /// @return the [AbstractFloatArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractFloatArrayAssert<?> given(float[] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>float</code>s' two-dimensional array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new float[][] {{1.0f, 2.0f}, {3.0f, 4.0f}}).contains(new float[] {1.0f, 2.0f}, atIndex(0));
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new float[][] {{1.0f, 2.0f}, {3.0f, 4.0f}}).contains(new float[] {1.0f, 2.0f}, atIndex(1));
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>float</code>s' two-dimensional array to be validated.
-   * @return the {@link Float2DArrayAssert} assertion object to be used for assumptions.
-   * @since 3.17.0
-   */
+  /// Creates a new assumption's instance for a `float`s' two-dimensional array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new float[][] {{1.0f, 2.0f}, {3.0f, 4.0f}}).contains(new float[] {1.0f, 2.0f}, atIndex(0));
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new float[][] {{1.0f, 2.0f}, {3.0f, 4.0f}}).contains(new float[] {1.0f, 2.0f}, atIndex(1));
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `float`s' two-dimensional array to be validated.
+  /// @return the [Float2DArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.17.0
   public static Float2DArrayAssert given(float[][] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>double</code> value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(1.0).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(1.0).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>double</code> value to be validated.
-   * @return the {@link AbstractDoubleAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a `double` value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(1.0).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(1.0).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `double` value to be validated.
+  /// @return the [AbstractDoubleAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractDoubleAssert<?> given(double actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Double} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Double.valueOf(1.0f)).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Double.valueOf(1.0f)).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link Double} value to be validated.
-   * @return the {@link AbstractDoubleAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Double] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Double.valueOf(1.0f)).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Double.valueOf(1.0f)).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [Double] value to be validated.
+  /// @return the [AbstractDoubleAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractDoubleAssert<?> given(Double actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an <code>double</code>s' array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new double[] { 1.0, 2.0 }).contains(1.0);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new double[] { 1.0, 2.0 }).contains(0.0);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>double</code>s' array to be validated.
-   * @return the {@link AbstractDoubleArrayAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an `double`s' array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new double[] { 1.0, 2.0 }).contains(1.0);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new double[] { 1.0, 2.0 }).contains(0.0);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `double`s' array to be validated.
+  /// @return the [AbstractDoubleArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractDoubleArrayAssert<?> given(double[] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an <code>double</code>s' two-dimensional array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new double[][] {{1.0, 2.0}, {3.0, 4.0}}).contains(new double[] {1.0, 2.0}, atIndex(0));
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new double[][] {{1.0, 2.0}, {3.0, 4.0}}).contains(new double[] {1.0, 2.0}, atIndex(1));
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>double</code>s' two-dimensional array to be validated.
-   * @return the {@link Double2DArrayAssert} assertion object to be used for assumptions.
-   * @since 3.17.0
-   */
+  /// Creates a new assumption's instance for an `double`s' two-dimensional array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new double[][] {{1.0, 2.0}, {3.0, 4.0}}).contains(new double[] {1.0, 2.0}, atIndex(0));
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new double[][] {{1.0, 2.0}, {3.0, 4.0}}).contains(new double[] {1.0, 2.0}, atIndex(1));
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `double`s' two-dimensional array to be validated.
+  /// @return the [Double2DArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.17.0
   public static Double2DArrayAssert given(double[][] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link BigDecimal} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(BigDecimal.valueOf(1.0)).isOne();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(BigDecimal.valueOf(1.0)).isZero();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link BigDecimal} value to be validated.
-   * @return the {@link AbstractBigDecimalAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [BigDecimal] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(BigDecimal.valueOf(1.0)).isOne();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(BigDecimal.valueOf(1.0)).isZero();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [BigDecimal] value to be validated.
+  /// @return the [AbstractBigDecimalAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractBigDecimalAssert<?> given(BigDecimal actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a <code>char</code> value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given('A').isUpperCase();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given('A').isLowerCase();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>char</code> value to be validated.
-   * @return the {@link AbstractCharacterAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a `char` value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given('A').isUpperCase();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given('A').isLowerCase();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `char` value to be validated.
+  /// @return the [AbstractCharacterAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractCharacterAssert<?> given(char actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Character} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Character.valueOf('A')).isUpperCase();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Character.valueOf('A')).isLowerCase();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link Character} value to be validated.
-   * @return the {@link AbstractCharacterAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Character] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Character.valueOf('A')).isUpperCase();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Character.valueOf('A')).isLowerCase();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [Character] value to be validated.
+  /// @return the [AbstractCharacterAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractCharacterAssert<?> given(Character actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an <code>char</code>s' array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new char[] { 'A', 'B' }).contains('A');
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new char[] { 'A', 'B' }).contains('C');
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>char</code>s' array to be validated.
-   * @return the {@link AbstractCharacterAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an `char`s' array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new char[] { 'A', 'B' }).contains('A');
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new char[] { 'A', 'B' }).contains('C');
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `char`s' array to be validated.
+  /// @return the [AbstractCharacterAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractCharArrayAssert<?> given(char[] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an <code>char</code>s' two-dimensional array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new char[][] {{'A', 'B'}, {'C', 'D'}}).contains(new char[] {'A', 'B'}, atIndex(0));
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new char[][] {{'A', 'B'}, {'C', 'D'}}).contains(new char[] {'A', 'B'}, atIndex(1));
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual <code>char</code>s' two-dimensional array to be validated.
-   * @return the {@link Char2DArrayAssert} assertion object to be used for assumptions.
-   * @since 3.17.0
-   */
+  /// Creates a new assumption's instance for an `char`s' two-dimensional array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new char[][] {{'A', 'B'}, {'C', 'D'}}).contains(new char[] {'A', 'B'}, atIndex(0));
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new char[][] {{'A', 'B'}, {'C', 'D'}}).contains(new char[] {'A', 'B'}, atIndex(1));
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual `char`s' two-dimensional array to be validated.
+  /// @return the [Char2DArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.17.0
   public static Char2DArrayAssert given(char[][] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link CharSequence} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given((CharSequence) "Yoda").isNotEmpty();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given((CharSequence) "Yoda").isNullOrEmpty();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link CharSequence} value to be validated.
-   * @return the {@link AbstractCharSequenceAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [CharSequence] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given((CharSequence) "Yoda").isNotEmpty();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given((CharSequence) "Yoda").isNullOrEmpty();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [CharSequence] value to be validated.
+  /// @return the [AbstractCharSequenceAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractCharSequenceAssert<?, ? extends CharSequence> given(CharSequence actual) {
     return assumeThat(actual);
   }
@@ -1133,212 +1204,226 @@ public final class BDDAssumptions extends Assumptions {
     return given(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link String} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given("Yoda").isNotEmpty();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given("Yoda").isNullOrEmpty();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link String} value to be validated.
-   * @return the {@link AbstractStringAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [String] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given("Yoda").isNotEmpty();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given("Yoda").isNullOrEmpty();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [String] value to be validated.
+  /// @return the [AbstractStringAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractStringAssert<?> given(String actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link StringBuilder} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new StringBuilder("Yoda")).isNotEmpty();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new StringBuilder("Yoda")).isNullOrEmpty();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link StringBuilder} value to be validated.
-   * @return the {@link AbstractCharSequenceAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [StringBuilder] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new StringBuilder("Yoda")).isNotEmpty();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new StringBuilder("Yoda")).isNullOrEmpty();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [StringBuilder] value to be validated.
+  /// @return the [AbstractCharSequenceAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractCharSequenceAssert<?, ? extends CharSequence> given(StringBuilder actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link StringBuffer} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new StringBuffer("Yoda")).isNotEmpty();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new StringBuffer("Yoda")).isNullOrEmpty();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link StringBuffer} value to be validated.
-   * @return the {@link AbstractCharSequenceAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [StringBuffer] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new StringBuffer("Yoda")).isNotEmpty();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new StringBuffer("Yoda")).isNullOrEmpty();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [StringBuffer] value to be validated.
+  /// @return the [AbstractCharSequenceAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractCharSequenceAssert<?, ? extends CharSequence> given(StringBuffer actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Class} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Number.class).isAssignableFrom(Long.class);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Number.class).isInterface();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link Class} value to be validated.
-   * @return the {@link AbstractClassAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Class] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Number.class).isAssignableFrom(Long.class);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Number.class).isInterface();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [Class] value to be validated.
+  /// @return the [AbstractClassAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static ClassAssert given(Class<?> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an object value.
-   * <p>
-   * Examples:
-   * <pre>{@code
-   * TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
-   * TolkienCharacter mysteriousHobbit = new TolkienCharacter(null, 33, HOBBIT);
-   * }</pre>
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(frodo).hasNoNullFieldsOrProperties();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(mysteriousHobbit).hasNoNullFieldsOrProperties();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <T> the type of the actual object.
-   * @param actual the actual object to be validated.
-   * @return the {@link AbstractObjectAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an object value.
+  ///
+  /// Examples:
+  /// ```text
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, HOBBIT);
+  /// TolkienCharacter mysteriousHobbit = new TolkienCharacter(null, 33, HOBBIT);
+  /// ```
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(frodo).hasNoNullFieldsOrProperties();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(mysteriousHobbit).hasNoNullFieldsOrProperties();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <T> the type of the actual object.
+  /// @param actual the actual object to be validated.
+  /// @return the [AbstractObjectAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <T> ObjectAssert<T> given(T actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an objects' array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new String[] { "A", "B" }).hasSizeGreaterThan(1);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new String[] { "A", "B" }).hasSizeGreaterThan(2);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <T> the type of elements of the actual objects' array.
-   * @param actual the actual objects' array to be validated..
-   * @return the {@link AbstractObjectArrayAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an objects' array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new String[] { "A", "B" }).hasSizeGreaterThan(1);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new String[] { "A", "B" }).hasSizeGreaterThan(2);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <T> the type of elements of the actual objects' array.
+  /// @param actual the actual objects' array to be validated..
+  /// @return the [AbstractObjectArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <T> ObjectArrayAssert<T> given(T[] actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an objects' two-dimensional array.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new String[][] {{"A", "B"}, {"C", "D"}}).contains(new String[] {"A", "B"}, atIndex(0));
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *  given(new String[][] {{"A", "B"}, {"C", "D"}}).contains(new String[] {"A", "B"}, atIndex(1));
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <T> the type of elements of the actual objects' two-dimensional array.
-   * @param actual the actual objects' two-dimensional array to be validated..
-   * @return the {@link Object2DArrayAssert} assertion object to be used for assumptions.
-   * @since 3.17.0
-   */
+  /// Creates a new assumption's instance for an objects' two-dimensional array.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new String[][] {{"A", "B"}, {"C", "D"}}).contains(new String[] {"A", "B"}, atIndex(0));
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///  given(new String[][] {{"A", "B"}, {"C", "D"}}).contains(new String[] {"A", "B"}, atIndex(1));
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <T> the type of elements of the actual objects' two-dimensional array.
+  /// @param actual the actual objects' two-dimensional array to be validated..
+  /// @return the [Object2DArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.17.0
   public static <T> Object2DArrayAssert<T> given(T[][] actual) {
     return assumeThat(actual);
   }
@@ -1370,39 +1455,41 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Comparable} value.
-   * <p>
-   * Examples:
-   * <pre>{@code
-   *  class Yoda implements Comparable<Yoda> {
-   *    public int compareTo(Yoda to) {
-   *      return 0;
-   *    }
-   *  }
-   * }</pre>
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new Yoda()).isEqualByComparingTo(new Yoda());
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new Yoda()).isNotEqualByComparingTo(new Yoda());
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <T> the type of the actual comparable value.
-   * @param actual the actual {@link Comparable} value to be validated.
-   * @return the {@link AbstractComparableAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Comparable] value.
+  ///
+  /// Examples:
+  /// ```text
+  /// class Yoda implements Comparable<Yoda> {
+  ///    public int compareTo(Yoda to) {
+  ///      return 0;
+  ///    }
+  ///  }
+  /// ```
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new Yoda()).isEqualByComparingTo(new Yoda());
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new Yoda()).isNotEqualByComparingTo(new Yoda());
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <T> the type of the actual comparable value.
+  /// @param actual the actual [Comparable] value to be validated.
+  /// @return the [AbstractComparableAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <T extends Comparable<? super T>> AbstractComparableAssert<?, T> given(T actual) {
     return assumeThat(actual);
   }
@@ -1420,32 +1507,34 @@ public final class BDDAssumptions extends Assumptions {
     return given(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Throwable} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new Exception("Yoda time")).hasMessage("Yoda time");
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new Exception("Yoda time")).hasMessage("");
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <T> the type of the actual throwable.
-   * @param actual the actual {@link Throwable} value to be validated.
-   * @return the {@link AbstractThrowableAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Throwable] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new Exception("Yoda time")).hasMessage("Yoda time");
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new Exception("Yoda time")).hasMessage("");
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <T> the type of the actual throwable.
+  /// @param actual the actual [Throwable] value to be validated.
+  /// @return the [AbstractThrowableAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <T extends Throwable> AbstractThrowableAssert<?, T> given(T actual) {
     return assumeThat(actual);
   }
@@ -1516,81 +1605,87 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThatReflectiveOperationException();
   }
 
-  /**
-   * Creates a new assumption's instance from a no parameters lambda expression, <code>{@literal () ->} { /* some code {@literal *}/ }</code>.
-   * <p>
-   * Examples:
-   * <p>
-   * <u>No Exception required</u>:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   {@literal givenCode(() ->} {{@literal /* some code *}/ }).doesNotThrowAnyException();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   {@literal givenCode(() ->} {{@literal /* some code *}/ }).hasMessage("Yoda time");
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   * <p>
-   * <u>Exception required</u>:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   {@literal givenCode(() -> {throw new Exception("Yoda time");}).hasMessage("Yoda time");
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   {@literal givenCode(() -> {throw new Exception("Yoda time");}).doesNotThrowAnyException();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param lambda the {@link ThrowingCallable} or lambda with the code that may raise a throwable to be validated.
-   * @return the {@link AbstractThrowableAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance from a no parameters lambda expression, `() -> { /* some code */ }`.
+  ///
+  /// Examples:
+  ///
+  /// No Exception required:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  /// givenCode(() -> {/* some code */ }).doesNotThrowAnyException();
+  /// // the remaining code is executed
+  /// // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  /// givenCode(() -> {/* some code */ }).hasMessage("Yoda time");
+  /// // the remaining code is NOT executed.
+  /// // ...
+  /// }
+  /// ```
+  ///
+  /// Exception required:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  /// givenCode(() -> {throw new Exception("Yoda time");}).hasMessage("Yoda time");
+  /// // the remaining code is executed
+  /// // ...
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  /// givenCode(() -> {throw new Exception("Yoda time");}).doesNotThrowAnyException();
+  /// // the remaining code is NOT executed.
+  /// // ...
+  /// ```
+  ///
+  /// @param lambda the [ThrowingCallable] or lambda with the code that may raise a throwable to be validated.
+  /// @return the [AbstractThrowableAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractThrowableAssert<?, ? extends Throwable> givenCode(ThrowingCallable lambda) {
     return assumeThatCode(lambda);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link Iterable} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *  {@literal given((Iterable<Integer>)(Arrays.asList(1, 2))).contains(2);}
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *  {@literal given((Iterable<Integer>)(Arrays.asList(1, 2))).containsOnly(2);}
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <ELEMENT> the type of elements of actual iterable value.
-   * @param actual the actual {@link Iterable} value to be validated.
-   * @return the {@link AbstractIterableAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [Iterable] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///  given((Iterable<Integer>)(Arrays.asList(1, 2))).contains(2);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///  given((Iterable<Integer>)(Arrays.asList(1, 2))).containsOnly(2);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <ELEMENT> the type of elements of actual iterable value.
+  /// @param actual the actual [Iterable] value to be validated.
+  /// @return the [AbstractIterableAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <ELEMENT> IterableAssert<ELEMENT> given(Iterable<? extends ELEMENT> actual) {
     return assumeThat(actual);
   }
@@ -1608,32 +1703,34 @@ public final class BDDAssumptions extends Assumptions {
     return given(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link Iterator} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Arrays.asList(1, 2).iterator()).hasNext();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Arrays.asList(1, 2).iterator()).isExhausted();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <ELEMENT> the type of elements of actual iterator value.
-   * @param actual the actual {@link Iterator} value to be validated.
-   * @return the {@link AbstractIteratorAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [Iterator] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Arrays.asList(1, 2).iterator()).hasNext();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Arrays.asList(1, 2).iterator()).isExhausted();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <ELEMENT> the type of elements of actual iterator value.
+  /// @param actual the actual [Iterator] value to be validated.
+  /// @return the [AbstractIteratorAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <ELEMENT> IteratorAssert<ELEMENT> given(Iterator<? extends ELEMENT> actual) {
     return assumeThat(actual);
   }
@@ -1675,32 +1772,34 @@ public final class BDDAssumptions extends Assumptions {
     return given(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link List} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Arrays.asList(1, 2)).contains(2);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Arrays.asList(1, 2)).containsOnly(2);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <ELEMENT> the type of elements of actual list value.
-   * @param actual the actual {@link List} value to be validated.
-   * @return the {@link AbstractListAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [List] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Arrays.asList(1, 2)).contains(2);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Arrays.asList(1, 2)).containsOnly(2);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <ELEMENT> the type of elements of actual list value.
+  /// @param actual the actual [List] value to be validated.
+  /// @return the [AbstractListAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <ELEMENT> FactoryBasedNavigableListAssert<ListAssert<ELEMENT>, List<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> given(List<? extends ELEMENT> actual) {
     return assumeThat(actual);
   }
@@ -1718,63 +1817,67 @@ public final class BDDAssumptions extends Assumptions {
     return given(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Map} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Collections.singletonMap(1, 2)).containsEntry(1, 2);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Collections.singletonMap(1, 2)).containsEntry(2, 1);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <K> the type of keys in the actual map value.
-   * @param <V> the type of values in the actual map value.
-   * @param actual the actual {@link Map} value to be validated.
-   * @return the {@link AbstractMapAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Map] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Collections.singletonMap(1, 2)).containsEntry(1, 2);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Collections.singletonMap(1, 2)).containsEntry(2, 1);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <K> the type of keys in the actual map value.
+  /// @param <V> the type of values in the actual map value.
+  /// @param actual the actual [Map] value to be validated.
+  /// @return the [AbstractMapAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <K, V> MapAssert<K, V> given(Map<K, V> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Predicate} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   {@literal given((Predicate<Integer>)(value -> value > 0)).accepts(1, 2);}
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   {@literal given((Predicate<Integer>)(value -> value > 0)).accepts(-2, -1);}
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <T> the type of the value contained in the actual predicate value.
-   * @param actual the actual {@link Predicate} value to be validated.
-   * @return the {@link AbstractPredicateAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Predicate] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given((Predicate<Integer>)(value -> value > 0)).accepts(1, 2);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given((Predicate<Integer>)(value -> value > 0)).accepts(-2, -1);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <T> the type of the value contained in the actual predicate value.
+  /// @param actual the actual [Predicate] value to be validated.
+  /// @return the [AbstractPredicateAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <T> PredicateAssert<T> given(Predicate<T> actual) {
     return assumeThat(actual);
   }
@@ -1792,148 +1895,158 @@ public final class BDDAssumptions extends Assumptions {
     return given(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link IntPredicate} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   {@literal given((IntPredicate)(value -> value > 0)).accepts(1, 2);}
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   {@literal given((IntPredicate)(value -> value > 0)).accepts(-2, -1);}
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link IntPredicate} value to be validated.
-   * @return the {@link IntPredicateAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [IntPredicate] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given((IntPredicate)(value -> value > 0)).accepts(1, 2);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given((IntPredicate)(value -> value > 0)).accepts(-2, -1);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [IntPredicate] value to be validated.
+  /// @return the [IntPredicateAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static IntPredicateAssert given(IntPredicate actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link LongPredicate} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   {@literal given((LongPredicate)(value -> value > 0)).accepts(1, 2);}
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   {@literal given((LongPredicate)(value -> value > 0)).accepts(-2, -1);}
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link LongPredicate} value to be validated.
-   * @return the {@link LongPredicateAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [LongPredicate] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given((LongPredicate)(value -> value > 0)).accepts(1, 2);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given((LongPredicate)(value -> value > 0)).accepts(-2, -1);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [LongPredicate] value to be validated.
+  /// @return the [LongPredicateAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static LongPredicateAssert given(LongPredicate actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link DoublePredicate} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   {@literal given((DoublePredicate)(value -> value > 0)).accepts(1.0, 2.0);}
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   {@literal given((DoublePredicate)(value -> value > 0)).accepts(-2.0, -1.0);}
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link DoublePredicate} value to be validated.
-   * @return the {@link DoublePredicateAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [DoublePredicate] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given((DoublePredicate)(value -> value > 0)).accepts(1.0, 2.0);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given((DoublePredicate)(value -> value > 0)).accepts(-2.0, -1.0);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [DoublePredicate] value to be validated.
+  /// @return the [DoublePredicateAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static DoublePredicateAssert given(DoublePredicate actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link Optional} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Optional.empty()).isEmpty();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Optional.empty()).isNotEmpty();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <VALUE> the type of the value contained in the actual optional value.
-   * @param actual the actual {@link Optional} value to be validated.
-   * @return the {@link OptionalAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [Optional] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Optional.empty()).isEmpty();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Optional.empty()).isNotEmpty();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <VALUE> the type of the value contained in the actual optional value.
+  /// @param actual the actual [Optional] value to be validated.
+  /// @return the [OptionalAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <VALUE> OptionalAssert<VALUE> given(Optional<VALUE> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link OptionalInt} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(OptionalInt.empty()).isEmpty();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(OptionalInt.empty()).isNotEmpty();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link OptionalInt} value to be validated.
-   * @return the {@link OptionalIntAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [OptionalInt] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(OptionalInt.empty()).isEmpty();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(OptionalInt.empty()).isNotEmpty();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [OptionalInt] value to be validated.
+  /// @return the [OptionalIntAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static OptionalIntAssert given(OptionalInt actual) {
     return assumeThat(actual);
   }
@@ -1946,90 +2059,96 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link OptionalLong} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(OptionalLong.empty()).isEmpty();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(OptionalLong.empty()).isNotEmpty();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link OptionalLong} value to be validated.
-   * @return the {@link OptionalLongAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [OptionalLong] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(OptionalLong.empty()).isEmpty();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(OptionalLong.empty()).isNotEmpty();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [OptionalLong] value to be validated.
+  /// @return the [OptionalLongAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static OptionalLongAssert given(OptionalLong actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link OptionalDouble} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(OptionalDouble.empty()).isEmpty();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(OptionalDouble.empty()).isNotEmpty();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link OptionalDouble} value to be validated.
-   * @return the {@link OptionalDoubleAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [OptionalDouble] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(OptionalDouble.empty()).isEmpty();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(OptionalDouble.empty()).isNotEmpty();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [OptionalDouble] value to be validated.
+  /// @return the [OptionalDoubleAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static OptionalDoubleAssert given(OptionalDouble actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Stream} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Stream.of(1, 2)).contains(2);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Stream.of(1, 2)).containsOnly(2);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <ELEMENT> the type of the value contained in the actual stream value.
-   * @param actual the actual {@link Stream} value to be validated.
-   * @return the {@link AbstractListAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Stream] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Stream.of(1, 2)).contains(2);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Stream.of(1, 2)).containsOnly(2);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <ELEMENT> the type of the value contained in the actual stream value.
+  /// @param actual the actual [Stream] value to be validated.
+  /// @return the [AbstractListAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <ELEMENT> AbstractListAssert<?, List<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> given(Stream<? extends ELEMENT> actual) {
     return assumeThat(actual);
   }
@@ -2047,800 +2166,852 @@ public final class BDDAssumptions extends Assumptions {
     return given(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link IntStream} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(IntStream.of(1, 2)).contains(2);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(IntStream.of(1, 2)).containsOnly(2);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link IntStream} value to be validated.
-   * @return the {@link AbstractListAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [IntStream] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(IntStream.of(1, 2)).contains(2);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(IntStream.of(1, 2)).containsOnly(2);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [IntStream] value to be validated.
+  /// @return the [AbstractListAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractListAssert<?, List<? extends Integer>, Integer, ObjectAssert<Integer>> given(IntStream actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Spliterator} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Stream.of(1, 2).spliterator()).hasCharacteristics(Spliterator.SIZED)
-   *   // the remaining code is executed
-   *   ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Stream.of(1, 2).spliterator()).hasCharacteristics(Spliterator.DISTINCT)
-   *   // the remaining code is NOT executed.
-   * }</code></pre>
-   *
-   * @param <ELEMENT> the type of the elements
-   * @param actual the actual {@link Spliterator} value to be validated.
-   * @return the {@link AbstractSpliteratorAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Spliterator] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Stream.of(1, 2).spliterator()).hasCharacteristics(Spliterator.SIZED)
+  ///   // the remaining code is executed
+  ///   ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Stream.of(1, 2).spliterator()).hasCharacteristics(Spliterator.DISTINCT)
+  ///   // the remaining code is NOT executed.
+  /// }
+  /// ```
+  ///
+  /// @param <ELEMENT> the type of the elements
+  /// @param actual the actual [Spliterator] value to be validated.
+  /// @return the [AbstractSpliteratorAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <ELEMENT> AbstractSpliteratorAssert<?, ELEMENT> given(Spliterator<ELEMENT> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link LongStream} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(LongStream.of(1, 2)).contains(2);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(LongStream.of(1, 2)).containsOnly(2);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link LongStream} value to be validated.
-   * @return the {@link AbstractListAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [LongStream] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(LongStream.of(1, 2)).contains(2);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(LongStream.of(1, 2)).containsOnly(2);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [LongStream] value to be validated.
+  /// @return the [AbstractListAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractListAssert<?, List<? extends Long>, Long, ObjectAssert<Long>> given(LongStream actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link DoubleStream} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(DoubleStream.of(1.0, 2.0)).contains(2.0);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(DoubleStream.of(1.0, 2.0)).containsOnly(2.0);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link DoubleStream} value to be validated.
-   * @return the {@link AbstractListAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [DoubleStream] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(DoubleStream.of(1.0, 2.0)).contains(2.0);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(DoubleStream.of(1.0, 2.0)).containsOnly(2.0);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [DoubleStream] value to be validated.
+  /// @return the [AbstractListAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractListAssert<?, List<? extends Double>, Double, ObjectAssert<Double>> given(DoubleStream actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Future} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   {@literal given(Executors.newSingleThreadExecutor().submit(() -> {})).isNotCancelled();}
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   {@literal given(Executors.newSingleThreadExecutor().submit(() -> {})).isCancelled();}
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <RESULT> the type of the value contained in the actual future value.
-   * @param future the {@link Future} value to be validated.
-   * @return the {@link AbstractFutureAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Future] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Executors.newSingleThreadExecutor().submit(() -> {})).isNotCancelled();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Executors.newSingleThreadExecutor().submit(() -> {})).isCancelled();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <RESULT> the type of the value contained in the actual future value.
+  /// @param future the [Future] value to be validated.
+  /// @return the [AbstractFutureAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <RESULT> AbstractFutureAssert<?, ? extends Future<? extends RESULT>, RESULT> given(Future<RESULT> future) {
     return assumeThat(future);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link CompletableFuture} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(CompletableFuture.completedFuture​(1)).isDone();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(CompletableFuture.completedFuture​(1)).isNotDone();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <RESULT> the type of the value contained in the actual future value.
-   * @param future the {@link CompletableFuture} value to be validated.
-   * @return the {@link AbstractCompletableFutureAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [CompletableFuture] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(CompletableFuture.completedFuture​(1)).isDone();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(CompletableFuture.completedFuture​(1)).isNotDone();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <RESULT> the type of the value contained in the actual future value.
+  /// @param future the [CompletableFuture] value to be validated.
+  /// @return the [AbstractCompletableFutureAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <RESULT> CompletableFutureAssert<RESULT> given(CompletableFuture<RESULT> future) {
     return assumeThat(future);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link CompletionStage} value.
-   * <p>
-   * Converts the {@link CompletionStage} into a {@link CompletableFuture}.
-   * If the given {@link CompletionStage} is null, the associated {@link CompletableFuture} will also be null.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   {@literal given((CompletionStage<Integer>) CompletableFuture.completedFuture​(1)).isDone();}
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   {@literal given((CompletionStage<Integer>) CompletableFuture.completedFuture​(1)).isNotDone();}
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <RESULT> the type of the value contained in the actual future value.
-   * @param stage the {@link CompletionStage} value to be validated.
-   * @return the {@link AbstractCompletableFutureAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [CompletionStage] value.
+  ///
+  /// Converts the [CompletionStage] into a [CompletableFuture].
+  /// If the given [CompletionStage] is null, the associated [CompletableFuture] will also be null.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given((CompletionStage<Integer>) CompletableFuture.completedFuture​(1)).isDone();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given((CompletionStage<Integer>) CompletableFuture.completedFuture​(1)).isNotDone();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <RESULT> the type of the value contained in the actual future value.
+  /// @param stage the [CompletionStage] value to be validated.
+  /// @return the [AbstractCompletableFutureAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <RESULT> CompletableFutureAssert<RESULT> given(CompletionStage<RESULT> stage) {
     return assumeThat(stage);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link AtomicBoolean} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new AtomicBoolean(true)).isTrue();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new AtomicBoolean(true)).isFalse();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link AtomicBoolean} value to be validated.
-   * @return the {@link AtomicBooleanAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [AtomicBoolean] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new AtomicBoolean(true)).isTrue();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new AtomicBoolean(true)).isFalse();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [AtomicBoolean] value to be validated.
+  /// @return the [AtomicBooleanAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AtomicBooleanAssert given(AtomicBoolean actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link AtomicInteger} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new AtomicInteger(1)).hasNonNegativeValue();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new AtomicInteger(1)).hasNegativeValue();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link AtomicInteger} value to be validated.
-   * @return the {@link AtomicIntegerAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [AtomicInteger] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new AtomicInteger(1)).hasNonNegativeValue();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new AtomicInteger(1)).hasNegativeValue();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [AtomicInteger] value to be validated.
+  /// @return the [AtomicIntegerAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AtomicIntegerAssert given(AtomicInteger actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link AtomicIntegerArray} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new AtomicIntegerArray(0)).isEmpty();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new AtomicIntegerArray(0)).isNotEmpty();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link AtomicIntegerArray} value to be validated.
-   * @return the {@link AtomicIntegerArrayAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [AtomicIntegerArray] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new AtomicIntegerArray(0)).isEmpty();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new AtomicIntegerArray(0)).isNotEmpty();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [AtomicIntegerArray] value to be validated.
+  /// @return the [AtomicIntegerArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AtomicIntegerArrayAssert given(AtomicIntegerArray actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link AtomicIntegerFieldUpdater} value.
-   * <p>
-   * Examples:
-   * <pre>{@code
-   * class Yoda {
-   *   public volatile int field = 0;
-   * }
-   * }</pre>
-   * <pre>{@code
-   * AtomicIntegerFieldUpdater actual = AtomicIntegerFieldUpdater.newUpdater​(Yoda.class, "field");
-   * Yoda value = new Yoda();
-   * actual.set(value, 1);
-   * }</pre>
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(actual).hasValue(1, value);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(actual).hasValue(2, value));
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <OBJECT> the type of the object holding the updatable field which gets updated by the actual value.
-   * @param actual the actual {@link AtomicIntegerFieldUpdater} value to be validated.
-   * @return the {@link AtomicIntegerFieldUpdaterAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [AtomicIntegerFieldUpdater] value.
+  ///
+  /// Examples:
+  /// ```text
+  /// class Yoda {
+  ///   public volatile int field = 0;
+  /// }
+  /// ```
+  /// ```text
+  /// AtomicIntegerFieldUpdater actual = AtomicIntegerFieldUpdater.newUpdater​(Yoda.class, "field");
+  /// Yoda value = new Yoda();
+  /// actual.set(value, 1);
+  /// ```
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(actual).hasValue(1, value);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(actual).hasValue(2, value));
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <OBJECT> the type of the object holding the updatable field which gets updated by the actual value.
+  /// @param actual the actual [AtomicIntegerFieldUpdater] value to be validated.
+  /// @return the [AtomicIntegerFieldUpdaterAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <OBJECT> AtomicIntegerFieldUpdaterAssert<OBJECT> given(AtomicIntegerFieldUpdater<OBJECT> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link LongAdder} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new LongAdder()).isNotNegative();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new LongAdder()).isNegative();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link LongAdder} value to be validated.
-   * @return the {@link LongAdderAssert} assertion object to be used for assumptions.
-   * @since 3.16.0
-   */
+  /// Creates a new assumption's instance for a [LongAdder] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new LongAdder()).isNotNegative();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new LongAdder()).isNegative();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [LongAdder] value to be validated.
+  /// @return the [LongAdderAssert] assertion object to be used for assumptions.
+  /// @since 3.16.0
   public static LongAdderAssert given(LongAdder actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link AtomicLong} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new AtomicLong(1L)).hasNonNegativeValue();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new AtomicLong(1L)).hasNegativeValue();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link AtomicLong} value to be validated.
-   * @return the {@link AtomicLongAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [AtomicLong] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new AtomicLong(1L)).hasNonNegativeValue();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new AtomicLong(1L)).hasNegativeValue();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [AtomicLong] value to be validated.
+  /// @return the [AtomicLongAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AtomicLongAssert given(AtomicLong actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link AtomicLongArray} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new AtomicLongArray(0)).isEmpty();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new AtomicLongArray(0)).isNotEmpty();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link AtomicLongArray} value to be validated.
-   * @return the {@link AtomicLongArrayAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [AtomicLongArray] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new AtomicLongArray(0)).isEmpty();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new AtomicLongArray(0)).isNotEmpty();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [AtomicLongArray] value to be validated.
+  /// @return the [AtomicLongArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AtomicLongArrayAssert given(AtomicLongArray actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link AtomicLongFieldUpdater} value.
-   * <p>
-   * Examples:
-   * <pre>{@code
-   * class Yoda {
-   *   public volatile long field = 0L;
-   * }
-   * }</pre>
-   * <pre>{@code
-   * AtomicLongFieldUpdater actual = AtomicLongFieldUpdater.newUpdater​(Yoda.class, "field");
-   * Yoda value = new Yoda();
-   * actual.set(value, 1L);
-   * }</pre>
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(actual).hasValue(1L, value);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(actual).hasValue(2L, value));
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <OBJECT> the type of the object holding the updatable field which gets updated by the actual value.
-   * @param actual the actual {@link AtomicLongFieldUpdater} value to be validated.
-   * @return the {@link AtomicLongFieldUpdaterAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [AtomicLongFieldUpdater] value.
+  ///
+  /// Examples:
+  /// ```text
+  /// class Yoda {
+  ///   public volatile long field = 0L;
+  /// }
+  /// ```
+  /// ```text
+  /// AtomicLongFieldUpdater actual = AtomicLongFieldUpdater.newUpdater​(Yoda.class, "field");
+  /// Yoda value = new Yoda();
+  /// actual.set(value, 1L);
+  /// ```
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(actual).hasValue(1L, value);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(actual).hasValue(2L, value));
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <OBJECT> the type of the object holding the updatable field which gets updated by the actual value.
+  /// @param actual the actual [AtomicLongFieldUpdater] value to be validated.
+  /// @return the [AtomicLongFieldUpdaterAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <OBJECT> AtomicLongFieldUpdaterAssert<OBJECT> given(AtomicLongFieldUpdater<OBJECT> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link AtomicReference} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new AtomicReference("Yoda")).hasValue("Yoda");
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new AtomicReference("Yoda")).doesNotHaveValue("Yoda");
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <VALUE> the type of the value contained by the actual reference.
-   * @param actual the actual {@link AtomicReference} to be validated.
-   * @return the {@link AtomicReferenceAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [AtomicReference] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new AtomicReference("Yoda")).hasValue("Yoda");
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new AtomicReference("Yoda")).doesNotHaveValue("Yoda");
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <VALUE> the type of the value contained by the actual reference.
+  /// @param actual the actual [AtomicReference] to be validated.
+  /// @return the [AtomicReferenceAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <VALUE> AtomicReferenceAssert<VALUE> given(AtomicReference<VALUE> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link AtomicReferenceArray} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new AtomicReferenceArray(0)).isEmpty();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new AtomicReferenceArray(0)).isNotEmpty();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <ELEMENT> the type of the value contained in the actual references' array.
-   * @param actual the actual {@link AtomicReferenceArray} to be validated.
-   * @return the {@link AtomicReferenceArrayAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [AtomicReferenceArray] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new AtomicReferenceArray(0)).isEmpty();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new AtomicReferenceArray(0)).isNotEmpty();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <ELEMENT> the type of the value contained in the actual references' array.
+  /// @param actual the actual [AtomicReferenceArray] to be validated.
+  /// @return the [AtomicReferenceArrayAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <ELEMENT> AtomicReferenceArrayAssert<ELEMENT> given(AtomicReferenceArray<ELEMENT> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link AtomicReferenceFieldUpdater} value.
-   * <p>
-   * Examples:
-   * <pre>{@code
-   * class Yoda {
-   *   public volatile String field = "";
-   * }
-   * }</pre>
-   * <pre>{@code
-   * AtomicReferenceFieldUpdater actual = AtomicReferenceFieldUpdater.newUpdater​(Yoda.class, String.class, "field");
-   * Yoda value = new Yoda();
-   * actual.set(value, "Yoda");
-   * }</pre>
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(actual).hasValue("Yoda", value));
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(actual).hasValue("", value));
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <FIELD> the type of the field which gets updated by the actual updater.
-   * @param <OBJECT> the type of the object holding the updatable field which gets updated by the actual updater.
-   * @param actual the actual {@link AtomicReferenceFieldUpdater} value to be validated.
-   * @return the {@link AtomicReferenceFieldUpdaterAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [AtomicReferenceFieldUpdater] value.
+  ///
+  /// Examples:
+  /// ```text
+  /// class Yoda {
+  ///   public volatile String field = "";
+  /// }
+  /// ```
+  /// ```text
+  /// AtomicReferenceFieldUpdater actual = AtomicReferenceFieldUpdater.newUpdater​(Yoda.class, String.class, "field");
+  /// Yoda value = new Yoda();
+  /// actual.set(value, "Yoda");
+  /// ```
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(actual).hasValue("Yoda", value));
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(actual).hasValue("", value));
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <FIELD> the type of the field which gets updated by the actual updater.
+  /// @param <OBJECT> the type of the object holding the updatable field which gets updated by the actual updater.
+  /// @param actual the actual [AtomicReferenceFieldUpdater] value to be validated.
+  /// @return the [AtomicReferenceFieldUpdaterAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <FIELD, OBJECT> AtomicReferenceFieldUpdaterAssert<FIELD, OBJECT> given(AtomicReferenceFieldUpdater<OBJECT, FIELD> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link AtomicMarkableReference} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new AtomicMarkableReference("Yoda", true)).isMarked();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new AtomicMarkableReference("Yoda", true)).isNotMarked();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <VALUE> the type of the value contained by the actual reference.
-   * @param actual the actual {@link AtomicMarkableReference} to be validated.
-   * @return the {@link AtomicMarkableReferenceAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [AtomicMarkableReference] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new AtomicMarkableReference("Yoda", true)).isMarked();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new AtomicMarkableReference("Yoda", true)).isNotMarked();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <VALUE> the type of the value contained by the actual reference.
+  /// @param actual the actual [AtomicMarkableReference] to be validated.
+  /// @return the [AtomicMarkableReferenceAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <VALUE> AtomicMarkableReferenceAssert<VALUE> given(AtomicMarkableReference<VALUE> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link AtomicStampedReference} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new AtomicStampedReference("Yoda", 1)).hasStamp(1);
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new AtomicStampedReference("Yoda", 1)).hasStamp(0);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param <VALUE> the type of the value contained by the actual reference.
-   * @param actual the actual {@link AtomicStampedReference} to be validated.
-   * @return the {@link AtomicStampedReferenceAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [AtomicStampedReference] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new AtomicStampedReference("Yoda", 1)).hasStamp(1);
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new AtomicStampedReference("Yoda", 1)).hasStamp(0);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param <VALUE> the type of the value contained by the actual reference.
+  /// @param actual the actual [AtomicStampedReference] to be validated.
+  /// @return the [AtomicStampedReferenceAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <VALUE> AtomicStampedReferenceAssert<VALUE> given(AtomicStampedReference<VALUE> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Date} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Date.from(Instant.parse("2014-12-03T10:15:30Z"))).isBefore("2016-12-03T10:15:30Z");
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Date.from(Instant.parse("2014-12-03T10:15:30Z"))).isAfter("2016-12-03T10:15:30Z");
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link Date} value to be validated.
-   * @return the {@link AbstractDateAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Date] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Date.from(Instant.parse("2014-12-03T10:15:30Z"))).isBefore("2016-12-03T10:15:30Z");
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Date.from(Instant.parse("2014-12-03T10:15:30Z"))).isAfter("2016-12-03T10:15:30Z");
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [Date] value to be validated.
+  /// @return the [AbstractDateAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractDateAssert<?> given(Date actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link LocalDate} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(LocalDate.now()).isBeforeOrEqualTo(LocalDate.now());
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(LocalDate.now()).isAfter(LocalDate.now());
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link LocalDate} value to be validated.
-   * @return the {@link AbstractLocalDateAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [LocalDate] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(LocalDate.now()).isBeforeOrEqualTo(LocalDate.now());
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(LocalDate.now()).isAfter(LocalDate.now());
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [LocalDate] value to be validated.
+  /// @return the [AbstractLocalDateAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractLocalDateAssert<?> given(LocalDate actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link LocalTime} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(LocalTime.now()).isBeforeOrEqualTo(LocalTime.now());
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(LocalTime.now()).isAfter(LocalTime.now());
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link LocalTime} value to be validated.
-   * @return the {@link AbstractLocalTimeAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [LocalTime] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(LocalTime.now()).isBeforeOrEqualTo(LocalTime.now());
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(LocalTime.now()).isAfter(LocalTime.now());
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [LocalTime] value to be validated.
+  /// @return the [AbstractLocalTimeAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractLocalTimeAssert<?> given(LocalTime actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link OffsetTime} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(OffsetTime.now()).isBeforeOrEqualTo(OffsetTime.now());
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(OffsetTime.now()).isAfter(OffsetTime.now());
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link OffsetTime} value to be validated.
-   * @return the {@link AbstractOffsetTimeAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [OffsetTime] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(OffsetTime.now()).isBeforeOrEqualTo(OffsetTime.now());
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(OffsetTime.now()).isAfter(OffsetTime.now());
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [OffsetTime] value to be validated.
+  /// @return the [AbstractOffsetTimeAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractOffsetTimeAssert<?> given(OffsetTime actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link LocalDateTime} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(LocalDateTime.now()).isBeforeOrEqualTo(LocalDateTime.now());
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(LocalDateTime.now()).isAfter(LocalDateTime.now());
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link LocalDateTime} value to be validated.
-   * @return the {@link AbstractLocalDateTimeAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [LocalDateTime] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(LocalDateTime.now()).isBeforeOrEqualTo(LocalDateTime.now());
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(LocalDateTime.now()).isAfter(LocalDateTime.now());
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [LocalDateTime] value to be validated.
+  /// @return the [AbstractLocalDateTimeAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractLocalDateTimeAssert<?> given(LocalDateTime actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link Instant} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(Instant.now()).isBeforeOrEqualTo(Instant.now());
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(Instant.now()).isAfter(Instant.now());
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link Instant} value to be validated.
-   * @return the {@link AbstractInstantAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [Instant] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(Instant.now()).isBeforeOrEqualTo(Instant.now());
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(Instant.now()).isAfter(Instant.now());
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [Instant] value to be validated.
+  /// @return the [AbstractInstantAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractInstantAssert<?> given(Instant actual) {
     return assumeThat(actual);
   }
@@ -2863,147 +3034,157 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link OffsetDateTime} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(OffsetDateTime.now()).isBeforeOrEqualTo(OffsetDateTime.now());
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(OffsetDateTime.now()).isAfter(OffsetDateTime.now());
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link OffsetDateTime} value to be validated.
-   * @return the {@link AbstractOffsetDateTimeAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [OffsetDateTime] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(OffsetDateTime.now()).isBeforeOrEqualTo(OffsetDateTime.now());
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(OffsetDateTime.now()).isAfter(OffsetDateTime.now());
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [OffsetDateTime] value to be validated.
+  /// @return the [AbstractOffsetDateTimeAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractOffsetDateTimeAssert<?> given(OffsetDateTime actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link ZonedDateTime} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(ZonedDateTime.now()).isBeforeOrEqualTo(ZonedDateTime.now());
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(ZonedDateTime.now()).isAfter(ZonedDateTime.now());
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link ZonedDateTime} value to be validated.
-   * @return the {@link AbstractZonedDateTimeAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [ZonedDateTime] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(ZonedDateTime.now()).isBeforeOrEqualTo(ZonedDateTime.now());
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(ZonedDateTime.now()).isAfter(ZonedDateTime.now());
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [ZonedDateTime] value to be validated.
+  /// @return the [AbstractZonedDateTimeAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractZonedDateTimeAssert<?> given(ZonedDateTime actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link InputStream} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new ByteArrayInputStream​("A".getBytes())).hasContent("A");
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new ByteArrayInputStream​("A".getBytes())).hasContent("B");
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link InputStream} value to be validated.
-   * @return the {@link AbstractInputStreamAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [InputStream] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new ByteArrayInputStream​("A".getBytes())).hasContent("A");
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new ByteArrayInputStream​("A".getBytes())).hasContent("B");
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [InputStream] value to be validated.
+  /// @return the [AbstractInputStreamAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractInputStreamAssert<?, ? extends InputStream> given(InputStream actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link File} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new File("file.ext")).isRelative();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new File("file.ext")).isAbsolute();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link File} value to be validated.
-   * @return the {@link AbstractFileAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [File] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new File("file.ext")).isRelative();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new File("file.ext")).isAbsolute();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [File] value to be validated.
+  /// @return the [AbstractFileAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractFileAssert<?> given(File actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Path} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new File("file.ext").toPath()).isRelative();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new File("file.ext").toPath()).isAbsolute();
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link Path} value to be validated.
-   * @return the {@link AbstractPathAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for a [Path] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new File("file.ext").toPath()).isRelative();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new File("file.ext").toPath()).isAbsolute();
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [Path] value to be validated.
+  /// @return the [AbstractPathAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractPathAssert<?> given(Path actual) {
     return assumeThat(actual);
   }
@@ -3020,60 +3201,64 @@ public final class BDDAssumptions extends Assumptions {
     return given(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link URI} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new URI("http://assertj.org")).hasNoPort();
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new URI("http://assertj.org")).hasPort(80);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link URI} value to be validated.
-   * @return the {@link AbstractUriAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [URI] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new URI("http://assertj.org")).hasNoPort();
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new URI("http://assertj.org")).hasPort(80);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [URI] value to be validated.
+  /// @return the [AbstractUriAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractUriAssert<?> given(URI actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link URL} value.
-   * <p>
-   * Examples:
-   * <p>
-   * Executed test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_met_the_test_is_executed() {
-   *   given(new URL("http://assertj.org")).hasProtocol("http");
-   *   // the remaining code is executed
-   *   // ...
-   * }</code></pre>
-   * <p>
-   * Skipped test:
-   * <pre><code class='java'> {@literal @Test}
-   * public void given_the_assumption_is_not_met_the_test_is_skipped() {
-   *   given(new URL("http://assertj.org")).hasPort(80);
-   *   // the remaining code is NOT executed.
-   *   // ...
-   *}</code></pre>
-   *
-   * @param actual the actual {@link URL} value to be validated.
-   * @return the {@link AbstractUrlAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an [URL] value.
+  ///
+  /// Examples:
+  ///
+  /// Executed test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_met_the_test_is_executed() {
+  ///   given(new URL("http://assertj.org")).hasProtocol("http");
+  ///   // the remaining code is executed
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// Skipped test:
+  /// ```java annotated
+  /// @Test
+  /// public void given_the_assumption_is_not_met_the_test_is_skipped() {
+  ///   given(new URL("http://assertj.org")).hasPort(80);
+  ///   // the remaining code is NOT executed.
+  ///   // ...
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual [URL] value to be validated.
+  /// @return the [AbstractUrlAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static AbstractUrlAssert<?> given(URL actual) {
     return assumeThat(actual);
   }
