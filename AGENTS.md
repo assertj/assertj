@@ -70,6 +70,7 @@ Existing comments should also be converted to Markdown whenever they are updated
 
 * **Prefix**: Always use the `///` (three forward slashes) prefix for documentation comments instead of the traditional `/** ... */` block.
 * **Styling**: Use standard Markdown syntax (e.g., `**bold**`, `_italic_`, `[link](url)`). **Never use HTML tags** (such as `<p>`, `<ul>`, `<code>`).
+  * Exception: external links in `@see` tags must use `<a href="url">label</a>`, as `@see` does not support Markdown links.
 * **Line Breaks**: Use plain newlines to separate consecutive sentences or paragraphs in documentation comments. Do not use `<br>`; if you need a new paragraph, insert a blank line instead.
 * **Code Blocks**: Enclose code examples in fenced `java` code blocks. Do not use `<pre><code>` or inline `{@code ...}` for multi-line snippets.
 * **Lists**: Create lists using standard Markdown lists (`-` or `1.`).

@@ -19,14 +19,14 @@ import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Target;
 
-/**
- * Specifies some aspects of the annotated method's behavior to be used by tools
- * for data flow analysis.
- *
- * @see <a href="https://javadoc.io/static/org.jetbrains/annotations/26.0.2/org/jetbrains/annotations/Contract.html">org.jetbrains.annotations.Contract</a>
- * @see <a href="https://github.com/uber/NullAway/wiki/Configuration#custom-contract-annotations">NullAway custom contract annotations</a>
- * @since 3.27.4
- */
+/// Specifies some aspects of the annotated method's behavior to be used by tools
+/// for data flow analysis.
+///
+/// @see <a href=
+///      "https://javadoc.io/static/org.jetbrains/annotations/26.0.2/org/jetbrains/annotations/Contract.html">org.jetbrains.annotations.Contract</a>
+/// @see <a href="https://github.com/uber/NullAway/wiki/Configuration#custom-contract-annotations">NullAway custom contract
+///      annotations</a>
+/// @since 3.27.4
 @Documented
 @Target(ElementType.METHOD)
 public @interface Contract {
