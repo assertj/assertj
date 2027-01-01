@@ -17,13 +17,11 @@ package org.assertj.core.condition;
 
 import org.assertj.core.api.Condition;
 
-/**
- * Returns {@code true} if the condition is not satisfied.
- *
- * @param <T> the type of object this condition accepts.
- * @author Nicolas François
- * @author Mikhail Mazursky
- */
+/// Returns `true` if the condition is not satisfied.
+///
+/// @author Nicolas François
+/// @author Mikhail Mazursky
+/// @param <T> the type of object this condition accepts.
 public class Not<T> extends Negative<T> {
 
   /// Creates a new [Not].

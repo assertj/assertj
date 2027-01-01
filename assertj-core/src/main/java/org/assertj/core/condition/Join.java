@@ -36,9 +36,9 @@ import org.assertj.core.util.Streams;
 /// @param <T> the type of object this condition accepts.
 public abstract class Join<T> extends Condition<T> {
 
-  /** Delimiter ending the joined condition description. */
+  /// Delimiter ending the joined condition description.
   protected static final String SUFFIX_DELIMITER = "]";
-  /** Delimiter starting the joined condition description. */
+  /// Delimiter starting the joined condition description.
   protected static final String PREFIX_DELIMITER = ":[";
 
   private final Collection<Condition<? super T>> conditions;

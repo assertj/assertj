@@ -141,13 +141,11 @@ public final class VerboseCondition<T> extends Condition<T> {
     return matches;
   }
 
-  /**
-   * Build the verbose condition description when applied with the actual values and the match result.
-   *
-   * @param objectUnderTest the object to test
-   * @param matches the result of the match operation
-   * @return the verbose condition description.
-   */
+  /// Build the verbose condition description when applied with the actual values and the match result.
+  ///
+  /// @param objectUnderTest the object to test
+  /// @param matches the result of the match operation
+  /// @return the verbose condition description.
   private String buildVerboseDescription(T objectUnderTest, boolean matches) {
     StringBuilder sb = new StringBuilder("%s".formatted(description));
     if (!matches) sb.append(objectUnderTestDescriptor.apply(objectUnderTest));

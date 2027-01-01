@@ -17,13 +17,11 @@ package org.assertj.core.condition;
 
 import org.assertj.core.api.Condition;
 
-/**
- * Inverse the condition.
- *
- * @param <T> the type of object this condition accepts.
- * @author Nicolas François
- * @author Mikhail Mazursky
- */
+/// Inverse the condition.
+///
+/// @author Nicolas François
+/// @author Mikhail Mazursky
+/// @param <T> the type of object this condition accepts.
 public abstract class Negative<T> extends Condition<T> {
 
   private final Condition<? super T> condition;
@@ -33,11 +31,9 @@ public abstract class Negative<T> extends Condition<T> {
     return !condition.matches(value);
   }
 
-  /**
-   * Creates the negation of the given condition.
-   *
-   * @param condition the condition to negate
-   */
+  /// Creates the negation of the given condition.
+  ///
+  /// @param condition the condition to negate
   protected Negative(Condition<? super T> condition) {
     this.condition = condition;
   }
