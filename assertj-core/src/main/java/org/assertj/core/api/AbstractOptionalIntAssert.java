@@ -25,13 +25,11 @@ import org.assertj.core.internal.Failures;
 import org.assertj.core.internal.Integers;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Assertions for {@link java.util.OptionalInt}.
- *
- * @author Jean-Christophe Gay
- * @author Alexander Bischof
- * @author Grzegorz Piwowarek
- */
+/// Assertions for [java.util.OptionalInt].
+///
+/// @author Jean-Christophe Gay
+/// @author Alexander Bischof
+/// @author Grzegorz Piwowarek
 public abstract class AbstractOptionalIntAssert<SELF extends AbstractOptionalIntAssert<SELF>> extends
     AbstractAssert<SELF, OptionalInt> {
 
@@ -42,93 +40,103 @@ public abstract class AbstractOptionalIntAssert<SELF extends AbstractOptionalInt
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that there is a value present in the actual {@link java.util.OptionalInt}.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(OptionalInt.of(10)).isPresent();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(OptionalInt.empty()).isPresent();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if actual value is empty.
-   * @throws AssertionError if actual is null.
-   */
+  /// Verifies that there is a value present in the actual [java.util.OptionalInt].
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(OptionalInt.of(10)).isPresent();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(OptionalInt.empty()).isPresent();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if actual value is empty.
+  /// @throws AssertionError if actual is null.
   public SELF isPresent() {
     isNotNull();
     if (!actual.isPresent()) throwAssertionError(shouldBePresent(actual));
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@link java.util.OptionalInt} is empty (alias of {@link #isEmpty()}).
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(OptionalInt.empty()).isNotPresent();</code></pre>
-   * 
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(OptionalInt.of(10)).isNotPresent();</code></pre>
-   *
-   * @return this assertion object.
-   */
+  /// Verifies that the actual [java.util.OptionalInt] is empty (alias of [#isEmpty()]).
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(OptionalInt.empty()).isNotPresent();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(OptionalInt.of(10)).isNotPresent();
+  /// ```
+  ///
+  /// @return this assertion object.
   public SELF isNotPresent() {
     return isEmpty();
   }
 
-  /**
-   * Verifies that the actual {@link java.util.OptionalInt} is empty.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(OptionalInt.empty()).isEmpty();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(OptionalInt.of(10)).isEmpty();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if actual value is present.
-   * @throws AssertionError if actual is null.
-   */
+  /// Verifies that the actual [java.util.OptionalInt] is empty.
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(OptionalInt.empty()).isEmpty();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(OptionalInt.of(10)).isEmpty();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if actual value is present.
+  /// @throws AssertionError if actual is null.
   public SELF isEmpty() {
     isNotNull();
     if (actual.isPresent()) throwAssertionError(shouldBeEmpty(actual));
     return myself;
   }
 
-  /**
-   * Verifies that there is a value present in the actual {@link java.util.OptionalInt}, it's an alias of {@link #isPresent()}.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(OptionalInt.of(10)).isNotEmpty();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(OptionalInt.empty()).isNotEmpty();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if actual value is empty.
-   * @throws AssertionError if actual is null.
-   */
+  /// Verifies that there is a value present in the actual [java.util.OptionalInt], it's an alias of [#isPresent()].
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(OptionalInt.of(10)).isNotEmpty();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(OptionalInt.empty()).isNotEmpty();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if actual value is empty.
+  /// @throws AssertionError if actual is null.
   public SELF isNotEmpty() {
     return isPresent();
   }
 
-  /**
-   * Verifies that the actual {@link java.util.OptionalInt} has the value in argument.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(OptionalInt.of(8)).hasValue(8);
-   * assertThat(OptionalInt.of(8)).hasValue(Integer.valueOf(8));</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(OptionalInt.empty()).hasValue(8);
-   * assertThat(OptionalInt.of(7)).hasValue(8);</code></pre>
-   *
-   * @param expectedValue the expected value inside the {@link java.util.OptionalInt}.
-   * @return this assertion object.
-   * @throws AssertionError if actual value is empty.
-   * @throws AssertionError if actual is null.
-   * @throws AssertionError if actual has not the value as expected.
-   */
+  /// Verifies that the actual [java.util.OptionalInt] has the value in argument.
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(OptionalInt.of(8)).hasValue(8);
+  /// assertThat(OptionalInt.of(8)).hasValue(Integer.valueOf(8));
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(OptionalInt.empty()).hasValue(8);
+  /// assertThat(OptionalInt.of(7)).hasValue(8);
+  /// ```
+  ///
+  /// @param expectedValue the expected value inside the [java.util.OptionalInt].
+  /// @return this assertion object.
+  /// @throws AssertionError if actual value is empty.
+  /// @throws AssertionError if actual is null.
+  /// @throws AssertionError if actual has not the value as expected.
   public SELF hasValue(int expectedValue) {
     isNotNull();
     if (!actual.isPresent()) throwAssertionError(shouldContain(expectedValue));

@@ -19,15 +19,12 @@ import static org.assertj.core.error.ShouldHaveStamp.shouldHaveStamp;
 
 import java.util.concurrent.atomic.AtomicStampedReference;
 
-/**
- * Assertion methods for {@link AtomicStampedReference}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(AtomicStampedReference)}</code>.
- * </p>
- *
- * @author epeee
- * @since 2.7.0 / 3.7.0
- */
+/// Assertion methods for [AtomicStampedReference]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(AtomicStampedReference)].
+///
+/// @author epeee
+/// @since 2.7.0 / 3.7.0
 public class AtomicStampedReferenceAssert<VALUE>
     extends AbstractAtomicReferenceAssert<AtomicStampedReferenceAssert<VALUE>, VALUE, AtomicStampedReference<VALUE>> {
 
@@ -35,22 +32,22 @@ public class AtomicStampedReferenceAssert<VALUE>
     super(actual, AtomicStampedReferenceAssert.class);
   }
 
-  /**
-   * Verifies that the actual {@link AtomicStampedReference} contains the given value.
-   * <p>
-   * Example:
-   * <pre><code class='java'> AtomicStampedReferenceAssert&lt;String&gt; ref = new AtomicStampedReferenceAssert&lt;&gt;("foo", 123);
-   * 
-   * // this assertion succeeds:
-   * assertThat(ref).hasValue("foo");
-   *
-   * // this assertion fails:
-   * assertThat(ref).hasValue("bar");</code></pre>
-   *
-   * @param expectedValue the expected value inside the {@link AtomicStampedReference}.
-   * @return this assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual [AtomicStampedReference] contains the given value.
+  ///
+  /// Example:
+  /// ```java
+  /// AtomicStampedReferenceAssert<String> ref = new AtomicStampedReferenceAssert<>("foo", 123);
+  ///
+  /// // this assertion succeeds:
+  /// assertThat(ref).hasValue("foo");
+  ///
+  /// // this assertion fails:
+  /// assertThat(ref).hasValue("bar");
+  /// ```
+  ///
+  /// @param expectedValue the expected value inside the [AtomicStampedReference].
+  /// @return this assertion object.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public AtomicStampedReferenceAssert<VALUE> hasReference(VALUE expectedValue) {
     return super.hasReference(expectedValue);
@@ -61,20 +58,20 @@ public class AtomicStampedReferenceAssert<VALUE>
     return actual.getReference();
   }
 
-  /**
-   * Verifies that the actual {@link AtomicStampedReference} has the given stamp.
-   *
-   * Examples:
-   * <pre><code class='java'> // this assertion succeeds:
-   * assertThat(new AtomicStampedReference&lt;&gt;("actual", 1234)).hasStamp(1234);
-   *
-   * // this assertion fails:
-   * assertThat(new AtomicStampedReference&lt;&gt;("actual", 1234)).hasStamp(5678);</code></pre>
-   *
-   * @param expectedStamp the expected stamp inside the {@link AtomicStampedReference}.
-   * @return this assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual [AtomicStampedReference] has the given stamp.
+  ///
+  /// Examples:
+  /// ```java
+  /// // this assertion succeeds:
+  /// assertThat(new AtomicStampedReference<>("actual", 1234)).hasStamp(1234);
+  ///
+  /// // this assertion fails:
+  /// assertThat(new AtomicStampedReference<>("actual", 1234)).hasStamp(5678);
+  /// ```
+  ///
+  /// @param expectedStamp the expected stamp inside the [AtomicStampedReference].
+  /// @return this assertion object.
+  /// @since 2.7.0 / 3.7.0
   public AtomicStampedReferenceAssert<VALUE> hasStamp(int expectedStamp) {
     int timestamp = actual.getStamp();
     if (timestamp != expectedStamp) throwAssertionError(shouldHaveStamp(actual, expectedStamp));

@@ -26,68 +26,62 @@ public class AtomicBooleanAssert extends AbstractAssert<AtomicBooleanAssert, Ato
     super(actual, AtomicBooleanAssert.class);
   }
 
-  /**
-   * Verifies that the actual atomic value is true.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new AtomicBoolean(true)).isTrue();
-   *
-   * // assertion will fail
-   * assertThat(new AtomicBoolean(false)).isTrue();</code></pre>
-   * 
-   * @return this assertion object.
-   * @throws AssertionError if the actual atomic is {@code null}.
-   * @throws AssertionError if the actual atomic value is false.
-   * 
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual atomic value is true.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new AtomicBoolean(true)).isTrue();
+  ///
+  /// // assertion will fail
+  /// assertThat(new AtomicBoolean(false)).isTrue();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual atomic is `null`.
+  /// @throws AssertionError if the actual atomic value is false.
+  /// @since 2.7.0 / 3.7.0
   public AtomicBooleanAssert isTrue() {
     isNotNull();
     assertEqual(true);
     return myself;
   }
 
-  /**
-   * Verifies that the actual atomic value is false.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new AtomicBoolean(false)).isFalse();
-   *
-   * // assertion will fail
-   * assertThat(new AtomicBoolean(true)).isFalse();</code></pre>
-   * 
-   * @return this assertion object.
-   * @throws AssertionError if the actual atomic is {@code null}.
-   * @throws AssertionError if the actual atomic value is true.
-   * 
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual atomic value is false.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new AtomicBoolean(false)).isFalse();
+  ///
+  /// // assertion will fail
+  /// assertThat(new AtomicBoolean(true)).isFalse();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual atomic is `null`.
+  /// @throws AssertionError if the actual atomic value is true.
+  /// @since 2.7.0 / 3.7.0
   public AtomicBooleanAssert isFalse() {
     isNotNull();
     assertEqual(false);
     return myself;
   }
 
-  /**
-   * Do not use this method.
-   *
-   * @deprecated Custom Comparator is not supported for Boolean comparison.
-   * @throws UnsupportedOperationException if this method is called.
-   */
+  /// Do not use this method.
+  ///
+  /// @throws UnsupportedOperationException if this method is called.
+  /// @deprecated Custom Comparator is not supported for Boolean comparison.
   @Override
   @Deprecated
   public AtomicBooleanAssert usingComparator(Comparator<? super AtomicBoolean> customComparator) {
     return usingComparator(customComparator, null);
   }
 
-  /**
-   * Do not use this method.
-   *
-   * @deprecated Custom Comparator is not supported for Boolean comparison.
-   * @throws UnsupportedOperationException if this method is called.
-   */
+  /// Do not use this method.
+  ///
+  /// @throws UnsupportedOperationException if this method is called.
+  /// @deprecated Custom Comparator is not supported for Boolean comparison.
   @Override
   @Deprecated
   public AtomicBooleanAssert usingComparator(Comparator<? super AtomicBoolean> customComparator,

@@ -17,12 +17,10 @@ package org.assertj.core.api;
 
 import java.util.OptionalLong;
 
-/**
- * Assertions for {@link java.util.OptionalLong}.
- *
- * @author Jean-Christophe Gay
- * @author Alexander Bischof
- */
+/// Assertions for [java.util.OptionalLong].
+///
+/// @author Jean-Christophe Gay
+/// @author Alexander Bischof
 public class OptionalLongAssert extends AbstractOptionalLongAssert<OptionalLongAssert> {
 
   protected OptionalLongAssert(OptionalLong actual) {

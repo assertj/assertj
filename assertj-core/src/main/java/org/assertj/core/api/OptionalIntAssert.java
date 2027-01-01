@@ -17,12 +17,10 @@ package org.assertj.core.api;
 
 import java.util.OptionalInt;
 
-/**
- * Assertions for {@link java.util.OptionalInt}.
- *
- * @author Jean-Christophe Gay
- * @author Alexander Bischof
- */
+/// Assertions for [java.util.OptionalInt].
+///
+/// @author Jean-Christophe Gay
+/// @author Alexander Bischof
 public class OptionalIntAssert extends AbstractOptionalIntAssert<OptionalIntAssert> {
 
   protected OptionalIntAssert(OptionalInt actual) {
