@@ -25,108 +25,88 @@ import java.util.stream.Stream;
 import org.assertj.core.api.Condition;
 import org.assertj.core.description.Description;
 
-/**
- * Building block to define precise conditions on complex objects.
- * <p>
- * It allows to create readable assertions and produces beautiful assertion error messages.
- * <p>
- * Example:
- * <pre><code class='java'> import static org.assertj.core.condition.NestableCondition.nestable;
- * import static org.assertj.core.condition.VerboseCondition.verboseCondition;
- *
- * class Customer {
- *    final String name;
- *    final Address address;
- *
- *    Customer(String name, Address address) {
- *      this.name = name;
- *      this.address = address;
- *    }
- * }
- *
- * class Address {
- *    final String firstLine;
- *    final String postcode;
- *
- *    Address(String firstLine, String postcode) {
- *      this.firstLine = firstLine;
- *      this.postcode = postcode;
- *    }
- *  }
- *
- * static Condition&lt;Customer&gt; name(String expected) {
- *   return new Condition&lt;&gt;(
- *      it -> expected.equals(it.name),
- *      "name: " + expected
- *   );
- * }
- *
- * static Condition&lt;Customer&gt; customer(Condition&lt;Customer&gt;... conditions) {
- *   return nestable("person", conditions);
- * }
- *
- * static Condition&lt;Address&gt; firstLine(String expected) {
- *   return new Condition&lt;&gt;(
- *      it -> expected.equals(it.firstLine),
- *      "first line: " + expected
- *   );
- * }
- *
- * static Condition&lt;Address&gt; postcode(String expected) {
- *   return new Condition&lt;&gt;(
- *      it -> expected.equals(it.postcode),
- *      "postcode: " + expected
- *   );
- * }
- *
- * static Condition&lt;Customer&gt; address(Condition&lt;Address&gt;... conditions) {
- *   return nestable(
- *      "address",
- *      customer -> customer.address,
- *      conditions
- *   );
- * }</code></pre>
- *
- *   And assertions can be written like:
- * <pre><code class='java'> assertThat(customer).is(
- *   customer(
- *     name("John"),
- *     address(
- *       firstLine("3"),
- *       postcode("KM3 8SP")
- *     )
- *   )
- * ); </code></pre>
- * leads to an easy-to-read assertion error:
- * <pre><code class='text'> Expecting actual:
- *   org.assertj.core.condition.Customer@27ff5d15
- * to be:
- *   [✗] person:[
- *       [✓] name: John,
- *       [✗] address:[
- *         [✗] first line: 3,
- *         [✓] postcode: KM3 8SP
- *       ]
- *   ]</code></pre>
- * For an even better assertion error, see <code>{@link VerboseCondition}</code>.
- *
- * @param <ACTUAL> the type of object this condition accepts ({@literal Customer} in the example)
- * @param <NESTED> the type of object nested into {@literal ACTUAL} ({@literal Address} in the example)
- *
- * @author Alessandro Ciccimarra
- */
+/// Building block to define precise conditions on complex objects.
+///
+/// It allows to create readable assertions and produces beautiful assertion error messages.
+///
+/// Example:
+/// ```java
+/// import static org.assertj.core.condition.NestableCondition.nestable;
+/// import static org.assertj.core.condition.VerboseCondition.verboseCondition;
+///
+/// class Customer {
+///   final String name;
+///   final Address address;
+///
+///   Customer(String name, Address address) {
+///     this.name = name;
+///     this.address = address;
+///   }
+/// }
+///
+/// class Address {
+///   final String firstLine;
+///   final String postcode;
+///
+///   Address(String firstLine, String postcode) {
+///     this.firstLine = firstLine;
+///     this.postcode = postcode;
+///   }
+/// }
+///
+/// static Condition<Customer> name(String expected) {
+///   return new Condition<>(it -> expected.equals(it.name), "name: " + expected);
+/// }
+///
+/// static Condition<Customer> customer(Condition<Customer>... conditions) {
+///   return nestable("person", conditions);
+/// }
+///
+/// static Condition<Address> firstLine(String expected) {
+///   return new Condition<>(it -> expected.equals(it.firstLine), "first line: " + expected);
+/// }
+///
+/// static Condition<Address> postcode(String expected) {
+///   return new Condition<>(it -> expected.equals(it.postcode), "postcode: " + expected);
+/// }
+///
+/// static Condition<Customer> address(Condition<Address>... conditions) {
+///   return nestable("address", customer -> customer.address, conditions);
+/// }
+/// ```
+/// And assertions can be written like:
+/// ```java
+/// assertThat(customer).is(customer(name("John"), address(firstLine("3"), postcode("KM3 8SP"))));
+/// ```
+/// leads to an easy-to-read assertion error:
+/// ```text
+/// Expecting actual:
+///   org.assertj.core.condition.Customer@27ff5d15
+/// to be:
+///   [✗] person:[
+///       [✓] name: John,
+///       [✗] address:[
+///         [✗] first line: 3,
+///         [✓] postcode: KM3 8SP
+///       ]
+///   ]
+/// ```
+/// For an even better assertion error, see [VerboseCondition].
+///
+/// @author Alessandro Ciccimarra
+/// @param <ACTUAL> the type of object this condition accepts (Customer in the example)
+/// @param <NESTED> the type of object nested into ACTUAL (Address in the example)
 public class NestableCondition<ACTUAL, NESTED> extends Join<ACTUAL> {
   private final String descriptionPrefix;
 
-  /**
-   * Creates a new <code>{@link NestableCondition}</code>
-   * @param descriptionPrefix the prefix to use to build the description
-   * @param extractor a function to extract the nested object of type {@literal T} from an object fo type {@literal K}
-   * @param conditions conditions to be checked
-   * @return the nestable condition
-   * @param <ACTUAL> the type of object the resulting condition accepts
-   * @param <NESTED> the type of object nested into {@literal K}
-   */
+  /// Creates a new [NestableCondition]
+  ///
+  /// @param descriptionPrefix the prefix to use to build the description
+  /// @param extractor a function to extract the nested object of type T from an object fo type K
+  /// @param conditions conditions to be checked
+  /// @param <ACTUAL> the type of object the resulting condition accepts
+  /// @param <NESTED> the type of object nested into K
+  /// @return the nestable condition
   @SafeVarargs
   public static <ACTUAL, NESTED> Condition<ACTUAL> nestable(String descriptionPrefix,
                                                             Function<? super ACTUAL, ? extends NESTED> extractor,
@@ -134,13 +114,12 @@ public class NestableCondition<ACTUAL, NESTED> extends Join<ACTUAL> {
     return new NestableCondition<>(descriptionPrefix, stream(conditions), extractor);
   }
 
-  /**
-   * Creates a new <code>{@link NestableCondition}</code>
-   * @param descriptionPrefix the prefix to use to build the description
-   * @param conditions conditions to be checked
-   * @return the nestable condition
-   * @param <ACTUAL> the type of object the resulting condition accepts
-   */
+  /// Creates a new [NestableCondition]
+  ///
+  /// @param descriptionPrefix the prefix to use to build the description
+  /// @param conditions conditions to be checked
+  /// @param <ACTUAL> the type of object the resulting condition accepts
+  /// @return the nestable condition
   @SafeVarargs
   public static <ACTUAL> Condition<ACTUAL> nestable(String descriptionPrefix, Condition<? super ACTUAL>... conditions) {
     return new NestableCondition<ACTUAL, ACTUAL>(descriptionPrefix, stream(conditions));

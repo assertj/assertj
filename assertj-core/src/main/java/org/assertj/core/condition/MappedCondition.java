@@ -26,29 +26,30 @@ import org.assertj.core.api.Condition;
 import org.assertj.core.description.Description;
 import org.assertj.core.description.JoinDescription;
 
-/**
- * Container {@link Condition} that maps the object under test and then check the resulting mapped value against its nested {@link Condition}.
- * <p>
- * Example:
- * <pre><code class='java'> Condition&lt;String&gt; hasLineSeparator = new Condition&lt;&gt;(t -&gt; t.contains(System.lineSeparator()), "has lineSeparator");
- *
- * Condition&lt;Optional&lt;String&gt;&gt; optionalWithLineSeparator = MappedCondition.mappedCondition(Optional::get, hasLineSeparator, "optional value has lineSeparator");
- *
- * // assertion succeeds
- * assertThat(Optional.of("a" + System.lineSeparator())).is(optionalWithLineSeparator);
- * // returns true
- * optionalWithLineSeparator.matches(Optional.of("a" + System.lineSeparator()));
- *
- * // assertion fails
- * assertThat(Optional.of("a")).is(optionalWithLineSeparator);
- * // returns false
- * optionalWithLineSeparator.matches(Optional.of("a"));</code></pre>
- *
- * @param <FROM> the type of object this condition accepts.
- * @param <TO> the type of object the nested condition accepts.
- *
- * @author Stefan Bischof
- */
+/// Container [Condition] that maps the object under test and then check the resulting mapped value against its nested
+/// [Condition].
+///
+/// Example:
+/// ```java
+/// Condition<String> hasLineSeparator = new Condition<>(t -> t.contains(System.lineSeparator()), "has lineSeparator");
+///
+/// Condition<Optional<String>> optionalWithLineSeparator = MappedCondition.mappedCondition(Optional::get, hasLineSeparator,
+///                                                                                         "optional value has lineSeparator");
+///
+/// // assertion succeeds
+/// assertThat(Optional.of("a" + System.lineSeparator())).is(optionalWithLineSeparator);
+/// // returns true
+/// optionalWithLineSeparator.matches(Optional.of("a" + System.lineSeparator()));
+///
+/// // assertion fails
+/// assertThat(Optional.of("a")).is(optionalWithLineSeparator);
+/// // returns false
+/// optionalWithLineSeparator.matches(Optional.of("a"));
+/// ```
+///
+/// @author Stefan Bischof
+/// @param <FROM> the type of object this condition accepts.
+/// @param <TO> the type of object the nested condition accepts.
 @Beta
 public class MappedCondition<FROM, TO> extends Condition<FROM> {
 
@@ -56,53 +57,52 @@ public class MappedCondition<FROM, TO> extends Condition<FROM> {
   private Function<FROM, TO> mapping;
   private String mappingDescription;
 
-  /**
-   * Creates a new <code>{@link MappedCondition}</code>.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Condition&lt;String&gt; hasLineSeparator = new Condition&lt;&gt;(t -&gt; t.contains(System.lineSeparator()), "has lineSeparator");
-   *
-   * Condition&lt;Optional&lt;String&gt;&gt; optionalWithLineSeparator = MappedCondition.mappedCondition(Optional::get, hasLineSeparator, "optional value has lineSeparator");
-   *
-   * // assertion succeeds
-   * assertThat(Optional.of("a" + System.lineSeparator())).is(optionalWithLineSeparator);
-   * // returns true
-   * optionalWithLineSeparator.matches(Optional.of("a" + System.lineSeparator()));
-   *
-   * // assertion fails
-   * assertThat(Optional.of("a")).is(optionalWithLineSeparator);
-   * // returns false
-   * optionalWithLineSeparator.matches(Optional.of("a"));</code></pre>
-     * <p>
-   * Note that the mappingDescription argument follows {@link String#format(String, Object...)} syntax.
-   *
-   * @param <FROM> the type of object the given condition accept.
-   * @param <TO> the type of object the nested condition accept.
-   * @param mapping the Function that maps the value to test to the a value for the nested condition.
-   * @param condition the nested condition to evaluate.
-   * @param mappingDescription describes the mapping, follows {@link String#format(String, Object...)} syntax.
-   * @param args for describing the mapping as in {@link String#format(String, Object...)} syntax.
-   * @return the created {@code MappedCondition}.
-   * @throws NullPointerException if the given condition is {@code null}.
-   * @throws NullPointerException if the given mapping is {@code null}.
-   */
+  /// Creates a new [MappedCondition].
+  ///
+  /// Example:
+  /// ```java
+  /// Condition<String> hasLineSeparator = new Condition<>(t -> t.contains(System.lineSeparator()), "has lineSeparator");
+  ///
+  /// Condition<Optional<String>> optionalWithLineSeparator = MappedCondition.mappedCondition(Optional::get, hasLineSeparator,
+  ///                                                                                         "optional value has lineSeparator");
+  ///
+  /// // assertion succeeds
+  /// assertThat(Optional.of("a" + System.lineSeparator())).is(optionalWithLineSeparator);
+  /// // returns true
+  /// optionalWithLineSeparator.matches(Optional.of("a" + System.lineSeparator()));
+  ///
+  /// // assertion fails
+  /// assertThat(Optional.of("a")).is(optionalWithLineSeparator);
+  /// // returns false
+  /// optionalWithLineSeparator.matches(Optional.of("a"));
+  /// ```
+  ///
+  /// Note that the mappingDescription argument follows [String#format(String, Object...)] syntax.
+  ///
+  /// @param <FROM> the type of object the given condition accept.
+  /// @param <TO> the type of object the nested condition accept.
+  /// @param mapping the Function that maps the value to test to the a value for the nested condition.
+  /// @param condition the nested condition to evaluate.
+  /// @param mappingDescription describes the mapping, follows [String#format(String, Object...)] syntax.
+  /// @param args for describing the mapping as in [String#format(String, Object...)] syntax.
+  /// @return the created `MappedCondition`.
+  /// @throws NullPointerException if the given condition is `null`.
+  /// @throws NullPointerException if the given mapping is `null`.
   public static <FROM, TO> MappedCondition<FROM, TO> mappedCondition(Function<FROM, TO> mapping, Condition<TO> condition,
                                                                      String mappingDescription, Object... args) {
     requireNonNull(mappingDescription, "The given mappingDescription should not be null");
     return new MappedCondition<>(mapping, condition, formatOrPlainText(mappingDescription, args));
   }
 
-  /**
-   * Creates a new <code>{@link MappedCondition}</code>
-   *
-   * @param <FROM> the type of object the given condition accept.
-   * @param <TO> the type of object the nested condition accept.
-   * @param mapping the Function that maps the value to test to the a value for the nested condition.
-   * @param condition the nested condition to evaluate.
-   * @return the created {@code MappedCondition}.
-   * @throws NullPointerException if the given condition is {@code null}.
-   * @throws NullPointerException if the given mapping is {@code null}.
-   */
+  /// Creates a new [MappedCondition]
+  ///
+  /// @param <FROM> the type of object the given condition accept.
+  /// @param <TO> the type of object the nested condition accept.
+  /// @param mapping the Function that maps the value to test to the a value for the nested condition.
+  /// @param condition the nested condition to evaluate.
+  /// @return the created `MappedCondition`.
+  /// @throws NullPointerException if the given condition is `null`.
+  /// @throws NullPointerException if the given mapping is `null`.
   public static <FROM, TO> MappedCondition<FROM, TO> mappedCondition(Function<FROM, TO> mapping, Condition<TO> condition) {
     return mappedCondition(mapping, condition, "");
   }
@@ -115,12 +115,10 @@ public class MappedCondition<FROM, TO> extends Condition<FROM> {
     this.condition = condition;
   }
 
-  /**
-   * Maps the value with the given function and verifies that it satisfies the nested <code>{@link Condition}</code>.
-   *
-   * @param value the value to map
-   * @return {@code true} if the given mapped value satisfies the nested condition; {@code false} otherwise.
-   */
+  /// Maps the value with the given function and verifies that it satisfies the nested [Condition].
+  ///
+  /// @param value the value to map
+  /// @return `true` if the given mapped value satisfies the nested condition; `false` otherwise.
   @Override
   public boolean matches(FROM value) {
     TO mappedObject = mapping.apply(value);
@@ -129,13 +127,11 @@ public class MappedCondition<FROM, TO> extends Condition<FROM> {
     return condition.matches(mappedObject);
   }
 
-  /**
-   * Build the mapped condition description when applied with the FROM and TO values.
-   *
-   * @param from the value to map
-   * @param to the mapped value
-   * @return the mapped condition description .
-   */
+  /// Build the mapped condition description when applied with the FROM and TO values.
+  ///
+  /// @param from the value to map
+  /// @param to the mapped value
+  /// @return the mapped condition description .
   protected String buildMappingDescription(FROM from, TO to) {
     return buildMappingDescription(from, to, true);
   }
