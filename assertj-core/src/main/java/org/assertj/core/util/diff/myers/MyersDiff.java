@@ -29,36 +29,29 @@ import org.assertj.core.util.diff.DiffAlgorithm;
 import org.assertj.core.util.diff.InsertDelta;
 import org.assertj.core.util.diff.Patch;
 
-/**
- * Copy from https://code.google.com/p/java-diff-utils/.
- * <p>
- * A clean-room implementation of <a href="http://www.cs.arizona.edu/people/gene/">
- * Eugene Myers</a> differencing algorithm.
- *
- * <p> See the paper at <a href="http://www.cs.arizona.edu/people/gene/PAPERS/diff.ps">
- * http://www.cs.arizona.edu/people/gene/PAPERS/diff.ps</a></p>
- *
- * @author <a href="mailto:juanco@suigeneris.org">Juanco Anez</a>
- * @param <T> The type of the compared elements in the 'lines'.
- */
+/// Copy from https://code.google.com/p/java-diff-utils/.
+///
+/// A clean-room implementation of [Eugene Myers](http://www.cs.arizona.edu/people/gene/) differencing algorithm.
+///
+/// See the paper at
+/// [http://www.cs.arizona.edu/people/gene/PAPERS/diff.ps](http://www.cs.arizona.edu/people/gene/PAPERS/diff.ps)
+///
+/// @author [Juanco Anez](mailto:juanco@suigeneris.org)
+/// @param <T> The type of the compared elements in the 'lines'.
 public class MyersDiff<T> implements DiffAlgorithm<T> {
 
-  /** The equalizer. */
+  /// The equalizer.
   private final Equalizer<T> equalizer;
 
-  /**
-   * Constructs an instance of the Myers differencing algorithm.
-   */
+  /// Constructs an instance of the Myers differencing algorithm.
   public MyersDiff() {
     /* Default equalizer. */
     equalizer = Object::equals;
   }
 
-  /**
-   * {@inheritDoc}
-   *
-   * Return empty diff if get the error while procession the difference.
-   */
+  /// {@inheritDoc}
+  ///
+  /// Return empty diff if get the error while procession the difference.
   @Override
   public Patch<T> diff(final List<T> original, final List<T> revised) {
     checkArgument(original != null, "original list must not be null");
@@ -73,16 +66,14 @@ public class MyersDiff<T> implements DiffAlgorithm<T> {
     }
   }
 
-  /**
-   * Computes the minimum diffpath that expresses de differences
-   * between the original and revised sequences, according
-   * to Gene Myers differencing algorithm.
-   *
-   * @param orig The original sequence.
-   * @param rev The revised sequence.
-   * @return A minimum {@link PathNode Path} across the differences graph.
-   * @throws IllegalStateException if a diff path could not be found.
-   */
+  /// Computes the minimum diffpath that expresses de differences
+  /// between the original and revised sequences, according
+  /// to Gene Myers differencing algorithm.
+  ///
+  /// @param orig The original sequence.
+  /// @param rev The revised sequence.
+  /// @return A minimum [Path][PathNode] across the differences graph.
+  /// @throws IllegalStateException if a diff path could not be found.
   public PathNode buildPath(final List<T> orig, final List<T> rev) {
     checkArgument(orig != null, "original sequence is null");
     checkArgument(rev != null, "revised sequence is null");
@@ -143,14 +134,12 @@ public class MyersDiff<T> implements DiffAlgorithm<T> {
     return equalizer.equals(orig, rev);
   }
 
-  /**
-   * Constructs a {@link Patch} from a difference path.
-   *
-   * @param path The path.
-   * @param orig The original sequence.
-   * @param rev The revised sequence.
-   * @return A {@link Patch} script corresponding to the path.
-   */
+  /// Constructs a [Patch] from a difference path.
+  ///
+  /// @param path The path.
+  /// @param orig The original sequence.
+  /// @param rev The revised sequence.
+  /// @return A [Patch] script corresponding to the path.
   public Patch<T> buildRevision(PathNode path, List<T> orig, List<T> rev) {
     checkArgument(path != null, "path is null");
     checkArgument(orig != null, "original sequence is null");
@@ -185,14 +174,12 @@ public class MyersDiff<T> implements DiffAlgorithm<T> {
     return patch;
   }
 
-  /**
-   * Creates a new list containing the elements returned by {@link List#subList(int, int)}.
-   * @param original The original sequence. Must not be {@code null}.
-   * @param fromIndex low endpoint (inclusive) of the subList.
-   * @param to high endpoint (exclusive) of the subList.
-   * @return A new list of the specified range within the original list.
-  
-   */
+  /// Creates a new list containing the elements returned by [List#subList(int, int)].
+  ///
+  /// @param original The original sequence. Must not be `null`.
+  /// @param fromIndex low endpoint (inclusive) of the subList.
+  /// @param to high endpoint (exclusive) of the subList.
+  /// @return A new list of the specified range within the original list.
   private List<T> copyOfRange(final List<T> original, final int fromIndex, final int to) {
     return new ArrayList<>(original.subList(fromIndex, to));
   }

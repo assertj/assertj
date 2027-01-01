@@ -17,23 +17,19 @@ package org.assertj.core.util.diff;
 
 import java.util.List;
 
-/**
- * Copy from https://code.google.com/p/java-diff-utils/.
- * <p>
- * The general interface for computing diffs between two lists of elements of type T. 
- * 
- * @author <a href="dm.naumenko@gmail.com">Dmitry Naumenko</a>
- * @param <T> The type of the compared elements in the 'lines'.
- */
+/// Copy from https://code.google.com/p/java-diff-utils/.
+///
+/// The general interface for computing diffs between two lists of elements of type T.
+///
+/// @author [Dmitry Naumenko](dm.naumenko@gmail.com)
+/// @param <T> The type of the compared elements in the 'lines'.
 public interface DiffAlgorithm<T> {
 
-  /**
-   * Computes the difference between the original sequence and the revised
-   * sequence and returns it as a {@link Patch} object.
-   * 
-   * @param original The original sequence. Must not be {@code null}.
-   * @param revised The revised sequence. Must not be {@code null}.
-   * @return The patch representing the diff of the given sequences. Never {@code null}.
-   */
+  /// Computes the difference between the original sequence and the revised
+  /// sequence and returns it as a [Patch] object.
+  ///
+  /// @param original The original sequence. Must not be `null`.
+  /// @param revised The revised sequence. Must not be `null`.
+  /// @return The patch representing the diff of the given sequences. Never `null`.
   Patch<T> diff(List<T> original, List<T> revised);
 }

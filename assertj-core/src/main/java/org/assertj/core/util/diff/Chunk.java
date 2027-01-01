@@ -40,26 +40,19 @@ public class Chunk<T> {
   private final int position;
   private List<T> lines;
 
-  /**
-   * Creates a chunk and saves a copy of affected lines
-   * 
-   * @param position
-   *            the start position
-   * @param lines
-   *            the affected lines
-   */
+  /// Creates a chunk and saves a copy of affected lines
+  ///
+  /// @param position the start position
+  /// @param lines the affected lines
   public Chunk(int position, List<T> lines) {
     this.position = position;
     this.lines = lines;
   }
 
-  /**
-   * Verifies that this chunk's saved text matches the corresponding text in
-   * the given sequence.
-   * 
-   * @param target
-   *            the sequence to verify against.
-   */
+  /// Verifies that this chunk's saved text matches the corresponding text in
+  /// the given sequence.
+  ///
+  /// @param target the sequence to verify against.
   public void verify(List<T> target) throws IllegalStateException {
     checkState(last() <= target.size(), "Incorrect Chunk: the position of chunk > target size");
     for (int i = 0; i < size(); i++) {
@@ -86,18 +79,16 @@ public class Chunk<T> {
     return lines;
   }
 
-  /**
-   * Return the chunk size
-   * @return the chunk size
-   */
+  /// Return the chunk size
+  ///
+  /// @return the chunk size
   public int size() {
     return lines.size();
   }
 
-  /**
-   * Returns the index of the last line of the chunk.
-   * @return the index of the last line of the chunk.
-   */
+  /// Returns the index of the last line of the chunk.
+  ///
+  /// @return the index of the last line of the chunk.
   public int last() {
     return getPosition() + size() - 1;
   }

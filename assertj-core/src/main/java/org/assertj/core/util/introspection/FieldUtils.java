@@ -23,15 +23,13 @@ import java.lang.reflect.Modifier;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Shameless copy from Apache commons lang and then modified to keep only the interesting stuff for AssertJ.
- *
- * Utilities for working with fields by reflection. Adapted and refactored from the dormant [reflect] Commons sandbox
- * component.
- * <p>
- * The ability is provided to break the scoping restrictions coded by the programmer. This can allow fields to be
- * changed that shouldn't be. This facility should be used with care.
- */
+/// Shameless copy from Apache commons lang and then modified to keep only the interesting stuff for AssertJ.
+///
+/// Utilities for working with fields by reflection. Adapted and refactored from the dormant \[reflect\] Commons sandbox
+/// component.
+///
+/// The ability is provided to break the scoping restrictions coded by the programmer. This can allow fields to be
+/// changed that shouldn't be. This facility should be used with care.
 class FieldUtils {
 
   // use ConcurrentHashMap as FieldUtils can be used in a multi-thread context
@@ -99,16 +97,14 @@ class FieldUtils {
     return match;
   }
 
-  /**
-   * Returns the {@link Field} corresponding to the given fieldName for the specified class.
-   * <p>
-   * Caches the field after getting it for efficiency.
-   *
-   * @param fieldName the name of the field to get
-   * @param acls the class to introspect
-   * @return the {@link Field} corresponding to the given fieldName for the specified class.
-   * @throws NoSuchFieldException bubbled up from the call to {@link Class#getDeclaredField(String)}
-   */
+  /// Returns the [Field] corresponding to the given fieldName for the specified class.
+  ///
+  /// Caches the field after getting it for efficiency.
+  ///
+  /// @param fieldName the name of the field to get
+  /// @param acls the class to introspect
+  /// @return the [Field] corresponding to the given fieldName for the specified class.
+  /// @throws NoSuchFieldException bubbled up from the call to [Class#getDeclaredField(String)]
   private static Field getDeclaredField(String fieldName, Class<?> acls) throws NoSuchFieldException {
     fieldsPerClass.computeIfAbsent(acls, unused -> new ConcurrentHashMap<>());
     // can't use computeIfAbsent for fieldName as getDeclaredField throws a checked exception
@@ -118,29 +114,25 @@ class FieldUtils {
     return acls.getDeclaredField(fieldName);
   }
 
-  /**
-   * Reads an accessible Field.
-   *
-   * @param field the field to use
-   * @param target the object to call on, may be null for static fields
-   * @return the field value
-   * @throws IllegalArgumentException if the field is null
-   * @throws IllegalAccessException if the field is not accessible
-   */
+  /// Reads an accessible Field.
+  ///
+  /// @param field the field to use
+  /// @param target the object to call on, may be null for static fields
+  /// @return the field value
+  /// @throws IllegalArgumentException if the field is null
+  /// @throws IllegalAccessException if the field is not accessible
   private static Object readField(Field field, Object target) throws IllegalAccessException {
     return readField(field, target, false);
   }
 
-  /**
-   * Reads a Field.
-   *
-   * @param field the field to use
-   * @param target the object to call on, may be null for static fields
-   * @param forceAccess whether to break scope restrictions using the <code>setAccessible</code> method.
-   * @return the field value
-   * @throws IllegalArgumentException if the field is null
-   * @throws IllegalAccessException if the field is not made accessible
-   */
+  /// Reads a Field.
+  ///
+  /// @param field the field to use
+  /// @param target the object to call on, may be null for static fields
+  /// @param forceAccess whether to break scope restrictions using the `setAccessible` method.
+  /// @return the field value
+  /// @throws IllegalArgumentException if the field is null
+  /// @throws IllegalAccessException if the field is not made accessible
   private static Object readField(Field field, Object target, boolean forceAccess) throws IllegalAccessException {
     checkArgument(field != null, "The field must not be null");
     if (forceAccess && !field.canAccess(target)) {
@@ -151,19 +143,17 @@ class FieldUtils {
     return field.get(target);
   }
 
-  /**
-   * Reads the named field. Superclasses will be considered.
-   * <p>
-   * Since 3.19.0 static and synthetic fields are ignored.
-   *
-   * @param target the object to reflect, must not be null
-   * @param fieldName the field name to obtain
-   * @param forceAccess whether to break scope restrictions using the <code>setAccessible</code> method.
-   *          <code>False</code> will only match public fields.
-   * @return the field value
-   * @throws IllegalArgumentException if the class or field name is null or the field can not be found.
-   * @throws IllegalAccessException if the named field is not made accessible
-   */
+  /// Reads the named field. Superclasses will be considered.
+  ///
+  /// Since 3.19.0 static and synthetic fields are ignored.
+  ///
+  /// @param target the object to reflect, must not be null
+  /// @param fieldName the field name to obtain
+  /// @param forceAccess whether to break scope restrictions using the `setAccessible` method.
+  ///          `False` will only match public fields.
+  /// @return the field value
+  /// @throws IllegalArgumentException if the class or field name is null or the field can not be found.
+  /// @throws IllegalAccessException if the named field is not made accessible
   static Object readField(Object target, String fieldName, boolean forceAccess) throws IllegalAccessException {
     checkArgument(target != null, "target object must not be null");
     Class<?> cls = target.getClass();

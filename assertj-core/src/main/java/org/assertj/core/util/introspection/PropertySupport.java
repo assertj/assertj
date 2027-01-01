@@ -41,32 +41,28 @@ public class PropertySupport {
 
   private static final PropertySupport INSTANCE = new PropertySupport();
 
-  /**
-   * Returns the singleton instance of this class.
-   *
-   * @return the singleton instance of this class.
-   */
+  /// Returns the singleton instance of this class.
+  ///
+  /// @return the singleton instance of this class.
   public static PropertySupport instance() {
     return INSTANCE;
   }
 
   private PropertySupport() {}
 
-  /**
-   * Returns a <code>{@link List}</code> containing the values of the given property name, from the elements of the
-   * given <code>{@link Iterable}</code>. If the given {@code Iterable} is empty or {@code null}, this method will
-   * return an empty {@code List}. This method supports nested properties (e.g. "address.street.number").
-   *
-   * @param <T> the type of the extracted elements.
-   * @param propertyName the name of the property. It may be a nested property. It is left to the clients to validate
-   *          for {@code null} or empty.
-   * @param clazz type of property
-   * @param target the given {@code Iterable}.
-   * @return an {@code Iterable} containing the values of the given property name, from the elements of the given
-   *         {@code Iterable}.
-   * @throws IntrospectionError if an element in the given {@code Iterable} does not have a property with a matching
-   *           name.
-   */
+  /// Returns a [List] containing the values of the given property name, from the elements of the
+  /// given [Iterable]. If the given `Iterable` is empty or `null`, this method will
+  /// return an empty `List`. This method supports nested properties (e.g. "address.street.number").
+  ///
+  /// @param <T> the type of the extracted elements.
+  /// @param propertyName the name of the property. It may be a nested property. It is left to the clients to validate
+  ///          for `null` or empty.
+  /// @param clazz type of property
+  /// @param target the given `Iterable`.
+  /// @return an `Iterable` containing the values of the given property name, from the elements of the given
+  ///         `Iterable`.
+  /// @throws IntrospectionError if an element in the given `Iterable` does not have a property with a matching
+  ///           name.
   public <T> List<T> propertyValues(String propertyName, Class<T> clazz, Iterable<?> target) {
     if (isNullOrEmpty(target)) {
       return emptyList();
@@ -80,17 +76,15 @@ public class PropertySupport {
     return simplePropertyValues(propertyName, clazz, target);
   }
 
-  /**
-   * Static variant of {@link #propertyValueOf(String, Class, Object)} for syntactic sugar.
-   *
-   * @param <T> the type of the extracted elements.
-   * @param propertyName the name of the property. It may be a nested property. It is left to the clients to validate
-   *          for {@code null} or empty.
-   * @param target the given object
-   * @param clazz type of property
-   * @return a the values of the given property name
-   * @throws IntrospectionError if the given target does not have a property with a matching name.
-   */
+  /// Static variant of [#propertyValueOf(String, Class, Object)] for syntactic sugar.
+  ///
+  /// @param <T> the type of the extracted elements.
+  /// @param propertyName the name of the property. It may be a nested property. It is left to the clients to validate
+  ///          for `null` or empty.
+  /// @param target the given object
+  /// @param clazz type of property
+  /// @return a the values of the given property name
+  /// @throws IntrospectionError if the given target does not have a property with a matching name.
   public static <T> T propertyValueOf(String propertyName, Object target, Class<T> clazz) {
     return instance().propertyValueOf(propertyName, clazz, target);
   }
@@ -129,20 +123,18 @@ public class PropertySupport {
     return propertyName.contains(SEPARATOR) && !propertyName.startsWith(SEPARATOR) && !propertyName.endsWith(SEPARATOR);
   }
 
-  /**
-   * Return the value of a simple property from a target object.
-   * <p>
-   * This only works for simple property, nested property are not supported ! use
-   * {@link #propertyValueOf(String, Class, Object)}
-   *
-   * @param <T> the type of the extracted value.
-   * @param propertyName the name of the property. It may be a nested property. It is left to the clients to validate
-   *          for {@code null} or empty.
-   * @param target the given object
-   * @param clazz type of property
-   * @return a the values of the given property name
-   * @throws IntrospectionError if the given target does not have a property with a matching name.
-   */
+  /// Return the value of a simple property from a target object.
+  ///
+  /// This only works for simple property, nested property are not supported ! use
+  /// [#propertyValueOf(String, Class, Object)]
+  ///
+  /// @param <T> the type of the extracted value.
+  /// @param propertyName the name of the property. It may be a nested property. It is left to the clients to validate
+  ///          for `null` or empty.
+  /// @param target the given object
+  /// @param clazz type of property
+  /// @return a the values of the given property name
+  /// @throws IntrospectionError if the given target does not have a property with a matching name.
   @SuppressWarnings("unchecked")
   public <T> T propertyValue(String propertyName, Class<T> clazz, Object target) {
     Method getter = getPropertyGetter(propertyName, target);
@@ -159,20 +151,18 @@ public class PropertySupport {
     }
   }
 
-  /**
-   * Returns the value of the given property name given target. If the given object is {@code null}, this method will
-   * return null.<br>
-   * This method supports nested properties (e.g. "address.street.number").
-   *
-   * @param <T> the type of the extracted value.
-   * @param propertyName the name of the property. It may be a nested property. It is left to the clients to validate
-   *          for {@code null} or empty.
-   * @param clazz the class of property.
-   * @param target the given Object to extract property from.
-   * @return the value of the given property name given target.
-   * @throws IntrospectionError if target object does not have a property with a matching name.
-   * @throws IllegalArgumentException if propertyName is null.
-   */
+  /// Returns the value of the given property name given target. If the given object is `null`, this method will
+  /// return null.
+  /// This method supports nested properties (e.g. "address.street.number").
+  ///
+  /// @param <T> the type of the extracted value.
+  /// @param propertyName the name of the property. It may be a nested property. It is left to the clients to validate
+  ///          for `null` or empty.
+  /// @param clazz the class of property.
+  /// @param target the given Object to extract property from.
+  /// @return the value of the given property name given target.
+  /// @throws IntrospectionError if target object does not have a property with a matching name.
+  /// @throws IllegalArgumentException if propertyName is null.
   public <T> T propertyValueOf(String propertyName, Class<T> clazz, Object target) {
     checkArgument(propertyName != null, "the property name should not be null.");
     // returns null if target is null as we can't extract a property from a null object
@@ -188,19 +178,17 @@ public class PropertySupport {
     return propertyValue(propertyName, clazz, target);
   }
 
-  /**
-   * Returns a <code>{@link List}</code> containing the values of the given property name, from the elements of the
-   * given <code>{@link Iterable}</code>. If the given {@code Iterable} is empty or {@code null}, this method will
-   * return an empty {@code List}. This method supports nested properties (e.g. "address.street.number").
-   *
-   * @param fieldOrPropertyName the name of the property. It may be a nested property. It is left to the clients to validate
-   *          for {@code null} or empty.
-   * @param target the given {@code Iterable}.
-   * @return an {@code Iterable} containing the values of the given property name, from the elements of the given
-   *         {@code Iterable}.
-   * @throws IntrospectionError if an element in the given {@code Iterable} does not have a property with a matching
-   *           name.
-   */
+  /// Returns a [List] containing the values of the given property name, from the elements of the
+  /// given [Iterable]. If the given `Iterable` is empty or `null`, this method will
+  /// return an empty `List`. This method supports nested properties (e.g. "address.street.number").
+  ///
+  /// @param fieldOrPropertyName the name of the property. It may be a nested property. It is left to the clients to
+  ///          validate for `null` or empty.
+  /// @param target the given `Iterable`.
+  /// @return an `Iterable` containing the values of the given property name, from the elements of the given
+  ///         `Iterable`.
+  /// @throws IntrospectionError if an element in the given `Iterable` does not have a property with a matching
+  ///           name.
   public List<Object> propertyValues(String fieldOrPropertyName, Iterable<?> target) {
     return propertyValues(fieldOrPropertyName, Object.class, target);
   }

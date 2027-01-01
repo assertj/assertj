@@ -19,29 +19,26 @@ import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Member;
 import java.lang.reflect.Modifier;
 
-/**
- * Shameless copy from Apache commons lang and then modified to keep only the interesting stuff for AssertJ.
- * 
- * Contains common code for working with Methods/Constructors, extracted and
- * refactored from <code>MethodUtils</code> when it was imported from Commons
- * BeanUtils.
- */
+/// Shameless copy from Apache commons lang and then modified to keep only the interesting stuff for AssertJ.
+///
+/// Contains common code for working with Methods/Constructors, extracted and
+/// refactored from `MethodUtils` when it was imported from Commons
+/// BeanUtils.
 abstract class MemberUtils {
 
   private static final int ACCESS_TEST = Modifier.PUBLIC | Modifier.PROTECTED | Modifier.PRIVATE;
 
-  /**
-   * XXX Default access superclass workaround
-   *
-   * When a public class has a default access superclass with public members,
-   * these members are accessible. Calling them from compiled code works fine.
-   * Unfortunately, on some JVMs, using reflection to invoke these members
-   * seems to (wrongly) prevent access even when the modifier is public.
-   * Calling setAccessible(true) solves the problem but will only work from
-   * sufficiently privileged code. Better workarounds would be gratefully
-   * accepted.
-   * @param o the AccessibleObject to set as accessible
-   */
+  /// XXX Default access superclass workaround
+  ///
+  /// When a public class has a default access superclass with public members,
+  /// these members are accessible. Calling them from compiled code works fine.
+  /// Unfortunately, on some JVMs, using reflection to invoke these members
+  /// seems to (wrongly) prevent access even when the modifier is public.
+  /// Calling setAccessible(true) solves the problem but will only work from
+  /// sufficiently privileged code. Better workarounds would be gratefully
+  /// accepted.
+  ///
+  /// @param o the AccessibleObject to set as accessible
   static void setAccessibleWorkaround(AccessibleObject o) {
     if (o == null) {
       return;

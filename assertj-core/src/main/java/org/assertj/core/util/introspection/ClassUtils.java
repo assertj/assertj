@@ -50,13 +50,11 @@ public class ClassUtils {
   private static final List<Class<?>> OPTIONAL_TYPES = list(Optional.class, OptionalLong.class, OptionalDouble.class,
                                                             OptionalInt.class);
 
-  /**
-   * <p>Gets a {@code List} of superclasses for the given class.</p>
-   *
-   * @param cls the class to look up, may be {@code null}
-   * @return the {@code List} of superclasses in order going up from this one
-   * {@code null} if null input
-   */
+  /// Gets a `List` of superclasses for the given class.
+  ///
+  /// @param cls the class to look up, may be `null`
+  /// @return the `List` of superclasses in order going up from this one
+  ///         `null` if null input
   public static List<Class<?>> getAllSuperclasses(final Class<?> cls) {
     if (cls == null) {
       return null;
@@ -70,20 +68,14 @@ public class ClassUtils {
     return classes;
   }
 
-  /**
-   * <p>
-   * Gets a {@code List} of all interfaces implemented by the given class and its superclasses.
-   * </p>
-   *
-   * <p>
-   * The order is determined by looking through each interface in turn as declared in the source file and following its
-   * hierarchy up. Then each superclass is considered in the same way. Later duplicates are ignored, so the order is
-   * maintained.
-   * </p>
-   *
-   * @param cls the class to look up, may be {@code null}
-   * @return the {@code List} of interfaces in order, {@code null} if null input
-   */
+  /// Gets a `List` of all interfaces implemented by the given class and its superclasses.
+  ///
+  /// The order is determined by looking through each interface in turn as declared in the source file and following its
+  /// hierarchy up. Then each superclass is considered in the same way. Later duplicates are ignored, so the order is
+  /// maintained.
+  ///
+  /// @param cls the class to look up, may be `null`
+  /// @return the `List` of interfaces in order, `null` if null input
   public static List<Class<?>> getAllInterfaces(Class<?> cls) {
     if (cls == null) return null;
 
@@ -151,13 +143,11 @@ public class ClassUtils {
     return OPTIONAL_TYPES.contains(type);
   }
 
-  /**
-   * Returns whether the given {@code type} belongs to the java.lang package itself or one of its subpackage.
-   *
-   * @param type The class to check or null.
-   * @return true the given {@code type} belongs to the java.lang package itself or one of its subpackage, false otherwise.
-   * @since 3.25.0
-   */
+  /// Returns whether the given `type` belongs to the java.lang package itself or one of its subpackage.
+  ///
+  /// @param type The class to check or null.
+  /// @return true the given `type` belongs to the java.lang package itself or one of its subpackage, false otherwise.
+  /// @since 3.25.0
   public static boolean isInJavaLangPackage(final Class<?> type) {
     return type != null && type.getName().startsWith("java.lang");
   }

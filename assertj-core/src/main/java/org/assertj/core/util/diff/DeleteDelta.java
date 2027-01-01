@@ -17,31 +17,23 @@ package org.assertj.core.util.diff;
 
 import java.util.List;
 
-/**
- * Initially copied from https://code.google.com/p/java-diff-utils/.
- * <p>
- * Describes the delete-delta between original and revised texts.
- * 
- * @author <a href="dm.naumenko@gmail.com">Dmitry Naumenko</a>
- * @param <T> The type of the compared elements in the 'lines'.
- */
+/// Initially copied from https://code.google.com/p/java-diff-utils/.
+///
+/// Describes the delete-delta between original and revised texts.
+///
+/// @author [Dmitry Naumenko](dm.naumenko@gmail.com)
+/// @param <T> The type of the compared elements in the 'lines'.
 public class DeleteDelta<T> extends Delta<T> {
 
-  /**
-   * Creates a change delta with the two given chunks.
-   *
-   * @param original
-   *            The original chunk. Must not be {@code null}.
-   * @param revised
-   *            The original chunk. Must not be {@code null}.
-   */
+  /// Creates a change delta with the two given chunks.
+  ///
+  /// @param original The original chunk. Must not be `null`.
+  /// @param revised The original chunk. Must not be `null`.
   public DeleteDelta(Chunk<T> original, Chunk<T> revised) {
     super(original, revised);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public void applyTo(List<T> target) throws IllegalStateException {
     verify(target);

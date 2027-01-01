@@ -23,11 +23,9 @@ import static org.assertj.core.util.Preconditions.checkNotNullOrEmpty;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 
-/**
- * Utility class for reflective method invocation.
- *
- * @author Michał Piotrkowski
- */
+/// Utility class for reflective method invocation.
+///
+/// @author Michał Piotrkowski
 public class MethodSupport {
 
   /**
@@ -39,22 +37,19 @@ public class MethodSupport {
   private static final String METHOD_NOT_FOUND = "Can't find method '%s' in class %s.class. Make sure public method " +
                                                  "exists and accepts no arguments!";
 
-  /**
-   * Returns result of given method invocation on provided object.
-   * <p>
-   * Following requirements have to be met to extract method results:
-   * <ul>
-   * <li>method has to be public,</li>
-   * <li>method cannot accept any arguments,</li>
-   * <li>method cannot return void.</li>
-   * </ul>
-   *
-   * @param instance   object on which
-   * @param methodName name of method to be invoked
-   * @return result of method invocation
-   * @throws IllegalArgumentException if method does not exist or is not public, method returns void or method accepts
-   *                                  any argument
-   */
+  /// Returns result of given method invocation on provided object.
+  ///
+  /// Following requirements have to be met to extract method results:
+  ///
+  /// - method has to be public,
+  /// - method cannot accept any arguments,
+  /// - method cannot return void.
+  ///
+  /// @param instance object on which
+  /// @param methodName name of method to be invoked
+  /// @return result of method invocation
+  /// @throws IllegalArgumentException if method does not exist or is not public, method returns void or method accepts
+  ///           any argument
   public static Object methodResultFor(Object instance, String methodName) {
     requireNonNull(instance, "Object instance can not be null!");
     checkNotNullOrEmpty(methodName, "Method name can not be empty!");

@@ -24,14 +24,12 @@ import java.util.regex.Pattern;
 
 import org.assertj.core.util.diff.myers.MyersDiff;
 
-/**
- * Copy from https://code.google.com/p/java-diff-utils/.
- * <p>
- * Implements the difference and patching engine
- *
- * @author <a href="dm.naumenko@gmail.com">Dmitry Naumenko</a>
- * @author Bill James (tankerbay@gmail.com)
- */
+/// Copy from https://code.google.com/p/java-diff-utils/.
+///
+/// Implements the difference and patching engine
+///
+/// @author [Dmitry Naumenko](dm.naumenko@gmail.com)
+/// @author Bill James (tankerbay@gmail.com)
 public class DiffUtils {
 
   /** Creates a new diff utility instance. */
@@ -39,36 +37,27 @@ public class DiffUtils {
 
   private static Pattern unifiedDiffChunkRe = Pattern.compile("^@@\\s+-(?:(\\d+)(?:,(\\d+))?)\\s+\\+(?:(\\d+)(?:,(\\d+))?)\\s+@@$");
 
-  /**
-   * Computes the difference between the original and revised list of elements
-   * with default diff algorithm
-   *
-   * @param <T> the type of elements.
-   * @param original
-   *            The original text. Must not be {@code null}.
-   * @param revised
-   *            The revised text. Must not be {@code null}.
-   * @return The patch describing the difference between the original and
-   *         revised sequences. Never {@code null}.
-   */
+  /// Computes the difference between the original and revised list of elements
+  /// with default diff algorithm
+  ///
+  /// @param <T> the type of elements.
+  /// @param original The original text. Must not be `null`.
+  /// @param revised The revised text. Must not be `null`.
+  /// @return The patch describing the difference between the original and
+  ///         revised sequences. Never `null`.
   public static <T> Patch<T> diff(List<T> original, List<T> revised) {
     return DiffUtils.diff(original, revised, new MyersDiff<>());
   }
 
-  /**
-   * Computes the difference between the original and revised list of elements
-   * with default diff algorithm
-   *
-   * @param <T> the type of elements.
-   * @param original
-   *            The original text. Must not be {@code null}.
-   * @param revised
-   *            The revised text. Must not be {@code null}.
-   * @param algorithm
-   *            The diff algorithm. Must not be {@code null}.
-   * @return The patch describing the difference between the original and
-   *         revised sequences. Never {@code null}.
-   */
+  /// Computes the difference between the original and revised list of elements
+  /// with default diff algorithm
+  ///
+  /// @param <T> the type of elements.
+  /// @param original The original text. Must not be `null`.
+  /// @param revised The revised text. Must not be `null`.
+  /// @param algorithm The diff algorithm. Must not be `null`.
+  /// @return The patch describing the difference between the original and
+  ///         revised sequences. Never `null`.
   public static <T> Patch<T> diff(List<T> original, List<T> revised,
                                   DiffAlgorithm<T> algorithm) {
     checkArgument(original != null, "original must not be null");
@@ -77,31 +66,23 @@ public class DiffUtils {
     return algorithm.diff(original, revised);
   }
 
-  /**
-   * Patch the original text with given patch
-   *
-   * @param <T> the type of elements.
-   * @param original
-   *            the original text
-   * @param patch
-   *            the given patch
-   * @return the revised text
-   * @throws IllegalStateException
-   *             if can't apply patch
-   */
+  /// Patch the original text with given patch
+  ///
+  /// @param <T> the type of elements.
+  /// @param original the original text
+  /// @param patch the given patch
+  /// @return the revised text
+  /// @throws IllegalStateException if can't apply patch
   public static <T> List<T> patch(List<T> original, Patch<T> patch)
                                                                     throws IllegalStateException {
     return patch.applyTo(original);
   }
 
-  /**
-   * Parse the given text in unified format and creates the list of deltas for
-   * it.
-   *
-   * @param diff
-   *            the text in unified format
-   * @return the patch with deltas.
-   */
+  /// Parse the given text in unified format and creates the list of deltas for
+  /// it.
+  ///
+  /// @param diff the text in unified format
+  /// @return the patch with deltas.
   public static Patch<String> parseUnifiedDiff(List<String> diff) {
     boolean inPrelude = true;
     List<String[]> rawChunk = new ArrayList<>();
@@ -186,19 +167,17 @@ public class DiffUtils {
     return patch;
   }
 
-  /**
-   * generateUnifiedDiff takes a Patch and some other arguments, returning the
-   * Unified Diff format text representing the Patch.
-   *
-   * @param original Filename of the original (unrevised file)
-   * @param revised Filename of the revised file
-   * @param originalLines Lines of the original file
-   * @param patch Patch created by the diff() function
-   * @param contextSize number of lines of context output around each difference
-   *                    in the file.
-   * @return List of strings representing the Unified Diff representation of
-   *         the Patch argument.
-   */
+  /// generateUnifiedDiff takes a Patch and some other arguments, returning the
+  /// Unified Diff format text representing the Patch.
+  ///
+  /// @param original Filename of the original (unrevised file)
+  /// @param revised Filename of the revised file
+  /// @param originalLines Lines of the original file
+  /// @param patch Patch created by the diff() function
+  /// @param contextSize number of lines of context output around each difference
+  ///          in the file.
+  /// @return List of strings representing the Unified Diff representation of
+  ///         the Patch argument.
   public static List<String> generateUnifiedDiff(String original,
                                                  String revised, List<String> originalLines, Patch<String> patch,
                                                  int contextSize) {
@@ -252,15 +231,13 @@ public class DiffUtils {
     return new ArrayList<>();
   }
 
-  /**
-   * processDeltas takes a list of Deltas and outputs them together in a
-   * single block of Unified-Diff-format text.
-   *
-   * @param origLines the lines of the original file
-   * @param deltas the Deltas to be output as a single block
-   * @param contextSize the number of lines of context to place around block
-   * @return the Unified-Diff-format text
-   */
+  /// processDeltas takes a list of Deltas and outputs them together in a
+  /// single block of Unified-Diff-format text.
+  ///
+  /// @param origLines the lines of the original file
+  /// @param deltas the Deltas to be output as a single block
+  /// @param contextSize the number of lines of context to place around block
+  /// @return the Unified-Diff-format text
   private static List<String> processDeltas(List<String> origLines,
                                             List<Delta<String>> deltas, int contextSize) {
     List<String> buffer = new ArrayList<>();
@@ -336,13 +313,11 @@ public class DiffUtils {
     return buffer;
   }
 
-  /**
-   * getDeltaText returns the lines to be added to the Unified Diff text from
-   * the Delta parameter
-   *
-   * @param delta the Delta to output
-   * @return list of String lines of code.
-   */
+  /// getDeltaText returns the lines to be added to the Unified Diff text from
+  /// the Delta parameter
+  ///
+  /// @param delta the Delta to output
+  /// @return list of String lines of code.
   private static List<String> getDeltaText(Delta<String> delta) {
     List<String> buffer = new ArrayList<>();
     for (String original : delta.getOriginal().getLines()) {
