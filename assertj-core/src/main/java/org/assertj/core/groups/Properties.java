@@ -22,18 +22,15 @@ import static org.assertj.core.util.Preconditions.checkArgument;
 import java.util.List;
 
 import org.assertj.core.util.VisibleForTesting;
-import org.assertj.core.util.introspection.IntrospectionError;
 import org.assertj.core.util.introspection.PropertySupport;
 
-/**
- * Extracts the values of a specified property from the elements of a given <code>{@link Iterable}</code> or array.
- * 
- * @author Yvonne Wang
- * @author Mikhail Mazursky
- * @author Joel Costigliola
- * @author Florent Biville
- * @author Olivier Michallat
- */
+/// Extracts the values of a specified property from the elements of a given [Iterable] or array.
+///
+/// @author Yvonne Wang
+/// @author Mikhail Mazursky
+/// @author Joel Costigliola
+/// @author Florent Biville
+/// @author Olivier Michallat
 public class Properties<T> {
 
   @VisibleForTesting
@@ -43,30 +40,27 @@ public class Properties<T> {
   @VisibleForTesting
   PropertySupport propertySupport = PropertySupport.instance();
 
-  /**
-   * Creates a new <code>{@link Properties}</code>.
-   * @param <T> the type of value to extract.
-   * @param propertyName the name of the property to be read from the elements of a {@code Iterable}. It may be a nested
-   *          property (e.g. "address.street.number").
-   * @param propertyType the type of property to extract
-   * @throws NullPointerException if the given property name is {@code null}.
-   * @throws IllegalArgumentException if the given property name is empty.
-   * @return the created {@code Properties}.
-   */
+  /// Creates a new [Properties].
+  ///
+  /// @param <T> the type of value to extract.
+  /// @param propertyName the name of the property to be read from the elements of a `Iterable`. It may be a nested
+  ///          property (e.g. "address.street.number").
+  /// @param propertyType the type of property to extract
+  /// @return the created `Properties`.
+  /// @throws NullPointerException if the given property name is `null`.
+  /// @throws IllegalArgumentException if the given property name is empty.
   public static <T> Properties<T> extractProperty(String propertyName, Class<T> propertyType) {
     checkIsNotNullOrEmpty(propertyName);
     return new Properties<>(propertyName, propertyType);
   }
 
-  /**
-   * Creates a new <code>{@link Properties} with given propertyName and Object as property type.</code>.
-   * 
-   * @param propertyName the name of the property to be read from the elements of a {@code Iterable}. It may be a nested
-   *          property (e.g. "address.street.number").
-   * @throws NullPointerException if the given property name is {@code null}.
-   * @throws IllegalArgumentException if the given property name is empty.
-   * @return the created {@code Properties}.
-   */
+  /// Creates a new `Properties with given propertyName and Object as property type.`.
+  ///
+  /// @param propertyName the name of the property to be read from the elements of a `Iterable`. It may be a nested
+  ///          property (e.g. "address.street.number").
+  /// @return the created `Properties`.
+  /// @throws NullPointerException if the given property name is `null`.
+  /// @throws IllegalArgumentException if the given property name is empty.
   public static Properties<Object> extractProperty(String propertyName) {
     return extractProperty(propertyName, Object.class);
   }
@@ -82,41 +76,43 @@ public class Properties<T> {
     this.propertyType = propertyType;
   }
 
-  /**
-   * Specifies the target type of an instance that was previously created with {@link #extractProperty(String)}.
-   * <p>
-   * This is so that you can write:
-   * <pre><code class='java'> extractProperty("name").ofType(String.class).from(fellowshipOfTheRing);</code></pre>
-   * 
-   * instead of:
-   * <pre><code class='java'> extractProperty("name", String.class).from(fellowshipOfTheRing);</code></pre>
-   *
-   * @param <U> the type of value to extract.
-   * @param propertyType the type of property to extract.
-   * @return a new {@code Properties} with the given type.
-   */
+  /// Specifies the target type of an instance that was previously created with [#extractProperty(String)].
+  ///
+  /// This is so that you can write:
+  /// ```java
+  /// extractProperty("name").ofType(String.class).from(fellowshipOfTheRing);
+  /// ```
+  ///
+  /// instead of:
+  /// ```java
+  /// extractProperty("name", String.class).from(fellowshipOfTheRing);
+  /// ```
+  ///
+  /// @param <U> the type of value to extract.
+  /// @param propertyType the type of property to extract.
+  /// @return a new `Properties` with the given type.
   public <U> Properties<U> ofType(Class<U> propertyType) {
     return extractProperty(this.propertyName, propertyType);
   }
 
-  /**
-   * Extracts the values of the property (specified previously in <code>{@link #extractProperty(String)}</code>) from the elements
-   * of the given <code>{@link Iterable}</code>.
-   * @param c the given {@code Iterable}.
-   * @return the values of the previously specified property extracted from the given {@code Iterable}.
-   * @throws IntrospectionError if an element in the given {@code Iterable} does not have a property with a matching name.
-   */
+  /// Extracts the values of the property (specified previously in [#extractProperty(String)]) from the elements
+  /// of the given [Iterable].
+  ///
+  /// @param c the given `Iterable`.
+  /// @return the values of the previously specified property extracted from the given `Iterable`.
+  /// @throws org.assertj.core.util.introspection.IntrospectionError if an element in the given `Iterable` does not have
+  ///           a property with a matching name.
   public List<T> from(Iterable<?> c) {
     return propertySupport.propertyValues(propertyName, propertyType, c);
   }
 
-  /**
-   * Extracts the values of the property (specified previously in <code>{@link #extractProperty(String)}</code>) from the elements
-   * of the given array.
-   * @param array the given array.
-   * @return the values of the previously specified property extracted from the given array.
-   * @throws IntrospectionError if an element in the given array does not have a property with a matching name.
-   */
+  /// Extracts the values of the property (specified previously in [#extractProperty(String)]) from the elements
+  /// of the given array.
+  ///
+  /// @param array the given array.
+  /// @return the values of the previously specified property extracted from the given array.
+  /// @throws org.assertj.core.util.introspection.IntrospectionError if an element in the given array does not have a
+  ///           property with a matching name.
   public List<T> from(Object[] array) {
     return propertySupport.propertyValues(propertyName, propertyType, wrap(array));
   }

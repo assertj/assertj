@@ -22,27 +22,19 @@ import java.util.stream.Stream;
 
 public enum PreferredAssumptionException {
 
-  /**
-   * {@code org.testng.SkipException} - works with TestNG
-   */
+  /// `org.testng.SkipException` - works with TestNG
   TEST_NG("org.testng.SkipException"),
-  /**
-   * {@code org.junit.AssumptionViolatedException} - works with JUnit 4
-   */
+  /// `org.junit.AssumptionViolatedException` - works with JUnit 4
   JUNIT4("org.junit.AssumptionViolatedException"),
-  /**
-   * {@code org.opentest4j.TestAbortedException} - works with JUnit 5 
-   */
+  /// `org.opentest4j.TestAbortedException` - works with JUnit 5
   JUNIT5("org.opentest4j.TestAbortedException"),
-  /**
-   * AssertJ will try to build the exception to throw in this order:
-   * <ol>
-   * <li>{@code org.testng.SkipException} for TestNG (if available in the classpath)</li>
-   * <li>{@code org.junit.AssumptionViolatedException} for JUnit 4 (if available in the classpath)</li>
-   * <li>{@code org.opentest4j.TestAbortedException} for JUnit 5</li>
-   * </ol> 
-   * If none are available, AssertJ throws an {@link IllegalStateException}.
-   */
+  /// AssertJ will try to build the exception to throw in this order:
+  ///
+  /// 1. `org.testng.SkipException` for TestNG (if available in the classpath)
+  /// 2. `org.junit.AssumptionViolatedException` for JUnit 4 (if available in the classpath)
+  /// 3. `org.opentest4j.TestAbortedException` for JUnit 5
+  ///
+  /// If none are available, AssertJ throws an [IllegalStateException].
   AUTO_DETECT(null) {
 
     @Override

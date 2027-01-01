@@ -77,12 +77,10 @@ import org.assertj.core.util.diff.ChangeDelta;
 import org.assertj.core.util.diff.DeleteDelta;
 import org.assertj.core.util.diff.InsertDelta;
 
-/**
- * Standard java object representation.
- *
- * @author Mariusz Smykula
- * @author Jack Gough
- */
+/// Standard java object representation.
+///
+/// @author Mariusz Smykula
+/// @author Jack Gough
 public class StandardRepresentation implements Representation {
 
   private static final String NULL = "null";
@@ -140,15 +138,13 @@ public class StandardRepresentation implements Representation {
 
   }
 
-  /**
-   * It resets the static defaults for the standard representation.
-   * <p>
-   * The following defaults will be reapplied:
-   * <ul>
-   *   <li>{@code maxLengthForSingleLineDescription} = {@value org.assertj.core.configuration.Configuration#MAX_LENGTH_FOR_SINGLE_LINE_DESCRIPTION} </li>
-   *   <li>{@code maxElementsForPrinting} = {@value org.assertj.core.configuration.Configuration#MAX_ELEMENTS_FOR_PRINTING} </li>
-   * </ul>
-   */
+  /// It resets the static defaults for the standard representation.
+  ///
+  /// The following defaults will be reapplied:
+  ///
+  /// - `maxLengthForSingleLineDescription` =
+  ///   {@value org.assertj.core.configuration.Configuration#MAX_LENGTH_FOR_SINGLE_LINE_DESCRIPTION}
+  /// - `maxElementsForPrinting` = {@value org.assertj.core.configuration.Configuration#MAX_ELEMENTS_FOR_PRINTING}
   public static void resetDefaults() {
     maxLengthForSingleLineDescription = Configuration.MAX_LENGTH_FOR_SINGLE_LINE_DESCRIPTION;
     maxElementsForPrinting = Configuration.MAX_ELEMENTS_FOR_PRINTING;
@@ -187,31 +183,26 @@ public class StandardRepresentation implements Representation {
     return maxElementsForPrinting;
   }
 
-  /**
-   * Registers new formatter for the given type. All instances of the given type will be formatted with the provided formatter.
-   *
-   * @param <T> the type to register a formatter for
-   * @param type the class of the type to register a formatter for
-   * @param formatter the formatter
-   */
+  /// Registers new formatter for the given type. All instances of the given type will be formatted with the provided
+  /// formatter.
+  ///
+  /// @param <T> the type to register a formatter for
+  /// @param type the class of the type to register a formatter for
+  /// @param formatter the formatter
   public static <T> void registerFormatterForType(Class<T> type, Function<T, String> formatter) {
     customFormatterByType.put(type, formatter);
   }
 
-  /**
-   * Clear all formatters registered per type with {@link #registerFormatterForType(Class, Function)}.
-   */
+  /// Clear all formatters registered per type with [#registerFormatterForType(Class, Function)].
   public static void removeAllRegisteredFormatters() {
     customFormatterByType.clear();
   }
 
-  /**
-   * Returns standard the {@code toString} representation of the given object. It may or not the object's own
-   * implementation of {@code toString}.
-   *
-   * @param object the given object.
-   * @return the {@code toString} representation of the given object.
-   */
+  /// Returns standard the `toString` representation of the given object. It may or not the object's own
+  /// implementation of `toString`.
+  ///
+  /// @param object the given object.
+  /// @return the `toString` representation of the given object.
   @Override
   public String toStringOf(Object object) {
     if (object == null) return null;
@@ -307,13 +298,11 @@ public class StandardRepresentation implements Representation {
     return false;
   }
 
-  /**
-   * Returns the {@code String} representation of the given object with its type and hexadecimal identity hash code so that
-   * it can be differentiated from other objects with the same {@link #toStringOf(Object)} representation.
-   *
-   * @param obj the object to represent.
-   * @return the unambiguous {@code toString} representation of the given object.
-   */
+  /// Returns the `String` representation of the given object with its type and hexadecimal identity hash code so that
+  /// it can be differentiated from other objects with the same [#toStringOf(Object)] representation.
+  ///
+  /// @param obj the object to represent.
+  /// @return the unambiguous `toString` representation of the given object.
   @Override
   public String unambiguousToStringOf(Object obj) {
     // some types have already an unambiguous toString, no need to double down
@@ -337,11 +326,10 @@ public class StandardRepresentation implements Representation {
     return customFormatterByType.containsKey(object.getClass());
   }
 
-  /**
-   * Determine whether the given object's type has a representation that is not ambiguous.
-   * @param obj the object to check
-   * @return true if the given object's type has a representation that is not ambiguous, false otherwise.
-   */
+  /// Determine whether the given object's type has a representation that is not ambiguous.
+  ///
+  /// @param obj the object to check
+  /// @return true if the given object's type has a representation that is not ambiguous, false otherwise.
   // not static so that it can be overridden
   protected boolean hasAlreadyAnUnambiguousToStringOf(Object obj) {
     for (Class<?> aClass : TYPE_WITH_UNAMBIGUOUS_REPRESENTATION) {
@@ -350,13 +338,11 @@ public class StandardRepresentation implements Representation {
     return false;
   }
 
-  /**
-   * Returns the {@code String} representation of the given object. This method is used as a last resort if none of
-   * the {@link StandardRepresentation} predefined string representations were not called.
-   *
-   * @param object the object to represent (never {@code null}
-   * @return to {@code toString} representation for the given object
-   */
+  /// Returns the `String` representation of the given object. This method is used as a last resort if none of
+  /// the [StandardRepresentation] predefined string representations were not called.
+  ///
+  /// @param object the object to represent (never `null`
+  /// @return to `toString` representation for the given object
   protected String fallbackToStringOf(Object object) {
     return object.toString();
   }
@@ -610,16 +596,14 @@ public class StandardRepresentation implements Representation {
     return format(iterable, start, end, ELEMENT_SEPARATOR, INDENTATION_FOR_SINGLE_LINE, iterable);
   }
 
-  /**
-   * Returns the {@code String} representation of the given {@code Iterable}, or {@code null} if the given
-   * {@code Iterable} is {@code null}.
-   * <p>
-   * The {@code Iterable} will be formatted to a single line if it does not exceed 100 char, otherwise each element
-   * will be formatted on a new line with 4 space indentation.
-   *
-   * @param iterable the {@code Iterable} to format.
-   * @return the {@code String} representation of the given {@code Iterable}.
-   */
+  /// Returns the `String` representation of the given `Iterable`, or `null` if the given
+  /// `Iterable` is `null`.
+  ///
+  /// The `Iterable` will be formatted to a single line if it does not exceed 100 char, otherwise each element
+  /// will be formatted on a new line with 4 space indentation.
+  ///
+  /// @param iterable the `Iterable` to format.
+  /// @return the `String` representation of the given `Iterable`.
   protected String smartFormat(Iterable<?> iterable) {
     for (Class<?> blacklistedClass : BLACKLISTED_ITERABLE_CLASSES) {
       if (blacklistedClass.isInstance(iterable)) {
@@ -631,13 +615,11 @@ public class StandardRepresentation implements Representation {
     return doesDescriptionFitOnSingleLine(singleLineDescription) ? singleLineDescription : multiLineFormat(iterable);
   }
 
-  /**
-   * Returns the {@code String} representation of the given array, or {@code null} if the given object is either
-   * {@code null} or not an array. This method supports arrays having other arrays as elements.
-   *
-   * @param o the object that is expected to be an array.
-   * @return the {@code String} representation of the given array.
-   */
+  /// Returns the `String` representation of the given array, or `null` if the given object is either
+  /// `null` or not an array. This method supports arrays having other arrays as elements.
+  ///
+  /// @param o the object that is expected to be an array.
+  /// @return the `String` representation of the given array.
   protected String formatArray(Object o) {
     if (!isArray(o)) return null;
     return isObjectArray(o) ? smartFormat((Object[]) o) : formatPrimitiveArray(o);

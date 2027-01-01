@@ -17,24 +17,20 @@ package org.assertj.core.presentation;
 
 import static org.assertj.core.util.Strings.concat;
 
-/**
- * Binary object representation instead of standard java representation.
- * 
- * @author Mariusz Smykula
- */
+/// Binary object representation instead of standard java representation.
+///
+/// @author Mariusz Smykula
 public class BinaryRepresentation extends StandardRepresentation {
 
   public static final BinaryRepresentation BINARY_REPRESENTATION = new BinaryRepresentation();
 
   public static final String BYTE_PREFIX = "0b";
 
-  /**
-   * Returns binary the {@code toString} representation of the given object. It may or not the object's own
-   * implementation of {@code toString}.
-   * 
-   * @param object the given object.
-   * @return the {@code toString} representation of the given object.
-   */
+  /// Returns binary the `toString` representation of the given object. It may or not the object's own
+  /// implementation of `toString`.
+  ///
+  /// @param object the given object.
+  /// @return the `toString` representation of the given object.
   @Override
   public String toStringOf(Object object) {
     if (hasCustomFormatterFor(object)) return customFormat(object);

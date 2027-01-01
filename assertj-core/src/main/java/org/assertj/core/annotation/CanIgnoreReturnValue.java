@@ -18,11 +18,9 @@ package org.assertj.core.annotation;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Target;
 
-/**
- * Annotation to skip "CheckReturnValue" check.
- *
- * @since 3.27.4
- */
+/// Annotation to skip "CheckReturnValue" check.
+///
+/// @since 3.27.4
 @Target({ ElementType.CONSTRUCTOR, ElementType.METHOD, ElementType.PACKAGE, ElementType.TYPE })
 public @interface CanIgnoreReturnValue {
 }

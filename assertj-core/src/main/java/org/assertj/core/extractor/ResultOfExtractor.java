@@ -19,13 +19,10 @@ import java.util.function.Function;
 
 import org.assertj.core.util.introspection.MethodSupport;
 
-/**
- * 
- * Extractor for extracting data by a method name.
- * 
- * @author Michał Piotrkowski
- * @author Mateusz Haligowski
- */
+/// Extractor for extracting data by a method name.
+///
+/// @author Michał Piotrkowski
+/// @author Mateusz Haligowski
 class ResultOfExtractor implements Function<Object, Object> {
 
   private final String methodName;
@@ -34,9 +31,7 @@ class ResultOfExtractor implements Function<Object, Object> {
     this.methodName = methodName;
   }
 
-  /**
-   * Behavior is described in {@link MethodSupport#methodResultFor(Object, String)}
-   */
+  /// Behavior is described in [MethodSupport#methodResultFor(Object, String)]
   @Override
   public Object apply(Object input) {
     return MethodSupport.methodResultFor(input, methodName);

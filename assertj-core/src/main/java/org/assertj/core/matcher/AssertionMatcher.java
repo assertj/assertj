@@ -46,9 +46,7 @@ import org.hamcrest.Matcher;
 public abstract class AssertionMatcher<T> extends BaseMatcher<T> {
   private AssertionError firstError;
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @SuppressWarnings("unchecked")
   @Override
   public boolean matches(Object argument) {
@@ -82,9 +80,7 @@ public abstract class AssertionMatcher<T> extends BaseMatcher<T> {
    */
   public abstract void assertion(T actual) throws AssertionError;
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public void describeTo(Description description) {
     if (firstError != null) {

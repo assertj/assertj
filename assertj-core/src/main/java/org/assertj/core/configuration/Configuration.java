@@ -78,9 +78,7 @@ public class Configuration {
     setDefaults();
   }
 
-  /**
-   * Set all configuration settings to their default values again.
-   */
+  /// Set all configuration settings to their default values again.
   public void setDefaults() {
     comparingPrivateFields = ALLOW_COMPARING_PRIVATE_FIELDS;
     extractingPrivateFields = ALLOW_EXTRACTING_PRIVATE_FIELDS;
@@ -96,9 +94,7 @@ public class Configuration {
     preferredAssumptionException = PREFERRED_ASSUMPTION_EXCEPTION;
   }
 
-  /**
-   * @return the default {@link Representation} that is used within AssertJ.
-   */
+  /// @return the default [Representation] that is used within AssertJ.
   public Representation representation() {
     return STANDARD_REPRESENTATION;
   }
@@ -107,219 +103,182 @@ public class Configuration {
     return representation() != STANDARD_REPRESENTATION;
   }
 
-  /**
-   * Returns whether private fields comparison is enabled. Default is {@value #ALLOW_COMPARING_PRIVATE_FIELDS}.
-   * <p>
-   * See {@link Assertions#setAllowComparingPrivateFields(boolean)} for a detailed description.
-   *
-   * @return whether private fields comparison is enabled.
-   */
+  /// Returns whether private fields comparison is enabled. Default is {@value #ALLOW_COMPARING_PRIVATE_FIELDS}.
+  ///
+  /// See [Assertions#setAllowComparingPrivateFields(boolean)] for a detailed description.
+  ///
+  /// @return whether private fields comparison is enabled.
   public boolean comparingPrivateFieldsEnabled() {
     return comparingPrivateFields;
   }
 
-  /**
-   * Sets whether private fields comparison is enabled.
-   * <p>
-   * See {@link Assertions#setAllowComparingPrivateFields(boolean)} for a detailed description.
-   * <p>
-   * Note that this change will only be effective once {@link #apply()} or {@link #applyAndDisplay()} is called.
-   *
-   * @param comparingPrivateFields whether private fields comparison is enabled.
-   */
+  /// Sets whether private fields comparison is enabled.
+  ///
+  /// See [Assertions#setAllowComparingPrivateFields(boolean)] for a detailed description.
+  ///
+  /// Note that this change will only be effective once [#apply()] or [#applyAndDisplay()] is called.
+  ///
+  /// @param comparingPrivateFields whether private fields comparison is enabled.
   public void setComparingPrivateFields(boolean comparingPrivateFields) {
     this.comparingPrivateFields = comparingPrivateFields;
   }
 
-  /**
-   * Returns whether private fields comparison is enabled. Default is {@value #ALLOW_EXTRACTING_PRIVATE_FIELDS}.
-   * <p>
-   * See {@link Assertions#setAllowExtractingPrivateFields(boolean)} for a detailed description.
-   *
-   * @return whether private fields comparison is enabled.
-   */
+  /// Returns whether private fields comparison is enabled. Default is {@value #ALLOW_EXTRACTING_PRIVATE_FIELDS}.
+  ///
+  /// See [Assertions#setAllowExtractingPrivateFields(boolean)] for a detailed description.
+  ///
+  /// @return whether private fields comparison is enabled.
   public boolean extractingPrivateFieldsEnabled() {
     return extractingPrivateFields;
   }
 
-  /**
-   * Sets whether private fields comparison is enabled.
-   * <p>
-   * See {@link Assertions#setAllowExtractingPrivateFields(boolean)} for a detailed description.
-   * <p>
-   * Note that this change will only be effective once {@link #apply()} or {@link #applyAndDisplay()} is called.
-   *
-   * @param extractingPrivateFields whether private fields comparison is enabled.
-   */
+  /// Sets whether private fields comparison is enabled.
+  ///
+  /// See [Assertions#setAllowExtractingPrivateFields(boolean)] for a detailed description.
+  ///
+  /// Note that this change will only be effective once [#apply()] or [#applyAndDisplay()] is called.
+  ///
+  /// @param extractingPrivateFields whether private fields comparison is enabled.
   public void setExtractingPrivateFields(boolean extractingPrivateFields) {
     this.extractingPrivateFields = extractingPrivateFields;
   }
 
-  /**
-   * Returns whether the extractor considers bare-named property methods like {@code String name()}.
-   * Default is {@value #BARE_NAME_PROPERTY_EXTRACTION_ENABLED}.
-   * <p>
-   * See {@link Assertions#setExtractBareNamePropertyMethods(boolean)} for a detailed description.
-   *
-   * @return whether the extractor considers bare-named property methods like {@code String name()}.
-   */
+  /// Returns whether the extractor considers bare-named property methods like `String name()`.
+  /// Default is {@value #BARE_NAME_PROPERTY_EXTRACTION_ENABLED}.
+  ///
+  /// See [Assertions#setExtractBareNamePropertyMethods(boolean)] for a detailed description.
+  ///
+  /// @return whether the extractor considers bare-named property methods like `String name()`.
   public boolean bareNamePropertyExtractionEnabled() {
     return bareNamePropertyExtraction;
   }
 
-  /**
-   * Sets whether the extractor considers bare-named property methods like {@code String name()}.
-   * <p>
-   * See {@link Assertions#setExtractBareNamePropertyMethods(boolean)} for a detailed description.
-   * <p>
-   * Note that this change will only be effective once {@link #apply()} or {@link #applyAndDisplay()} is called.
-   *
-   * @param bareNamePropertyExtraction whether the extractor considers bare-named property methods.
-   */
+  /// Sets whether the extractor considers bare-named property methods like `String name()`.
+  ///
+  /// See [Assertions#setExtractBareNamePropertyMethods(boolean)] for a detailed description.
+  ///
+  /// Note that this change will only be effective once [#apply()] or [#applyAndDisplay()] is called.
+  ///
+  /// @param bareNamePropertyExtraction whether the extractor considers bare-named property methods.
   public void setBareNamePropertyExtraction(boolean bareNamePropertyExtraction) {
     this.bareNamePropertyExtraction = bareNamePropertyExtraction;
   }
 
-  /**
-   * Returns whether AssertJ related elements are removed from assertion errors stack trace.
-   * Default is {@value #REMOVE_ASSERTJ_RELATED_ELEMENTS_FROM_STACK_TRACE}.
-   * <p>
-   * See {@link Assertions#setRemoveAssertJRelatedElementsFromStackTrace(boolean)} for a detailed description.
-   *
-   * @return whether AssertJ related elements are removed from assertion errors stack trace.
-   */
+  /// Returns whether AssertJ related elements are removed from assertion errors stack trace.
+  /// Default is {@value #REMOVE_ASSERTJ_RELATED_ELEMENTS_FROM_STACK_TRACE}.
+  ///
+  /// See [Assertions#setRemoveAssertJRelatedElementsFromStackTrace(boolean)] for a detailed description.
+  ///
+  /// @return whether AssertJ related elements are removed from assertion errors stack trace.
   public boolean removeAssertJRelatedElementsFromStackTraceEnabled() {
     return removeAssertJRelatedElementsFromStackTrace;
   }
 
-  /**
-   * Returns whether AssertJ related elements are removed from assertion errors stack trace.
-   * <p>
-   * See {@link Assertions#setRemoveAssertJRelatedElementsFromStackTrace(boolean)} for a detailed description.
-   * <p>
-   * Note that this change will only be effective once {@link #apply()} or {@link #applyAndDisplay()} is called.
-   *
-   * @param removeAssertJRelatedElementsFromStackTrace whether AssertJ related elements are removed from assertion errors stack trace.
-   */
+  /// Returns whether AssertJ related elements are removed from assertion errors stack trace.
+  ///
+  /// See [Assertions#setRemoveAssertJRelatedElementsFromStackTrace(boolean)] for a detailed description.
+  ///
+  /// Note that this change will only be effective once [#apply()] or [#applyAndDisplay()] is called.
+  ///
+  /// @param removeAssertJRelatedElementsFromStackTrace whether AssertJ related elements are removed from assertion
+  ///          errors stack trace.
   public void setRemoveAssertJRelatedElementsFromStackTrace(boolean removeAssertJRelatedElementsFromStackTrace) {
     this.removeAssertJRelatedElementsFromStackTrace = removeAssertJRelatedElementsFromStackTrace;
   }
 
-  /**
-   * @deprecated won't support lenient date parsing in 4.x (it was not a good idea in the first place, who wants to parse date like 2001-01-34 ?)
-   *
-   * Returns whether AssertJ will use lenient parsing mode for default date formats.
-   * Default is {@value #LENIENT_DATE_PARSING}.
-   * <p>
-   * See {@link Assertions#setLenientDateParsing(boolean)} for a detailed description.
-   *
-   * @return whether AssertJ will use lenient parsing mode for default date formats.
-   */
+  /// @return whether AssertJ will use lenient parsing mode for default date formats.
+  /// @deprecated won't support lenient date parsing in 4.x (it was not a good idea in the first place, who wants to
+  ///             parse date like 2001-01-34 ?)
+  ///             Returns whether AssertJ will use lenient parsing mode for default date formats.
+  ///             Default is {@value #LENIENT_DATE_PARSING}.
+  ///             See [Assertions#setLenientDateParsing(boolean)] for a detailed description.
   @Deprecated
   public boolean lenientDateParsingEnabled() {
     return lenientDateParsing;
   }
 
-  /**
-   * @deprecated won't support lenient date parsing in 4.x (it was not a good idea in the first place, who wants to parse date like 2001-01-34 ?)
-   *
-   * Returns whether AssertJ will use lenient parsing mode for default date formats.
-   * <p>
-   * See {@link Assertions#setLenientDateParsing(boolean)} for a detailed description.
-   * <p>
-   * Note that this change will only be effective once {@link #apply()} or {@link #applyAndDisplay()} is called.
-   *
-   * @param lenientDateParsing whether AssertJ will use lenient parsing mode for default date formats.
-   */
+  /// @param lenientDateParsing whether AssertJ will use lenient parsing mode for default date formats.
+  /// @deprecated won't support lenient date parsing in 4.x (it was not a good idea in the first place, who wants to
+  ///             parse date like 2001-01-34 ?)
+  ///             Returns whether AssertJ will use lenient parsing mode for default date formats.
+  ///             See [Assertions#setLenientDateParsing(boolean)] for a detailed description.
+  ///             Note that this change will only be effective once [#apply()] or [#applyAndDisplay()] is called.
   @Deprecated
   public void setLenientDateParsing(boolean lenientDateParsing) {
     this.lenientDateParsing = lenientDateParsing;
   }
 
-  /**
-   * AssertJ uses defaults date formats in date assertions, this property let's you register additional ones (default there are no additional date formats).
-   * <p>
-   * See {@link Assertions#registerCustomDateFormat(java.text.DateFormat)} for a detailed description.
-   *
-   * @return the date formats AssertJ will use in date assertions in addition the default ones.
-   */
+  /// AssertJ uses defaults date formats in date assertions, this property let's you register additional ones (default
+  /// there are no additional date formats).
+  ///
+  /// See [Assertions#registerCustomDateFormat(java.text.DateFormat)] for a detailed description.
+  ///
+  /// @return the date formats AssertJ will use in date assertions in addition the default ones.
   public List<DateFormat> additionalDateFormats() {
     return additionalDateFormats;
   }
 
-  /**
-   * Returns the additional date formats AssertJ will use in date assertions.
-   * <p>
-   * See {@link Assertions#registerCustomDateFormat(java.text.DateFormat)} for a detailed description.
-   * <p>
-   * Note that this change will only be effective once {@link #apply()} or {@link #applyAndDisplay()} is called.
-   *
-   * @param additionalDateFormats the date formats AssertJ will use in date assertions in addition the default ones.
-   */
+  /// Returns the additional date formats AssertJ will use in date assertions.
+  ///
+  /// See [Assertions#registerCustomDateFormat(java.text.DateFormat)] for a detailed description.
+  ///
+  /// Note that this change will only be effective once [#apply()] or [#applyAndDisplay()] is called.
+  ///
+  /// @param additionalDateFormats the date formats AssertJ will use in date assertions in addition the default ones.
   public void setAdditionalDateFormats(List<DateFormat> additionalDateFormats) {
     this.additionalDateFormats = additionalDateFormats;
   }
 
-  /**
-   * Add the given date formats AssertJ will use in date assertions.
-   * <p>
-   * See {@link Assertions#registerCustomDateFormat(java.text.DateFormat)} for a detailed description.
-   * <p>
-   * Note that this change will only be effective once {@link #apply()} or {@link #applyAndDisplay()} is called.
-   *
-   * @param additionalDateFormats the date formats AssertJ will use in date assertions in addition the default ones.
-   */
+  /// Add the given date formats AssertJ will use in date assertions.
+  ///
+  /// See [Assertions#registerCustomDateFormat(java.text.DateFormat)] for a detailed description.
+  ///
+  /// Note that this change will only be effective once [#apply()] or [#applyAndDisplay()] is called.
+  ///
+  /// @param additionalDateFormats the date formats AssertJ will use in date assertions in addition the default ones.
   public void addAdditionalDateFormats(DateFormat... additionalDateFormats) {
     Stream.of(additionalDateFormats).forEach(this.additionalDateFormats::add);
   }
 
-  /**
-   * Returns the maximum length for an iterable/array to be displayed on one line.
-   * Default is {@value #MAX_LENGTH_FOR_SINGLE_LINE_DESCRIPTION}.
-   * <p>
-   * See {@link Assertions#setMaxLengthForSingleLineDescription(int)} for a detailed description.
-   *
-   * @return the maximum length for an iterable/array to be displayed on one line.
-   */
+  /// Returns the maximum length for an iterable/array to be displayed on one line.
+  /// Default is {@value #MAX_LENGTH_FOR_SINGLE_LINE_DESCRIPTION}.
+  ///
+  /// See [Assertions#setMaxLengthForSingleLineDescription(int)] for a detailed description.
+  ///
+  /// @return the maximum length for an iterable/array to be displayed on one line.
   public int maxLengthForSingleLineDescription() {
     return maxLengthForSingleLineDescription;
   }
 
-  /**
-   * Sets the maximum length for an iterable/array to be displayed on one line.
-   * <p>
-   * See {@link Assertions#setMaxLengthForSingleLineDescription(int)} for a detailed description.
-   * <p>
-   * Note that this change will only be effective once {@link #apply()} or {@link #applyAndDisplay()} is called.
-   *
-   * @param maxLengthForSingleLineDescription the maximum length for an iterable/array to be displayed on one line.
-   */
+  /// Sets the maximum length for an iterable/array to be displayed on one line.
+  ///
+  /// See [Assertions#setMaxLengthForSingleLineDescription(int)] for a detailed description.
+  ///
+  /// Note that this change will only be effective once [#apply()] or [#applyAndDisplay()] is called.
+  ///
+  /// @param maxLengthForSingleLineDescription the maximum length for an iterable/array to be displayed on one line.
   public void setMaxLengthForSingleLineDescription(int maxLengthForSingleLineDescription) {
     this.maxLengthForSingleLineDescription = maxLengthForSingleLineDescription;
   }
 
-  /**
-   * Returns how many elements at most from one iterable/array/map will be displayed in error messages.
-   * <p>
-   * Default is {@value #MAX_ELEMENTS_FOR_PRINTING}.
-   * <p>
-   * See {@link Assertions#setMaxElementsForPrinting(int)} for a detailed description.
-   *
-   * @return the maximum length for an iterable/array to be displayed on one line.
-   */
+  /// Returns how many elements at most from one iterable/array/map will be displayed in error messages.
+  ///
+  /// Default is {@value #MAX_ELEMENTS_FOR_PRINTING}.
+  ///
+  /// See [Assertions#setMaxElementsForPrinting(int)] for a detailed description.
+  ///
+  /// @return the maximum length for an iterable/array to be displayed on one line.
   public int maxElementsForPrinting() {
     return maxElementsForPrinting;
   }
 
-  /**
-   * Sets the threshold for how many elements at most from one iterable/array/map will be displaye in error messages.
-   * <p>
-   * See {@link Assertions#setMaxElementsForPrinting(int)} for a detailed description.
-   * <p>
-   * Note that this change will only be effective once {@link #apply()} or {@link #applyAndDisplay()} is called.
-   *
-   * @param maxElementsForPrinting the maximum length for an iterable/array to be displayed on one line.
-   */
+  /// Sets the threshold for how many elements at most from one iterable/array/map will be displaye in error messages.
+  ///
+  /// See [Assertions#setMaxElementsForPrinting(int)] for a detailed description.
+  ///
+  /// Note that this change will only be effective once [#apply()] or [#applyAndDisplay()] is called.
+  ///
+  /// @param maxElementsForPrinting the maximum length for an iterable/array to be displayed on one line.
   public void setMaxElementsForPrinting(int maxElementsForPrinting) {
     this.maxElementsForPrinting = maxElementsForPrinting;
   }
@@ -340,59 +299,50 @@ public class Configuration {
     this.descriptionConsumer = descriptionConsumer;
   }
 
-  /**
-   * Returns the maximum number of lines for a stacktrace to be displayed on one throw.
-   * Default is {@value #MAX_STACKTRACE_ELEMENTS_DISPLAYED}.
-   * <p>
-   * See {@link Assertions#setMaxStackTraceElementsDisplayed (int)} for a detailed description.
-   *
-   * @return the maximum number of lines for a stacktrace to be displayed on one throw.
-   */
+  /// Returns the maximum number of lines for a stacktrace to be displayed on one throw.
+  /// Default is {@value #MAX_STACKTRACE_ELEMENTS_DISPLAYED}.
+  ///
+  /// See [(int)][Assertions#setMaxStackTraceElementsDisplayed] for a detailed description.
+  ///
+  /// @return the maximum number of lines for a stacktrace to be displayed on one throw.
   public int maxStackTraceElementsDisplayed() {
     return maxStackTraceElementsDisplayed;
   }
 
-  /**
-   * Returns the maximum number of lines for a stacktrace to be displayed on one throw.
-   * <p>
-   * See {@link Assertions#setMaxStackTraceElementsDisplayed (int)} for a detailed description.
-   * <p>
-   * Note that this change will only be effective once {@link #apply()} or {@link #applyAndDisplay()} is called.
-   *
-   * @param maxStackTraceElementsDisplayed  the maximum number of lines for a stacktrace to be displayed on one throw.
-   */
+  /// Returns the maximum number of lines for a stacktrace to be displayed on one throw.
+  ///
+  /// See [(int)][Assertions#setMaxStackTraceElementsDisplayed] for a detailed description.
+  ///
+  /// Note that this change will only be effective once [#apply()] or [#applyAndDisplay()] is called.
+  ///
+  /// @param maxStackTraceElementsDisplayed the maximum number of lines for a stacktrace to be displayed on one throw.
   public void setMaxStackTraceElementsDisplayed(int maxStackTraceElementsDisplayed) {
     this.maxStackTraceElementsDisplayed = maxStackTraceElementsDisplayed;
   }
 
-  /**
-   * Returns which exception is thrown if an assumption is not met. 
-   * <p>
-   * See {@link Assumptions#setPreferredAssumptionException(PreferredAssumptionException)} for a detailed description.
-   * @return the assumption exception to throw.
-   * @since 3.21.0
-   */
+  /// Returns which exception is thrown if an assumption is not met.
+  ///
+  /// See [Assumptions#setPreferredAssumptionException(PreferredAssumptionException)] for a detailed description.
+  ///
+  /// @return the assumption exception to throw.
+  /// @since 3.21.0
   public PreferredAssumptionException preferredAssumptionException() {
     return preferredAssumptionException;
   }
 
-  /**
-   * Sets which exception is thrown if an assumption is not met. 
-   * <p>
-   * See {@link Assumptions#setPreferredAssumptionException(PreferredAssumptionException)} for a detailed description.
-   * <p>
-   * Note that this change will only be effective once {@link #apply()} or {@link #applyAndDisplay()} is called.
-   *
-   * @param preferredAssumptionException the preferred exception to use with {@link Assumptions}.
-   * @since 3.21.0
-   */
+  /// Sets which exception is thrown if an assumption is not met.
+  ///
+  /// See [Assumptions#setPreferredAssumptionException(PreferredAssumptionException)] for a detailed description.
+  ///
+  /// Note that this change will only be effective once [#apply()] or [#applyAndDisplay()] is called.
+  ///
+  /// @param preferredAssumptionException the preferred exception to use with [Assumptions].
+  /// @since 3.21.0
   public void setPreferredAssumptionException(PreferredAssumptionException preferredAssumptionException) {
     this.preferredAssumptionException = preferredAssumptionException;
   }
 
-  /**
-   * Applies this configuration to AssertJ.
-   */
+  /// Applies this configuration to AssertJ.
   public void apply() {
     Assertions.setAllowComparingPrivateFields(comparingPrivateFieldsEnabled());
     Assertions.setAllowExtractingPrivateFields(extractingPrivateFieldsEnabled());
@@ -412,9 +362,7 @@ public class Configuration {
     Assumptions.setPreferredAssumptionException(preferredAssumptionException());
   }
 
-  /**
-   * Applies this configuration to AssertJ and prints it.
-   */
+  /// Applies this configuration to AssertJ and prints it.
   public void applyAndDisplay() {
     apply();
     System.out.println(describe());

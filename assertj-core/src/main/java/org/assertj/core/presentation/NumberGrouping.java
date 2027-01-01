@@ -18,9 +18,7 @@ package org.assertj.core.presentation;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * @author Mariusz Smykula
- */
+/// @author Mariusz Smykula
 final class NumberGrouping {
 
   private static final String UNDERSCORE_SEPARATOR = "_";

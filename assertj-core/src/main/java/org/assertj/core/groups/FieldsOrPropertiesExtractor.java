@@ -23,45 +23,37 @@ import static org.assertj.core.util.Streams.stream;
 import java.util.List;
 import java.util.function.Function;
 
-import org.assertj.core.api.AbstractIterableAssert;
-import org.assertj.core.api.AbstractObjectArrayAssert;
-
-/**
- * Understands how to retrieve fields or values from a collection/array of objects.
- * <p>
- * You just have to give the field/property name or a {@link Function} implementation, a collection/array of objects
- * and it will extract the list of field/values from the given objects.
- *
- * @author Joel Costigliola
- * @author Mateusz Haligowski
- *
- */
+/// Understands how to retrieve fields or values from a collection/array of objects.
+///
+/// You just have to give the field/property name or a [Function] implementation, a collection/array of objects
+/// and it will extract the list of field/values from the given objects.
+///
+/// @author Joel Costigliola
+/// @author Mateusz Haligowski
 public class FieldsOrPropertiesExtractor {
 
-  /**
-   * Call {@link #extract(Iterable, Function)} after converting objects to an iterable.
-   * <p>
-   * Behavior is described in javadoc {@link AbstractObjectArrayAssert#extracting(Function)}
-   * @param <F> type of elements to extract a value from
-   * @param <T> the extracted value type
-   * @param objects the elements to extract a value from
-   * @param extractor the extractor function
-   * @return the extracted values
-   */
+  /// Call [#extract(Iterable, Function)] after converting objects to an iterable.
+  ///
+  /// Behavior is described in javadoc [org.assertj.core.api.AbstractObjectArrayAssert#extracting(Function)]
+  ///
+  /// @param <F> type of elements to extract a value from
+  /// @param <T> the extracted value type
+  /// @param objects the elements to extract a value from
+  /// @param extractor the extractor function
+  /// @return the extracted values
   public static <F, T> T[] extract(F[] objects, Function<? super F, T> extractor) {
     checkObjectToExtractFromIsNotNull(objects);
     List<T> result = extract(newArrayList(objects), extractor);
     return toArray(result);
   }
 
-  /**
-   * Behavior is described in {@link AbstractIterableAssert#extracting(Function)}
-   * @param <F> type of elements to extract a value from
-   * @param <T> the extracted value type
-   * @param objects the elements to extract a value from
-   * @param extractor the extractor function
-   * @return the extracted values
-   */
+  /// Behavior is described in [org.assertj.core.api.AbstractIterableAssert#extracting(Function)]
+  ///
+  /// @param <F> type of elements to extract a value from
+  /// @param <T> the extracted value type
+  /// @param objects the elements to extract a value from
+  /// @param extractor the extractor function
+  /// @return the extracted values
   public static <F, T> List<T> extract(Iterable<? extends F> objects, Function<? super F, T> extractor) {
     checkObjectToExtractFromIsNotNull(objects);
     return stream(objects).map(extractor).collect(toList());

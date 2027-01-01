@@ -17,11 +17,9 @@ package org.assertj.core.presentation;
 
 import static org.assertj.core.util.Strings.concat;
 
-/**
- * Hexadecimal object representation instead of standard java representation.
- * 
- * @author Mariusz Smykula
- */
+/// Hexadecimal object representation instead of standard java representation.
+///
+/// @author Mariusz Smykula
 public class HexadecimalRepresentation extends StandardRepresentation {
 
   public static final HexadecimalRepresentation HEXA_REPRESENTATION = new HexadecimalRepresentation();
@@ -29,13 +27,11 @@ public class HexadecimalRepresentation extends StandardRepresentation {
   public static final String PREFIX = "0x";
   public static final int NIBBLE_SIZE = 4;
 
-  /**
-   * Returns hexadecimal the {@code toString} representation of the given object. It may or not the object's own
-   * implementation of {@code toString}.
-   * 
-   * @param object the given object.
-   * @return the {@code toString} representation of the given object.
-   */
+  /// Returns hexadecimal the `toString` representation of the given object. It may or not the object's own
+  /// implementation of `toString`.
+  ///
+  /// @param object the given object.
+  /// @return the `toString` representation of the given object.
   @Override
   public String toStringOf(Object object) {
     if (hasCustomFormatterFor(object)) return customFormat(object);

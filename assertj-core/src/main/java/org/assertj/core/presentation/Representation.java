@@ -15,8 +15,6 @@
  */
 package org.assertj.core.presentation;
 
-import java.util.ServiceLoader;
-
 /// Controls the formatting (String representation) of types in assertion error messages.
 ///
 /// There are several ways to replace the [StandardRepresentation] as the default [Representation]:
@@ -59,39 +57,35 @@ public interface Representation {
 
   int DEFAULT_PRIORITY = 1;
 
-  /**
-   * Returns the {@code String} representation of the given object. It may or may not be the object's own implementation of
-   * {@code toString}.
-   *
-   * @param object the object to represent.
-   * @return the {@code toString} representation of the given object.
-   */
+  /// Returns the `String` representation of the given object. It may or may not be the object's own implementation of
+  /// `toString`.
+  ///
+  /// @param object the object to represent.
+  /// @return the `toString` representation of the given object.
   String toStringOf(Object object);
 
-  /**
-   * Override this method to return a {@code String} representation of the given object that is unambigous so that it can 
-   * be differentiated from other objects with the same {@link #toStringOf(Object)} representation.
-   * <p>
-   * The default implementation calls {@link #toStringOf(Object)} but the {@link StandardRepresentation} adds 
-   * the object hexadecimal identity hash code.   
-   *
-   * @param object the object to represent.
-   * @return the unambiguous {@code toString} representation of the given object.
-   */
+  /// Override this method to return a `String` representation of the given object that is unambigous so that it can
+  /// be differentiated from other objects with the same [#toStringOf(Object)] representation.
+  ///
+  /// The default implementation calls [#toStringOf(Object)] but the [StandardRepresentation] adds
+  /// the object hexadecimal identity hash code.
+  ///
+  /// @param object the object to represent.
+  /// @return the unambiguous `toString` representation of the given object.
   default String unambiguousToStringOf(Object object) {
     return toStringOf(object);
   }
 
-  /**
-   * In case multiple representations are loaded through {@link ServiceLoader} and they can represent the same types the one with the highest priority is selected.
-   * If representations have the same priority, there is no guarantee which one is selected (but one will).
-   * <p>
-   * The {@link StandardRepresentation} is the fallback option when all the registered representations returned a null representation of the value to display (meaning they did not know how to represent the value).
-   * <p>
-   * The default priority is 1.
-   * 
-   * @return the representation priority.
-   */
+  /// In case multiple representations are loaded through [java.util.ServiceLoader] and they can represent the same
+  /// types the one with the highest priority is selected. If representations have the same priority, there is no
+  /// guarantee which one is selected (but one will).
+  ///
+  /// The [StandardRepresentation] is the fallback option when all the registered representations returned a null
+  /// representation of the value to display (meaning they did not know how to represent the value).
+  ///
+  /// The default priority is 1.
+  ///
+  /// @return the representation priority.
   default int getPriority() {
     return DEFAULT_PRIORITY;
   }

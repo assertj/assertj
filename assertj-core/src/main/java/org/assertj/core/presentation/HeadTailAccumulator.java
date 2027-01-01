@@ -22,23 +22,20 @@ import java.util.List;
 import java.util.Queue;
 import java.util.stream.Stream;
 
-/**
- * Accumulates the values in a stream or iterable, keeping the first and last elements and discarding everything in between.
- */
+/// Accumulates the values in a stream or iterable, keeping the first and last elements and discarding everything in
+/// between.
 final class HeadTailAccumulator<T> {
-  /** The first elements seen. */
+  /// The first elements seen.
   private final Queue<T> head;
 
-  /** The elements seen most recently, excluding anything already on {@code head}. */
+  /// The elements seen most recently, excluding anything already on `head`.
   private final Queue<T> tail;
 
-  /**
-   * Creates a new {@link HeadTailAccumulator}.
-   *
-   * @param headCapacity the maximum number of elements to retain from the start of the stream
-   * @param tailCapacity the maximum number of elements to retain from the end of the stream.
-   * @throws IllegalArgumentException if either argument is negative
-   */
+  /// Creates a new [HeadTailAccumulator].
+  ///
+  /// @param headCapacity the maximum number of elements to retain from the start of the stream
+  /// @param tailCapacity the maximum number of elements to retain from the end of the stream.
+  /// @throws IllegalArgumentException if either argument is negative
   HeadTailAccumulator(int headCapacity, int tailCapacity) {
     checkArgument(headCapacity >= 0, "head capacity must be non-negative but was %d", headCapacity);
     checkArgument(tailCapacity >= 0, "tail capacity must be non-negative but was %d", tailCapacity);
@@ -46,20 +43,16 @@ final class HeadTailAccumulator<T> {
     this.tail = new RotatingQueue<>(tailCapacity);
   }
 
-  /**
-   * Adds an element to the accumulator, possibly displacing an older element.
-   *
-   * @param element the element to add (may be {@code null})
-   */
+  /// Adds an element to the accumulator, possibly displacing an older element.
+  ///
+  /// @param element the element to add (may be `null`)
   void add(final T element) {
     if (!head.offer(element)) tail.offer(element);
   }
 
-  /**
-   * Converts the accumulated elements into a stream.
-   *
-   * @return the head and tail concatenated
-   */
+  /// Converts the accumulated elements into a stream.
+  ///
+  /// @return the head and tail concatenated
   Stream<T> stream() {
     List<T> result = new ArrayList<>(head);
     result.addAll(tail);

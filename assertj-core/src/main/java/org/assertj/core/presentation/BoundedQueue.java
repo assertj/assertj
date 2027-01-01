@@ -22,20 +22,19 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Queue;
 
-/** A queue with a fixed maximum size. Once the queue is full, no more elements can be added until an element is removed. */
+/// A queue with a fixed maximum size. Once the queue is full, no more elements can be added until an element is
+/// removed.
 final class BoundedQueue<T> extends AbstractQueue<T> {
-  /** Queue that never holds more than {@code capacity} elements. */
+  /// Queue that never holds more than `capacity` elements.
   private final Queue<T> data;
 
-  /** The maximum number of elements that can be present. */
+  /// The maximum number of elements that can be present.
   private final int capacity;
 
-  /**
-   * Creates a new {@link BoundedQueue}.
-   *
-   * @param capacity the maximum number of elements the queue can hold
-   * @throws IllegalArgumentException if the capacity is negative
-   */
+  /// Creates a new [BoundedQueue].
+  ///
+  /// @param capacity the maximum number of elements the queue can hold
+  /// @throws IllegalArgumentException if the capacity is negative
   BoundedQueue(int capacity) {
     checkArgument(capacity >= 0, "capacity must be non-negative but was %d", capacity);
     this.capacity = capacity;

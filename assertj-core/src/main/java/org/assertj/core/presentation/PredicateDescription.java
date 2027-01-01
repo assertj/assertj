@@ -20,14 +20,10 @@ import static java.util.Objects.requireNonNull;
 import static org.assertj.core.util.Objects.HASH_CODE_PRIME;
 import static org.assertj.core.util.Objects.hashCodeFor;
 
-import java.util.function.Predicate;
-
-/**
- * Encapsulate a {@link Predicate} description to be able to control how it is formatted in error messages using a
- * {@link Representation}.
- * <p>
- * Immutable class.
- */
+/// Encapsulate a [java.util.function.Predicate] description to be able to control how it is formatted in error messages
+/// using a [Representation].
+///
+/// Immutable class.
 public class PredicateDescription {
   private static final String DEFAULT = "given";
   public static final PredicateDescription GIVEN = new PredicateDescription(DEFAULT);
@@ -35,11 +31,9 @@ public class PredicateDescription {
   // can be public as it is immutable, never null
   public final String description;
 
-  /**
-   * Build a {@link PredicateDescription}.
-   *
-   * @param description must not be null
-   */
+  /// Build a [PredicateDescription].
+  ///
+  /// @param description must not be null
   public PredicateDescription(String description) {
     requireNonNull(description, "The predicate description must not be null");
     this.description = description;
