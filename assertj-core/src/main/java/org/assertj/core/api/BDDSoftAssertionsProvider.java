@@ -79,869 +79,715 @@ import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.assertj.core.api.throwing.ThrowingSupplier;
 
-/**
- * Provides BDD-style proxied assertions that collect assertion errors.
- */
+/// Provides BDD-style proxied assertions that collect assertion errors.
 @CheckReturnValue
 public interface BDDSoftAssertionsProvider extends SoftAssertionsProvider {
 
-  /**
-   * Creates a new instance of <code>{@link BigDecimalAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [BigDecimalAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default BigDecimalAssert then(BigDecimal actual) {
     return (BigDecimalAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link BigDecimalAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [BigDecimalAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default AbstractBigDecimalAssert<?> thenBigDecimal(BigDecimal actual) {
     return soft(BDDAssertions.thenBigDecimal(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link BigIntegerAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Creates a new instance of [BigIntegerAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   default BigIntegerAssert then(BigInteger actual) {
     return (BigIntegerAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link BigIntegerAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [BigIntegerAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default AbstractBigIntegerAssert<?> thenBigInteger(BigInteger actual) {
     return soft(BDDAssertions.thenBigInteger(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link BooleanAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [BooleanAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default BooleanAssert then(boolean actual) {
     return (BooleanAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link BooleanAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [BooleanAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default BooleanAssert then(Boolean actual) {
     return (BooleanAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link BooleanArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [BooleanArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default BooleanArrayAssert then(boolean[] actual) {
     return (BooleanArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link Boolean2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Boolean2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   default Boolean2DArrayAssert then(boolean[][] actual) {
     return (Boolean2DArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ByteAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ByteAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default ByteAssert then(byte actual) {
     return (ByteAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ByteAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ByteAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default ByteAssert then(Byte actual) {
     return (ByteAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ByteArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ByteArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default ByteArrayAssert then(byte[] actual) {
     return (ByteArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link Byte2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Byte2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   default Byte2DArrayAssert then(byte[][] actual) {
     return (Byte2DArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharacterAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [CharacterAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default CharacterAssert then(char actual) {
     return (CharacterAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [CharArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default CharArrayAssert then(char[] actual) {
     return (CharArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link Char2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Char2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   default Char2DArrayAssert then(char[][] actual) {
     return (Char2DArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharacterAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [CharacterAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default CharacterAssert then(Character actual) {
     return (CharacterAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ClassAssert}</code>
-   * <p>
-   * We don't return {@link ClassAssert} as it has overridden methods to annotated with {@link SafeVarargs}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ClassAssert]
+  ///
+  /// We don't return [ClassAssert] as it has overridden methods to annotated with [SafeVarargs].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default ClassAssert then(Class<?> actual) {
     return (ClassAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link CollectionAssert}</code>.
-   *
-   * @param <T>    the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.21.0
-   */
+  /// Creates a new instance of [CollectionAssert].
+  ///
+  /// @param <T> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.21.0
   @SuppressWarnings({ "rawtypes", "unchecked" })
   default <T> CollectionAssert<T> then(Collection<? extends T> actual) {
     return (CollectionAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link CollectionAssert}</code>.
-   * <p>
-   * Use this over {@link #then(Collection)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param <E>    the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [CollectionAssert].
+  ///
+  /// Use this over [#then(Collection)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param <E> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   default <E> AbstractCollectionAssert<?, Collection<? extends E>, E, ObjectAssert<E>> thenCollection(Collection<? extends E> actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link GenericComparableAssert}</code> with standard comparison semantics.
-   *
-   * @param <T>    the type of actual.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [GenericComparableAssert] with standard comparison semantics.
+  ///
+  /// @param <T> the type of actual.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default <T extends Comparable<? super T>> AbstractComparableAssert<?, T> then(T actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link UniversalComparableAssert}</code> with standard comparison semantics.
-   * <p>
-   * Use this over {@link #then(Comparable)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param <T>    the type of actual.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [UniversalComparableAssert] with standard comparison semantics.
+  ///
+  /// Use this over [#then(Comparable)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param <T> the type of actual.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   @SuppressWarnings("unchecked")
   default <T> AbstractUniversalComparableAssert<?, T> thenComparable(Comparable<T> actual) {
     return soft(Assertions.assertThatComparable(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link IterableAssert}</code>.
-   *
-   * @param <T>    the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [IterableAssert].
+  ///
+  /// @param <T> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default <T> IterableAssert<T> then(Iterable<? extends T> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link IterableAssert}</code>.
-   * <p>
-   * Use this over {@link #then(Iterable)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual    the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [IterableAssert].
+  ///
+  /// Use this over [#then(Iterable)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   default <ELEMENT> IterableAssert<ELEMENT> thenIterable(Iterable<? extends ELEMENT> actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link IteratorAssert}</code>.
-   * <p>
-   * <b>This is a breaking change in version 3.12.0:</b> this method used to return an {@link IterableAssert}.
-   *
-   * @param <T>    the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [IteratorAssert].
+  ///
+  /// **This is a breaking change in version 3.12.0:** this method used to return an [IterableAssert].
+  ///
+  /// @param <T> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default <T> IteratorAssert<T> then(Iterator<? extends T> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link IteratorAssert}</code>.
-   * <p>
-   * Use this over {@link #then(Iterator)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual    the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [IteratorAssert].
+  ///
+  /// Use this over [#then(Iterator)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   default <ELEMENT> IteratorAssert<ELEMENT> thenIterator(Iterator<? extends ELEMENT> actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link DoubleAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [DoubleAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default DoubleAssert then(double actual) {
     return (DoubleAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link DoubleAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [DoubleAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default DoubleAssert then(Double actual) {
     return (DoubleAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link DoubleArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [DoubleArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default DoubleArrayAssert then(double[] actual) {
     return (DoubleArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link Double2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Double2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   default Double2DArrayAssert then(double[][] actual) {
     return (Double2DArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link FileAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [FileAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default FileAssert then(File actual) {
     return (FileAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link FileAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [FileAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default AbstractFileAssert<?> thenFile(File actual) {
     return soft(BDDAssertions.thenFile(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link FutureAssert}</code>.
-   *
-   * @param <RESULT> the type of the value contained in the {@link java.util.concurrent.Future}.
-   * @param actual   the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Creates a new instance of [FutureAssert].
+  ///
+  /// @param <RESULT> the type of the value contained in the [java.util.concurrent.Future].
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   @SuppressWarnings("unchecked")
   default <RESULT> FutureAssert<RESULT> then(Future<RESULT> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link InputStreamAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [InputStreamAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default InputStreamAssert then(InputStream actual) {
     return (InputStreamAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link FloatAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [FloatAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default FloatAssert then(float actual) {
     return (FloatAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link FloatAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [FloatAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default FloatAssert then(Float actual) {
     return (FloatAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link FloatArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [FloatArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default FloatArrayAssert then(float[] actual) {
     return (FloatArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link Float2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Float2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   default Float2DArrayAssert then(float[][] actual) {
     return (Float2DArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link IntegerAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [IntegerAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default IntegerAssert then(int actual) {
     return (IntegerAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link IntArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [IntArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default IntArrayAssert then(int[] actual) {
     return (IntArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link Int2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Int2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   default Int2DArrayAssert then(int[][] actual) {
     return (Int2DArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link IntegerAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [IntegerAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default IntegerAssert then(Integer actual) {
     return (IntegerAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code>.
-   *
-   * @param <T>    the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ListAssert].
+  ///
+  /// @param <T> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default <T> ListAssert<T> then(List<? extends T> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code>.
-   * <p>
-   * Use this over {@link #then(List)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual    the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [ListAssert].
+  ///
+  /// Use this over [#then(List)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   default <ELEMENT> ListAssert<ELEMENT> thenList(List<? extends ELEMENT> actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link LongAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [LongAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default LongAssert then(long actual) {
     return (LongAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link LongAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [LongAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default LongAssert then(Long actual) {
     return (LongAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link LongArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [LongArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default LongArrayAssert then(long[] actual) {
     return (LongArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link Long2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Long2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   default Long2DArrayAssert then(long[][] actual) {
     return (Long2DArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ObjectAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @param <T>    the type of the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ObjectAssert].
+  ///
+  /// @param actual the actual value.
+  /// @param <T> the type of the actual value.
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default <T> ObjectAssert<T> then(T actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ObjectArrayAssert}</code>.
-   *
-   * @param <T>    the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ObjectArrayAssert].
+  ///
+  /// @param <T> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default <T> ObjectArrayAssert<T> then(T[] actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link Object2DArrayAssert}</code>.
-   *
-   * @param <T>    the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Object2DArrayAssert].
+  ///
+  /// @param <T> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   @SuppressWarnings("unchecked")
   default <T> Object2DArrayAssert<T> then(T[][] actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link MapAssert}</code>.
-   * <p>
-   * We don't return {@link MapAssert} as it has overridden methods to annotated with {@link SafeVarargs}.
-   *
-   * @param <K>    the type of keys in the map.
-   * @param <V>    the type of values in the map.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [MapAssert].
+  ///
+  /// We don't return [MapAssert] as it has overridden methods to annotated with [SafeVarargs].
+  ///
+  /// @param <K> the type of keys in the map.
+  /// @param <V> the type of values in the map.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default <K, V> MapAssert<K, V> then(Map<K, V> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ShortAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ShortAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default ShortAssert then(short actual) {
     return (ShortAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ShortAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ShortAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default ShortAssert then(Short actual) {
     return (ShortAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ShortArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ShortArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default ShortArrayAssert then(short[] actual) {
     return (ShortArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link Short2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Short2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   default Short2DArrayAssert then(short[][] actual) {
     return (Short2DArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharSequenceAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [CharSequenceAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default CharSequenceAssert then(CharSequence actual) {
     return (CharSequenceAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharSequenceAssert}</code>.
-   * <p>
-   * Use this over {@link #then(CharSequence)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.25.0
-   */
+  /// Creates a new instance of [CharSequenceAssert].
+  ///
+  /// Use this over [#then(CharSequence)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.25.0
   default CharSequenceAssert thenCharSequence(CharSequence actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharSequenceAssert}</code> from a {@link StringBuilder}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.11.0
-   */
+  /// Creates a new instance of [CharSequenceAssert] from a [StringBuilder].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.11.0
   default CharSequenceAssert then(StringBuilder actual) {
     return (CharSequenceAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharSequenceAssert}</code> from a {@link StringBuffer}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.11.0
-   */
+  /// Creates a new instance of [CharSequenceAssert] from a [StringBuffer].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.11.0
   default CharSequenceAssert then(StringBuffer actual) {
     return (CharSequenceAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link StringAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [StringAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default StringAssert then(String actual) {
     return (StringAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link DateAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [DateAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default DateAssert then(Date actual) {
     return (DateAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link DateAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [DateAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default AbstractDateAssert<?> thenDate(Date actual) {
     return soft(BDDAssertions.thenDate(actual));
   }
 
-  /**
-   * Create assertion for {@link AtomicBoolean}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicBoolean].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   default AtomicBooleanAssert then(AtomicBoolean actual) {
     return (AtomicBooleanAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link AtomicInteger}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicInteger].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   default AtomicIntegerAssert then(AtomicInteger actual) {
     return (AtomicIntegerAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link AtomicIntegerArray}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicIntegerArray].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   default AtomicIntegerArrayAssert then(AtomicIntegerArray actual) {
     return (AtomicIntegerArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link AtomicIntegerFieldUpdater}.
-   *
-   * @param <OBJECT> The type of the object holding the updatable field
-   * @param actual   the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicIntegerFieldUpdater].
+  ///
+  /// @param <OBJECT> The type of the object holding the updatable field
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   @SuppressWarnings("unchecked")
   default <OBJECT> AtomicIntegerFieldUpdaterAssert<OBJECT> then(AtomicIntegerFieldUpdater<OBJECT> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link AtomicLong}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicLong].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   default AtomicLongAssert then(AtomicLong actual) {
     return (AtomicLongAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link AtomicLongArray}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicLongArray].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   default AtomicLongArrayAssert then(AtomicLongArray actual) {
     return (AtomicLongArrayAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link AtomicLongFieldUpdater}.
-   *
-   * @param actual   the actual value.
-   * @param <OBJECT> the type of the object holding the updatable field
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicLongFieldUpdater].
+  ///
+  /// @param actual the actual value.
+  /// @param <OBJECT> the type of the object holding the updatable field
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   @SuppressWarnings("unchecked")
   default <OBJECT> AtomicLongFieldUpdaterAssert<OBJECT> then(AtomicLongFieldUpdater<OBJECT> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link AtomicReference}.
-   *
-   * @param actual  the actual value.
-   * @param <VALUE> the type of object referred to by this reference
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicReference].
+  ///
+  /// @param actual the actual value.
+  /// @param <VALUE> the type of object referred to by this reference
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   @SuppressWarnings("unchecked")
   default <VALUE> AtomicReferenceAssert<VALUE> then(AtomicReference<VALUE> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link AtomicReferenceArray}.
-   *
-   * @param actual    the actual value.
-   * @param <ELEMENT> the type of object referred to by the {@link AtomicReferenceArray}.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicReferenceArray].
+  ///
+  /// @param actual the actual value.
+  /// @param <ELEMENT> the type of object referred to by the [AtomicReferenceArray].
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   @SuppressWarnings("unchecked")
   default <ELEMENT> AtomicReferenceArrayAssert<ELEMENT> then(AtomicReferenceArray<ELEMENT> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link AtomicReferenceFieldUpdater}.
-   *
-   * @param <FIELD>  The type of the field
-   * @param <OBJECT> the type of the object holding the updatable field
-   * @param actual   the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicReferenceFieldUpdater].
+  ///
+  /// @param <FIELD> The type of the field
+  /// @param <OBJECT> the type of the object holding the updatable field
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   @SuppressWarnings("unchecked")
   default <FIELD, OBJECT> AtomicReferenceFieldUpdaterAssert<FIELD, OBJECT> then(AtomicReferenceFieldUpdater<OBJECT, FIELD> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link AtomicMarkableReference}.
-   *
-   * @param <VALUE> the type of object referred to by this reference
-   * @param actual  the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicMarkableReference].
+  ///
+  /// @param <VALUE> the type of object referred to by this reference
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   @SuppressWarnings("unchecked")
   default <VALUE> AtomicMarkableReferenceAssert<VALUE> then(AtomicMarkableReference<VALUE> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link AtomicStampedReference}.
-   *
-   * @param <VALUE> the type of value referred to by this reference
-   * @param actual  the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicStampedReference].
+  ///
+  /// @param <VALUE> the type of value referred to by this reference
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   @SuppressWarnings("unchecked")
   default <VALUE> AtomicStampedReferenceAssert<VALUE> then(AtomicStampedReference<VALUE> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ThrowableAssert}</code>.
-   *
-   * @param <T>    the type of the actual throwable.
-   * @param actual the actual value.
-   * @return the created assertion Throwable.
-   */
+  /// Creates a new instance of [ThrowableAssert].
+  ///
+  /// @param <T> the type of the actual throwable.
+  /// @param actual the actual value.
+  /// @return the created assertion Throwable.
   @SuppressWarnings({ "rawtypes", "unchecked" })
   default <T extends Throwable> ThrowableAssert<T> then(T actual) {
     return (ThrowableAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ThrowableAssert}</code> with a {@link SQLException}.
-   *
-   * @param <T>    the type of the actual SQLException.
-   * @param actual the actual value.
-   * @return the created assertion for SQLException.
-   */
+  /// Creates a new instance of [ThrowableAssert] with a [SQLException].
+  ///
+  /// @param <T> the type of the actual SQLException.
+  /// @param actual the actual value.
+  /// @return the created assertion for SQLException.
   @SuppressWarnings({ "rawtypes", "unchecked" })
   default <T extends SQLException> ThrowableAssert<T> then(T actual) {
     return (ThrowableAssert) soft(Assertions.assertThat(actual));
@@ -1089,41 +935,42 @@ public interface BDDSoftAssertionsProvider extends SoftAssertionsProvider {
     return then(catchThrowable(shouldRaiseThrowable)).as(description, args).hasBeenThrown();
   }
 
-  /**
-   * Allows to capture and then assert on a {@link Throwable} more easily when used with Java 8 lambdas.
-   *
-   * <p>
-   * Example :
-   * </p>
-   *
-   * <pre><code class='java'> ThrowingCallable callable = () -&gt; {
-   *   throw new Exception("boom!");
-   * };
-   *
-   * // assertion succeeds
-   * thenCode(callable).isInstanceOf(Exception.class)
-   *                   .hasMessageContaining("boom");
-   *
-   * // assertion fails
-   * thenCode(callable).doesNotThrowAnyException();</code></pre>
-   * <p>
-   * Contrary to {@code thenThrownBy(ThrowingCallable)} the test description provided with
-   * {@link AbstractAssert#as(String, Object...) as(String, Object...)} is always honored as shown below.
-   *
-   * <pre><code class='java'> ThrowingCallable doNothing = () -&gt; {
-   *   // do nothing
-   * };
-   *
-   * // assertion fails and "display me" appears in the assertion error
-   * thenCode(doNothing).as("display me")
-   *                    .isInstanceOf(Exception.class);</code></pre>
-   * <p>
-   * This method was not named {@code then} because the java compiler reported it ambiguous when used directly with a lambda :(
-   *
-   * @param shouldRaiseOrNotThrowable The {@link ThrowingCallable} or lambda with the code that should raise the throwable.
-   * @return The captured exception or <code>null</code> if none was raised by the callable.
-   * @since 3.7.0
-   */
+  /// Allows to capture and then assert on a [Throwable] more easily when used with Java 8 lambdas.
+  ///
+  /// Example :
+  ///
+  /// ```java
+  /// ThrowingCallable callable = () -> {
+  ///   throw new Exception("boom!");
+  /// };
+  ///
+  /// // assertion succeeds
+  /// thenCode(callable).isInstanceOf(Exception.class)
+  ///                   .hasMessageContaining("boom");
+  ///
+  /// // assertion fails
+  /// thenCode(callable).doesNotThrowAnyException();
+  /// ```
+  ///
+  /// Contrary to `thenThrownBy(ThrowingCallable)` the test description provided with
+  /// [as(String, Object...)][AbstractAssert#as(String, Object...)] is always honored as shown below.
+  ///
+  /// ```java
+  /// ThrowingCallable doNothing = () -> {
+  ///   // do nothing
+  /// };
+  ///
+  /// // assertion fails and "display me" appears in the assertion error
+  /// thenCode(doNothing).as("display me")
+  ///                    .isInstanceOf(Exception.class);
+  /// ```
+  ///
+  /// This method was not named `then` because the java compiler reported it ambiguous when used directly with a lambda
+  /// :(
+  ///
+  /// @param shouldRaiseOrNotThrowable The [ThrowingCallable] or lambda with the code that should raise the throwable.
+  /// @return The captured exception or `null` if none was raised by the callable.
+  /// @since 3.7.0
   default AbstractThrowableAssert<?, ? extends Throwable> thenCode(ThrowingCallable shouldRaiseOrNotThrowable) {
     Throwable actual = null;
     try {
@@ -1134,147 +981,126 @@ public interface BDDSoftAssertionsProvider extends SoftAssertionsProvider {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ObjectAssert}</code> for any object.
-   *
-   * <p>
-   * This overload is useful, when an overloaded method of then(...) takes precedence over the generic {@link #then(Object)}.
-   * </p>
-   *
-   * <p>
-   * Example:
-   * </p>
-   * <p>
-   * Cast necessary because {@link #then(List)} "forgets" actual type:
-   * <pre>{@code then(new LinkedList<>(asList("abc"))).matches(list -> ((Deque<String>) list).getFirst().equals("abc")); }</pre>
-   * No cast needed, but also no additional list assertions:
-   * <pre>{@code thenObject(new LinkedList<>(asList("abc"))).matches(list -> list.getFirst().equals("abc")); }</pre>
-   *
-   * @param <T>    the type of the actual value.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.12.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.ObjectAssert] for any object.
+  ///
+  /// This overload is useful, when an overloaded method of then(...) takes precedence over the generic [#then(Object)].
+  ///
+  /// Example:
+  ///
+  /// Cast necessary because [#then(List)] "forgets" actual type:
+  /// ```text
+  /// then(new LinkedList<>(asList("abc"))).matches(list -> ((Deque<String>) list).getFirst().equals("abc"));
+  /// ```
+  /// No cast needed, but also no additional list assertions:
+  /// ```text
+  /// thenObject(new LinkedList<>(asList("abc"))).matches(list -> list.getFirst().equals("abc"));
+  /// ```
+  ///
+  /// @param <T> the type of the actual value.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.12.0
   default <T> ObjectAssert<T> thenObject(T actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link UriAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [UriAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default UriAssert then(URI actual) {
     return (UriAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link UrlAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [UrlAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default AbstractUrlAssert<?> then(URL actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Entry point to check that an exception of type T is thrown by a given {@code throwingCallable}
-   * which allows to chain assertions on the thrown exception.
-   * <p>
-   * Example:
-   * <pre><code class='java'> softly.thenExceptionOfType(IOException.class)
-   *           .isThrownBy(() -&gt; { throw new IOException("boom!"); })
-   *           .withMessage("boom!"); </code></pre>
-   * <p>
-   * This method is more or less the same of {@link #thenThrownBy(ThrowingCallable)} but in a more natural way.
-   *
-   * @param <T>           the Throwable type.
-   * @param throwableType the Throwable type class.
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0.
-   */
+  /// Entry point to check that an exception of type T is thrown by a given `throwingCallable`
+  /// which allows to chain assertions on the thrown exception.
+  ///
+  /// Example:
+  /// ```java
+  /// softly.thenExceptionOfType(IOException.class).isThrownBy(() -> {
+  ///   throw new IOException("boom!");
+  /// })
+  ///       .withMessage("boom!");
+  /// ```
+  ///
+  /// This method is more or less the same of [#thenThrownBy(ThrowingCallable)] but in a more natural way.
+  ///
+  /// @param <T> the Throwable type.
+  /// @param throwableType the Throwable type class.
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0.
   default <T extends Throwable> ThrowableTypeAssert<T> thenExceptionOfType(final Class<T> throwableType) {
     return new SoftThrowableTypeAssert<>(throwableType, this);
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link RuntimeException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [RuntimeException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   default ThrowableTypeAssert<RuntimeException> thenRuntimeException() {
     return thenExceptionOfType(RuntimeException.class);
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link NullPointerException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [NullPointerException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   default ThrowableTypeAssert<NullPointerException> thenNullPointerException() {
     return thenExceptionOfType(NullPointerException.class);
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link IllegalArgumentException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [IllegalArgumentException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   default ThrowableTypeAssert<IllegalArgumentException> thenIllegalArgumentException() {
     return thenExceptionOfType(IllegalArgumentException.class);
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link IOException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [IOException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   default ThrowableTypeAssert<IOException> thenIOException() {
     return thenExceptionOfType(IOException.class);
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link IllegalStateException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [IllegalStateException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   default ThrowableTypeAssert<IllegalStateException> thenIllegalStateException() {
     return thenExceptionOfType(IllegalStateException.class);
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link Exception}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [Exception].
+  ///
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   default ThrowableTypeAssert<Exception> thenException() {
     return thenExceptionOfType(Exception.class);
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link ReflectiveOperationException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [ReflectiveOperationException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   default ThrowableTypeAssert<ReflectiveOperationException> thenReflectiveOperationException() {
     return thenExceptionOfType(ReflectiveOperationException.class);
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link IndexOutOfBoundsException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [IndexOutOfBoundsException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   default ThrowableTypeAssert<IndexOutOfBoundsException> thenIndexOutOfBoundsException() {
     return thenExceptionOfType(IndexOutOfBoundsException.class);
   }
@@ -1510,82 +1336,72 @@ public interface BDDSoftAssertionsProvider extends SoftAssertionsProvider {
     return (LongPredicateAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> from the given {@link Stream}.
-   * <p>
-   * <b>Be aware that to create the returned {@link ListAssert} the given the {@link Stream} is consumed so it won't be
-   * possible to use it again.</b> Calling multiple methods on the returned {@link ListAssert} is safe as it only
-   * interacts with the {@link List} built from the {@link Stream}. The stream is closed after the list is built.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual {@link Stream} value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ListAssert] from the given [Stream].
+  ///
+  /// **Be aware that to create the returned [ListAssert] the given the [Stream] is consumed so it won't be
+  /// possible to use it again.** Calling multiple methods on the returned [ListAssert] is safe as it only
+  /// interacts with the [List] built from the [Stream]. The stream is closed after the list is built.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual [Stream] value.
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default <ELEMENT> AbstractListAssert<?, List<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> then(Stream<? extends ELEMENT> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> from the given {@link Stream}.
-   * <p>
-   * Use this over {@link #then(Stream)} in case of ambiguous method resolution when the object under test 
-   * implements several interfaces Assertj provides <code>then</code> for. 
-   * <p>
-   * <b>Be aware that to create the returned {@link ListAssert} the given the {@link Stream} is consumed so it won't be
-   * possible to use it again.</b> Calling multiple methods on the returned {@link ListAssert} is safe as it only
-   * interacts with the {@link List} built from the {@link Stream}. The stream is closed after the list is built.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [ListAssert] from the given [Stream].
+  ///
+  /// Use this over [#then(Stream)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// **Be aware that to create the returned [ListAssert] the given the [Stream] is consumed so it won't be
+  /// possible to use it again.** Calling multiple methods on the returned [ListAssert] is safe as it only
+  /// interacts with the [List] built from the [Stream]. The stream is closed after the list is built.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.23.0
   @SuppressWarnings("unchecked")
   default <ELEMENT> ListAssert<ELEMENT> thenStream(Stream<? extends ELEMENT> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> from the given {@link DoubleStream}.
-   * <p>
-   * <b>Be aware that to create the returned {@link ListAssert} the given the {@link DoubleStream} is consumed so it won't be
-   * possible to use it again.</b> Calling multiple methods on the returned {@link ListAssert} is safe as it only
-   * interacts with the {@link List} built from the {@link DoubleStream}. The stream is closed after the list is built.
-   *
-   * @param actual the actual {@link DoubleStream} value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ListAssert] from the given [DoubleStream].
+  ///
+  /// **Be aware that to create the returned [ListAssert] the given the [DoubleStream] is consumed so it won't be
+  /// possible to use it again.** Calling multiple methods on the returned [ListAssert] is safe as it only
+  /// interacts with the [List] built from the [DoubleStream]. The stream is closed after the list is built.
+  ///
+  /// @param actual the actual [DoubleStream] value.
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default AbstractListAssert<?, List<? extends Double>, Double, ObjectAssert<Double>> then(DoubleStream actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> from the given {@link LongStream}.
-   * <p>
-   * <b>Be aware that to create the returned {@link ListAssert} the given the {@link LongStream} is consumed so it won't be
-   * possible to use it again.</b> Calling multiple methods on the returned {@link ListAssert} is safe as it only
-   * interacts with the {@link List} built from the {@link LongStream}. The stream is closed after the list is built.
-   *
-   * @param actual the actual {@link LongStream} value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ListAssert] from the given [LongStream].
+  ///
+  /// **Be aware that to create the returned [ListAssert] the given the [LongStream] is consumed so it won't be
+  /// possible to use it again.** Calling multiple methods on the returned [ListAssert] is safe as it only
+  /// interacts with the [List] built from the [LongStream]. The stream is closed after the list is built.
+  ///
+  /// @param actual the actual [LongStream] value.
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default AbstractListAssert<?, List<? extends Long>, Long, ObjectAssert<Long>> then(LongStream actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> from the given {@link IntStream}.
-   * <p>
-   * <b>Be aware that to create the returned {@link ListAssert} the given the {@link IntStream} is consumed so it won't be
-   * possible to use it again.</b> Calling multiple methods on the returned {@link ListAssert} is safe as it only
-   * interacts with the {@link List} built from the {@link IntStream}. The stream is closed after the list is built.
-   *
-   * @param actual the actual {@link IntStream} value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ListAssert] from the given [IntStream].
+  ///
+  /// **Be aware that to create the returned [ListAssert] the given the [IntStream] is consumed so it won't be
+  /// possible to use it again.** Calling multiple methods on the returned [ListAssert] is safe as it only
+  /// interacts with the [List] built from the [IntStream]. The stream is closed after the list is built.
+  ///
+  /// @param actual the actual [IntStream] value.
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default AbstractListAssert<?, List<? extends Integer>, Integer, ObjectAssert<Integer>> then(IntStream actual) {
     return soft(Assertions.assertThat(actual));
@@ -1602,14 +1418,12 @@ public interface BDDSoftAssertionsProvider extends SoftAssertionsProvider {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link HashSetAssert}</code>.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 4.0.0
-   */
+  /// Creates a new instance of [HashSetAssert].
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 4.0.0
   default <ELEMENT> HashSetAssert<ELEMENT> then(HashSet<? extends ELEMENT> actual) {
     return soft(Assertions.assertThat(actual));
   }

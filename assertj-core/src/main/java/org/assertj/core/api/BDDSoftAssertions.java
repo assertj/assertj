@@ -17,8 +17,6 @@ package org.assertj.core.api;
 
 import java.util.function.Consumer;
 
-import org.opentest4j.MultipleFailuresError;
-
 /**
  * <p>
  * Suppose we have a test case and in it we'd like to make numerous BDD assertions. In this case, we're hosting a dinner
@@ -126,18 +124,17 @@ import org.opentest4j.MultipleFailuresError;
  */
 public class BDDSoftAssertions extends AbstractSoftAssertions implements BDDSoftAssertionsProvider {
 
-  /** Creates a new BDD soft assertions instance. */
+  /// Creates a new BDD soft assertions instance.
   public BDDSoftAssertions() {}
 
-  /**
-   * Convenience method for calling {@link SoftAssertionsProvider#assertSoftly} for these assertion types.
-   * Equivalent to {@code SoftAssertion.assertSoftly(BDDSoftAssertions.class, softly)}.
-   *
-   * @param softly the Consumer containing the code that will make the soft assertions.
-   *     Takes one parameter (the actual BDDSoftAssertions instance used to make the assertions).
-   * @throws MultipleFailuresError if possible or SoftAssertionError if any proxied assertion objects threw an {@link AssertionError}
-   * @since 3.16.0
-   */
+  /// Convenience method for calling [SoftAssertionsProvider#assertSoftly] for these assertion types.
+  /// Equivalent to `SoftAssertion.assertSoftly(BDDSoftAssertions.class, softly)`.
+  ///
+  /// @param softly the Consumer containing the code that will make the soft assertions.
+  ///          Takes one parameter (the actual BDDSoftAssertions instance used to make the assertions).
+  /// @throws org.opentest4j.MultipleFailuresError if possible or SoftAssertionError if any proxied assertion objects
+  ///           threw an [AssertionError]
+  /// @since 3.16.0
   public static void thenSoftly(Consumer<BDDSoftAssertions> softly) {
     SoftAssertionsProvider.assertSoftly(BDDSoftAssertions.class, softly);
   }

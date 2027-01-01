@@ -27,33 +27,30 @@ import org.opentest4j.MultipleFailuresError;
 /// @see SoftAssertions
 public interface SoftAssertionsProvider extends AssertionErrorCollector {
 
-  /** Operation that may throw an exception. */
+  /// Operation that may throw an exception.
   interface ThrowingRunnable {
-    /**
-     * Runs the operation.
-     *
-     * @throws Exception if execution fails
-     */
+    /// Runs the operation.
+    ///
+    /// @throws Exception if execution fails
     void run() throws Exception;
   }
 
-  /**
-   * Creates a soft-assertion-aware instance of the given assertion class.
-   * The returned assertion object will collect errors instead of throwing them.
-   * <p>
-   * The assertion class must have a public constructor taking a single parameter of {@code actualClass} type.
-   * The returned instance will have its {@code softAssertionCollector} set to this provider.
-   * <p>
-   * If you happen to already have an instance of an assert class, prefer using {@link #soft(Object) soft(assertionInstance)},
-   * it does the same thing without needing creating a new instance by reflection (which is costly).
-   *
-   * @param <SELF> The type of the assertion class
-   * @param <ACTUAL> The type of the object-under-test
-   * @param assertClass Class instance for the assertion type.
-   * @param actualClass Class instance for the type of the object-under-test.
-   * @param actual The actual object-under-test.
-   * @return A soft-assertion-aware instance for the given object-under-test.
-   */
+  /// Creates a soft-assertion-aware instance of the given assertion class.
+  /// The returned assertion object will collect errors instead of throwing them.
+  ///
+  /// The assertion class must have a public constructor taking a single parameter of `actualClass` type.
+  /// The returned instance will have its `softAssertionCollector` set to this provider.
+  ///
+  /// If you happen to already have an instance of an assert class, prefer using
+  /// [soft(assertionInstance)][#soft(Object)], it does the same thing without needing creating a new instance by
+  /// reflection (which is costly).
+  ///
+  /// @param <SELF> The type of the assertion class
+  /// @param <ACTUAL> The type of the object-under-test
+  /// @param assertClass Class instance for the assertion type.
+  /// @param actualClass Class instance for the type of the object-under-test.
+  /// @param actual The actual object-under-test.
+  /// @return A soft-assertion-aware instance for the given object-under-test.
   default <SELF extends Assert<? extends SELF, ? extends ACTUAL>, ACTUAL> SELF proxy(Class<SELF> assertClass,
                                                                                      Class<ACTUAL> actualClass,
                                                                                      ACTUAL actual) {
@@ -70,18 +67,18 @@ public interface SoftAssertionsProvider extends AssertionErrorCollector {
     }
   }
 
-  /**
-   * Makes the given assertion instance soft-assertion-aware by setting its error collector to this provider.
-   * <p>
-   * This is used by the generated soft assertion providers to wrap calls to {@code Assertions} static methods:
-   * <pre><code class='java'> default StringAssert assertThat(String actual) {
-   *   return soft(Assertions.assertThat(actual));
-   * }</code></pre>
-   *
-   * @param <T> the assertion type
-   * @param assertion the assertion instance to make soft
-   * @return the same assertion instance, now collecting errors into this provider
-   */
+  /// Makes the given assertion instance soft-assertion-aware by setting its error collector to this provider.
+  ///
+  /// This is used by the generated soft assertion providers to wrap calls to `Assertions` static methods:
+  /// ```java
+  /// default StringAssert assertThat(String actual) {
+  ///   return soft(Assertions.assertThat(actual));
+  /// }
+  /// ```
+  ///
+  /// @param <T> the assertion type
+  /// @param assertion the assertion instance to make soft
+  /// @return the same assertion instance, now collecting errors into this provider
   @SuppressWarnings("rawtypes")
   default <T> T soft(T assertion) {
     if (assertion instanceof AbstractAssert abstractAssert) {

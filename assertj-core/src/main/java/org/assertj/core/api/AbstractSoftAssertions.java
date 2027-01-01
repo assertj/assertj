@@ -21,20 +21,16 @@ import org.assertj.core.annotation.CanIgnoreReturnValue;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.annotation.Contract;
 
-/**
- * Base implementation for collecting multiple assertion errors.
- */
+/// Base implementation for collecting multiple assertion errors.
 public abstract class AbstractSoftAssertions extends DefaultAssertionErrorCollector
     implements SoftAssertionsProvider, InstanceOfAssertFactories {
 
-  /** Creates a new soft assertions instance. */
+  /// Creates a new soft assertions instance.
   protected AbstractSoftAssertions() {}
 
-  /**
-   * Throws all errors collected by the given collector.
-   *
-   * @param collector the assertion error collector
-   */
+  /// Throws all errors collected by the given collector.
+  ///
+  /// @param collector the assertion error collector
   public static void assertAll(AssertionErrorCollector collector) {
     List<AssertionError> errors = collector.assertionErrorsCollected();
     if (!errors.isEmpty()) throw AssertionErrorCreator.instance().multipleAssertionsError(errors);
@@ -45,14 +41,12 @@ public abstract class AbstractSoftAssertions extends DefaultAssertionErrorCollec
     assertAll(this);
   }
 
-  /**
-   * Fails with the given message.
-   *
-   * @param <T>            dummy return value type
-   * @param failureMessage error message.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> softly.fail("boom")));}.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Fails with the given message.
+  ///
+  /// @param <T> dummy return value type
+  /// @param failureMessage error message.
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> softly.fail("boom")));`.
+  /// @since 2.6.0 / 3.6.0
   @CanIgnoreReturnValue
   @Contract("_ -> fail")
   public <T> T fail(String failureMessage) {
@@ -76,30 +70,26 @@ public abstract class AbstractSoftAssertions extends DefaultAssertionErrorCollec
     return fail("");
   }
 
-  /**
-   * Fails with the given message built like {@link String#format(String, Object...)}.
-   *
-   * @param <T>            dummy return value type
-   * @param failureMessage error message.
-   * @param args           Arguments referenced by the format specifiers in the format string.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> softly.fail("boom")));}.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Fails with the given message built like [String#format(String, Object...)].
+  ///
+  /// @param <T> dummy return value type
+  /// @param failureMessage error message.
+  /// @param args Arguments referenced by the format specifiers in the format string.
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> softly.fail("boom")));`.
+  /// @since 2.6.0 / 3.6.0
   @CanIgnoreReturnValue
   @Contract("_, _ -> fail")
   public <T> T fail(String failureMessage, Object... args) {
     return fail(failureMessage.formatted(args));
   }
 
-  /**
-   * Fails with the given message and with the {@link Throwable} that caused the failure.
-   *
-   * @param <T>            dummy return value type
-   * @param failureMessage error message.
-   * @param realCause      cause of the error.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> softly.fail("boom")));}.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Fails with the given message and with the [Throwable] that caused the failure.
+  ///
+  /// @param <T> dummy return value type
+  /// @param failureMessage error message.
+  /// @param realCause cause of the error.
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> softly.fail("boom")));`.
+  /// @since 2.6.0 / 3.6.0
   @CanIgnoreReturnValue
   @Contract("_, _ -> fail")
   public <T> T fail(String failureMessage, Throwable realCause) {
@@ -109,60 +99,54 @@ public abstract class AbstractSoftAssertions extends DefaultAssertionErrorCollec
     return null;
   }
 
-  /**
-   * Fails with the {@link Throwable} that caused the failure and an empty message.
-   * <p>
-   * Example:
-   * <pre><code class='java'> doSomething(optional.orElseGet(() -> softly.fail(cause)));</code></pre>
-   *
-   * @param <T>       dummy return value type
-   * @param realCause cause of the error.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> softly.fail(cause)));}.
-   * @since 3.26.0
-   */
+  /// Fails with the [Throwable] that caused the failure and an empty message.
+  ///
+  /// Example:
+  /// ```java
+  /// doSomething(optional.orElseGet(() -> softly.fail(cause)));
+  /// ```
+  ///
+  /// @param <T> dummy return value type
+  /// @param realCause cause of the error.
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> softly.fail(cause)));`.
+  /// @since 3.26.0
   @CanIgnoreReturnValue
   @Contract("_ -> fail")
   public <T> T fail(Throwable realCause) {
     return fail("", realCause);
   }
 
-  /**
-   * Fails with a message explaining that a {@link Throwable} of given class was expected to be thrown
-   * but had not been.
-   * <p>
-   * {@link Fail#shouldHaveThrown(Class)} can be used as a replacement.
-   *
-   * @param throwableClass the Throwable class that was expected to be thrown.
-   * @throws AssertionError with a message explaining that a {@link Throwable} of given class was expected to be thrown but had
-   *                        not been.
-   * @see #shouldHaveThrown(Class)
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Fails with a message explaining that a [Throwable] of given class was expected to be thrown
+  /// but had not been.
+  ///
+  /// [Fail#shouldHaveThrown(Class)] can be used as a replacement.
+  ///
+  /// @param throwableClass the Throwable class that was expected to be thrown.
+  /// @throws AssertionError with a message explaining that a [Throwable] of given class was expected to be thrown but
+  ///           had not been.
+  /// @see #shouldHaveThrown(Class)
+  /// @since 2.6.0 / 3.6.0
   @Contract("_ -> fail")
   public void failBecauseExceptionWasNotThrown(Class<? extends Throwable> throwableClass) {
     shouldHaveThrown(throwableClass);
   }
 
-  /**
-   * Fails with a message explaining that a {@link Throwable} of given class was expected to be thrown
-   * but had not been.
-   *
-   * @param throwableClass the Throwable class that was expected to be thrown.
-   * @throws AssertionError with a message explaining that a {@link Throwable} of given class was expected to be thrown but had
-   *                        not been.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Fails with a message explaining that a [Throwable] of given class was expected to be thrown
+  /// but had not been.
+  ///
+  /// @param throwableClass the Throwable class that was expected to be thrown.
+  /// @throws AssertionError with a message explaining that a [Throwable] of given class was expected to be thrown but
+  ///           had not been.
+  /// @since 2.6.0 / 3.6.0
   @Contract("_ -> fail")
   public void shouldHaveThrown(Class<? extends Throwable> throwableClass) {
     AssertionError error = AssertionErrorCreator.instance().expectedThrowableNotThrown(throwableClass);
     collectAssertionError(error);
   }
 
-  /**
-   * Returns a copy of list of soft assertions collected errors.
-   *
-   * @return a copy of list of soft assertions collected errors.
-   */
+  /// Returns a copy of list of soft assertions collected errors.
+  ///
+  /// @return a copy of list of soft assertions collected errors.
   public List<Throwable> errorsCollected() {
     return decorateErrorsCollected(super.assertionErrorsCollected());
   }

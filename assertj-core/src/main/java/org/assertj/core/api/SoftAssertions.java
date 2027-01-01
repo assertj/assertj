@@ -17,8 +17,6 @@ package org.assertj.core.api;
 
 import java.util.function.Consumer;
 
-import org.opentest4j.MultipleFailuresError;
-
 /**
  * <p>
  * Suppose we have a test case and in it we'd like to make numerous assertions. In this case, we're hosting a dinner
@@ -175,16 +173,16 @@ import org.opentest4j.MultipleFailuresError;
  */
 public class SoftAssertions extends AbstractSoftAssertions implements StandardSoftAssertionsProvider {
 
-  /** Creates a soft assertions instance. */
+  /// Creates a soft assertions instance.
   public SoftAssertions() {}
 
-  /**
-   * Convenience method for calling {@link SoftAssertionsProvider#assertSoftly} for these assertion types.
-   * Equivalent to {@code SoftAssertion.assertSoftly(SoftAssertions.class, softly)}.
-   * @param softly the Consumer containing the code that will make the soft assertions.
-   *     Takes one parameter (the SoftAssertions instance used to make the assertions).
-   * @throws MultipleFailuresError if possible or SoftAssertionError if any proxied assertion objects threw an {@link AssertionError}
-   */
+  /// Convenience method for calling [SoftAssertionsProvider#assertSoftly] for these assertion types.
+  /// Equivalent to `SoftAssertion.assertSoftly(SoftAssertions.class, softly)`.
+  ///
+  /// @param softly the Consumer containing the code that will make the soft assertions.
+  ///          Takes one parameter (the SoftAssertions instance used to make the assertions).
+  /// @throws org.opentest4j.MultipleFailuresError if possible or SoftAssertionError if any proxied assertion objects
+  ///           threw an [AssertionError]
   public static void assertSoftly(Consumer<SoftAssertions> softly) {
     SoftAssertionsProvider.assertSoftly(SoftAssertions.class, softly);
   }

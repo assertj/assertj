@@ -18,9 +18,7 @@ package org.assertj.core.api;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Collects assertion errors for soft assertions.
- */
+/// Collects assertion errors for soft assertions.
 public interface AssertionErrorCollector extends AfterAssertionErrorCollected, AssertionErrorHandler {
 
   /// Optionally sets a "delegate" collector into which the collected assertions will be deposited.
@@ -31,11 +29,9 @@ public interface AssertionErrorCollector extends AfterAssertionErrorCollected, A
   /// @param delegate the [AssertionErrorCollector] to which the assertions will be forwarded.
   default void setDelegate(AssertionErrorCollector delegate) {}
 
-  /**
-   * Returns the optional delegate collector.
-   *
-   * @return the delegate collector, if set
-   */
+  /// Returns the optional delegate collector.
+  ///
+  /// @return the delegate collector, if set
   default Optional<AssertionErrorCollector> getDelegate() {
     return Optional.empty();
   }
@@ -45,20 +41,16 @@ public interface AssertionErrorCollector extends AfterAssertionErrorCollected, A
     collectAssertionError(error);
   }
 
-  /**
-   * This method can be used to collect soft assertion errors.
-   * <p>
-   * To be able to react after an assertion error is collected, use {@link #onAssertionErrorCollected(AssertionError)}.
-   *
-   * @param error the {@link AssertionError} to collect.
-   */
+  /// This method can be used to collect soft assertion errors.
+  ///
+  /// To be able to react after an assertion error is collected, use [#onAssertionErrorCollected(AssertionError)].
+  ///
+  /// @param error the [AssertionError] to collect.
   void collectAssertionError(AssertionError error);
 
-  /**
-   * Returns the collected assertion errors.
-   *
-   * @return the collected assertion errors
-   */
+  /// Returns the collected assertion errors.
+  ///
+  /// @return the collected assertion errors
   List<AssertionError> assertionErrorsCollected();
 
   @Override
