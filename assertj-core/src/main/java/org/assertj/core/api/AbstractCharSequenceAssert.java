@@ -1645,7 +1645,7 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
   ///                              .isEqualToNormalizingWhitespace("  Game of Thrones  ")
   ///                              .isEqualToNormalizingWhitespace("  Game of   Thrones  ")
   ///                              .isEqualToNormalizingWhitespace("Game of\tThrones")
-  ///                              .isEqualToNormalizingWhitespace("Game of Thrones");
+  ///                              .isEqualToNormalizingWhitespace("Game of Thrones")
   ///                              .isEqualToNormalizingWhitespace("Game\u00A0of Thrones");
   ///
   /// // assertions will fail
