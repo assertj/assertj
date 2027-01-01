@@ -65,16 +65,12 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.Charset;
-import java.nio.file.ClosedFileSystemException;
 import java.nio.file.DirectoryStream;
 import java.nio.file.DirectoryStream.Filter;
 import java.nio.file.FileSystem;
 import java.nio.file.Files;
-import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.PathMatcher;
-import java.nio.file.ProviderMismatchException;
-import java.nio.file.spi.FileSystemProvider;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.List;
@@ -83,7 +79,6 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 import org.assertj.core.annotation.CheckReturnValue;
-import org.assertj.core.api.exception.PathsException;
 import org.assertj.core.error.BinaryDiffResult;
 import org.assertj.core.error.DigestDiff;
 import org.assertj.core.internal.BinaryDiff;
@@ -91,56 +86,43 @@ import org.assertj.core.internal.Diff;
 import org.assertj.core.internal.FileContent;
 import org.assertj.core.util.diff.Delta;
 
-/**
- * Assertions for {@link Path} objects
- *
- * <p>
- * Note that some assertions have two versions: a normal one and a "raw" one (for instance, {@code hasParent()} and
- * {@code hasParentRaw()}. The difference is that normal assertions will {@link Path#toRealPath(LinkOption...)
- * canonicalize} or {@link Path#normalize() normalize} the tested path and, where applicable, the path argument, before
- * performing the actual test. Canonicalization includes normalization.
- * </p>
- *
- * <p>
- * Canonicalization may lead to an I/O error if a path does not exist, in which case the given assertions will fail with
- * a {@link PathsException}. Also note that {@link Files#isSymbolicLink(Path) symbolic links} will be followed if the
- * filesystem supports them. Finally, if a path is not {@link Path#isAbsolute() absolute}, canonicalization will
- * resolve the path against the process' current working directory.
- * </p>
- *
- * <p>
- * These assertions are filesystem independent. You may use them on {@code Path} instances issued from the default
- * filesystem (ie, instances you get when using {@link Path#of(String, String...)}) or from other
- * filesystems. For more information, see the javadoc for {@link FileSystem}.
- * </p>
- *
- * <p>
- * Furthermore:
- * </p>
- *
- * <ul>
- * <li>Unless otherwise noted, assertions which accept arguments will not accept {@code null} arguments; if a null
- * argument is passed, these assertions will throw a {@link NullPointerException}.</li>
- * <li>It is the caller's responsibility to ensure that paths used in assertions are issued from valid filesystems which
- * are not {@link FileSystem#close() closed}. If a filesystems is closed, assertions will throw a
- * {@link ClosedFileSystemException}.</li>
- * <li>Some assertions take another {@link Path} as an argument. If this path is not issued from the same
- * {@link FileSystemProvider provider} as the tested path, assertions will throw a {@link ProviderMismatchException}.</li>
- * <li>Some assertions may need to perform I/O on the path's underlying filesystem; if an I/O error occurs when
- * accessing the filesystem, these assertions will throw a {@link PathsException}.</li>
- * </ul>
- *
- * @param <SELF> self type
- *
- * @see Path
- * @see Path#of(String, String...)
- * @see FileSystem
- * @see FileSystem#getPath(String, String...)
- * @see java.nio.file.FileSystems#getDefault()
- * @see Files
- *
- * @author Valeriy Vyrva
- */
+/// Assertions for [Path] objects
+///
+/// Note that some assertions have two versions: a normal one and a "raw" one (for instance, `hasParent()` and
+/// `hasParentRaw()`. The difference is that normal assertions will
+/// [canonicalize][Path#toRealPath(java.nio.file.LinkOption...)] or [normalize][Path#normalize()] the tested path and,
+/// where applicable, the path argument, before performing the actual test. Canonicalization includes normalization.
+///
+/// Canonicalization may lead to an I/O error if a path does not exist, in which case the given assertions will fail
+/// with a [org.assertj.core.api.exception.PathsException]. Also note that [symbolic links][Files#isSymbolicLink(Path)]
+/// will be followed if the filesystem supports them. Finally, if a path is not [absolute][Path#isAbsolute()],
+/// canonicalization will resolve the path against the process' current working directory.
+///
+/// These assertions are filesystem independent. You may use them on `Path` instances issued from the default
+/// filesystem (ie, instances you get when using [Path#of(String, String...)]) or from other
+/// filesystems. For more information, see the javadoc for [FileSystem].
+///
+/// Furthermore:
+///
+/// - Unless otherwise noted, assertions which accept arguments will not accept `null` arguments; if a null
+///   argument is passed, these assertions will throw a [NullPointerException].
+/// - It is the caller's responsibility to ensure that paths used in assertions are issued from valid filesystems which
+///   are not [closed][FileSystem#close()]. If a filesystems is closed, assertions will throw a
+///   [java.nio.file.ClosedFileSystemException].
+/// - Some assertions take another [Path] as an argument. If this path is not issued from the same
+///   [provider][java.nio.file.spi.FileSystemProvider] as the tested path, assertions will throw a
+///   [java.nio.file.ProviderMismatchException].
+/// - Some assertions may need to perform I/O on the path's underlying filesystem; if an I/O error occurs when
+///   accessing the filesystem, these assertions will throw a [org.assertj.core.api.exception.PathsException].
+///
+/// @author Valeriy Vyrva
+/// @param <SELF> self type
+/// @see Path
+/// @see Path#of(String, String...)
+/// @see FileSystem
+/// @see FileSystem#getPath(String, String...)
+/// @see java.nio.file.FileSystems#getDefault()
+/// @see Files
 public abstract class AbstractPathAssert<SELF extends AbstractPathAssert<SELF>> extends AbstractComparableAssert<SELF, Path> {
 
   private static final String UNABLE_TO_COMPARE_PATH_CONTENTS = "Unable to compare contents of paths:<%s> and:<%s>";
@@ -150,12 +132,10 @@ public abstract class AbstractPathAssert<SELF extends AbstractPathAssert<SELF>> 
 
   private Charset charset = Charset.defaultCharset();
 
-  /**
-   * Creates a new {@link Path} assertion.
-   *
-   * @param actual the actual path to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [Path] assertion.
+  ///
+  /// @param actual the actual path to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractPathAssert(final Path actual, final Class<?> selfType) {
     super(actual, selfType);
   }
@@ -228,34 +208,34 @@ public abstract class AbstractPathAssert<SELF extends AbstractPathAssert<SELF>> 
     return executeAssertion(() -> assertHasSameTextualContentAs(charset, expected, expectedCharset));
   }
 
-  /**
-   * Verifies that the binary content of the actual {@code Path} is <b>exactly</b> equal to the given one.
-   * <p>
-   * Examples:
-   * <pre><code class="java"> // using the default charset, the following assertion succeeds:
-   * Path xFile = Files.write(Paths.get("xfile.txt"), "The Truth Is Out There".getBytes());
-   * assertThat(xFile).hasBinaryContent("The Truth Is Out There".getBytes());
-   *
-   * // using a specific charset
-   * Charset turkishCharset = Charset.forName("windows-1254");
-   * Path xFileTurkish = Files.write(Paths.get("xfile.turk"), Collections.singleton("Gerçek Başka bir yerde mi"), turkishCharset);
-   *
-   * // The following assertion succeeds:
-   * String expectedContent = "Gerçek Başka bir yerde mi" + org.assertj.core.util.Compatibility.System.lineSeparator();
-   * byte[] binaryContent = expectedContent.getBytes(turkishCharset);
-   * assertThat(xFileTurkish).hasBinaryContent(binaryContent);
-   *
-   * // The following assertion fails ... unless you are in Turkey ;-):
-   * assertThat(xFileTurkish).hasBinaryContent("Gerçek Başka bir yerde mi".getBytes());</code></pre>
-   *
-   * @param expected the expected binary content to compare the actual {@code Path}'s content to.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given content is {@code null}.
-   * @throws AssertionError if the actual {@code Path} is {@code null}.
-   * @throws AssertionError if the actual {@code Path} is not an existing file.
-   * @throws UncheckedIOException if an I/O error occurs.
-   * @throws AssertionError if the content of the actual {@code Path} is not equal to the given binary content.
-   */
+  /// Verifies that the binary content of the actual `Path` is **exactly** equal to the given one.
+  ///
+  /// Examples:
+  /// ```java
+  /// // using the default charset, the following assertion succeeds:
+  /// Path xFile = Files.write(Paths.get("xfile.txt"), "The Truth Is Out There".getBytes());
+  /// assertThat(xFile).hasBinaryContent("The Truth Is Out There".getBytes());
+  ///
+  /// // using a specific charset
+  /// Charset turkishCharset = Charset.forName("windows-1254");
+  /// Path xFileTurkish = Files.write(Paths.get("xfile.turk"), Collections.singleton("Gerçek Başka bir yerde mi"), turkishCharset);
+  ///
+  /// // The following assertion succeeds:
+  /// String expectedContent = "Gerçek Başka bir yerde mi" + org.assertj.core.util.Compatibility.System.lineSeparator();
+  /// byte[] binaryContent = expectedContent.getBytes(turkishCharset);
+  /// assertThat(xFileTurkish).hasBinaryContent(binaryContent);
+  ///
+  /// // The following assertion fails ... unless you are in Turkey ;-):
+  /// assertThat(xFileTurkish).hasBinaryContent("Gerçek Başka bir yerde mi".getBytes());
+  /// ```
+  ///
+  /// @param expected the expected binary content to compare the actual `Path`'s content to.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given content is `null`.
+  /// @throws AssertionError if the actual `Path` is `null`.
+  /// @throws AssertionError if the actual `Path` is not an existing file.
+  /// @throws UncheckedIOException if an I/O error occurs.
+  /// @throws AssertionError if the content of the actual `Path` is not equal to the given binary content.
   public SELF hasBinaryContent(byte[] expected) {
     return executeAssertion(() -> assertHasBinaryContent(expected));
   }
@@ -291,41 +271,41 @@ public abstract class AbstractPathAssert<SELF extends AbstractPathAssert<SELF>> 
     return executeAssertion(() -> assertHasSameBinaryContentAs(expected));
   }
 
-  /**
-   * Specifies the name of the charset to use for text-based assertions on the path's contents (path must be a readable
-   * file).
-   * <p>
-   * Examples:
-   * <pre><code class="java"> Charset turkishCharset = Charset.forName("windows-1254");
-   * Path xFileTurkish = Files.write(Paths.get("xfile.turk"), Collections.singleton("Gerçek Başka bir yerde mi"), turkishCharset);
-   *
-   * // The following assertion succeeds:
-   * assertThat(xFileTurkish).usingCharset("windows-1254").hasContent("Gerçek Başka bir yerde mi");</code></pre>
-   *
-   * @param charsetName the name of the charset to use.
-   * @return {@code this} assertion object.
-   * @throws IllegalArgumentException if the given encoding is not supported on this platform.
-   */
+  /// Specifies the name of the charset to use for text-based assertions on the path's contents (path must be a readable
+  /// file).
+  ///
+  /// Examples:
+  /// ```java
+  /// Charset turkishCharset = Charset.forName("windows-1254");
+  /// Path xFileTurkish = Files.write(Paths.get("xfile.turk"), Collections.singleton("Gerçek Başka bir yerde mi"), turkishCharset);
+  ///
+  /// // The following assertion succeeds:
+  /// assertThat(xFileTurkish).usingCharset("windows-1254").hasContent("Gerçek Başka bir yerde mi");
+  /// ```
+  ///
+  /// @param charsetName the name of the charset to use.
+  /// @return `this` assertion object.
+  /// @throws IllegalArgumentException if the given encoding is not supported on this platform.
   @CheckReturnValue
   public SELF usingCharset(String charsetName) {
     checkArgument(Charset.isSupported(charsetName), "Charset:<'%s'> is not supported on this system", charsetName);
     return usingCharset(Charset.forName(charsetName));
   }
 
-  /**
-   * Specifies the charset to use for text-based assertions on the path's contents (path must be a readable file).
-   * <p>
-   * Examples:
-   * <pre><code class="java"> Charset turkishCharset = Charset.forName("windows-1254");
-   * Path xFileTurkish = Files.write(Paths.get("xfile.turk"), Collections.singleton("Gerçek Başka bir yerde mi"), turkishCharset);
-   *
-   * // The following assertion succeeds:
-   * assertThat(xFileTurkish).usingCharset(turkishCharset).hasContent("Gerçek Başka bir yerde mi");</code></pre>
-   *
-   * @param charset the charset to use.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given charset is {@code null}.
-   */
+  /// Specifies the charset to use for text-based assertions on the path's contents (path must be a readable file).
+  ///
+  /// Examples:
+  /// ```java
+  /// Charset turkishCharset = Charset.forName("windows-1254");
+  /// Path xFileTurkish = Files.write(Paths.get("xfile.turk"), Collections.singleton("Gerçek Başka bir yerde mi"), turkishCharset);
+  ///
+  /// // The following assertion succeeds:
+  /// assertThat(xFileTurkish).usingCharset(turkishCharset).hasContent("Gerçek Başka bir yerde mi");
+  /// ```
+  ///
+  /// @param charset the charset to use.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given charset is `null`.
   @CheckReturnValue
   public SELF usingCharset(Charset charset) {
     this.charset = requireNonNull(charset, "The charset should not be null");
@@ -405,137 +385,134 @@ public abstract class AbstractPathAssert<SELF extends AbstractPathAssert<SELF>> 
     return executeAssertion(() -> assertHasFileSystem(expected));
   }
 
-  /**
-   * Verifies that the path file system is the same as the given path file system.
-   * <p>
-   * Examples:
-   * <pre><code class="java"> Path jarFile = Paths.get("assertj-core.jar");
-   * try (FileSystem fs = FileSystems.newFileSystem(jarFile, (ClassLoader) null)) {
-   *     Path manifestFile = fs.getPath("META-INF", "MANIFEST.MF");
-   *     Path abstractPathAssertFile = fs.getPath("org", "assertj", "core", "api", "AbstractPathAssert.class");
-   *
-   *     // Succeeds
-   *     assertThat(manifestFile).hasSameFileSystemAs(abstractPathAssertFile);
-   *
-   *     // Fails
-   *     assertThat(manifestFile).hasSameFileSystemAs(jarFile);
-   * }</code></pre>
-   *
-   * @param expected the given {@code Path} to compare the actual {@code Path} file system to.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given {@code Path} is {@code null}.
-   * @throws AssertionError if the actual {@code Path} is {@code null}.
-   * @since 3.23.0
-   */
+  /// Verifies that the path file system is the same as the given path file system.
+  ///
+  /// Examples:
+  /// ```java
+  /// Path jarFile = Paths.get("assertj-core.jar");
+  /// try (FileSystem fs = FileSystems.newFileSystem(jarFile, (ClassLoader) null)) {
+  ///   Path manifestFile = fs.getPath("META-INF", "MANIFEST.MF");
+  ///   Path abstractPathAssertFile = fs.getPath("org", "assertj", "core", "api", "AbstractPathAssert.class");
+  ///
+  ///   // Succeeds
+  ///   assertThat(manifestFile).hasSameFileSystemAs(abstractPathAssertFile);
+  ///
+  ///   // Fails
+  ///   assertThat(manifestFile).hasSameFileSystemAs(jarFile);
+  /// }
+  /// ```
+  ///
+  /// @param expected the given `Path` to compare the actual `Path` file system to.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given `Path` is `null`.
+  /// @throws AssertionError if the actual `Path` is `null`.
+  /// @since 3.23.0
   public SELF hasSameFileSystemAs(Path expected) {
     return executeAssertion(() -> assertHasSameFileSystemAs(expected));
   }
 
-  /**
-   * Assert that the tested {@link Path} is a readable file, it checks that the file exists (according to
-   * {@link Files#exists(Path, LinkOption...)}) and that it is readable(according to {@link Files#isReadable(Path)}).
-   * <p>
-   * Examples:
-   * <pre><code class="java"> // Create a file and set permissions to be readable by all.
-   * Path readableFile = Paths.get("readableFile");
-   * Set&lt;PosixFilePermission&gt; perms = PosixFilePermissions.fromString("r--r--r--");
-   * Files.createFile(readableFile, PosixFilePermissions.asFileAttribute(perms));
-   *
-   * final Path symlinkToReadableFile = FileSystems.getDefault().getPath("symlinkToReadableFile");
-   * Files.createSymbolicLink(symlinkToReadableFile, readableFile);
-   *
-   * // Create a file and set permissions not to be readable.
-   * Path nonReadableFile = Paths.get("nonReadableFile");
-   * Set&lt;PosixFilePermission&gt; notReadablePerms = PosixFilePermissions.fromString("-wx------");
-   * Files.createFile(nonReadableFile, PosixFilePermissions.asFileAttribute(notReadablePerms));
-   *
-   * final Path nonExistentPath = FileSystems.getDefault().getPath("nonexistent");
-   *
-   * // The following assertions succeed:
-   * assertThat(readableFile).isReadable();
-   * assertThat(symlinkToReadableFile).isReadable();
-   *
-   * // The following assertions fail:
-   * assertThat(nonReadableFile).isReadable();
-   * assertThat(nonExistentPath).isReadable();</code></pre>
-   *
-   * @return self
-   *
-   * @see Files#isReadable(Path)
-   */
+  /// Assert that the tested [Path] is a readable file, it checks that the file exists (according to
+  /// [Files#exists(Path, java.nio.file.LinkOption...)]) and that it is readable(according to [Files#isReadable(Path)]).
+  ///
+  /// Examples:
+  /// ```java
+  /// // Create a file and set permissions to be readable by all.
+  /// Path readableFile = Paths.get("readableFile");
+  /// Set<PosixFilePermission> perms = PosixFilePermissions.fromString("r--r--r--");
+  /// Files.createFile(readableFile, PosixFilePermissions.asFileAttribute(perms));
+  ///
+  /// final Path symlinkToReadableFile = FileSystems.getDefault().getPath("symlinkToReadableFile");
+  /// Files.createSymbolicLink(symlinkToReadableFile, readableFile);
+  ///
+  /// // Create a file and set permissions not to be readable.
+  /// Path nonReadableFile = Paths.get("nonReadableFile");
+  /// Set<PosixFilePermission> notReadablePerms = PosixFilePermissions.fromString("-wx------");
+  /// Files.createFile(nonReadableFile, PosixFilePermissions.asFileAttribute(notReadablePerms));
+  ///
+  /// final Path nonExistentPath = FileSystems.getDefault().getPath("nonexistent");
+  ///
+  /// // The following assertions succeed:
+  /// assertThat(readableFile).isReadable();
+  /// assertThat(symlinkToReadableFile).isReadable();
+  ///
+  /// // The following assertions fail:
+  /// assertThat(nonReadableFile).isReadable();
+  /// assertThat(nonExistentPath).isReadable();
+  /// ```
+  ///
+  /// @return self
+  /// @see Files#isReadable(Path)
   public SELF isReadable() {
     return executeAssertion(this::assertIsReadable);
   }
 
-  /**
-   * Assert that the tested {@link Path} is a writable file, it checks that the file exists (according to
-   * {@link Files#exists(Path, LinkOption...)}) and that it is writable(according to {@link Files#isWritable(Path)}).
-   * <p>
-   * Examples:
-   * <pre><code class="java"> Create a file and set permissions to be writable by all.
-   * Path writableFile = Paths.get("writableFile");
-   * Set&lt;PosixFilePermission&gt; perms = PosixFilePermissions.fromString("rw-rw-rw-");
-   * Files.createFile(writableFile, PosixFilePermissions.asFileAttribute(perms));
-   *
-   * final Path symlinkToWritableFile = FileSystems.getDefault().getPath("symlinkToWritableFile");
-   * Files.createSymbolicLink(symlinkToWritableFile, writableFile);
-   *
-   * // Create a file and set permissions not to be writable.
-   * Path nonWritableFile = Paths.get("nonWritableFile");
-   * perms = PosixFilePermissions.fromString("r--r--r--");
-   * Files.createFile(nonWritableFile, PosixFilePermissions.asFileAttribute(perms));
-   *
-   * final Path nonExistentPath = FileSystems.getDefault().getPath("nonexistent");
-   *
-   * // The following assertions succeed:
-   * assertThat(writableFile).isWritable();
-   * assertThat(symlinkToWritableFile).isWritable();
-   *
-   * // The following assertions fail:
-   * assertThat(nonWritableFile).isWritable();
-   * assertThat(nonExistentPath).isWritable();</code></pre>
-   *
-   * @return self
-   *
-   * @see Files#isWritable(Path)
-   */
+  /// Assert that the tested [Path] is a writable file, it checks that the file exists (according to
+  /// [Files#exists(Path, java.nio.file.LinkOption...)]) and that it is writable(according to [Files#isWritable(Path)]).
+  ///
+  /// Examples:
+  /// ```java
+  /// Create a file and set permissions to be writable by all.
+  /// Path writableFile = Paths.get("writableFile");
+  /// Set<PosixFilePermission> perms = PosixFilePermissions.fromString("rw-rw-rw-");
+  /// Files.createFile(writableFile, PosixFilePermissions.asFileAttribute(perms));
+  ///
+  /// final Path symlinkToWritableFile = FileSystems.getDefault().getPath("symlinkToWritableFile");
+  /// Files.createSymbolicLink(symlinkToWritableFile, writableFile);
+  ///
+  /// // Create a file and set permissions not to be writable.
+  /// Path nonWritableFile = Paths.get("nonWritableFile");
+  /// perms = PosixFilePermissions.fromString("r--r--r--");
+  /// Files.createFile(nonWritableFile, PosixFilePermissions.asFileAttribute(perms));
+  ///
+  /// final Path nonExistentPath = FileSystems.getDefault().getPath("nonexistent");
+  ///
+  /// // The following assertions succeed:
+  /// assertThat(writableFile).isWritable();
+  /// assertThat(symlinkToWritableFile).isWritable();
+  ///
+  /// // The following assertions fail:
+  /// assertThat(nonWritableFile).isWritable();
+  /// assertThat(nonExistentPath).isWritable();
+  /// ```
+  ///
+  /// @return self
+  /// @see Files#isWritable(Path)
   public SELF isWritable() {
     return executeAssertion(this::assertIsWritable);
   }
 
-  /**
-   * Assert that the tested {@link Path} is an executable file, it checks that the file exists (according to
-   * {@link Files#exists(Path, LinkOption...)}) and that it is executable(according to {@link Files#isExecutable(Path)}
-   * ).
-   * <p>
-   * Examples:
-   * <pre><code class="java"> // Create a file and set permissions to be executable by all.
-   * Path executableFile = Paths.get("executableFile");
-   * Set&lt;PosixFilePermission&gt; perms = PosixFilePermissions.fromString("r-xr-xr-x");
-   * Files.createFile(executableFile, PosixFilePermissions.asFileAttribute(perms));
-   *
-   * final Path symlinkToExecutableFile = FileSystems.getDefault().getPath("symlinkToExecutableFile");
-   * Files.createSymbolicLink(symlinkToExecutableFile, executableFile);
-   *
-   * // Create a file and set permissions not to be executable.
-   * Path nonExecutableFile = Paths.get("nonExecutableFile");
-   * perms = PosixFilePermissions.fromString("rw-------");
-   * Files.createFile(nonExecutableFile, PosixFilePermissions.asFileAttribute(perms));
-   *
-   * final Path nonExistentPath = FileSystems.getDefault().getPath("nonexistent");
-   *
-   * // The following assertions succeed:
-   * assertThat(executableFile).isExecutable();
-   * assertThat(symlinkToExecutableFile).isExecutable();
-   *
-   * // The following assertions fail:
-   * assertThat(nonExecutableFile).isExecutable();
-   * assertThat(nonExistentPath).isExecutable();</code></pre>
-   *
-   * @return self
-   *
-   * @see Files#isExecutable(Path)
-   */
+  /// Assert that the tested [Path] is an executable file, it checks that the file exists (according to
+  /// [Files#exists(Path, java.nio.file.LinkOption...)]) and that it is executable(according to
+  /// [Files#isExecutable(Path)] ).
+  ///
+  /// Examples:
+  /// ```java
+  /// // Create a file and set permissions to be executable by all.
+  /// Path executableFile = Paths.get("executableFile");
+  /// Set<PosixFilePermission> perms = PosixFilePermissions.fromString("r-xr-xr-x");
+  /// Files.createFile(executableFile, PosixFilePermissions.asFileAttribute(perms));
+  ///
+  /// final Path symlinkToExecutableFile = FileSystems.getDefault().getPath("symlinkToExecutableFile");
+  /// Files.createSymbolicLink(symlinkToExecutableFile, executableFile);
+  ///
+  /// // Create a file and set permissions not to be executable.
+  /// Path nonExecutableFile = Paths.get("nonExecutableFile");
+  /// perms = PosixFilePermissions.fromString("rw-------");
+  /// Files.createFile(nonExecutableFile, PosixFilePermissions.asFileAttribute(perms));
+  ///
+  /// final Path nonExistentPath = FileSystems.getDefault().getPath("nonexistent");
+  ///
+  /// // The following assertions succeed:
+  /// assertThat(executableFile).isExecutable();
+  /// assertThat(symlinkToExecutableFile).isExecutable();
+  ///
+  /// // The following assertions fail:
+  /// assertThat(nonExecutableFile).isExecutable();
+  /// assertThat(nonExistentPath).isExecutable();
+  /// ```
+  ///
+  /// @return self
+  /// @see Files#isExecutable(Path)
   public SELF isExecutable() {
     return executeAssertion(this::assertIsExecutable);
   }
@@ -691,48 +668,42 @@ public abstract class AbstractPathAssert<SELF extends AbstractPathAssert<SELF>> 
     return executeAssertion(this::assertExistsNoFollowLinks);
   }
 
-  /**
-   * Assert that the tested {@link Path} does not exist.
-   *
-   * <p>
-   * <strong>IMPORTANT NOTE:</strong> this method will NOT follow symbolic links (provided that the underlying
-   * {@link FileSystem} of this path supports symbolic links at all).
-   * </p>
-   *
-   * <p>
-   * This means that even if the link exists this assertion will fail even if the link's target does not exist - note
-   * that this is unlike the default behavior of {@link #exists()}.
-   * </p>
-   *
-   * <p>
-   * If you are a Windows user, the above does not apply to you; if you are a Unix user however, this is important.
-   * Consider the following:
-   * <pre><code class="java"> // fs is a FileSystem
-   * // Create a regular file, and a symbolic link pointing to it
-   * final Path existingFile = fs.getPath("somefile");
-   * Files.createFile(existingFile);
-   * final Path symlinkToExistingFile = fs.getPath("symlink");
-   * Files.createSymbolicLink(symlinkToExistingFile, existingFile);
-   *
-   * // Create a symbolic link to a nonexistent target file.
-   * final Path nonExistentPath = fs.getPath("nonExistentPath");
-   * final Path symlinkToNonExistentPath = fs.getPath("symlinkToNonExistentPath");
-   * Files.createSymbolicLink(symlinkToNonExistentPath, nonExistentPath);
-   *
-   * // The following assertion succeeds
-   * assertThat(nonExistentPath).doesNotExist();
-   *
-   * // The following assertions fail:
-   * assertThat(existingFile).doesNotExist();
-   * assertThat(symlinkToExistingFile).doesNotExist();
-   * // fail because symlinkToNonExistentPath exists even though its target does not.
-   * assertThat(symlinkToNonExistentPath).doesNotExist();</code></pre>
-   *
-   * @return self
-   *
-   * @see Files#notExists(Path, LinkOption...)
-   * @see LinkOption#NOFOLLOW_LINKS
-   */
+  /// Assert that the tested [Path] does not exist.
+  ///
+  /// **IMPORTANT NOTE:** this method will NOT follow symbolic links (provided that the underlying
+  /// [FileSystem] of this path supports symbolic links at all).
+  ///
+  /// This means that even if the link exists this assertion will fail even if the link's target does not exist - note
+  /// that this is unlike the default behavior of [#exists()].
+  ///
+  /// If you are a Windows user, the above does not apply to you; if you are a Unix user however, this is important.
+  /// Consider the following:
+  /// ```java
+  /// // fs is a FileSystem
+  /// // Create a regular file, and a symbolic link pointing to it
+  /// final Path existingFile = fs.getPath("somefile");
+  /// Files.createFile(existingFile);
+  /// final Path symlinkToExistingFile = fs.getPath("symlink");
+  /// Files.createSymbolicLink(symlinkToExistingFile, existingFile);
+  ///
+  /// // Create a symbolic link to a nonexistent target file.
+  /// final Path nonExistentPath = fs.getPath("nonExistentPath");
+  /// final Path symlinkToNonExistentPath = fs.getPath("symlinkToNonExistentPath");
+  /// Files.createSymbolicLink(symlinkToNonExistentPath, nonExistentPath);
+  ///
+  /// // The following assertion succeeds
+  /// assertThat(nonExistentPath).doesNotExist();
+  ///
+  /// // The following assertions fail:
+  /// assertThat(existingFile).doesNotExist();
+  /// assertThat(symlinkToExistingFile).doesNotExist();
+  /// // fail because symlinkToNonExistentPath exists even though its target does not.
+  /// assertThat(symlinkToNonExistentPath).doesNotExist();
+  /// ```
+  ///
+  /// @return self
+  /// @see Files#notExists(Path, java.nio.file.LinkOption...)
+  /// @see java.nio.file.LinkOption#NOFOLLOW_LINKS
   public SELF doesNotExist() {
     return executeAssertion(this::assertDoesNotExist);
   }
@@ -907,33 +878,32 @@ public abstract class AbstractPathAssert<SELF extends AbstractPathAssert<SELF>> 
     return executeAssertion(this::assertIsAbsolute);
   }
 
-  /**
-   * Assert that the tested {@link Path} is relative (opposite to {@link Path#isAbsolute()}).
-   * <p>
-   * Examples:
-   * <pre><code class="java"> // unixFs is a Unix FileSystem
-   *
-   * // The following assertions succeed:
-   * assertThat(unixFs.getPath("./foo/bar")).isRelative();
-   * assertThat(unixFs.getPath("foo/bar")).isRelative();
-   *
-   * // The following assertion fails:
-   * assertThat(unixFs.getPath("/foo/bar")).isRelative();
-   *
-   * // windowsFs is a Windows FileSystem
-   *
-   * // The following assertion succeeds:
-   * assertThat(windowsFs.getPath("foo\\bar")).isRelative();
-   * assertThat(windowsFs.getPath("c:foo")).isRelative();
-   * assertThat(windowsFs.getPath("\\foo\\bar")).isRelative();
-   *
-   * // The following assertions fail:
-   * assertThat(windowsFs.getPath("c:\\foo")).isRelative();</code></pre>
-   *
-   * @return self
-   *
-   * @see Path#isAbsolute()
-   */
+  /// Assert that the tested [Path] is relative (opposite to [Path#isAbsolute()]).
+  ///
+  /// Examples:
+  /// ```java
+  /// // unixFs is a Unix FileSystem
+  ///
+  /// // The following assertions succeed:
+  /// assertThat(unixFs.getPath("./foo/bar")).isRelative();
+  /// assertThat(unixFs.getPath("foo/bar")).isRelative();
+  ///
+  /// // The following assertion fails:
+  /// assertThat(unixFs.getPath("/foo/bar")).isRelative();
+  ///
+  /// // windowsFs is a Windows FileSystem
+  ///
+  /// // The following assertion succeeds:
+  /// assertThat(windowsFs.getPath("foo\\bar")).isRelative();
+  /// assertThat(windowsFs.getPath("c:foo")).isRelative();
+  /// assertThat(windowsFs.getPath("\\foo\\bar")).isRelative();
+  ///
+  /// // The following assertions fail:
+  /// assertThat(windowsFs.getPath("c:\\foo")).isRelative();
+  /// ```
+  ///
+  /// @return self
+  /// @see Path#isAbsolute()
   public SELF isRelative() {
     return executeAssertion(this::assertIsRelative);
   }
@@ -964,42 +934,39 @@ public abstract class AbstractPathAssert<SELF extends AbstractPathAssert<SELF>> 
     return executeAssertion(this::assertIsNormalized);
   }
 
-  /**
-   * Assert that the tested {@link Path} is canonical by comparing it to its {@link Path#toRealPath(LinkOption...) real
-   * path}.
-   *
-   * <p>
-   * For Windows users, this assertion is no different from {@link #isAbsolute()} expect that the file must exist. For
-   * Unix users, this assertion ensures that the tested path is the actual file system resource, that is, it is not a
-   * {@link Files#isSymbolicLink(Path) symbolic link} to the actual resource, even if the path is absolute.
-   * </p>
-   *
-   * Examples:
-   * <pre><code class="java"> // fs is a Unix filesystem
-   * // Create a directory
-   * final Path basedir = fs.getPath("/tmp/foo");
-   * Files.createDirectories(basedir);
-   *
-   * // Create a file in this directory
-   * final Path existingFile = basedir.resolve("existingFile");
-   * Files.createFile(existingFile);
-   *
-   * // Create a symbolic link to that file
-   * final Path symlinkToExistingFile = basedir.resolve("symlinkToExistingFile");
-   * Files.createSymbolicLink(symlinkToExistingFile, existingFile);
-   *
-   * // The following assertion succeeds:
-   * assertThat(existingFile).isCanonical();
-   *
-   * // The following assertion fails:
-   * assertThat(symlinkToExistingFile).isCanonical();</code></pre>
-   *
-   * @return self
-   * @throws PathsException an I/O error occurred while evaluating the path
-   *
-   * @see Path#toRealPath(LinkOption...)
-   * @see Files#isSameFile(Path, Path)
-   */
+  /// Assert that the tested [Path] is canonical by comparing it to its
+  /// [real path][Path#toRealPath(java.nio.file.LinkOption...)].
+  ///
+  /// For Windows users, this assertion is no different from [#isAbsolute()] expect that the file must exist. For
+  /// Unix users, this assertion ensures that the tested path is the actual file system resource, that is, it is not a
+  /// [symbolic link][Files#isSymbolicLink(Path)] to the actual resource, even if the path is absolute.
+  ///
+  /// Examples:
+  /// ```java
+  /// // fs is a Unix filesystem
+  /// // Create a directory
+  /// final Path basedir = fs.getPath("/tmp/foo");
+  /// Files.createDirectories(basedir);
+  ///
+  /// // Create a file in this directory
+  /// final Path existingFile = basedir.resolve("existingFile");
+  /// Files.createFile(existingFile);
+  ///
+  /// // Create a symbolic link to that file
+  /// final Path symlinkToExistingFile = basedir.resolve("symlinkToExistingFile");
+  /// Files.createSymbolicLink(symlinkToExistingFile, existingFile);
+  ///
+  /// // The following assertion succeeds:
+  /// assertThat(existingFile).isCanonical();
+  ///
+  /// // The following assertion fails:
+  /// assertThat(symlinkToExistingFile).isCanonical();
+  /// ```
+  ///
+  /// @return self
+  /// @throws org.assertj.core.api.exception.PathsException an I/O error occurred while evaluating the path
+  /// @see Path#toRealPath(java.nio.file.LinkOption...)
+  /// @see Files#isSameFile(Path, Path)
   public SELF isCanonical() {
     return executeAssertion(this::assertIsCanonical);
   }
@@ -1339,351 +1306,370 @@ public abstract class AbstractPathAssert<SELF extends AbstractPathAssert<SELF>> 
     return executeAssertion(() -> assertEndsWithRaw(other));
   }
 
-  /**
-   * Verifies that the tested {@link Path} digest (calculated with the specified {@link MessageDigest}) is equal to the given one.
-   * <p>
-   * Note that the {@link Path} must be readable.
-   * <p>
-   * Examples:
-   * <pre><code class="java"> // fs is a filesystem
-   * // assume that the current directory contains https://repo1.maven.org/maven2/org/assertj/assertj-core/2.9.0/assertj-core-2.9.0.jar.
-   * Path tested = Paths.get("assertj-core-2.9.0.jar");
-   *
-   * // The following assertions succeed:
-   * assertThat(tested).hasDigest(MessageDigest.getInstance("SHA1"), new byte[]{92, 90, -28, 91, 88, -15, 32, 35, -127, 122, -66, 73, 36, 71, -51, -57, -111, 44, 26, 44});
-   * assertThat(tested).hasDigest(MessageDigest.getInstance("MD5"), new byte[]{-36, -77, 1, 92, -46, -124, 71, 100, 76, -127, 10, -13, 82, -125, 44, 25});
-   *
-   * // The following assertions fail:
-   * assertThat(tested).hasDigest(MessageDigest.getInstance("SHA1"), "93b9ced2ee5b3f0f4c8e640e77470dab031d4cad".getBytes());
-   * assertThat(tested).hasDigest(MessageDigest.getInstance("MD5"), "3735dff8e1f9df0492a34ef075205b8f".getBytes()); </code></pre>
-   *
-   * @param digest the MessageDigest used to calculate the digests.
-   * @param expected the expected binary content to compare the actual {@code Path}'s content to.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given algorithm is {@code null}.
-   * @throws NullPointerException if the given digest is {@code null}.
-   * @throws AssertionError       if the actual {@code Path} is {@code null}.
-   * @throws AssertionError       if the actual {@code Path} does not exist.
-   * @throws AssertionError       if the actual {@code Path} is not a file.
-   * @throws AssertionError       if the actual {@code Path} is not readable.
-   * @throws UncheckedIOException if any I/O error occurs.
-   * @throws AssertionError       if the content of the tested {@code Path}'s digest is not equal to the given one.
-   * @since 3.11.0
-   */
+  /// Verifies that the tested [Path] digest (calculated with the specified [MessageDigest]) is equal to the given one.
+  ///
+  /// Note that the [Path] must be readable.
+  ///
+  /// Examples:
+  /// ```java
+  /// // fs is a filesystem
+  /// // assume that the current directory contains
+  /// // https://repo1.maven.org/maven2/org/assertj/assertj-core/2.9.0/assertj-core-2.9.0.jar.
+  /// Path tested = Paths.get("assertj-core-2.9.0.jar");
+  ///
+  /// // The following assertions succeed:
+  /// assertThat(tested).hasDigest(MessageDigest.getInstance("SHA1"), new byte[] { 92, 90, -28, 91, 88, -15, 32, 35, -127, 122,
+  ///     -66, 73, 36, 71, -51, -57, -111, 44, 26, 44 });
+  /// assertThat(tested).hasDigest(MessageDigest.getInstance("MD5"),
+  ///                              new byte[] { -36, -77, 1, 92, -46, -124, 71, 100, 76, -127, 10, -13, 82, -125, 44, 25 });
+  ///
+  /// // The following assertions fail:
+  /// assertThat(tested).hasDigest(MessageDigest.getInstance("SHA1"), "93b9ced2ee5b3f0f4c8e640e77470dab031d4cad".getBytes());
+  /// assertThat(tested).hasDigest(MessageDigest.getInstance("MD5"), "3735dff8e1f9df0492a34ef075205b8f".getBytes());
+  /// ```
+  ///
+  /// @param digest the MessageDigest used to calculate the digests.
+  /// @param expected the expected binary content to compare the actual `Path`'s content to.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given algorithm is `null`.
+  /// @throws NullPointerException if the given digest is `null`.
+  /// @throws AssertionError if the actual `Path` is `null`.
+  /// @throws AssertionError if the actual `Path` does not exist.
+  /// @throws AssertionError if the actual `Path` is not a file.
+  /// @throws AssertionError if the actual `Path` is not readable.
+  /// @throws UncheckedIOException if any I/O error occurs.
+  /// @throws AssertionError if the content of the tested `Path`'s digest is not equal to the given one.
+  /// @since 3.11.0
   public SELF hasDigest(MessageDigest digest, byte[] expected) {
     return executeAssertion(() -> assertHasDigest(digest, expected));
   }
 
-  /**
-   * Verifies that the tested {@link Path} digest (calculated with the specified {@link MessageDigest}) is equal to the given one.
-   * <p>
-   * Note that the {@link Path} must be readable.
-   * <p>
-   * Examples:
-   * <pre><code class="java"> // fs is a filesystem
-   * // assume that the current directory contains https://repo1.maven.org/maven2/org/assertj/assertj-core/2.9.0/assertj-core-2.9.0.jar.
-   * Path tested = Paths.get("assertj-core-2.9.0.jar");
-   *
-   * // The following assertions succeed:
-   * assertThat(tested).hasDigest(MessageDigest.getInstance("SHA1"), "5c5ae45b58f12023817abe492447cdc7912c1a2c");
-   * assertThat(tested).hasDigest(MessageDigest.getInstance("MD5"), "dcb3015cd28447644c810af352832c19");
-   *
-   * // The following assertions fail:
-   * assertThat(tested).hasDigest(MessageDigest.getInstance("SHA1"), "93b9ced2ee5b3f0f4c8e640e77470dab031d4cad");
-   * assertThat(tested).hasDigest(MessageDigest.getInstance("MD5"), "3735dff8e1f9df0492a34ef075205b8f"); </code></pre>
-   *
-   * @param digest the MessageDigest used to calculate the digests.
-   * @param expected the expected binary content to compare the actual {@code Path}'s content to.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given algorithm is {@code null}.
-   * @throws NullPointerException if the given digest is {@code null}.
-   * @throws AssertionError       if the actual {@code Path} is {@code null}.
-   * @throws AssertionError       if the actual {@code Path} does not exist.
-   * @throws AssertionError       if the actual {@code Path} is not a file.
-   * @throws AssertionError       if the actual {@code Path} is not readable.
-   * @throws UncheckedIOException if any I/O error occurs.
-   * @throws AssertionError       if the content of the tested {@code Path}'s digest is not equal to the given one.
-   * @since 3.11.0
-   */
+  /// Verifies that the tested [Path] digest (calculated with the specified [MessageDigest]) is equal to the given one.
+  ///
+  /// Note that the [Path] must be readable.
+  ///
+  /// Examples:
+  /// ```java
+  /// // fs is a filesystem
+  /// // assume that the current directory contains
+  /// // https://repo1.maven.org/maven2/org/assertj/assertj-core/2.9.0/assertj-core-2.9.0.jar.
+  /// Path tested = Paths.get("assertj-core-2.9.0.jar");
+  ///
+  /// // The following assertions succeed:
+  /// assertThat(tested).hasDigest(MessageDigest.getInstance("SHA1"), "5c5ae45b58f12023817abe492447cdc7912c1a2c");
+  /// assertThat(tested).hasDigest(MessageDigest.getInstance("MD5"), "dcb3015cd28447644c810af352832c19");
+  ///
+  /// // The following assertions fail:
+  /// assertThat(tested).hasDigest(MessageDigest.getInstance("SHA1"), "93b9ced2ee5b3f0f4c8e640e77470dab031d4cad");
+  /// assertThat(tested).hasDigest(MessageDigest.getInstance("MD5"), "3735dff8e1f9df0492a34ef075205b8f");
+  /// ```
+  ///
+  /// @param digest the MessageDigest used to calculate the digests.
+  /// @param expected the expected binary content to compare the actual `Path`'s content to.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given algorithm is `null`.
+  /// @throws NullPointerException if the given digest is `null`.
+  /// @throws AssertionError if the actual `Path` is `null`.
+  /// @throws AssertionError if the actual `Path` does not exist.
+  /// @throws AssertionError if the actual `Path` is not a file.
+  /// @throws AssertionError if the actual `Path` is not readable.
+  /// @throws UncheckedIOException if any I/O error occurs.
+  /// @throws AssertionError if the content of the tested `Path`'s digest is not equal to the given one.
+  /// @since 3.11.0
   public SELF hasDigest(MessageDigest digest, String expected) {
     return executeAssertion(() -> assertHasDigest(digest, expected));
   }
 
-  /**
-   * Verifies that the tested {@link Path} digest (calculated with the specified algorithm) is equal to the given one.
-   * <p>
-   * Note that the {@link Path} must be readable.
-   * <p>
-   * Examples:
-   * <pre><code class="java"> // fs is a filesystem
-   * // assume that the current directory contains https://repo1.maven.org/maven2/org/assertj/assertj-core/2.9.0/assertj-core-2.9.0.jar.
-   * Path tested = Paths.get("assertj-core-2.9.0.jar");
-   *
-   * // The following assertions succeed:
-   * assertThat(tested).hasDigest("SHA1", new byte[]{92, 90, -28, 91, 88, -15, 32, 35, -127, 122, -66, 73, 36, 71, -51, -57, -111, 44, 26, 44});
-   * assertThat(tested).hasDigest("MD5", new byte[]{-36, -77, 1, 92, -46, -124, 71, 100, 76, -127, 10, -13, 82, -125, 44, 25});
-   *
-   * // The following assertions fail:
-   * assertThat(tested).hasDigest("SHA1", "93b9ced2ee5b3f0f4c8e640e77470dab031d4cad".getBytes());
-   * assertThat(tested).hasDigest("MD5", "3735dff8e1f9df0492a34ef075205b8f".getBytes()); </code></pre>
-   *
-   * @param algorithm the algorithm used to calculate the digests to compare.
-   * @param expected the expected binary content to compare the actual {@code Path}'s content to.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given algorithm is {@code null}.
-   * @throws NullPointerException if the given digest is {@code null}.
-   * @throws AssertionError       if the actual {@code Path} is {@code null}.
-   * @throws AssertionError       if the actual {@code Path} does not exist.
-   * @throws AssertionError       if the actual {@code Path} is not a file.
-   * @throws AssertionError       if the actual {@code Path} is not readable.
-   * @throws UncheckedIOException if any I/O error occurs.
-   * @throws AssertionError       if the content of the tested {@code Path}'s digest is not equal to the given one.
-   * @since 3.11.0
-   */
+  /// Verifies that the tested [Path] digest (calculated with the specified algorithm) is equal to the given one.
+  ///
+  /// Note that the [Path] must be readable.
+  ///
+  /// Examples:
+  /// ```java
+  /// // fs is a filesystem
+  /// // assume that the current directory contains
+  /// // https://repo1.maven.org/maven2/org/assertj/assertj-core/2.9.0/assertj-core-2.9.0.jar.
+  /// Path tested = Paths.get("assertj-core-2.9.0.jar");
+  ///
+  /// // The following assertions succeed:
+  /// assertThat(tested).hasDigest("SHA1", new byte[] { 92, 90, -28, 91, 88, -15, 32, 35, -127, 122, -66, 73, 36, 71, -51, -57,
+  ///     -111, 44, 26, 44 });
+  /// assertThat(tested).hasDigest("MD5", new byte[] { -36, -77, 1, 92, -46, -124, 71, 100, 76, -127, 10, -13, 82, -125, 44, 25 });
+  ///
+  /// // The following assertions fail:
+  /// assertThat(tested).hasDigest("SHA1", "93b9ced2ee5b3f0f4c8e640e77470dab031d4cad".getBytes());
+  /// assertThat(tested).hasDigest("MD5", "3735dff8e1f9df0492a34ef075205b8f".getBytes());
+  /// ```
+  ///
+  /// @param algorithm the algorithm used to calculate the digests to compare.
+  /// @param expected the expected binary content to compare the actual `Path`'s content to.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given algorithm is `null`.
+  /// @throws NullPointerException if the given digest is `null`.
+  /// @throws AssertionError if the actual `Path` is `null`.
+  /// @throws AssertionError if the actual `Path` does not exist.
+  /// @throws AssertionError if the actual `Path` is not a file.
+  /// @throws AssertionError if the actual `Path` is not readable.
+  /// @throws UncheckedIOException if any I/O error occurs.
+  /// @throws AssertionError if the content of the tested `Path`'s digest is not equal to the given one.
+  /// @since 3.11.0
   public SELF hasDigest(String algorithm, byte[] expected) {
     return executeAssertion(() -> assertHasDigest(algorithm, expected));
   }
 
-  /**
-   * Verifies that the tested {@link Path} digest (calculated with the specified algorithm) is equal to the given one.
-   * <p>
-   * Note that the {@link Path} must be readable.
-   * <p>
-   * Examples:
-   * <pre><code class="java"> // assume that assertj-core-2.9.0.jar was downloaded from https://repo1.maven.org/maven2/org/assertj/assertj-core/2.9.0/assertj-core-2.9.0.jar
-   * Path tested = Paths.get("assertj-core-2.9.0.jar");
-   *
-   * // The following assertions succeed:
-   * assertThat(tested).hasDigest("SHA1", "5c5ae45b58f12023817abe492447cdc7912c1a2c");
-   * assertThat(tested).hasDigest("MD5", "dcb3015cd28447644c810af352832c19");
-   *
-   * // The following assertions fail:
-   * assertThat(tested).hasDigest("SHA1", "93b9ced2ee5b3f0f4c8e640e77470dab031d4cad");
-   * assertThat(tested).hasDigest("MD5", "3735dff8e1f9df0492a34ef075205b8f"); </code></pre>
-   *
-   * @param algorithm the algorithm used to calculate the digests.
-   * @param expected the expected digest to compare the actual {@code Path}'s digest to.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given algorithm is {@code null}.
-   * @throws NullPointerException if the given digest is {@code null}.
-   * @throws AssertionError       if the actual {@code Path} is {@code null}.
-   * @throws AssertionError       if the actual {@code Path} does not exist.
-   * @throws AssertionError       if the actual {@code Path} is not a file.
-   * @throws AssertionError       if the actual {@code Path} is not readable.
-   * @throws UncheckedIOException if any I/O error occurs.
-   * @throws AssertionError       if the content of the tested {@code Path}'s digest is not equal to the given one.
-   * @since 3.11.0
-   */
+  /// Verifies that the tested [Path] digest (calculated with the specified algorithm) is equal to the given one.
+  ///
+  /// Note that the [Path] must be readable.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assume that assertj-core-2.9.0.jar was downloaded from
+  /// // https://repo1.maven.org/maven2/org/assertj/assertj-core/2.9.0/assertj-core-2.9.0.jar
+  /// Path tested = Paths.get("assertj-core-2.9.0.jar");
+  ///
+  /// // The following assertions succeed:
+  /// assertThat(tested).hasDigest("SHA1", "5c5ae45b58f12023817abe492447cdc7912c1a2c");
+  /// assertThat(tested).hasDigest("MD5", "dcb3015cd28447644c810af352832c19");
+  ///
+  /// // The following assertions fail:
+  /// assertThat(tested).hasDigest("SHA1", "93b9ced2ee5b3f0f4c8e640e77470dab031d4cad");
+  /// assertThat(tested).hasDigest("MD5", "3735dff8e1f9df0492a34ef075205b8f");
+  /// ```
+  ///
+  /// @param algorithm the algorithm used to calculate the digests.
+  /// @param expected the expected digest to compare the actual `Path`'s digest to.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given algorithm is `null`.
+  /// @throws NullPointerException if the given digest is `null`.
+  /// @throws AssertionError if the actual `Path` is `null`.
+  /// @throws AssertionError if the actual `Path` does not exist.
+  /// @throws AssertionError if the actual `Path` is not a file.
+  /// @throws AssertionError if the actual `Path` is not readable.
+  /// @throws UncheckedIOException if any I/O error occurs.
+  /// @throws AssertionError if the content of the tested `Path`'s digest is not equal to the given one.
+  /// @since 3.11.0
   public SELF hasDigest(String algorithm, String expected) {
     return executeAssertion(() -> assertHasDigest(algorithm, expected));
   }
 
-  /**
-   * Verify that the actual {@code Path} is a directory containing at least one file matching the given {@code Predicate<Path>}.
-   * <p>
-   * This assertion only checks the actual directory direct content, it does not check the subdirectories contents,
-   * nor the actual directory itself.
-   * <p>
-   * To check the actual directory direct content, and its subdirectories use {@link #isDirectoryRecursivelyContaining(Predicate)}.
-   * <p>
-   * This assertion only checks the actual directory direct content, it does not check the subdirectories contents,
-   * nor the actual directory itself.
-   * <p>
-   * To check the actual directory direct content, and its subdirectories use {@link #isDirectoryRecursivelyContaining(Predicate)}.
-   * <p>
-   * Note that the actual {@link Path} must exist and be a directory.
-   * <p>
-   * Examples:
-   * <pre><code class="java">// given the following filesystem content
-   * /root/
-   * /root/sub-dir-1/
-   * /root/sub-dir-1/file.txt
-   * /root/sub-dir-1/file.java
-   * /root/sub-file-1.txt
-   * /root/sub-file-2.txt
-   *
-   * Path root = Paths.get("root");
-   *
-   * // The following assertions succeed:
-   * assertThat(root).isDirectoryContaining(path -&gt; path.getFileName().toString().startsWith("sub-dir"))
-   *                 .isDirectoryContaining(path -&gt; path.getFileName().toString().startsWith("sub-file"))
-   *                 .isDirectoryContaining(path -&gt; path.getFileName().toString().endsWith(".txt"))
-   *                 .isDirectoryContaining(Files::isDirectory);
-   *
-   * // The following assertions fail:
-   * assertThat(root).isDirectoryContaining(file -&gt; file.getFileName().toString().startsWith("dir"));
-   * // there is a java file, but not directly under root
-   * assertThat(root).isDirectoryContaining(file -&gt; file.getFileName().toString().endsWith("java"));
-   * assertThat(root).isDirectoryContaining(file -&gt; file.getFileName().toString().endsWith(".bin")); </code></pre>
-   *
-   * @param filter the filter for files located inside {@code actual}'s directory.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given filter is {@code null}.
-   * @throws AssertionError       if actual is {@code null}.
-   * @throws AssertionError       if actual does not exist.
-   * @throws AssertionError       if actual is not a directory.
-   * @throws AssertionError       if actual does not contain any files matching the given predicate.
-   * @since 3.13.0
-   */
+  /// Verify that the actual `Path` is a directory containing at least one file matching the given `Predicate<Path>`.
+  ///
+  /// This assertion only checks the actual directory direct content, it does not check the subdirectories contents,
+  /// nor the actual directory itself.
+  ///
+  /// To check the actual directory direct content, and its subdirectories use
+  /// [#isDirectoryRecursivelyContaining(Predicate)].
+  ///
+  /// This assertion only checks the actual directory direct content, it does not check the subdirectories contents,
+  /// nor the actual directory itself.
+  ///
+  /// To check the actual directory direct content, and its subdirectories use
+  /// [#isDirectoryRecursivelyContaining(Predicate)].
+  ///
+  /// Note that the actual [Path] must exist and be a directory.
+  ///
+  /// Examples:
+  /// ```java
+  /// // given the following filesystem content
+  /// /root/
+  /// /root/sub-dir-1/
+  /// /root/sub-dir-1/file.txt
+  /// /root/sub-dir-1/file.java
+  /// /root/sub-file-1.txt
+  /// /root/sub-file-2.txt
+  ///
+  /// Path root = Paths.get("root");
+  ///
+  /// // The following assertions succeed:
+  /// assertThat(root).isDirectoryContaining(path -> path.getFileName().toString().startsWith("sub-dir"))
+  ///                 .isDirectoryContaining(path -> path.getFileName().toString().startsWith("sub-file"))
+  ///                 .isDirectoryContaining(path -> path.getFileName().toString().endsWith(".txt"))
+  ///                 .isDirectoryContaining(Files::isDirectory);
+  ///
+  /// // The following assertions fail:
+  /// assertThat(root).isDirectoryContaining(file -> file.getFileName().toString().startsWith("dir"));
+  /// // there is a java file, but not directly under root
+  /// assertThat(root).isDirectoryContaining(file -> file.getFileName().toString().endsWith("java"));
+  /// assertThat(root).isDirectoryContaining(file -> file.getFileName().toString().endsWith(".bin"));
+  /// ```
+  ///
+  /// @param filter the filter for files located inside `actual`'s directory.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given filter is `null`.
+  /// @throws AssertionError if actual is `null`.
+  /// @throws AssertionError if actual does not exist.
+  /// @throws AssertionError if actual is not a directory.
+  /// @throws AssertionError if actual does not contain any files matching the given predicate.
+  /// @since 3.13.0
   public SELF isDirectoryContaining(Predicate<Path> filter) {
     return executeAssertion(() -> assertIsDirectoryContaining(filter));
   }
 
-  /**
-   * Verify that the actual {@code Path} is a directory containing at least one path matching the given {@code String}
-   * interpreted as a path matcher (as per {@link FileSystem#getPathMatcher(String)}).
-   * <p>
-   * This assertion only checks the actual directory direct content, it does not check the subdirectories contents,
-   * nor the actual directory itself.
-   * <p>
-   * To check the actual directory direct content, and its subdirectories use {@link #isDirectoryRecursivelyContaining(String)}.
-   * <p>
-   * The actual directory content that is matched against the given pattern is interpreted relative to the actual directory (not as absolute paths).<br/>
-   * For example, with {@code /root/dir/foo.txt}, {@code assertThat(dir).isDirectoryContaining(somePattern)} will check {@code foo.txt} and not {@code /root/dir/foo.txt}.
-   * <p>
-   * This assertion only checks the actual directory direct content, it does not check the subdirectories contents,
-   * nor the actual directory itself.
-   * <p>
-   * To check the actual directory direct content, and its subdirectories use {@link #isDirectoryRecursivelyContaining(String)}.
-   * <p>
-   * The actual directory content that is matched against the given pattern is interpreted relative to the actual directory (not as absolute paths).<br/>
-   * For example, with {@code /root/dir/foo.txt}, {@code assertThat(dir).isDirectoryContaining(somePattern)} will check {@code foo.txt} and not {@code /root/dir/foo.txt}.
-   * <p>
-   * Note that the actual {@link Path} must exist and be a directory.
-   * <p>
-   * Examples:
-   * <pre><code class="java">// given the following filesystem content
-   * /root/
-   * /root/sub-dir-1/
-   * /root/sub-dir-1/file.txt
-   * /root/sub-dir-1/file.java
-   * /root/sub-file-1.txt
-   * /root/sub-file-2.txt
-   *
-   * Path root = Paths.get("root");
-   *
-   * // The following assertions succeed:
-   * assertThat(root).isDirectoryContaining("glob:**sub-dir*")
-   *                 .isDirectoryContaining("glob:**sub-file*")
-   *                 .isDirectoryContaining("glob:**.txt")
-   *                 .isDirectoryContaining("regex:.*txt")
-   *                 .isDirectoryContaining("glob:**.{txt,bin"});
-   *
-   * // The following assertions fail:
-   * assertThat(root).isDirectoryContaining("glob:**dir");
-   * // the current directory is not checked, only its content
-   * assertThat(root).isDirectoryContaining("glob:roo*");
-   * // fails because isDirectoryContaining only checks the current directory content, not its subdirectories
-   * assertThat(root).isDirectoryContaining("glob:**.java");
-   * assertThat(root).isDirectoryContaining("glob:**.bin}"); </code></pre>
-   *
-   * @param syntaxAndPattern the syntax and pattern for {@link java.nio.file.PathMatcher} as described in {@link FileSystem#getPathMatcher(String)}.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given syntaxAndPattern is {@code null}.
-   * @throws AssertionError       if actual is {@code null}.
-   * @throws AssertionError       if actual does not exist.
-   * @throws AssertionError       if actual is not a directory.
-   * @throws AssertionError       if actual does not contain any files matching the given path matcher.
-   * @see FileSystem#getPathMatcher(String)
-   * @since 3.13.0
-   */
+  /// Verify that the actual `Path` is a directory containing at least one path matching the given `String`
+  /// interpreted as a path matcher (as per [FileSystem#getPathMatcher(String)]).
+  ///
+  /// This assertion only checks the actual directory direct content, it does not check the subdirectories contents,
+  /// nor the actual directory itself.
+  ///
+  /// To check the actual directory direct content, and its subdirectories use
+  /// [#isDirectoryRecursivelyContaining(String)].
+  ///
+  /// The actual directory content that is matched against the given pattern is interpreted relative to the actual
+  /// directory (not as absolute paths).
+  /// For example, with `/root/dir/foo.txt`, `assertThat(dir).isDirectoryContaining(somePattern)` will check `foo.txt`
+  /// and not `/root/dir/foo.txt`.
+  ///
+  /// This assertion only checks the actual directory direct content, it does not check the subdirectories contents,
+  /// nor the actual directory itself.
+  ///
+  /// To check the actual directory direct content, and its subdirectories use
+  /// [#isDirectoryRecursivelyContaining(String)].
+  ///
+  /// The actual directory content that is matched against the given pattern is interpreted relative to the actual
+  /// directory (not as absolute paths).
+  /// For example, with `/root/dir/foo.txt`, `assertThat(dir).isDirectoryContaining(somePattern)` will check `foo.txt`
+  /// and not `/root/dir/foo.txt`.
+  ///
+  /// Note that the actual [Path] must exist and be a directory.
+  ///
+  /// Examples:
+  /// ```java
+  /// // given the following filesystem content
+  /// /root/
+  /// /root/sub-dir-1/
+  /// /root/sub-dir-1/file.txt
+  /// /root/sub-dir-1/file.java
+  /// /root/sub-file-1.txt
+  /// /root/sub-file-2.txt
+  ///
+  /// Path root = Paths.get("root");
+  ///
+  /// // The following assertions succeed:
+  /// assertThat(root).isDirectoryContaining("glob:**sub-dir*")
+  ///                 .isDirectoryContaining("glob:**sub-file*")
+  ///                 .isDirectoryContaining("glob:**.txt")
+  ///                 .isDirectoryContaining("regex:.*txt")
+  ///                 .isDirectoryContaining("glob:**.{txt,bin"});
+  ///
+  /// // The following assertions fail:
+  /// assertThat(root).isDirectoryContaining("glob:**dir");
+  /// // the current directory is not checked, only its content
+  /// assertThat(root).isDirectoryContaining("glob:roo*");
+  /// // fails because isDirectoryContaining only checks the current directory content, not its subdirectories
+  /// assertThat(root).isDirectoryContaining("glob:**.java");
+  /// assertThat(root).isDirectoryContaining("glob:**.bin}");
+  /// ```
+  ///
+  /// @param syntaxAndPattern the syntax and pattern for [java.nio.file.PathMatcher] as described in
+  ///          [FileSystem#getPathMatcher(String)].
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given syntaxAndPattern is `null`.
+  /// @throws AssertionError if actual is `null`.
+  /// @throws AssertionError if actual does not exist.
+  /// @throws AssertionError if actual is not a directory.
+  /// @throws AssertionError if actual does not contain any files matching the given path matcher.
+  /// @see FileSystem#getPathMatcher(String)
+  /// @since 3.13.0
   public SELF isDirectoryContaining(String syntaxAndPattern) {
     return executeAssertion(() -> assertIsDirectoryContaining(syntaxAndPattern));
   }
 
-  /**
-   * Verify that the actual {@code Path} directory or any of its subdirectories (recursively) contains at least one file
-   * matching the given {@code String} interpreted as a path matcher (as per {@link FileSystem#getPathMatcher(String)}).
-   * <p>
-   * This methods performs the same assertion as {@link #isDirectoryContaining(String syntaxAndPattern)} but recursively.
-   * <p>
-   * The actual directory content that is matched against the given pattern is interpreted relative to the actual directory (not as absolute paths).
-   * <p>
-   * The actual directory content that is matched against the given pattern is interpreted relative to the actual directory (not as absolute paths).
-   * <p>
-   * Note that the actual {@link Path} must exist and be a directory.
-   * <p>
-   * Examples:
-   * <pre><code class="java">// given the following filesystem content
-   * root
-   * |—— foo
-   * |    |—— foobar
-   * |         |—— foo-file-1.txt
-   * |—— foo-file-2.txt
-   *
-   * the directory content is check as relative paths, given the root directory, the checked content is:
-   * - foo
-   * - foo/foobar
-   * - foo/foobar/foo-file-1.txt
-   * - foo-file-2.txt
-   *
-   * Path root = Paths.get("root");
-   *
-   * // The following assertions succeed:
-   * assertThat(root).isDirectoryRecursivelyContaining("glob:**foo")
-   *                 .isDirectoryRecursivelyContaining("glob:**ooba*")
-   *                 .isDirectoryRecursivelyContaining("glob:**file-1.txt")
-   *                 .isDirectoryRecursivelyContaining("regex:.*file-2.*")
-   *                 .isDirectoryRecursivelyContaining("glob:**.{txt,dummy}");
-   *
-   * // The following assertions fail:
-   * assertThat(root).isDirectoryRecursivelyContaining("glob:**fooba");
-   * assertThat(root).isDirectoryRecursivelyContaining("glob:**.bin");
-   * assertThat(root).isDirectoryRecursivelyContaining("glob:**.{java,class}"); </code></pre>
-   *
-   * @param syntaxAndPattern the syntax and pattern for {@link java.nio.file.PathMatcher} as described in {@link FileSystem#getPathMatcher(String)}.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given syntaxAndPattern is {@code null}.
-   * @throws AssertionError       if actual is {@code null}.
-   * @throws AssertionError       if actual does not exist.
-   * @throws AssertionError       if actual is not a directory.
-   * @throws AssertionError       if actual does not contain recursively any files matching the given path matcher.
-   * @see FileSystem#getPathMatcher(String)
-   * @since 3.16.0
-   */
+  /// Verify that the actual `Path` directory or any of its subdirectories (recursively) contains at least one file
+  /// matching the given `String` interpreted as a path matcher (as per [FileSystem#getPathMatcher(String)]).
+  ///
+  /// This methods performs the same assertion as [#isDirectoryContaining(String syntaxAndPattern)] but recursively.
+  ///
+  /// The actual directory content that is matched against the given pattern is interpreted relative to the actual
+  /// directory (not as absolute paths).
+  ///
+  /// The actual directory content that is matched against the given pattern is interpreted relative to the actual
+  /// directory (not as absolute paths).
+  ///
+  /// Note that the actual [Path] must exist and be a directory.
+  ///
+  /// Examples:
+  /// ```java
+  /// // given the following filesystem content
+  /// root
+  /// |—— foo
+  /// |    |—— foobar
+  /// |         |—— foo-file-1.txt
+  /// |—— foo-file-2.txt
+  ///
+  /// the directory content is check as relative paths, given the root directory, the checked content is:
+  /// - foo
+  /// - foo/foobar
+  /// - foo/foobar/foo-file-1.txt
+  /// - foo-file-2.txt
+  ///
+  /// Path root = Paths.get("root");
+  ///
+  /// // The following assertions succeed:
+  /// assertThat(root).isDirectoryRecursivelyContaining("glob:**foo")
+  ///                 .isDirectoryRecursivelyContaining("glob:**ooba*")
+  ///                 .isDirectoryRecursivelyContaining("glob:**file-1.txt")
+  ///                 .isDirectoryRecursivelyContaining("regex:.*file-2.*")
+  ///                 .isDirectoryRecursivelyContaining("glob:**.{txt,dummy}");
+  ///
+  /// // The following assertions fail:
+  /// assertThat(root).isDirectoryRecursivelyContaining("glob:**fooba");
+  /// assertThat(root).isDirectoryRecursivelyContaining("glob:**.bin");
+  /// assertThat(root).isDirectoryRecursivelyContaining("glob:**.{java,class}");
+  /// ```
+  ///
+  /// @param syntaxAndPattern the syntax and pattern for [java.nio.file.PathMatcher] as described in
+  ///          [FileSystem#getPathMatcher(String)].
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given syntaxAndPattern is `null`.
+  /// @throws AssertionError if actual is `null`.
+  /// @throws AssertionError if actual does not exist.
+  /// @throws AssertionError if actual is not a directory.
+  /// @throws AssertionError if actual does not contain recursively any files matching the given path matcher.
+  /// @see FileSystem#getPathMatcher(String)
+  /// @since 3.16.0
   public SELF isDirectoryRecursivelyContaining(String syntaxAndPattern) {
     return executeAssertion(() -> assertIsDirectoryRecursivelyContaining(syntaxAndPattern));
   }
 
-  /**
-   * Verify that the actual {@code Path} directory or any of its subdirectories (recursively) contains at least
-   * one file or directory matching the given {@code Predicate<Path>}.
-   * <p>
-   * This method performs the same assertion as {@link #isDirectoryContaining(Predicate filter)} but recursively.
-   * <p>
-   * Note that the actual {@link Path} must exist and be a directory.
-   * <p>
-   * Examples:
-   * <pre><code class="java">// given the following filesystem content
-   * root
-   * |—— foo
-   * |    |—— foobar
-   * |         |—— foo-file-1.txt
-   * |—— foo-file-2.txt
-   *
-   * Path root = Paths.get("root");
-   *
-   * // The following assertions succeed:
-   * assertThat(root).isDirectoryRecursivelyContaining(file -&gt; file.getName().startsWith("foo-file-1"))
-   *                 .isDirectoryRecursivelyContaining(file -&gt; file.getName().endsWith("file-2.txt"))
-   *                 .isDirectoryRecursivelyContaining(file -&gt; file.getName().equals("foo"))
-   *                 .isDirectoryRecursivelyContaining(file -&gt; file.getName().equals("foobar"))
-   *                 .isDirectoryRecursivelyContaining(file -&gt; file.getParentFile().getName().equals("foo"));
-   *
-   * // The following assertions fail:
-   * assertThat(root).isDirectoryRecursivelyContaining(file -&gt; file.getName().equals("foo-file-1"));
-   * assertThat(root).isDirectoryRecursivelyContaining(file -&gt; file.getName().endsWith(".java"));
-   * assertThat(root).isDirectoryRecursivelyContaining(file -&gt; file.getName().equals("foo/foobar")); </code></pre>
-   *
-   * @param filter the filter for files located inside {@code actual}'s directory.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given filter is {@code null}.
-   * @throws AssertionError       if actual is {@code null}.
-   * @throws AssertionError       if actual does not exist.
-   * @throws AssertionError       if actual is not a directory.
-   * @throws AssertionError       if actual does not contain recursively any files matching the given predicate.
-   * @since 3.16.0
-   */
+  /// Verify that the actual `Path` directory or any of its subdirectories (recursively) contains at least
+  /// one file or directory matching the given `Predicate<Path>`.
+  ///
+  /// This method performs the same assertion as [#isDirectoryContaining(Predicate filter)] but recursively.
+  ///
+  /// Note that the actual [Path] must exist and be a directory.
+  ///
+  /// Examples:
+  /// ```java
+  /// // given the following filesystem content
+  /// root
+  /// |—— foo
+  /// |    |—— foobar
+  /// |         |—— foo-file-1.txt
+  /// |—— foo-file-2.txt
+  ///
+  /// Path root = Paths.get("root");
+  ///
+  /// // The following assertions succeed:
+  /// assertThat(root).isDirectoryRecursivelyContaining(file -> file.getName().startsWith("foo-file-1"))
+  ///                 .isDirectoryRecursivelyContaining(file -> file.getName().endsWith("file-2.txt"))
+  ///                 .isDirectoryRecursivelyContaining(file -> file.getName().equals("foo"))
+  ///                 .isDirectoryRecursivelyContaining(file -> file.getName().equals("foobar"))
+  ///                 .isDirectoryRecursivelyContaining(file -> file.getParentFile().getName().equals("foo"));
+  ///
+  /// // The following assertions fail:
+  /// assertThat(root).isDirectoryRecursivelyContaining(file -> file.getName().equals("foo-file-1"));
+  /// assertThat(root).isDirectoryRecursivelyContaining(file -> file.getName().endsWith(".java"));
+  /// assertThat(root).isDirectoryRecursivelyContaining(file -> file.getName().equals("foo/foobar"));
+  /// ```
+  ///
+  /// @param filter the filter for files located inside `actual`'s directory.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given filter is `null`.
+  /// @throws AssertionError if actual is `null`.
+  /// @throws AssertionError if actual does not exist.
+  /// @throws AssertionError if actual is not a directory.
+  /// @throws AssertionError if actual does not contain recursively any files matching the given predicate.
+  /// @since 3.16.0
   public SELF isDirectoryRecursivelyContaining(Predicate<Path> filter) {
     return executeAssertion(() -> assertIsDirectoryRecursivelyContaining(filter));
   }
@@ -1807,37 +1793,37 @@ public abstract class AbstractPathAssert<SELF extends AbstractPathAssert<SELF>> 
     return executeAssertion(this::assertIsEmptyDirectory);
   }
 
-  /**
-   * Verify that the actual {@code Path} is a non-empty directory.
-   * <p>
-   * Note that the actual {@link Path} must exist and be a directory.
-   * <p>
-   * Examples:
-   * <pre><code class="java">// given the following filesystem content
-   * /root/
-   * /root/sub-dir-1/
-   * /root/sub-dir-1/file-1.txt
-   * /root/sub-dir-1/file-2.txt
-   * /root/sub-dir-2/
-   * /root/sub-file-1.txt
-   * /root/sub-file-2.txt
-   *
-   * Path root = Paths.get("root");
-   *
-   * // The following assertions succeed:
-   * assertThat(root).isNotEmptyDirectory();
-   * assertThat(root.resolve("sub-dir-1")).isNotEmptyDirectory();
-   *
-   * // The following assertion fails:
-   * assertThat(root.resolve("sub-dir-2")).isNotEmptyDirectory(); </code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if actual is {@code null}.
-   * @throws AssertionError if actual does not exist.
-   * @throws AssertionError if actual is not a directory.
-   * @throws AssertionError if actual is empty.
-   * @since 3.13.0
-   */
+  /// Verify that the actual `Path` is a non-empty directory.
+  ///
+  /// Note that the actual [Path] must exist and be a directory.
+  ///
+  /// Examples:
+  /// ```java
+  /// // given the following filesystem content
+  /// /root/
+  /// /root/sub-dir-1/
+  /// /root/sub-dir-1/file-1.txt
+  /// /root/sub-dir-1/file-2.txt
+  /// /root/sub-dir-2/
+  /// /root/sub-file-1.txt
+  /// /root/sub-file-2.txt
+  ///
+  /// Path root = Paths.get("root");
+  ///
+  /// // The following assertions succeed:
+  /// assertThat(root).isNotEmptyDirectory();
+  /// assertThat(root.resolve("sub-dir-1")).isNotEmptyDirectory();
+  ///
+  /// // The following assertion fails:
+  /// assertThat(root.resolve("sub-dir-2")).isNotEmptyDirectory();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if actual is `null`.
+  /// @throws AssertionError if actual does not exist.
+  /// @throws AssertionError if actual is not a directory.
+  /// @throws AssertionError if actual is empty.
+  /// @since 3.13.0
   public SELF isNotEmptyDirectory() {
     return executeAssertion(this::assertIsNotEmptyDirectory);
   }

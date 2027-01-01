@@ -18,37 +18,32 @@ package org.assertj.core.api;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.description.Description;
 
-/**
- * Assertion methods for {@link Throwable} similar to {@link ThrowableAssert} but with assertions methods named
- * differently to make testing code fluent (e.g.: <code>withMessage</code> instead of <code>hasMessage</code>).
- * <pre><code class='java'> assertThatExceptionOfType(IOException.class)
- *           .isThrownBy(() -&gt; { throw new IOException("boom! tcha!"); });
- *           .withMessage("boom! %s", "tcha!"); </code></pre>
- * This class is linked with the {@link ThrowableTypeAssert} and allow to check that an exception
- * type is thrown by a lambda.
- *
- * @param <ACTUAL> the actual throwable type
- */
+/// Assertion methods for [Throwable] similar to [ThrowableAssert] but with assertions methods named
+/// differently to make testing code fluent (e.g.: `withMessage` instead of `hasMessage`).
+/// ```java
+/// assertThatExceptionOfType(IOException.class).isThrownBy(() -> { throw new IOException("boom! tcha!"); });
+///           .withMessage("boom! %s", "tcha!");
+/// ```
+/// This class is linked with the [ThrowableTypeAssert] and allow to check that an exception
+/// type is thrown by a lambda.
+///
+/// @param <ACTUAL> the actual throwable type
 public class ThrowableAssertAlternative<ACTUAL extends Throwable>
     extends AbstractObjectAssert<ThrowableAssertAlternative<ACTUAL>, ACTUAL> {
 
   private final ThrowableAssert<ACTUAL> delegate;
 
-  /**
-   * Creates an alternative throwable assertion.
-   *
-   * @param actual the actual throwable
-   */
+  /// Creates an alternative throwable assertion.
+  ///
+  /// @param actual the actual throwable
   public ThrowableAssertAlternative(final ACTUAL actual) {
     super(actual, ThrowableAssertAlternative.class);
     delegate = new ThrowableAssert<>(actual);
   }
 
-  /**
-   * Returns the delegate throwable assertion.
-   *
-   * @return the delegate assertion
-   */
+  /// Returns the delegate throwable assertion.
+  ///
+  /// @return the delegate assertion
   protected ThrowableAssert<ACTUAL> getDelegate() {
     return delegate;
   }

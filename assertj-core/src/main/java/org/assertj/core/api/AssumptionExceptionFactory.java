@@ -28,7 +28,7 @@ public class AssumptionExceptionFactory {
 
   private static PreferredAssumptionException preferredAssumptionException = Configuration.PREFERRED_ASSUMPTION_EXCEPTION;
 
-  /** Creates a new assumption exception factory. */
+  /// Creates a new assumption exception factory.
   public AssumptionExceptionFactory() {}
 
   static RuntimeException assumptionNotMet(AssertionError assertionError) throws ReflectiveOperationException {
@@ -36,11 +36,9 @@ public class AssumptionExceptionFactory {
     return buildAssumptionException(assumptionExceptionClass, assertionError);
   }
 
-  /**
-   * Returns the preferred assumption exception.
-   *
-   * @return the preferred assumption exception
-   */
+  /// Returns the preferred assumption exception.
+  ///
+  /// @return the preferred assumption exception
   public static PreferredAssumptionException getPreferredAssumptionException() {
     return preferredAssumptionException;
   }

@@ -29,11 +29,9 @@ import java.io.File;
 /// @author Mikhail Mazursky
 public class FileAssert extends AbstractFileAssert<FileAssert> {
 
-  /**
-   * Creates a new file assertion.
-   *
-   * @param actual the actual file to verify
-   */
+  /// Creates a new file assertion.
+  ///
+  /// @param actual the actual file to verify
   public FileAssert(File actual) {
     super(actual, FileAssert.class);
   }

@@ -25,31 +25,25 @@ import org.assertj.core.api.throwing.ThrowingSupplier;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.util.Throwables;
 
-/**
- * Assertion methods for {@link Throwable}s.
- * <p>
- * To create a new instance of this class, invoke <code>{@link Assertions#assertThat(Throwable)}</code>.
- * </p>
- *
- * @param <ACTUAL> the type of the "actual" value.
- *                
- * @author David DIDIER
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Assertion methods for [Throwable]s.
+///
+/// To create a new instance of this class, invoke [Assertions#assertThat(Throwable)].
+///
+/// @author David DIDIER
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @param <ACTUAL> the type of the "actual" value.
 public class ThrowableAssert<ACTUAL extends Throwable> extends AbstractThrowableAssert<ThrowableAssert<ACTUAL>, ACTUAL> {
 
-  /** Uppercase vowels used to choose the correct indefinite article. */
+  /// Uppercase vowels used to choose the correct indefinite article.
   private static final String VOWEL = "AEIOU";
 
-  /** A callable that may throw any throwable. */
+  /// A callable that may throw any throwable.
   public interface ThrowingCallable {
-    /**
-     * Invokes the callable.
-     *
-     * @throws Throwable if invocation fails
-     */
+    /// Invokes the callable.
+    ///
+    /// @throws Throwable if invocation fails
     void call() throws Throwable;
   }
 
@@ -65,21 +59,17 @@ public class ThrowableAssert<ACTUAL extends Throwable> extends AbstractThrowable
     return throwableAssertionFactory.apply(null).hasBeenThrown(value);
   }
 
-  /**
-   * Creates a throwable assertion.
-   *
-   * @param actual the actual throwable
-   */
+  /// Creates a throwable assertion.
+  ///
+  /// @param actual the actual throwable
   public ThrowableAssert(ACTUAL actual) {
     super(actual, ThrowableAssert.class);
   }
 
-  /**
-   * Creates an assertion by invoking a callable.
-   *
-   * @param runnable the callable to invoke
-   * @param <V> the callable result type
-   */
+  /// Creates an assertion by invoking a callable.
+  ///
+  /// @param runnable the callable to invoke
+  /// @param <V> the callable result type
   public <V> ThrowableAssert(Callable<V> runnable) {
     super(buildThrowableAssertFromCallable(runnable), ThrowableAssert.class);
   }
@@ -136,39 +126,43 @@ public class ThrowableAssert<ACTUAL extends Throwable> extends AbstractThrowable
     throw AssertionErrorCreator.instance().assertionError("Expecting code to raise a Throwable");
   }
 
-  /**
-   * Allows catching a {@link Throwable} of a specific type.
-   * <p>
-   * If no throwable is thrown, this method throws an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class TextException extends Exception {
-   *   int line;
-   *   int column;
-   *
-   *   public TextException(String msg, int line, int column) {
-   *     super(msg);
-   *     this.line = line;
-   *     this.column = column;
-   *   }
-   * }
-   *
-   * TextException textException = catchThrowableOfType(() -&gt; { throw new TextException("boom!", 1, 5); },
-   *                                                    TextException.class);
-   * // assertions succeed:
-   * assertThat(textException).hasMessage("boom!");
-   * assertThat(textException.line).isEqualTo(1);
-   * assertThat(textException.column).isEqualTo(5);
-   *
-   * // fails as TextException is not a RuntimeException:
-   * catchThrowableOfType(RuntimeException.class, () -&gt; { throw new TextException("boom!", 1, 5); });</code></pre>
-   *
-   * @param <THROWABLE>          the {@link Throwable} type.
-   * @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
-   * @param type                 The type of throwable that the code is expected to raise.
-   * @return The captured throwable.
-   * @throws AssertionError if shouldRaiseThrowable did not throw any throwable.
-   */
+  /// Allows catching a [Throwable] of a specific type.
+  ///
+  /// If no throwable is thrown, this method throws an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// class TextException extends Exception {
+  ///   int line;
+  ///   int column;
+  ///
+  ///   public TextException(String msg, int line, int column) {
+  ///     super(msg);
+  ///     this.line = line;
+  ///     this.column = column;
+  ///   }
+  /// }
+  ///
+  /// TextException textException = catchThrowableOfType(() -> {
+  ///   throw new TextException("boom!", 1, 5);
+  /// },
+  ///                                                    TextException.class);
+  /// // assertions succeed:
+  /// assertThat(textException).hasMessage("boom!");
+  /// assertThat(textException.line).isEqualTo(1);
+  /// assertThat(textException.column).isEqualTo(5);
+  ///
+  /// // fails as TextException is not a RuntimeException:
+  /// catchThrowableOfType(RuntimeException.class, () -> {
+  ///   throw new TextException("boom!", 1, 5);
+  /// });
+  /// ```
+  ///
+  /// @param <THROWABLE> the [Throwable] type.
+  /// @param shouldRaiseThrowable The lambda with the code that should raise the throwable.
+  /// @param type The type of throwable that the code is expected to raise.
+  /// @return The captured throwable.
+  /// @throws AssertionError if shouldRaiseThrowable did not throw any throwable.
   @SuppressWarnings("unchecked")
   public static <THROWABLE extends Throwable> THROWABLE catchThrowableOfType(Class<THROWABLE> type,
                                                                              ThrowingCallable shouldRaiseThrowable) {
@@ -189,11 +183,9 @@ public class ThrowableAssert<ACTUAL extends Throwable> extends AbstractThrowable
     return VOWEL.indexOf(typeSimpleName.charAt(0)) != -1;
   }
 
-  /**
-   * Returns an assertion containing no throwable.
-   *
-   * @return an assertion containing no throwable
-   */
+  /// Returns an assertion containing no throwable.
+  ///
+  /// @return an assertion containing no throwable
   public static ThrowableAssert<?> nullThrowableAssert() {
     return new ThrowableAssert<>((Throwable) null);
   }

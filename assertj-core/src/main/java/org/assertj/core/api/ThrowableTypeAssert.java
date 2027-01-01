@@ -25,20 +25,19 @@ import org.assertj.core.description.Description;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.error.BasicErrorMessageFactory;
 
-/**
- * Assertion class checking {@link Throwable} type.
- * <p>
- * The class itself does not do much, it delegates the work to {@link ThrowableAssertAlternative} after calling {@link #isThrownBy(ThrowingCallable)}.
- *
- * @param <T> expected type of throwable to assert.
- * @see NotThrownAssert
- */
+/// Assertion class checking [Throwable] type.
+///
+/// The class itself does not do much, it delegates the work to [ThrowableAssertAlternative] after calling
+/// [#isThrownBy(ThrowingCallable)].
+///
+/// @param <T> expected type of throwable to assert.
+/// @see NotThrownAssert
 public class ThrowableTypeAssert<T extends Throwable> implements Descriptable<ThrowableTypeAssert<T>> {
 
-  /** The expected throwable type. */
+  /// The expected throwable type.
   protected final Class<? extends T> expectedThrowableType;
 
-  /** The assertion description. */
+  /// The assertion description.
   protected Description description;
 
   /// Default constructor.
@@ -48,29 +47,29 @@ public class ThrowableTypeAssert<T extends Throwable> implements Descriptable<Th
     this.expectedThrowableType = requireNonNull(throwableType, "throwableType");
   }
 
-  /**
-   * Assert that an exception of type {@link T} is thrown by the {@code throwingCallable}
-   * and allow to chain assertions on the thrown exception.
-   * <p>
-   * Example:
-   * <pre><code class='java'> assertThatExceptionOfType(IOException.class).isThrownBy(() -&gt; { throw new IOException("boom!"); })
-   *                                       .withMessage("boom!"); </code></pre>
-   *
-   * @param throwingCallable code throwing the exception of expected type
-   * @return return a {@link ThrowableAssertAlternative}.
-   */
+  /// Assert that an exception of type [T] is thrown by the `throwingCallable`
+  /// and allow to chain assertions on the thrown exception.
+  ///
+  /// Example:
+  /// ```java
+  /// assertThatExceptionOfType(IOException.class).isThrownBy(() -> {
+  ///   throw new IOException("boom!");
+  /// })
+  ///                                             .withMessage("boom!");
+  /// ```
+  ///
+  /// @param throwingCallable code throwing the exception of expected type
+  /// @return return a [ThrowableAssertAlternative].
   public ThrowableAssertAlternative<T> isThrownBy(final ThrowingCallable throwingCallable) {
     @SuppressWarnings("unchecked")
     T castThrowable = (T) checkThrowableType(catchThrowable(throwingCallable));
     return buildThrowableTypeAssert(castThrowable).as(description);
   }
 
-  /**
-   * Verifies the throwable type.
-   *
-   * @param throwable the throwable to check
-   * @return the checked throwable
-   */
+  /// Verifies the throwable type.
+  ///
+  /// @param throwable the throwable to check
+  /// @return the checked throwable
   protected Throwable checkThrowableType(Throwable throwable) {
     if (throwable == null) {
       throwAssertionError("%nExpecting code to throw a " + expectedThrowableType.getName() + ", but no throwable was thrown.");
@@ -82,14 +81,16 @@ public class ThrowableTypeAssert<T extends Throwable> implements Descriptable<Th
     return throwable;
   }
 
-  /**
-   * Asserts that the {@code throwingCallable} does not throw an exception of type {@link T} or does not throw any exception.
-   * <p>
-   * Example:
-   * <pre><code class='java'> assertThatExceptionOfType(IllegalArgumentException.class).isNotThrownBy(() -&gt; { throw new IllegalStateException("boom!"); });</code></pre>
-   *
-   * @param throwingCallable code will not throw the exception of expected type
-   */
+  /// Asserts that the `throwingCallable` does not throw an exception of type [T] or does not throw any exception.
+  ///
+  /// Example:
+  /// ```java
+  /// assertThatExceptionOfType(IllegalArgumentException.class).isNotThrownBy(() -> {
+  ///   throw new IllegalStateException("boom!");
+  /// });
+  /// ```
+  ///
+  /// @param throwingCallable code will not throw the exception of expected type
   public void isNotThrownBy(final ThrowingCallable throwingCallable) {
     checkThrowableIsNotOfExpectedType(catchThrowable(throwingCallable));
   }
@@ -111,19 +112,15 @@ public class ThrowableTypeAssert<T extends Throwable> implements Descriptable<Th
     throw AssertionErrorCreator.instance().assertionError(info, new BasicErrorMessageFactory(message));
   }
 
-  /**
-   * Creates an assertion for a throwable of the expected type.
-   *
-   * @param throwable the throwable
-   * @return the throwable assertion
-   */
+  /// Creates an assertion for a throwable of the expected type.
+  ///
+  /// @param throwable the throwable
+  /// @return the throwable assertion
   protected ThrowableAssertAlternative<T> buildThrowableTypeAssert(T throwable) {
     return new ThrowableAssertAlternative<>(throwable);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public ThrowableTypeAssert<T> describedAs(Description description) {

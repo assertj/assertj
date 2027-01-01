@@ -80,24 +80,21 @@ import org.assertj.core.internal.Diff;
 import org.assertj.core.internal.FileContent;
 import org.assertj.core.util.diff.Delta;
 
-/**
- * Base class for all implementations of assertions for {@link File}s.
- *
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *          target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *          for more details.
- *
- * @author David DIDIER
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Olivier Michallat
- * @author Olivier Demeijer
- * @author Mikhail Mazursky
- * @author Jean-Christophe Gay
- * @author Valeriy Vyrva
- * @author Nikolaos Georgiou
- * @author Rostyslav Ivankiv
- */
+/// Base class for all implementations of assertions for [File]s.
+///
+/// @author David DIDIER
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Olivier Michallat
+/// @author Olivier Demeijer
+/// @author Mikhail Mazursky
+/// @author Jean-Christophe Gay
+/// @author Valeriy Vyrva
+/// @author Nikolaos Georgiou
+/// @author Rostyslav Ivankiv
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
 public abstract class AbstractFileAssert<SELF extends AbstractFileAssert<SELF>> extends AbstractAssertWithComparator<SELF, File> {
 
   private static final String UNABLE_TO_COMPARE_FILE_CONTENTS = "Unable to compare contents of files:<%s> and:<%s>";
@@ -107,12 +104,10 @@ public abstract class AbstractFileAssert<SELF extends AbstractFileAssert<SELF>> 
 
   private Charset charset = Charset.defaultCharset();
 
-  /**
-   * Creates a new {@link File} assertion.
-   *
-   * @param actual the actual file to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [File] assertion.
+  ///
+  /// @param actual the actual file to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractFileAssert(File actual, Class<?> selfType) {
     super(actual, selfType);
   }
@@ -313,38 +308,39 @@ public abstract class AbstractFileAssert<SELF extends AbstractFileAssert<SELF>> 
     return executeAssertion(this::assertIsExecutable);
   }
 
-  /**
-   * Verifies that the content of the actual {@code File} is equal to the content of the given one.
-   * The charset to use when reading the actual file can be provided with {@link #usingCharset(Charset)} or
-   * {@link #usingCharset(String)} prior to calling this method; if not, the platform's default charset (as returned by
-   * {@link Charset#defaultCharset()}) will be used.
-   * <p>
-   * Examples:
-   * <pre><code class="java"> // use the default charset
-   * File xFile = Files.write(Paths.get("xfile.txt"), "The Truth Is Out There".getBytes()).toFile();
-   * File xFileClone = Files.write(Paths.get("xfile-clone.txt"), "The Truth Is Out There".getBytes()).toFile();
-   * File xFileFrench = Files.write(Paths.get("xfile-french.txt"), "La Vérité Est Ailleurs".getBytes()).toFile();
-   * // use UTF-8 charset
-   * File xFileUTF8 = Files.write(Paths.get("xfile-clone.txt"), Arrays.asList("The Truth Is Out There"), StandardCharsets.UTF_8).toFile();
-   *
-   * // The following assertion succeeds (default charset is used):
-   * assertThat(xFile).hasSameTextualContentAs(xFileClone);
-   * // The following assertion succeeds (UTF-8 charset is used to read xFile):
-   * assertThat(xFileUTF8).usingCharset("UTF-8").hasSameTextualContentAs(xFileClone);
-   *
-   * // The following assertion fails:
-   * assertThat(xFile).hasSameTextualContentAs(xFileFrench);</code></pre>
-   *
-   * @param expected the given {@code File} to compare the actual {@code File} to.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given {@code File} is {@code null}.
-   * @throws IllegalArgumentException if the given {@code File} is not an existing file.
-   * @throws AssertionError if the actual {@code File} is {@code null}.
-   * @throws AssertionError if the actual {@code File} is not an existing file.
-   * @throws UncheckedIOException if an I/O error occurs.
-   * @throws AssertionError if the content of the actual {@code File} is not equal to the content of the given one.
-   * @since 3.15
-   */
+  /// Verifies that the content of the actual `File` is equal to the content of the given one.
+  /// The charset to use when reading the actual file can be provided with [#usingCharset(Charset)] or
+  /// [#usingCharset(String)] prior to calling this method; if not, the platform's default charset (as returned by
+  /// [Charset#defaultCharset()]) will be used.
+  ///
+  /// Examples:
+  /// ```java
+  /// // use the default charset
+  /// File xFile = Files.write(Paths.get("xfile.txt"), "The Truth Is Out There".getBytes()).toFile();
+  /// File xFileClone = Files.write(Paths.get("xfile-clone.txt"), "The Truth Is Out There".getBytes()).toFile();
+  /// File xFileFrench = Files.write(Paths.get("xfile-french.txt"), "La Vérité Est Ailleurs".getBytes()).toFile();
+  /// // use UTF-8 charset
+  /// File xFileUTF8 = Files.write(Paths.get("xfile-clone.txt"), Arrays.asList("The Truth Is Out There"), StandardCharsets.UTF_8)
+  ///                       .toFile();
+  ///
+  /// // The following assertion succeeds (default charset is used):
+  /// assertThat(xFile).hasSameTextualContentAs(xFileClone);
+  /// // The following assertion succeeds (UTF-8 charset is used to read xFile):
+  /// assertThat(xFileUTF8).usingCharset("UTF-8").hasSameTextualContentAs(xFileClone);
+  ///
+  /// // The following assertion fails:
+  /// assertThat(xFile).hasSameTextualContentAs(xFileFrench);
+  /// ```
+  ///
+  /// @param expected the given `File` to compare the actual `File` to.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given `File` is `null`.
+  /// @throws IllegalArgumentException if the given `File` is not an existing file.
+  /// @throws AssertionError if the actual `File` is `null`.
+  /// @throws AssertionError if the actual `File` is not an existing file.
+  /// @throws UncheckedIOException if an I/O error occurs.
+  /// @throws AssertionError if the content of the actual `File` is not equal to the content of the given one.
+  /// @since 3.15
   public SELF hasSameTextualContentAs(File expected) {
     return executeAssertion(() -> assertSameContentAs(charset, expected, Charset.defaultCharset()));
   }
@@ -723,28 +719,26 @@ public abstract class AbstractFileAssert<SELF extends AbstractFileAssert<SELF>> 
     return executeAssertion(() -> assertHasParent(expected != null ? new File(expected) : null));
   }
 
-  /**
-   * Verifies that the actual {@code File} has given extension.
-   *
-   * <p>
-   * Example:
-   * <pre><code class='java'> File xFile = new File(&quot;xFile.java&quot;);
-   *
-   * // assertion will pass
-   * assertThat(xFile).hasExtension(&quot;java&quot;);
-   *
-   * // assertion will fail
-   * assertThat(xFile).hasExtension(&quot;png&quot;);</code></pre>
-   *
-   * @param expected the expected extension, it does not contain the {@code '.'}
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the expected extension is {@code null}.
-   * @throws AssertionError if the actual {@code File} is {@code null}.
-   * @throws AssertionError if the actual {@code File} is not a file (i.e., a directory).
-   * @throws AssertionError if the actual {@code File} does not have the expected extension.
-   *
-   * @see <a href="https://en.wikipedia.org/wiki/Filename_extension">Filename extension</a>
-   */
+  /// Verifies that the actual `File` has given extension.
+  ///
+  /// Example:
+  /// ```java
+  /// File xFile = new File("xFile.java");
+  ///
+  /// // assertion will pass
+  /// assertThat(xFile).hasExtension("java");
+  ///
+  /// // assertion will fail
+  /// assertThat(xFile).hasExtension("png");
+  /// ```
+  ///
+  /// @param expected the expected extension, it does not contain the `'.'`
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the expected extension is `null`.
+  /// @throws AssertionError if the actual `File` is `null`.
+  /// @throws AssertionError if the actual `File` is not a file (i.e., a directory).
+  /// @throws AssertionError if the actual `File` does not have the expected extension.
+  /// @see <a href="https://en.wikipedia.org/wiki/Filename_extension">Filename extension</a>
   public SELF hasExtension(String expected) {
     return executeAssertion(() -> assertHasExtension(expected));
   }

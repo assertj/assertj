@@ -18,7 +18,7 @@ package org.assertj.core.api;
 import org.assertj.core.annotation.CheckReturnValue;
 
 // extends AbstractAssert just for skipping assertion when a soft assertion precondition fails
-/** Intermediate assertion providing access to a captured throwable. */
+/// Intermediate assertion providing access to a captured throwable.
 @SuppressWarnings("rawtypes")
 public class WithThrowable extends AbstractAssert { //
   private final Throwable throwable;
@@ -35,24 +35,20 @@ public class WithThrowable extends AbstractAssert { //
     return new WithThrowable(new Throwable());
   }
 
-  /**
-   * Checks that the underlying throwable is of the given type and returns a {@link ThrowableAssertAlternative} to chain
-   * further assertions on the underlying throwable.
-   * <p>
-   * Equivalent to {@code withThrowableThat().isInstanceOf(type)}
-   *
-   * @param type the expected {@link Throwable} type
-   * @return a {@link ThrowableAssertAlternative} built with underlying throwable.
-   */
+  /// Checks that the underlying throwable is of the given type and returns a [ThrowableAssertAlternative] to chain
+  /// further assertions on the underlying throwable.
+  ///
+  /// Equivalent to `withThrowableThat().isInstanceOf(type)`
+  ///
+  /// @param type the expected [Throwable] type
+  /// @return a [ThrowableAssertAlternative] built with underlying throwable.
   public ThrowableAssertAlternative<?> withThrowableOfType(Class<? extends Throwable> type) {
     return withThrowableThat().isInstanceOf(type);
   }
 
-  /**
-   * Returns a {@link ThrowableAssertAlternative} to chain assertions on the underlying throwable.
-   *
-   * @return a {@link ThrowableAssertAlternative} built with underlying throwable.
-   */
+  /// Returns a [ThrowableAssertAlternative] to chain assertions on the underlying throwable.
+  ///
+  /// @return a [ThrowableAssertAlternative] built with underlying throwable.
   @CheckReturnValue
   public ThrowableAssertAlternative<?> withThrowableThat() {
     return new ThrowableAssertAlternative<>(throwable).withAssertionState(this);

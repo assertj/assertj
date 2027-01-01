@@ -20,12 +20,10 @@ import java.nio.file.Path;
 /// Assertion class for [Path]s
 public class PathAssert extends AbstractPathAssert<PathAssert> {
 
-  /**
-   * Creates a new path assertion.
-   *
-   * @param actual the actual path to verify
-   * @return the created assertion
-   */
+  /// Creates a new path assertion.
+  ///
+  /// @param actual the actual path to verify
+  /// @return the created assertion
   public static AbstractPathAssert<?> assertThatPath(Path actual) {
     return new PathAssert(actual);
   }

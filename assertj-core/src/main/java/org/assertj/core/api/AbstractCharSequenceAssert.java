@@ -113,129 +113,133 @@ import java.util.stream.Collectors;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.error.ShouldBeEqualIgnoringCase;
 
-/**
- * Base class for all implementations of assertions for {@code CharSequence}s.
- *
- * @param <SELF>   the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *                 target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *                 for more details.
- * @param <ACTUAL> the type of the "actual" value.
- * @author Yvonne Wang
- * @author David DIDIER
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas Francois
- * @author Daniel Weber
- */
+/// Base class for all implementations of assertions for `CharSequence`s.
+///
+/// @author Yvonne Wang
+/// @author David DIDIER
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas Francois
+/// @author Daniel Weber
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
 public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequenceAssert<SELF, ACTUAL>, ACTUAL extends CharSequence>
     extends AbstractAssertWithComparator<SELF, ACTUAL> implements EnumerableAssert<SELF, Character> {
 
   private static final Set<Character> NON_BREAKING_SPACES = Set.of('\u00A0', '\u2007', '\u202F');
   private static final String PUNCTUATION_REGEX = "\\p{Punct}";
 
-  /**
-   * Creates a new character sequence assertion.
-   *
-   * @param actual the actual value to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new character sequence assertion.
+  ///
+  /// @param actual the actual value to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractCharSequenceAssert(ACTUAL actual, Class<?> selfType) {
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is empty, i.e., it has a length of 0, or is {@code null}.
-   * <p>
-   * If you do not want to accept a {@code null} value, use
-   * {@link org.assertj.core.api.AbstractCharSequenceAssert#isEmpty()} instead.
-   * <p>
-   * Both of these assertions succeeds:
-   * <pre><code class='java'> String emptyString = &quot;&quot;
-   * assertThat(emptyString).isNullOrEmpty();
-   *
-   * String nullString = null;
-   * assertThat(nullString).isNullOrEmpty();</code></pre>
-   * <p>
-   * Whereas these assertions fail:
-   * <pre><code class='java'> assertThat(&quot;a&quot;).isNullOrEmpty();
-   * assertThat(&quot;   &quot;).isNullOrEmpty();</code></pre>
-   *
-   * @throws AssertionError if the actual {@code CharSequence} has a non-zero length.
-   */
+  /// Verifies that the actual `CharSequence` is empty, i.e., it has a length of 0, or is `null`.
+  ///
+  /// If you do not want to accept a `null` value, use
+  /// [org.assertj.core.api.AbstractCharSequenceAssert#isEmpty()] instead.
+  ///
+  /// Both of these assertions succeeds:
+  /// ```java
+  /// String emptyString = ""
+  /// assertThat(emptyString).isNullOrEmpty();
+  ///
+  /// String nullString = null;
+  /// assertThat(nullString).isNullOrEmpty();
+  /// ```
+  ///
+  /// Whereas these assertions fail:
+  /// ```java
+  /// assertThat("a").isNullOrEmpty();
+  /// assertThat("   ").isNullOrEmpty();
+  /// ```
+  ///
+  /// @throws AssertionError if the actual `CharSequence` has a non-zero length.
   @Override
   public void isNullOrEmpty() {
     executeAssertion(() -> assertNullOrEmpty());
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is empty, i.e., it has a length of 0 and is not {@code null}.
-   * <p>
-   * If you want to accept a {@code null} value as well as a 0 length, use
-   * {@link org.assertj.core.api.AbstractCharSequenceAssert#isNullOrEmpty()} instead.
-   * <p>
-   * This assertion succeeds:
-   * <pre><code class='java'> String emptyString = &quot;&quot;
-   * assertThat(emptyString).isEmpty();</code></pre>
-   * <p>
-   * Whereas these assertions fail:
-   * <pre><code class='java'> String nullString = null;
-   * assertThat(nullString).isEmpty();
-   * assertThat(&quot;a&quot;).isEmpty();
-   * assertThat(&quot;   &quot;).isEmpty();</code></pre>
-   *
-   * @throws AssertionError if the actual {@code CharSequence} has a non-zero length or is null.
-   */
+  /// Verifies that the actual `CharSequence` is empty, i.e., it has a length of 0 and is not `null`.
+  ///
+  /// If you want to accept a `null` value as well as a 0 length, use
+  /// [org.assertj.core.api.AbstractCharSequenceAssert#isNullOrEmpty()] instead.
+  ///
+  /// This assertion succeeds:
+  /// ```java
+  /// String emptyString = ""
+  /// assertThat(emptyString).isEmpty();
+  /// ```
+  ///
+  /// Whereas these assertions fail:
+  /// ```java
+  /// String nullString = null;
+  /// assertThat(nullString).isEmpty();
+  /// assertThat("a").isEmpty();
+  /// assertThat("   ").isEmpty();
+  /// ```
+  ///
+  /// @throws AssertionError if the actual `CharSequence` has a non-zero length or is null.
   @Override
   public void isEmpty() {
     executeAssertion(() -> assertEmpty());
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is not empty, i.e., is not {@code null} and has a length of 1 or
-   * more.
-   * <p>
-   * This assertion succeeds:
-   * <pre><code class='java'> String bookName = &quot;A Game of Thrones&quot;
-   * assertThat(bookName).isNotEmpty();</code></pre>
-   * <p>
-   * Whereas these assertions fail:
-   * <pre><code class='java'> String emptyString = &quot;&quot;
-   * assertThat(emptyString).isNotEmpty();
-   *
-   * String nullString = null;
-   * assertThat(nullString).isNotEmpty();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is empty (has a length of 0).
-   */
+  /// Verifies that the actual `CharSequence` is not empty, i.e., is not `null` and has a length of 1 or
+  /// more.
+  ///
+  /// This assertion succeeds:
+  /// ```java
+  /// String bookName = "A Game of Thrones"
+  /// assertThat(bookName).isNotEmpty();
+  /// ```
+  ///
+  /// Whereas these assertions fail:
+  /// ```java
+  /// String emptyString = ""
+  /// assertThat(emptyString).isNotEmpty();
+  ///
+  /// String nullString = null;
+  /// assertThat(nullString).isNotEmpty();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is empty (has a length of 0).
   @Override
   public SELF isNotEmpty() {
     return executeAssertion(() -> assertNotEmpty());
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is blank, i.e. is {@code null}, empty or consists of one or more
-   * whitespace characters (according to {@link Character#isWhitespace(char)}).
-   * <p>
-   * The definition of this method has changed, the old behaviour is now under {@link #containsOnlyWhitespaces()}.
-   * <p>
-   * These assertions succeed:
-   * <pre><code class='java'> assertThat(" ").isBlank();
-   * assertThat("").isBlank();
-   * assertThat("    ").isBlank();
-   * String nullString = null;
-   * assertThat(nullString).isBlank();</code></pre>
-   * <p>
-   * Whereas these assertions fail:
-   * <pre><code class='java'> assertThat("a").isBlank();
-   * assertThat(" b").isBlank();
-   * assertThat(" c ").isBlank();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not blank.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual `CharSequence` is blank, i.e. is `null`, empty or consists of one or more
+  /// whitespace characters (according to [Character#isWhitespace(char)]).
+  ///
+  /// The definition of this method has changed, the old behaviour is now under [#containsOnlyWhitespaces()].
+  ///
+  /// These assertions succeed:
+  /// ```java
+  /// assertThat(" ").isBlank();
+  /// assertThat("").isBlank();
+  /// assertThat("    ").isBlank();
+  /// String nullString = null;
+  /// assertThat(nullString).isBlank();
+  /// ```
+  ///
+  /// Whereas these assertions fail:
+  /// ```java
+  /// assertThat("a").isBlank();
+  /// assertThat(" b").isBlank();
+  /// assertThat(" c ").isBlank();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not blank.
+  /// @since 2.6.0 / 3.6.0
   public SELF isBlank() {
     return executeAssertion(this::assertBlank);
   }
@@ -244,32 +248,33 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     if (!isBlank(actual)) throw assertionError(shouldBeBlank(actual));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is:
-   * <ul>
-   *   <li><b>not</b> {@code null}</li>
-   *   <li><b>not</b> empty</li>
-   *   <li>contains at least one non-whitespace character (according to {@link Character#isWhitespace(char)})</li>
-   * </ul>
-   * <p>
-   * The definition of this method has changed, the old behaviour is now under {@link #doesNotContainOnlyWhitespaces()}.
-   * <p>
-   * These assertions succeed:
-   * <pre><code class='java'> assertThat("a").isNotBlank();
-   * assertThat(" b").isNotBlank();
-   * assertThat(" c ").isNotBlank();</code></pre>
-   * <p>
-   * Whereas these assertions fail:
-   * <pre><code class='java'> assertThat(" ").isNotBlank();
-   * assertThat("").isNotBlank();
-   * assertThat("    ").isNotBlank();
-   * String nullString = null;
-   * assertThat(nullString).isNotBlank();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is blank.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual `CharSequence` is:
+  ///
+  /// - **not** `null`
+  /// - **not** empty
+  /// - contains at least one non-whitespace character (according to [Character#isWhitespace(char)])
+  ///
+  /// The definition of this method has changed, the old behaviour is now under [#doesNotContainOnlyWhitespaces()].
+  ///
+  /// These assertions succeed:
+  /// ```java
+  /// assertThat("a").isNotBlank();
+  /// assertThat(" b").isNotBlank();
+  /// assertThat(" c ").isNotBlank();
+  /// ```
+  ///
+  /// Whereas these assertions fail:
+  /// ```java
+  /// assertThat(" ").isNotBlank();
+  /// assertThat("").isNotBlank();
+  /// assertThat("    ").isNotBlank();
+  /// String nullString = null;
+  /// assertThat(nullString).isNotBlank();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is blank.
+  /// @since 2.6.0 / 3.6.0
   public SELF isNotBlank() {
     return executeAssertion(this::assertNotBlank);
   }
@@ -278,25 +283,27 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     if (isBlank(actual)) throw assertionError(shouldNotBeBlank(actual));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains one or more whitespace characters (according to
-   * {@link Character#isWhitespace(char)}).
-   * <p>
-   * These assertions succeed:
-   * <pre><code class='java'> assertThat(" ").containsWhitespaces();
-   * assertThat("a b").containsWhitespaces();
-   * assertThat(" c ").containsWhitespaces();</code></pre>
-   * <p>
-   * Whereas these assertions fail:
-   * <pre><code class='java'> assertThat("").containsWhitespaces();
-   * assertThat("a").containsWhitespaces();
-   * String nullString = null;
-   * assertThat(nullString).containsWhitespaces();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} does not contain any whitespace characters.
-   * @since 3.11.0
-   */
+  /// Verifies that the actual `CharSequence` contains one or more whitespace characters (according to
+  /// [Character#isWhitespace(char)]).
+  ///
+  /// These assertions succeed:
+  /// ```java
+  /// assertThat(" ").containsWhitespaces();
+  /// assertThat("a b").containsWhitespaces();
+  /// assertThat(" c ").containsWhitespaces();
+  /// ```
+  ///
+  /// Whereas these assertions fail:
+  /// ```java
+  /// assertThat("").containsWhitespaces();
+  /// assertThat("a").containsWhitespaces();
+  /// String nullString = null;
+  /// assertThat(nullString).containsWhitespaces();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` does not contain any whitespace characters.
+  /// @since 3.11.0
   public SELF containsWhitespaces() {
     return executeAssertion(this::assertContainsWhitespaces);
   }
@@ -305,27 +312,29 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     if (!containsWhitespaces(actual)) throw assertionError(shouldContainOneOrMoreWhitespaces(actual));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} consists of one or more whitespace characters (according to
-   * {@link Character#isWhitespace(char)}).
-   * <p>
-   * These assertions succeed:
-   * <pre><code class='java'> assertThat(" ").containsOnlyWhitespaces();
-   * assertThat("    ").containsOnlyWhitespaces();</code></pre>
-   * <p>
-   * Whereas these assertions fail:
-   * <pre><code class='java'> assertThat("a").containsOnlyWhitespaces();
-   * assertThat("").containsOnlyWhitespaces();
-   * assertThat(" b").containsOnlyWhitespaces();
-   * assertThat(" c ").containsOnlyWhitespaces();
-   *
-   * String nullString = null;
-   * assertThat(nullString).containsOnlyWhitespaces();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not blank.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Verifies that the actual `CharSequence` consists of one or more whitespace characters (according to
+  /// [Character#isWhitespace(char)]).
+  ///
+  /// These assertions succeed:
+  /// ```java
+  /// assertThat(" ").containsOnlyWhitespaces();
+  /// assertThat("    ").containsOnlyWhitespaces();
+  /// ```
+  ///
+  /// Whereas these assertions fail:
+  /// ```java
+  /// assertThat("a").containsOnlyWhitespaces();
+  /// assertThat("").containsOnlyWhitespaces();
+  /// assertThat(" b").containsOnlyWhitespaces();
+  /// assertThat(" c ").containsOnlyWhitespaces();
+  ///
+  /// String nullString = null;
+  /// assertThat(nullString).containsOnlyWhitespaces();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not blank.
+  /// @since 2.9.0 / 3.9.0
   public SELF containsOnlyWhitespaces() {
     return executeAssertion(this::assertContainsOnlyWhitespaces);
   }
@@ -334,25 +343,28 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     if (!containsOnlyWhitespaces(actual)) throw assertionError(shouldContainOnlyWhitespaces(actual));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is either {@code null}, empty or does not contain any whitespace characters (according to {@link Character#isWhitespace(char)}).
-   * <p>
-   * These assertions succeed:
-   * <pre><code class='java'> assertThat("a").doesNotContainAnyWhitespaces();
-   * assertThat("").doesNotContainAnyWhitespaces();
-   * assertThat("ab").doesNotContainAnyWhitespaces();
-   *
-   * String nullString = null;
-   * assertThat(nullString).doesNotContainAnyWhitespaces();</code></pre>
-   * <p>
-   * Whereas these assertions fail:
-   * <pre><code class='java'> assertThat(" ").doesNotContainAnyWhitespaces();
-   * assertThat(" a").doesNotContainAnyWhitespaces();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} contains one or more whitespace characters.
-   * @since 3.11.0
-   */
+  /// Verifies that the actual `CharSequence` is either `null`, empty or does not contain any whitespace characters
+  /// (according to [Character#isWhitespace(char)]).
+  ///
+  /// These assertions succeed:
+  /// ```java
+  /// assertThat("a").doesNotContainAnyWhitespaces();
+  /// assertThat("").doesNotContainAnyWhitespaces();
+  /// assertThat("ab").doesNotContainAnyWhitespaces();
+  ///
+  /// String nullString = null;
+  /// assertThat(nullString).doesNotContainAnyWhitespaces();
+  /// ```
+  ///
+  /// Whereas these assertions fail:
+  /// ```java
+  /// assertThat(" ").doesNotContainAnyWhitespaces();
+  /// assertThat(" a").doesNotContainAnyWhitespaces();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` contains one or more whitespace characters.
+  /// @since 3.11.0
   public SELF doesNotContainAnyWhitespaces() {
     return executeAssertion(this::assertDoesNotContainAnyWhitespaces);
   }
@@ -361,32 +373,33 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     if (containsWhitespaces(actual)) throw assertionError(shouldNotContainAnyWhitespaces(actual));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is either:
-   * <ul>
-   *   <li>{@code null}</li>
-   *   <li>empty</li>
-   *   <li>contains at least one non-whitespace character (according to {@link Character#isWhitespace(char)}).</li>
-   * </ul>
-   * <p>
-   * The main difference with {@link #isNotBlank()} is that it accepts null or empty {@code CharSequence}.
-   * <p>
-   * These assertions succeed:
-   * <pre><code class='java'> assertThat("a").doesNotContainOnlyWhitespaces();
-   * assertThat("").doesNotContainOnlyWhitespaces();
-   * assertThat(" b").doesNotContainOnlyWhitespaces();
-   * assertThat(" c ").doesNotContainOnlyWhitespaces();
-   * String nullString = null;
-   * assertThat(nullString).doesNotContainOnlyWhitespaces();</code></pre>
-   * <p>
-   * Whereas these assertions fail:
-   * <pre><code class='java'> assertThat(" ").doesNotContainOnlyWhitespaces();
-   * assertThat("    ").doesNotContainOnlyWhitespaces();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is blank.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Verifies that the actual `CharSequence` is either:
+  ///
+  /// - `null`
+  /// - empty
+  /// - contains at least one non-whitespace character (according to [Character#isWhitespace(char)]).
+  ///
+  /// The main difference with [#isNotBlank()] is that it accepts null or empty `CharSequence`.
+  ///
+  /// These assertions succeed:
+  /// ```java
+  /// assertThat("a").doesNotContainOnlyWhitespaces();
+  /// assertThat("").doesNotContainOnlyWhitespaces();
+  /// assertThat(" b").doesNotContainOnlyWhitespaces();
+  /// assertThat(" c ").doesNotContainOnlyWhitespaces();
+  /// String nullString = null;
+  /// assertThat(nullString).doesNotContainOnlyWhitespaces();
+  /// ```
+  ///
+  /// Whereas these assertions fail:
+  /// ```java
+  /// assertThat(" ").doesNotContainOnlyWhitespaces();
+  /// assertThat("    ").doesNotContainOnlyWhitespaces();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is blank.
+  /// @since 2.9.0 / 3.9.0
   public SELF doesNotContainOnlyWhitespaces() {
     return executeAssertion(this::assertDoesNotContainOnlyWhitespaces);
   }
@@ -395,209 +408,225 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     if (containsOnlyWhitespaces(actual)) throw assertionError(shouldNotContainOnlyWhitespaces(actual));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} has the expected length using the {@code length()} method.
-   * <p>
-   * This assertion succeeds:
-   * <pre><code class='java'> String bookName = &quot;A Game of Thrones&quot;
-   * assertThat(bookName).hasSize(17);</code></pre>
-   * <p>
-   * Whereas this assertion fails:
-   * <pre><code class='java'> String bookName = &quot;A Clash of Kings&quot;
-   * assertThat(bookName).hasSize(4);</code></pre>
-   *
-   * @param expected the expected length of the actual {@code CharSequence}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual length is not equal to the expected length.
-   */
+  /// Verifies that the actual `CharSequence` has the expected length using the `length()` method.
+  ///
+  /// This assertion succeeds:
+  /// ```java
+  /// String bookName = "A Game of Thrones"
+  /// assertThat(bookName).hasSize(17);
+  /// ```
+  ///
+  /// Whereas this assertion fails:
+  /// ```java
+  /// String bookName = "A Clash of Kings"
+  /// assertThat(bookName).hasSize(4);
+  /// ```
+  ///
+  /// @param expected the expected length of the actual `CharSequence`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual length is not equal to the expected length.
   @Override
   public SELF hasSize(int expected) {
     return executeAssertion(() -> assertHasSize(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} has a length less than the given value using the {@code length()} method.
-   * <p>
-   * This assertion succeeds:
-   * <pre><code class='java'>assertThat(&quot;abc&quot;).hasSizeLessThan(4);</code></pre>
-   * <p>
-   * Whereas this assertion fails:
-   * <pre><code class='java'>assertThat(&quot;abc&quot;).hasSizeLessThan(3);</code></pre>
-   *
-   * @param expected the expected maximum length of the actual {@code CharSequence}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual length is equal or greater than the expected length.
-   * @since 3.12.0
-   */
+  /// Verifies that the actual `CharSequence` has a length less than the given value using the `length()` method.
+  ///
+  /// This assertion succeeds:
+  /// ```java
+  /// assertThat("abc").hasSizeLessThan(4);
+  /// ```
+  ///
+  /// Whereas this assertion fails:
+  /// ```java
+  /// assertThat("abc").hasSizeLessThan(3);
+  /// ```
+  ///
+  /// @param expected the expected maximum length of the actual `CharSequence`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual length is equal or greater than the expected length.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeLessThan(int expected) {
     return executeAssertion(() -> assertHasSizeLessThan(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} has a length less than or equal to the given value using the {@code length()}  method.
-   * <p>
-   * This assertion succeeds:
-   * <pre><code class='java'>assertThat(&quot;abc&quot;).hasSizeLessThanOrEqualTo(3);</code></pre>
-   * <p>
-   * Whereas this assertion fails:
-   * <pre><code class='java'>assertThat(&quot;abc&quot;).hasSizeLessThanOrEqualTo(2);</code></pre>
-   *
-   * @param expected the expected maximum length of the actual {@code CharSequence}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual length is greater than the expected length.
-   * @since 3.12.0
-   */
+  /// Verifies that the actual `CharSequence` has a length less than or equal to the given value using the `length()`
+  /// method.
+  ///
+  /// This assertion succeeds:
+  /// ```java
+  /// assertThat("abc").hasSizeLessThanOrEqualTo(3);
+  /// ```
+  ///
+  /// Whereas this assertion fails:
+  /// ```java
+  /// assertThat("abc").hasSizeLessThanOrEqualTo(2);
+  /// ```
+  ///
+  /// @param expected the expected maximum length of the actual `CharSequence`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual length is greater than the expected length.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeLessThanOrEqualTo(int expected) {
     return executeAssertion(() -> assertHasSizeLessThanOrEqualTo(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} has a length greater than the given value using the {@code length()}  method.
-   * <p>
-   * This assertion succeeds:
-   * <pre><code class='java'>assertThat(&quot;abcs&quot;).hasSizeGreaterThan(2);</code></pre>
-   * <p>
-   * Whereas this assertion fails:
-   * <pre><code class='java'>assertThat(&quot;abc&quot;).hasSizeGreaterThan(3);</code></pre>
-   *
-   * @param expected the expected minimum length of the actual {@code CharSequence}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual length is equal or less than the expected length.
-   * @since 3.12.0
-   */
+  /// Verifies that the actual `CharSequence` has a length greater than the given value using the `length()` method.
+  ///
+  /// This assertion succeeds:
+  /// ```java
+  /// assertThat("abcs").hasSizeGreaterThan(2);
+  /// ```
+  ///
+  /// Whereas this assertion fails:
+  /// ```java
+  /// assertThat("abc").hasSizeGreaterThan(3);
+  /// ```
+  ///
+  /// @param expected the expected minimum length of the actual `CharSequence`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual length is equal or less than the expected length.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeGreaterThan(int expected) {
     return executeAssertion(() -> assertHasSizeGreaterThan(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} has a length greater than or equal to the given value using the {@code length()}  method.
-   * <p>
-   * This assertion succeeds:
-   * <pre><code class='java'>assertThat(&quot;abc&quot;).hasSizeGreaterThanOrEqualTo(3);</code></pre>
-   * <p>
-   * Whereas this assertion fails:
-   * <pre><code class='java'>assertThat(&quot;abc&quot;).hasSizeGreaterThanOrEqualTo(3);</code></pre>
-   *
-   * @param expected the expected minimum length of the actual {@code CharSequence}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual length is less than the expected length.
-   * @since 3.12.0
-   */
+  /// Verifies that the actual `CharSequence` has a length greater than or equal to the given value using the `length()`
+  /// method.
+  ///
+  /// This assertion succeeds:
+  /// ```java
+  /// assertThat("abc").hasSizeGreaterThanOrEqualTo(3);
+  /// ```
+  ///
+  /// Whereas this assertion fails:
+  /// ```java
+  /// assertThat("abc").hasSizeGreaterThanOrEqualTo(3);
+  /// ```
+  ///
+  /// @param expected the expected minimum length of the actual `CharSequence`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual length is less than the expected length.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeGreaterThanOrEqualTo(int expected) {
     return executeAssertion(() -> assertHasSizeGreaterThanOrEqualTo(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} has length between the given boundaries (inclusive)
-   * using the {@code length()} method.
-   * <p>
-   * This assertion succeeds:
-   * <pre><code class='java'> String bookName = &quot;A Game of Thrones&quot;
-   * assertThat(bookName).hasSizeBetween(5, 25);
-   * assertThat(bookName).hasSizeBetween(16, 17);</code></pre>
-   * <p>
-   * Whereas this assertion fails:
-   * <pre><code class='java'> String bookName = &quot;A Clash of Kings&quot;
-   * assertThat(bookName).hasSizeBetween(2, 5);</code></pre>
-   *
-   * @param lowerBoundary  the lower boundary compared to which actual length should be greater than or equal to.
-   * @param higherBoundary the higher boundary compared to which actual length should be less than or equal to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual length is not between the boundaries.
-   * @since 3.12.0
-   */
+  /// Verifies that the actual `CharSequence` has length between the given boundaries (inclusive)
+  /// using the `length()` method.
+  ///
+  /// This assertion succeeds:
+  /// ```java
+  /// String bookName = "A Game of Thrones"
+  /// assertThat(bookName).hasSizeBetween(5, 25);
+  /// assertThat(bookName).hasSizeBetween(16, 17);
+  /// ```
+  ///
+  /// Whereas this assertion fails:
+  /// ```java
+  /// String bookName = "A Clash of Kings"
+  /// assertThat(bookName).hasSizeBetween(2, 5);
+  /// ```
+  ///
+  /// @param lowerBoundary the lower boundary compared to which actual length should be greater than or equal to.
+  /// @param higherBoundary the higher boundary compared to which actual length should be less than or equal to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual length is not between the boundaries.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeBetween(int lowerBoundary, int higherBoundary) {
     return executeAssertion(() -> assertHasSizeBetween(lowerBoundary, higherBoundary));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} has the expected line count.
-   * <p>
-   * A line is considered to be <i>terminated</i> by any one of a line feed ({@code '\n'}), a carriage return ({@code '\r'}),
-   * or a carriage return followed immediately by a linefeed (see {@link java.io.LineNumberReader}).
-   * <p>
-   * This assertion succeeds:
-   * <pre><code class='java'> String multiLine = &quot;First line\n&quot; +
-   *                    &quot;Last line&quot;;
-   * assertThat(multiLine).hasLineCount(2);</code></pre>
-   * <p>
-   * Whereas this assertion fails:
-   * <pre><code class='java'> String bookName = &quot;A Clash of Kings&quot;;
-   * assertThat(bookName).hasLineCount(3);</code></pre>
-   *
-   * @param expectedLineCount the expected line count of the actual {@code CharSequence}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual line count is not equal to the expected one.
-   */
+  /// Verifies that the actual `CharSequence` has the expected line count.
+  ///
+  /// A line is considered to be _terminated_ by any one of a line feed (`'\n'`), a carriage return (`'\r'`),
+  /// or a carriage return followed immediately by a linefeed (see [java.io.LineNumberReader]).
+  ///
+  /// This assertion succeeds:
+  /// ```java
+  /// String multiLine = "First line\n" +
+  ///                    "Last line";
+  /// assertThat(multiLine).hasLineCount(2);
+  /// ```
+  ///
+  /// Whereas this assertion fails:
+  /// ```java
+  /// String bookName = "A Clash of Kings";
+  /// assertThat(bookName).hasLineCount(3);
+  /// ```
+  ///
+  /// @param expectedLineCount the expected line count of the actual `CharSequence`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual line count is not equal to the expected one.
   public SELF hasLineCount(int expectedLineCount) {
     return executeAssertion(() -> assertHasLineCount(expectedLineCount));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} has a length that's the same as the length of the given
-   * {@code CharSequence}.
-   * <p>
-   * Examples :
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;C-3PO&quot;).hasSameSizeAs(&quot;R2-D2&quot;);
-   *
-   * // assertion will fail as actual and expected sizes differ
-   * assertThat(&quot;C-3PO&quot;).hasSameSizeAs(&quot;B1 battle droid&quot;);</code></pre>
-   *
-   * @param other the given {@code CharSequence} to be used for size comparison.
-   * @return {@code this} assertion object.
-   * @throws AssertionError       if the actual {@code CharSequence} has a length that's different from the length of the
-   *                              given {@code CharSequence}.
-   * @throws NullPointerException if the given {@code CharSequence} is {@code null}.
-   */
+  /// Verifies that the actual `CharSequence` has a length that's the same as the length of the given
+  /// `CharSequence`.
+  ///
+  /// Examples :
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("C-3PO").hasSameSizeAs("R2-D2");
+  ///
+  /// // assertion will fail as actual and expected sizes differ
+  /// assertThat("C-3PO").hasSameSizeAs("B1 battle droid");
+  /// ```
+  ///
+  /// @param other the given `CharSequence` to be used for size comparison.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` has a length that's different from the length of the
+  ///           given `CharSequence`.
+  /// @throws NullPointerException if the given `CharSequence` is `null`.
   public SELF hasSameSizeAs(CharSequence other) {
     return executeAssertion(() -> assertHasSameSizeAs(other));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} has a length that's the same as the number of elements in the given
-   * array.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;12&quot;).hasSameSizeAs(new char[] { 'a', 'b' });
-   *
-   * // assertion will fail
-   * assertThat(&quot;12&quot;).hasSameSizeAs(new char[] { 'a', 'b', 'c' });</code></pre>
-   *
-   * @param other the given array to be used for size comparison.
-   * @return {@code this} assertion object.
-   * @throws AssertionError       if the actual {@code CharSequence} has a length that's different from the number of elements
-   *                              in the array.
-   * @throws NullPointerException if the given array is {@code null}.
-   */
+  /// Verifies that the actual `CharSequence` has a length that's the same as the number of elements in the given
+  /// array.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("12").hasSameSizeAs(new char[] { 'a', 'b' });
+  ///
+  /// // assertion will fail
+  /// assertThat("12").hasSameSizeAs(new char[] { 'a', 'b', 'c' });
+  /// ```
+  ///
+  /// @param other the given array to be used for size comparison.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` has a length that's different from the number of elements
+  ///           in the array.
+  /// @throws NullPointerException if the given array is `null`.
   @Override
   public SELF hasSameSizeAs(Object other) {
     return executeAssertion(() -> assertHasSameSizeAs(other));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} has a length that's the same as the number of elements in the given
-   * Iterable.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;abc&quot;).hasSameSizeAs(Arrays.asList(1, 2, 3));
-   *
-   * // assertion will fail
-   * assertThat(&quot;ab&quot;).hasSameSizeAs(Arrays.asList(1, 2, 3));</code></pre>
-   *
-   * @param other the given {@code Iterable} to be used for size comparison.
-   * @return {@code this} assertion object.
-   * @throws AssertionError       if the actual {@code CharSequence} has a length that's different from the number of elements
-   *                              in the {@code Iterable}.
-   * @throws NullPointerException if the given {@code Iterable} is {@code null}.
-   */
+  /// Verifies that the actual `CharSequence` has a length that's the same as the number of elements in the given
+  /// Iterable.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("abc").hasSameSizeAs(Arrays.asList(1, 2, 3));
+  ///
+  /// // assertion will fail
+  /// assertThat("ab").hasSameSizeAs(Arrays.asList(1, 2, 3));
+  /// ```
+  ///
+  /// @param other the given `Iterable` to be used for size comparison.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` has a length that's different from the number of elements
+  ///           in the `Iterable`.
+  /// @throws NullPointerException if the given `Iterable` is `null`.
   @Override
   public SELF hasSameSizeAs(Iterable<?> other) {
     return executeAssertion(() -> assertHasSameSizeAs(other));
@@ -645,98 +674,100 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     return executeAssertion(() -> assertNotEqualsIgnoringCase(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains only digits. It fails if it contains non-digit
-   * characters or is empty.
-   * <p>
-   * This assertion succeeds:
-   * <pre><code class='java'> assertThat("10").containsOnlyDigits();</code></pre>
-   * <p>
-   * Whereas these assertions fail:
-   * <pre><code class='java'> assertThat("10$").containsOnlyDigits();
-   * assertThat("").containsOnlyDigits();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} contains non-digit characters or is {@code null}.
-   */
+  /// Verifies that the actual `CharSequence` contains only digits. It fails if it contains non-digit
+  /// characters or is empty.
+  ///
+  /// This assertion succeeds:
+  /// ```java
+  /// assertThat("10").containsOnlyDigits();
+  /// ```
+  ///
+  /// Whereas these assertions fail:
+  /// ```java
+  /// assertThat("10$").containsOnlyDigits();
+  /// assertThat("").containsOnlyDigits();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` contains non-digit characters or is `null`.
   public SELF containsOnlyDigits() {
     return executeAssertion(() -> assertContainsOnlyDigits());
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains the given sequence <b>only once</b>.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Frodo&quot;).containsOnlyOnce(&quot;do&quot;);
-   *
-   * // assertions will fail
-   * assertThat(&quot;Frodo&quot;).containsOnlyOnce(&quot;o&quot;);
-   * assertThat(&quot;Frodo&quot;).containsOnlyOnce(&quot;y&quot;);</code></pre>
-   *
-   * @param sequence the sequence to search for.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} either does not contain the given one at all, or contains
-   *                        it more than once.
-   */
+  /// Verifies that the actual `CharSequence` contains the given sequence **only once**.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Frodo").containsOnlyOnce("do");
+  ///
+  /// // assertions will fail
+  /// assertThat("Frodo").containsOnlyOnce("o");
+  /// assertThat("Frodo").containsOnlyOnce("y");
+  /// ```
+  ///
+  /// @param sequence the sequence to search for.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` either does not contain the given one at all, or contains
+  ///           it more than once.
   public SELF containsOnlyOnce(CharSequence sequence) {
     return executeAssertion(() -> assertContainsOnlyOnce(sequence));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains all the given values.
-   * <p>
-   * You can use one or several {@code CharSequence}s as in this example:
-   * <pre><code class='java'> assertThat(&quot;Gandalf the grey&quot;).contains(&quot;alf&quot;);
-   * assertThat(&quot;Gandalf the grey&quot;).contains(&quot;alf&quot;, &quot;grey&quot;);</code></pre>
-   *
-   * @param values the values to look for.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given list of values is {@code null}.
-   * @throws IllegalArgumentException if the list of given values is empty.
-   * @throws AssertionError           if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the actual {@code CharSequence} does not contain all the given values.
-   */
+  /// Verifies that the actual `CharSequence` contains all the given values.
+  ///
+  /// You can use one or several `CharSequence`s as in this example:
+  /// ```java
+  /// assertThat("Gandalf the grey").contains("alf");
+  /// assertThat("Gandalf the grey").contains("alf", "grey");
+  /// ```
+  ///
+  /// @param values the values to look for.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given list of values is `null`.
+  /// @throws IllegalArgumentException if the list of given values is empty.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not contain all the given values.
   public SELF contains(CharSequence... values) {
     return executeAssertion(() -> assertContains(values));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains any of the given values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds
-   * assertThat(&quot;Gandalf the grey&quot;).containsAnyOf(&quot;grey&quot;, &quot;black&quot;);
-   *
-   * // assertion fails
-   * assertThat(&quot;Gandalf the grey&quot;).containsAnyOf(&quot;white&quot;, &quot;black&quot;);</code></pre>
-   *
-   * @param values the values to look for.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given list of values is {@code null}.
-   * @throws IllegalArgumentException if the list of given values is empty.
-   * @throws AssertionError           if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the actual {@code CharSequence} does not contain any of the given values.
-   * @since 3.21.0
-   */
+  /// Verifies that the actual `CharSequence` contains any of the given values.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds
+  /// assertThat("Gandalf the grey").containsAnyOf("grey", "black");
+  ///
+  /// // assertion fails
+  /// assertThat("Gandalf the grey").containsAnyOf("white", "black");
+  /// ```
+  ///
+  /// @param values the values to look for.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given list of values is `null`.
+  /// @throws IllegalArgumentException if the list of given values is empty.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not contain any of the given values.
+  /// @since 3.21.0
   public SELF containsAnyOf(CharSequence... values) {
     return executeAssertion(() -> assertContainsAnyOf(values));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains all the {@code CharSequence}s of the given Iterable.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> assertThat(&quot;Gandalf the grey&quot;).contains(Arrays.asList(&quot;alf&quot;));
-   * assertThat(&quot;Gandalf the grey&quot;).contains(Arrays.asList(&quot;alf&quot;, &quot;grey&quot;));</code></pre>
-   *
-   * @param values the values to look for.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given list of values is {@code null}.
-   * @throws IllegalArgumentException if the list of given values is empty.
-   * @throws AssertionError           if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the actual {@code CharSequence} does not contain all the given values.
-   */
+  /// Verifies that the actual `CharSequence` contains all the `CharSequence`s of the given Iterable.
+  ///
+  /// Examples:
+  /// ```java
+  /// assertThat("Gandalf the grey").contains(Arrays.asList("alf"));
+  /// assertThat("Gandalf the grey").contains(Arrays.asList("alf", "grey"));
+  /// ```
+  ///
+  /// @param values the values to look for.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given list of values is `null`.
+  /// @throws IllegalArgumentException if the list of given values is empty.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not contain all the given values.
   public SELF contains(Iterable<? extends CharSequence> values) {
     return executeAssertion(() -> assertContains(toArray(values, CharSequence.class)));
   }
@@ -772,132 +803,133 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     return executeAssertion(() -> assertContainsSequence(values));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains all the values of the given Iterable <b>in the Iterable
-   * iteration order without any other values between them</b>.
-   * <p>
-   * <b>Breaking change since 2.9.0</b>: in previous versions this assertion behaved like {@link #containsSubsequence(Iterable) containsSubsequence}
-   * and allowed other values between the sequence values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> String book = &quot;{ 'title':'A Game of Thrones', 'author':'George Martin'}&quot;;
-   *
-   * // this assertion succeeds
-   * assertThat(book).containsSequence(asList(&quot;'title'&quot;, &quot;:&quot;, &quot;'A Game of Thrones'&quot;));
-   *
-   * // this assertion will fail because there are values between the expected sequence (e.g &quot;'title':'&quot;)
-   * assertThat(book).containsSequence(asList(&quot;{&quot;, &quot;A Game of Thrones&quot;, &quot;George Martin&quot;, &quot;}&quot;));
-   *
-   * // this one fails as &quot;author&quot; must come after &quot;A Game of Thrones&quot;
-   * assertThat(book).containsSequence(asList(&quot;author&quot;, &quot;A Game of Thrones&quot;));</code></pre>
-   *
-   * @param values the sequence of charSequence to look for, in order.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given sequence of charSequence is {@code null}.
-   * @throws IllegalArgumentException if the given sequence of charSequence is empty.
-   * @throws AssertionError           if the given {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the given {@code CharSequence} does not contain the given sequence of values in the given order without any other charvalues between them.
-   */
+  /// Verifies that the actual `CharSequence` contains all the values of the given Iterable **in the Iterable
+  /// iteration order without any other values between them**.
+  ///
+  /// **Breaking change since 2.9.0**: in previous versions this assertion behaved like
+  /// [containsSubsequence][#containsSubsequence(Iterable)] and allowed other values between the sequence values.
+  ///
+  /// Example:
+  /// ```java
+  /// String book = "{ 'title':'A Game of Thrones', 'author':'George Martin'}";
+  ///
+  /// // this assertion succeeds
+  /// assertThat(book).containsSequence(asList("'title'", ":", "'A Game of Thrones'"));
+  ///
+  /// // this assertion will fail because there are values between the expected sequence (e.g "'title':'")
+  /// assertThat(book).containsSequence(asList("{", "A Game of Thrones", "George Martin", "}"));
+  ///
+  /// // this one fails as "author" must come after "A Game of Thrones"
+  /// assertThat(book).containsSequence(asList("author", "A Game of Thrones"));
+  /// ```
+  ///
+  /// @param values the sequence of charSequence to look for, in order.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given sequence of charSequence is `null`.
+  /// @throws IllegalArgumentException if the given sequence of charSequence is empty.
+  /// @throws AssertionError if the given `CharSequence` is `null`.
+  /// @throws AssertionError if the given `CharSequence` does not contain the given sequence of values in the given
+  ///           order without any other charvalues between them.
   public SELF containsSequence(Iterable<? extends CharSequence> values) {
     return executeAssertion(() -> assertContainsSequence(toArray(values, CharSequence.class)));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains all the given values <b>in the given order,
-   * possibly with other values between them</b>.
-   * <p>
-   * Example:
-   * <pre><code class='java'> String book = &quot;{ 'title':'A Game of Thrones', 'author':'George Martin'}&quot;;
-   *
-   * // this assertion succeeds
-   * assertThat(book).containsSubsequence(&quot;'title'&quot;, &quot;:&quot;, &quot;'A Game of Thrones'&quot;);
-   *
-   * // these ones succeed even if there are values between the given values
-   * assertThat(book).containsSubsequence(&quot;{&quot;, &quot;A Game of Thrones&quot;, &quot;George Martin&quot;, &quot;}&quot;);
-   * assertThat(book).containsSubsequence(&quot;A&quot;, &quot;Game&quot;, &quot;of&quot;, &quot;George&quot;);
-   *
-   * // this one fails as &quot;author&quot; must come after &quot;A Game of Thrones&quot;
-   * assertThat(book).containsSubsequence(&quot;{&quot;, &quot;author&quot;, &quot;A Game of Thrones&quot;, &quot;}&quot;);</code></pre>
-   *
-   * @param values the Strings to look for, in order.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given values is {@code null}.
-   * @throws IllegalArgumentException if the given values is empty.
-   * @throws AssertionError           if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the actual {@code CharSequence} does not contain all the given values in the given order.
-   */
+  /// Verifies that the actual `CharSequence` contains all the given values **in the given order,
+  /// possibly with other values between them**.
+  ///
+  /// Example:
+  /// ```java
+  /// String book = "{ 'title':'A Game of Thrones', 'author':'George Martin'}";
+  ///
+  /// // this assertion succeeds
+  /// assertThat(book).containsSubsequence("'title'", ":", "'A Game of Thrones'");
+  ///
+  /// // these ones succeed even if there are values between the given values
+  /// assertThat(book).containsSubsequence("{", "A Game of Thrones", "George Martin", "}");
+  /// assertThat(book).containsSubsequence("A", "Game", "of", "George");
+  ///
+  /// // this one fails as "author" must come after "A Game of Thrones"
+  /// assertThat(book).containsSubsequence("{", "author", "A Game of Thrones", "}");
+  /// ```
+  ///
+  /// @param values the Strings to look for, in order.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given values is `null`.
+  /// @throws IllegalArgumentException if the given values is empty.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not contain all the given values in the given order.
   public SELF containsSubsequence(CharSequence... values) {
     return executeAssertion(() -> assertContainsSubsequence(values));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains all the values of the given Iterable <b>in the Iterable
-   * iteration order (possibly with other values between them)</b>.
-   * <p>
-   * Example:
-   * <pre><code class='java'> String book = &quot;{ 'title':'A Game of Thrones', 'author':'George Martin'}&quot;;
-   *
-   * // this assertion succeeds
-   * assertThat(book).containsSubsequence(asList(&quot;'title'&quot;, &quot;:&quot;, &quot;'A Game of Thrones'&quot;));
-   *
-   * // these ones succeed even if there are values between the given values
-   * assertThat(book).containsSubsequence(asList(&quot;{&quot;, &quot;A Game of Thrones&quot;, &quot;George Martin&quot;, &quot;}&quot;));
-   * assertThat(book).containsSubsequence(asList(&quot;A&quot;, &quot;Game&quot;, &quot;of&quot;, &quot;George&quot;));
-   *
-   * // but this one fails as &quot;author&quot; must come after &quot;A Game of Thrones&quot;
-   * assertThat(book).containsSubsequence(asList(&quot;{&quot;, &quot;author&quot;, &quot;A Game of Thrones&quot;, &quot;}&quot;));</code></pre>
-   *
-   * @param values the Strings to look for, in order.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given values is {@code null}.
-   * @throws IllegalArgumentException if the given values is empty.
-   * @throws AssertionError           if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the actual {@code CharSequence} does not contain all the given values in the given order.
-   */
+  /// Verifies that the actual `CharSequence` contains all the values of the given Iterable **in the Iterable
+  /// iteration order (possibly with other values between them)**.
+  ///
+  /// Example:
+  /// ```java
+  /// String book = "{ 'title':'A Game of Thrones', 'author':'George Martin'}";
+  ///
+  /// // this assertion succeeds
+  /// assertThat(book).containsSubsequence(asList("'title'", ":", "'A Game of Thrones'"));
+  ///
+  /// // these ones succeed even if there are values between the given values
+  /// assertThat(book).containsSubsequence(asList("{", "A Game of Thrones", "George Martin", "}"));
+  /// assertThat(book).containsSubsequence(asList("A", "Game", "of", "George"));
+  ///
+  /// // but this one fails as "author" must come after "A Game of Thrones"
+  /// assertThat(book).containsSubsequence(asList("{", "author", "A Game of Thrones", "}"));
+  /// ```
+  ///
+  /// @param values the Strings to look for, in order.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given values is `null`.
+  /// @throws IllegalArgumentException if the given values is empty.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not contain all the given values in the given order.
   public SELF containsSubsequence(Iterable<? extends CharSequence> values) {
     return executeAssertion(() -> assertContainsSubsequence(toArray(values, CharSequence.class)));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains the given sequence, ignoring case considerations.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Gandalf the grey&quot;).containsIgnoringCase(&quot;gandalf&quot;);
-   *
-   * // assertion will fail
-   * assertThat(&quot;Gandalf the grey&quot;).containsIgnoringCase(&quot;white&quot;);</code></pre>
-   *
-   * @param sequence the sequence to search for.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given sequence is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} does not contain the given one.
-   */
+  /// Verifies that the actual `CharSequence` contains the given sequence, ignoring case considerations.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Gandalf the grey").containsIgnoringCase("gandalf");
+  ///
+  /// // assertion will fail
+  /// assertThat("Gandalf the grey").containsIgnoringCase("white");
+  /// ```
+  ///
+  /// @param sequence the sequence to search for.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given sequence is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not contain the given one.
   public SELF containsIgnoringCase(CharSequence sequence) {
     return executeAssertion(() -> assertContainsIgnoringCase(sequence));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains all the given values, ignoring whitespace differences.
-   * <p>
-   * You can use one or several {@code CharSequence}s as in this example:
-   * <pre><code class='java'> // assertions succeed:
-   * assertThat(&quot;Gandalf the grey&quot;).containsIgnoringWhitespaces(&quot;alf&quot;)
-   *                               .containsIgnoringWhitespaces(&quot;alf&quot;, &quot;grey&quot;)
-   *                               .containsIgnoringWhitespaces(&quot;thegrey&quot;)
-   *                               .containsIgnoringWhitespaces(&quot;thegr  ey&quot;)
-   *                               .containsIgnoringWhitespaces(&quot;t h e g r\t\r\n ey&quot;);
-   * // assertion fails:
-   * assertThat(&quot;Gandalf the grey&quot;).containsIgnoringWhitespaces(&quot;alF&quot;)</code></pre>
-   *
-   * @param values the values to look for.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given list of values is {@code null}.
-   * @throws IllegalArgumentException if the list of given values is empty.
-   * @throws AssertionError           if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the actual {@code CharSequence} does not contain all the given values.
-   */
+  /// Verifies that the actual `CharSequence` contains all the given values, ignoring whitespace differences.
+  ///
+  /// You can use one or several `CharSequence`s as in this example:
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat("Gandalf the grey").containsIgnoringWhitespaces("alf")
+  ///                               .containsIgnoringWhitespaces("alf", "grey")
+  ///                               .containsIgnoringWhitespaces("thegrey")
+  ///                               .containsIgnoringWhitespaces("thegr  ey")
+  ///                               .containsIgnoringWhitespaces("t h e g r\t\r\n ey");
+  /// // assertion fails:
+  /// assertThat("Gandalf the grey").containsIgnoringWhitespaces("alF")
+  /// ```
+  ///
+  /// @param values the values to look for.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given list of values is `null`.
+  /// @throws IllegalArgumentException if the list of given values is empty.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not contain all the given values.
   public SELF containsIgnoringWhitespaces(CharSequence... values) {
     return executeAssertion(() -> assertContainsIgnoringWhitespaces(values));
   }
@@ -916,522 +948,522 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     throw assertionError(shouldContainIgnoringWhitespaces(actual, values, notFound, comparisonStrategy));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains all the given values ignoring newline differences.
-   * <p>
-   * You can use one or several {@code CharSequence}s as in this example:
-   *
-   * <pre><code class='java'> // assertions succeed:
-   * assertThat(&quot;Gandalf\nthe\ngrey&quot;).containsIgnoringNewlines(&quot;alf&quot;)
-   *                                 .containsIgnoringNewlines(&quot;alf&quot;, &quot;grey&quot;)
-   *                                 .containsIgnoringNewlines(&quot;thegrey&quot;)
-   *                                 .containsIgnoringNewlines(&quot;thegr\ney&quot;)
-   *                                 .containsIgnoringNewlines(&quot;t\nh\ne\ng\nr\ney&quot;);
-   * // assertions fail:
-   * assertThat(&quot;Gandalf\nthe\ngrey&quot;).containsIgnoringNewlines(&quot;alF&quot;)
-   * assertThat(&quot;Gandalf\nthe\ngrey&quot;).containsIgnoringNewlines(&quot;t\nh\ne\ng\nr\t\r\ney&quot;)</code></pre>
-   *
-   * @param values the values to look for.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given list of values is {@code null}.
-   * @throws IllegalArgumentException if the list of given values is empty.
-   * @throws AssertionError           if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the actual {@code CharSequence} does not contain all the given values.
-   */
+  /// Verifies that the actual `CharSequence` contains all the given values ignoring newline differences.
+  ///
+  /// You can use one or several `CharSequence`s as in this example:
+  ///
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat("Gandalf\nthe\ngrey").containsIgnoringNewlines("alf")
+  ///                                 .containsIgnoringNewlines("alf", "grey")
+  ///                                 .containsIgnoringNewlines("thegrey")
+  ///                                 .containsIgnoringNewlines("thegr\ney")
+  ///                                 .containsIgnoringNewlines("t\nh\ne\ng\nr\ney");
+  /// // assertions fail:
+  /// assertThat("Gandalf\nthe\ngrey").containsIgnoringNewlines("alF")
+  /// assertThat("Gandalf\nthe\ngrey").containsIgnoringNewlines("t\nh\ne\ng\nr\t\r\ney")
+  /// ```
+  ///
+  /// @param values the values to look for.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given list of values is `null`.
+  /// @throws IllegalArgumentException if the list of given values is empty.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not contain all the given values.
   public SELF containsIgnoringNewlines(final CharSequence... values) {
     return executeAssertion(() -> assertContainsIgnoringNewlines(values));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not contain any of the given values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Frodo&quot;).doesNotContain(&quot;pippin&quot;)
-   *                    .doesNotContain(&quot;fro&quot;, &quot;sam&quot;);
-   *
-   *
-   * // assertion will fail
-   * assertThat(&quot;Frodo&quot;).doesNotContain(&quot;Fro&quot;, &quot;Gimli&quot;, &quot;Legolas&quot;);</code></pre>
-   *
-   * @param values the CharSequences to search for.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given list of values is {@code null}.
-   * @throws IllegalArgumentException if the list of given values is empty.
-   * @throws AssertionError           if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the actual {@code CharSequence} contains any of the given values.
-   */
+  /// Verifies that the actual `CharSequence` does not contain any of the given values.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Frodo").doesNotContain("pippin")
+  ///                    .doesNotContain("fro", "sam");
+  ///
+  /// // assertion will fail
+  /// assertThat("Frodo").doesNotContain("Fro", "Gimli", "Legolas");
+  /// ```
+  ///
+  /// @param values the CharSequences to search for.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given list of values is `null`.
+  /// @throws IllegalArgumentException if the list of given values is empty.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` contains any of the given values.
   public SELF doesNotContain(CharSequence... values) {
     return executeAssertion(() -> assertDoesNotContain(values));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not contain any of the given Iterable.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Frodo&quot;).doesNotContain(Arrays.asList(&quot;&quot;))
-   *                    .doesNotContain(Arrays.asList(&quot;fro&quot;, &quot;sam&quot;));
-   *
-   * // assertion will fail
-   * assertThat(&quot;Frodo&quot;).doesNotContain(Arrays.asList(&quot;Fro&quot;, &quot;Gimli&quot;, &quot;Legolas&quot;));</code></pre>
-   *
-   * @param values the CharSequences to search for.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given list of values is {@code null}.
-   * @throws IllegalArgumentException if the list of given values is empty.
-   * @throws AssertionError           if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the actual {@code CharSequence} contains any of the given values.
-   */
+  /// Verifies that the actual `CharSequence` does not contain any of the given Iterable.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Frodo").doesNotContain(Arrays.asList(""))
+  ///                    .doesNotContain(Arrays.asList("fro", "sam"));
+  ///
+  /// // assertion will fail
+  /// assertThat("Frodo").doesNotContain(Arrays.asList("Fro", "Gimli", "Legolas"));
+  /// ```
+  ///
+  /// @param values the CharSequences to search for.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given list of values is `null`.
+  /// @throws IllegalArgumentException if the list of given values is empty.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` contains any of the given values.
   public SELF doesNotContain(Iterable<? extends CharSequence> values) {
     return executeAssertion(() -> assertDoesNotContain(toArray(values, CharSequence.class)));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not contain the given sequence;
-   * a sequence is defined as a group of values arranged <b>in the given order without any other values
-   * between them</b>.
-   * <p>
-   * Example:
-   * <pre><code class='java'>{@literal  String book = "{ 'title':'A Game of Thrones', 'author':'George Martin' }";
-   *
-   * // assertions will pass
-   * assertThat(book).doesNotContainSequence("A Game of ", "Shadows");
-   * assertThat(book).doesNotContainSequence("A Game of ", "George Martin");
-   *
-   * // assertions will fail
-   * assertThat(book).doesNotContainSequence("A Game of ", "Thrones");}</code></pre>
-   *
-   * @param sequence the sequence to look for.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given values is {@code null}.
-   * @throws IllegalArgumentException if the given values is empty.
-   * @throws AssertionError           if the given {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the given {@code CharSequence} contains the given values in the given order
-   *                                  without any characters between them.
-   */
+  /// Verifies that the actual `CharSequence` does not contain the given sequence;
+  /// a sequence is defined as a group of values arranged **in the given order without any other values
+  /// between them**.
+  ///
+  /// Example:
+  /// ```java
+  /// String book = "{ 'title':'A Game of Thrones', 'author':'George Martin' }";
+  ///
+  /// // assertions will pass
+  /// assertThat(book).doesNotContainSequence("A Game of ", "Shadows");
+  /// assertThat(book).doesNotContainSequence("A Game of ", "George Martin");
+  ///
+  /// // assertions will fail
+  /// assertThat(book).doesNotContainSequence("A Game of ", "Thrones");
+  /// ```
+  ///
+  /// @param sequence the sequence to look for.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given values is `null`.
+  /// @throws IllegalArgumentException if the given values is empty.
+  /// @throws AssertionError if the given `CharSequence` is `null`.
+  /// @throws AssertionError if the given `CharSequence` contains the given values in the given order
+  ///           without any characters between them.
   public SELF doesNotContainSequence(CharSequence... sequence) {
     return executeAssertion(() -> assertDoesNotContainSequence(sequence));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not contain the given sequence;
-   * a sequence is defined as a group of values arranged <b>in the given order without any other values
-   * between them</b>.
-   * <p>
-   * Example:
-   * <pre><code class='java'>{@literal  String book = "{ 'title':'A Game of Thrones', 'author':'George Martin' }";
-   *
-   * // assertions will pass
-   * assertThat(book).doesNotContainSequence(asList("A Game of ", "Shadows"));
-   * assertThat(book).doesNotContainSequence(asList("A Game of ", "George Martin"));
-   *
-   * // assertions will fail
-   * assertThat(book).doesNotContainSequence(asList("A Game of ", "Thrones"));}</code></pre>
-   *
-   * @param sequence the sequence to look for.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given values is {@code null}.
-   * @throws IllegalArgumentException if the given values is empty.
-   * @throws AssertionError           if the given {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the given {@code CharSequence} contains the given values in the given order
-   *                                  without any characters between them.
-   */
+  /// Verifies that the actual `CharSequence` does not contain the given sequence;
+  /// a sequence is defined as a group of values arranged **in the given order without any other values
+  /// between them**.
+  ///
+  /// Example:
+  /// ```java
+  /// String book = "{ 'title':'A Game of Thrones', 'author':'George Martin' }";
+  ///
+  /// // assertions will pass
+  /// assertThat(book).doesNotContainSequence(asList("A Game of ", "Shadows"));
+  /// assertThat(book).doesNotContainSequence(asList("A Game of ", "George Martin"));
+  ///
+  /// // assertions will fail
+  /// assertThat(book).doesNotContainSequence(asList("A Game of ", "Thrones"));
+  /// ```
+  ///
+  /// @param sequence the sequence to look for.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given values is `null`.
+  /// @throws IllegalArgumentException if the given values is empty.
+  /// @throws AssertionError if the given `CharSequence` is `null`.
+  /// @throws AssertionError if the given `CharSequence` contains the given values in the given order
+  ///           without any characters between them.
   public SELF doesNotContainSequence(Iterable<? extends CharSequence> sequence) {
     return executeAssertion(() -> assertDoesNotContainSequence(toArray(sequence, CharSequence.class)));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not contain the given subsequence;
-   * a subsequence is defined as a group of values arranged <b>in the given order, possibly with some values
-   * between them</b>.
-   * <p>
-   * Example:
-   * <pre><code class='java'>{@literal  String book = "{ 'title':'A Game of Thrones', 'author':'George Martin' }";
-   *
-   * // assertions will pass
-   * assertThat(book).doesNotContainSubsequence("A Game of ", "Shadows");
-   *
-   * // assertions will fail
-   * assertThat(book).doesNotContainSubsequence("A Game of ", "George Martin");
-   * assertThat(book).doesNotContainSubsequence("A Game of ", "Thrones");}</code></pre>
-   *
-   * @param subsequence the subsequence to look for.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given values is {@code null}.
-   * @throws IllegalArgumentException if the given values is empty.
-   * @throws AssertionError           if the given {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the given {@code CharSequence} contains the given values in the given order,
-   *                                  possibly with other characters between them.
-   */
+  /// Verifies that the actual `CharSequence` does not contain the given subsequence;
+  /// a subsequence is defined as a group of values arranged **in the given order, possibly with some values
+  /// between them**.
+  ///
+  /// Example:
+  /// ```java
+  /// String book = "{ 'title':'A Game of Thrones', 'author':'George Martin' }";
+  ///
+  /// // assertions will pass
+  /// assertThat(book).doesNotContainSubsequence("A Game of ", "Shadows");
+  ///
+  /// // assertions will fail
+  /// assertThat(book).doesNotContainSubsequence("A Game of ", "George Martin");
+  /// assertThat(book).doesNotContainSubsequence("A Game of ", "Thrones");
+  /// ```
+  ///
+  /// @param subsequence the subsequence to look for.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given values is `null`.
+  /// @throws IllegalArgumentException if the given values is empty.
+  /// @throws AssertionError if the given `CharSequence` is `null`.
+  /// @throws AssertionError if the given `CharSequence` contains the given values in the given order,
+  ///           possibly with other characters between them.
   public SELF doesNotContainSubsequence(CharSequence... subsequence) {
     return executeAssertion(() -> assertDoesNotContainSubsequence(subsequence));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not contain the given subsequence;
-   * a subsequence is defined as a group of values arranged <b>in the given order, possibly with some values
-   * between them</b>.
-   * <p>
-   * Example:
-   * <pre><code class='java'>{@literal  String book = "{ 'title':'A Game of Thrones', 'author':'George Martin' }";
-   *
-   * // assertions will pass
-   * assertThat(book).doesNotContainSubsequence(asList("A Game of ", "Shadows"));
-   *
-   * // assertions will fail
-   * assertThat(book).doesNotContainSubsequence(asList("A Game of ", "George Martin"));
-   * assertThat(book).doesNotContainSubsequence(asList("A Game of ", "Thrones"));}</code></pre>
-   *
-   * @param subsequence the subsequence to look for.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given values is {@code null}.
-   * @throws IllegalArgumentException if the given values is empty.
-   * @throws AssertionError           if the given {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the given {@code CharSequence} contains the given values in the given order,
-   *                                  possibly with other characters between them.
-   */
+  /// Verifies that the actual `CharSequence` does not contain the given subsequence;
+  /// a subsequence is defined as a group of values arranged **in the given order, possibly with some values
+  /// between them**.
+  ///
+  /// Example:
+  /// ```java
+  /// String book = "{ 'title':'A Game of Thrones', 'author':'George Martin' }";
+  ///
+  /// // assertions will pass
+  /// assertThat(book).doesNotContainSubsequence(asList("A Game of ", "Shadows"));
+  ///
+  /// // assertions will fail
+  /// assertThat(book).doesNotContainSubsequence(asList("A Game of ", "George Martin"));
+  /// assertThat(book).doesNotContainSubsequence(asList("A Game of ", "Thrones"));
+  /// ```
+  ///
+  /// @param subsequence the subsequence to look for.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given values is `null`.
+  /// @throws IllegalArgumentException if the given values is empty.
+  /// @throws AssertionError if the given `CharSequence` is `null`.
+  /// @throws AssertionError if the given `CharSequence` contains the given values in the given order,
+  ///           possibly with other characters between them.
   public SELF doesNotContainSubsequence(Iterable<? extends CharSequence> subsequence) {
     return executeAssertion(() -> assertDoesNotContainSubsequence(toArray(subsequence, CharSequence.class)));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not contain any of the given values, ignoring case considerations.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;Frodo&quot;).doesNotContainIgnoringCase(&quot;pippin&quot;)
-   *                    .doesNotContainIgnoringCase(&quot;Merry&quot;, &quot;sam&quot;);
-   *
-   * // assertions will fail
-   * assertThat(&quot;Frodo&quot;).doesNotContainIgnoringCase(&quot;Fro&quot;, &quot;Gimli&quot;, &quot;Legolas&quot;);
-   * assertThat(&quot;Frodo&quot;).doesNotContainIgnoringCase(&quot;fro&quot;); </code></pre>
-   *
-   * @param values the CharSequences to search for.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the given list of values is {@code null}.
-   * @throws NullPointerException     if any one of the given values is {@code null}.
-   * @throws IllegalArgumentException if the list of given values is empty.
-   * @throws AssertionError           if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError           if the actual {@code CharSequence} contains any one of the given values, ignoring case considerations.
-   * @since 3.17.0
-   */
+  /// Verifies that the actual `CharSequence` does not contain any of the given values, ignoring case considerations.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("Frodo").doesNotContainIgnoringCase("pippin")
+  ///                    .doesNotContainIgnoringCase("Merry", "sam");
+  ///
+  /// // assertions will fail
+  /// assertThat("Frodo").doesNotContainIgnoringCase("Fro", "Gimli", "Legolas");
+  /// assertThat("Frodo").doesNotContainIgnoringCase("fro");
+  /// ```
+  ///
+  /// @param values the CharSequences to search for.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given list of values is `null`.
+  /// @throws NullPointerException if any one of the given values is `null`.
+  /// @throws IllegalArgumentException if the list of given values is empty.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` contains any one of the given values, ignoring case
+  ///           considerations.
+  /// @since 3.17.0
   public SELF doesNotContainIgnoringCase(CharSequence... values) {
     return executeAssertion(() -> assertDoesNotContainIgnoringCase(values));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not contain the given regular expression.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Frodo&quot;).doesNotContainPattern(&quot;Fr.ud&quot;);
-   *
-   * // assertion will fail
-   * assertThat(&quot;Freud&quot;).doesNotContainPattern(&quot;Fr.ud&quot;);</code></pre>
-   *
-   * @param pattern the regular expression to find in the actual {@code CharSequence}.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given pattern is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the given regular expression can be found in the actual {@code CharSequence}.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual `CharSequence` does not contain the given regular expression.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Frodo").doesNotContainPattern("Fr.ud");
+  ///
+  /// // assertion will fail
+  /// assertThat("Freud").doesNotContainPattern("Fr.ud");
+  /// ```
+  ///
+  /// @param pattern the regular expression to find in the actual `CharSequence`.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given pattern is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the given regular expression can be found in the actual `CharSequence`.
+  /// @since 2.7.0 / 3.7.0
   public SELF doesNotContainPattern(CharSequence pattern) {
     return executeAssertion(() -> assertDoesNotContainPattern(pattern));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not contain the given regular expression.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Frodo&quot;).doesNotContainPattern(Pattern.compile(&quot;Fr.ud&quot;));
-   *
-   * // assertion will fail
-   * assertThat(&quot;Freud&quot;).doesNotContainPattern(Pattern.compile(&quot;Fr.ud&quot;));</code></pre>
-   *
-   * @param pattern the regular expression to find in the actual {@code CharSequence}.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given pattern is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the given regular expression can be found in the actual {@code CharSequence}.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual `CharSequence` does not contain the given regular expression.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Frodo").doesNotContainPattern(Pattern.compile("Fr.ud"));
+  ///
+  /// // assertion will fail
+  /// assertThat("Freud").doesNotContainPattern(Pattern.compile("Fr.ud"));
+  /// ```
+  ///
+  /// @param pattern the regular expression to find in the actual `CharSequence`.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given pattern is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the given regular expression can be found in the actual `CharSequence`.
+  /// @since 2.7.0 / 3.7.0
   public SELF doesNotContainPattern(Pattern pattern) {
     return executeAssertion(() -> assertDoesNotContainPattern(pattern));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} starts with the given prefix.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;Frodo&quot;).startsWith(&quot;Fro&quot;);
-   * assertThat(&quot;Gandalf the grey&quot;).startsWith(&quot;Gandalf&quot;);
-   *
-   * // assertions will fail
-   * assertThat(&quot;Frodo&quot;).startsWith(&quot;fro&quot;);
-   * assertThat(&quot;Gandalf the grey&quot;).startsWith(&quot;grey&quot;);</code></pre>
-   *
-   * @param prefix the given prefix.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given prefix is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} does not start with the given prefix.
-   */
+  /// Verifies that the actual `CharSequence` starts with the given prefix.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("Frodo").startsWith("Fro");
+  /// assertThat("Gandalf the grey").startsWith("Gandalf");
+  ///
+  /// // assertions will fail
+  /// assertThat("Frodo").startsWith("fro");
+  /// assertThat("Gandalf the grey").startsWith("grey");
+  /// ```
+  ///
+  /// @param prefix the given prefix.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given prefix is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not start with the given prefix.
   public SELF startsWith(CharSequence prefix) {
     return executeAssertion(() -> assertStartsWith(prefix));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} starts with the given prefix, ignoring case considerations.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;Gandalf the grey&quot;).startsWithIgnoringCase(&quot;Gandalf&quot;);
-   * assertThat(&quot;Gandalf the grey&quot;).startsWithIgnoringCase(&quot;gandalf&quot;);
-   *
-   * // assertion will fail
-   * assertThat(&quot;Gandalf the grey&quot;).startsWithIgnoringCase(&quot;grey&quot;);</code></pre>
-   *
-   * @param prefix the given prefix.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given prefix is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} does not start with the given prefix, ignoring case.
-   * @since 3.23.0
-   */
+  /// Verifies that the actual `CharSequence` starts with the given prefix, ignoring case considerations.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("Gandalf the grey").startsWithIgnoringCase("Gandalf");
+  /// assertThat("Gandalf the grey").startsWithIgnoringCase("gandalf");
+  ///
+  /// // assertion will fail
+  /// assertThat("Gandalf the grey").startsWithIgnoringCase("grey");
+  /// ```
+  ///
+  /// @param prefix the given prefix.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given prefix is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not start with the given prefix, ignoring case.
+  /// @since 3.23.0
   public SELF startsWithIgnoringCase(CharSequence prefix) {
     return executeAssertion(() -> assertStartsWithIgnoringCase(prefix));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not start with the given prefix.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;Frodo&quot;).doesNotStartWith(&quot;fro&quot;);
-   * assertThat(&quot;Gandalf the grey&quot;).doesNotStartWith(&quot;grey&quot;);
-   *
-   * // assertions will fail
-   * assertThat(&quot;Gandalf the grey&quot;).doesNotStartWith(&quot;Gandalf&quot;);
-   * assertThat(&quot;Frodo&quot;).doesNotStartWith(&quot;&quot;);</code></pre>
-   *
-   * @param prefix the given prefix.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given prefix is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} starts with the given prefix.
-   */
+  /// Verifies that the actual `CharSequence` does not start with the given prefix.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("Frodo").doesNotStartWith("fro");
+  /// assertThat("Gandalf the grey").doesNotStartWith("grey");
+  ///
+  /// // assertions will fail
+  /// assertThat("Gandalf the grey").doesNotStartWith("Gandalf");
+  /// assertThat("Frodo").doesNotStartWith("");
+  /// ```
+  ///
+  /// @param prefix the given prefix.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given prefix is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` starts with the given prefix.
   public SELF doesNotStartWith(CharSequence prefix) {
     return executeAssertion(() -> assertDoesNotStartWith(prefix));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not start with the given prefix, ignoring case considerations.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;Gandalf the grey&quot;).doesNotStartWithIgnoringCase(&quot;fro&quot;);
-   * assertThat(&quot;Gandalf the grey&quot;).doesNotStartWithIgnoringCase(&quot;grey&quot;);
-   *
-   * // assertions will fail
-   * assertThat(&quot;Gandalf the grey&quot;).doesNotStartWithIgnoringCase(&quot;Gandalf&quot;);
-   * assertThat(&quot;Gandalf the grey&quot;).doesNotStartWithIgnoringCase(&quot;gandalf&quot;);</code></pre>
-   *
-   * @param prefix the given prefix.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given prefix is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} starts with the given prefix, ignoring case.
-   * @since 3.23.0
-   */
+  /// Verifies that the actual `CharSequence` does not start with the given prefix, ignoring case considerations.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("Gandalf the grey").doesNotStartWithIgnoringCase("fro");
+  /// assertThat("Gandalf the grey").doesNotStartWithIgnoringCase("grey");
+  ///
+  /// // assertions will fail
+  /// assertThat("Gandalf the grey").doesNotStartWithIgnoringCase("Gandalf");
+  /// assertThat("Gandalf the grey").doesNotStartWithIgnoringCase("gandalf");
+  /// ```
+  ///
+  /// @param prefix the given prefix.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given prefix is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` starts with the given prefix, ignoring case.
+  /// @since 3.23.0
   public SELF doesNotStartWithIgnoringCase(CharSequence prefix) {
     return executeAssertion(() -> assertDoesNotStartWithIgnoringCase(prefix));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} ends with the given suffix, ignoring case considerations.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Frodo&quot;).endsWith(&quot;do&quot;);
-   *
-   * // assertion will fail
-   * assertThat(&quot;Frodo&quot;).endsWith(&quot;Fro&quot;);</code></pre>
-   *
-   * @param suffix the given suffix.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given suffix is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} does not end with the given suffix.
-   */
+  /// Verifies that the actual `CharSequence` ends with the given suffix, ignoring case considerations.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Frodo").endsWith("do");
+  ///
+  /// // assertion will fail
+  /// assertThat("Frodo").endsWith("Fro");
+  /// ```
+  ///
+  /// @param suffix the given suffix.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given suffix is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not end with the given suffix.
   public SELF endsWith(CharSequence suffix) {
     return executeAssertion(() -> assertEndsWith(suffix));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} ends with the given suffix, ignoring case considerations.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;Frodo&quot;).endsWithIgnoringCase(&quot;do&quot;);
-   * assertThat(&quot;Frodo&quot;).endsWithIgnoringCase(&quot;DO&quot;);
-   *
-   * // assertion will fail
-   * assertThat(&quot;Frodo&quot;).endsWithIgnoringCase(&quot;Fro&quot;);</code></pre>
-   *
-   * @param suffix the given suffix.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given suffix is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} does not end with the given suffix, ignoring case.
-   * @since 3.23.0
-   */
+  /// Verifies that the actual `CharSequence` ends with the given suffix, ignoring case considerations.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("Frodo").endsWithIgnoringCase("do");
+  /// assertThat("Frodo").endsWithIgnoringCase("DO");
+  ///
+  /// // assertion will fail
+  /// assertThat("Frodo").endsWithIgnoringCase("Fro");
+  /// ```
+  ///
+  /// @param suffix the given suffix.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given suffix is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not end with the given suffix, ignoring case.
+  /// @since 3.23.0
   public SELF endsWithIgnoringCase(CharSequence suffix) {
     return executeAssertion(() -> assertEndsWithIgnoringCase(suffix));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not end with the given suffix.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Frodo&quot;).doesNotEndWith(&quot;Fro&quot;);
-   *
-   * // assertions will fail
-   * assertThat(&quot;Frodo&quot;).doesNotEndWith(&quot;do&quot;);
-   * assertThat(&quot;Frodo&quot;).doesNotEndWith(&quot;&quot;);</code></pre>
-   *
-   * @param suffix the given suffix.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given suffix is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} ends with the given suffix.
-   */
+  /// Verifies that the actual `CharSequence` does not end with the given suffix.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Frodo").doesNotEndWith("Fro");
+  ///
+  /// // assertions will fail
+  /// assertThat("Frodo").doesNotEndWith("do");
+  /// assertThat("Frodo").doesNotEndWith("");
+  /// ```
+  ///
+  /// @param suffix the given suffix.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given suffix is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` ends with the given suffix.
   public SELF doesNotEndWith(CharSequence suffix) {
     return executeAssertion(() -> assertDoesNotEndWith(suffix));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not end with the given suffix, ignoring case considerations.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Frodo&quot;).doesNotEndWithIgnoringCase(&quot;Fro&quot;);
-   *
-   * // assertions will fail
-   * assertThat(&quot;Frodo&quot;).doesNotEndWithIgnoringCase(&quot;do&quot;);
-   * assertThat(&quot;Frodo&quot;).doesNotEndWithIgnoringCase(&quot;DO&quot;);</code></pre>
-   *
-   * @param suffix the given suffix.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given suffix is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} ends with the given suffix, ignoring case.
-   * @since 3.23.0
-   */
+  /// Verifies that the actual `CharSequence` does not end with the given suffix, ignoring case considerations.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Frodo").doesNotEndWithIgnoringCase("Fro");
+  ///
+  /// // assertions will fail
+  /// assertThat("Frodo").doesNotEndWithIgnoringCase("do");
+  /// assertThat("Frodo").doesNotEndWithIgnoringCase("DO");
+  /// ```
+  ///
+  /// @param suffix the given suffix.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given suffix is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` ends with the given suffix, ignoring case.
+  /// @since 3.23.0
   public SELF doesNotEndWithIgnoringCase(CharSequence suffix) {
     return executeAssertion(() -> assertDoesNotEndWithIgnoringCase(suffix));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} matches the given regular expression.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Frodo&quot;).matches(&quot;..o.o&quot;);
-   *
-   * // assertion will fail
-   * assertThat(&quot;Frodo&quot;).matches(&quot;.*d&quot;);</code></pre>
-   *
-   * @param regex the regular expression to which the actual {@code CharSequence} is to be matched.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given pattern is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} does not match the given regular expression.
-   */
+  /// Verifies that the actual `CharSequence` matches the given regular expression.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Frodo").matches("..o.o");
+  ///
+  /// // assertion will fail
+  /// assertThat("Frodo").matches(".*d");
+  /// ```
+  ///
+  /// @param regex the regular expression to which the actual `CharSequence` is to be matched.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given pattern is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not match the given regular expression.
   public SELF matches(CharSequence regex) {
     return executeAssertion(() -> assertMatches(regex));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} matches the given regular expression pattern, then accepts the given
-   * {@code Consumer<Matcher>} to do further verification on the matcher.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds:
-   * assertThat(&quot;Frodo&quot;).matchesSatisfying(&quot;..(o.o)&quot;, matcher -&gt; assertThat(matcher.group(1)).isEqualTo(&quot;odo&quot;)); </code></pre>
-   *
-   * @param regex          the regular expression to which the actual {@code CharSequence} is to be matched.
-   * @param matchSatisfies a consumer of the found match to do further verification
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given pattern is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} does not match the given regular expression.
-   */
+  /// Verifies that the actual `CharSequence` matches the given regular expression pattern, then accepts the given
+  /// `Consumer<Matcher>` to do further verification on the matcher.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat("Frodo").matchesSatisfying("..(o.o)", matcher -> assertThat(matcher.group(1)).isEqualTo("odo"));
+  /// ```
+  ///
+  /// @param regex the regular expression to which the actual `CharSequence` is to be matched.
+  /// @param matchSatisfies a consumer of the found match to do further verification
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given pattern is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not match the given regular expression.
   public SELF matchesSatisfying(CharSequence regex, Consumer<Matcher> matchSatisfies) {
     return matchesSatisfying(Pattern.compile(regex.toString()), matchSatisfies);
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not match the given regular expression.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Frodo&quot;).doesNotMatch(&quot;.*d&quot;);
-   *
-   * // assertion will fail
-   * assertThat(&quot;Frodo&quot;).doesNotMatch(&quot;..o.o&quot;);</code></pre>
-   *
-   * @param regex the regular expression to which the actual {@code CharSequence} is to be matched.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given pattern is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} matches the given regular expression.
-   */
+  /// Verifies that the actual `CharSequence` does not match the given regular expression.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Frodo").doesNotMatch(".*d");
+  ///
+  /// // assertion will fail
+  /// assertThat("Frodo").doesNotMatch("..o.o");
+  /// ```
+  ///
+  /// @param regex the regular expression to which the actual `CharSequence` is to be matched.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given pattern is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` matches the given regular expression.
   public SELF doesNotMatch(CharSequence regex) {
     return executeAssertion(() -> assertDoesNotMatch(regex));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} matches the given regular expression pattern.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Frodo&quot;).matches(Pattern.compile(&quot;..o.o&quot;));
-   *
-   * // assertion will fail
-   * assertThat(&quot;Frodo&quot;).matches(Pattern.compile(&quot;.*d&quot;));</code></pre>
-   *
-   * @param pattern the regular expression to which the actual {@code CharSequence} is to be matched.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given pattern is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} does not match the given regular expression.
-   */
+  /// Verifies that the actual `CharSequence` matches the given regular expression pattern.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Frodo").matches(Pattern.compile("..o.o"));
+  ///
+  /// // assertion will fail
+  /// assertThat("Frodo").matches(Pattern.compile(".*d"));
+  /// ```
+  ///
+  /// @param pattern the regular expression to which the actual `CharSequence` is to be matched.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given pattern is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not match the given regular expression.
   public SELF matches(Pattern pattern) {
     return executeAssertion(() -> assertMatches(pattern));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} matches the given regular expression pattern, then accepts the given
-   * {@code Consumer<Matcher>} to do further verification on the matcher.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Pattern pattern = Pattern.compile("..(o.o)");
-   *
-   * // assertion succeeds:
-   * assertThat(&quot;Frodo&quot;).matchesSatisfying(pattern, matcher -&gt; assertThat(matcher.group(1)).isEqualTo(&quot;odo&quot;)); </code></pre>
-   *
-   * @param pattern        the regular expression to which the actual {@code CharSequence} is to be matched.
-   * @param matchSatisfies a consumer of the found match to do further verification
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given pattern is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} does not match the given regular expression.
-   */
+  /// Verifies that the actual `CharSequence` matches the given regular expression pattern, then accepts the given
+  /// `Consumer<Matcher>` to do further verification on the matcher.
+  ///
+  /// Example:
+  /// ```java
+  /// Pattern pattern = Pattern.compile("..(o.o)");
+  ///
+  /// // assertion succeeds:
+  /// assertThat("Frodo").matchesSatisfying(pattern, matcher -> assertThat(matcher.group(1)).isEqualTo("odo"));
+  /// ```
+  ///
+  /// @param pattern the regular expression to which the actual `CharSequence` is to be matched.
+  /// @param matchSatisfies a consumer of the found match to do further verification
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given pattern is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the actual `CharSequence` does not match the given regular expression.
   public SELF matchesSatisfying(Pattern pattern, Consumer<Matcher> matchSatisfies) {
     return executeAssertion(() -> {
       Matcher matcher = pattern.matcher(actual);
@@ -1463,24 +1495,20 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     return executeAssertion(() -> assertDoesNotMatch(pattern));
   }
 
-  /**
-   * Do not use this method.
-   *
-   * @throws UnsupportedOperationException if this method is called.
-   * @deprecated Custom element Comparator is not supported for CharSequence comparison.
-   */
+  /// Do not use this method.
+  ///
+  /// @throws UnsupportedOperationException if this method is called.
+  /// @deprecated Custom element Comparator is not supported for CharSequence comparison.
   @Override
   @Deprecated
   public final SELF usingElementComparator(Comparator<? super Character> customComparator) {
     throw new UnsupportedOperationException("custom element Comparator is not supported for CharSequence comparison");
   }
 
-  /**
-   * Do not use this method.
-   *
-   * @throws UnsupportedOperationException if this method is called.
-   * @deprecated Custom element Comparator is not supported for CharSequence comparison.
-   */
+  /// Do not use this method.
+  ///
+  /// @throws UnsupportedOperationException if this method is called.
+  /// @deprecated Custom element Comparator is not supported for CharSequence comparison.
   @Override
   @Deprecated
   public final SELF usingDefaultElementComparator() {
@@ -1549,157 +1577,155 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is equal to the given one, ignoring whitespace differences
-   * <p>
-   * Examples :
-   * <pre><code class='java'> // assertions will pass
-   * assertThat("Game of Thrones").isEqualToIgnoringWhitespace("Game   of   Thrones")
-   *                              .isEqualToIgnoringWhitespace("  Game of   Thrones  ")
-   *                              .isEqualToIgnoringWhitespace("  Game of Thrones  ")
-   *                              .isEqualToIgnoringWhitespace("Gameof      Thrones")
-   *                              .isEqualToIgnoringWhitespace("Game of\tThrones")
-   *                              .isEqualToIgnoringWhitespace("GameofThrones");
-   *
-   * // assertion will fail
-   * assertThat("Game of Thrones").isEqualToIgnoringWhitespace("Game OF Thrones");</code></pre>
-   * <p>
-   * This assertion behavior has changed in 2.8.0 to really ignore all whitespaces,
-   * the old behaviour has been kept in the better named {@link #isEqualToNormalizingWhitespace(CharSequence)}.
-   *
-   * @param expected the given {@code CharSequence} to compare the actual {@code CharSequence} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not equal ignoring whitespace differences to the given
-   *                        one.
-   */
+  /// Verifies that the actual `CharSequence` is equal to the given one, ignoring whitespace differences
+  ///
+  /// Examples :
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("Game of Thrones").isEqualToIgnoringWhitespace("Game   of   Thrones")
+  ///                              .isEqualToIgnoringWhitespace("  Game of   Thrones  ")
+  ///                              .isEqualToIgnoringWhitespace("  Game of Thrones  ")
+  ///                              .isEqualToIgnoringWhitespace("Gameof      Thrones")
+  ///                              .isEqualToIgnoringWhitespace("Game of\tThrones")
+  ///                              .isEqualToIgnoringWhitespace("GameofThrones");
+  ///
+  /// // assertion will fail
+  /// assertThat("Game of Thrones").isEqualToIgnoringWhitespace("Game OF Thrones");
+  /// ```
+  ///
+  /// This assertion behavior has changed in 2.8.0 to really ignore all whitespaces,
+  /// the old behaviour has been kept in the better named [#isEqualToNormalizingWhitespace(CharSequence)].
+  ///
+  /// @param expected the given `CharSequence` to compare the actual `CharSequence` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not equal ignoring whitespace differences to the given
+  ///           one.
   public SELF isEqualToIgnoringWhitespace(CharSequence expected) {
     return executeAssertion(() -> assertEqualsIgnoringWhitespace(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is not equal to the given one, ignoring whitespace differences.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot; my\tfoo bar &quot;).isNotEqualToIgnoringWhitespace(&quot;myfoo&quot;);
-   * assertThat(&quot; my\tfoo&quot;).isNotEqualToIgnoringWhitespace(&quot; my bar&quot;);
-   *
-   * // assertions will fail
-   * assertThat(&quot;my      foo bar&quot;).isNotEqualToIgnoringWhitespace(&quot;my foo bar&quot;);
-   * assertThat(&quot;  my foo bar  &quot;).isNotEqualToIgnoringWhitespace(&quot;my foo bar&quot;);
-   * assertThat(&quot; my     foo bar &quot;).isNotEqualToIgnoringWhitespace(&quot;my foo bar&quot;);
-   * assertThat(&quot; my\tfoo bar &quot;).isNotEqualToIgnoringWhitespace(&quot; my foo bar&quot;);
-   * assertThat(&quot;my foo bar&quot;).isNotEqualToIgnoringWhitespace(&quot;   my foo bar   &quot;);
-   * </code></pre>
-   *
-   * @param expected the given {@code CharSequence} to compare the actual {@code CharSequence} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is equal ignoring whitespace differences to the given
-   *                        one.
-   */
+  /// Verifies that the actual `CharSequence` is not equal to the given one, ignoring whitespace differences.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(" my\tfoo bar ").isNotEqualToIgnoringWhitespace("myfoo");
+  /// assertThat(" my\tfoo").isNotEqualToIgnoringWhitespace(" my bar");
+  ///
+  /// // assertions will fail
+  /// assertThat("my      foo bar").isNotEqualToIgnoringWhitespace("my foo bar");
+  /// assertThat("  my foo bar  ").isNotEqualToIgnoringWhitespace("my foo bar");
+  /// assertThat(" my     foo bar ").isNotEqualToIgnoringWhitespace("my foo bar");
+  /// assertThat(" my\tfoo bar ").isNotEqualToIgnoringWhitespace(" my foo bar");
+  /// assertThat("my foo bar").isNotEqualToIgnoringWhitespace("   my foo bar   ");
+  /// ```
+  ///
+  /// @param expected the given `CharSequence` to compare the actual `CharSequence` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is equal ignoring whitespace differences to the given
+  ///           one.
   public SELF isNotEqualToIgnoringWhitespace(CharSequence expected) {
     return executeAssertion(() -> assertNotEqualsIgnoringWhitespace(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is equal to the given one, after the whitespace
-   * of both strings has been normalized.<br>
-   * To be exact, the following rules are applied:
-   * <ul>
-   * <li>all leading and trailing whitespace of both actual and expected strings are ignored</li>
-   * <li>any remaining whitespace (including non-breaking spaces), appearing within either string, is collapsed to a single space before comparison</li>
-   * </ul>
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat("Game of Thrones").isEqualToNormalizingWhitespace("Game   of   Thrones")
-   *                              .isEqualToNormalizingWhitespace("Game of     Thrones")
-   *                              .isEqualToNormalizingWhitespace("Game     of Thrones")
-   *                              .isEqualToNormalizingWhitespace("  Game of Thrones  ")
-   *                              .isEqualToNormalizingWhitespace("  Game of   Thrones  ")
-   *                              .isEqualToNormalizingWhitespace("Game of\tThrones")
-   *                              .isEqualToNormalizingWhitespace("Game of Thrones");
-   *                              .isEqualToNormalizingWhitespace("Game\u00A0of Thrones");
-   *
-   * // assertions will fail
-   * assertThat("Game of Thrones").isEqualToNormalizingWhitespace("Game ofThrones");
-   * assertThat("Game of Thrones").isEqualToNormalizingWhitespace("Gameo fThrones");
-   * assertThat("Game of Thrones").isEqualToNormalizingWhitespace("Gameof Thrones");</code></pre>
-   *
-   * @param expected the given {@code CharSequence} to compare the actual {@code CharSequence} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not equal to the given one
-   *                        after whitespace has been normalized.
-   * @since 2.8.0 / 3.8.0
-   */
+  /// Verifies that the actual `CharSequence` is equal to the given one, after the whitespace
+  /// of both strings has been normalized.
+  /// To be exact, the following rules are applied:
+  ///
+  /// - all leading and trailing whitespace of both actual and expected strings are ignored
+  /// - any remaining whitespace (including non-breaking spaces), appearing within either string, is collapsed to a
+  ///   single space before comparison
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("Game of Thrones").isEqualToNormalizingWhitespace("Game   of   Thrones")
+  ///                              .isEqualToNormalizingWhitespace("Game of     Thrones")
+  ///                              .isEqualToNormalizingWhitespace("Game     of Thrones")
+  ///                              .isEqualToNormalizingWhitespace("  Game of Thrones  ")
+  ///                              .isEqualToNormalizingWhitespace("  Game of   Thrones  ")
+  ///                              .isEqualToNormalizingWhitespace("Game of\tThrones")
+  ///                              .isEqualToNormalizingWhitespace("Game of Thrones");
+  ///                              .isEqualToNormalizingWhitespace("Game\u00A0of Thrones");
+  ///
+  /// // assertions will fail
+  /// assertThat("Game of Thrones").isEqualToNormalizingWhitespace("Game ofThrones");
+  /// assertThat("Game of Thrones").isEqualToNormalizingWhitespace("Gameo fThrones");
+  /// assertThat("Game of Thrones").isEqualToNormalizingWhitespace("Gameof Thrones");
+  /// ```
+  ///
+  /// @param expected the given `CharSequence` to compare the actual `CharSequence` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not equal to the given one
+  ///           after whitespace has been normalized.
+  /// @since 2.8.0 / 3.8.0
   public SELF isEqualToNormalizingWhitespace(CharSequence expected) {
     return executeAssertion(() -> assertEqualsNormalizingWhitespace(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is not equal to the given one, after the whitespace
-   * of both strings has been normalized.<br>
-   * To be exact, the following rules are applied:
-   * <ul>
-   * <li>all leading and trailing whitespace of both actual and expected strings are ignored</li>
-   * <li>any remaining whitespace (including non-breaking spaces), appearing within either string, is collapsed to a single space before comparison</li>
-   * </ul>
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot; my\tfoo&quot;).isNotEqualToNormalizingWhitespace(&quot; my bar&quot;);
-   * assertThat(&quot; my\tfoo bar &quot;).isNotEqualToNormalizingWhitespace(&quot; my foobar&quot;);
-   *
-   * // assertions will fail
-   * assertThat(&quot;my      foo bar&quot;).isNotEqualToNormalizingWhitespace(&quot;my foo bar&quot;);
-   * assertThat(&quot;  my foo bar  &quot;).isNotEqualToNormalizingWhitespace(&quot;my foo bar&quot;);
-   * assertThat(&quot; my     foo bar &quot;).isNotEqualToNormalizingWhitespace(&quot;my foo bar&quot;);
-   * assertThat(&quot; my\tfoo bar &quot;).isNotEqualToNormalizingWhitespace(&quot; my foo bar&quot;);
-   * assertThat(&quot;my foo bar&quot;).isNotEqualToNormalizingWhitespace(&quot;   my foo bar   &quot;);
-   * </code></pre>
-   *
-   * @param expected the given {@code CharSequence} to compare the actual {@code CharSequence} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is equal to the given one
-   *                        after whitespace has been normalized.
-   * @since 2.8.0 / 3.8.0
-   */
+  /// Verifies that the actual `CharSequence` is not equal to the given one, after the whitespace
+  /// of both strings has been normalized.
+  /// To be exact, the following rules are applied:
+  ///
+  /// - all leading and trailing whitespace of both actual and expected strings are ignored
+  /// - any remaining whitespace (including non-breaking spaces), appearing within either string, is collapsed to a
+  ///   single space before comparison
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(" my\tfoo").isNotEqualToNormalizingWhitespace(" my bar");
+  /// assertThat(" my\tfoo bar ").isNotEqualToNormalizingWhitespace(" my foobar");
+  ///
+  /// // assertions will fail
+  /// assertThat("my      foo bar").isNotEqualToNormalizingWhitespace("my foo bar");
+  /// assertThat("  my foo bar  ").isNotEqualToNormalizingWhitespace("my foo bar");
+  /// assertThat(" my     foo bar ").isNotEqualToNormalizingWhitespace("my foo bar");
+  /// assertThat(" my\tfoo bar ").isNotEqualToNormalizingWhitespace(" my foo bar");
+  /// assertThat("my foo bar").isNotEqualToNormalizingWhitespace("   my foo bar   ");
+  /// ```
+  ///
+  /// @param expected the given `CharSequence` to compare the actual `CharSequence` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is equal to the given one
+  ///           after whitespace has been normalized.
+  /// @since 2.8.0 / 3.8.0
   public SELF isNotEqualToNormalizingWhitespace(CharSequence expected) {
     return executeAssertion(() -> assertNotEqualsNormalizingWhitespace(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is equal to the given one, after the punctuation
-   * of both strings has been normalized.
-   * <p>
-   * To be exact, the following rules are applied:
-   * <ul>
-   * <li>All punctuation of actual and expected strings are ignored and whitespaces (including non-breaking spaces) are normalized</li>
-   * <li>Punctuation is any of the following character <b>{@code !"#$%&'()*+,-./:;<=>?@[\]^_`{|}~}</b></li>
-   * </ul>
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat("Game'of'Thrones").isEqualToNormalizingPunctuationAndWhitespace("GameofThrones")
-   * assertThat("Game of Throne's").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones")
-   * assertThat(":Game of Thrones:").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones")
-   * assertThat(":Game-of-Thrones:").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones")
-   * assertThat("Game of Thrones?").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones")
-   * assertThat("Game of Thrones!!!").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones")
-   * assertThat("Game of  {{(!)}}    Thrones!!!").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones")
-   * assertThat("{(Game)-(of)-(Thrones)!!!}").isEqualToNormalizingPunctuationAndWhitespace("GameofThrones");
-   *
-   * // assertions will fail
-   * assertThat("Game-of-Thrones").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones");
-   * assertThat("{Game:of:Thrones}").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones");
-   * assertThat("{(Game)-(of)-(Thrones)!!!}").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones");</code></pre>
-   *
-   * @param expected the given {@code CharSequence} to compare the actual {@code CharSequence} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not equal to the given one
-   *                        after punctuation have been normalized.
-   * @since 3.16.0
-   */
+  /// Verifies that the actual `CharSequence` is equal to the given one, after the punctuation
+  /// of both strings has been normalized.
+  ///
+  /// To be exact, the following rules are applied:
+  ///
+  /// - All punctuation of actual and expected strings are ignored and whitespaces (including non-breaking spaces) are
+  ///   normalized
+  /// - Punctuation is any of the following character **`` !"#$%&'()*+,-./:;<=>?@[\]^_`{|}~ ``**
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("Game'of'Thrones").isEqualToNormalizingPunctuationAndWhitespace("GameofThrones")
+  /// assertThat("Game of Throne's").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones")
+  /// assertThat(":Game of Thrones:").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones")
+  /// assertThat(":Game-of-Thrones:").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones")
+  /// assertThat("Game of Thrones?").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones")
+  /// assertThat("Game of Thrones!!!").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones")
+  /// assertThat("Game of  {{(!)}}    Thrones!!!").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones")
+  /// assertThat("{(Game)-(of)-(Thrones)!!!}").isEqualToNormalizingPunctuationAndWhitespace("GameofThrones");
+  ///
+  /// // assertions will fail
+  /// assertThat("Game-of-Thrones").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones");
+  /// assertThat("{Game:of:Thrones}").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones");
+  /// assertThat("{(Game)-(of)-(Thrones)!!!}").isEqualToNormalizingPunctuationAndWhitespace("Game of Thrones");
+  /// ```
+  ///
+  /// @param expected the given `CharSequence` to compare the actual `CharSequence` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not equal to the given one
+  ///           after punctuation have been normalized.
+  /// @since 3.16.0
   public SELF isEqualToNormalizingPunctuationAndWhitespace(CharSequence expected) {
     return executeAssertion(() -> assertEqualsNormalizingPunctuationAndWhitespace(expected));
   }
@@ -1724,82 +1750,82 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     return executeAssertion(() -> assertIsSubstringOf(sequence));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains the given regular expression.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Frodo&quot;).containsPattern(&quot;Fr.d&quot;);
-   *
-   * // assertion will fail
-   * assertThat(&quot;Frodo&quot;).containsPattern(&quot;Frodod&quot;);</code></pre>
-   *
-   * @param regex the regular expression to find in the actual {@code CharSequence}.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given pattern is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the given regular expression cannot be found in the actual {@code CharSequence}.
-   */
+  /// Verifies that the actual `CharSequence` contains the given regular expression.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Frodo").containsPattern("Fr.d");
+  ///
+  /// // assertion will fail
+  /// assertThat("Frodo").containsPattern("Frodod");
+  /// ```
+  ///
+  /// @param regex the regular expression to find in the actual `CharSequence`.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given pattern is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the given regular expression cannot be found in the actual `CharSequence`.
   public SELF containsPattern(CharSequence regex) {
     return executeAssertion(() -> assertContainsPattern(regex));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains the given regular expression pattern, then accepts the given
-   * {@code Consumer<Matcher>} for further verification on the matcher.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // assertion succeeds:
-   * assertThat(&quot;Frodo&quot;).containsPatternSatisfying(&quot;.o(.o)&quot;, matcher -&gt; assertThat(matcher.group(1)).isEqualTo(&quot;do&quot;)); </code></pre>
-   *
-   * @param regex          the regular expression to find in the actual {@code CharSequence}.
-   * @param matchSatisfies a consumer for further verifying the Matcher.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given pattern is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the given regular expression cannot be found in the actual {@code CharSequence}.
-   */
+  /// Verifies that the actual `CharSequence` contains the given regular expression pattern, then accepts the given
+  /// `Consumer<Matcher>` for further verification on the matcher.
+  ///
+  /// Example :
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat("Frodo").containsPatternSatisfying(".o(.o)", matcher -> assertThat(matcher.group(1)).isEqualTo("do"));
+  /// ```
+  ///
+  /// @param regex the regular expression to find in the actual `CharSequence`.
+  /// @param matchSatisfies a consumer for further verifying the Matcher.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given pattern is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the given regular expression cannot be found in the actual `CharSequence`.
   public SELF containsPatternSatisfying(CharSequence regex, Consumer<Matcher> matchSatisfies) {
     return containsPatternSatisfying(Pattern.compile(regex.toString()), matchSatisfies);
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains the given regular expression pattern.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Frodo&quot;).containsPattern(Pattern.compile(&quot;Fr.d&quot;));
-   *
-   * // assertion will fail
-   * assertThat(&quot;Frodo&quot;).containsPattern(Pattern.compile(&quot;Frodod&quot;));</code></pre>
-   *
-   * @param pattern the regular expression to find in the actual {@code CharSequence}.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given pattern is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the given regular expression cannot be found in the actual {@code CharSequence}.
-   */
+  /// Verifies that the actual `CharSequence` contains the given regular expression pattern.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Frodo").containsPattern(Pattern.compile("Fr.d"));
+  ///
+  /// // assertion will fail
+  /// assertThat("Frodo").containsPattern(Pattern.compile("Frodod"));
+  /// ```
+  ///
+  /// @param pattern the regular expression to find in the actual `CharSequence`.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given pattern is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the given regular expression cannot be found in the actual `CharSequence`.
   public SELF containsPattern(Pattern pattern) {
     return executeAssertion(() -> assertContainsPattern(pattern));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} contains the given regular expression pattern, then accepts the given
-   * {@code Consumer<Matcher>} for further verification on the matcher.
-   * <p>
-   * Example :
-   * <pre><code class='java'> Pattern pattern = Pattern.compile(&quot;.o(.o)&quot;);
-   *
-   * // assertion succeeds:
-   * assertThat(&quot;Frodo&quot;).containsPatternSatisfying(pattern, matcher -&gt; assertThat(matcher.group(1)).isEqualTo(&quot;do&quot;)); </code></pre>
-   *
-   * @param pattern        the regular expression to find in the actual {@code CharSequence}.
-   * @param matchSatisfies a consumer for further verifying the Matcher.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given pattern is {@code null}.
-   * @throws AssertionError       if the actual {@code CharSequence} is {@code null}.
-   * @throws AssertionError       if the given regular expression cannot be found in the actual {@code CharSequence}.
-   */
+  /// Verifies that the actual `CharSequence` contains the given regular expression pattern, then accepts the given
+  /// `Consumer<Matcher>` for further verification on the matcher.
+  ///
+  /// Example :
+  /// ```java
+  /// Pattern pattern = Pattern.compile(".o(.o)");
+  ///
+  /// // assertion succeeds:
+  /// assertThat("Frodo").containsPatternSatisfying(pattern, matcher -> assertThat(matcher.group(1)).isEqualTo("do"));
+  /// ```
+  ///
+  /// @param pattern the regular expression to find in the actual `CharSequence`.
+  /// @param matchSatisfies a consumer for further verifying the Matcher.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given pattern is `null`.
+  /// @throws AssertionError if the actual `CharSequence` is `null`.
+  /// @throws AssertionError if the given regular expression cannot be found in the actual `CharSequence`.
   public SELF containsPatternSatisfying(Pattern pattern, Consumer<Matcher> matchSatisfies) {
     return executeAssertion(() -> {
       Matcher matcher = pattern.matcher(actual);
@@ -1808,50 +1834,54 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     });
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is equals to another
-   * {@code CharSequence} after normalizing new line characters
-   * (i.e. '\r\n' == '\n').
-   * <p>
-   * This assertion succeeds:
-   * <pre><code class='java'> String bookName = &quot;Lord of the Rings\r\n&quot;;
-   * assertThat(bookName).isEqualToNormalizingNewlines(&quot;Lord of the Rings\n&quot;);</code></pre>
-   * <p>
-   * Whereas this assertion fails:
-   * <pre><code class='java'> String singleLine = &quot;\n&quot;;
-   * assertThat(singleLine).isEqualToNormalizingNewlines(&quot;&quot;);</code></pre>
-   *
-   * @param expected the given {@code CharSequence} to compare the actual {@code CharSequence} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} and the given {@code CharSequence} are different
-   *                        after new lines are normalized.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual `CharSequence` is equals to another
+  /// `CharSequence` after normalizing new line characters
+  /// (i.e. '\\r\\n' == '\\n').
+  ///
+  /// This assertion succeeds:
+  /// ```java
+  /// String bookName = "Lord of the Rings\r\n";
+  /// assertThat(bookName).isEqualToNormalizingNewlines("Lord of the Rings\n");
+  /// ```
+  ///
+  /// Whereas this assertion fails:
+  /// ```java
+  /// String singleLine = "\n";
+  /// assertThat(singleLine).isEqualToNormalizingNewlines("");
+  /// ```
+  ///
+  /// @param expected the given `CharSequence` to compare the actual `CharSequence` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` and the given `CharSequence` are different
+  ///           after new lines are normalized.
+  /// @since 2.7.0 / 3.7.0
   public SELF isEqualToNormalizingNewlines(CharSequence expected) {
     return executeAssertion(() -> assertIsEqualToNormalizingNewlines(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is equal to the given one after both strings newlines (\n, \r\n) have been removed.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat("Some textWith new lines").isEqualToIgnoringNewlines("Some text\nWith new lines")
-   *                                      .isEqualToIgnoringNewlines("Some text\r\nWith new lines")
-   *                                      .isEqualToIgnoringNewlines("Some text\n\nWith new lines");
-   *
-   * assertThat("Some text\nWith new lines").isEqualToIgnoringNewlines("Some text\nWith new lines")
-   *                                        .isEqualToIgnoringNewlines("Some text\r\nWith new lines")
-   *                                        .isEqualToIgnoringNewlines("Some text\n\nWith new lines");
-   *
-   * // assertions will fail
-   * assertThat("Some text\nWith new lines").isEqualToIgnoringNewlines("Some text With new lines");
-   * assertThat("Some text\r\nWith new lines").isEqualToIgnoringNewlines("Some text With new lines");</code></pre>
-   *
-   * @param expected the given {@code CharSequence} to compare the actual {@code CharSequence} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not equal to the given one after new lines have been removed.
-   */
+  /// Verifies that the actual `CharSequence` is equal to the given one after both strings newlines (\\n, \\r\\n) have
+  /// been removed.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("Some textWith new lines").isEqualToIgnoringNewlines("Some text\nWith new lines")
+  ///                                      .isEqualToIgnoringNewlines("Some text\r\nWith new lines")
+  ///                                      .isEqualToIgnoringNewlines("Some text\n\nWith new lines");
+  ///
+  /// assertThat("Some text\nWith new lines").isEqualToIgnoringNewlines("Some text\nWith new lines")
+  ///                                        .isEqualToIgnoringNewlines("Some text\r\nWith new lines")
+  ///                                        .isEqualToIgnoringNewlines("Some text\n\nWith new lines");
+  ///
+  /// // assertions will fail
+  /// assertThat("Some text\nWith new lines").isEqualToIgnoringNewlines("Some text With new lines");
+  /// assertThat("Some text\r\nWith new lines").isEqualToIgnoringNewlines("Some text With new lines");
+  /// ```
+  ///
+  /// @param expected the given `CharSequence` to compare the actual `CharSequence` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not equal to the given one after new lines have been
+  ///           removed.
   public SELF isEqualToIgnoringNewlines(CharSequence expected) {
     return executeAssertion(() -> assertIsEqualToIgnoringNewlines(expected));
   }
@@ -2019,26 +2049,26 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     });
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is ASCII by checking it against the {@code \p{ASCII}+} regex pattern
-   * POSIX character classes (US-ASCII only).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;lego&quot;).isASCII();
-   * assertThat(&quot;a1&quot;).isASCII();
-   * assertThat(&quot;L3go&quot;).isASCII();
-   *
-   * // assertions will fail
-   * assertThat(&quot;&quot;).isASCII();
-   * assertThat(&quot;♪&quot;).isASCII();
-   * assertThat(&quot;⌃&quot;).isASCII();
-   * assertThat(&quot;L3go123⌃00abc&quot;).isASCII();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not ASCII.
-   * @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html">java.util.regex.Pattern</a>
-   */
+  /// Verifies that the actual `CharSequence` is ASCII by checking it against the `\p{ASCII}+` regex pattern
+  /// POSIX character classes (US-ASCII only).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("lego").isASCII();
+  /// assertThat("a1").isASCII();
+  /// assertThat("L3go").isASCII();
+  ///
+  /// // assertions will fail
+  /// assertThat("").isASCII();
+  /// assertThat("♪").isASCII();
+  /// assertThat("⌃").isASCII();
+  /// assertThat("L3go123⌃00abc").isASCII();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not ASCII.
+  /// @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html">java.util.regex.Pattern</a>
   public SELF isASCII() {
     return executeAssertion(() -> {
       isNotNull();

@@ -17,12 +17,10 @@ package org.assertj.core.api;
 
 import org.assertj.core.annotation.CheckReturnValue;
 
-/**
- * Base class for file size assertions.
- *
- * @param <ORIGIN> originating file assertion
- * @since 3.22.0
- */
+/// Base class for file size assertions.
+///
+/// @param <ORIGIN> originating file assertion
+/// @since 3.22.0
 public abstract class AbstractFileSizeAssert<ORIGIN extends AbstractFileAssert<ORIGIN>>
     extends AbstractLongAssert<AbstractFileSizeAssert<ORIGIN>> {
 
@@ -36,42 +34,38 @@ public abstract class AbstractFileSizeAssert<ORIGIN extends AbstractFileAssert<O
     this(originAssert, originAssert.actual.length());
   }
 
-  /**
-   * Creates a file size assertion without an origin assertion.
-   *
-   * @param actualFileSize the actual file size
-   * @param selfType the type of the concrete assertion
-   * @deprecated use {@link #AbstractFileSizeAssert(AbstractFileAssert)} instead.
-   */
+  /// Creates a file size assertion without an origin assertion.
+  ///
+  /// @param actualFileSize the actual file size
+  /// @param selfType the type of the concrete assertion
+  /// @deprecated use [#AbstractFileSizeAssert(AbstractFileAssert)] instead.
   @Deprecated
   protected AbstractFileSizeAssert(Long actualFileSize, Class<?> selfType) {
     super(actualFileSize, selfType);
     this.originAssert = null;
   }
 
-  /**
-   * Creates a file size assertion with the given origin and size.
-   *
-   * @param originAssert the origin file assertion
-   * @param actualFileSize the actual file size
-   */
+  /// Creates a file size assertion with the given origin and size.
+  ///
+  /// @param originAssert the origin file assertion
+  /// @param actualFileSize the actual file size
   protected AbstractFileSizeAssert(AbstractFileAssert<ORIGIN> originAssert, Long actualFileSize) {
     super(actualFileSize, AbstractFileSizeAssert.class);
     this.originAssert = originAssert;
   }
 
-  /**
-   * Returns to the origin {@link AbstractFileAssert} instance that initiated the navigation.
-   * <p>
-   * Example:
-   * <pre><code class='java'> File file = File.createTempFile(&quot;tmp&quot;, &quot;bin&quot;);
-   * Files.write(file.toPath(), new byte[] {1, 1});
-   *
-   * assertThat(file).size().isGreaterThan(1L).isLessThan(5L)
-   *                 .returnToFile().hasBinaryContent(new byte[] {1, 1});</code></pre>
-   *
-   * @return the origin {@link AbstractFileAssert} instance.
-   */
+  /// Returns to the origin [AbstractFileAssert] instance that initiated the navigation.
+  ///
+  /// Example:
+  /// ```java
+  /// File file = File.createTempFile("tmp", "bin");
+  /// Files.write(file.toPath(), new byte[] { 1, 1 });
+  ///
+  /// assertThat(file).size().isGreaterThan(1L).isLessThan(5L)
+  ///                 .returnToFile().hasBinaryContent(new byte[] { 1, 1 });
+  /// ```
+  ///
+  /// @return the origin [AbstractFileAssert] instance.
   @CheckReturnValue
   public AbstractFileAssert<ORIGIN> returnToFile() {
     return originAssert;

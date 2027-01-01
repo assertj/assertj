@@ -25,44 +25,40 @@ import java.util.regex.Matcher;
 
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Assertions for {@link java.util.regex.Matcher}
- *
- * @param <SELF>  the "self" type of this assertion class.
- * @author Jiashu Zhang
- */
+/// Assertions for [java.util.regex.Matcher]
+///
+/// @author Jiashu Zhang
+/// @param <SELF> the "self" type of this assertion class.
 public abstract class AbstractMatcherAssert<SELF extends AbstractMatcherAssert<SELF>>
     extends AbstractAssertWithComparator<SELF, Matcher> {
 
-  /**
-   * Creates a new {@link Matcher} assertion.
-   *
-   * @param actual the actual matcher to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [Matcher] assertion.
+  ///
+  /// @param actual the actual matcher to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractMatcherAssert(Matcher actual, Class<?> selfType) {
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the Matcher matches.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * Pattern pattern = Pattern.compile("a*");
-   * Matcher matcher = pattern.matcher("aaa");
-   * assertThat(matcher).matches();
-   *
-   * // Assertion fails:
-   * Pattern pattern = Pattern.compile("a*");
-   * Matcher matcher = pattern.matcher("abc");
-   * assertThat(matcher).matches();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if actual does not match.
-   * @throws AssertionError if actual is null.
-   * @since 3.23.0
-   */
+  /// Verifies that the Matcher matches.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// Pattern pattern = Pattern.compile("a*");
+  /// Matcher matcher = pattern.matcher("aaa");
+  /// assertThat(matcher).matches();
+  ///
+  /// // Assertion fails:
+  /// Pattern pattern = Pattern.compile("a*");
+  /// Matcher matcher = pattern.matcher("abc");
+  /// assertThat(matcher).matches();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if actual does not match.
+  /// @throws AssertionError if actual is null.
+  /// @since 3.23.0
   public SELF matches() {
     return executeAssertion(() -> {
       isNotNull();
@@ -72,24 +68,25 @@ public abstract class AbstractMatcherAssert<SELF extends AbstractMatcherAssert<S
     });
   }
 
-  /**
-   * Verifies that the {@link Matcher} under test matches, and has the specified group, and allows to perform assertions on the input subsequence captured by the given group
-   * <p>
-   * Example:
-   * <pre><code class='java'> Matcher matcher = Pattern.compile("Assert(.)").matcher("AssertJ");
-   *
-   * // Assertion succeeds:
-   * assertThat(matcher).group(1).isEqualTo("J");
-   *
-   * // Assertions fail:
-   * assertThat(matcher).group(1).isEqualTo("X");
-   * assertThat(matcher).group(2).isEqualTo("J"); </code></pre>
-   *
-   * @param groupIndex The index of a capturing group
-   * @return a new {@link Assert} instance for assertions chaining on the captured subsequence
-   * @throws AssertionError if actual {@link Matcher} does not match or is null, or if the capture group does not exist
-   * @since 4.0.0
-   */
+  /// Verifies that the [Matcher] under test matches, and has the specified group, and allows to perform assertions on
+  /// the input subsequence captured by the given group
+  ///
+  /// Example:
+  /// ```java
+  /// Matcher matcher = Pattern.compile("Assert(.)").matcher("AssertJ");
+  ///
+  /// // Assertion succeeds:
+  /// assertThat(matcher).group(1).isEqualTo("J");
+  ///
+  /// // Assertions fail:
+  /// assertThat(matcher).group(1).isEqualTo("X");
+  /// assertThat(matcher).group(2).isEqualTo("J");
+  /// ```
+  ///
+  /// @param groupIndex The index of a capturing group
+  /// @return a new [Assert] instance for assertions chaining on the captured subsequence
+  /// @throws AssertionError if actual [Matcher] does not match or is null, or if the capture group does not exist
+  /// @since 4.0.0
   public AbstractStringAssert<?> group(int groupIndex) {
     return executeAssertionNavigation(() -> {
       matches();
@@ -97,24 +94,25 @@ public abstract class AbstractMatcherAssert<SELF extends AbstractMatcherAssert<S
     }, StringAssert::nullStringAssert);
   }
 
-  /**
-   * Verifies that the {@link Matcher} under test matches, and has the specified group, and allows to perform assertions on the input subsequence captured by the given group
-   * <p>
-   * Example:
-   * <pre><code class='java'> Matcher matcher = Pattern.compile("Assert(?&lt;g1&gt;.)").matcher("AssertJ");
-   *
-   * // Assertion succeeds:
-   * assertThat(matcher).group("g1").isEqualTo("J");
-   *
-   * // Assertions fail:
-   * assertThat(matcher).group("g1").isEqualTo("X");
-   * assertThat(matcher).group("g2").isEqualTo("J"); </code></pre>
-   *
-   * @param groupName The name of a named capturing group
-   * @return a new {@link Assert} instance for assertions chaining on the captured subsequence
-   * @throws AssertionError if actual {@link Matcher} does not match or is null, or if the capture group does not exist
-   * @since 4.0.0
-   */
+  /// Verifies that the [Matcher] under test matches, and has the specified group, and allows to perform assertions on
+  /// the input subsequence captured by the given group
+  ///
+  /// Example:
+  /// ```java
+  /// Matcher matcher = Pattern.compile("Assert(?<g1>.)").matcher("AssertJ");
+  ///
+  /// // Assertion succeeds:
+  /// assertThat(matcher).group("g1").isEqualTo("J");
+  ///
+  /// // Assertions fail:
+  /// assertThat(matcher).group("g1").isEqualTo("X");
+  /// assertThat(matcher).group("g2").isEqualTo("J");
+  /// ```
+  ///
+  /// @param groupName The name of a named capturing group
+  /// @return a new [Assert] instance for assertions chaining on the captured subsequence
+  /// @throws AssertionError if actual [Matcher] does not match or is null, or if the capture group does not exist
+  /// @since 4.0.0
   public AbstractStringAssert<?> group(String groupName) {
     return executeAssertionNavigation(() -> {
       matches();
@@ -122,22 +120,23 @@ public abstract class AbstractMatcherAssert<SELF extends AbstractMatcherAssert<S
     }, StringAssert::nullStringAssert);
   }
 
-  /**
-   * Verifies that the {@link Matcher} under test matches, and allows to perform assertions on the list of input subsequences captured the regex groups
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * Matcher matcher = Pattern.compile("(.+) the (.+)").matcher("Mack the Knife");
-   * assertThat(matcher).groups().containsExactly("Mack", "Knife");
-   *
-   * // Assertion fails:
-   * Matcher matcher = Pattern.compile("No re(.+)ds").matcher("No refunds");
-   * assertThat(matcher).groups().doesNotContain("fun"); </code></pre>
-   *
-   * @return a new {@link Assert} instance for assertions chaining on the list of capture subsequences
-   * @throws AssertionError if actual {@link Matcher} does not match or is null
-   * @since 4.0.0
-   */
+  /// Verifies that the [Matcher] under test matches, and allows to perform assertions on the list of input subsequences
+  /// captured the regex groups
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// Matcher matcher = Pattern.compile("(.+) the (.+)").matcher("Mack the Knife");
+  /// assertThat(matcher).groups().containsExactly("Mack", "Knife");
+  ///
+  /// // Assertion fails:
+  /// Matcher matcher = Pattern.compile("No re(.+)ds").matcher("No refunds");
+  /// assertThat(matcher).groups().doesNotContain("fun");
+  /// ```
+  ///
+  /// @return a new [Assert] instance for assertions chaining on the list of capture subsequences
+  /// @throws AssertionError if actual [Matcher] does not match or is null
+  /// @since 4.0.0
   public ListAssert<String> groups() {
     return executeAssertionNavigation(() -> {
       matches();

@@ -47,7 +47,6 @@ import static org.assertj.core.util.Throwables.getStackTrace;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.IllegalFormatException;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -57,38 +56,31 @@ import java.util.regex.Pattern;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.error.BasicErrorMessageFactory;
 
-/**
- * Base class for all implementations of assertions for {@link Throwable}s.
- *
- * @param <SELF>  the "self" type of this assertion class.
- * @param <ACTUAL> the type of the "actual" value.
- *
- * @author David DIDIER
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Jack Gough
- * @author Mike Gilchrist
- * @author Paweł Baczyński
- */
+/// Base class for all implementations of assertions for [Throwable]s.
+///
+/// @author David DIDIER
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Jack Gough
+/// @author Mike Gilchrist
+/// @author Paweł Baczyński
+/// @param <SELF> the "self" type of this assertion class.
+/// @param <ACTUAL> the type of the "actual" value.
 public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAssert<SELF, ACTUAL>, ACTUAL extends Throwable>
     extends AbstractObjectAssert<SELF, ACTUAL> {
 
-  /**
-   * Creates a new throwable assertion.
-   *
-   * @param actual the actual throwable to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new throwable assertion.
+  ///
+  /// @param actual the actual throwable to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractThrowableAssert(ACTUAL actual, Class<?> selfType) {
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that a throwable has been captured.
-   *
-   * @return this assertion object
-   */
+  /// Verifies that a throwable has been captured.
+  ///
+  /// @return this assertion object
   protected SELF hasBeenThrown() {
     return executeAssertion(() -> {
       if (actual == null) {
@@ -185,29 +177,30 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return executeAssertion(() -> assertHasMessage(message));
   }
 
-  /**
-   * Verifies that the message of the actual (@code Throwable) is equal to the given one, after being formatted using
-   * the {@link String#format} method.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Throwable invalidArgException = new IllegalArgumentException("foo is not a valid input");
-   * Throwable throwable = new Throwable(invalidArgException);
-   *
-   * // This assertion succeeds:
-   * assertThat(throwable).hasMessage("%s is not a valid input", "foo");
-   *
-   * // These assertions fail:
-   * assertThat(throwable).hasMessage("%s is not a valid input", "bar");
-   * assertThat(throwable).hasMessage("%s is not a valid input", 12);
-   * assertThat(null).hasMessage("%s is not a valid input", "foo");</code></pre>
-   *
-   * @param message    a format string representing the expected message
-   * @param parameters argument referenced by the format specifiers in the format string
-   * @return this assertion object.
-   * @throws AssertionError         if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError         if the message of the actual {@code Throwable} is not equal to the given one.
-   * @throws IllegalFormatException if the message contains an illegal syntax according to {@link String#format(String, Object...)}.
-   */
+  /// Verifies that the message of the actual (@code Throwable) is equal to the given one, after being formatted using
+  /// the [String#format] method.
+  ///
+  /// Example:
+  /// ```java
+  /// Throwable invalidArgException = new IllegalArgumentException("foo is not a valid input");
+  /// Throwable throwable = new Throwable(invalidArgException);
+  ///
+  /// // This assertion succeeds:
+  /// assertThat(throwable).hasMessage("%s is not a valid input", "foo");
+  ///
+  /// // These assertions fail:
+  /// assertThat(throwable).hasMessage("%s is not a valid input", "bar");
+  /// assertThat(throwable).hasMessage("%s is not a valid input", 12);
+  /// assertThat(null).hasMessage("%s is not a valid input", "foo");
+  /// ```
+  ///
+  /// @param message a format string representing the expected message
+  /// @param parameters argument referenced by the format specifiers in the format string
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the actual `Throwable` is not equal to the given one.
+  /// @throws java.util.IllegalFormatException if the message contains an illegal syntax according to
+  ///           [String#format(String, Object...)].
   public SELF hasMessage(String message, Object... parameters) {
     return hasMessage(message.formatted(parameters));
   }
@@ -246,22 +239,22 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return executeAssertion(() -> assertHasNoCause());
   }
 
-  /**
-   * Returns a new assertion object that uses the cause of the current Throwable as the actual Throwable under test.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable cause =  new IllegalArgumentException("wrong amount 123");
-   * Throwable exception = new Exception("boom!", cause);
-   *
-   * // typical use:
-   * assertThat(throwableWithMessage).cause()
-   *                                 .hasMessageStartingWith("wrong amount");</code></pre>
-   *
-   * @return a new assertion object
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the actual {@code Throwable} does not have a cause.
-   * @since 3.23.0
-   */
+  /// Returns a new assertion object that uses the cause of the current Throwable as the actual Throwable under test.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable cause = new IllegalArgumentException("wrong amount 123");
+  /// Throwable exception = new Exception("boom!", cause);
+  ///
+  /// // typical use:
+  /// assertThat(throwableWithMessage).cause()
+  ///                                 .hasMessageStartingWith("wrong amount");
+  /// ```
+  ///
+  /// @return a new assertion object
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the actual `Throwable` does not have a cause.
+  /// @since 3.23.0
   public AbstractThrowableAssert<?, ?> cause() {
     return executeAssertionNavigation(() -> {
       assertHasCause();
@@ -269,23 +262,24 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     }, ThrowableAssert::nullThrowableAssert);
   }
 
-  /**
-   * Returns a new assertion object that uses the root cause of the current Throwable as the actual Throwable under test.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable rootCause =  new JdbcException("invalid query");
-   * Throwable cause =  new RuntimeException(rootCause);
-   * Throwable exception = new Exception("boom!", cause);
-   *
-   * // typical use:
-   * assertThat(throwableWithMessage).rootCause()
-   *                                 .hasMessageStartingWith("invalid");</code></pre>
-   *
-   * @return a new assertion object
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the actual {@code Throwable} does not have a root cause.
-   * @since 3.23.0
-   */
+  /// Returns a new assertion object that uses the root cause of the current Throwable as the actual Throwable under
+  /// test.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable rootCause = new JdbcException("invalid query");
+  /// Throwable cause = new RuntimeException(rootCause);
+  /// Throwable exception = new Exception("boom!", cause);
+  ///
+  /// // typical use:
+  /// assertThat(throwableWithMessage).rootCause()
+  ///                                 .hasMessageStartingWith("invalid");
+  /// ```
+  ///
+  /// @return a new assertion object
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the actual `Throwable` does not have a root cause.
+  /// @since 3.23.0
   public AbstractThrowableAssert<?, ?> rootCause() {
     return executeAssertionNavigation(() -> {
       assertHasRootCause();
@@ -293,29 +287,29 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     }, ThrowableAssert::nullThrowableAssert);
   }
 
-  /**
-   * Returns a new list assertion including the actual {@link Throwable} and all its causes (if any) down to the root cause.
-   * <p>
-   * The list only contains the actual throwable if there is no cause.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable rootCause = new JdbcException("invalid query");
-   * Throwable cause =  new RuntimeException("some failure", rootCause);
-   * Throwable throwable = new Exception("boom!", cause);
-   *
-   * // typical use:
-   * assertThat(throwable).throwablesChain()
-   *                      .extracting(Throwable::getMessage)
-   *                      .anyMatch("some failure");
-   *
-   * // if there is no cause, throwablesChain simply returns the top level throwable
-   * assertThat(rootCause).throwablesChain()
-   *                      .containsExactly(rootCause);</code></pre>
-   *
-   * @return a new assertion object
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @since 4.0.0
-   */
+  /// Returns a new list assertion including the actual [Throwable] and all its causes (if any) down to the root cause.
+  ///
+  /// The list only contains the actual throwable if there is no cause.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable rootCause = new JdbcException("invalid query");
+  /// Throwable cause = new RuntimeException("some failure", rootCause);
+  /// Throwable throwable = new Exception("boom!", cause);
+  ///
+  /// // typical use:
+  /// assertThat(throwable).throwablesChain()
+  ///                      .extracting(Throwable::getMessage)
+  ///                      .anyMatch("some failure");
+  ///
+  /// // if there is no cause, throwablesChain simply returns the top level throwable
+  /// assertThat(rootCause).throwablesChain()
+  ///                      .containsExactly(rootCause);
+  /// ```
+  ///
+  /// @return a new assertion object
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @since 4.0.0
   public ListAssert<Throwable> throwablesChain() {
     return executeAssertionNavigation(() -> {
       isNotNull();
@@ -354,26 +348,27 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return executeAssertion(() -> assertHasMessageStartingWith(description));
   }
 
-  /**
-   * Verifies that the message of the actual {@code Throwable} starts with the given description, after being formatted using
-   * the {@link String#format} method.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
-   *
-   * // assertion will pass:
-   * assertThat(throwableWithMessage).hasMessageStartingWith("%s amount", "wrong");
-   *
-   * // assertions will fail:
-   * assertThat(throwableWithMessage).hasMessageStartingWith("%s amount", "right"); </code></pre>
-   *
-   * @param description the description expected to start the actual {@code Throwable}'s message.
-   * @param parameters  argument referenced by the format specifiers in the format string
-   * @return this assertion object.
-   * @throws AssertionError         if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError         if the message of the actual {@code Throwable} does not start with the given description.
-   * @throws IllegalFormatException if the message contains an illegal syntax according to {@link String#format(String, Object...)}.
-   */
+  /// Verifies that the message of the actual `Throwable` starts with the given description, after being formatted using
+  /// the [String#format] method.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
+  ///
+  /// // assertion will pass:
+  /// assertThat(throwableWithMessage).hasMessageStartingWith("%s amount", "wrong");
+  ///
+  /// // assertions will fail:
+  /// assertThat(throwableWithMessage).hasMessageStartingWith("%s amount", "right");
+  /// ```
+  ///
+  /// @param description the description expected to start the actual `Throwable`'s message.
+  /// @param parameters argument referenced by the format specifiers in the format string
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the actual `Throwable` does not start with the given description.
+  /// @throws java.util.IllegalFormatException if the message contains an illegal syntax according to
+  ///           [String#format(String, Object...)].
   public SELF hasMessageStartingWith(String description, Object... parameters) {
     return executeAssertion(() -> assertHasMessageStartingWith(description.formatted(parameters)));
   }
@@ -493,97 +488,99 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return executeAssertion(() -> assertHasStackTraceContaining(description));
   }
 
-  /**
-   * Verifies that the stack trace of the actual {@code Throwable} contains the given description, after being formatted using
-   * the {@link String#format} method.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
-   *
-   * // assertion succeeds
-   * assertThat(throwableWithMessage).hasStackTraceContaining("%s", amount);
-   *
-   * // assertion fails
-   * assertThat(throwableWithMessage).hasStackTraceContaining("%d", 456);</code></pre>
-   *
-   * @param description the description expected to be contained in the actual {@code Throwable}'s stack trace.
-   * @param parameters  argument referenced by the format specifiers in the format string
-   * @return this assertion object.
-   * @throws AssertionError         if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError         if the stack trace of the actual {@code Throwable} does not contain the given description.
-   * @throws IllegalFormatException if the message contains an illegal syntax according to {@link String#format(String, Object...)}.
-   */
+  /// Verifies that the stack trace of the actual `Throwable` contains the given description, after being formatted
+  /// using the [String#format] method.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
+  ///
+  /// // assertion succeeds
+  /// assertThat(throwableWithMessage).hasStackTraceContaining("%s", amount);
+  ///
+  /// // assertion fails
+  /// assertThat(throwableWithMessage).hasStackTraceContaining("%d", 456);
+  /// ```
+  ///
+  /// @param description the description expected to be contained in the actual `Throwable`'s stack trace.
+  /// @param parameters argument referenced by the format specifiers in the format string
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the stack trace of the actual `Throwable` does not contain the given description.
+  /// @throws java.util.IllegalFormatException if the message contains an illegal syntax according to
+  ///           [String#format(String, Object...)].
   public SELF hasStackTraceContaining(String description, Object... parameters) {
     return executeAssertion(() -> assertHasStackTraceContaining(description.formatted(parameters)));
   }
 
-  /**
-   * Verifies that the message of the {@code Throwable} under test matches the given regular expression.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable throwable = new IllegalArgumentException("wrong amount 123");
-   *
-   * // assertion succeeds
-   * assertThat(throwable).hasMessageMatching("wrong amount [0-9]*");
-   *
-   * // assertion fails
-   * assertThat(throwable).hasMessageMatching("wrong amount [0-9]* euros");</code></pre>
-   *
-   * @param regex the regular expression of value expected to be matched the actual {@code Throwable}'s message.
-   * @return this assertion object.
-   * @throws AssertionError       if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError       if the message of the actual {@code Throwable} does not match the given regular expression.
-   * @throws NullPointerException if the regex is null
-   */
+  /// Verifies that the message of the `Throwable` under test matches the given regular expression.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwable = new IllegalArgumentException("wrong amount 123");
+  ///
+  /// // assertion succeeds
+  /// assertThat(throwable).hasMessageMatching("wrong amount [0-9]*");
+  ///
+  /// // assertion fails
+  /// assertThat(throwable).hasMessageMatching("wrong amount [0-9]* euros");
+  /// ```
+  ///
+  /// @param regex the regular expression of value expected to be matched the actual `Throwable`'s message.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the actual `Throwable` does not match the given regular expression.
+  /// @throws NullPointerException if the regex is null
   public SELF hasMessageMatching(String regex) {
     return executeAssertion(() -> assertHasMessageMatching(regex));
   }
 
-  /**
-   * Verifies that the message of the {@code Throwable} under test matches the given regular expression {@link Pattern}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable throwable = new IllegalArgumentException("wrong amount 123");
-   *
-   * // assertion succeeds
-   * assertThat(throwable).hasMessageMatching(Pattern.compile("wrong amount [0-9]*"));
-   *
-   * // assertion fails
-   * assertThat(throwable).hasMessageMatching(Pattern.compile("wrong amount [0-9]* euros"));</code></pre>
-   *
-   * @param regex the regular expression of value expected to be matched the actual {@code Throwable}'s message.
-   * @return this assertion object.
-   * @throws AssertionError       if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError       if the message of the actual {@code Throwable} does not match the given regular expression.
-   * @throws NullPointerException if the regex is null
-   */
+  /// Verifies that the message of the `Throwable` under test matches the given regular expression [Pattern].
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwable = new IllegalArgumentException("wrong amount 123");
+  ///
+  /// // assertion succeeds
+  /// assertThat(throwable).hasMessageMatching(Pattern.compile("wrong amount [0-9]*"));
+  ///
+  /// // assertion fails
+  /// assertThat(throwable).hasMessageMatching(Pattern.compile("wrong amount [0-9]* euros"));
+  /// ```
+  ///
+  /// @param regex the regular expression of value expected to be matched the actual `Throwable`'s message.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the actual `Throwable` does not match the given regular expression.
+  /// @throws NullPointerException if the regex is null
   public SELF hasMessageMatching(Pattern regex) {
     return executeAssertion(() -> assertHasMessageMatching(regex));
   }
 
-  /**
-   * Verifies that a sequence of the message of the actual {@code Throwable} matches with
-   * the given regular expression (see {@link java.util.regex.Matcher#find()}).<br>
-   * The {@link Pattern} used under the hood enables the {@link Pattern#DOTALL} mode.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable throwable = new IllegalArgumentException(&quot;Dear John,\n&quot; +
-   *                                                    &quot;it' s a wrong amount&quot;);
-   * // assertion will pass
-   * assertThat(throwable).hasMessageFindingMatch(&quot;wrong amount&quot;);
-   * assertThat(throwable).hasMessageFindingMatch(&quot;Dear John&quot;);
-   * assertThat(throwable).hasMessageFindingMatch(&quot;wrong amount$&quot;);
-   *
-   * // assertion will fail
-   * assertThat(throwable).hasMessageFindingMatch(&quot;Dear John$&quot;);</code></pre>
-   *
-   * @param regex the regular expression expected to be found in the actual {@code Throwable}'s message.
-   * @return this assertion object.
-   * @throws AssertionError       if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError       if the message of the actual {@code Throwable} doesn't contain any sequence matching with the given regular expression
-   * @throws NullPointerException if the regex is null
-   * @since 3.12.0
-   */
+  /// Verifies that a sequence of the message of the actual `Throwable` matches with
+  /// the given regular expression (see [java.util.regex.Matcher#find()]).
+  /// The [Pattern] used under the hood enables the [Pattern#DOTALL] mode.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwable = new IllegalArgumentException("Dear John,\n" +
+  ///                                                    "it' s a wrong amount");
+  /// // assertion will pass
+  /// assertThat(throwable).hasMessageFindingMatch("wrong amount");
+  /// assertThat(throwable).hasMessageFindingMatch("Dear John");
+  /// assertThat(throwable).hasMessageFindingMatch("wrong amount$");
+  ///
+  /// // assertion will fail
+  /// assertThat(throwable).hasMessageFindingMatch("Dear John$");
+  /// ```
+  ///
+  /// @param regex the regular expression expected to be found in the actual `Throwable`'s message.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the actual `Throwable` doesn't contain any sequence matching with the
+  ///           given regular expression
+  /// @throws NullPointerException if the regex is null
+  /// @since 3.12.0
   public SELF hasMessageFindingMatch(String regex) {
     return executeAssertion(() -> assertHasMessageFindingMatch(regex));
   }
@@ -609,75 +606,76 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return executeAssertion(() -> assertHasMessageEndingWith(description));
   }
 
-  /**
-   * Verifies that the message of the actual {@code Throwable} ends with the given description, after being formatted using
-   * the {@link String#format} method.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
-   *
-   * // assertion will pass
-   * assertThat(throwableWithMessage).hasMessageEndingWith("%s 123", "amount");
-   *
-   * // assertion will fail
-   * assertThat(throwableWithMessage).hasMessageEndingWith("amount %d", 456);</code></pre>
-   *
-   * @param description the description expected to end the actual {@code Throwable}'s message.
-   * @param parameters  argument referenced by the format specifiers in the format string
-   * @return this assertion object.
-   * @throws AssertionError         if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError         if the message of the actual {@code Throwable} does not end with the given description.
-   * @throws IllegalFormatException if the message contains an illegal syntax according to {@link String#format(String, Object...)}.
-   */
+  /// Verifies that the message of the actual `Throwable` ends with the given description, after being formatted using
+  /// the [String#format] method.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
+  ///
+  /// // assertion will pass
+  /// assertThat(throwableWithMessage).hasMessageEndingWith("%s 123", "amount");
+  ///
+  /// // assertion will fail
+  /// assertThat(throwableWithMessage).hasMessageEndingWith("amount %d", 456);
+  /// ```
+  ///
+  /// @param description the description expected to end the actual `Throwable`'s message.
+  /// @param parameters argument referenced by the format specifiers in the format string
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the actual `Throwable` does not end with the given description.
+  /// @throws java.util.IllegalFormatException if the message contains an illegal syntax according to
+  ///           [String#format(String, Object...)].
   public SELF hasMessageEndingWith(String description, Object... parameters) {
     return executeAssertion(() -> assertHasMessageEndingWith(description.formatted(parameters)));
   }
 
-  /**
-   * Verifies that the cause of the actual {@code Throwable} is an instance of the given type.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Throwable throwable = new Throwable(new NullPointerException());
-   *
-   * // assertions will pass
-   * assertThat(throwable).hasCauseInstanceOf(NullPointerException.class);
-   * assertThat(throwable).hasCauseInstanceOf(RuntimeException.class);
-   *
-   * // assertion will fail
-   * assertThat(throwable).hasCauseInstanceOf(IllegalArgumentException.class);</code></pre>
-   *
-   * @param type the expected cause type.
-   * @return this assertion object.
-   * @throws NullPointerException if given type is {@code null}.
-   * @throws AssertionError       if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError       if the actual {@code Throwable} has no cause.
-   * @throws AssertionError       if the cause of the actual {@code Throwable} is not an instance of the given type.
-   */
+  /// Verifies that the cause of the actual `Throwable` is an instance of the given type.
+  ///
+  /// Example:
+  /// ```java
+  /// Throwable throwable = new Throwable(new NullPointerException());
+  ///
+  /// // assertions will pass
+  /// assertThat(throwable).hasCauseInstanceOf(NullPointerException.class);
+  /// assertThat(throwable).hasCauseInstanceOf(RuntimeException.class);
+  ///
+  /// // assertion will fail
+  /// assertThat(throwable).hasCauseInstanceOf(IllegalArgumentException.class);
+  /// ```
+  ///
+  /// @param type the expected cause type.
+  /// @return this assertion object.
+  /// @throws NullPointerException if given type is `null`.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the actual `Throwable` has no cause.
+  /// @throws AssertionError if the cause of the actual `Throwable` is not an instance of the given type.
   public SELF hasCauseInstanceOf(Class<? extends Throwable> type) {
     return executeAssertion(() -> assertHasCauseInstanceOf(type));
   }
 
-  /**
-   * Verifies that the cause of the actual {@code Throwable} is <b>exactly</b> an instance of the given type.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Throwable throwable = new Throwable(new NullPointerException());
-   *
-   * // assertion will pass
-   * assertThat(throwable).hasCauseExactlyInstanceOf(NullPointerException.class);
-   *
-   * // assertions will fail (even if NullPointerException is a RuntimeException since we want an exact match)
-   * assertThat(throwable).hasCauseExactlyInstanceOf(RuntimeException.class);
-   * assertThat(throwable).hasCauseExactlyInstanceOf(IllegalArgumentException.class);</code></pre>
-   *
-   * @param type the expected cause type.
-   * @return this assertion object.
-   * @throws NullPointerException if given type is {@code null}.
-   * @throws AssertionError       if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError       if the actual {@code Throwable} has no cause.
-   * @throws AssertionError       if the cause of the actual {@code Throwable} is not <b>exactly</b> an instance of the given
-   *                              type.
-   */
+  /// Verifies that the cause of the actual `Throwable` is **exactly** an instance of the given type.
+  ///
+  /// Example:
+  /// ```java
+  /// Throwable throwable = new Throwable(new NullPointerException());
+  ///
+  /// // assertion will pass
+  /// assertThat(throwable).hasCauseExactlyInstanceOf(NullPointerException.class);
+  ///
+  /// // assertions will fail (even if NullPointerException is a RuntimeException since we want an exact match)
+  /// assertThat(throwable).hasCauseExactlyInstanceOf(RuntimeException.class);
+  /// assertThat(throwable).hasCauseExactlyInstanceOf(IllegalArgumentException.class);
+  /// ```
+  ///
+  /// @param type the expected cause type.
+  /// @return this assertion object.
+  /// @throws NullPointerException if given type is `null`.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the actual `Throwable` has no cause.
+  /// @throws AssertionError if the cause of the actual `Throwable` is not **exactly** an instance of the given
+  ///           type.
   public SELF hasCauseExactlyInstanceOf(Class<? extends Throwable> type) {
     return executeAssertion(() -> assertHasCauseExactlyInstanceOf(type));
   }
@@ -708,51 +706,51 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return executeAssertion(() -> assertHasRootCause(cause));
   }
 
-  /**
-   * Verifies that the root cause of the actual {@code Throwable} is an instance of the given type.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Throwable throwable = new Throwable(new IllegalStateException(new NullPointerException()));
-   *
-   * // assertions will pass
-   * assertThat(throwable).hasRootCauseInstanceOf(NullPointerException.class);
-   * assertThat(throwable).hasRootCauseInstanceOf(RuntimeException.class);
-   *
-   * // assertion will fail
-   * assertThat(throwable).hasRootCauseInstanceOf(IllegalStateException.class);</code></pre>
-   *
-   * @param type the expected cause type.
-   * @return this assertion object.
-   * @throws NullPointerException if given type is {@code null}.
-   * @throws AssertionError       if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError       if the actual {@code Throwable} has no cause.
-   * @throws AssertionError       if the cause of the actual {@code Throwable} is not an instance of the given type.
-   */
+  /// Verifies that the root cause of the actual `Throwable` is an instance of the given type.
+  ///
+  /// Example:
+  /// ```java
+  /// Throwable throwable = new Throwable(new IllegalStateException(new NullPointerException()));
+  ///
+  /// // assertions will pass
+  /// assertThat(throwable).hasRootCauseInstanceOf(NullPointerException.class);
+  /// assertThat(throwable).hasRootCauseInstanceOf(RuntimeException.class);
+  ///
+  /// // assertion will fail
+  /// assertThat(throwable).hasRootCauseInstanceOf(IllegalStateException.class);
+  /// ```
+  ///
+  /// @param type the expected cause type.
+  /// @return this assertion object.
+  /// @throws NullPointerException if given type is `null`.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the actual `Throwable` has no cause.
+  /// @throws AssertionError if the cause of the actual `Throwable` is not an instance of the given type.
   public SELF hasRootCauseInstanceOf(Class<? extends Throwable> type) {
     return executeAssertion(() -> assertHasRootCauseInstanceOf(type));
   }
 
-  /**
-   * Verifies that the root cause of the actual {@code Throwable} is <b>exactly</b> an instance of the given type.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Throwable throwable = new Throwable(new IllegalStateException(new NullPointerException()));
-   *
-   * // assertion will pass
-   * assertThat(throwable).hasRootCauseExactlyInstanceOf(NullPointerException.class);
-   *
-   * // assertions will fail (even if NullPointerException is a RuntimeException since we want an exact match)
-   * assertThat(throwable).hasRootCauseExactlyInstanceOf(RuntimeException.class);
-   * assertThat(throwable).hasRootCauseExactlyInstanceOf(IllegalStateException.class);</code></pre>
-   *
-   * @param type the expected cause type.
-   * @return this assertion object.
-   * @throws NullPointerException if given type is {@code null}.
-   * @throws AssertionError       if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError       if the actual {@code Throwable} has no cause.
-   * @throws AssertionError       if the root cause of the actual {@code Throwable} is not <b>exactly</b> an instance of the
-   *                              given type.
-   */
+  /// Verifies that the root cause of the actual `Throwable` is **exactly** an instance of the given type.
+  ///
+  /// Example:
+  /// ```java
+  /// Throwable throwable = new Throwable(new IllegalStateException(new NullPointerException()));
+  ///
+  /// // assertion will pass
+  /// assertThat(throwable).hasRootCauseExactlyInstanceOf(NullPointerException.class);
+  ///
+  /// // assertions will fail (even if NullPointerException is a RuntimeException since we want an exact match)
+  /// assertThat(throwable).hasRootCauseExactlyInstanceOf(RuntimeException.class);
+  /// assertThat(throwable).hasRootCauseExactlyInstanceOf(IllegalStateException.class);
+  /// ```
+  ///
+  /// @param type the expected cause type.
+  /// @return this assertion object.
+  /// @throws NullPointerException if given type is `null`.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the actual `Throwable` has no cause.
+  /// @throws AssertionError if the root cause of the actual `Throwable` is not **exactly** an instance of the
+  ///           given type.
   public SELF hasRootCauseExactlyInstanceOf(Class<? extends Throwable> type) {
     return executeAssertion(() -> assertHasRootCauseExactlyInstanceOf(type));
   }
@@ -784,52 +782,53 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return executeAssertion(() -> assertHasRootCauseMessage(message));
   }
 
-  /**
-   * Verifies that the message of the root cause of the actual {@code Throwable} is equal to the given one, after
-   * being formatted using {@link String#format(String, Object...)} method.
-   * <p>
-   * Example:
-   * <pre><code class='java'>Throwable throwable = new Throwable(new IllegalStateException(new NullPointerException("expected message")));
-   *
-   * // assertion will pass
-   * assertThat(throwable).hasRootCauseMessage("%s %s", "expected", "message");
-   *
-   * // assertions will fail
-   * assertThat((Throwable) null).hasRootCauseMessage("%s %s", "expected", "message");
-   * assertThat(throwable).hasRootCauseMessage("%s", "message");
-   * assertThat(new Throwable()).hasRootCauseMessage("%s %s", "expected", "message");
-   * assertThat(new Throwable(new NullPointerException())).hasRootCauseMessage("%s %s", "expected", "message");</code></pre>
-   *
-   * @param message    the expected root cause message.
-   * @param parameters argument referenced by the format specifiers in the format string.
-   * @return this assertion object.
-   * @throws AssertionError         if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError         if the root cause of the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError         if the message of the root cause of the actual {@code Throwable} is not equal to the given one.
-   * @throws IllegalFormatException if the message contains an illegal syntax according to {@link String#format(String, Object...)}.
-   * @since 3.14.0
-   */
+  /// Verifies that the message of the root cause of the actual `Throwable` is equal to the given one, after
+  /// being formatted using [String#format(String, Object...)] method.
+  ///
+  /// Example:
+  /// ```java
+  /// Throwable throwable = new Throwable(new IllegalStateException(new NullPointerException("expected message")));
+  ///
+  /// // assertion will pass
+  /// assertThat(throwable).hasRootCauseMessage("%s %s", "expected", "message");
+  ///
+  /// // assertions will fail
+  /// assertThat((Throwable) null).hasRootCauseMessage("%s %s", "expected", "message");
+  /// assertThat(throwable).hasRootCauseMessage("%s", "message");
+  /// assertThat(new Throwable()).hasRootCauseMessage("%s %s", "expected", "message");
+  /// assertThat(new Throwable(new NullPointerException())).hasRootCauseMessage("%s %s", "expected", "message");
+  /// ```
+  ///
+  /// @param message the expected root cause message.
+  /// @param parameters argument referenced by the format specifiers in the format string.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the root cause of the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the root cause of the actual `Throwable` is not equal to the given one.
+  /// @throws java.util.IllegalFormatException if the message contains an illegal syntax according to
+  ///           [String#format(String, Object...)].
+  /// @since 3.14.0
   public SELF hasRootCauseMessage(String message, Object... parameters) {
     return hasRootCauseMessage(message.formatted(parameters));
   }
 
-  /**
-   * Verifies that the actual {@code Throwable} has no suppressed exceptions.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new Throwable()).hasNoSuppressedExceptions();
-   *
-   * // assertion will fail
-   * Throwable throwableWithSuppressedException = new Throwable();
-   * throwableWithSuppressedException.addSuppressed(new IllegalArgumentException());
-   * assertThat(throwableWithSuppressedException).hasNoSuppressedExceptions();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws NullPointerException if given type is {@code null}.
-   * @throws AssertionError       if the actual {@code Throwable} has any suppressed exceptions.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual `Throwable` has no suppressed exceptions.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new Throwable()).hasNoSuppressedExceptions();
+  ///
+  /// // assertion will fail
+  /// Throwable throwableWithSuppressedException = new Throwable();
+  /// throwableWithSuppressedException.addSuppressed(new IllegalArgumentException());
+  /// assertThat(throwableWithSuppressedException).hasNoSuppressedExceptions();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws NullPointerException if given type is `null`.
+  /// @throws AssertionError if the actual `Throwable` has any suppressed exceptions.
+  /// @since 2.6.0 / 3.6.0
   public SELF hasNoSuppressedExceptions() {
     return executeAssertion(() -> assertHasNoSuppressedExceptions());
   }
@@ -954,25 +953,25 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return Arrays.stream(exceptionTypes).noneMatch(ex -> ex.isAssignableFrom(actual.getClass()));
   }
 
-  /**
-   * A shortcut for <code>extracting(Throwable::getMessage, as(InstanceOfAssertFactories.STRING))</code> which allows
-   * to extract a throwable message and then execute assertions on it.
-   * <p>
-   * Note that once you have navigated to the throwable message you can't navigate back to the throwable.
-   * <p>
-   * Example :
-   * <pre><code class='java'> Throwable throwable = new Throwable("boom!");
-   *
-   * // assertions succeed:
-   * assertThat(throwable).message().startsWith("boo")
-   *                                .endsWith("!");
-   *
-   * // assertion fails:
-   * assertThat(throwable).message().isEmpty();</code></pre>
-   *
-   * @return the created {@link StringAssert} on the throwable message.
-   * @since 3.22.0
-   */
+  /// A shortcut for `extracting(Throwable::getMessage, as(InstanceOfAssertFactories.STRING))` which allows
+  /// to extract a throwable message and then execute assertions on it.
+  ///
+  /// Note that once you have navigated to the throwable message you can't navigate back to the throwable.
+  ///
+  /// Example :
+  /// ```java
+  /// Throwable throwable = new Throwable("boom!");
+  ///
+  /// // assertions succeed:
+  /// assertThat(throwable).message().startsWith("boo")
+  ///                      .endsWith("!");
+  ///
+  /// // assertion fails:
+  /// assertThat(throwable).message().isEmpty();
+  /// ```
+  ///
+  /// @return the created [StringAssert] on the throwable message.
+  /// @since 3.22.0
   public AbstractStringAssert<?> message() {
     return executeAssertionNavigation(() -> {
       isNotNull();

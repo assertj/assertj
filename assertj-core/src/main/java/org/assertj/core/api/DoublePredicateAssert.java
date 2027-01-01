@@ -26,21 +26,17 @@ import java.util.stream.DoubleStream;
 /// @since 3.5.0
 public class DoublePredicateAssert extends AbstractPredicateLikeAssert<DoublePredicateAssert, DoublePredicate, Double> {
 
-  /**
-   * Creates an assertion for the given double predicate.
-   *
-   * @param actual the actual predicate
-   * @return the created assertion object
-   */
+  /// Creates an assertion for the given double predicate.
+  ///
+  /// @param actual the actual predicate
+  /// @return the created assertion object
   public static DoublePredicateAssert assertThatDoublePredicate(DoublePredicate actual) {
     return new DoublePredicateAssert(actual);
   }
 
-  /**
-   * Creates a new double predicate assertion.
-   *
-   * @param actual the actual predicate
-   */
+  /// Creates a new double predicate assertion.
+  ///
+  /// @param actual the actual predicate
   public DoublePredicateAssert(DoublePredicate actual) {
     super(actual, toPredicate(actual), DoublePredicateAssert.class);
   }

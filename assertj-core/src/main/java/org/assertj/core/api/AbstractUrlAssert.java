@@ -40,11 +40,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * Base class for all implementations of assertions for {@link URL}s.
- *
- * @param <SELF> the "self" type of this assertion class.
- */
+/// Base class for all implementations of assertions for [URL]s.
+///
+/// @param <SELF> the "self" type of this assertion class.
 public abstract class AbstractUrlAssert<SELF extends AbstractUrlAssert<SELF>> extends AbstractAssertWithComparator<SELF, URL> {
 
   /// Creates a new [URL] assertion.
