@@ -20,14 +20,12 @@ import static org.assertj.core.internal.Arrays.assertIsArray;
 import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.internal.Arrays;
 
-/**
- * Base implementation for Enumerable class assertions.
- *
- * @param <SELF> the "self" type of this assertion class.
- * @param <ACTUAL> the type of the "actual" value which is an Array of ELEMENT.
- * @param <ELEMENT> the type of the "actual" array element.
- * @author Joel Costigliola
- */
+/// Base implementation for Enumerable class assertions.
+///
+/// @author Joel Costigliola
+/// @param <SELF> the "self" type of this assertion class.
+/// @param <ACTUAL> the type of the "actual" value which is an Array of ELEMENT.
+/// @param <ELEMENT> the type of the "actual" array element.
 public abstract class AbstractEnumerableAssert<SELF extends AbstractEnumerableAssert<SELF, ACTUAL, ELEMENT>, ACTUAL, ELEMENT>
     extends AbstractAssert<SELF, ACTUAL>
     implements EnumerableAssert<AbstractEnumerableAssert<SELF, ACTUAL, ELEMENT>, ELEMENT> {
@@ -36,19 +34,20 @@ public abstract class AbstractEnumerableAssert<SELF extends AbstractEnumerableAs
     super(actual, selfType);
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Example with byte array:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(new byte[]{1, 2}).hasSameSizeAs(new byte[]{2, 3});
-   * assertThat(new byte[]{1, 2}).hasSameSizeAs(new Byte[]{2, 3});
-   * assertThat(new byte[]{1, 2}).hasSameSizeAs(new int[]{2, 3});
-   * assertThat(new byte[]{1, 2}).hasSameSizeAs(new String[]{"1", "2"});
-   *
-   * // assertion will fail
-   * assertThat(new byte[]{ 1, 2 }).hasSameSizeAs(new byte[]{ 1, 2, 3 });</code></pre>
-   */
+  /// {@inheritDoc}
+  ///
+  /// Example with byte array:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(new byte[] { 1, 2 }).hasSameSizeAs(new byte[] { 2, 3 });
+  /// assertThat(new byte[] { 1, 2 }).hasSameSizeAs(new Byte[] { 2, 3 });
+  /// assertThat(new byte[] { 1, 2 }).hasSameSizeAs(new int[] { 2, 3 });
+  /// assertThat(new byte[] { 1, 2 }).hasSameSizeAs(new String[] { "1", "2" });
+  ///
+  /// // assertion will fail
+  /// assertThat(new byte[] { 1, 2 }).hasSameSizeAs(new byte[] { 1, 2, 3 });
+  /// ```
+  /// 
   @Override
   public SELF hasSameSizeAs(Object other) {
     assertIsArray(info, other);
@@ -56,32 +55,37 @@ public abstract class AbstractEnumerableAssert<SELF extends AbstractEnumerableAs
     return myself;
   }
 
-  /**
-   * Enable hexadecimal object representation of Iterable elements instead of standard java representation in error messages.
-   * <p>
-   * It can be useful to better understand what the error was with a more meaningful error message.
-   * <p>
-   * Example
-   * <pre><code class='java'> assertThat(new byte[]{0x10,0x20}).inHexadecimal().contains(new byte[]{0x30});</code></pre>
-   *
-   * With standard error message:
-   * <pre><code class='java'> Expecting:
-   *  &lt;[16, 32]&gt;
-   * to contain:
-   *  &lt;[48]&gt;
-   * but could not find:
-   *  &lt;[48]&gt;</code></pre>
-   *
-   * With Hexadecimal error message:
-   * <pre><code class='java'> Expecting:
-   *  &lt;[0x10, 0x20]&gt;
-   * to contain:
-   *  &lt;[0x30]&gt;
-   * but could not find:
-   *  &lt;[0x30]&gt;</code></pre>
-   *
-   * @return {@code this} assertion object.
-   */
+  /// Enable hexadecimal object representation of Iterable elements instead of standard java representation in error
+  /// messages.
+  ///
+  /// It can be useful to better understand what the error was with a more meaningful error message.
+  ///
+  /// Example
+  /// ```java
+  /// assertThat(new byte[] { 0x10, 0x20 }).inHexadecimal().contains(new byte[] { 0x30 });
+  /// ```
+  ///
+  /// With standard error message:
+  /// ```java
+  /// Expecting:
+  ///  <[16, 32]>
+  /// to contain:
+  ///  <[48]>
+  /// but could not find:
+  ///  <[48]>
+  /// ```
+  ///
+  /// With Hexadecimal error message:
+  /// ```java
+  /// Expecting:
+  ///  <[0x10, 0x20]>
+  /// to contain:
+  ///  <[0x30]>
+  /// but could not find:
+  ///  <[0x30]>
+  /// ```
+  ///
+  /// @return `this` assertion object.
   @Override
   @CheckReturnValue
   public SELF inHexadecimal() {

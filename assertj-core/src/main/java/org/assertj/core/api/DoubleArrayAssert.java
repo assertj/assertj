@@ -15,18 +15,15 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for arrays of {@code double}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(double[])}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for arrays of `double`s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(double\[\])].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class DoubleArrayAssert extends AbstractDoubleArrayAssert<DoubleArrayAssert> {
 
   public DoubleArrayAssert(double[] actual) {

@@ -15,18 +15,15 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for arrays of {@code char}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(char[])}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for arrays of `char`s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(char\[\])].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class CharArrayAssert extends AbstractCharArrayAssert<CharArrayAssert> {
 
   public CharArrayAssert(char[] actual) {

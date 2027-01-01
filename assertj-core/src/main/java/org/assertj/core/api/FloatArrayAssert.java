@@ -15,18 +15,15 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for arrays of {@code float}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(float[])}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for arrays of `float`s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(float\[\])].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class FloatArrayAssert extends AbstractFloatArrayAssert<FloatArrayAssert> {
 
   public FloatArrayAssert(float[] actual) {

@@ -17,62 +17,55 @@ package org.assertj.core.api;
 
 import java.util.Comparator;
 
-/**
- * Assertions applicable to primitive arrays or arrays of elements either naturally {@link Comparable} or according to a given
- * {@link Comparator}.
- * <p>
- * Note that the contract defined here is can't be totally applied to List (that's why its name is not SortedAssert), the
- * differences being that we can't check that - for empty List - the list parameter is comparable or compatible with given
- * comparator due to type erasure.
- * 
- * @param <SELF> the "self" type of this assertion class that must be a array type (e.g. arrays, collections).<br>
- *          Please read &quot;<a href="http://bit.ly/1IZIRcY" target="_blank">Emulating 'self types' using Java Generics to
- *          simplify fluent API implementation</a>&quot; for more details.
- * @param <ELEMENT> the array element type.
- * 
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Assertions applicable to primitive arrays or arrays of elements either naturally [Comparable] or according to a
+/// given [Comparator].
+///
+/// Note that the contract defined here is can't be totally applied to List (that's why its name is not SortedAssert),
+/// the differences being that we can't check that - for empty List - the list parameter is comparable or compatible
+/// with given comparator due to type erasure.
+///
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @param <SELF> the "self" type of this assertion class that must be a array type (e.g. arrays, collections).
+///          Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](http://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ELEMENT> the array element type.
 public interface ArraySortedAssert<SELF extends ArraySortedAssert<SELF, ELEMENT>, ELEMENT> {
 
-  /**
-   * Verifies that the actual array is sorted in ascending order according to the natural ordering of its elements.
-   * <p>
-   * All array elements must be primitive or implement the {@link Comparable} interface and must be mutually comparable (that is,
-   * e1.compareTo(e2) must not throw a ClassCastException for any elements e1 and e2 in the array), examples :
-   * <ul>
-   * <li>a array composed of {2, 4, 6} is ok because the element type is a primitive type.</li>
-   * <li>a array composed of {"a1", "a2", "a3"} is ok because the element type (String) is Comparable</li>
-   * <li>a array composed of Rectangle {r1, r2, r3} is <b>NOT ok</b> because Rectangle is not Comparable</li>
-   * <li>a array composed of {True, "abc", False} is <b>NOT ok</b> because elements are not mutually comparable (even though each
-   * element type implements Comparable)</li>
-   * </ul>
-   * Empty or one element arrays are considered sorted (unless the array element type is not Comparable).<br><br>
-   * 
-   * @return {@code this} assertion object.
-   * 
-   * @throws AssertionError if the actual array is not sorted in ascending order according to the natural ordering of its
-   *           elements.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws AssertionError if the actual array element type does not implement {@link Comparable}.
-   * @throws AssertionError if the actual array elements are not mutually {@link Comparable}.
-   */
+  /// Verifies that the actual array is sorted in ascending order according to the natural ordering of its elements.
+  ///
+  /// All array elements must be primitive or implement the [Comparable] interface and must be mutually comparable (that
+  /// is, e1.compareTo(e2) must not throw a ClassCastException for any elements e1 and e2 in the array), examples :
+  ///
+  /// - a array composed of {2, 4, 6} is ok because the element type is a primitive type.
+  /// - a array composed of {"a1", "a2", "a3"} is ok because the element type (String) is Comparable
+  /// - a array composed of Rectangle {r1, r2, r3} is **NOT ok** because Rectangle is not Comparable
+  /// - a array composed of {True, "abc", False} is **NOT ok** because elements are not mutually comparable (even though
+  ///   each element type implements Comparable)
+  ///
+  /// Empty or one element arrays are considered sorted (unless the array element type is not Comparable).
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual array is not sorted in ascending order according to the natural ordering of
+  ///           its elements.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws AssertionError if the actual array element type does not implement [Comparable].
+  /// @throws AssertionError if the actual array elements are not mutually [Comparable].
   SELF isSorted();
 
-  /**
-   * Verifies that the actual array is sorted according to the given comparator.<br> Empty arrays are considered sorted whatever
-   * the comparator is.<br> One element arrays are considered sorted if the element is compatible with comparator, otherwise an
-   * AssertionError is thrown.
-   * 
-   * @param comparator the {@link Comparator} used to compare array elements
-   * 
-   * @return {@code this} assertion object.
-   * 
-   * @throws AssertionError if the actual array is not sorted according to the given comparator.
-   * @throws AssertionError if the actual array is {@code null}.
-   * @throws NullPointerException if the given comparator is {@code null}.
-   * @throws AssertionError if the actual array elements are not mutually comparable according to given Comparator.
-   */
+  /// Verifies that the actual array is sorted according to the given comparator.
+  /// Empty arrays are considered sorted whatever
+  /// the comparator is.
+  /// One element arrays are considered sorted if the element is compatible with comparator, otherwise an
+  /// AssertionError is thrown.
+  ///
+  /// @param comparator the [Comparator] used to compare array elements
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual array is not sorted according to the given comparator.
+  /// @throws AssertionError if the actual array is `null`.
+  /// @throws NullPointerException if the given comparator is `null`.
+  /// @throws AssertionError if the actual array elements are not mutually comparable according to given Comparator.
   SELF isSortedAccordingTo(Comparator<? super ELEMENT> comparator);
 
 }

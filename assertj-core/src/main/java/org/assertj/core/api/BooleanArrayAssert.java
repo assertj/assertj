@@ -15,18 +15,15 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for arrays of {@code boolean}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(boolean[])}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for arrays of `boolean`s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(boolean\[\])].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class BooleanArrayAssert extends AbstractBooleanArrayAssert<BooleanArrayAssert> {
 
   public BooleanArrayAssert(boolean[] actual) {
