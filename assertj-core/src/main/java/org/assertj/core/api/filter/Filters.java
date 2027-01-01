@@ -57,8 +57,8 @@ import org.assertj.core.util.introspection.PropertyOrFieldSupport;
 /// Condition<Integer> greaterThan20 = new Condition<>(i -> i > 20, "> 20");
 /// Condition<Integer> greaterThan7 = new Condition<>(i -> i > 7, "> 7");
 ///
-/// List<Player> filtered = filter(players).with("pointsPerGame").matches(greaterThan20)
-///                                        .with("assistsPerGame").matches(greaterThan7).get();
+/// List<Player> filtered = filter(players).with("pointsPerGame").matching(greaterThan20)
+///                                        .with("assistsPerGame").matching(greaterThan7).get();
 /// assertThat(filtered).containsOnly(jordan);
 /// ```
 ///
@@ -88,9 +88,12 @@ public class Filters<E> {
   /// ```java
   /// List<Player> players = ...;
   ///
-  /// assertThat(filter(players).with("pointsPerGame").greaterThan(20)
-  ///                           .and("assistsPerGame").greaterThan(7).get())
-  ///                           .containsOnly(james, rose);
+  /// Condition<Integer> greaterThan20 = new Condition<>(i -> i > 20, "> 20");
+  /// Condition<Integer> greaterThan7 = new Condition<>(i -> i > 7, "> 7");
+  ///
+  /// List<Player> filtered = filter(players).with("pointsPerGame").matching(greaterThan20)
+  ///                                        .and("assistsPerGame").matching(greaterThan7).get();
+  /// assertThat(filtered).containsOnly(james, rose);
   /// ```
   ///
   /// With [Condition] :
@@ -123,9 +126,12 @@ public class Filters<E> {
   /// ```java
   /// Player[] players = ...;
   ///
-  /// assertThat(filter(players).with("pointsPerGame").greaterThan(20)
-  ///                           .and("assistsPerGame").greaterThan(7).get())
-  ///                           .containsOnly(james, rose);
+  /// Condition<Integer> greaterThan20 = new Condition<>(i -> i > 20, "> 20");
+  /// Condition<Integer> greaterThan7 = new Condition<>(i -> i > 7, "> 7");
+  ///
+  /// List<Player> filtered = filter(players).with("pointsPerGame").matching(greaterThan20)
+  ///                                        .and("assistsPerGame").matching(greaterThan7).get();
+  /// assertThat(filtered).containsOnly(james, rose);
   /// ```
   ///
   /// With [Condition] :
