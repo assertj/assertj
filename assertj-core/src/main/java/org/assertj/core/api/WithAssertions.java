@@ -2424,7 +2424,7 @@ public interface WithAssertions extends InstanceOfAssertFactories {
   /// ```java annotated
   /// @Test
   /// public void testException() {
-  ///   assertThatThrownBy(() -> { throw new Exception("boom!") }).isInstanceOf(Exception.class)
+  ///   assertThatThrownBy(() -> { throw new Exception("boom!"); }).isInstanceOf(Exception.class)
   ///                                                             .hasMessageContaining("boom");
   /// }
   /// ```
@@ -2514,7 +2514,7 @@ public interface WithAssertions extends InstanceOfAssertFactories {
   /// @Test
   /// public void testException() {
   ///   // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
-  ///   assertThatThrownBy(() -> { throw new IOException("boom!") }, "Test explosive code")
+  ///   assertThatThrownBy(() -> { throw new IOException("boom!"); }, "Test explosive code")
   ///            .isInstanceOf(IOException.class)
   ///            .hasMessageContaining("boom");
   /// }

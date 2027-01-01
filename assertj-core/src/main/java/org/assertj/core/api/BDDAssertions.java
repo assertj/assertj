@@ -1039,7 +1039,7 @@ public class BDDAssertions extends Assertions {
   /// ```java annotated
   /// @Test
   /// public void testException() {
-  ///   thenThrownBy(() -> { throw new Exception("boom!") }).isInstanceOf(Exception.class)
+  ///   thenThrownBy(() -> { throw new Exception("boom!"); }).isInstanceOf(Exception.class)
   ///                                                       .hasMessageContaining("boom");
   /// }
   /// ```
@@ -1129,7 +1129,7 @@ public class BDDAssertions extends Assertions {
   /// @Test
   /// public void testException() {
   ///   // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
-  ///   thenThrownBy(() -> { throw new IOException("boom!") }, "Test explosive code")
+  ///   thenThrownBy(() -> { throw new IOException("boom!"); }, "Test explosive code")
   ///            .isInstanceOf(IOException.class)
   ///            .hasMessageContaining("boom");
   /// }
