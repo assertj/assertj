@@ -27,11 +27,9 @@ import java.util.Arrays;
 import org.assertj.core.description.Description;
 import org.assertj.core.presentation.Representation;
 
-/**
- * A factory of error messages typically shown when an assertion fails.
- *
- * @author Alex Ruiz
- */
+/// A factory of error messages typically shown when an assertion fails.
+///
+/// @author Alex Ruiz
 public class BasicErrorMessageFactory implements ErrorMessageFactory {
 
   /** The error message format. */
@@ -50,7 +48,7 @@ public class BasicErrorMessageFactory implements ErrorMessageFactory {
     this.arguments = arguments;
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public String create(Description description, Representation representation) {
     return MessageFormatter.instance().format(description, representation, format, arguments);

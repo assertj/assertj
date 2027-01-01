@@ -15,19 +15,16 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@code CharSequence} contains a pattern failed.
- * 
- * @author Pierre Templier
- */
+/// Creates an error message indicating that an assertion that verifies that a `CharSequence` contains a pattern failed.
+///
+/// @author Pierre Templier
 public class ShouldContainPattern extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainPattern}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param pattern a regular expression pattern.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainPattern].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param pattern a regular expression pattern.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainPattern(CharSequence actual, CharSequence pattern) {
     return new ShouldContainPattern(actual, pattern);
   }

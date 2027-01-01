@@ -24,29 +24,25 @@ import org.assertj.core.api.Condition;
  */
 public class ShouldContainEntry extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainEntry}</code>.
-   *
-   * @param <K> key type
-   * @param <V> value type
-   * @param actual the actual map in the failed assertion.
-   * @param entryCondition entry condition.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainEntry].
+  ///
+  /// @param <K> key type
+  /// @param <V> value type
+  /// @param actual the actual map in the failed assertion.
+  /// @param entryCondition entry condition.
+  /// @return the created `ErrorMessageFactory`.
   public static <K, V> ErrorMessageFactory shouldContainEntry(Map<K, V> actual, Condition<?> entryCondition) {
     return new ShouldContainEntry(actual, entryCondition);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainEntry}</code>.
-   *
-   * @param <K> key type
-   * @param <V> value type
-   * @param actual the actual map in the failed assertion.
-   * @param keyCondition key condition.
-   * @param valueCondition value condition.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainEntry].
+  ///
+  /// @param <K> key type
+  /// @param <V> value type
+  /// @param actual the actual map in the failed assertion.
+  /// @param keyCondition key condition.
+  /// @param valueCondition value condition.
+  /// @return the created `ErrorMessageFactory`.
   public static <K, V> ErrorMessageFactory shouldContainEntry(Map<K, V> actual, Condition<? super K> keyCondition,
                                                               Condition<? super V> valueCondition) {
     return new ShouldContainEntry(actual, keyCondition, valueCondition);

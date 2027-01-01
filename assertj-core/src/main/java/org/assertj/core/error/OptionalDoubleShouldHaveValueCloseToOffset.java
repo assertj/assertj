@@ -19,12 +19,10 @@ import java.util.OptionalDouble;
 
 import org.assertj.core.data.Offset;
 
-/**
- * Build error message when an {@link java.util.OptionalDouble} should have a specific value close to an offset.
- *
- * @author Jean-Christophe Gay
- * @author Alexander Bischof
- */
+/// Build error message when an [java.util.OptionalDouble] should have a specific value close to an offset.
+///
+/// @author Jean-Christophe Gay
+/// @author Alexander Bischof
 public class OptionalDoubleShouldHaveValueCloseToOffset extends BasicErrorMessageFactory {
 
   private OptionalDoubleShouldHaveValueCloseToOffset(OptionalDouble actual, double expected, Offset<Double> offset,
@@ -39,15 +37,13 @@ public class OptionalDoubleShouldHaveValueCloseToOffset extends BasicErrorMessag
     super("%nExpecting an OptionalDouble with value:%n  %s%nbut was empty.", expected);
   }
 
-  /**
-   * Indicates that the provided {@link java.util.OptionalDouble} does not have the provided argument.
-   *
-   * @param optional      the {@link java.util.OptionalDouble} which has a value.
-   * @param expectedValue the value we expect to be in the provided {@link java.util.OptionalDouble}.
-   * @param offset        the given positive offset.
-   * @param difference    the effective difference between actual and expected.
-   * @return a error message factory
-   */
+  /// Indicates that the provided [java.util.OptionalDouble] does not have the provided argument.
+  ///
+  /// @param optional the [java.util.OptionalDouble] which has a value.
+  /// @param expectedValue the value we expect to be in the provided [java.util.OptionalDouble].
+  /// @param offset the given positive offset.
+  /// @param difference the effective difference between actual and expected.
+  /// @return a error message factory
   public static OptionalDoubleShouldHaveValueCloseToOffset shouldHaveValueCloseToOffset(OptionalDouble optional,
                                                                                         double expectedValue,
                                                                                         Offset<Double> offset,
@@ -55,12 +51,10 @@ public class OptionalDoubleShouldHaveValueCloseToOffset extends BasicErrorMessag
     return new OptionalDoubleShouldHaveValueCloseToOffset(optional, expectedValue, offset, difference);
   }
 
-  /**
-   * Indicates that an {@link java.util.OptionalDouble} is empty so it doesn't have the expected value.
-   *
-   * @param expectedValue the value we expect to be in an {@link java.util.OptionalDouble}.
-   * @return a error message factory.
-   */
+  /// Indicates that an [java.util.OptionalDouble] is empty so it doesn't have the expected value.
+  ///
+  /// @param expectedValue the value we expect to be in an [java.util.OptionalDouble].
+  /// @return a error message factory.
   public static OptionalDoubleShouldHaveValueCloseToOffset shouldHaveValueCloseToOffset(double expectedValue) {
     return new OptionalDoubleShouldHaveValueCloseToOffset(expectedValue);
   }

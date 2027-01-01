@@ -29,23 +29,21 @@ import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 ///
 public class ShouldStartWith extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldStartWith}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param expected the value or sequence of values that {@code actual} is expected to start with.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldStartWith].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the value or sequence of values that `actual` is expected to start with.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldStartWith(Object actual, Object expected, ComparisonStrategy comparisonStrategy) {
     return new ShouldStartWith("%nExpecting actual:%n  %s%nto start with:%n  %s%n%s", actual, expected, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldStartWith}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param expected the value or sequence of values that {@code actual} is expected to start with.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldStartWith].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the value or sequence of values that `actual` is expected to start with.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldStartWith(Object actual, Object expected) {
     return new ShouldStartWith("%nExpecting actual:%n  %s%nto start with:%n  %s%n%s", actual, expected,
                                StandardComparisonStrategy.instance());

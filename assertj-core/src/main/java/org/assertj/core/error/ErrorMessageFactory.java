@@ -21,11 +21,9 @@ import static org.assertj.core.description.EmptyTextDescription.emptyDescription
 import org.assertj.core.description.Description;
 import org.assertj.core.presentation.Representation;
 
-/**
- * Factory of error messages.
- * 
- * @author Alex Ruiz
- */
+/// Factory of error messages.
+///
+/// @author Alex Ruiz
 public interface ErrorMessageFactory {
 
   /**

@@ -30,11 +30,10 @@ public class ShouldBeAbsolutePath extends BasicErrorMessageFactory {
 
   private static final String SHOULD_BE_ABSOLUTE_PATH = "%nExpecting actual:%n  %s%nto be an absolute path.";
 
-  /**
-   * Creates a new <code>{@link ShouldBeAbsolutePath}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeAbsolutePath].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeAbsolutePath(File actual) {
     return new ShouldBeAbsolutePath(actual);
   }

@@ -29,12 +29,10 @@ public class ShouldHaveNoParent extends BasicErrorMessageFactory {
 
   private static final String FILE_HAS_PARENT = "%nExpecting file (or directory):%n  %s%nnot to have a parent, but parent was:%n  %s";
 
-  /**
-   * Creates a new <code>{@link ShouldHaveNoParent}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveNoParent].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ShouldHaveNoParent shouldHaveNoParent(File actual) {
     return new ShouldHaveNoParent(actual);
   }

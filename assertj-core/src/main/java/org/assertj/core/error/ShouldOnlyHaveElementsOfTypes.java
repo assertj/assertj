@@ -18,12 +18,10 @@ package org.assertj.core.error;
 import org.assertj.core.description.Description;
 import org.assertj.core.presentation.Representation;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements contains elements that
- * are not an instance of one of the given types. A group of elements can be an iterable or an array of objects.
- * 
- * @author Martin Winandy
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements contains elements that
+/// are not an instance of one of the given types. A group of elements can be an iterable or an array of objects.
+///
+/// @author Martin Winandy
 public class ShouldOnlyHaveElementsOfTypes extends BasicErrorMessageFactory {
 
   private final Object actual;

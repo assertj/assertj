@@ -30,12 +30,10 @@ public class ShouldExist extends BasicErrorMessageFactory {
   private static final String PATH_SHOULD_EXIST_NO_FOLLOW_LINKS = "%nExpecting path:%n  %s%nto exist (symbolic links were not followed).";
   private static final String FILE_SHOULD_EXIST = "%nExpecting file:%n  %s%nto exist.";
 
-  /**
-   * Creates a new <code>{@link ShouldExist}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldExist].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldExist(File actual) {
     return new ShouldExist(actual);
   }

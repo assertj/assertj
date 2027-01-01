@@ -15,18 +15,15 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that an {@link Throwable} has no cause failed.
- * 
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that an [Throwable] has no cause failed.
+///
+/// @author Joel Costigliola
 public class ShouldHaveNoCause extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveNoCause}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveNoCause].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveNoCause(Throwable actual) {
     return new ShouldHaveNoCause(actual);
   }

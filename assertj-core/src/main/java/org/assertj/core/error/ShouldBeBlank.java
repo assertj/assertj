@@ -15,16 +15,13 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies a {@link CharSequence} is blank.
- */
+/// Creates an error message indicating that an assertion that verifies a [CharSequence] is blank.
 public class ShouldBeBlank extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeBlank}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeBlank].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeBlank(CharSequence actual) {
     return new ShouldBeBlank(actual);
   }

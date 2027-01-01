@@ -18,37 +18,32 @@ package org.assertj.core.error;
 import java.io.File;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements is empty failed. A group of elements
- * can be a collection, an array, a {@code String}, a {@code File} or a {@code Path}.
- * 
- * @author Alex Ruiz
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements is empty failed. A group of
+/// elements can be a collection, an array, a `String`, a `File` or a `Path`.
+///
+/// @author Alex Ruiz
 public class ShouldBeEmpty extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeEmpty}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEmpty].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEmpty(Object actual) {
     return new ShouldBeEmpty("%nExpecting empty but was: %s", actual);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeEmpty}</code>.
-   * @param actual the actual file in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEmpty].
+  ///
+  /// @param actual the actual file in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEmpty(File actual) {
     return new ShouldBeEmpty("%nExpecting file %s to be empty", actual);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeEmpty}</code>.
-   * @param actual the actual path in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEmpty].
+  ///
+  /// @param actual the actual path in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEmpty(Path actual) {
     return new ShouldBeEmpty("%nExpecting path %s to be empty", actual);
   }

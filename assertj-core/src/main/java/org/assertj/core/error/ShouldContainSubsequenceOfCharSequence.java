@@ -22,37 +22,31 @@ import java.util.Map;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@code CharSequence} contains a Subsequence of
- * several {@code CharSequence}s in order failed.
- *
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Creates an error message indicating that an assertion that verifies that a `CharSequence` contains a Subsequence of
+/// several `CharSequence`s in order failed.
+///
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
 public class ShouldContainSubsequenceOfCharSequence extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainSubsequenceOfCharSequence}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param strings the sequence of values expected to be in {@code actual}.
-   * @param firstBadOrderIndex first index failing the subsequence.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainSubsequenceOfCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param strings the sequence of values expected to be in `actual`.
+  /// @param firstBadOrderIndex first index failing the subsequence.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainSubsequence(CharSequence actual, CharSequence[] strings,
                                                              int firstBadOrderIndex) {
     return shouldContainSubsequence(actual, strings, firstBadOrderIndex, StandardComparisonStrategy.instance());
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainSubsequenceOfCharSequence}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param strings the sequence of values expected to be in {@code actual}.
-   * @param badOrderIndex index failing the subsequence.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainSubsequenceOfCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param strings the sequence of values expected to be in `actual`.
+  /// @param badOrderIndex index failing the subsequence.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainSubsequence(CharSequence actual, CharSequence[] strings,
                                                              int badOrderIndex, ComparisonStrategy comparisonStrategy) {
 
@@ -67,17 +61,15 @@ public class ShouldContainSubsequenceOfCharSequence extends BasicErrorMessageFac
                                                       comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainSubsequenceOfCharSequence}</code> with detailed error messages about missing subsequences.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param strings the sequence of values expected to be in {@code actual}.
-   * @param notFoundRepeatedSubsequence a map where each key is a subsequence of {@code strings}
-   *        that was expected to be found in {@code actual} and the corresponding value is
-   *        the number of times it was expected but not found.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainSubsequenceOfCharSequence] with detailed error messages about missing subsequences.
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param strings the sequence of values expected to be in `actual`.
+  /// @param notFoundRepeatedSubsequence a map where each key is a subsequence of `strings`
+  ///          that was expected to be found in `actual` and the corresponding value is
+  ///          the number of times it was expected but not found.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainSubsequence(CharSequence actual, CharSequence[] strings,
                                                              Map<CharSequence, Integer> notFoundRepeatedSubsequence,
                                                              ComparisonStrategy comparisonStrategy) {
@@ -105,17 +97,14 @@ public class ShouldContainSubsequenceOfCharSequence extends BasicErrorMessageFac
                                                       actual, strings, detailedErrorMessage, comparisonStrategy);
   }
 
-  /**
-   * Returns the ordinal representation of a given integer.
-   * <p>
-   * This method converts integers to their ordinal form (e.g., 1 to "1st", 2 to "2nd", etc.).
-   * Special cases for numbers ending in 11, 12, and 13 are handled to return "th" instead of
-   * "st", "nd", or "rd".
-   * </p>
-   *
-   * @param i the integer to convert
-   * @return the ordinal representation of {@code i}
-   */
+  /// Returns the ordinal representation of a given integer.
+  ///
+  /// This method converts integers to their ordinal form (e.g., 1 to "1st", 2 to "2nd", etc.).
+  /// Special cases for numbers ending in 11, 12, and 13 are handled to return "th" instead of
+  /// "st", "nd", or "rd".
+  ///
+  /// @param i the integer to convert
+  /// @return the ordinal representation of `i`
   private static String ordinal(int i) {
     int mod100 = i % 100;
     int mod10 = i % 10;

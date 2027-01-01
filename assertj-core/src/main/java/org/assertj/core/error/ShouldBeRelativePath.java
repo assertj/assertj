@@ -26,12 +26,10 @@ public class ShouldBeRelativePath extends BasicErrorMessageFactory {
 
   private static final String SHOULD_BE_RELATIVE_PATH = "%nExpecting actual:%n  %s%nto be a relative path.";
 
-  /**
-   * Creates a new <code>{@link ShouldBeRelativePath}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeRelativePath].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeRelativePath(File actual) {
     return new ShouldBeRelativePath(actual);
   }

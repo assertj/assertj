@@ -17,34 +17,28 @@ package org.assertj.core.error;
 
 import java.util.Set;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class have field.
- * 
- * @author William Delanoue
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a class have field.
+///
+/// @author William Delanoue
+/// @author Joel Costigliola
 public class ShouldHaveFields extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.error.ShouldHaveFields}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param expected expected fields for this class
-   * @param missing missing fields for this class
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [org.assertj.core.error.ShouldHaveFields].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected expected fields for this class
+  /// @param missing missing fields for this class
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveFields(Class<?> actual, Set<String> expected, Set<String> missing) {
     return new ShouldHaveFields(actual, expected, missing, false);
   }
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.error.ShouldHaveFields}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param expected expected fields for this class
-   * @param missing missing fields for this class
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [org.assertj.core.error.ShouldHaveFields].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected expected fields for this class
+  /// @param missing missing fields for this class
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveDeclaredFields(Class<?> actual, Set<String> expected,
                                                              Set<String> missing) {
     return new ShouldHaveFields(actual, expected, missing, true);

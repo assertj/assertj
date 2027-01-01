@@ -17,23 +17,20 @@ package org.assertj.core.error;
 
 import org.assertj.core.api.Condition;
 
-/**
- * Creates an error message indicating that an assertion that verifies elements of a group satisfies at least n times a
- * {@code Condition} A group of elements can be a collection, an array.<br>
- *
- * @author Nicolas François
- * @author Mikhail Mazursky
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies elements of a group satisfies at least n times a
+/// `Condition` A group of elements can be a collection, an array.
+///
+/// @author Nicolas François
+/// @author Mikhail Mazursky
+/// @author Joel Costigliola
 public class ElementsShouldBeAtLeast extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ElementsShouldBeAtLeast}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param times least time the condition should be verify.
-   * @param condition the {@code Condition}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ElementsShouldBeAtLeast].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param times least time the condition should be verify.
+  /// @param condition the `Condition`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory elementsShouldBeAtLeast(Object actual, int times, Condition<?> condition) {
     return new ElementsShouldBeAtLeast(actual, times, condition);
   }

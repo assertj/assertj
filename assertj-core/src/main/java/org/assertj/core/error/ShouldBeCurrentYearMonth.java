@@ -17,19 +17,16 @@ package org.assertj.core.error;
 
 import java.time.YearMonth;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link java.time.YearMonth}
- * is the current one (matching year and month).
- *
- * @since 3.26.0
- */
+/// Creates an error message indicating that an assertion that verifies that a [java.time.YearMonth]
+/// is the current one (matching year and month).
+///
+/// @since 3.26.0
 public class ShouldBeCurrentYearMonth extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeCurrentYearMonth}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeCurrentYearMonth].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeCurrentYearMonth(YearMonth actual) {
     return new ShouldBeCurrentYearMonth(actual);
   }

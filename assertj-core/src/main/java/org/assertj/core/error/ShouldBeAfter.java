@@ -21,11 +21,9 @@ import java.util.Date;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Date} is after another one failed.
- *
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a [Date] is after another one failed.
+///
+/// @author Joel Costigliola
 public class ShouldBeAfter extends BasicErrorMessageFactory {
 
   /**

@@ -17,21 +17,18 @@ package org.assertj.core.error;
 
 import static java.lang.String.format;
 
-/**
- * Creates an error message indicating that an assertion that verifies a maximum size failed.
- *
- * @author Sandra Parsick
- * @author Georg Berky
- */
+/// Creates an error message indicating that an assertion that verifies a maximum size failed.
+///
+/// @author Sandra Parsick
+/// @author Georg Berky
 public class ShouldHaveSizeLessThan extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSizeLessThan}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param actualSize the size of {@code actual}.
-   * @param expectedMaxSize the expected size.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSizeLessThan].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param actualSize the size of `actual`.
+  /// @param expectedMaxSize the expected size.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSizeLessThan(Object actual, int actualSize, int expectedMaxSize) {
     return new ShouldHaveSizeLessThan(actual, actualSize, expectedMaxSize);
   }

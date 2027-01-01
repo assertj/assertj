@@ -18,30 +18,26 @@ package org.assertj.core.error;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Object} is before another one failed.
- *
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a [Object] is before another one failed.
+///
+/// @author Joel Costigliola
 public class ShouldBeBefore extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeBefore}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param other the value used in the failed assertion to compare the actual value to.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeBefore].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeBefore(Object actual, Object other, ComparisonStrategy comparisonStrategy) {
     return new ShouldBeBefore(actual, other, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeBefore}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param other the value used in the failed assertion to compare the actual value to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeBefore].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeBefore(Object actual, Object other) {
     return new ShouldBeBefore(actual, other, StandardComparisonStrategy.instance());
   }

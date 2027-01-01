@@ -15,12 +15,10 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message that indicates an assertion that cast string
- * to a number (byte, short, integer, long, float or double) failed.
- *
- * @author hezean
- */
+/// Creates an error message that indicates an assertion that cast string
+/// to a number (byte, short, integer, long, float or double) failed.
+///
+/// @author hezean
 public class ShouldBeNumeric extends BasicErrorMessageFactory {
 
   /** Numeric types supported by this error factory. */
@@ -51,12 +49,11 @@ public class ShouldBeNumeric extends BasicErrorMessageFactory {
 
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeNumeric}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param type the type expected to cast.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeNumeric].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param type the type expected to cast.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeNumeric(String actual, NumericType type) {
     return new ShouldBeNumeric(actual, type);
   }

@@ -18,9 +18,7 @@ package org.assertj.core.error;
 import java.io.File;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that a {@code Path} should have no extension.
- */
+/// Creates an error message indicating that a `Path` should have no extension.
 public class ShouldHaveNoExtension extends BasicErrorMessageFactory {
 
   private static final String PATH_HAS_EXTENSION = "%nExpected actual path:%n  %s%n not to have an extension, but extension was: %s";

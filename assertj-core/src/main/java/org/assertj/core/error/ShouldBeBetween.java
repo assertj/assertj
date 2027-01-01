@@ -20,38 +20,34 @@ import java.util.Date;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a value is between a start and an end
- * (inclusive or not) failed.
- *
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a value is between a start and an end
+/// (inclusive or not) failed.
+///
+/// @author Joel Costigliola
 public class ShouldBeBetween extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeBetween}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param start the lower boundary of date period.
-   * @param end the lower boundary of date period.
-   * @param inclusiveStart whether to include start date in period.
-   * @param inclusiveEnd whether to include end date in period.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeBetween].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param start the lower boundary of date period.
+  /// @param end the lower boundary of date period.
+  /// @param inclusiveStart whether to include start date in period.
+  /// @param inclusiveEnd whether to include end date in period.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeBetween(Date actual, Date start, Date end, boolean inclusiveStart,
                                                     boolean inclusiveEnd, ComparisonStrategy comparisonStrategy) {
     return new ShouldBeBetween(actual, start, end, inclusiveStart, inclusiveEnd, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeBetween}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param start the lower boundary of date period.
-   * @param end the lower boundary of date period.
-   * @param inclusiveStart whether to include start date in period.
-   * @param inclusiveEnd whether to include end date in period.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeBetween].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param start the lower boundary of date period.
+  /// @param end the lower boundary of date period.
+  /// @param inclusiveStart whether to include start date in period.
+  /// @param inclusiveEnd whether to include end date in period.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeBetween(Date actual, Date start, Date end, boolean inclusiveStart,
                                                     boolean inclusiveEnd) {
     return new ShouldBeBetween(actual, start, end, inclusiveStart, inclusiveEnd, StandardComparisonStrategy.instance());
@@ -74,16 +70,15 @@ public class ShouldBeBetween extends BasicErrorMessageFactory {
     return new ShouldBeBetween(actual, start, end, inclusiveStart, inclusiveEnd, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeBetween}</code>.
-   * @param <T> the type of values to compare.
-   * @param actual the actual value in the failed assertion.
-   * @param start the lower boundary of range.
-   * @param end the lower boundary of range.
-   * @param inclusiveStart whether to include start value in range.
-   * @param inclusiveEnd whether to include end value in range.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeBetween].
+  ///
+  /// @param <T> the type of values to compare.
+  /// @param actual the actual value in the failed assertion.
+  /// @param start the lower boundary of range.
+  /// @param end the lower boundary of range.
+  /// @param inclusiveStart whether to include start value in range.
+  /// @param inclusiveEnd whether to include end value in range.
+  /// @return the created `ErrorMessageFactory`.
   public static <T> ErrorMessageFactory shouldBeBetween(Comparable<? super T> actual,
                                                         Comparable<? super T> start, Comparable<? super T> end,
                                                         boolean inclusiveStart, boolean inclusiveEnd) {

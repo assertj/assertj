@@ -17,9 +17,7 @@ package org.assertj.core.error;
 
 import java.util.Map;
 
-/**
- * Generates a description for the type of a group of elements. The description is used in the error message.
- */
+/// Generates a description for the type of a group of elements. The description is used in the error message.
 public class GroupTypeDescription {
   private String groupTypeName;
   private String elementTypeName;
@@ -53,22 +51,18 @@ public class GroupTypeDescription {
     return groupTypeName;
   }
 
-  /**
-   * Creates a new <code>{@link GroupTypeDescription}</code> for a group of elements.
-   *
-   * @param actual the group of elements.
-   * @return the created GroupTypeDescription object
-   */
+  /// Creates a new [GroupTypeDescription] for a group of elements.
+  ///
+  /// @param actual the group of elements.
+  /// @return the created GroupTypeDescription object
   public static GroupTypeDescription getGroupTypeDescription(Object actual) {
     return getGroupTypeDescription(actual.getClass());
   }
 
-  /**
-   * Creates a new <code>{@link GroupTypeDescription}</code> for a group of elements.
-   *
-   * @param clazz the class for the group of elements.
-   * @return the created GroupTypeDescription object
-   */
+  /// Creates a new [GroupTypeDescription] for a group of elements.
+  ///
+  /// @param clazz the class for the group of elements.
+  /// @return the created GroupTypeDescription object
   public static GroupTypeDescription getGroupTypeDescription(Class<?> clazz) {
     if (Map.class.isAssignableFrom(clazz)) return new GroupTypeDescription("map", "map entries");
 

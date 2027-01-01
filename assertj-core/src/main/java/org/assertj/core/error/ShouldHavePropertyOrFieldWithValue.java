@@ -15,22 +15,18 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class has a field/property with a value.
- *
- * @author Libor Ondrusek
- */
+/// Creates an error message indicating that an assertion that verifies that a class has a field/property with a value.
+///
+/// @author Libor Ondrusek
 public class ShouldHavePropertyOrFieldWithValue extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHavePropertyOrFieldWithValue}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param name expected name of the field of this class
-   * @param expectedValue expected value of the field of the class
-   * @param actualValue actual value of the field of the class
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHavePropertyOrFieldWithValue].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param name expected name of the field of this class
+  /// @param expectedValue expected value of the field of the class
+  /// @param actualValue actual value of the field of the class
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHavePropertyOrFieldWithValue(Object actual, String name, Object expectedValue,
                                                                        Object actualValue) {
     return new ShouldHavePropertyOrFieldWithValue(actual, name, expectedValue, actualValue);

@@ -15,18 +15,15 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@code CharSequence} does not contain
- * a regular expression failed.
- */
+/// Creates an error message indicating that an assertion that verifies that a `CharSequence` does not contain
+/// a regular expression failed.
 public class ShouldNotContainPattern extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotContainPattern}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param pattern a regular expression pattern.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotContainPattern].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param pattern a regular expression pattern.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotContainPattern(CharSequence actual, CharSequence pattern) {
     return new ShouldNotContainPattern(actual, pattern);
   }

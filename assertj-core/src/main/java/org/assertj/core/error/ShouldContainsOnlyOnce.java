@@ -22,24 +22,20 @@ import java.util.Set;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements contains only a given set of
- * values and nothing else failed. A group of elements can be a collection, an array or a {@code String}.
- * 
- * @author William Delanoue
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements contains only a given set of
+/// values and nothing else failed. A group of elements can be a collection, an array or a `String`.
+///
+/// @author William Delanoue
 public class ShouldContainsOnlyOnce extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainsOnlyOnce}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param expected values expected to be contained in {@code actual}.
-   * @param notFound values in {@code expected} not found in {@code actual}.
-   * @param notOnlyOnce values in {@code actual} that were not only once in {@code expected}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainsOnlyOnce].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be contained in `actual`.
+  /// @param notFound values in `expected` not found in `actual`.
+  /// @param notOnlyOnce values in `actual` that were not only once in `expected`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainsOnlyOnce(Object actual, Object expected, Set<?> notFound,
                                                            Set<?> notOnlyOnce, ComparisonStrategy comparisonStrategy) {
     if (!isNullOrEmpty(notFound) && !isNullOrEmpty(notOnlyOnce))
@@ -50,15 +46,13 @@ public class ShouldContainsOnlyOnce extends BasicErrorMessageFactory {
     return new ShouldContainsOnlyOnce(notOnlyOnce, actual, expected, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainsOnlyOnce}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param expected values expected to be contained in {@code actual}.
-   * @param notFound values in {@code expected} not found in {@code actual}.
-   * @param notOnlyOnce values in {@code actual} that were found not only once in {@code expected}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainsOnlyOnce].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected values expected to be contained in `actual`.
+  /// @param notFound values in `expected` not found in `actual`.
+  /// @param notOnlyOnce values in `actual` that were found not only once in `expected`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainsOnlyOnce(Object actual, Object expected, Set<?> notFound,
                                                            Set<?> notOnlyOnce) {
     return shouldContainsOnlyOnce(actual, expected, notFound, notOnlyOnce, StandardComparisonStrategy.instance());

@@ -15,17 +15,15 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Throwable} has a given suppressed exception failed.
- */
+/// Creates an error message indicating that an assertion that verifies that a [Throwable] has a given suppressed
+/// exception failed.
 public class ShouldHaveSuppressedException extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSuppressedException}</code>.
-   * @param actual the throwable to check suppressed exceptions.
-   * @param expectedSuppressedException the expected suppressed exception.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSuppressedException].
+  ///
+  /// @param actual the throwable to check suppressed exceptions.
+  /// @param expectedSuppressedException the expected suppressed exception.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSuppressedException(Throwable actual,
                                                                   Throwable expectedSuppressedException) {
     return new ShouldHaveSuppressedException(actual, expectedSuppressedException);

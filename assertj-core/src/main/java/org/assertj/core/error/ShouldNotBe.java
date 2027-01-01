@@ -17,22 +17,19 @@ package org.assertj.core.error;
 
 import org.assertj.core.api.Condition;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a value does not satisfy a
- * <code>{@link Condition}</code> failed.
- * 
- * @author Yvonne Wang
- * @author Mikhail Mazursky
- */
+/// Creates an error message indicating that an assertion that verifies that a value does not satisfy a
+/// [Condition] failed.
+///
+/// @author Yvonne Wang
+/// @author Mikhail Mazursky
 public class ShouldNotBe extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotBe}</code>.
-   * @param <T> guarantees that the type of the actual value and the generic type of the {@code Condition} are the same.
-   * @param actual the actual value in the failed assertion.
-   * @param condition the {@code Condition}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotBe].
+  ///
+  /// @param <T> guarantees that the type of the actual value and the generic type of the `Condition` are the same.
+  /// @param actual the actual value in the failed assertion.
+  /// @param condition the `Condition`.
+  /// @return the created `ErrorMessageFactory`.
   public static <T> ErrorMessageFactory shouldNotBe(T actual, Condition<? super T> condition) {
     return new ShouldNotBe(actual, condition);
   }

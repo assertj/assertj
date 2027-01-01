@@ -25,11 +25,9 @@ import org.assertj.core.presentation.CompositeRepresentation;
 import org.assertj.core.presentation.Representation;
 import org.assertj.core.presentation.StandardRepresentation;
 
-/**
- * Formats the messages to be included in assertion errors.
- * 
- * @author Alex Ruiz
- */
+/// Formats the messages to be included in assertion errors.
+///
+/// @author Alex Ruiz
 public class MessageFormatter {
   private static final MessageFormatter INSTANCE = new MessageFormatter();
 

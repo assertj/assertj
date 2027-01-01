@@ -17,20 +17,17 @@ package org.assertj.core.error;
 
 import java.time.OffsetDateTime;
 
-/**
- * Creates an error message indicating that an assertion that verifies that two {@link OffsetDateTime OffsetDateTimes}
- * have the same {@link java.time.Instant}, failed.
- *
- * @author Raymond Pressly
- */
+/// Creates an error message indicating that an assertion that verifies that two [OffsetDateTimes][OffsetDateTime]
+/// have the same [java.time.Instant], failed.
+///
+/// @author Raymond Pressly
 public class ShouldBeAtSameInstant extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeAtSameInstant}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param other the expected value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeAtSameInstant].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the expected value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeAtSameInstant(OffsetDateTime actual, OffsetDateTime other) {
     return new ShouldBeAtSameInstant(actual, other);
   }

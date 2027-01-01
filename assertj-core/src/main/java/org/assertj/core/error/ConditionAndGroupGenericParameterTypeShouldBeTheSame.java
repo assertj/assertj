@@ -17,13 +17,11 @@ package org.assertj.core.error;
 
 import org.assertj.core.api.Condition;
 
-/**
- * Creates an error message indicating that an assertion that verifies type of elements of group and {@code Condition} A group of
- * elements can be a collection, an array.<br>
- * 
- * @author Nicolas François
- * @author Mikhail Mazursky
- */
+/// Creates an error message indicating that an assertion that verifies type of elements of group and `Condition` A
+/// group of elements can be a collection, an array.
+///
+/// @author Nicolas François
+/// @author Mikhail Mazursky
 public class ConditionAndGroupGenericParameterTypeShouldBeTheSame extends BasicErrorMessageFactory {
 
   /**
@@ -36,12 +34,11 @@ public class ConditionAndGroupGenericParameterTypeShouldBeTheSame extends BasicE
     super("%nExpecting actual: %s to have the same generic type as condition %s", actual, condition);
   }
 
-  /**
-   * Creates a new <code>{@link ConditionAndGroupGenericParameterTypeShouldBeTheSame}</code>
-   * @param actual the actual value in the failed assertion.
-   * @param condition the {@code Condition}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ConditionAndGroupGenericParameterTypeShouldBeTheSame]
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param condition the `Condition`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeSameGenericBetweenIterableAndCondition(Object actual, Condition<?> condition) {
     return new ConditionAndGroupGenericParameterTypeShouldBeTheSame(actual, condition);
   }

@@ -17,24 +17,20 @@ package org.assertj.core.error;
 
 import org.assertj.core.data.Percentage;
 
-/**
- * Creates an error message indicating that an assertion that
- * verifies that two numbers are not equal within a positive percentage failed.
- *
- * @author Chris Arnott
- */
+/// Creates an error message indicating that an assertion that
+/// verifies that two numbers are not equal within a positive percentage failed.
+///
+/// @author Chris Arnott
 public class ShouldNotBeEqualWithinPercentage extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeEqualWithinPercentage}</code>.
-   *
-   * @param <T> the type of the actual value and the type of values that given {@code Condition} takes.
-   * @param actual the actual value in the failed assertion.
-   * @param expected the expected value in the failed assertion.
-   * @param percentage the given positive percentage.
-   * @param difference the effective difference between actual and expected.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotBeEqualWithinPercentage].
+  ///
+  /// @param <T> the type of the actual value and the type of values that given `Condition` takes.
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @param percentage the given positive percentage.
+  /// @param difference the effective difference between actual and expected.
+  /// @return the created `ErrorMessageFactory`.
   public static <T extends Number> ErrorMessageFactory shouldNotBeEqualWithinPercentage(T actual, T expected,
                                                                                         Percentage percentage,
                                                                                         Number difference) {

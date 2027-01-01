@@ -20,30 +20,26 @@ import java.util.Date;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Date} is before given year failed.
- * 
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a [Date] is before given year failed.
+///
+/// @author Joel Costigliola
 public class ShouldBeBeforeYear extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeBeforeYear}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param year the year to compare the actual date's year to.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeBeforeYear].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param year the year to compare the actual date's year to.
+  /// @param comparisonStrategy the [ComparisonStrategy] used.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeBeforeYear(Date actual, int year, ComparisonStrategy comparisonStrategy) {
     return new ShouldBeBeforeYear(actual, year, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeBeforeYear}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param year the year to compare the actual date's year to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeBeforeYear].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param year the year to compare the actual date's year to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeBeforeYear(Date actual, int year) {
     return new ShouldBeBeforeYear(actual, year, StandardComparisonStrategy.instance());
   }

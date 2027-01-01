@@ -15,22 +15,18 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that two {@code CharSequence}s are not equal,
- * ignoring case
- * considerations, failed.
- *
- * @author Alexander Bischof
- */
+/// Creates an error message indicating that an assertion that verifies that two `CharSequence`s are not equal,
+/// ignoring case
+/// considerations, failed.
+///
+/// @author Alexander Bischof
 public class ShouldNotBeEqualIgnoringCase extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.error.ShouldNotBeEqualIgnoringCase}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param expected the expected value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [org.assertj.core.error.ShouldNotBeEqualIgnoringCase].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeEqualIgnoringCase(CharSequence actual, CharSequence expected) {
     return new ShouldNotBeEqualIgnoringCase(actual, expected);
   }

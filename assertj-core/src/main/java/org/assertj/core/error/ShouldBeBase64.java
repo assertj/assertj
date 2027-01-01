@@ -15,18 +15,16 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message that indicates an assertion that verifies that a string is a valid Base64 encoded string failed.
- * 
- * @author Stefano Cordio
- */
+/// Creates an error message that indicates an assertion that verifies that a string is a valid Base64 encoded string
+/// failed.
+///
+/// @author Stefano Cordio
 public class ShouldBeBase64 extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeBase64}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeBase64].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeBase64(String actual) {
     return new ShouldBeBase64(actual);
   }

@@ -20,23 +20,19 @@ import java.util.Set;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@code CharSequence} contains another
- * {@code CharSequence} failed.
- *
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Creates an error message indicating that an assertion that verifies that a `CharSequence` contains another
+/// `CharSequence` failed.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
 public class ShouldContainCharSequence extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainCharSequence}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param sequence the sequence of values expected to be in {@code actual}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the sequence of values expected to be in `actual`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContain(CharSequence actual, CharSequence sequence) {
     return new ShouldContainCharSequence("%nExpecting actual:%n  %s%nto contain:%n  %s %s", actual, sequence,
                                          StandardComparisonStrategy.instance());
@@ -86,28 +82,24 @@ public class ShouldContainCharSequence extends BasicErrorMessageFactory {
     return new ShouldContainCharSequence(format, actual, sequence, notFound);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainCharSequence}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param sequence the sequence of values expected to be in {@code actual}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the sequence of values expected to be in `actual`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContain(CharSequence actual, CharSequence sequence,
                                                   ComparisonStrategy comparisonStrategy) {
     return new ShouldContainCharSequence("%nExpecting actual:%n  %s%nto contain:%n  %s %s", actual, sequence, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainCharSequence}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param strings the sequence of values expected to be in {@code actual}.
-   * @param notFound the values not found.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param strings the sequence of values expected to be in `actual`.
+  /// @param notFound the values not found.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContain(CharSequence actual, CharSequence[] strings,
                                                   Set<? extends CharSequence> notFound,
                                                   ComparisonStrategy comparisonStrategy) {
@@ -115,39 +107,33 @@ public class ShouldContainCharSequence extends BasicErrorMessageFactory {
                                          strings, notFound, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainCharSequence}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param strings the sequence of values expected to be in {@code actual}.
-   * @param notFound the values not found.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param strings the sequence of values expected to be in `actual`.
+  /// @param notFound the values not found.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContain(CharSequence actual, CharSequence[] strings,
                                                   Set<? extends CharSequence> notFound) {
     return shouldContain(actual, strings, notFound, StandardComparisonStrategy.instance());
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainCharSequence}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param sequence the sequence of values expected to be in {@code actual}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the sequence of values expected to be in `actual`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainIgnoringCase(CharSequence actual, CharSequence sequence) {
     return new ShouldContainCharSequence("%nExpecting actual:%n  %s%nto contain:%n  %s%n (ignoring case)", actual, sequence,
                                          StandardComparisonStrategy.instance());
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainCharSequence}</code>.
-   *
-   * @param actual             the actual value in the failed assertion.
-   * @param sequence           the sequence of values expected to be in {@code actual}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the sequence of values expected to be in `actual`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainIgnoringWhitespaces(CharSequence actual, CharSequence sequence,
                                                                      ComparisonStrategy comparisonStrategy) {
     return new ShouldContainCharSequence("%n" +
@@ -158,15 +144,13 @@ public class ShouldContainCharSequence extends BasicErrorMessageFactory {
                                          actual, sequence, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainCharSequence}</code>.
-   *
-   * @param actual             the actual value in the failed assertion.
-   * @param strings            the sequence of values expected to be in {@code actual}.
-   * @param notFound           the values not found.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param strings the sequence of values expected to be in `actual`.
+  /// @param notFound the values not found.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainIgnoringWhitespaces(CharSequence actual, CharSequence[] strings,
                                                                      Set<? extends CharSequence> notFound,
                                                                      ComparisonStrategy comparisonStrategy) {
@@ -181,15 +165,13 @@ public class ShouldContainCharSequence extends BasicErrorMessageFactory {
                                          actual, strings, notFound, comparisonStrategy);
   }
 
-  /** 
-   * Creates a new <code>{@link ShouldContainCharSequence}</code>.
-   * 
-   * @param actual  the actual value in the failed assertion.
-   * @param expectedValues the sequence of values expected to be in {@code actual}.
-   * @param notFound the values not found.
-   * @param comparisonWay the {@link ComparisonStrategy} to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expectedValues the sequence of values expected to be in `actual`.
+  /// @param notFound the values not found.
+  /// @param comparisonWay the [ComparisonStrategy] to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory containsIgnoringNewLines(final CharSequence actual,
                                                              final CharSequence[] expectedValues,
                                                              final Set<? extends CharSequence> notFound,

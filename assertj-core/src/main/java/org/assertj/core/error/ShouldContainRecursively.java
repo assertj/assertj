@@ -21,12 +21,11 @@ import java.io.File;
 import java.nio.file.Path;
 import java.util.List;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements contains recursively a given set of values failed.
- *
- * @author David Haccoun
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements contains recursively a given
+/// set of values failed.
+///
+/// @author David Haccoun
+/// @author Joel Costigliola
 public class ShouldContainRecursively extends BasicErrorMessageFactory {
 
   /**

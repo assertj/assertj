@@ -17,11 +17,10 @@ package org.assertj.core.error;
 
 import org.assertj.core.data.Offset;
 
-/**
- * Creates an error message indicating that an assertion that verifies that two numbers are not equal within a positive offset failed.
- *
- * @author Chris Arnott
- */
+/// Creates an error message indicating that an assertion that verifies that two numbers are not equal within a positive
+/// offset failed.
+///
+/// @author Chris Arnott
 public class ShouldNotBeEqualWithinOffset extends BasicErrorMessageFactory {
 
   /**

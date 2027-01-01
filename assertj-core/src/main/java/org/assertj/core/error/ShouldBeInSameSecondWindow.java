@@ -19,12 +19,10 @@ import static org.assertj.core.util.DateUtil.formatTimeDifference;
 
 import java.util.Date;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Date} is in second window as
- * another one failed.
- *
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a [Date] is in second window as
+/// another one failed.
+///
+/// @author Joel Costigliola
 public class ShouldBeInSameSecondWindow extends BasicErrorMessageFactory {
 
   /**

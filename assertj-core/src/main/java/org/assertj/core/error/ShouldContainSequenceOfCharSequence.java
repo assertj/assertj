@@ -18,12 +18,10 @@ package org.assertj.core.error;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@code CharSequence} contains a Sequence of
- * several {@code CharSequence}s in order failed.
- *
- * @author Billy Yuan
- */
+/// Creates an error message indicating that an assertion that verifies that a `CharSequence` contains a Sequence of
+/// several `CharSequence`s in order failed.
+///
+/// @author Billy Yuan
 
 public class ShouldContainSequenceOfCharSequence extends BasicErrorMessageFactory {
   private ShouldContainSequenceOfCharSequence(CharSequence actual, CharSequence[] sequence,
@@ -32,23 +30,21 @@ public class ShouldContainSequenceOfCharSequence extends BasicErrorMessageFactor
           IndentWrapper.of(actual), IndentWrapper.of(sequence), comparisonStrategy);
   }
 
-  /**
-   * Create a new <code>{@link ShouldContainSequenceOfCharSequence}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param sequence the sequence of values expected to be in {@code actual}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Create a new [ShouldContainSequenceOfCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the sequence of values expected to be in `actual`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainSequence(CharSequence actual, CharSequence[] sequence) {
     return new ShouldContainSequenceOfCharSequence(actual, sequence, StandardComparisonStrategy.instance());
   }
 
-  /**
-   * Create a new <code>{@link ShouldContainSequenceOfCharSequence}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param sequence the sequence of values expected to be in {@code actual}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Create a new [ShouldContainSequenceOfCharSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the sequence of values expected to be in `actual`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainSequence(CharSequence actual, CharSequence[] sequence,
                                                           ComparisonStrategy comparisonStrategy) {
     return new ShouldContainSequenceOfCharSequence(actual, sequence, comparisonStrategy);

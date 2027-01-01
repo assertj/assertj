@@ -15,18 +15,15 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message that indicates an assertion that verifies that a {@code CharSequence} is mixed case failed.
- * 
- * @author Andrey Kuzmin
- */
+/// Creates an error message that indicates an assertion that verifies that a `CharSequence` is mixed case failed.
+///
+/// @author Andrey Kuzmin
 public class ShouldBeMixedCase extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeMixedCase}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeMixedCase].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeMixedCase(CharSequence actual) {
     return new ShouldBeMixedCase(actual);
   }

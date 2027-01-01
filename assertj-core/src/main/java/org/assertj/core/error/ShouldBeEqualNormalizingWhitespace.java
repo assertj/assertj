@@ -15,20 +15,17 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that two {@code CharSequence}s are equal,
- * after the whitespace of both strings has been normalized, failed.
- *
- * @author Alexander Bischof
- */
+/// Creates an error message indicating that an assertion that verifies that two `CharSequence`s are equal,
+/// after the whitespace of both strings has been normalized, failed.
+///
+/// @author Alexander Bischof
 public class ShouldBeEqualNormalizingWhitespace extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.error.ShouldBeEqualNormalizingWhitespace}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param expected the expected value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [org.assertj.core.error.ShouldBeEqualNormalizingWhitespace].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEqualNormalizingWhitespace(CharSequence actual, CharSequence expected) {
     return new ShouldBeEqualNormalizingWhitespace(actual, expected);
   }

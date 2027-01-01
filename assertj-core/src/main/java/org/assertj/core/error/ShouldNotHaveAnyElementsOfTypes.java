@@ -33,13 +33,12 @@ public class ShouldNotHaveAnyElementsOfTypes extends BasicErrorMessageFactory {
           actual, unexpectedTypes, nonMatchingElementsByType);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldNotHaveAnyElementsOfTypes}</code>.
-   * @param actual array or Iterable
-   * @param unexpectedTypes the not expected types of all elements
-   * @param nonMatchingElementsByType the elements with unexpected types.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotHaveAnyElementsOfTypes].
+  ///
+  /// @param actual array or Iterable
+  /// @param unexpectedTypes the not expected types of all elements
+  /// @param nonMatchingElementsByType the elements with unexpected types.
+  /// @return the created `ErrorMessageFactory`.
   public static ShouldNotHaveAnyElementsOfTypes shouldNotHaveAnyElementsOfTypes(Object actual,
                                                                                 Class<?>[] unexpectedTypes,
                                                                                 Map<Class<?>, List<Object>> nonMatchingElementsByType) {

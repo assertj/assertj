@@ -24,19 +24,17 @@ public class ShouldNotBeNull extends BasicErrorMessageFactory {
 
   private static final ShouldNotBeNull INSTANCE = new ShouldNotBeNull("%nExpecting actual not to be null");
 
-  /**
-   * Returns the default instance of this class.
-   * @return the default instance of this class.
-   */
+  /// Returns the default instance of this class.
+  ///
+  /// @return the default instance of this class.
   public static ErrorMessageFactory shouldNotBeNull() {
     return INSTANCE;
   }
 
-  /**
-   * Create a instance specifying a label
-   * @param label of what should not be null
-   * @return the new instance
-   */
+  /// Create a instance specifying a label
+  ///
+  /// @param label of what should not be null
+  /// @return the new instance
   public static ShouldNotBeNull shouldNotBeNull(String label) {
     return new ShouldNotBeNull("%nExpecting %s not to be null".formatted(label));
   }

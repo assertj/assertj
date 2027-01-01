@@ -17,19 +17,16 @@ package org.assertj.core.error;
 
 import java.io.File;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a <code>{@link File}</code> is an existing file
- * failed.
- *
- * @author Yvonne Wang
- */
+/// Creates an error message indicating that an assertion that verifies that a [File] is an existing file
+/// failed.
+///
+/// @author Yvonne Wang
 public class ShouldBeFile extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeFile}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeFile].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeFile(File actual) {
     return new ShouldBeFile(actual);
   }

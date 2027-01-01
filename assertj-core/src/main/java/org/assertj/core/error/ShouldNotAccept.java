@@ -21,23 +21,19 @@ import java.util.function.Predicate;
 
 import org.assertj.core.presentation.PredicateDescription;
 
-/**
- * Creates an error message indicating that an assertion that verifies that
- * <code>{@link Predicate}</code> not accepting a value failed.
- *
- * @author Filip Hrisafov
- */
+/// Creates an error message indicating that an assertion that verifies that
+/// [Predicate] not accepting a value failed.
+///
+/// @author Filip Hrisafov
 public class ShouldNotAccept extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotAccept}</code>.
-   *
-   * @param <T> guarantees that the type of the value value and the generic type of the {@code Predicate} are the same.
-   * @param predicate the {@code Predicate}.
-   * @param value the value value in the failed assertion.
-   * @param description predicate description to include in the error message,
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotAccept].
+  ///
+  /// @param <T> guarantees that the type of the value value and the generic type of the `Predicate` are the same.
+  /// @param predicate the `Predicate`.
+  /// @param value the value value in the failed assertion.
+  /// @param description predicate description to include in the error message,
+  /// @return the created `ErrorMessageFactory`.
   public static <T> ErrorMessageFactory shouldNotAccept(Predicate<? super T> predicate, T value,
                                                         PredicateDescription description) {
     requireNonNull(description, "The predicate description must not be null");

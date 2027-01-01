@@ -19,38 +19,34 @@ import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 import org.assertj.core.data.Index;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements contains a value at a given index
- * failed. A group of elements can be a collection, an array or a {@code String}.<br>
- * It also mention the {@link ComparisonStrategy} if the default one is not used.
- * 
- * @author Alex Ruiz
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements contains a value at a given
+/// index failed. A group of elements can be a collection, an array or a `String`.
+/// It also mention the [ComparisonStrategy] if the default one is not used.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
 public class ShouldContainAtIndex extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainAtIndex}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param expected value expected to be in {@code actual}.
-   * @param index the index of the expected value.
-   * @param found the value in {@code actual} stored under {@code index}.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainAtIndex].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected value expected to be in `actual`.
+  /// @param index the index of the expected value.
+  /// @param found the value in `actual` stored under `index`.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainAtIndex(Object actual, Object expected, Index index, Object found,
                                                          ComparisonStrategy comparisonStrategy) {
     return new ShouldContainAtIndex(actual, expected, index, found, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainAtIndex}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param expected value expected to be in {@code actual}.
-   * @param index the index of the expected value.
-   * @param found the value in {@code actual} stored under {@code index}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainAtIndex].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected value expected to be in `actual`.
+  /// @param index the index of the expected value.
+  /// @param found the value in `actual` stored under `index`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainAtIndex(Object actual, Object expected, Index index, Object found) {
     return new ShouldContainAtIndex(actual, expected, index, found, StandardComparisonStrategy.instance());
   }

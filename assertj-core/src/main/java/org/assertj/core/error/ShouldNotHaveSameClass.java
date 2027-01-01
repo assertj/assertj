@@ -15,19 +15,17 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that an object has same class as another instance failed.
- * 
- * @author Nicolas François
- */
+/// Creates an error message indicating that an assertion that verifies that an object has same class as another
+/// instance failed.
+///
+/// @author Nicolas François
 public class ShouldNotHaveSameClass extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotHaveSameClass}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param other the type {@code actual} is expected to be.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotHaveSameClass].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the type `actual` is expected to be.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotHaveSameClass(Object actual, Object other) {
     return new ShouldNotHaveSameClass(actual, other);
   }

@@ -23,13 +23,11 @@ package org.assertj.core.error;
  */
 public class ShouldHaveCauseExactlyInstance extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link BasicErrorMessageFactory}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param expectedCauseType the expected cause instance.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [BasicErrorMessageFactory].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expectedCauseType the expected cause instance.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveCauseExactlyInstance(Throwable actual,
                                                                    Class<? extends Throwable> expectedCauseType) {
     return actual.getCause() == null

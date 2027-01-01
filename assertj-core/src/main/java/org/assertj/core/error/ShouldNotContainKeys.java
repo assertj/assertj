@@ -19,21 +19,17 @@ import static org.assertj.core.error.ShouldNotContainKey.shouldNotContainKey;
 
 import java.util.Set;
 
-/**
- * Creates an error message indicating that an assertion that verifies a map does not contain keys.
- *
- * @author dorzey
- */
+/// Creates an error message indicating that an assertion that verifies a map does not contain keys.
+///
+/// @author dorzey
 public class ShouldNotContainKeys extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotContainKeys}</code>.
-   *
-   * @param <K> key type
-   * @param actual the actual value in the failed assertion.
-   * @param keys the unexpected keys
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotContainKeys].
+  ///
+  /// @param <K> key type
+  /// @param actual the actual value in the failed assertion.
+  /// @param keys the unexpected keys
+  /// @return the created `ErrorMessageFactory`.
   public static <K> ErrorMessageFactory shouldNotContainKeys(Object actual, Set<K> keys) {
     if (keys.size() == 1) return shouldNotContainKey(actual, keys.iterator().next());
     return new ShouldNotContainKeys(actual, keys);

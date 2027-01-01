@@ -18,13 +18,10 @@ package org.assertj.core.error;
 import java.io.File;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a <code>{@link File}</code> is writable
- * failed.
- *
- * @author Olivier Demeijer
- *
- */
+/// Creates an error message indicating that an assertion that verifies that a [File] is writable
+/// failed.
+///
+/// @author Olivier Demeijer
 public class ShouldBeWritable extends BasicErrorMessageFactory {
   private static final String SHOULD_BE_WRITABLE = "%nExpecting actual:%n  %s%nto be writable.";
 
@@ -36,12 +33,10 @@ public class ShouldBeWritable extends BasicErrorMessageFactory {
     super(SHOULD_BE_WRITABLE, actual);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeWritable}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeWritable].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeWritable(File actual) {
     return new ShouldBeWritable(actual);
   }

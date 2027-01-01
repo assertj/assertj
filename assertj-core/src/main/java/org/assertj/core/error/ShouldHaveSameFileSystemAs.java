@@ -15,15 +15,12 @@
  */
 package org.assertj.core.error;
 
-import java.nio.file.FileSystem;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies the {@link FileSystem} for
- * a given path does not match a given path's file system.
- *
- * @author Ashley Scopes
- */
+/// Creates an error message indicating that an assertion that verifies the [java.nio.file.FileSystem] for
+/// a given path does not match a given path's file system.
+///
+/// @author Ashley Scopes
 public class ShouldHaveSameFileSystemAs extends BasicErrorMessageFactory {
   private static final String PATH_SHOULD_HAVE_SAME_FILE_SYSTEM_AS_PATH = "%nExpecting path:%n  %s%nto have the same file system as path:%n  %s";
 

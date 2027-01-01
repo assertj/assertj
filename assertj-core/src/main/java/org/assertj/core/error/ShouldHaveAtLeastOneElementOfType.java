@@ -15,17 +15,14 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that a group does not have an element of the given type.
- */
+/// Creates an error message indicating that a group does not have an element of the given type.
 public class ShouldHaveAtLeastOneElementOfType extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveAtLeastOneElementOfType}</code>.
-   * @param actual array or Iterable
-   * @param expectedType the expected type of one element at least
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveAtLeastOneElementOfType].
+  ///
+  /// @param actual array or Iterable
+  /// @param expectedType the expected type of one element at least
+  /// @return the created `ErrorMessageFactory`.
   public static ShouldHaveAtLeastOneElementOfType shouldHaveAtLeastOneElementOfType(Object actual, Class<?> expectedType) {
     return new ShouldHaveAtLeastOneElementOfType(actual, expectedType);
   }

@@ -18,32 +18,26 @@ package org.assertj.core.error;
 import java.time.OffsetDateTime;
 import java.time.OffsetTime;
 
-/**
- * Creates an error message indicating that an assertion that verifies that two {@link java.time.OffsetTime} have same
- * time fields except the timezone.
- *
- * @author Alexander Bischof
- */
+/// Creates an error message indicating that an assertion that verifies that two [java.time.OffsetTime] have same
+/// time fields except the timezone.
+///
+/// @author Alexander Bischof
 public class ShouldBeEqualIgnoringTimezone extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqualIgnoringTimezone}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param other the value used in the failed assertion to compare the actual value to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEqualIgnoringTimezone].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEqualIgnoringTimezone(OffsetTime actual, OffsetTime other) {
     return new ShouldBeEqualIgnoringTimezone(actual, other);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqualIgnoringTimezone}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param other the value used in the failed assertion to compare the actual value to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEqualIgnoringTimezone].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEqualIgnoringTimezone(OffsetDateTime actual, OffsetDateTime other) {
     return new ShouldBeEqualIgnoringTimezone(actual, other);
   }

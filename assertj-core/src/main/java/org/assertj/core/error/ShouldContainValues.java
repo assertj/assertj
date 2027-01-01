@@ -19,21 +19,17 @@ import static org.assertj.core.error.ShouldContainValue.shouldContainValue;
 
 import java.util.Set;
 
-/**
- * Creates an error message indicating that an assertion that verifies a map contains a values.
- * 
- * @author Alexander Bischof
- */
+/// Creates an error message indicating that an assertion that verifies a map contains a values.
+///
+/// @author Alexander Bischof
 public class ShouldContainValues extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainValues}</code>.
-   *
-   * @param <V> value type
-   * @param actual the actual value in the failed assertion.
-   * @param values the expected values.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainValues].
+  ///
+  /// @param <V> value type
+  /// @param actual the actual value in the failed assertion.
+  /// @param values the expected values.
+  /// @return the created `ErrorMessageFactory`.
   public static <V> ErrorMessageFactory shouldContainValues(Object actual, Set<V> values) {
     if (values.size() == 1) return shouldContainValue(actual, values.iterator().next());
     return new ShouldContainValues(actual, values);

@@ -18,22 +18,18 @@ package org.assertj.core.error;
 import java.lang.annotation.Annotation;
 import java.util.Collection;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class has annotations failed.
- * 
- * @author William Delanoue
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that a class has annotations failed.
+///
+/// @author William Delanoue
+/// @author Joel Costigliola
 public class ShouldHaveAnnotations extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveAnnotations}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param expected expected annotations for this class
-   * @param missing missing annotations for this class
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveAnnotations].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected expected annotations for this class
+  /// @param missing missing annotations for this class
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveAnnotations(Class<?> actual,
                                                           Collection<Class<? extends Annotation>> expected,
                                                           Collection<Class<? extends Annotation>> missing) {

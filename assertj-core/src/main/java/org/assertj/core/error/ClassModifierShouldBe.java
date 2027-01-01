@@ -22,11 +22,9 @@ import static java.lang.reflect.Modifier.isPublic;
 import java.lang.reflect.Modifier;
 import java.util.StringJoiner;
 
-/**
- * Error message factory for an assertion which checks that a class has (or has not) a specific modifier.
- *
- * @author Michal Kordas
- */
+/// Error message factory for an assertion which checks that a class has (or has not) a specific modifier.
+///
+/// @author Michal Kordas
 public class ClassModifierShouldBe extends BasicErrorMessageFactory {
 
   private static final String PACKAGE_PRIVATE = "package-private";
@@ -36,82 +34,66 @@ public class ClassModifierShouldBe extends BasicErrorMessageFactory {
           actual, modifier, modifiers(actual));
   }
 
-  /**
-   * Creates a new instance for a positive check of the {@code final} modifier.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new instance for a positive check of the `final` modifier.
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeFinal(Class<?> actual) {
     return new ClassModifierShouldBe(actual, true, Modifier.toString(Modifier.FINAL));
   }
 
-  /**
-   * Creates a new instance for a negative check of the {@code final} modifier.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new instance for a negative check of the `final` modifier.
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeFinal(Class<?> actual) {
     return new ClassModifierShouldBe(actual, false, Modifier.toString(Modifier.FINAL));
   }
 
-  /**
-   * Creates a new instance for a positive check of the {@code public} modifier.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new instance for a positive check of the `public` modifier.
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBePublic(Class<?> actual) {
     return new ClassModifierShouldBe(actual, true, Modifier.toString(Modifier.PUBLIC));
   }
 
-  /**
-   * Creates a new instance for a positive check of the {@code protected} modifier.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new instance for a positive check of the `protected` modifier.
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeProtected(Class<?> actual) {
     return new ClassModifierShouldBe(actual, true, Modifier.toString(Modifier.PROTECTED));
   }
 
-  /**
-   * Creates a new instance for a positive check of the {@code package-private} modifier.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new instance for a positive check of the `package-private` modifier.
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBePackagePrivate(Class<?> actual) {
     return new ClassModifierShouldBe(actual, true, PACKAGE_PRIVATE);
   }
 
-  /**
-   * Creates a new instance for a positive check of the {@code private} modifier.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new instance for a positive check of the `private` modifier.
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBePrivate(Class<?> actual) {
     return new ClassModifierShouldBe(actual, true, Modifier.toString(Modifier.PRIVATE));
   }
 
-  /**
-   * Creates a new instance for a positive check of the {@code static} modifier.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new instance for a positive check of the `static` modifier.
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeStatic(Class<?> actual) {
     return new ClassModifierShouldBe(actual, true, Modifier.toString(Modifier.STATIC));
   }
 
-  /**
-   * Creates a new instance for a negative check of the {@code static} modifier.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new instance for a negative check of the `static` modifier.
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeStatic(Class<?> actual) {
     return new ClassModifierShouldBe(actual, false, Modifier.toString(Modifier.STATIC));
   }

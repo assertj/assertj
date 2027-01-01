@@ -15,29 +15,23 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class is (or not) an annotation.
- * 
- * @author William Delanoue
- */
+/// Creates an error message indicating that an assertion that verifies that a class is (or not) an annotation.
+///
+/// @author William Delanoue
 public class ShouldBeAnnotation extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.error.ShouldBeAnnotation}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [org.assertj.core.error.ShouldBeAnnotation].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeAnnotation(Class<?> actual) {
     return new ShouldBeAnnotation(actual, true);
   }
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.error.ShouldBeAnnotation}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [org.assertj.core.error.ShouldBeAnnotation].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeAnnotation(Class<?> actual) {
     return new ShouldBeAnnotation(actual, false);
   }

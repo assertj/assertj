@@ -15,19 +15,16 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies a map does not contains a value.
- * 
- * @author Nicolas François
- */
+/// Creates an error message indicating that an assertion that verifies a map does not contains a value.
+///
+/// @author Nicolas François
 public class ShouldNotContainValue extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotContainValue}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param value the unexpected value.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotContainValue].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param value the unexpected value.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotContainValue(Object actual, Object value) {
     return new ShouldNotContainValue(actual, value);
   }

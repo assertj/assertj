@@ -30,12 +30,10 @@ public class ShouldNotExist extends BasicErrorMessageFactory {
   private static final String PATH_SHOULD_NOT_EXIST = "%nExpecting path:%n  %s%nnot to exist";
   private static final String FILE_SHOULD_NOT_EXIST = "%nExpecting file:%n  %s%nnot to exist";
 
-  /**
-   * Creates a new <code>{@link ShouldNotExist}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotExist].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotExist(File actual) {
     return new ShouldNotExist(actual);
   }

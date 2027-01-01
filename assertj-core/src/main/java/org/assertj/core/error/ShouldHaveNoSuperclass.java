@@ -17,11 +17,9 @@ package org.assertj.core.error;
 
 import java.util.StringJoiner;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class has no superclass failed.
- * 
- * @author Stefano Cordio
- */
+/// Creates an error message indicating that an assertion that verifies that a class has no superclass failed.
+///
+/// @author Stefano Cordio
 public class ShouldHaveNoSuperclass extends BasicErrorMessageFactory {
 
   private static final String SHOULD_HAVE_NO_SUPERCLASS = new StringJoiner("%n", "%n", "").add("Expecting")
@@ -30,12 +28,10 @@ public class ShouldHaveNoSuperclass extends BasicErrorMessageFactory {
                                                                                           .add("  %s")
                                                                                           .toString();
 
-  /**
-   * Creates a new <code>{@link ShouldHaveNoSuperclass}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveNoSuperclass].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveNoSuperclass(Class<?> actual) {
     return new ShouldHaveNoSuperclass(actual);
   }

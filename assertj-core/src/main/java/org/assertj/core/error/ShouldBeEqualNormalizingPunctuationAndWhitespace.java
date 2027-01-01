@@ -15,20 +15,17 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that two {@code CharSequence}s are equal,
- * after the punctuation of both strings have been normalized, failed.
- *
- * Created by harisha talanki on 2/29/20
- */
+/// Creates an error message indicating that an assertion that verifies that two `CharSequence`s are equal,
+/// after the punctuation of both strings have been normalized, failed.
+///
+/// Created by harisha talanki on 2/29/20
 public class ShouldBeEqualNormalizingPunctuationAndWhitespace extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.error.ShouldBeEqualNormalizingPunctuationAndWhitespace}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param expected the expected value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [org.assertj.core.error.ShouldBeEqualNormalizingPunctuationAndWhitespace].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEqualNormalizingPunctuationAndWhitespace(CharSequence actual, CharSequence expected) {
     return new ShouldBeEqualNormalizingPunctuationAndWhitespace(actual, expected);
   }

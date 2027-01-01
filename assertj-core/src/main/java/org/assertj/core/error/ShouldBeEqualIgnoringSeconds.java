@@ -17,30 +17,24 @@ package org.assertj.core.error;
 
 import java.time.LocalTime;
 import java.time.OffsetTime;
-import java.time.ZonedDateTime;
 
-/**
- * Creates an error message indicating that an assertion that verifies that two {@link ZonedDateTime} have same year,
- * month, day, hour and minute failed.
- *
- * Creates an error message indicating that an assertion that verifies that :
- * <ul>
- * <li>two {@link ZonedDateTime}, {@link java.time.LocalDateTime} have same year, month, day, hour and minute failed.</li>
- * <li>two {@link LocalTime} have same hour and minute failed.</li>
- * <li>two {@link java.time.OffsetTime} have same hour and minute failed.</li>
- * </ul>
- *
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that two [java.time.ZonedDateTime] have same
+/// year, month, day, hour and minute failed.
+///
+/// Creates an error message indicating that an assertion that verifies that :
+///
+/// - two [java.time.ZonedDateTime], [java.time.LocalDateTime] have same year, month, day, hour and minute failed.
+/// - two [LocalTime] have same hour and minute failed.
+/// - two [java.time.OffsetTime] have same hour and minute failed.
+///
+/// @author Joel Costigliola
 public class ShouldBeEqualIgnoringSeconds extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqualIgnoringSeconds}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param other the value used in the failed assertion to compare the actual value to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEqualIgnoringSeconds].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEqualIgnoringSeconds(Object actual, Object other) {
     return new ShouldBeEqualIgnoringSeconds(actual, other);
   }
@@ -49,24 +43,20 @@ public class ShouldBeEqualIgnoringSeconds extends BasicErrorMessageFactory {
     super("%nExpecting actual:%n  %s%nto have same year, month, day, hour and minute as:%n  %s%nbut had not.", actual, other);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqualIgnoringSeconds}</code>.
-   * 
-   * @param actual the actual LocalTime in the failed assertion.
-   * @param other the LocalTime used in the failed assertion to compare the actual LocalTime to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEqualIgnoringSeconds].
+  ///
+  /// @param actual the actual LocalTime in the failed assertion.
+  /// @param other the LocalTime used in the failed assertion to compare the actual LocalTime to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEqualIgnoringSeconds(LocalTime actual, LocalTime other) {
     return new ShouldBeEqualIgnoringSeconds(actual, other);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqualIgnoringSeconds}</code>.
-   *
-   * @param actual the actual OffsetTime in the failed assertion.
-   * @param other the OffsetTime used in the failed assertion to compare the actual OffsetTime to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEqualIgnoringSeconds].
+  ///
+  /// @param actual the actual OffsetTime in the failed assertion.
+  /// @param other the OffsetTime used in the failed assertion to compare the actual OffsetTime to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEqualIgnoringSeconds(OffsetTime actual, OffsetTime other) {
     return new ShouldBeEqualIgnoringSeconds(actual, other);
   }

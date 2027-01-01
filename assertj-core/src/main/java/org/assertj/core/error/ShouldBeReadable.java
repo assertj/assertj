@@ -18,13 +18,10 @@ package org.assertj.core.error;
 import java.io.File;
 import java.nio.file.Path;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a <code>{@link File}</code> or a a
- * <code>{@link Path}</code> is readable failed.
- * 
- * @author Olivier Demeijer
- * 
- */
+/// Creates an error message indicating that an assertion that verifies that a [File] or a a
+/// [Path] is readable failed.
+///
+/// @author Olivier Demeijer
 public class ShouldBeReadable extends BasicErrorMessageFactory {
   private static final String SHOULD_BE_READABLE = "%nExpecting actual:%n  %s%nto be readable.";
 
@@ -36,12 +33,10 @@ public class ShouldBeReadable extends BasicErrorMessageFactory {
     super(SHOULD_BE_READABLE, actual);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeReadable}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeReadable].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeReadable(File actual) {
     return new ShouldBeReadable(actual);
   }

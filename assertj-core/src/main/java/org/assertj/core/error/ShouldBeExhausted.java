@@ -27,11 +27,9 @@ public class ShouldBeExhausted extends BasicErrorMessageFactory {
 
   private static final String SHOULD_BE_EXHAUSTED = "%nExpecting the iterator under test to be exhausted but it contained at least another value.";
 
-  /**
-   * Creates a new <code>{@link ShouldBeExhausted}</code>.
-   *
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeExhausted].
+  ///
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeExhausted() {
     return new ShouldBeExhausted();
   }

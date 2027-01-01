@@ -18,19 +18,16 @@ package org.assertj.core.error;
 import static org.assertj.core.error.ShouldContainOnlyNulls.ErrorType.EMPTY;
 import static org.assertj.core.error.ShouldContainOnlyNulls.ErrorType.NON_NULL_ELEMENTS;
 
-/**
- * Creates an error message indicating that an assertion that verifies a group of elements contains only null elements failed. A group
- * of elements can be a collection or an array.
- *
- * @author Billy Yuan
- */
+/// Creates an error message indicating that an assertion that verifies a group of elements contains only null elements
+/// failed. A group of elements can be a collection or an array.
+///
+/// @author Billy Yuan
 public class ShouldContainOnlyNulls extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainOnlyNulls}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainOnlyNulls].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainOnlyNulls(Object actual) {
     return new ShouldContainOnlyNulls(actual, EMPTY, null);
   }

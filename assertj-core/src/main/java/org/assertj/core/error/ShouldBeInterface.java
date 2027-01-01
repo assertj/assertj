@@ -15,29 +15,23 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class is (or not) an interface.
- * 
- * @author William Delanoue
- */
+/// Creates an error message indicating that an assertion that verifies that a class is (or not) an interface.
+///
+/// @author William Delanoue
 public class ShouldBeInterface extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeInterface}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeInterface].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeInterface(Class<?> actual) {
     return new ShouldBeInterface(actual, true);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeInterface}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeInterface].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeInterface(Class<?> actual) {
     return new ShouldBeInterface(actual, false);
   }

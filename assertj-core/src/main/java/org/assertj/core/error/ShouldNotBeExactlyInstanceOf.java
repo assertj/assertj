@@ -23,12 +23,11 @@ package org.assertj.core.error;
  */
 public class ShouldNotBeExactlyInstanceOf extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeExactlyInstanceOf}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param type the type {@code actual} is expected to be.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotBeExactlyInstanceOf].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param type the type `actual` is expected to be.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeExactlyInstance(Object actual, Class<?> type) {
     return actual instanceof Throwable throwable ? new ShouldNotBeExactlyInstanceOf(throwable, type)
         : new ShouldNotBeExactlyInstanceOf(actual, type);

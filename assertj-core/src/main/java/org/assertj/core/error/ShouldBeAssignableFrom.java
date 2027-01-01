@@ -17,21 +17,17 @@ package org.assertj.core.error;
 
 import java.util.Set;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class is assignable from.
- * 
- * @author William Delanoue
- */
+/// Creates an error message indicating that an assertion that verifies that a class is assignable from.
+///
+/// @author William Delanoue
 public class ShouldBeAssignableFrom extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeAssignableFrom}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param expectedAssignableFrom the expected assignable.
-   * @param missingAssignableFrom the missing classes.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeAssignableFrom].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expectedAssignableFrom the expected assignable.
+  /// @param missingAssignableFrom the missing classes.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeAssignableFrom(Class<?> actual, Set<Class<?>> expectedAssignableFrom,
                                                            Set<Class<?>> missingAssignableFrom) {
     return new ShouldBeAssignableFrom(actual, expectedAssignableFrom, missingAssignableFrom);

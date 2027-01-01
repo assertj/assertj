@@ -18,34 +18,30 @@ package org.assertj.core.error;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a group of elements does not contain a
- * sequence of values failed. A group of elements can be a collection, an array or a {@code String}.
- * 
- * @author Chris Arnott
- */
+/// Creates an error message indicating that an assertion that verifies that a group of elements does not contain a
+/// sequence of values failed. A group of elements can be a collection, an array or a `String`.
+///
+/// @author Chris Arnott
 public class ShouldNotContainSequence extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotContainSequence}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param sequence the sequence of values expected to be in {@code actual}.
-   * @param index the index where the sequence was found in actual.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotContainSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the sequence of values expected to be in `actual`.
+  /// @param index the index where the sequence was found in actual.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotContainSequence(Object actual, Object sequence, int index,
                                                              ComparisonStrategy comparisonStrategy) {
     return new ShouldNotContainSequence(actual, sequence, index, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldNotContainSequence}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param sequence the sequence of values expected to be in {@code actual}.
-   * @param index the index where the sequence was found.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotContainSequence].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the sequence of values expected to be in `actual`.
+  /// @param index the index where the sequence was found.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotContainSequence(Object actual, Object sequence, int index) {
     return new ShouldNotContainSequence(actual, sequence, index, StandardComparisonStrategy.instance());
   }

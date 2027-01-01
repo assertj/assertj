@@ -18,39 +18,33 @@ package org.assertj.core.error;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@code CharSequence} contains another {@code CharSequence} only
- * once failed.
- * 
- * @author Pauline Iogna
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Creates an error message indicating that an assertion that verifies that a `CharSequence` contains another
+/// `CharSequence` only once failed.
+///
+/// @author Pauline Iogna
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
 public class ShouldContainCharSequenceOnlyOnce extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldContainCharSequenceOnlyOnce}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param sequence the String expected to be in {@code actual} only once.
-   * @param occurrences the number of occurrences of sequence in actual.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainCharSequenceOnlyOnce].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the String expected to be in `actual` only once.
+  /// @param occurrences the number of occurrences of sequence in actual.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainOnlyOnce(CharSequence actual, CharSequence sequence, int occurrences,
                                                           ComparisonStrategy comparisonStrategy) {
     if (occurrences == 0) return new ShouldContainCharSequenceOnlyOnce(actual, sequence, comparisonStrategy);
     return new ShouldContainCharSequenceOnlyOnce(actual, sequence, occurrences, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldContainCharSequenceOnlyOnce}</code>.
-   * 
-   * @param actual the actual value in the failed assertion.
-   * @param sequence the String expected to be in {@code actual} only once.
-   * @param occurrences the number of occurrences of sequence in actual.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldContainCharSequenceOnlyOnce].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param sequence the String expected to be in `actual` only once.
+  /// @param occurrences the number of occurrences of sequence in actual.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldContainOnlyOnce(CharSequence actual, CharSequence sequence, int occurrences) {
     return shouldContainOnlyOnce(actual, sequence, occurrences, StandardComparisonStrategy.instance());
   }

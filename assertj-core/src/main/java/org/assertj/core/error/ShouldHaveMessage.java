@@ -21,12 +21,11 @@ package org.assertj.core.error;
  */
 public class ShouldHaveMessage extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveMessage}</code>.
-   * @param actual the actual {@link Throwable} in the failed assertion.
-   * @param expectedMessage the expected message of actual {@link Throwable}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveMessage].
+  ///
+  /// @param actual the actual [Throwable] in the failed assertion.
+  /// @param expectedMessage the expected message of actual [Throwable].
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveMessage(Throwable actual, String expectedMessage) {
     return new ShouldHaveMessage(actual, expectedMessage);
   }

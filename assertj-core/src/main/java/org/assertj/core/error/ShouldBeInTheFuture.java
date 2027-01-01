@@ -21,38 +21,34 @@ import java.util.Date;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a {@link Date} or a {@link Temporal} is in the future failed.
- * 
- * @author Joel Costigliola
- * @author Stefan Bratanov
- */
+/// Creates an error message indicating that an assertion that verifies that a [Date] or a [Temporal] is in the future
+/// failed.
+///
+/// @author Joel Costigliola
+/// @author Stefan Bratanov
 public class ShouldBeInTheFuture extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeInTheFuture}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param comparisonStrategy the {@link ComparisonStrategy} used to evaluate assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeInTheFuture].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeInTheFuture(Date actual, ComparisonStrategy comparisonStrategy) {
     return new ShouldBeInTheFuture(actual, comparisonStrategy);
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeInTheFuture}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeInTheFuture].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeInTheFuture(Date actual) {
     return new ShouldBeInTheFuture(actual, StandardComparisonStrategy.instance());
   }
 
-  /**
-   * Creates a new <code>{@link ShouldBeInTheFuture}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeInTheFuture].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeInTheFuture(Temporal actual) {
     return new ShouldBeInTheFuture(actual);
   }

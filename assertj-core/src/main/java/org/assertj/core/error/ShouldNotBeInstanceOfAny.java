@@ -23,12 +23,11 @@ package org.assertj.core.error;
  */
 public class ShouldNotBeInstanceOfAny extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeInstanceOfAny}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param types contains the type or types {@code actual} is expected to belong to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldNotBeInstanceOfAny].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param types contains the type or types `actual` is expected to belong to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldNotBeInstanceOfAny(Object actual, Class<?>[] types) {
     return actual instanceof Throwable throwable ? new ShouldNotBeInstanceOfAny(throwable, types)
         : new ShouldNotBeInstanceOfAny(actual, types);

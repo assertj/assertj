@@ -17,9 +17,7 @@ package org.assertj.core.error;
 
 import java.util.StringJoiner;
 
-/**
- * Creates an error message indicating that an assertion that verifies that a class has no package failed.
- */
+/// Creates an error message indicating that an assertion that verifies that a class has no package failed.
 public class ShouldHaveNoPackage extends BasicErrorMessageFactory {
 
   private static final String SHOULD_HAVE_NO_PACKAGE = new StringJoiner("%n", "%n", "").add("Expecting")
@@ -28,12 +26,10 @@ public class ShouldHaveNoPackage extends BasicErrorMessageFactory {
                                                                                        .add("  %s")
                                                                                        .toString();
 
-  /**
-   * Creates a new <code>{@link ShouldHaveNoPackage}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveNoPackage].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveNoPackage(Class<?> actual) {
     return new ShouldHaveNoPackage(actual);
   }

@@ -15,18 +15,15 @@
  */
 package org.assertj.core.error;
 
-/**
- * Creates an error message that indicates an assertion that verifies that a whole number is even failed.
- *
- * @author Cal027
- */
+/// Creates an error message that indicates an assertion that verifies that a whole number is even failed.
+///
+/// @author Cal027
 public class ShouldBeEven extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldBeEven}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldBeEven].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldBeEven(Number actual) {
     return new ShouldBeEven(actual);
   }

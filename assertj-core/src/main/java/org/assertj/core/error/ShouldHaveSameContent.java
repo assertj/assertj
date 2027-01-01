@@ -22,55 +22,50 @@ import java.util.List;
 
 import org.assertj.core.util.diff.Delta;
 
-/**
- * Creates an error message indicating that an assertion that verifies that two files/inputStreams/paths have same content failed.
- * 
- * @author Yvonne Wang
- * @author Matthieu Baechler
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that two files/inputStreams/paths have same
+/// content failed.
+///
+/// @author Yvonne Wang
+/// @author Matthieu Baechler
+/// @author Joel Costigliola
 public class ShouldHaveSameContent extends AbstractShouldHaveTextContent {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSameContent}</code>.
-   * @param actual the actual file in the failed assertion.
-   * @param expected the expected file in the failed assertion.
-   * @param diffs the differences between {@code actual} and {@code expected}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSameContent].
+  ///
+  /// @param actual the actual file in the failed assertion.
+  /// @param expected the expected file in the failed assertion.
+  /// @param diffs the differences between `actual` and `expected`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSameContent(File actual, File expected, List<Delta<String>> diffs) {
     return new ShouldHaveSameContent(actual, expected, diffsAsString(diffs));
   }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSameContent}</code>.
-   * @param actual the actual InputStream in the failed assertion.
-   * @param expected the expected InputStream in the failed assertion.
-   * @param diffs the differences between {@code actual} and {@code expected}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSameContent].
+  ///
+  /// @param actual the actual InputStream in the failed assertion.
+  /// @param expected the expected InputStream in the failed assertion.
+  /// @param diffs the differences between `actual` and `expected`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSameContent(InputStream actual, InputStream expected, List<Delta<String>> diffs) {
     return new ShouldHaveSameContent(actual, expected, diffsAsString(diffs));
   }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSameContent}</code>.
-   * @param actual the actual InputStream in the failed assertion.
-   * @param expected the expected String in the failed assertion.
-   * @param diffs the differences between {@code actual} and {@code expected}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSameContent].
+  ///
+  /// @param actual the actual InputStream in the failed assertion.
+  /// @param expected the expected String in the failed assertion.
+  /// @param diffs the differences between `actual` and `expected`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSameContent(InputStream actual, String expected, List<Delta<String>> diffs) {
     return new ShouldHaveSameContent(actual, expected, diffsAsString(diffs));
   }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSameContent}</code>.
-   * @param actual the actual Path in the failed assertion.
-   * @param expected the expected Path in the failed assertion.
-   * @param diffs the differences between {@code actual} and {@code expected}.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSameContent].
+  ///
+  /// @param actual the actual Path in the failed assertion.
+  /// @param expected the expected Path in the failed assertion.
+  /// @param diffs the differences between `actual` and `expected`.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSameContent(Path actual, Path expected, List<Delta<String>> diffs) {
     return new ShouldHaveSameContent(actual, expected, diffsAsString(diffs));
   }

@@ -22,13 +22,12 @@ package org.assertj.core.error;
  */
 public class ShouldHaveLineCount extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveLineCount}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param actualSize the lines count of {@code actual}.
-   * @param expectedSize the expected lines count.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveLineCount].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param actualSize the lines count of `actual`.
+  /// @param expectedSize the expected lines count.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveLinesCount(Object actual, int actualSize, int expectedSize) {
     return new ShouldHaveLineCount(actual, actualSize, expectedSize);
   }

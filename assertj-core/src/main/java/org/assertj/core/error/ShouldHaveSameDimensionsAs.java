@@ -20,14 +20,13 @@ import static java.lang.String.format;
 /** Creates errors for arrays expected to have matching dimensions. */
 public class ShouldHaveSameDimensionsAs extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSameDimensionsAs}</code>.
-   * @param actual the actual value in the failed assertion.
-   * @param expected the expected value in the failed assertion.
-   * @param actualSize the size of {@code actual}.
-   * @param expectedSize the expected size.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSameDimensionsAs].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param expected the expected value in the failed assertion.
+  /// @param actualSize the size of `actual`.
+  /// @param expectedSize the expected size.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSameDimensionsAs(Object actual, Object expected, Object actualSize,
                                                                Object expectedSize) {
     return new ShouldHaveSameDimensionsAs(actual, expected, actualSize, expectedSize);

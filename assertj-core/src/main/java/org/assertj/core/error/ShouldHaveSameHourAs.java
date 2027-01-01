@@ -15,24 +15,19 @@
  */
 package org.assertj.core.error;
 
-import java.time.ZonedDateTime;
 import java.time.temporal.Temporal;
 
-/**
- * Creates an error message indicating that an assertion that verifies that two {@link ZonedDateTime} have same year,
- * month, day and hour fields failed.
- *
- * @author Joel Costigliola
- */
+/// Creates an error message indicating that an assertion that verifies that two [java.time.ZonedDateTime] have same
+/// year, month, day and hour fields failed.
+///
+/// @author Joel Costigliola
 public class ShouldHaveSameHourAs extends BasicErrorMessageFactory {
 
-  /**
-   * Creates a new <code>{@link ShouldHaveSameHourAs}</code>.
-   *
-   * @param actual the actual value in the failed assertion.
-   * @param other  the value used in the failed assertion to compare the actual value to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
+  /// Creates a new [ShouldHaveSameHourAs].
+  ///
+  /// @param actual the actual value in the failed assertion.
+  /// @param other the value used in the failed assertion to compare the actual value to.
+  /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldHaveSameHourAs(Temporal actual, Temporal other) {
     return new ShouldHaveSameHourAs(actual, other);
   }
