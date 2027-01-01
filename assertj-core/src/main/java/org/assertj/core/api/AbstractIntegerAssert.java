@@ -44,32 +44,27 @@ import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.internal.NumberType;
 
-/**
- * Base class for all implementations of assertions for {@link Integer}s.
- *
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *          target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *          for more details.
- *
- * @author Drummond Dawson
- * @author Yvonne Wang
- * @author David DIDIER
- * @author Ansgar Konermann
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- * @author Cal027
- */
+/// Base class for all implementations of assertions for [Integer]s.
+///
+/// @author Drummond Dawson
+/// @author Yvonne Wang
+/// @author David DIDIER
+/// @author Ansgar Konermann
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
+/// @author Cal027
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
 public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<SELF>> extends
     AbstractComparableAssert<SELF, Integer> implements NumberAssert<SELF, Integer> {
 
-  /**
-   * Creates a new {@link Integer} assertion.
-   *
-   * @param actual the actual value to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [Integer] assertion.
+  ///
+  /// @param actual the actual value to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractIntegerAssert(Integer actual, Class<?> selfType) {
     super(actual, selfType);
   }

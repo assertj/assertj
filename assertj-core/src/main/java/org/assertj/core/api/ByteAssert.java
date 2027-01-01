@@ -28,20 +28,16 @@ package org.assertj.core.api;
 /// @author Nicolas François
 public class ByteAssert extends AbstractByteAssert<ByteAssert> {
 
-  /**
-   * Creates a new byte assertion.
-   *
-   * @param actual the actual value to verify
-   */
+  /// Creates a new byte assertion.
+  ///
+  /// @param actual the actual value to verify
   public ByteAssert(Byte actual) {
     super(actual, ByteAssert.class);
   }
 
-  /**
-   * Creates a byte assertion used for null navigation.
-   *
-   * @return the null-navigation assertion
-   */
+  /// Creates a byte assertion used for null navigation.
+  ///
+  /// @return the null-navigation assertion
   public static ByteAssert nullByteAssert() {
     return new ByteAssert(null);
   }

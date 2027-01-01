@@ -28,50 +28,52 @@ import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 
-/**
- * Base class for {@link Comparable} assertions.
- * <p>
- * This class offers better compatibility than {@link ComparableAssert} and related implementations, currently limited
- * due to the upper bound of {@link ComparableAssert}'s type parameters.
- * <p> 
- * Let's take an example with a class <code>Name</code> implementing <code>Comparable&lt;Name&gt;</code>.
- * <pre><code class='java'> Comparable&lt;Name&gt; name1 = new Name("abc");</code></pre>
- * <p>
- * The following does not compile or work as expected: 
- * <pre><code class='java'> // does not compile as assertThat(name1) resolves to Object assertions
- * assertThat(name1).isLessThanOrEqualTo(name1);
- * 
- * // compiles fine but requires a raw Comparable cast (assertThat resolves to AbstractComparableAssert)
- * assertThat((Comparable)name1).isLessThanOrEqualTo(name1);
- * 
- * // does not compile: Cannot infer type arguments for GenericComparableAssert&lt;&gt;
- * new GenericComparableAssert&lt;&gt;(name1).isLessThanOrEqualTo(name3);
- * 
- * // compiles fine with the concrete type (assertThat resolves to AbstractComparableAssert)
- * Name name = name1;
- * assertThat(name).isEqualByComparingTo(name);</code></pre>
- * <p>
- * This class aims to allow writing 
- * <pre><code class='java'> // assertThatComparable resolves to AbstractUniversalComparableAssert
- * assertThatComparable(name1).isLessThanOrEqualTo(name1);
- * 
- * // it works with the concrete type too
- * assertThatComparable(name).isEqualByComparingTo(name);</code></pre>
- *
- * @param <SELF>  the "self" type of this assertion class.
- * @param <T>  the comparable type
- * @see Assertions#assertThatComparable(Comparable)
- * @since 3.23.0
- */
+/// Base class for [Comparable] assertions.
+///
+/// This class offers better compatibility than [ComparableAssert] and related implementations, currently limited
+/// due to the upper bound of [ComparableAssert]'s type parameters.
+///
+/// Let's take an example with a class `Name` implementing `Comparable<Name>`.
+/// ```java
+/// Comparable<Name> name1 = new Name("abc");
+/// ```
+///
+/// The following does not compile or work as expected:
+/// ```java
+/// // does not compile as assertThat(name1) resolves to Object assertions
+/// assertThat(name1).isLessThanOrEqualTo(name1);
+///
+/// // compiles fine but requires a raw Comparable cast (assertThat resolves to AbstractComparableAssert)
+/// assertThat((Comparable) name1).isLessThanOrEqualTo(name1);
+///
+/// // does not compile: Cannot infer type arguments for GenericComparableAssert<>
+/// new GenericComparableAssert<>(name1).isLessThanOrEqualTo(name3);
+///
+/// // compiles fine with the concrete type (assertThat resolves to AbstractComparableAssert)
+/// Name name = name1;
+/// assertThat(name).isEqualByComparingTo(name);
+/// ```
+///
+/// This class aims to allow writing
+/// ```java
+/// // assertThatComparable resolves to AbstractUniversalComparableAssert
+/// assertThatComparable(name1).isLessThanOrEqualTo(name1);
+///
+/// // it works with the concrete type too
+/// assertThatComparable(name).isEqualByComparingTo(name);
+/// ```
+///
+/// @param <SELF> the "self" type of this assertion class.
+/// @param <T> the comparable type
+/// @see Assertions#assertThatComparable(Comparable)
+/// @since 3.23.0
 public abstract class AbstractUniversalComparableAssert<SELF extends AbstractUniversalComparableAssert<SELF, T>, T>
     extends AbstractObjectAssert<SELF, Comparable<T>> {
 
-  /**
-   * Creates a new comparable assertion.
-   *
-   * @param actual the actual comparable value to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new comparable assertion.
+  ///
+  /// @param actual the actual comparable value to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractUniversalComparableAssert(Comparable<T> actual, Class<?> selfType) {
     super(actual, selfType);
   }

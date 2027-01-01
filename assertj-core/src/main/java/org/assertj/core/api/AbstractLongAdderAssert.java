@@ -48,28 +48,23 @@ import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.internal.NumberType;
 
-/**
- * Base class for all implementations of assertions for {@link LongAdder}s.
- *
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *               target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *               for more details.
- *
- * @author Grzegorz Piwowarek
- * @since 3.16.0
- */
+/// Base class for all implementations of assertions for [LongAdder]s.
+///
+/// @author Grzegorz Piwowarek
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
+/// @since 3.16.0
 public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
     extends AbstractAssertWithComparator<SELF, LongAdder>
     implements NumberAssert<SELF, Long>, ComparableAssert<SELF, Long> {
 
   private ComparisonStrategy valueComparisonStrategy = StandardComparisonStrategy.instance();
 
-  /**
-   * Creates a new {@link LongAdder} assertion.
-   *
-   * @param longAdder the actual value to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [LongAdder] assertion.
+  ///
+  /// @param longAdder the actual value to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractLongAdderAssert(LongAdder longAdder, Class<?> selfType) {
     super(longAdder, selfType);
   }

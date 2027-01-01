@@ -28,29 +28,24 @@ import java.util.Comparator;
 
 import org.assertj.core.annotation.CheckReturnValue;
 
-/**
- * Base class for all implementations of assertions for {@link Character}s.
- *
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *          target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *          for more details.
- *
- * @author Yvonne Wang
- * @author David DIDIER
- * @author Ansgar Konermann
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Base class for all implementations of assertions for [Character]s.
+///
+/// @author Yvonne Wang
+/// @author David DIDIER
+/// @author Ansgar Konermann
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
 public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAssert<SELF>> extends
     AbstractComparableAssert<SELF, Character> {
 
-  /**
-   * Creates a new {@link Character} assertion.
-   *
-   * @param actual the actual value to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [Character] assertion.
+  ///
+  /// @param actual the actual value to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractCharacterAssert(Character actual, Class<?> selfType) {
     super(actual, selfType);
   }

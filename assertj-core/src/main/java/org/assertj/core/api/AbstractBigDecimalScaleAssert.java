@@ -17,10 +17,9 @@ package org.assertj.core.api;
 
 import org.assertj.core.annotation.CheckReturnValue;
 
-/**
- * Base class for BigDecimal scale assertions.
- * @param <ORIGIN> originating big decimal assertion
- */
+/// Base class for BigDecimal scale assertions.
+///
+/// @param <ORIGIN> originating big decimal assertion
 public abstract class AbstractBigDecimalScaleAssert<ORIGIN extends AbstractBigDecimalAssert<ORIGIN>>
     extends AbstractIntegerAssert<AbstractBigDecimalScaleAssert<ORIGIN>> {
 
@@ -35,11 +34,9 @@ public abstract class AbstractBigDecimalScaleAssert<ORIGIN extends AbstractBigDe
     this.originAssert = originAssert;
   }
 
-  /**
-   * @param actualScale the scale
-   * @param selfType the self type
-   * @deprecated use {@link #AbstractBigDecimalScaleAssert(AbstractBigDecimalAssert)} instead.
-   */
+  /// @param actualScale the scale
+  /// @param selfType the self type
+  /// @deprecated use [#AbstractBigDecimalScaleAssert(AbstractBigDecimalAssert)] instead.
   @Deprecated
   protected AbstractBigDecimalScaleAssert(Integer actualScale, Class<?> selfType) {
     super(actualScale, selfType);

@@ -15,23 +15,19 @@
  */
 package org.assertj.core.api;
 
-/**
- * {@link Comparable} assertions.
- * <p>
- * This class offers better compatibility than {@link ComparableAssert} and related implementations, currently limited
- * due to the upper bound of {@link ComparableAssert}'s type parameters.
- *
- * @param <T>  the comparable type
- * @see Assertions#assertThatComparable(Comparable)
- * @since 3.23.0
- */
+/// [Comparable] assertions.
+///
+/// This class offers better compatibility than [ComparableAssert] and related implementations, currently limited
+/// due to the upper bound of [ComparableAssert]'s type parameters.
+///
+/// @param <T> the comparable type
+/// @see Assertions#assertThatComparable(Comparable)
+/// @since 3.23.0
 public class UniversalComparableAssert<T> extends AbstractUniversalComparableAssert<UniversalComparableAssert<T>, T> {
 
-  /**
-   * Creates an assertion for the given comparable.
-   *
-   * @param actual the actual comparable
-   */
+  /// Creates an assertion for the given comparable.
+  ///
+  /// @param actual the actual comparable
   protected UniversalComparableAssert(Comparable<T> actual) {
     super(actual, UniversalComparableAssert.class);
   }

@@ -37,21 +37,17 @@ import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.internal.NumberType;
 
-/**
- * Base class for all implementations of assertions for {@link BigInteger}s.
- *
- * @param <SELF> the "self" type of this assertion class.
- * @since 2.7.0 / 3.7.0
- */
+/// Base class for all implementations of assertions for [BigInteger]s.
+///
+/// @param <SELF> the "self" type of this assertion class.
+/// @since 2.7.0 / 3.7.0
 public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF>> extends
     AbstractComparableAssert<SELF, BigInteger> implements NumberAssert<SELF, BigInteger> {
 
-  /**
-   * Creates a new {@link BigInteger} assertion.
-   *
-   * @param actual the actual value to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [BigInteger] assertion.
+  ///
+  /// @param actual the actual value to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractBigIntegerAssert(BigInteger actual, Class<?> selfType) {
     super(actual, selfType);
   }
@@ -182,150 +178,149 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
     return executeAssertion(() -> assertIsNotPositive(info, comparisonStrategy, NumberType.BIG_INTEGER, actual));
   }
 
-  /**
-   * Verifies that the actual number is close to the given one within the given offset.<br>
-   * <p>
-   * When <i>abs(actual - expected) == offset value</i>, the assertion:
-   * <ul>
-   * <li><b>succeeds</b> when using {@link Assertions#within(BigInteger)}</li>
-   * <li><b>fails</b> when using {@link Assertions#byLessThan(BigInteger)} or {@link Offset#strictOffset(Number)}</li>
-   * </ul>
-   * <b>Breaking change</b> since 2.9.0/3.9.0: using {@link Assertions#byLessThan(BigInteger)} implies a <b>strict</b> comparison,
-   * use {@link Assertions#within(BigInteger)} to get the old behavior.
-   * <p>
-   * Example:
-   * <pre><code class='java'> import static org.assertj.core.api.Assertions.within;
-   *
-   * final BigInteger eight = new BigInteger("8");
-   * final BigInteger ten =  BigInteger.TEN;
-   *
-   * // valid assertion
-   * assertThat(eight).isCloseTo(ten, within(new BigInteger("3")));
-   * assertThat(eight).isCloseTo(ten, byLessThan(new BigInteger("3")));
-   *
-   * // if difference is exactly equals to given offset value, it's ok
-   * assertThat(eight).isCloseTo(ten, within(new BigInteger("2")));
-   * // ... but not with byLessThan which implies a strict comparison
-   * assertThat(eight).isCloseTo(ten, byLessThan(new BigInteger("2")));
-   *
-   * // assertions will fail:
-   * assertThat(eight).isCloseTo(ten, within(BigInteger.ONE));
-   * assertThat(eight).isCloseTo(ten, byLessThan(BigInteger.ONE));</code></pre>
-   *
-   * @param expected the given number to compare the actual value to.
-   * @param offset   the given positive offset.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws NullPointerException if the expected number is {@code null}.
-   * @throws AssertionError       if the actual value is not close to the given one.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual number is close to the given one within the given offset.
+  ///
+  /// When _abs(actual - expected) == offset value_, the assertion:
+  ///
+  /// - **succeeds** when using [Assertions#within(BigInteger)]
+  /// - **fails** when using [Assertions#byLessThan(BigInteger)] or [Offset#strictOffset(Number)]
+  ///
+  /// **Breaking change** since 2.9.0/3.9.0: using [Assertions#byLessThan(BigInteger)] implies a **strict** comparison,
+  /// use [Assertions#within(BigInteger)] to get the old behavior.
+  ///
+  /// Example:
+  /// ```java
+  /// import static org.assertj.core.api.Assertions.within;
+  ///
+  /// final BigInteger eight = new BigInteger("8");
+  /// final BigInteger ten =  BigInteger.TEN;
+  ///
+  /// // valid assertion
+  /// assertThat(eight).isCloseTo(ten, within(new BigInteger("3")));
+  /// assertThat(eight).isCloseTo(ten, byLessThan(new BigInteger("3")));
+  ///
+  /// // if difference is exactly equals to given offset value, it's ok
+  /// assertThat(eight).isCloseTo(ten, within(new BigInteger("2")));
+  /// // ... but not with byLessThan which implies a strict comparison
+  /// assertThat(eight).isCloseTo(ten, byLessThan(new BigInteger("2")));
+  ///
+  /// // assertions will fail:
+  /// assertThat(eight).isCloseTo(ten, within(BigInteger.ONE));
+  /// assertThat(eight).isCloseTo(ten, byLessThan(BigInteger.ONE));
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @param offset the given positive offset.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws NullPointerException if the expected number is `null`.
+  /// @throws AssertionError if the actual value is not close to the given one.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public SELF isCloseTo(BigInteger expected, Offset<BigInteger> offset) {
     return executeAssertion(() -> assertIsCloseTo(info, NumberType.BIG_INTEGER, actual, expected, offset));
   }
 
-  /**
-   * Verifies that the actual number is not close to the given one by less than the given offset.<br>
-   * <p>
-   * When <i>abs(actual - expected) == offset value</i>, the assertion:
-   * <ul>
-   * <li><b>succeeds</b> when using {@link Assertions#byLessThan(BigInteger)} or {@link Offset#strictOffset(Number)}</li>
-   * <li><b>fails</b> when using {@link Assertions#within(BigInteger)}</li>
-   * </ul>
-   * <p>
-   * <b>Breaking change</b> since 2.9.0/3.9.0: using {@link Assertions#byLessThan(BigInteger)} implies a <b>strict</b> comparison,
-   * use {@link Assertions#within(BigInteger)} to get the old behavior.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> import static org.assertj.core.api.Assertions.byLessThan;
-   *
-   * final BigInteger eight = new BigInteger("8");
-   * final BigInteger ten =  BigInteger.TEN;
-   *
-   * // this assertion succeeds
-   * assertThat(eight).isNotCloseTo(ten, byLessThan(BigInteger.ONE));
-   * assertThat(eight).isNotCloseTo(ten, within(BigInteger.ONE));
-   *
-   * // diff == offset but isNotCloseTo succeeds as we use byLessThan
-   * assertThat(eight).isNotCloseTo(ten, byLessThan(new BigInteger("2")));
-   *
-   * // the assertion fails as the difference is equal to the offset value and we use 'within'
-   * assertThat(eight).isNotCloseTo(ten, within(new BigInteger("2")));
-   * // the assertion fails if the difference is greater than the given offset value
-   * assertThat(eight).isNotCloseTo(ten, within(new BigInteger("3")));
-   * assertThat(eight).isNotCloseTo(ten, byLessThan(new BigInteger("3")));</code></pre>
-   *
-   * @param expected the given number to compare the actual value to.
-   * @param offset   the given positive offset.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws NullPointerException if the expected number is {@code null}.
-   * @throws AssertionError       if the actual value is close to the given one within the offset value.
-   * @see Assertions#byLessThan(BigInteger)
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual number is not close to the given one by less than the given offset.
+  ///
+  /// When _abs(actual - expected) == offset value_, the assertion:
+  ///
+  /// - **succeeds** when using [Assertions#byLessThan(BigInteger)] or [Offset#strictOffset(Number)]
+  /// - **fails** when using [Assertions#within(BigInteger)]
+  ///
+  /// **Breaking change** since 2.9.0/3.9.0: using [Assertions#byLessThan(BigInteger)] implies a **strict** comparison,
+  /// use [Assertions#within(BigInteger)] to get the old behavior.
+  ///
+  /// Examples:
+  /// ```java
+  /// import static org.assertj.core.api.Assertions.byLessThan;
+  ///
+  /// final BigInteger eight = new BigInteger("8");
+  /// final BigInteger ten =  BigInteger.TEN;
+  ///
+  /// // this assertion succeeds
+  /// assertThat(eight).isNotCloseTo(ten, byLessThan(BigInteger.ONE));
+  /// assertThat(eight).isNotCloseTo(ten, within(BigInteger.ONE));
+  ///
+  /// // diff == offset but isNotCloseTo succeeds as we use byLessThan
+  /// assertThat(eight).isNotCloseTo(ten, byLessThan(new BigInteger("2")));
+  ///
+  /// // the assertion fails as the difference is equal to the offset value and we use 'within'
+  /// assertThat(eight).isNotCloseTo(ten, within(new BigInteger("2")));
+  /// // the assertion fails if the difference is greater than the given offset value
+  /// assertThat(eight).isNotCloseTo(ten, within(new BigInteger("3")));
+  /// assertThat(eight).isNotCloseTo(ten, byLessThan(new BigInteger("3")));
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @param offset the given positive offset.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws NullPointerException if the expected number is `null`.
+  /// @throws AssertionError if the actual value is close to the given one within the offset value.
+  /// @see Assertions#byLessThan(BigInteger)
+  /// @since 2.7.0 / 3.7.0
   @Override
   public SELF isNotCloseTo(BigInteger expected, Offset<BigInteger> offset) {
     return executeAssertion(() -> assertIsNotCloseTo(info, NumberType.BIG_INTEGER, actual, expected, offset));
   }
 
-  /**
-   * Verifies that the actual number is close to the given one within the given percentage.<br>
-   * If difference is equal to the percentage value, assertion is considered valid.
-   * <p>
-   * Example with BigInteger:
-   * <pre><code class='java'> import static org.assertj.core.api.Assertions.withinPercentage;
-   *
-   * // assertions will pass:
-   * assertThat(new BigInteger("11")).isCloseTo(BigInteger.TEN, withinPercentage(20));
-   *
-   * // if difference is exactly equals to the computed offset (1), it's ok
-   * assertThat(new BigInteger("11")).isCloseTo(BigInteger.TEN, withinPercentage(10));
-   *
-   * // assertion will fail
-   * assertThat(new BigInteger("11")).isCloseTo(BigInteger.TEN, withinPercentage(5));</code></pre>
-   *
-   * @param expected   the given number to compare the actual value to.
-   * @param percentage the given positive percentage.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws NullPointerException if the expected number is {@code null}.
-   * @throws AssertionError       if the actual value is not close to the given one.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual number is close to the given one within the given percentage.
+  /// If difference is equal to the percentage value, assertion is considered valid.
+  ///
+  /// Example with BigInteger:
+  /// ```java
+  /// import static org.assertj.core.api.Assertions.withinPercentage;
+  ///
+  /// // assertions will pass:
+  /// assertThat(new BigInteger("11")).isCloseTo(BigInteger.TEN, withinPercentage(20));
+  ///
+  /// // if difference is exactly equals to the computed offset (1), it's ok
+  /// assertThat(new BigInteger("11")).isCloseTo(BigInteger.TEN, withinPercentage(10));
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigInteger("11")).isCloseTo(BigInteger.TEN, withinPercentage(5));
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @param percentage the given positive percentage.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws NullPointerException if the expected number is `null`.
+  /// @throws AssertionError if the actual value is not close to the given one.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public SELF isCloseTo(BigInteger expected, Percentage percentage) {
     return executeAssertion(() -> assertIsCloseToPercentage(info, NumberType.BIG_INTEGER, actual, expected,
                                                             percentage));
   }
 
-  /**
-   * Verifies that the actual number is not close to the given one by the given percentage.<br>
-   * If difference is equal to the percentage value, the assertion fails.
-   * <p>
-   * Example with BigInteger:
-   * <pre><code class='java'> import static org.assertj.core.api.Assertions.withinPercentage;
-   *
-   * BigInteger eleven = new BigInteger("11");
-   *
-   * // assertion will pass:
-   * assertThat(eleven).isNotCloseTo(BigInteger.TEN, withinPercentage(5));
-   *
-   * // assertion will fail as the difference is exactly equals to the computed offset (1)
-   * assertThat(eleven).isNotCloseTo(BigInteger.TEN, withinPercentage(10));
-   *
-   * // assertion will fail
-   * assertThat(eleven).isNotCloseTo(BigInteger.TEN, withinPercentage(20));</code></pre>
-   *
-   * @param expected   the given number to compare the actual value to.
-   * @param percentage the given positive percentage.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws NullPointerException if the expected number is {@code null}.
-   * @throws AssertionError       if the actual value is close to the given one.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual number is not close to the given one by the given percentage.
+  /// If difference is equal to the percentage value, the assertion fails.
+  ///
+  /// Example with BigInteger:
+  /// ```java
+  /// import static org.assertj.core.api.Assertions.withinPercentage;
+  ///
+  /// BigInteger eleven = new BigInteger("11");
+  ///
+  /// // assertion will pass:
+  /// assertThat(eleven).isNotCloseTo(BigInteger.TEN, withinPercentage(5));
+  ///
+  /// // assertion will fail as the difference is exactly equals to the computed offset (1)
+  /// assertThat(eleven).isNotCloseTo(BigInteger.TEN, withinPercentage(10));
+  ///
+  /// // assertion will fail
+  /// assertThat(eleven).isNotCloseTo(BigInteger.TEN, withinPercentage(20));
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @param percentage the given positive percentage.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws NullPointerException if the expected number is `null`.
+  /// @throws AssertionError if the actual value is close to the given one.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public SELF isNotCloseTo(BigInteger expected, Percentage percentage) {
     return executeAssertion(() -> assertIsNotCloseToPercentage(info, NumberType.BIG_INTEGER, actual, expected,
@@ -390,40 +385,40 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
     return isEqualTo(new BigInteger(expected));
   }
 
-  /**
-   * Same as {@link AbstractAssert#isNotEqualTo(Object) isNotEqualTo(BigInteger)} but takes care of converting given String to
-   * {@link BigInteger} for you.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion succeeds:
-   * assertThat(new BigInteger(&quot;8&quot;)).isNotEqualTo(&quot;2&quot;);
-   *
-   * // assertion fails:
-   * assertThat(new BigInteger(&quot;8&quot;)).isNotEqualTo(&quot;8&quot;);</code></pre>
-   *
-   * @param expected the given number to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @since 3.28
-   */
+  /// Same as [isNotEqualTo(BigInteger)][AbstractAssert#isNotEqualTo(Object)] but takes care of converting given String
+  /// to [BigInteger] for you.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion succeeds:
+  /// assertThat(new BigInteger("8")).isNotEqualTo("2");
+  ///
+  /// // assertion fails:
+  /// assertThat(new BigInteger("8")).isNotEqualTo("8");
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @since 3.28
   public SELF isNotEqualTo(String expected) {
     return isNotEqualTo(new BigInteger(expected));
   }
 
-  /**
-   * Same as {@link AbstractAssert#isEqualTo(Object) isEqualTo(BigInteger)} but takes care of converting given int to
-   * {@link BigInteger} for you.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigInteger(&quot;8&quot;)).isEqualTo(8);
-   *
-   * // assertion will fail
-   * assertThat(new BigInteger(&quot;8&quot;)).isEqualTo(2);</code></pre>
-   *
-   * @param expected the expected value
-   * @return {@code this} assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Same as [isEqualTo(BigInteger)][AbstractAssert#isEqualTo(Object)] but takes care of converting given int to
+  /// [BigInteger] for you.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigInteger("8")).isEqualTo(8);
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigInteger("8")).isEqualTo(2);
+  /// ```
+  ///
+  /// @param expected the expected value
+  /// @return `this` assertion object.
+  /// @since 2.7.0 / 3.7.0
   public SELF isEqualTo(int expected) {
     return isEqualTo(new BigInteger(Integer.toString(expected)));
   }

@@ -17,16 +17,15 @@ package org.assertj.core.api;
 
 import org.assertj.core.data.Offset;
 
-/**
- * Assertion methods applicable to floating-point <code>{@link Number}</code>s.
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY" target="_blank">Emulating
- *          'self types' using Java Generics to simplify fluent API implementation</a>&quot; for more details.
- * @param <ACTUAL> the type of the "actual" value.
- *
- * @author Alex Ruiz
- * @author Yvonne Wang
- * @author Mikhail Mazursky
- */
+/// Assertion methods applicable to floating-point [Number]s.
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
+/// @author Mikhail Mazursky
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
 public interface FloatingPointNumberAssert<SELF extends FloatingPointNumberAssert<SELF, ACTUAL>, ACTUAL extends Number>
     extends NumberAssert<SELF, ACTUAL> {
 
@@ -154,32 +153,24 @@ public interface FloatingPointNumberAssert<SELF extends FloatingPointNumberAsser
   /// @throws AssertionError if the actual value is equal to `NaN`.
   SELF isNotNaN();
 
-  /**
-   * Verifies that the actual value is finite.
-   *
-   * @return this assertion object
-   */
+  /// Verifies that the actual value is finite.
+  ///
+  /// @return this assertion object
   SELF isFinite();
 
-  /**
-   * Verifies that the actual value is not finite.
-   *
-   * @return this assertion object
-   */
+  /// Verifies that the actual value is not finite.
+  ///
+  /// @return this assertion object
   SELF isNotFinite();
 
-  /**
-   * Verifies that the actual value is infinite.
-   *
-   * @return this assertion object
-   */
+  /// Verifies that the actual value is infinite.
+  ///
+  /// @return this assertion object
   SELF isInfinite();
 
-  /**
-   * Verifies that the actual value is not infinite.
-   *
-   * @return this assertion object
-   */
+  /// Verifies that the actual value is not infinite.
+  ///
+  /// @return this assertion object
   SELF isNotInfinite();
 
 }

@@ -15,18 +15,15 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods applicable to <code>{@link Comparable}</code>s.
- * 
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *          target="_blank">Emulating
- *          'self types' using Java Generics to simplify fluent API implementation</a>&quot; for more details.
- * @param <ACTUAL> the type of the "actual" value.
- * 
- * @author Alex Ruiz
- * @author Ted M. Young
- * @author Mikhail Mazursky
- */
+/// Assertion methods applicable to [Comparable]s.
+///
+/// @author Alex Ruiz
+/// @author Ted M. Young
+/// @author Mikhail Mazursky
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
 public interface ComparableAssert<SELF extends ComparableAssert<SELF, ACTUAL>, ACTUAL extends Comparable<? super ACTUAL>> {
 
   /// Verifies that the actual value is equal to the given one by invoking

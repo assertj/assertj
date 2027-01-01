@@ -28,20 +28,16 @@ package org.assertj.core.api;
 /// @author Mikhail Mazursky
 public class CharacterAssert extends AbstractCharacterAssert<CharacterAssert> {
 
-  /**
-   * Creates a new character assertion.
-   *
-   * @param actual the actual value to verify
-   */
+  /// Creates a new character assertion.
+  ///
+  /// @param actual the actual value to verify
   public CharacterAssert(Character actual) {
     super(actual, CharacterAssert.class);
   }
 
-  /**
-   * Creates a new primitive character assertion.
-   *
-   * @param actual the actual value to verify
-   */
+  /// Creates a new primitive character assertion.
+  ///
+  /// @param actual the actual value to verify
   public CharacterAssert(char actual) {
     super(actual, CharacterAssert.class);
   }

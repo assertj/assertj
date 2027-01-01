@@ -54,40 +54,33 @@ import org.assertj.core.data.Percentage;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.NumberType;
 
-/**
- * Base class for all implementations of assertions for {@link Float}s.
- *
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *          target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *          for more details.
- *
- * @author Drummond Dawson
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Ansgar Konermann
- * @author Mikhail Mazursky
- * @author Nicolas François
- * @author Jin Kwon
- */
+/// Base class for all implementations of assertions for [Float]s.
+///
+/// @author Drummond Dawson
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Ansgar Konermann
+/// @author Mikhail Mazursky
+/// @author Nicolas François
+/// @author Jin Kwon
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
 public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>> extends AbstractComparableAssert<SELF, Float>
     implements FloatingPointNumberAssert<SELF, Float> {
 
-  /**
-   * Creates a new assertion for a boxed {@link Float}.
-   *
-   * @param actual the actual value to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new assertion for a boxed [Float].
+  ///
+  /// @param actual the actual value to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractFloatAssert(Float actual, Class<?> selfType) {
     super(actual, selfType);
   }
 
-  /**
-   * Creates a new assertion for a primitive {@code float}.
-   *
-   * @param actual the actual value to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new assertion for a primitive `float`.
+  ///
+  /// @param actual the actual value to verify
+  /// @param selfType the type of the concrete assertion
   public AbstractFloatAssert(float actual, Class<?> selfType) {
     super(actual, selfType);
   }
@@ -1095,29 +1088,29 @@ public abstract class AbstractFloatAssert<SELF extends AbstractFloatAssert<SELF>
     return executeAssertion(() -> assertIsFinite(info, actual));
   }
 
-  /**
-   * Verifies that the float value is not a finite floating-point value.
-   * <p>
-   * Note that 'not finite' is not equivalent to infinite as `NaN` is neither finite nor infinite.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(Float.POSITIVE_INFINITY).isNotFinite();
-   * assertThat(Float.NEGATIVE_INFINITY).isNotFinite();
-   * assertThat(Float.NaN).isNotFinite();
-   *
-   * // assertion fails
-   * assertThat(1.0f).isNotFinite();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is a finite floating-point value.
-   * @throws AssertionError if the actual value is null.
-   * @see #isFinite()
-   * @see #isInfinite()
-   * @see #isNaN()
-   * @see java.lang.Float#isFinite(float)
-   * @since 3.20.0
-   */
+  /// Verifies that the float value is not a finite floating-point value.
+  ///
+  /// Note that 'not finite' is not equivalent to infinite as `NaN` is neither finite nor infinite.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions succeed
+  /// assertThat(Float.POSITIVE_INFINITY).isNotFinite();
+  /// assertThat(Float.NEGATIVE_INFINITY).isNotFinite();
+  /// assertThat(Float.NaN).isNotFinite();
+  ///
+  /// // assertion fails
+  /// assertThat(1.0f).isNotFinite();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is a finite floating-point value.
+  /// @throws AssertionError if the actual value is null.
+  /// @see #isFinite()
+  /// @see #isInfinite()
+  /// @see #isNaN()
+  /// @see java.lang.Float#isFinite(float)
+  /// @since 3.20.0
   @Override
   public SELF isNotFinite() {
     return executeAssertion(() -> assertIsNotFinite(info, actual));

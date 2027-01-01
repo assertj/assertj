@@ -22,27 +22,22 @@ import static org.assertj.core.error.ShouldNotBeEqual.shouldNotBeEqual;
 
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Base class for all implementations of assertions for {@link Boolean}s.
- *
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *          target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *          for more details.
- *
- * @author Alex Ruiz
- * @author Yvonne Wang
- * @author David DIDIER
- * @author Ansgar Konermann
- * @author Mikhail Mazursky
- */
+/// Base class for all implementations of assertions for [Boolean]s.
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
+/// @author David DIDIER
+/// @author Ansgar Konermann
+/// @author Mikhail Mazursky
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
 public abstract class AbstractBooleanAssert<SELF extends AbstractBooleanAssert<SELF>> extends AbstractAssert<SELF, Boolean> {
 
-  /**
-   * Creates a new {@link Boolean} assertion.
-   *
-   * @param actual the actual value to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [Boolean] assertion.
+  ///
+  /// @param actual the actual value to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractBooleanAssert(Boolean actual, Class<?> selfType) {
     super(actual, selfType);
   }

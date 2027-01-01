@@ -24,11 +24,9 @@ import java.math.BigInteger;
 /// @since 2.7.0 / 3.7.0
 public class BigIntegerAssert extends AbstractBigIntegerAssert<BigIntegerAssert> {
 
-  /**
-   * Creates a new {@link BigInteger} assertion.
-   *
-   * @param actual the actual value to verify
-   */
+  /// Creates a new [BigInteger] assertion.
+  ///
+  /// @param actual the actual value to verify
   public BigIntegerAssert(BigInteger actual) {
     super(actual, BigIntegerAssert.class);
   }
