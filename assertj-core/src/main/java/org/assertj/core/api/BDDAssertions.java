@@ -145,9 +145,7 @@ import org.assertj.core.presentation.UnicodeRepresentation;
 @CheckReturnValue
 public class BDDAssertions extends Assertions {
 
-  /**
-   * Creates a new <code>{@link org.assertj.core.api.BDDAssertions}</code>.
-   */
+  /// Creates a new [org.assertj.core.api.BDDAssertions].
   protected BDDAssertions() {}
 
   /**
@@ -303,184 +301,150 @@ public class BDDAssertions extends Assertions {
     return assertThat(optional);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.BigDecimalAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.BigDecimalAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractBigDecimalAssert<?> then(BigDecimal actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.BigDecimalAssert}</code>.
-   * <p>
-   * Use this over {@link #then(BigDecimal)} in case of ambiguous method resolution when the object under test
-   * is a bounded generic type, e.g., {@code <T extends BigDecimal>}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.28.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.BigDecimalAssert].
+  ///
+  /// Use this over [#then(BigDecimal)] in case of ambiguous method resolution when the object under test
+  /// is a bounded generic type, e.g., `<T extends BigDecimal>`.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.28.0
   public static AbstractBigDecimalAssert<?> thenBigDecimal(BigDecimal actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.BigIntegerAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.BigIntegerAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   public static AbstractBigIntegerAssert<?> then(BigInteger actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.BigIntegerAssert}</code>.
-   * <p>
-   * Use this over {@link #then(BigInteger)} in case of ambiguous method resolution when the object under test
-   * is a bounded generic type, e.g., {@code <T extends BigInteger>}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.28.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.BigIntegerAssert].
+  ///
+  /// Use this over [#then(BigInteger)] in case of ambiguous method resolution when the object under test
+  /// is a bounded generic type, e.g., `<T extends BigInteger>`.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.28.0
   public static AbstractBigIntegerAssert<?> thenBigInteger(BigInteger actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.BooleanAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.BooleanAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractBooleanAssert<?> then(boolean actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.BooleanAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.BooleanAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractBooleanAssert<?> then(Boolean actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.BooleanArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.BooleanArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractBooleanArrayAssert<?> then(boolean[] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.Boolean2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.Boolean2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   public static Boolean2DArrayAssert then(boolean[][] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ByteAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.ByteAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractByteAssert<?> then(byte actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ByteAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.ByteAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractByteAssert<?> then(Byte actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ByteArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.ByteArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractByteArrayAssert<?> then(byte[] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.Byte2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.Byte2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   public static Byte2DArrayAssert then(byte[][] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.CharacterAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.CharacterAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractCharacterAssert<?> then(char actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.CharArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.CharArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractCharArrayAssert<?> then(char[] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.Char2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.Char2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   public static Char2DArrayAssert then(char[][] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.CharacterAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.CharacterAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractCharacterAssert<?> then(Character actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ClassAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.ClassAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static ClassAssert then(Class<?> actual) {
     return assertThat(actual);
   }
@@ -587,67 +551,55 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.DoubleAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.DoubleAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractDoubleAssert<?> then(Double actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.DoubleArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.DoubleArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractDoubleArrayAssert<?> then(double[] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.Double2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.Double2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   public static Double2DArrayAssert then(double[][] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.FileAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.FileAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractFileAssert<?> then(File actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.FileAssert}</code>.
-   * <p>
-   * Use this over {@link #then(File)} in case of ambiguous method resolution when the object under test
-   * is a bounded generic type, e.g., {@code <T extends File>}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.28.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.FileAssert].
+  ///
+  /// Use this over [#then(File)] in case of ambiguous method resolution when the object under test
+  /// is a bounded generic type, e.g., `<T extends File>`.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.28.0
   public static AbstractFileAssert<?> thenFile(File actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of {@link PathAssert}
-   *
-   * @param actual the path to test
-   * @return the created assertion object
-   */
+  /// Creates a new instance of [PathAssert]
+  ///
+  /// @param actual the path to test
+  /// @return the created assertion object
   public static AbstractPathAssert<?> then(Path actual) {
     return assertThat(actual);
   }
@@ -678,94 +630,76 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.InputStreamAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.InputStreamAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractInputStreamAssert<?, ? extends InputStream> then(InputStream actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.FloatAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.FloatAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractFloatAssert<?> then(float actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.FloatAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.FloatAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractFloatAssert<?> then(Float actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.FloatArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.FloatArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractFloatArrayAssert<?> then(float[] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.Float2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.Float2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   public static Float2DArrayAssert then(float[][] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.IntegerAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.IntegerAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractIntegerAssert<?> then(int actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.IntArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.IntArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractIntArrayAssert<?> then(int[] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.Int2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.Int2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   public static Int2DArrayAssert then(int[][] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.IntegerAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.IntegerAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractIntegerAssert<?> then(Integer actual) {
     return assertThat(actual);
   }
@@ -834,43 +768,35 @@ public class BDDAssertions extends Assertions {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.LongAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.LongAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractLongAssert<?> then(long actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.LongAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.LongAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractLongAssert<?> then(Long actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.LongArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.LongArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractLongArrayAssert<?> then(long[] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.Long2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.Long2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   public static Long2DArrayAssert then(long[][] actual) {
     return assertThat(actual);
   }
@@ -921,156 +847,128 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ShortAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.ShortAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractShortAssert<?> then(short actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ShortAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.ShortAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractShortAssert<?> then(Short actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ShortArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.ShortArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractShortArrayAssert<?> then(short[] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.Short2DArrayAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.Short2DArrayAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   public static Short2DArrayAssert then(short[][] actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.CharSequenceAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.CharSequenceAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractCharSequenceAssert<?, ? extends CharSequence> then(CharSequence actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.CharSequenceAssert}</code>.
-   * <p>
-   * Use this over {@link #then(CharSequence)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>then</code> for.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.25.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.CharSequenceAssert].
+  ///
+  /// Use this over [#then(CharSequence)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.25.0
   public static AbstractCharSequenceAssert<?, ? extends CharSequence> thenCharSequence(CharSequence actual) {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.CharSequenceAssert}</code> from a {@link StringBuilder}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.11.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.CharSequenceAssert] from a [StringBuilder].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.11.0
   public static AbstractCharSequenceAssert<?, ? extends CharSequence> then(StringBuilder actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.CharSequenceAssert}</code> from a {@link StringBuffer}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.11.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.CharSequenceAssert] from a [StringBuffer].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.11.0
   public static AbstractCharSequenceAssert<?, ? extends CharSequence> then(StringBuffer actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.StringAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.StringAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractStringAssert<?> then(String actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.DateAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.DateAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractDateAssert<?> then(Date actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.DateAssert}</code>.
-   * <p>
-   * Use this over {@link #then(Date)} in case of ambiguous method resolution when the object under test
-   * is a bounded generic type, e.g., {@code <T extends Date>}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.28.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.DateAssert].
+  ///
+  /// Use this over [#then(Date)] in case of ambiguous method resolution when the object under test
+  /// is a bounded generic type, e.g., `<T extends Date>`.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.28.0
   public static AbstractDateAssert<?> thenDate(Date actual) {
     return then(actual);
   }
 
-  /**
-   * Create assertion for {@link AtomicBoolean}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicBoolean].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   public static AtomicBooleanAssert then(AtomicBoolean actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link AtomicInteger}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicInteger].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   public static AtomicIntegerAssert then(AtomicInteger actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link AtomicIntegerArray}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicIntegerArray].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   public static AtomicIntegerArrayAssert then(AtomicIntegerArray actual) {
     return assertThat(actual);
   }
@@ -1087,35 +985,29 @@ public class BDDAssertions extends Assertions {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link LongAdder}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.16.0
-   */
+  /// Create assertion for [LongAdder].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.16.0
   public static LongAdderAssert then(LongAdder actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link AtomicLong}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicLong].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   public static AtomicLongAssert then(AtomicLong actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Create assertion for {@link AtomicLongArray}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Create assertion for [AtomicLongArray].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 2.7.0 / 3.7.0
   public static AtomicLongArrayAssert then(AtomicLongArray actual) {
     return assertThat(actual);
   }
@@ -1432,137 +1324,111 @@ public class BDDAssertions extends Assertions {
     return then(actual).satisfies(requirements);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.TemporalAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.26.1
-   */
+  /// Creates a new instance of [org.assertj.core.api.TemporalAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.26.1
   public static TemporalAssert thenTemporal(Temporal actual) {
     return assertThatTemporal(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.LocalDateAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.LocalDateAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractLocalDateAssert<?> then(LocalDate actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.YearMonthAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.26.0
-   */
+  /// Creates a new instance of [org.assertj.core.api.YearMonthAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.26.0
   public static AbstractYearMonthAssert<?> then(YearMonth actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.LocalDateTimeAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.LocalDateTimeAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractLocalDateTimeAssert<?> then(LocalDateTime actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link org.assertj.core.api.ZonedDateTimeAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [org.assertj.core.api.ZonedDateTimeAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractZonedDateTimeAssert<?> then(ZonedDateTime actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link LocalTimeAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [LocalTimeAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractLocalTimeAssert<?> then(LocalTime actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link OffsetTimeAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [OffsetTimeAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractOffsetTimeAssert<?> then(OffsetTime actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link InstantAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.7.0
-   */
+  /// Creates a new instance of [InstantAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.7.0
   public static AbstractInstantAssert<?> then(Instant actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link DurationAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.15.0
-   */
+  /// Creates a new instance of [DurationAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.15.0
   public static AbstractDurationAssert<?> then(Duration actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link PeriodAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [PeriodAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   public static AbstractPeriodAssert<?> then(Period actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link UriAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [UriAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractUriAssert<?> then(URI actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link UrlAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [UrlAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractUrlAssert<?> then(URL actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link OffsetTimeAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [OffsetTimeAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   public static AbstractOffsetDateTimeAssert<?> then(OffsetDateTime actual) {
     return assertThat(actual);
   }
@@ -1726,92 +1592,116 @@ public class BDDAssertions extends Assertions {
     return then(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> from the given {@link DoubleStream}.
-   * <p>
-   * <b>Be aware that the {@code DoubleStream} under test will be converted to a {@code List} when an assertions require to inspect its content.
-   * Once this is done the {@code DoubleStream} can't reused as it would have been consumed.</b>
-   * <p>
-   * Calling multiple methods on the returned {@link ListAssert} is safe as it only interacts with the {@link List} built from the {@link DoubleStream}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // you can chain multiple assertions on the DoubleStream as it is converted to a List
-   * then(DoubleStream.of(1.0, 2.0, 3.0)).contains(1.0)
-   *                                     .doesNotContain(42.0);</code></pre>
-   * <p>
-   * The following assertion fails as the DoubleStream under test is converted to a List before being compared to the expected DoubleStream:
-   * <pre><code class='java'> // FAIL: the DoubleStream under test is converted to a List and compared to a DoubleStream but a List is not a DoubleStream.
-   * then(DoubleStream.of(1.0, 2.0, 3.0)).isEqualTo(DoubleStream.of(1.0, 2.0, 3.0));</code></pre>
-   * <p>
-   * These assertions succeed as {@code isEqualTo} and {@code isSameAs} checks references which does not require to convert the DoubleStream to a List.
-   * <pre><code class='java'> // The following assertions succeed as it only performs reference checking which does not require to convert the DoubleStream to a List
-   * DoubleStream stream = DoubleStream.of(1.0, 2.0, 3.0);
-   * then(stream).isEqualTo(stream)
-   *             .isSameAs(stream);</code></pre>
-   *
-   * @param actual the actual {@link DoubleStream} value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ListAssert] from the given [DoubleStream].
+  ///
+  /// **Be aware that the `DoubleStream` under test will be converted to a `List` when an assertions require to inspect
+  /// its content. Once this is done the `DoubleStream` can't reused as it would have been consumed.**
+  ///
+  /// Calling multiple methods on the returned [ListAssert] is safe as it only interacts with the [List] built from the
+  /// [DoubleStream].
+  ///
+  /// Examples:
+  /// ```java
+  /// // you can chain multiple assertions on the DoubleStream as it is converted to a List
+  /// then(DoubleStream.of(1.0, 2.0, 3.0)).contains(1.0)
+  ///                                     .doesNotContain(42.0);
+  /// ```
+  ///
+  /// The following assertion fails as the DoubleStream under test is converted to a List before being compared to the
+  /// expected DoubleStream:
+  /// ```java
+  /// // FAIL: the DoubleStream under test is converted to a List and compared to a DoubleStream but a List is not a DoubleStream.
+  /// then(DoubleStream.of(1.0, 2.0, 3.0)).isEqualTo(DoubleStream.of(1.0, 2.0, 3.0));
+  /// ```
+  ///
+  /// These assertions succeed as `isEqualTo` and `isSameAs` checks references which does not require to convert the
+  /// DoubleStream to a List.
+  /// ```java
+  /// // The following assertions succeed as it only performs reference checking which does not require to convert the DoubleStream
+  /// // to a List
+  /// DoubleStream stream = DoubleStream.of(1.0, 2.0, 3.0);
+  /// then(stream).isEqualTo(stream)
+  ///             .isSameAs(stream);
+  /// ```
+  ///
+  /// @param actual the actual [DoubleStream] value.
+  /// @return the created assertion object.
   public static ListAssert<Double> then(DoubleStream actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> from the given {@link LongStream}.
-   * <p>
-   * <b>Be aware that the {@code LongStream} under test will be converted to a {@code List} when an assertions require to inspect its content.
-   * Once this is done the {@code LongStream} can't reused as it would have been consumed.</b>
-   * <p>
-   * Calling multiple methods on the returned {@link ListAssert} is safe as it only interacts with the {@link List} built from the {@link LongStream}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // you can chain multiple assertions on the LongStream as it is converted to a List
-   * then(LongStream.of(1, 2, 3)).contains(1)
-   *                             .doesNotContain(42);</code></pre>
-   * <p>
-   * The following assertion fails as the LongStream under test is converted to a List before being compared to the expected LongStream:
-   * <pre><code class='java'> // FAIL: the LongStream under test is converted to a List and compared to a LongStream but a List is not a LongStream.
-   * then(LongStream.of(1, 2, 3)).isEqualTo(LongStream.of(1, 2, 3));</code></pre>
-   * <p>
-   * These assertions succeed as {@code isEqualTo} and {@code isSameAs} checks references which does not require to convert the LongStream to a List.
-   * <pre><code class='java'> // The following assertions succeed as it only performs reference checking which does not require to convert the LongStream to a List
-   * LongStream stream = LongStream.of(1, 2, 3);
-   * then(stream).isEqualTo(stream)
-   *             .isSameAs(stream);</code></pre>
-   *
-   * @param actual the actual {@link LongStream} value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ListAssert] from the given [LongStream].
+  ///
+  /// **Be aware that the `LongStream` under test will be converted to a `List` when an assertions require to inspect
+  /// its content. Once this is done the `LongStream` can't reused as it would have been consumed.**
+  ///
+  /// Calling multiple methods on the returned [ListAssert] is safe as it only interacts with the [List] built from the
+  /// [LongStream].
+  ///
+  /// Examples:
+  /// ```java
+  /// // you can chain multiple assertions on the LongStream as it is converted to a List
+  /// then(LongStream.of(1, 2, 3)).contains(1)
+  ///                             .doesNotContain(42);
+  /// ```
+  ///
+  /// The following assertion fails as the LongStream under test is converted to a List before being compared to the
+  /// expected LongStream:
+  /// ```java
+  /// // FAIL: the LongStream under test is converted to a List and compared to a LongStream but a List is not a LongStream.
+  /// then(LongStream.of(1, 2, 3)).isEqualTo(LongStream.of(1, 2, 3));
+  /// ```
+  ///
+  /// These assertions succeed as `isEqualTo` and `isSameAs` checks references which does not require to convert the
+  /// LongStream to a List.
+  /// ```java
+  /// // The following assertions succeed as it only performs reference checking which does not require to convert the LongStream
+  /// // to a List
+  /// LongStream stream = LongStream.of(1, 2, 3);
+  /// then(stream).isEqualTo(stream)
+  ///             .isSameAs(stream);
+  /// ```
+  ///
+  /// @param actual the actual [LongStream] value.
+  /// @return the created assertion object.
   public static ListAssert<Long> then(LongStream actual) {
     return assertThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> from the given {@link IntStream}.
-   * <p>
-   * <b>Be aware that the {@code IntStream} under test will be converted to a {@code List} when an assertions require to inspect its content.
-   * Once this is done the {@code IntStream} can't reused as it would have been consumed.</b>
-   * <p>
-   * Calling multiple methods on the returned {@link ListAssert} is safe as it only interacts with the {@link List} built from the {@link IntStream}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // you can chain multiple assertions on the IntStream as it is converted to a List
-   * then(IntStream.of(1, 2, 3)).contains(1)
-   *                            .doesNotContain(42);</code></pre>
-   * <p>
-   * The following assertion fails as the IntStream under test is converted to a List before being compared to the expected IntStream:
-   * <pre><code class='java'> // FAIL: the IntStream under test is converted to a List and compared to a IntStream but a List is not a IntStream.
-   * then(IntStream.of(1, 2, 3)).isEqualTo(IntStream.of(1, 2, 3));</code></pre>
-   * <p>
-   * These assertions succeed as {@code isEqualTo} and {@code isSameAs} checks references which does not require to convert the IntStream to a List.
-   * <pre><code class='java'> // The following assertions succeed as it only performs reference checking which does not require to convert the IntStream to a List
-   * IntStream stream = IntStream.of(1, 2, 3);
-   * then(stream).isEqualTo(stream)
-   *             .isSameAs(stream);</code></pre>
-   *
-   * @param actual the actual {@link IntStream} value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ListAssert] from the given [IntStream].
+  ///
+  /// **Be aware that the `IntStream` under test will be converted to a `List` when an assertions require to inspect its
+  /// content. Once this is done the `IntStream` can't reused as it would have been consumed.**
+  ///
+  /// Calling multiple methods on the returned [ListAssert] is safe as it only interacts with the [List] built from the
+  /// [IntStream].
+  ///
+  /// Examples:
+  /// ```java
+  /// // you can chain multiple assertions on the IntStream as it is converted to a List
+  /// then(IntStream.of(1, 2, 3)).contains(1)
+  ///                            .doesNotContain(42);
+  /// ```
+  ///
+  /// The following assertion fails as the IntStream under test is converted to a List before being compared to the
+  /// expected IntStream:
+  /// ```java
+  /// // FAIL: the IntStream under test is converted to a List and compared to a IntStream but a List is not a IntStream.
+  /// then(IntStream.of(1, 2, 3)).isEqualTo(IntStream.of(1, 2, 3));
+  /// ```
+  ///
+  /// These assertions succeed as `isEqualTo` and `isSameAs` checks references which does not require to convert the
+  /// IntStream to a List.
+  /// ```java
+  /// // The following assertions succeed as it only performs reference checking which does not require to convert the IntStream to
+  /// // a List
+  /// IntStream stream = IntStream.of(1, 2, 3);
+  /// then(stream).isEqualTo(stream)
+  ///             .isSameAs(stream);
+  /// ```
+  ///
+  /// @param actual the actual [IntStream] value.
+  /// @return the created assertion object.
   public static ListAssert<Integer> then(IntStream actual) {
     return assertThat(actual);
   }
@@ -2010,29 +1900,33 @@ public class BDDAssertions extends Assertions {
     return catchThrowableOfType(IllegalArgumentException.class, throwingCallable);
   }
 
-  /**
-   * Allows catching an instance of {@link IOException}.
-   * <p>
-   * A call is made to {@code catchThrowable(ThrowingCallable)}, if no exception is thrown it returns null
-   * otherwise it checks that the caught {@link Throwable} is of type {@link IOException} and casts it making it convenient to perform subtype-specific assertions on it.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * IOException iOException = catchIOException(() -&gt; {throw new IOException("boom!");});
-   * // assertions succeed
-   * assertThat(iOException).hasMessage("boom!");
-   *
-   * // succeeds as catchIOException returns null when the code does not throw any exceptions
-   * assertThat(catchIOException(() -&gt; {})).isNull();
-   *
-   * // fails as the thrown instance is not an IOException
-   * catchIOException(() -&gt; {throw new Exception("boom!");});</code></pre>
-   *
-   * @param throwingCallable The lambda with the code that should raise the exception.
-   * @return The captured exception or <code>null</code> if none was raised by the callable.
-   * @see #catchThrowable(ThrowingCallable)
-   * @since 3.22.0
-   */
+  /// Allows catching an instance of [IOException].
+  ///
+  /// A call is made to `catchThrowable(ThrowingCallable)`, if no exception is thrown it returns null otherwise it
+  /// checks that the caught [Throwable] is of type [IOException] and casts it making it convenient to perform
+  /// subtype-specific assertions on it.
+  ///
+  /// Example:
+  /// ```java
+  /// IOException iOException = catchIOException(() -> {
+  ///   throw new IOException("boom!");
+  /// });
+  /// // assertions succeed
+  /// assertThat(iOException).hasMessage("boom!");
+  ///
+  /// // succeeds as catchIOException returns null when the code does not throw any exceptions
+  /// assertThat(catchIOException(() -> {})).isNull();
+  ///
+  /// // fails as the thrown instance is not an IOException
+  /// catchIOException(() -> {
+  ///   throw new Exception("boom!");
+  /// });
+  /// ```
+  ///
+  /// @param throwingCallable The lambda with the code that should raise the exception.
+  /// @return The captured exception or `null` if none was raised by the callable.
+  /// @see #catchThrowable(ThrowingCallable)
+  /// @since 3.22.0
   public static IOException catchIOException(ThrowingCallable throwingCallable) {
     return catchThrowableOfType(IOException.class, throwingCallable);
   }
@@ -2152,78 +2046,62 @@ public class BDDAssertions extends Assertions {
     return assertThatNoException();
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link NullPointerException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [NullPointerException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
   public static ThrowableTypeAssert<NullPointerException> thenNullPointerException() {
     return assertThatNullPointerException();
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link IllegalArgumentException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [IllegalArgumentException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
   public static ThrowableTypeAssert<IllegalArgumentException> thenIllegalArgumentException() {
     return assertThatIllegalArgumentException();
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link IOException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [IOException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
   public static ThrowableTypeAssert<IOException> thenIOException() {
     return assertThatIOException();
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link IllegalStateException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [IllegalStateException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
   public static ThrowableTypeAssert<IllegalStateException> thenIllegalStateException() {
     return assertThatIllegalStateException();
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link Exception}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [Exception].
+  ///
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   public static ThrowableTypeAssert<Exception> thenException() {
     return assertThatException();
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link IndexOutOfBoundsException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [IndexOutOfBoundsException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   public static ThrowableTypeAssert<IndexOutOfBoundsException> thenIndexOutOfBoundsException() {
     return assertThatIndexOutOfBoundsException();
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link ReflectiveOperationException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [ReflectiveOperationException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   public static ThrowableTypeAssert<ReflectiveOperationException> thenReflectiveOperationException() {
     return assertThatReflectiveOperationException();
   }
 
-  /**
-   * Alias for {@link #thenExceptionOfType(Class)} for {@link RuntimeException}.
-   *
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Alias for [#thenExceptionOfType(Class)] for [RuntimeException].
+  ///
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   public static ThrowableTypeAssert<RuntimeException> thenRuntimeException() {
     return assertThatRuntimeException();
   }
@@ -2259,15 +2137,15 @@ public class BDDAssertions extends Assertions {
     return Assertions.fail(failureMessage);
   }
 
-  /**
-   * Throws an {@link AssertionError} with an empty message to be used in code like:
-   * <pre><code class='java'> doSomething(optional.orElseGet(() -> fail()));</code></pre>
-   *
-   * @param <T> dummy return value type
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> fail()));}.
-   * @throws AssertionError with an empty message.
-   * @since 3.26.0
-   */
+  /// Throws an [AssertionError] with an empty message to be used in code like:
+  /// ```java
+  /// doSomething(optional.orElseGet(() -> fail()));
+  /// ```
+  ///
+  /// @param <T> dummy return value type
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> fail()));`.
+  /// @throws AssertionError with an empty message.
+  /// @since 3.26.0
   @CanIgnoreReturnValue
   @Contract(" -> fail")
   public static <T> T fail() {
@@ -3739,11 +3617,10 @@ public class BDDAssertions extends Assertions {
     Assertions.registerFormatterForType(type, formatter);
   }
 
-  /**
-   * Fallback to use {@link StandardRepresentation} to revert the effect of calling {@link #useRepresentation(Representation)}.
-   *
-   * @since 3.20.0
-   */
+  /// Fallback to use [org.assertj.core.presentation.StandardRepresentation] to revert the effect of calling
+  /// [#useRepresentation(Representation)].
+  ///
+  /// @since 3.20.0
   public static void useDefaultRepresentation() {
     Assertions.useDefaultRepresentation();
   }
