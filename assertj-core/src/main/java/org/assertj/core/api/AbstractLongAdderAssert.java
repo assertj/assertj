@@ -28,16 +28,13 @@ import org.assertj.core.internal.ComparatorBasedComparisonStrategy;
 import org.assertj.core.internal.Longs;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Base class for all implementations of assertions for {@link LongAdder}s.
- *
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="http://bit.ly/1IZIRcY"
- *               target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *               for more details.
- *
- * @author Grzegorz Piwowarek
- * @since 3.16.0
- */
+/// Base class for all implementations of assertions for [LongAdder]s.
+///
+/// @author Grzegorz Piwowarek
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](http://bit.ly/1IZIRcY)" for
+///          more details.
+/// @since 3.16.0
 public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>> extends AbstractAssert<SELF, LongAdder>
     implements NumberAssert<SELF, Long>, ComparableAssert<SELF, Long> {
 
@@ -48,22 +45,22 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
     super(longAdder, selfType);
   }
 
-  /**
-   * Verifies that the actual sum has the given value.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * LongAdder actual = new LongAdder();
-   * actual.add(42);
-   * assertThat(actual).hasValue(42);
-   *
-   * // assertion will fail
-   * assertThat(actual).hasValue(0);</code></pre>
-   *
-   * @param expected the expected value.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual adder is {@code null}.
-   */
+  /// Verifies that the actual sum has the given value.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// LongAdder actual = new LongAdder();
+  /// actual.add(42);
+  /// assertThat(actual).hasValue(42);
+  ///
+  /// // assertion will fail
+  /// assertThat(actual).hasValue(0);
+  /// ```
+  ///
+  /// @param expected the expected value.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual adder is `null`.
   public SELF hasValue(long expected) {
     isNotNull();
     long actualValue = actual.sum();
@@ -73,23 +70,23 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
     return myself;
   }
 
-  /**
-   * Verifies that the actual sum has not the given value.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * LongAdder actual = new LongAdder();
-   * actual.add(42);
-   * assertThat(actual).doesNotHaveValue(0);
-   *
-   * // assertion will fail
-   * assertThat(actual).doesNotHaveValue(42);</code></pre>
-   *
-   * @param unexpected the unexpected value.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual adder is {@code null}.
-   * @throws AssertionError if the actual sum is not the given value.
-   */
+  /// Verifies that the actual sum has not the given value.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// LongAdder actual = new LongAdder();
+  /// actual.add(42);
+  /// assertThat(actual).doesNotHaveValue(0);
+  ///
+  /// // assertion will fail
+  /// assertThat(actual).doesNotHaveValue(42);
+  /// ```
+  ///
+  /// @param unexpected the unexpected value.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual adder is `null`.
+  /// @throws AssertionError if the actual sum is not the given value.
   public SELF doesNotHaveValue(long unexpected) {
     isNotNull();
     long actualValue = actual.sum();

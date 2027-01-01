@@ -17,19 +17,16 @@ package org.assertj.core.api;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/**
- * Assertion methods for {@link Boolean}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Boolean)}</code> or
- * <code>{@link Assertions#assertThat(boolean)}</code>.
- * </p>
- * 
- * @author Alex Ruiz
- * @author Yvonne Wang
- * @author David DIDIER
- * @author Ansgar Konermann
- * @author Mikhail Mazursky
- */
+/// Assertion methods for [Boolean]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Boolean)] or
+/// [Assertions#assertThat(boolean)].
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
+/// @author David DIDIER
+/// @author Ansgar Konermann
+/// @author Mikhail Mazursky
 public class BooleanAssert extends AbstractBooleanAssert<BooleanAssert> {
 
   public BooleanAssert(Boolean actual) {

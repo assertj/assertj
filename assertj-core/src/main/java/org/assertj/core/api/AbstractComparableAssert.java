@@ -22,17 +22,14 @@ import org.assertj.core.internal.Comparables;
 import org.assertj.core.internal.ComparatorBasedComparisonStrategy;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Base class for all implementations of <code>{@link ComparableAssert}</code>.
- *
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="http://bit.ly/1IZIRcY"
- *          target="_blank">Emulating
- *          'self types' using Java Generics to simplify fluent API implementation</a>&quot; for more details.
- * @param <ACTUAL> the type of the "actual" value.
- *
- * @author Alex Ruiz
- * @author Mikhail Mazursky
- */
+/// Base class for all implementations of [ComparableAssert].
+///
+/// @author Alex Ruiz
+/// @author Mikhail Mazursky
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](http://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
 public abstract class AbstractComparableAssert<SELF extends AbstractComparableAssert<SELF, ACTUAL>, ACTUAL extends Comparable<? super ACTUAL>>
     extends AbstractObjectAssert<SELF, ACTUAL> implements ComparableAssert<SELF, ACTUAL> {
 
@@ -43,56 +40,56 @@ public abstract class AbstractComparableAssert<SELF extends AbstractComparableAs
     super(actual, selfType);
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isEqualByComparingTo(ACTUAL other) {
     comparables.assertEqualByComparison(info, actual, other);
     return myself;
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isNotEqualByComparingTo(ACTUAL other) {
     comparables.assertNotEqualByComparison(info, actual, other);
     return myself;
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isLessThan(ACTUAL other) {
     comparables.assertLessThan(info, actual, other);
     return myself;
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isLessThanOrEqualTo(ACTUAL other) {
     comparables.assertLessThanOrEqualTo(info, actual, other);
     return myself;
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isGreaterThan(ACTUAL other) {
     comparables.assertGreaterThan(info, actual, other);
     return myself;
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isGreaterThanOrEqualTo(ACTUAL other) {
     comparables.assertGreaterThanOrEqualTo(info, actual, other);
     return myself;
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isBetween(ACTUAL startInclusive, ACTUAL endInclusive) {
     comparables.assertIsBetween(info, actual, startInclusive, endInclusive, true, true);
     return myself;
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isStrictlyBetween(ACTUAL startExclusive, ACTUAL endExclusive) {
     comparables.assertIsBetween(info, actual, startExclusive, endExclusive, false, false);

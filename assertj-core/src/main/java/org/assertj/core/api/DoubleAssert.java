@@ -15,21 +15,18 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for {@link Double}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Double)}</code> or
- * <code>{@link Assertions#assertThat(double)}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author David DIDIER
- * @author Alex Ruiz
- * @author Ansgar Konermann
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for [Double]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Double)] or
+/// [Assertions#assertThat(double)].
+///
+/// @author Yvonne Wang
+/// @author David DIDIER
+/// @author Alex Ruiz
+/// @author Ansgar Konermann
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class DoubleAssert extends AbstractDoubleAssert<DoubleAssert> {
 
   public DoubleAssert(Double actual) {

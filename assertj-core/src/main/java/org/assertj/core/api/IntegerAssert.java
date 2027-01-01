@@ -17,21 +17,18 @@ package org.assertj.core.api;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Assertion methods for {@link Integer}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Integer)}</code> or
- * <code>{@link Assertions#assertThat(int)}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author David DIDIER
- * @author Ansgar Konermann
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for [Integer]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Integer)] or
+/// [Assertions#assertThat(int)].
+///
+/// @author Yvonne Wang
+/// @author David DIDIER
+/// @author Ansgar Konermann
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class IntegerAssert extends AbstractIntegerAssert<IntegerAssert> {
 
   public IntegerAssert(Integer actual) {

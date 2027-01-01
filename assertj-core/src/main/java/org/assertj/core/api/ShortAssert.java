@@ -15,20 +15,17 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for {@link Short}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Short)}</code> or
- * <code>{@link Assertions#assertThat(short)}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author David DIDIER
- * @author Ansgar Konermann
- * @author Alex Ruiz
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for [Short]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Short)] or
+/// [Assertions#assertThat(short)].
+///
+/// @author Yvonne Wang
+/// @author David DIDIER
+/// @author Ansgar Konermann
+/// @author Alex Ruiz
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class ShortAssert extends AbstractShortAssert<ShortAssert> {
 
   public ShortAssert(Short actual) {
