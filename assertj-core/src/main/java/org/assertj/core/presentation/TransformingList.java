@@ -21,25 +21,21 @@ import java.util.AbstractList;
 import java.util.List;
 import java.util.function.Function;
 
-/**
- * Converts elements of one list to a different type on demand.
- *
- * @param <FROM> the type to convert from
- * @param <TO> the type to convert to
- */
+/// Converts elements of one list to a different type on demand.
+///
+/// @param <FROM> the type to convert from
+/// @param <TO> the type to convert to
 final class TransformingList<FROM, TO> extends AbstractList<TO> {
-  /** The list to transform. */
+  /// The list to transform.
   private final List<? extends FROM> source;
 
-  /** Converts elements to the new type. */
+  /// Converts elements to the new type.
   private final Function<? super FROM, ? extends TO> transform;
 
-  /**
-   * Creates a new {@code TransformingList}.
-   *
-   * @param source the list to transform
-   * @param transform transforms elements to the output type
-   */
+  /// Creates a new `TransformingList`.
+  ///
+  /// @param source the list to transform
+  /// @param transform transforms elements to the output type
   TransformingList(final List<? extends FROM> source, final Function<? super FROM, ? extends TO> transform) {
     this.source = requireNonNull(source, "source list");
     this.transform = requireNonNull(transform, "transform function");

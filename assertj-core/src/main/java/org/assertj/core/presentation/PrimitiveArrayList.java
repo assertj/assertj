@@ -23,21 +23,17 @@ import static org.assertj.core.util.Preconditions.checkArgument;
 import java.lang.reflect.Array;
 import java.util.AbstractList;
 
-/**
- * Provides a read-only view of an array as a list.
- *
- * <p>This is different from {@link java.util.ArrayList} because the array may be an array of primitives. Arrays of non-primitives
- * also work, but {@link java.util.ArrayList} would probably be a better choice for these arrays.
- */
+/// Provides a read-only view of an array as a list.
+///
+/// This is different from [java.util.ArrayList] because the array may be an array of primitives. Arrays of
+/// non-primitives also work, but [java.util.ArrayList] would probably be a better choice for these arrays.
 final class PrimitiveArrayList extends AbstractList<Object> {
-  /** The array to provide a view of. */
+  /// The array to provide a view of.
   private final Object array;
 
-  /**
-   * Creates a new {@link PrimitiveArrayList}.
-   *
-   * @param array primitive or object array
-   */
+  /// Creates a new [PrimitiveArrayList].
+  ///
+  /// @param array primitive or object array
   PrimitiveArrayList(final Object array) {
     checkArgument(isObjectArray(array) || isArrayTypePrimitive(array), "input must be an array");
     this.array = array;

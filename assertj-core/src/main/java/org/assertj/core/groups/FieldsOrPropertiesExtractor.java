@@ -22,7 +22,6 @@ import static org.assertj.core.util.Streams.stream;
 import java.util.List;
 import java.util.function.Function;
 
-import org.assertj.core.api.AbstractIterableAssert;
 import org.assertj.core.api.AbstractObjectArrayAssert;
 import org.assertj.core.error.AssertionErrorCreator;
 
@@ -57,14 +56,13 @@ public class FieldsOrPropertiesExtractor {
     return toArray(result);
   }
 
-  /**
-   * Behavior is described in {@link AbstractIterableAssert#extracting(Function)}
-   * @param <F> type of elements to extract a value from
-   * @param <T> the extracted value type
-   * @param objects the elements to extract a value from
-   * @param extractor the extractor function
-   * @return the extracted values
-   */
+  /// Behavior is described in [org.assertj.core.api.AbstractIterableAssert#extracting(Function)]
+  ///
+  /// @param <F> type of elements to extract a value from
+  /// @param <T> the extracted value type
+  /// @param objects the elements to extract a value from
+  /// @param extractor the extractor function
+  /// @return the extracted values
   public static <F, T> List<T> extract(Iterable<? extends F> objects, Function<? super F, T> extractor) {
     checkObjectToExtractFromIsNotNull(objects);
     return stream(objects).map(extractor).toList();

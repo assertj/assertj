@@ -60,13 +60,11 @@ public interface Representation {
   /** Default representation priority. */
   int DEFAULT_PRIORITY = 1;
 
-  /**
-   * Returns the {@code String} representation of the given object. It may or may not be the object's own implementation of
-   * {@code toString}.
-   *
-   * @param object the object to represent.
-   * @return the {@code toString} representation of the given object.
-   */
+  /// Returns the `String` representation of the given object. It may or may not be the object's own implementation of
+  /// `toString`.
+  ///
+  /// @param object the object to represent.
+  /// @return the `toString` representation of the given object.
   String toStringOf(Object object);
 
   /**

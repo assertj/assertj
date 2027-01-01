@@ -21,9 +21,7 @@ import java.util.stream.Stream;
 /** Supported assumption exception implementations. */
 public enum PreferredAssumptionException {
 
-  /**
-   * {@code org.testng.SkipException} - works with TestNG
-   */
+  /// `org.testng.SkipException` - works with TestNG
   TEST_NG("org.testng.SkipException"),
   /**
    * {@code org.opentest4j.TestAbortedException} - works with JUnit 5

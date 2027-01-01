@@ -17,11 +17,9 @@ package org.assertj.core.presentation;
 
 import java.util.Formatter;
 
-/**
- * Unicode object representation instead of standard java representation.
- *
- * @author Mariusz Smykula
- */
+/// Unicode object representation instead of standard java representation.
+///
+/// @author Mariusz Smykula
 public class UnicodeRepresentation extends StandardRepresentation {
 
   /** Shared Unicode representation. */

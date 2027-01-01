@@ -17,11 +17,9 @@ package org.assertj.core.presentation;
 
 import static org.assertj.core.util.Strings.concat;
 
-/**
- * Binary object representation instead of standard java representation.
- * 
- * @author Mariusz Smykula
- */
+/// Binary object representation instead of standard java representation.
+///
+/// @author Mariusz Smykula
 public class BinaryRepresentation extends StandardRepresentation {
 
   /** Shared binary representation instance. */

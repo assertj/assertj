@@ -21,17 +21,15 @@ import java.util.stream.Stream;
 import org.assertj.core.groups.Tuple;
 import org.assertj.core.util.Strings;
 
-/**
- * Extractors factory, providing convenient methods of creating common extractors.
- * <p>
- * 
- * For example:
- * <pre><code class='java'> assertThat(objectsList).extracting(toStringMethod()).contains("toString 1", "toString 2");
- * assertThat(objectsList).extracting(byName("field")).contains("someResult1", "someResult2");</code></pre>
- * 
- * @author Mateusz Haligowski
- *
- */
+/// Extractors factory, providing convenient methods of creating common extractors.
+///
+/// For example:
+/// ```java
+/// assertThat(objectsList).extracting(toStringMethod()).contains("toString 1", "toString 2");
+/// assertThat(objectsList).extracting(byName("field")).contains("someResult1", "someResult2");
+/// ```
+///
+/// @author Mateusz Haligowski
 public class Extractors {
 
   /** Creates a new extractor utility instance. */
@@ -45,29 +43,26 @@ public class Extractors {
     return new ToStringExtractor();
   }
 
-  /**
-   * Provides extractor for extracting single field or property from any object using reflection
-   * @param fieldOrProperty the name of the field/property to extract
-   * @return the built {@link Function}
-   */
+  /// Provides extractor for extracting single field or property from any object using reflection
+  ///
+  /// @param fieldOrProperty the name of the field/property to extract
+  /// @return the built [Function]
   public static Function<Object, Object> byName(String fieldOrProperty) {
     return new ByNameSingleExtractor(fieldOrProperty);
   }
 
-  /**
-   * Provides extractor for extracting multiple fields or properties from any object using reflection
-   * @param fieldsOrProperties the name of the fields/properties to extract
-   * @return the built {@link Function}
-   */
+  /// Provides extractor for extracting multiple fields or properties from any object using reflection
+  ///
+  /// @param fieldsOrProperties the name of the fields/properties to extract
+  /// @return the built [Function]
   public static Function<Object, Tuple> byName(String... fieldsOrProperties) {
     return new ByNameMultipleExtractor(fieldsOrProperties);
   }
 
-  /**
-   * Provides extractor for extracting values by method name from any object using reflection
-   * @param methodName the name of the method to execute
-   * @return the built {@link Function}
-   */
+  /// Provides extractor for extracting values by method name from any object using reflection
+  ///
+  /// @param methodName the name of the method to execute
+  /// @return the built [Function]
   public static Function<Object, Object> resultOf(String methodName) {
     return new ResultOfExtractor(methodName);
   }

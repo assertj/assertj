@@ -17,12 +17,9 @@ package org.assertj.core.extractor;
 
 import java.util.function.Function;
 
-/**
- * Extracts {@link Object#toString()} from any object
- * 
- * @author Mateusz Haligowski
- *
- */
+/// Extracts [Object#toString()] from any object
+///
+/// @author Mateusz Haligowski
 class ToStringExtractor implements Function<Object, String> {
 
   @Override

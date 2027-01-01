@@ -22,23 +22,19 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Queue;
 
-/**
- * Queue with a fixed maximum size. When an element is added to a full queue, the oldest element
- * is removed before the new element is added.
- */
+/// Queue with a fixed maximum size. When an element is added to a full queue, the oldest element
+/// is removed before the new element is added.
 final class RotatingQueue<T> extends AbstractQueue<T> {
-  /** The array to provide a view of. */
+  /// The array to provide a view of.
   private final Queue<T> data;
 
-  /** The maximum number of elements that can be present. */
+  /// The maximum number of elements that can be present.
   private final int capacity;
 
-  /**
-   * Creates a new {@link RotatingQueue}.
-   *
-   * @param capacity the maximum number of elements the queue can hold
-   * @throws IllegalArgumentException if the capacity is negative
-   */
+  /// Creates a new [RotatingQueue].
+  ///
+  /// @param capacity the maximum number of elements the queue can hold
+  /// @throws IllegalArgumentException if the capacity is negative
   RotatingQueue(int capacity) {
     checkArgument(capacity >= 0, "capacity must be non-negative but was %d", capacity);
     this.capacity = capacity;

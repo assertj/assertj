@@ -24,14 +24,12 @@ import org.assertj.core.presentation.CompositeRepresentation;
 import org.assertj.core.presentation.Representation;
 import org.assertj.core.presentation.StandardRepresentation;
 
-/**
- * Provider for all the configuration settings / parameters within AssertJ.
- * <p>
- * All the configuration possibilities are registered via an SPI.
- *
- * @author Filip Hrisafov
- * @since 2.9.0 / 3.9.0
- */
+/// Provider for all the configuration settings / parameters within AssertJ.
+///
+/// All the configuration possibilities are registered via an SPI.
+///
+/// @author Filip Hrisafov
+/// @since 2.9.0 / 3.9.0
 public final class ConfigurationProvider {
 
   /** Shared configuration provider instance. */
@@ -78,21 +76,18 @@ public final class ConfigurationProvider {
     return configuration.hasCustomRepresentation() ? configuration.representation() : compositeRepresentation;
   }
 
-  /**
-   * Returns the configuration used in for all tests.
-   *
-   * @return the configuration applied for all tests.
-   * @since 3.13.0
-   */
+  /// Returns the configuration used in for all tests.
+  ///
+  /// @return the configuration applied for all tests.
+  /// @since 3.13.0
   public Configuration configuration() {
     return configuration;
   }
 
-  /**
-   * Triggers loading any registered {@link Configuration}.
-   * <p>
-   * This method should be called before any user configuration changes to make sure these are not overridden by a registered {@link Configuration} later on.
-   */
+  /// Triggers loading any registered [Configuration].
+  ///
+  /// This method should be called before any user configuration changes to make sure these are not overridden by a
+  /// registered [Configuration] later on.
   public static void loadRegisteredConfiguration() {
     // does nothing but results in loading any registered Configuration as CONFIGURATION_PROVIDER is initialized
   }

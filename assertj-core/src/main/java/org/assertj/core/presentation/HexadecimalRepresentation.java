@@ -17,11 +17,9 @@ package org.assertj.core.presentation;
 
 import static org.assertj.core.util.Strings.concat;
 
-/**
- * Hexadecimal object representation instead of standard java representation.
- * 
- * @author Mariusz Smykula
- */
+/// Hexadecimal object representation instead of standard java representation.
+///
+/// @author Mariusz Smykula
 public class HexadecimalRepresentation extends StandardRepresentation {
 
   /** Shared hexadecimal representation instance. */

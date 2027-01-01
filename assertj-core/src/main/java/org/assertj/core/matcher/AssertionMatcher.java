@@ -85,9 +85,7 @@ public abstract class AssertionMatcher<T> extends BaseMatcher<T> {
    */
   public abstract void assertion(T actual) throws AssertionError;
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public void describeTo(Description description) {
     if (firstError != null) {
