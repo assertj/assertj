@@ -29,31 +29,25 @@ public abstract class AbstractMapSizeAssert<ORIGIN extends AbstractMapAssert<ORI
 
   private final AbstractMapAssert<ORIGIN, MAP, KEY, VALUE> originAssert;
 
-  /**
-   * Creates a new instance from an origin {@link AbstractMapAssert} instance.
-   *
-   * @param originAssert the origin {@link AbstractMapAssert} that initiated the navigation.
-   * @since 3.28.0
-   */
+  /// Creates a new instance from an origin [AbstractMapAssert] instance.
+  ///
+  /// @param originAssert the origin [AbstractMapAssert] that initiated the navigation.
+  /// @since 3.28.0
   protected AbstractMapSizeAssert(AbstractMapAssert<ORIGIN, MAP, KEY, VALUE> originAssert) {
     super(originAssert.actual.size(), AbstractMapSizeAssert.class);
     this.originAssert = originAssert;
   }
 
-  /**
-   * @deprecated use {@link #AbstractMapSizeAssert(AbstractMapAssert)} instead.
-   */
+  /// @deprecated use [#AbstractMapSizeAssert(AbstractMapAssert)] instead.
   @Deprecated
   protected AbstractMapSizeAssert(Integer actual, Class<?> selfType) {
     super(actual, selfType);
     this.originAssert = null;
   }
 
-  /**
-   * Returns to the origin {@link AbstractMapAssert} instance that initiated the navigation.
-   *
-   * @return the origin {@link AbstractMapAssert} instance.
-   */
+  /// Returns to the origin [AbstractMapAssert] instance that initiated the navigation.
+  ///
+  /// @return the origin [AbstractMapAssert] instance.
   @CheckReturnValue
   public AbstractMapAssert<ORIGIN, MAP, KEY, VALUE> returnToMap() {
     if (originAssert == null) {

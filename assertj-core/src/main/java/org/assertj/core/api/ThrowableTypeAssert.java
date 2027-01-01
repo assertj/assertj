@@ -23,14 +23,13 @@ import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.assertj.core.description.Description;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Assertion class checking {@link Throwable} type.
- * <p>
- * The class itself does not do much, it delegates the work to {@link ThrowableAssertAlternative} after calling {@link #isThrownBy(ThrowingCallable)}.
- *
- * @param <T> type of throwable to be thrown.
- * @see NotThrownAssert
- */
+/// Assertion class checking [Throwable] type.
+///
+/// The class itself does not do much, it delegates the work to [ThrowableAssertAlternative] after calling
+/// [#isThrownBy(ThrowingCallable)].
+///
+/// @param <T> type of throwable to be thrown.
+/// @see NotThrownAssert
 public class ThrowableTypeAssert<T extends Throwable> implements Descriptable<ThrowableTypeAssert<T>> {
 
   @VisibleForTesting
@@ -38,26 +37,25 @@ public class ThrowableTypeAssert<T extends Throwable> implements Descriptable<Th
 
   protected Description description;
 
-  /**
-   * Default constructor.
-   *
-   * @param throwableType class representing the target (expected) exception.
-   */
+  /// Default constructor.
+  ///
+  /// @param throwableType class representing the target (expected) exception.
   public ThrowableTypeAssert(final Class<? extends T> throwableType) {
     this.expectedThrowableType = requireNonNull(throwableType, "exceptionType");
   }
 
-  /**
-   * Assert that an exception of type T is thrown by the {@code throwingCallable}
-   * and allow to chain assertions on the thrown exception.
-   * <p>
-   * Example:
-   * <pre><code class='java'> assertThatExceptionOfType(IOException.class).isThrownBy(() -&gt; { throw new IOException("boom!"); })
-   *                                       .withMessage("boom!"); </code></pre>
-   *
-   * @param throwingCallable code throwing the exception of expected type
-   * @return return a {@link ThrowableAssertAlternative}.
-   */
+  /// Assert that an exception of type T is thrown by the `throwingCallable`
+  /// and allow to chain assertions on the thrown exception.
+  ///
+  /// Example:
+  /// ```java
+  /// assertThatExceptionOfType(IOException.class).isThrownBy(() -> {
+  ///   throw new IOException("boom!");
+  /// }).withMessage("boom!");
+  /// ```
+  ///
+  /// @param throwingCallable code throwing the exception of expected type
+  /// @return return a [ThrowableAssertAlternative].
   public ThrowableAssertAlternative<T> isThrownBy(final ThrowingCallable throwingCallable) {
     Throwable throwable = ThrowableAssert.catchThrowable(throwingCallable);
     checkThrowableType(throwable);
@@ -74,7 +72,7 @@ public class ThrowableTypeAssert<T extends Throwable> implements Descriptable<Th
     return new ThrowableAssertAlternative<>(throwable);
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public ThrowableTypeAssert<T> describedAs(Description description) {

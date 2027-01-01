@@ -15,15 +15,12 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for {@code Class}es.
- * <p>
- * To create a new instance of this class, invoke <code>{@link org.assertj.core.api.Assertions#assertThat(Class)}</code>
- * </p>
- * 
- * @author William Delanoue
- * @author Mikhail Mazursky
- */
+/// Assertion methods for `Class`es.
+///
+/// To create a new instance of this class, invoke [org.assertj.core.api.Assertions#assertThat(Class)]
+///
+/// @author William Delanoue
+/// @author Mikhail Mazursky
 public class ClassAssert extends AbstractClassAssert<ClassAssert> {
 
   public ClassAssert(Class<?> actual) {

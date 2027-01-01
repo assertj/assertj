@@ -17,15 +17,11 @@ package org.assertj.core.api;
 
 import java.net.URL;
 
-/**
- * Assertion class for {@link java.net.URL}s
- */
+/// Assertion class for [java.net.URL]s
 public class UrlAssert extends AbstractUrlAssert<UrlAssert> {
-  /**
-   * Constructor
-   *
-   * @param actual the url to test
-   */
+  /// Constructor
+  ///
+  /// @param actual the url to test
   public UrlAssert(URL actual) {
     super(actual, UrlAssert.class);
   }

@@ -20,12 +20,10 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-/**
- * Assertions for {@link Predicate}.
- *
- * @author Filip Hrisafov
- * @since 3.5.0
- */
+/// Assertions for [Predicate].
+///
+/// @author Filip Hrisafov
+/// @since 3.5.0
 public class IntPredicateAssert extends AbstractPredicateLikeAssert<IntPredicateAssert, IntPredicate, Integer> {
 
   public static IntPredicateAssert assertThatIntPredicate(IntPredicate actual) {
@@ -40,43 +38,43 @@ public class IntPredicateAssert extends AbstractPredicateLikeAssert<IntPredicate
     return actual != null ? actual::test : null;
   }
 
-  /**
-   * Verifies that {@link IntPredicate} evaluates all the given values to {@code true}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> IntPredicate evenNumber = n -&gt; n % 2 == 0;
-   *
-   * // assertion succeeds:
-   * assertThat(evenNumber).accepts(2, 4, 6);
-   *
-   * // assertion fails because of 3:
-   * assertThat(evenNumber).accepts(2, 3, 4);</code></pre>
-   *
-   * @param values values that the actual {@code Predicate} should accept.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Predicate} does not accept all given values.
-   */
+  /// Verifies that [IntPredicate] evaluates all the given values to `true`.
+  ///
+  /// Example :
+  /// ```java
+  /// IntPredicate evenNumber = n -> n % 2 == 0;
+  ///
+  /// // assertion succeeds:
+  /// assertThat(evenNumber).accepts(2, 4, 6);
+  ///
+  /// // assertion fails because of 3:
+  /// assertThat(evenNumber).accepts(2, 3, 4);
+  /// ```
+  ///
+  /// @param values values that the actual `Predicate` should accept.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Predicate` does not accept all given values.
   public IntPredicateAssert accepts(int... values) {
     if (values.length == 1) return acceptsInternal(values[0]);
     return acceptsAllInternal(IntStream.of(values).boxed().collect(Collectors.toList()));
   }
 
-  /**
-   * Verifies that {@link IntPredicate} evaluates all the given values to {@code false}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> IntPredicate evenNumber = n -&gt; n % 2 == 0;
-   *
-   * // assertion succeeds:
-   * assertThat(evenNumber).rejects(1, 3, 5);
-   *
-   * // assertion fails because of 2:
-   * assertThat(evenNumber).rejects(1, 2, 3);</code></pre>
-   *
-   * @param values values that the actual {@code Predicate} should reject.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Predicate} accepts one of the given values.
-   */
+  /// Verifies that [IntPredicate] evaluates all the given values to `false`.
+  ///
+  /// Example :
+  /// ```java
+  /// IntPredicate evenNumber = n -> n % 2 == 0;
+  ///
+  /// // assertion succeeds:
+  /// assertThat(evenNumber).rejects(1, 3, 5);
+  ///
+  /// // assertion fails because of 2:
+  /// assertThat(evenNumber).rejects(1, 2, 3);
+  /// ```
+  ///
+  /// @param values values that the actual `Predicate` should reject.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Predicate` accepts one of the given values.
   public IntPredicateAssert rejects(int... values) {
     if (values.length == 1) return rejectsInternal(values[0]);
     return rejectsAllInternal(IntStream.of(values).boxed().collect(Collectors.toList()));

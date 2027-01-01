@@ -15,14 +15,11 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for {@code CharSequence}s.
- * <p>
- * To create a new instance of this class, invoke <code>{@link Assertions#assertThat(CharSequence)}</code>.
- * </p>
- * 
- * @author Mikhail Mazursky
- */
+/// Assertion methods for `CharSequence`s.
+///
+/// To create a new instance of this class, invoke [Assertions#assertThat(CharSequence)].
+///
+/// @author Mikhail Mazursky
 public class CharSequenceAssert extends AbstractCharSequenceAssert<CharSequenceAssert, CharSequence> {
 
   public static AbstractCharSequenceAssert<?, ? extends CharSequence> assertThatCharSequence(CharSequence actual) {

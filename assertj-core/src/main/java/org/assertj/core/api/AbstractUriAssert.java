@@ -36,11 +36,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * Base class for all implementations of assertions for {@link URI}s.
- *
- * @param <SELF> the "self" type of this assertion class.
- */
+/// Base class for all implementations of assertions for [URI]s.
+///
+/// @param <SELF> the "self" type of this assertion class.
 public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> extends AbstractComparableAssert<SELF, URI> {
 
   /// Creates a new [URI] assertion.
@@ -51,41 +49,41 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the actual {@code URI} has the expected path.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // These assertions succeed:
-   * assertThat(new URI("http://helloworld.org/pages")).hasPath("/pages");
-   * assertThat(new URI("http://www.helloworld.org")).hasPath("");
-   *
-   * // this assertion fails:
-   * assertThat(new URI("http://helloworld.org/pickme")).hasPath("/pages");</code></pre>
-   *
-   * @param expected the expected path of the actual {@code URI}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual URI path is not equal to the expected path.
-   */
+  /// Verifies that the actual `URI` has the expected path.
+  ///
+  /// Examples:
+  /// ```java
+  /// // These assertions succeed:
+  /// assertThat(new URI("http://helloworld.org/pages")).hasPath("/pages");
+  /// assertThat(new URI("http://www.helloworld.org")).hasPath("");
+  ///
+  /// // this assertion fails:
+  /// assertThat(new URI("http://helloworld.org/pickme")).hasPath("/pages");
+  /// ```
+  ///
+  /// @param expected the expected path of the actual `URI`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual URI path is not equal to the expected path.
   public SELF hasPath(String expected) {
     isNotNull();
     assertHasPath(expected);
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code URI} has no path.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // This assertion succeeds:
-   * assertThat(new URI("mailto:java-net@java.sun.com")).hasNoPath();
-   *
-   * // these assertions fail:
-   * assertThat(new URI("http://helloworld.org")).hasNoPath(); // empty path
-   * assertThat(new URI("http://helloworld.org/france")).hasNoPath();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if {@code actual} has a path.
-   */
+  /// Verifies that the actual `URI` has no path.
+  ///
+  /// Examples:
+  /// ```java
+  /// // This assertion succeeds:
+  /// assertThat(new URI("mailto:java-net@java.sun.com")).hasNoPath();
+  ///
+  /// // these assertions fail:
+  /// assertThat(new URI("http://helloworld.org")).hasNoPath(); // empty path
+  /// assertThat(new URI("http://helloworld.org/france")).hasNoPath();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` has a path.
   public SELF hasNoPath() {
     isNotNull();
     assertHasPath(null);
@@ -96,41 +94,41 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     if (!Objects.equals(actual.getPath(), expected)) throw assertionError(shouldHavePath(actual, expected));
   }
 
-  /**
-   * Verifies that the actual {@code URI} has the expected port.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // These assertions succeed:
-   * assertThat(new URI("http://helloworld.org:8080")).hasPort(8080);
-   *
-   * // These assertions fail:
-   * assertThat(new URI("http://helloworld.org:8080")).hasPort(9876);
-   * assertThat(new URI("http://helloworld.org")).hasPort(8080);
-   * assertThat(new URI("helloworld.org:8080")).hasPort(8080);</code></pre>
-   *
-   * @param expected the expected port of the actual {@code URI}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual port is not equal to the expected port.
-   */
+  /// Verifies that the actual `URI` has the expected port.
+  ///
+  /// Examples:
+  /// ```java
+  /// // These assertions succeed:
+  /// assertThat(new URI("http://helloworld.org:8080")).hasPort(8080);
+  ///
+  /// // These assertions fail:
+  /// assertThat(new URI("http://helloworld.org:8080")).hasPort(9876);
+  /// assertThat(new URI("http://helloworld.org")).hasPort(8080);
+  /// assertThat(new URI("helloworld.org:8080")).hasPort(8080);
+  /// ```
+  ///
+  /// @param expected the expected port of the actual `URI`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual port is not equal to the expected port.
   public SELF hasPort(int expected) {
     isNotNull();
     assertHasPort(expected);
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code URI} has no port.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // These assertions succeed:
-   * assertThat(new URI("http://helloworld.org")).hasNoPort();
-   *
-   * // This assertion fails:
-   * assertThat(new URI("http://helloworld.org:8080")).hasNoPort();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if {@code actual} has a port.
-   */
+  /// Verifies that the actual `URI` has no port.
+  ///
+  /// Examples:
+  /// ```java
+  /// // These assertions succeed:
+  /// assertThat(new URI("http://helloworld.org")).hasNoPort();
+  ///
+  /// // This assertion fails:
+  /// assertThat(new URI("http://helloworld.org:8080")).hasNoPort();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` has a port.
   public SELF hasNoPort() {
     isNotNull();
     assertHasPort(-1);
@@ -141,23 +139,23 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     if (actual.getPort() != expected) throw assertionError(shouldHavePort(actual, expected));
   }
 
-  /**
-   * Verifies that the actual {@code URI} has the expected host.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // These assertions succeed:
-   * assertThat(new URI("http://helloworld.org")).hasAuthority("helloworld.org");
-   * assertThat(new URI("http://helloworld.org/pages")).hasHost("helloworld.org");
-   * assertThat(new URI("http://helloworld.org:8080")).hasHost("helloworld.org");
-   *
-   * // These assertions fail:
-   * assertThat(new URI("http://www.helloworld.org")).hasHost("helloworld.org");
-   * assertThat(new URI("http://www.helloworld.org:8080")).hasHost("helloworld.org");</code></pre>
-   *
-   * @param expected the expected host of the actual {@code URI}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual host is not equal to the expected host.
-   */
+  /// Verifies that the actual `URI` has the expected host.
+  ///
+  /// Examples:
+  /// ```java
+  /// // These assertions succeed:
+  /// assertThat(new URI("http://helloworld.org")).hasAuthority("helloworld.org");
+  /// assertThat(new URI("http://helloworld.org/pages")).hasHost("helloworld.org");
+  /// assertThat(new URI("http://helloworld.org:8080")).hasHost("helloworld.org");
+  ///
+  /// // These assertions fail:
+  /// assertThat(new URI("http://www.helloworld.org")).hasHost("helloworld.org");
+  /// assertThat(new URI("http://www.helloworld.org:8080")).hasHost("helloworld.org");
+  /// ```
+  ///
+  /// @param expected the expected host of the actual `URI`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual host is not equal to the expected host.
   public SELF hasHost(String expected) {
     isNotNull();
     assertHasHost(expected);
@@ -169,20 +167,20 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     if (!Objects.equals(actual.getHost(), expected)) throw assertionError(shouldHaveHost(actual, expected));
   }
 
-  /**
-   * Verifies that the actual {@code URI} has no host.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // This assertion succeeds:
-   * assertThat(new URI("file:///home/user/Documents/hello-world.txt")).hasNoHost();
-   *
-   * // This assertion fails:
-   * assertThat(new URI("http://helloworld.org:8080/index.html")).hasNoHost();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if {@code actual} has a host.
-   * @since 3.22.0
-   */
+  /// Verifies that the actual `URI` has no host.
+  ///
+  /// Examples:
+  /// ```java
+  /// // This assertion succeeds:
+  /// assertThat(new URI("file:///home/user/Documents/hello-world.txt")).hasNoHost();
+  ///
+  /// // This assertion fails:
+  /// assertThat(new URI("http://helloworld.org:8080/index.html")).hasNoHost();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` has a host.
+  /// @since 3.22.0
   public SELF hasNoHost() {
     isNotNull();
     assertHasNoHost();
@@ -193,22 +191,22 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     if (actual.getHost() != null) throw assertionError(shouldHaveNoHost(actual));
   }
 
-  /**
-   * Verifies that the actual {@code URI} has the expected authority.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // These assertions succeed:
-   * assertThat(new URI("http://helloworld.org:8080")).hasAuthority("helloworld.org:8080");
-   * assertThat(new URI("http://www.helloworld.org:8080/news")).hasAuthority("www.helloworld.org:8080");
-   *
-   * // These assertions fail:
-   * assertThat(new URI("http://www.helloworld.org:8080")).hasAuthority("www.helloworld.org");
-   * assertThat(new URI("http://www.helloworld.org")).hasAuthority("www.helloworld.org:8080");</code></pre>
-   *
-   * @param expected the expected authority of the actual {@code URI}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual authority is not equal to the expected authority.
-   */
+  /// Verifies that the actual `URI` has the expected authority.
+  ///
+  /// Examples:
+  /// ```java
+  /// // These assertions succeed:
+  /// assertThat(new URI("http://helloworld.org:8080")).hasAuthority("helloworld.org:8080");
+  /// assertThat(new URI("http://www.helloworld.org:8080/news")).hasAuthority("www.helloworld.org:8080");
+  ///
+  /// // These assertions fail:
+  /// assertThat(new URI("http://www.helloworld.org:8080")).hasAuthority("www.helloworld.org");
+  /// assertThat(new URI("http://www.helloworld.org")).hasAuthority("www.helloworld.org:8080");
+  /// ```
+  ///
+  /// @param expected the expected authority of the actual `URI`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual authority is not equal to the expected authority.
   public SELF hasAuthority(String expected) {
     isNotNull();
     assertHasAuthority(expected);
@@ -219,40 +217,40 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     if (!Objects.equals(actual.getAuthority(), expected)) throw assertionError(shouldHaveAuthority(actual, expected));
   }
 
-  /**
-   * Verifies that the actual {@code URI} has the expected fragment.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // This assertion succeeds:
-   * assertThat(new URI("http://helloworld.org:8080/index.html#print")).hasFragment("print");
-   *
-   * // These assertions fail:
-   * assertThat(new URI("http://helloworld.org:8080/index.html#print")).hasFragment("hello");
-   * assertThat(new URI("http://helloworld.org:8080/index.html")).hasFragment("hello");</code></pre>
-   *
-   * @param expected the expected fragment of the actual {@code URI}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual fragment is not equal to the expected fragment.
-   */
+  /// Verifies that the actual `URI` has the expected fragment.
+  ///
+  /// Examples:
+  /// ```java
+  /// // This assertion succeeds:
+  /// assertThat(new URI("http://helloworld.org:8080/index.html#print")).hasFragment("print");
+  ///
+  /// // These assertions fail:
+  /// assertThat(new URI("http://helloworld.org:8080/index.html#print")).hasFragment("hello");
+  /// assertThat(new URI("http://helloworld.org:8080/index.html")).hasFragment("hello");
+  /// ```
+  ///
+  /// @param expected the expected fragment of the actual `URI`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual fragment is not equal to the expected fragment.
   public SELF hasFragment(String expected) {
     isNotNull();
     assertHasFragment(expected);
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code URI} has no fragment.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // This assertion succeeds:
-   * assertThat(new URI("http://www.helloworld.org/index.html")).hasNoFragment();
-   *
-   * // This assertion fails:
-   * assertThat(new URI("http://helloworld.org:8080/index.html#print")).hasNoFragment();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if {@code actual} has a fragment.
-   */
+  /// Verifies that the actual `URI` has no fragment.
+  ///
+  /// Examples:
+  /// ```java
+  /// // This assertion succeeds:
+  /// assertThat(new URI("http://www.helloworld.org/index.html")).hasNoFragment();
+  ///
+  /// // This assertion fails:
+  /// assertThat(new URI("http://helloworld.org:8080/index.html#print")).hasNoFragment();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` has a fragment.
   public SELF hasNoFragment() {
     isNotNull();
     assertHasFragment(null);
@@ -263,40 +261,40 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     if (!Objects.equals(actual.getFragment(), expected)) throw assertionError(shouldHaveFragment(actual, expected));
   }
 
-  /**
-   * Verifies that the actual {@code URI} has the expected query.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // This assertion succeeds:
-   * assertThat(new URI("http://www.helloworld.org/index.html?type=test")).hasQuery("type=test");
-   *
-   * // These assertions fail:
-   * assertThat(new URI("http://www.helloworld.org/index.html?type=test")).hasQuery("type=hello");
-   * assertThat(new URI("http://www.helloworld.org/index.html")).hasQuery("type=hello");</code></pre>
-   *
-   * @param expected the expected query of the actual {@code URI}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual query is not equal to the expected query.
-   */
+  /// Verifies that the actual `URI` has the expected query.
+  ///
+  /// Examples:
+  /// ```java
+  /// // This assertion succeeds:
+  /// assertThat(new URI("http://www.helloworld.org/index.html?type=test")).hasQuery("type=test");
+  ///
+  /// // These assertions fail:
+  /// assertThat(new URI("http://www.helloworld.org/index.html?type=test")).hasQuery("type=hello");
+  /// assertThat(new URI("http://www.helloworld.org/index.html")).hasQuery("type=hello");
+  /// ```
+  ///
+  /// @param expected the expected query of the actual `URI`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual query is not equal to the expected query.
   public SELF hasQuery(String expected) {
     isNotNull();
     assertHasQuery(expected);
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code URI} has no query.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // This assertion succeeds:
-   * assertThat(new URI("http://www.helloworld.org/index.html")).hasNoQuery();
-   *
-   * // These assertions fail:
-   * assertThat(new URI("http://www.helloworld.org/index.html?type=test")).hasNoQuery();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if {@code actual} has a query.
-   */
+  /// Verifies that the actual `URI` has no query.
+  ///
+  /// Examples:
+  /// ```java
+  /// // This assertion succeeds:
+  /// assertThat(new URI("http://www.helloworld.org/index.html")).hasNoQuery();
+  ///
+  /// // These assertions fail:
+  /// assertThat(new URI("http://www.helloworld.org/index.html?type=test")).hasNoQuery();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` has a query.
   public SELF hasNoQuery() {
     isNotNull();
     assertHasQuery(null);
@@ -307,20 +305,20 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     if (!Objects.equals(actual.getQuery(), expected)) throw assertionError(shouldHaveQuery(actual, expected));
   }
 
-  /**
-   * Verifies that the actual {@code URI} has the expected scheme.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // This assertion succeeds:
-   * assertThat(new URI("ftp://helloworld.org")).hasScheme("ftp");
-   *
-   * // These assertion fails:
-   * assertThat(new URI("http://helloworld.org")).hasScheme("ftp");</code></pre>
-   *
-   * @param expected the expected scheme of the actual {@code URI}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual scheme is not equal to the expected scheme.
-   */
+  /// Verifies that the actual `URI` has the expected scheme.
+  ///
+  /// Examples:
+  /// ```java
+  /// // This assertion succeeds:
+  /// assertThat(new URI("ftp://helloworld.org")).hasScheme("ftp");
+  ///
+  /// // These assertion fails:
+  /// assertThat(new URI("http://helloworld.org")).hasScheme("ftp");
+  /// ```
+  ///
+  /// @param expected the expected scheme of the actual `URI`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual scheme is not equal to the expected scheme.
   public SELF hasScheme(String expected) {
     isNotNull();
     assertHasScheme(expected);
@@ -331,42 +329,42 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     if (!Objects.equals(actual.getScheme(), expected)) throw assertionError(shouldHaveScheme(actual, expected));
   }
 
-  /**
-   * Verifies that the actual {@code URI} has the expected userinfo.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // These assertions succeed:
-   * assertThat(new URI("http://test:pass@www.helloworld.org/index.html")).hasUserInfo("test:pass");
-   * assertThat(new URI("http://test@www.helloworld.org/index.html")).hasUserInfo("test");
-   * assertThat(new URI("http://:pass@www.helloworld.org/index.html")).hasUserInfo(":pass");
-   *
-   * // These assertions fail:
-   * assertThat(new URI("http://test:pass@www.helloworld.org/index.html")).hasUserInfo("test:fail");
-   * assertThat(new URI("http://www.helloworld.org/index.html")).hasUserInfo("test:pass");</code></pre>
-   *
-   * @param expected the expected userinfo of the actual {@code URI}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual userinfo is not equal to the expected userinfo.
-   */
+  /// Verifies that the actual `URI` has the expected userinfo.
+  ///
+  /// Examples:
+  /// ```java
+  /// // These assertions succeed:
+  /// assertThat(new URI("http://test:pass@www.helloworld.org/index.html")).hasUserInfo("test:pass");
+  /// assertThat(new URI("http://test@www.helloworld.org/index.html")).hasUserInfo("test");
+  /// assertThat(new URI("http://:pass@www.helloworld.org/index.html")).hasUserInfo(":pass");
+  ///
+  /// // These assertions fail:
+  /// assertThat(new URI("http://test:pass@www.helloworld.org/index.html")).hasUserInfo("test:fail");
+  /// assertThat(new URI("http://www.helloworld.org/index.html")).hasUserInfo("test:pass");
+  /// ```
+  ///
+  /// @param expected the expected userinfo of the actual `URI`.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual userinfo is not equal to the expected userinfo.
   public SELF hasUserInfo(String expected) {
     isNotNull();
     assertHasUserInfo(expected);
     return myself;
   }
 
-  /**
-   * Verifies that the actual {@code URI} has no userinfo.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // This assertion succeeds:
-   * assertThat(new URI("http://www.helloworld.org/index.html")).hasNoUserInfo();
-   *
-   * // This assertion fails:
-   * assertThat(new URI("http://test:pass@www.helloworld.org/index.html")).hasNoUserInfo();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if {@code actual} has some userinfo.
-   */
+  /// Verifies that the actual `URI` has no userinfo.
+  ///
+  /// Examples:
+  /// ```java
+  /// // This assertion succeeds:
+  /// assertThat(new URI("http://www.helloworld.org/index.html")).hasNoUserInfo();
+  ///
+  /// // This assertion fails:
+  /// assertThat(new URI("http://test:pass@www.helloworld.org/index.html")).hasNoUserInfo();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` has some userinfo.
   public SELF hasNoUserInfo() {
     isNotNull();
     assertHasUserInfo(null);
@@ -377,26 +375,26 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     if (!Objects.equals(actual.getUserInfo(), expected)) throw assertionError(shouldHaveUserInfo(actual, expected));
   }
 
-  /**
-   * Verifies that the actual {@code URI} has a parameter with the expected name.
-   * <p>
-   * The value of the parameter is not checked.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // These assertions succeed:
-   * assertThat(new URI("http://www.helloworld.org/index.html?happy")).hasParameter("happy");
-   * assertThat(new URI("http://www.helloworld.org/index.html?happy=very")).hasParameter("happy");
-   *
-   * // These assertions fail:
-   * assertThat(new URI("http://www.helloworld.org/index.html")).hasParameter("happy");
-   * assertThat(new URI("http://www.helloworld.org/index.html?sad=much")).hasParameter("happy");</code></pre>
-   *
-   * @param name the name of the parameter expected to be present.
-   * @return {@code this} assertion object.
-   * @throws AssertionError           if the actual does not have the expected parameter.
-   * @throws IllegalArgumentException if the query string contains an invalid escape sequence.
-   * @since 2.5.0 / 3.5.0
-   */
+  /// Verifies that the actual `URI` has a parameter with the expected name.
+  ///
+  /// The value of the parameter is not checked.
+  ///
+  /// Examples:
+  /// ```java
+  /// // These assertions succeed:
+  /// assertThat(new URI("http://www.helloworld.org/index.html?happy")).hasParameter("happy");
+  /// assertThat(new URI("http://www.helloworld.org/index.html?happy=very")).hasParameter("happy");
+  ///
+  /// // These assertions fail:
+  /// assertThat(new URI("http://www.helloworld.org/index.html")).hasParameter("happy");
+  /// assertThat(new URI("http://www.helloworld.org/index.html?sad=much")).hasParameter("happy");
+  /// ```
+  ///
+  /// @param name the name of the parameter expected to be present.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual does not have the expected parameter.
+  /// @throws IllegalArgumentException if the query string contains an invalid escape sequence.
+  /// @since 2.5.0 / 3.5.0
   public SELF hasParameter(String name) {
     isNotNull();
     assertHasParameter(name);
@@ -408,28 +406,28 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     if (!parameters.containsKey(name)) throw assertionError(shouldHaveParameter(actual, name));
   }
 
-  /**
-   * Verifies that the actual {@code URI} has a parameter with the expected name and value.
-   * <p>
-   * Use {@code null} to indicate an absent value (e.g. {@code foo&bar}) as opposed to an empty value (e.g.
-   * {@code foo=&bar=}).
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // These assertions succeed:
-   * assertThat(new URI("http://www.helloworld.org/index.html?happy")).hasParameter("happy", null);
-   * assertThat(new URI("http://www.helloworld.org/index.html?happy=very")).hasParameter("happy", "very");
-   *
-   * // These assertions fail:
-   * assertThat(new URI("http://www.helloworld.org/index.html?sad")).hasParameter("sad", "much");
-   * assertThat(new URI("http://www.helloworld.org/index.html?sad=much")).hasParameter("sad", null);</code></pre>
-   *
-   * @param name  the name of the parameter expected to be present.
-   * @param value the value of the parameter expected to be present.
-   * @return {@code this} assertion object.
-   * @throws AssertionError           if the actual does not have the expected parameter.
-   * @throws IllegalArgumentException if the query string contains an invalid escape sequence.
-   * @since 2.5.0 / 3.5.0
-   */
+  /// Verifies that the actual `URI` has a parameter with the expected name and value.
+  ///
+  /// Use `null` to indicate an absent value (e.g. `foo&bar`) as opposed to an empty value (e.g.
+  /// `foo=&bar=`).
+  ///
+  /// Examples:
+  /// ```java
+  /// // These assertions succeed:
+  /// assertThat(new URI("http://www.helloworld.org/index.html?happy")).hasParameter("happy", null);
+  /// assertThat(new URI("http://www.helloworld.org/index.html?happy=very")).hasParameter("happy", "very");
+  ///
+  /// // These assertions fail:
+  /// assertThat(new URI("http://www.helloworld.org/index.html?sad")).hasParameter("sad", "much");
+  /// assertThat(new URI("http://www.helloworld.org/index.html?sad=much")).hasParameter("sad", null);
+  /// ```
+  ///
+  /// @param name the name of the parameter expected to be present.
+  /// @param value the value of the parameter expected to be present.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual does not have the expected parameter.
+  /// @throws IllegalArgumentException if the query string contains an invalid escape sequence.
+  /// @since 2.5.0 / 3.5.0
   public SELF hasParameter(String name, String value) {
     isNotNull();
     assertHasParameter(name, value);
@@ -445,22 +443,22 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     if (!values.contains(value)) throw assertionError(shouldHaveParameter(actual, name, value, values));
   }
 
-  /**
-   * Verifies that the actual {@code URI} does not have any parameters.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // This assertion succeeds:
-   * assertThat(new URI("http://www.helloworld.org/index.html")).hasNoParameters();
-   *
-   * // These assertions fail:
-   * assertThat(new URI("http://www.helloworld.org/index.html?sad")).hasNoParameters();
-   * assertThat(new URI("http://www.helloworld.org/index.html?sad=much")).hasNoParameters();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError           if {@code actual} has a parameter.
-   * @throws IllegalArgumentException if the query string contains an invalid escape sequence.
-   * @since 2.5.0 / 3.5.0
-   */
+  /// Verifies that the actual `URI` does not have any parameters.
+  ///
+  /// Examples:
+  /// ```java
+  /// // This assertion succeeds:
+  /// assertThat(new URI("http://www.helloworld.org/index.html")).hasNoParameters();
+  ///
+  /// // These assertions fail:
+  /// assertThat(new URI("http://www.helloworld.org/index.html?sad")).hasNoParameters();
+  /// assertThat(new URI("http://www.helloworld.org/index.html?sad=much")).hasNoParameters();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` has a parameter.
+  /// @throws IllegalArgumentException if the query string contains an invalid escape sequence.
+  /// @since 2.5.0 / 3.5.0
   public SELF hasNoParameters() {
     isNotNull();
     assertHasNoParameters();
@@ -472,24 +470,24 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     if (!parameters.isEmpty()) throw assertionError(shouldHaveNoParameters(actual, parameters.keySet()));
   }
 
-  /**
-   * Verifies that the actual {@code URI} does not have a parameter with the specified name.
-   * <p>
-   * The value of the parameter is not checked.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // This assertion succeeds:
-   * assertThat(new URI("http://www.helloworld.org/index.html")).hasNoParameter("happy");
-   *
-   * // These assertions fail:
-   * assertThat(new URI("http://www.helloworld.org/index.html?sad")).hasNoParameter("sad");
-   * assertThat(new URI("http://www.helloworld.org/index.html?sad=much")).hasNoParameter("sad");</code></pre>
-   *
-   * @param name the name of the parameter expected to be absent.
-   * @return {@code this} assertion object.
-   * @throws AssertionError           if {@code actual} has the expected parameter.
-   * @throws IllegalArgumentException if the query string contains an invalid escape sequence.
-   */
+  /// Verifies that the actual `URI` does not have a parameter with the specified name.
+  ///
+  /// The value of the parameter is not checked.
+  ///
+  /// Examples:
+  /// ```java
+  /// // This assertion succeeds:
+  /// assertThat(new URI("http://www.helloworld.org/index.html")).hasNoParameter("happy");
+  ///
+  /// // These assertions fail:
+  /// assertThat(new URI("http://www.helloworld.org/index.html?sad")).hasNoParameter("sad");
+  /// assertThat(new URI("http://www.helloworld.org/index.html?sad=much")).hasNoParameter("sad");
+  /// ```
+  ///
+  /// @param name the name of the parameter expected to be absent.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` has the expected parameter.
+  /// @throws IllegalArgumentException if the query string contains an invalid escape sequence.
   public SELF hasNoParameter(String name) {
     isNotNull();
     assertHasNoParameter(name);
@@ -501,28 +499,28 @@ public abstract class AbstractUriAssert<SELF extends AbstractUriAssert<SELF>> ex
     if (parameters.containsKey(name)) throw assertionError(shouldHaveNoParameter(actual, name, parameters.get(name)));
   }
 
-  /**
-   * Verifies that the actual {@code URI} does not have a parameter with the expected name and value.
-   * <p>
-   * Use {@code null} to indicate an absent value (e.g. {@code foo&bar}) as opposed to an empty value (e.g.
-   * {@code foo=&bar=}).
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // These assertions succeed:
-   * assertThat(new URI("http://www.helloworld.org/index.html")).hasNoParameter("happy", "very");
-   * assertThat(new URI("http://www.helloworld.org/index.html?happy")).hasNoParameter("happy", "very");
-   * assertThat(new URI("http://www.helloworld.org/index.html?happy=very")).hasNoParameter("happy", null);
-   *
-   * // These assertions fail:
-   * assertThat(new URI("http://www.helloworld.org/index.html?sad")).hasNoParameter("sad", null);
-   * assertThat(new URI("http://www.helloworld.org/index.html?sad=much")).hasNoParameter("sad", "much");</code></pre>
-   *
-   * @param name  the name of the parameter expected to be absent.
-   * @param value the value of the parameter expected to be absent.
-   * @return {@code this} assertion object.
-   * @throws AssertionError           if {@code actual} has the expected parameter.
-   * @throws IllegalArgumentException if the query string contains an invalid escape sequence.
-   */
+  /// Verifies that the actual `URI` does not have a parameter with the expected name and value.
+  ///
+  /// Use `null` to indicate an absent value (e.g. `foo&bar`) as opposed to an empty value (e.g.
+  /// `foo=&bar=`).
+  ///
+  /// Examples:
+  /// ```java
+  /// // These assertions succeed:
+  /// assertThat(new URI("http://www.helloworld.org/index.html")).hasNoParameter("happy", "very");
+  /// assertThat(new URI("http://www.helloworld.org/index.html?happy")).hasNoParameter("happy", "very");
+  /// assertThat(new URI("http://www.helloworld.org/index.html?happy=very")).hasNoParameter("happy", null);
+  ///
+  /// // These assertions fail:
+  /// assertThat(new URI("http://www.helloworld.org/index.html?sad")).hasNoParameter("sad", null);
+  /// assertThat(new URI("http://www.helloworld.org/index.html?sad=much")).hasNoParameter("sad", "much");
+  /// ```
+  ///
+  /// @param name the name of the parameter expected to be absent.
+  /// @param value the value of the parameter expected to be absent.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` has the expected parameter.
+  /// @throws IllegalArgumentException if the query string contains an invalid escape sequence.
   public SELF hasNoParameter(String name, String value) {
     isNotNull();
     assertHasNoParameter(name, value);

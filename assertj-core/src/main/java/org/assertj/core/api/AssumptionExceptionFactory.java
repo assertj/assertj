@@ -22,10 +22,9 @@ import org.assertj.core.configuration.ConfigurationProvider;
 import org.assertj.core.configuration.PreferredAssumptionException;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Responsible for building the exception to throw for failing assumptions.
- * @since 3.21.0
- */
+/// Responsible for building the exception to throw for failing assumptions.
+///
+/// @since 3.21.0
 public class AssumptionExceptionFactory {
 
   private static PreferredAssumptionException preferredAssumptionException = Configuration.PREFERRED_ASSUMPTION_EXCEPTION;

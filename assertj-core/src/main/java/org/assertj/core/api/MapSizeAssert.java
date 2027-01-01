@@ -25,9 +25,7 @@ public class MapSizeAssert<KEY, VALUE> extends AbstractMapSizeAssert<MapAssert<K
     super(originAssert);
   }
 
-  /**
-   * @deprecated use {@link #MapSizeAssert(AbstractMapAssert)} instead.
-   */
+  /// @deprecated use [#MapSizeAssert(AbstractMapAssert)] instead.
   @Deprecated
   public MapSizeAssert(AbstractMapAssert<MapAssert<KEY, VALUE>, Map<KEY, VALUE>, KEY, VALUE> originAssert,
                        @SuppressWarnings("unused") Integer size) {

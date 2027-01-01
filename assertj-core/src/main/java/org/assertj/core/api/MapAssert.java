@@ -17,18 +17,15 @@ package org.assertj.core.api;
 
 import java.util.Map;
 
-/**
- * Assertions for {@link Map}s.
- * <p>
- * To create a new instance of this class, invoke <code>{@link Assertions#assertThat(Map)}</code>.
- * </p>
- *
- * @author David DIDIER
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertions for [Map]s.
+///
+/// To create a new instance of this class, invoke [Assertions#assertThat(Map)].
+///
+/// @author David DIDIER
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class MapAssert<KEY, VALUE> extends AbstractMapAssert<MapAssert<KEY, VALUE>, Map<KEY, VALUE>, KEY, VALUE> {
 
   public static <K, V> MapAssert<K, V> assertThatMap(Map<K, V> actual) {

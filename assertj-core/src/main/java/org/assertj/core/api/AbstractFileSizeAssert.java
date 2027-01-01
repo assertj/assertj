@@ -17,48 +17,42 @@ package org.assertj.core.api;
 
 import org.assertj.core.annotation.CheckReturnValue;
 
-/**
- * Base class for file size assertions.
- * 
- * @since 3.22.0
- */
+/// Base class for file size assertions.
+///
+/// @since 3.22.0
 public abstract class AbstractFileSizeAssert<ORIGIN extends AbstractFileAssert<ORIGIN>>
     extends AbstractLongAssert<AbstractFileSizeAssert<ORIGIN>> {
 
   private final AbstractFileAssert<ORIGIN> originAssert;
 
-  /**
-   * Creates a new instance from an origin {@link AbstractFileAssert} instance.
-   *
-   * @param originAssert the origin {@link AbstractFileAssert} that initiated the navigation.
-   * @since 3.28.0
-   */
+  /// Creates a new instance from an origin [AbstractFileAssert] instance.
+  ///
+  /// @param originAssert the origin [AbstractFileAssert] that initiated the navigation.
+  /// @since 3.28.0
   protected AbstractFileSizeAssert(AbstractFileAssert<ORIGIN> originAssert) {
     super(originAssert.actual.length(), AbstractFileSizeAssert.class);
     this.originAssert = originAssert;
   }
 
-  /**
-   * @deprecated use {@link #AbstractFileSizeAssert(AbstractFileAssert)} instead.
-   */
+  /// @deprecated use [#AbstractFileSizeAssert(AbstractFileAssert)] instead.
   @Deprecated
   protected AbstractFileSizeAssert(Long actualFileSize, Class<?> selfType) {
     super(actualFileSize, selfType);
     this.originAssert = null;
   }
 
-  /**
-   * Returns to the origin {@link AbstractFileAssert} instance that initiated the navigation.
-   * <p>
-   * Example:
-   * <pre><code class='java'> File file = File.createTempFile(&quot;tmp&quot;, &quot;bin&quot;);
-   * Files.write(file.toPath(), new byte[] {1, 1});
-   *
-   * assertThat(file).size().isGreaterThan(1L).isLessThan(5L)
-   *                 .returnToFile().hasBinaryContent(new byte[] {1, 1});</code></pre>
-   *
-   * @return the origin {@link AbstractFileAssert} instance.
-   */
+  /// Returns to the origin [AbstractFileAssert] instance that initiated the navigation.
+  ///
+  /// Example:
+  /// ```java
+  /// File file = File.createTempFile("tmp", "bin");
+  /// Files.write(file.toPath(), new byte[] { 1, 1 });
+  ///
+  /// assertThat(file).size().isGreaterThan(1L).isLessThan(5L)
+  ///                 .returnToFile().hasBinaryContent(new byte[] { 1, 1 });
+  /// ```
+  ///
+  /// @return the origin [AbstractFileAssert] instance.
   @CheckReturnValue
   public AbstractFileAssert<ORIGIN> returnToFile() {
     if (originAssert == null) {

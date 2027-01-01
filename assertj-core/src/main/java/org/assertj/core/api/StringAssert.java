@@ -15,13 +15,11 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for {@code String}s.
- * <p>
- * To create a new instance of this class, invoke <code>{@link Assertions#assertThat(String)}</code>.
- *
- * @author Mikhail Mazursky
- */
+/// Assertion methods for `String`s.
+///
+/// To create a new instance of this class, invoke [Assertions#assertThat(String)].
+///
+/// @author Mikhail Mazursky
 public class StringAssert extends AbstractStringAssert<StringAssert> {
 
   public StringAssert(String actual) {

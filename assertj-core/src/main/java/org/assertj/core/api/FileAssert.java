@@ -17,19 +17,16 @@ package org.assertj.core.api;
 
 import java.io.File;
 
-/**
- * Assertion methods for {@link File}s.
- * <p>
- * To create a new instance of this class, invoke <code>{@link Assertions#assertThat(File)}</code>.
- * </p>
- * 
- * @author David DIDIER
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Olivier Michallat
- * @author Olivier Demeijer
- * @author Mikhail Mazursky
- */
+/// Assertion methods for [File]s.
+///
+/// To create a new instance of this class, invoke [Assertions#assertThat(File)].
+///
+/// @author David DIDIER
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Olivier Michallat
+/// @author Olivier Demeijer
+/// @author Mikhail Mazursky
 public class FileAssert extends AbstractFileAssert<FileAssert> {
 
   public FileAssert(File actual) {

@@ -21,36 +21,34 @@ import java.util.regex.Matcher;
 
 import org.assertj.core.internal.Failures;
 
-/**
- * Assertions for {@link java.util.regex.Matcher}
- *
- * @author Jiashu Zhang
- */
+/// Assertions for [java.util.regex.Matcher]
+///
+/// @author Jiashu Zhang
 public abstract class AbstractMatcherAssert<SELF extends AbstractMatcherAssert<SELF>> extends AbstractAssert<SELF, Matcher> {
 
   protected AbstractMatcherAssert(Matcher actual, Class<?> selfType) {
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the Matcher matches.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // Assertion succeeds:
-   * Pattern pattern = Pattern.compile("a*");
-   * Matcher matcher = pattern.matcher("aaa");
-   * assertThat(matcher).matches();
-   * 
-   * // Assertion fails:
-   * Pattern pattern = Pattern.compile("a*");
-   * Matcher matcher = pattern.matcher("abc");
-   * assertThat(matcher).matches();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if actual does not match.
-   * @throws AssertionError if actual is null.
-   * @since 3.23.0
-   */
+  /// Verifies that the Matcher matches.
+  ///
+  /// Example:
+  /// ```java
+  /// // Assertion succeeds:
+  /// Pattern pattern = Pattern.compile("a*");
+  /// Matcher matcher = pattern.matcher("aaa");
+  /// assertThat(matcher).matches();
+  ///
+  /// // Assertion fails:
+  /// Pattern pattern = Pattern.compile("a*");
+  /// Matcher matcher = pattern.matcher("abc");
+  /// assertThat(matcher).matches();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if actual does not match.
+  /// @throws AssertionError if actual is null.
+  /// @since 3.23.0
   public SELF matches() {
     isNotNull();
     if (!actual.matches()) {

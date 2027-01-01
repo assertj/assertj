@@ -19,17 +19,14 @@ import static org.assertj.core.error.ShouldBeInstance.shouldBeInstance;
 
 import java.util.concurrent.Callable;
 
-/**
- * Assertion methods for {@link Throwable}s.
- * <p>
- * To create a new instance of this class, invoke <code>{@link Assertions#assertThat(Throwable)}</code>.
- * </p>
- *
- * @author David DIDIER
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Assertion methods for [Throwable]s.
+///
+/// To create a new instance of this class, invoke [Assertions#assertThat(Throwable)].
+///
+/// @author David DIDIER
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
 public class ThrowableAssert<ACTUAL extends Throwable> extends AbstractThrowableAssert<ThrowableAssert<ACTUAL>, ACTUAL> {
 
   public interface ThrowingCallable {

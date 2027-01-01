@@ -24,14 +24,11 @@ import org.assertj.core.internal.Iterables;
 import org.assertj.core.presentation.PredicateDescription;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Assertions for {@link Predicate}.
- *
- * @param <PRIMITIVE_PREDICATE> the actual type
- * @param <PRIMITIVE> the type of the wrapped variable in one of the special predicates
- *
- * @author Filip Hrisafov
- */
+/// Assertions for [Predicate].
+///
+/// @author Filip Hrisafov
+/// @param <PRIMITIVE_PREDICATE> the actual type
+/// @param <PRIMITIVE> the type of the wrapped variable in one of the special predicates
 abstract class AbstractPredicateLikeAssert<SELF extends AbstractPredicateLikeAssert<SELF, PRIMITIVE_PREDICATE, PRIMITIVE>, PRIMITIVE_PREDICATE, PRIMITIVE>
     extends AbstractAssert<SELF, PRIMITIVE_PREDICATE> {
 

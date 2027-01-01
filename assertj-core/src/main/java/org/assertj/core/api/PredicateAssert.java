@@ -17,14 +17,11 @@ package org.assertj.core.api;
 
 import java.util.function.Predicate;
 
-/**
- * Assertions for {@link Predicate}.
- *
- * @param <T> type of the value contained in the {@link Predicate}.
- * @author Filip Hrisafov
- *
- * @since 3.5.0
- */
+/// Assertions for [Predicate].
+///
+/// @author Filip Hrisafov
+/// @param <T> type of the value contained in the [Predicate].
+/// @since 3.5.0
 public class PredicateAssert<T> extends AbstractPredicateAssert<PredicateAssert<T>, T> {
 
   public static <T> PredicateAssert<T> assertThatPredicate(Predicate<T> actual) {
