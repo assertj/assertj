@@ -23,16 +23,14 @@ import java.util.List;
 
 import org.assertj.core.util.introspection.PropertySupport;
 
-/**
- * Extracts the values of a specified property from the elements of a given <code>{@link Iterable}</code> or array.
- *
- * @param <T> the property type
- * @author Yvonne Wang
- * @author Mikhail Mazursky
- * @author Joel Costigliola
- * @author Florent Biville
- * @author Olivier Michallat
- */
+/// Extracts the values of a specified property from the elements of a given [Iterable] or array.
+///
+/// @author Yvonne Wang
+/// @author Mikhail Mazursky
+/// @author Joel Costigliola
+/// @author Florent Biville
+/// @author Olivier Michallat
+/// @param <T> the property type
 public class Properties<T> {
 
   private final String propertyName;

@@ -45,29 +45,29 @@ import org.assertj.core.presentation.Representation;
 public class Configuration {
 
   // default values
-  /** Default maximum length for a single-line description. */
+  /// Default maximum length for a single-line description.
   public static final int MAX_LENGTH_FOR_SINGLE_LINE_DESCRIPTION = 80;
-  /** Default maximum number of elements to print. */
+  /// Default maximum number of elements to print.
   public static final int MAX_ELEMENTS_FOR_PRINTING = 1000;
-  /** Default maximum number of indices to print. */
+  /// Default maximum number of indices to print.
   public static final int MAX_INDICES_FOR_PRINTING = 50;
-  /** Default setting for removing AssertJ stack trace elements. */
+  /// Default setting for removing AssertJ stack trace elements.
   public static final boolean REMOVE_ASSERTJ_RELATED_ELEMENTS_FROM_STACK_TRACE = true;
-  /** Default setting for comparing private fields. */
+  /// Default setting for comparing private fields.
   public static final boolean ALLOW_COMPARING_PRIVATE_FIELDS = true;
-  /** Default setting for extracting private fields. */
+  /// Default setting for extracting private fields.
   public static final boolean ALLOW_EXTRACTING_PRIVATE_FIELDS = true;
-  /** Default setting for bare-name property extraction. */
+  /// Default setting for bare-name property extraction.
   public static final boolean BARE_NAME_PROPERTY_EXTRACTION_ENABLED = true;
-  /** Default setting for printing assertion descriptions. */
+  /// Default setting for printing assertion descriptions.
   public static final boolean PRINT_ASSERTIONS_DESCRIPTION_ENABLED = false;
-  /** Default maximum number of stack trace elements to display. */
+  /// Default maximum number of stack trace elements to display.
   public static final int MAX_STACKTRACE_ELEMENTS_DISPLAYED = 3;
-  /** Default preferred assumption exception. */
+  /// Default preferred assumption exception.
   public static final PreferredAssumptionException PREFERRED_ASSUMPTION_EXCEPTION = PreferredAssumptionException.AUTO_DETECT;
 
   // load default configuration after default values are initialized otherwise PREFERRED_ASSUMPTION_EXCEPTION is null
-  /** Shared default configuration. */
+  /// Shared default configuration.
   public static final Configuration DEFAULT_CONFIGURATION = new Configuration();
 
   private boolean comparingPrivateFields;
@@ -82,7 +82,7 @@ public class Configuration {
   private int maxStackTraceElementsDisplayed;
   private PreferredAssumptionException preferredAssumptionException;
 
-  /** Creates a configuration initialized with default values. */
+  /// Creates a configuration initialized with default values.
   public Configuration() {
     setDefaults();
   }
@@ -102,11 +102,9 @@ public class Configuration {
     preferredAssumptionException = PREFERRED_ASSUMPTION_EXCEPTION;
   }
 
-  /**
-   * Returns the representation used by this configuration.
-   *
-   * @return the default {@link Representation} that is used within AssertJ.
-   */
+  /// Returns the representation used by this configuration.
+  ///
+  /// @return the default [Representation] that is used within AssertJ.
   public Representation representation() {
     return STANDARD_REPRESENTATION;
   }
@@ -198,13 +196,12 @@ public class Configuration {
     this.removeAssertJRelatedElementsFromStackTrace = removeAssertJRelatedElementsFromStackTrace;
   }
 
-  /**
-   * AssertJ uses defaults date formats in date assertions, this property let's you register additional ones (default there are no additional date formats).
-   * <p>
-   * See {@link Assertions#registerCustomDateFormat(java.text.DateFormat)} for a detailed description.
-   *
-   * @return the date formats AssertJ will use in date assertions in addition the default ones.
-   */
+  /// AssertJ uses defaults date formats in date assertions, this property let's you register additional ones (default
+  /// there are no additional date formats).
+  ///
+  /// See [Assertions#registerCustomDateFormat(java.text.DateFormat)] for a detailed description.
+  ///
+  /// @return the date formats AssertJ will use in date assertions in addition the default ones.
   public List<DateFormat> additionalDateFormats() {
     return additionalDateFormats;
   }
@@ -263,51 +260,41 @@ public class Configuration {
     return maxElementsForPrinting;
   }
 
-  /**
-   * Sets the threshold for how many elements at most from one iterable/array/map will be displayed in error messages.
-   * <p>
-   * See {@link Assertions#setMaxElementsForPrinting(int)} for a detailed description.
-   * <p>
-   * Note that this change will only be effective once {@link #apply()} or {@link #applyAndDisplay()} is called.
-   *
-   * @param maxElementsForPrinting the maximum length for an iterable/array to be displayed on one line.
-   */
+  /// Sets the threshold for how many elements at most from one iterable/array/map will be displayed in error messages.
+  ///
+  /// See [Assertions#setMaxElementsForPrinting(int)] for a detailed description.
+  ///
+  /// Note that this change will only be effective once [#apply()] or [#applyAndDisplay()] is called.
+  ///
+  /// @param maxElementsForPrinting the maximum length for an iterable/array to be displayed on one line.
   public void setMaxElementsForPrinting(int maxElementsForPrinting) {
     this.maxElementsForPrinting = maxElementsForPrinting;
   }
 
-  /**
-   * Returns whether assertion descriptions are printed.
-   *
-   * @return whether assertion descriptions are printed
-   */
+  /// Returns whether assertion descriptions are printed.
+  ///
+  /// @return whether assertion descriptions are printed
   public boolean printAssertionsDescription() {
     return printAssertionsDescription;
   }
 
-  /**
-   * Sets whether assertion descriptions are printed.
-   *
-   * @param printAssertionsDescription whether to print assertion descriptions
-   */
+  /// Sets whether assertion descriptions are printed.
+  ///
+  /// @param printAssertionsDescription whether to print assertion descriptions
   public void setPrintAssertionsDescriptionEnabled(boolean printAssertionsDescription) {
     this.printAssertionsDescription = printAssertionsDescription;
   }
 
-  /**
-   * Returns the configured description consumer.
-   *
-   * @return the description consumer
-   */
+  /// Returns the configured description consumer.
+  ///
+  /// @return the description consumer
   public Consumer<Description> descriptionConsumer() {
     return descriptionConsumer;
   }
 
-  /**
-   * Sets the assertion description consumer.
-   *
-   * @param descriptionConsumer the description consumer
-   */
+  /// Sets the assertion description consumer.
+  ///
+  /// @param descriptionConsumer the description consumer
   public void setDescriptionConsumer(Consumer<Description> descriptionConsumer) {
     this.descriptionConsumer = descriptionConsumer;
   }
@@ -380,11 +367,9 @@ public class Configuration {
     System.out.println(describe());
   }
 
-  /**
-   * Returns a textual description of this configuration.
-   *
-   * @return the configuration description
-   */
+  /// Returns a textual description of this configuration.
+  ///
+  /// @return the configuration description
   public String describe() {
     return format("Applying configuration %s%n" +
                   "- representation .................................. = %s%n" +

@@ -46,12 +46,10 @@ import org.hamcrest.Matcher;
 public abstract class AssertionMatcher<T> extends BaseMatcher<T> {
   private AssertionError firstError;
 
-  /** Creates a new assertion matcher. */
+  /// Creates a new assertion matcher.
   public AssertionMatcher() {}
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @SuppressWarnings("unchecked")
   @Override
   public boolean matches(Object argument) {

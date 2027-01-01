@@ -18,11 +18,9 @@ package org.assertj.core.configuration;
 import static org.assertj.core.configuration.Configuration.DEFAULT_CONFIGURATION;
 
 import java.util.List;
-import java.util.ServiceLoader;
 
 import org.assertj.core.presentation.CompositeRepresentation;
 import org.assertj.core.presentation.Representation;
-import org.assertj.core.presentation.StandardRepresentation;
 
 /// Provider for all the configuration settings / parameters within AssertJ.
 ///
@@ -32,7 +30,7 @@ import org.assertj.core.presentation.StandardRepresentation;
 /// @since 2.9.0 / 3.9.0
 public final class ConfigurationProvider {
 
-  /** Shared configuration provider instance. */
+  /// Shared configuration provider instance.
   public static final ConfigurationProvider CONFIGURATION_PROVIDER = new ConfigurationProvider();
   private final Configuration configuration;
   private final CompositeRepresentation compositeRepresentation;
@@ -61,17 +59,18 @@ public final class ConfigurationProvider {
     }
   }
 
-  /**
-   * Returns the {@link Representation} that AssertJ will use, which is taken first from:
-   * <ul>
-   * <li>the representation returned by a custom {@link Configuration} through {@link Configuration#representation()} but only if it is different from the {@link StandardRepresentation}</li>
-   * <li>the {@link Representation} with highest priority loaded from the classpath by the {@link ServiceLoader}</li>
-   * </ul>
-   * If no custom representation was registered or overridden in a specific {@link Configuration}, the {@link StandardRepresentation} is used.
-   * @return the default {@link Representation} that needs to be used within AssertJ
-   * @since 2.9.0 / 3.9.0
-   * @since 3.22.0 support for registered multiple {@link Representation}s with priority. 
-   */
+  /// Returns the [Representation] that AssertJ will use, which is taken first from:
+  ///
+  /// - the representation returned by a custom [Configuration] through [Configuration#representation()] but only if it
+  ///   is different from the [org.assertj.core.presentation.StandardRepresentation]
+  /// - the [Representation] with highest priority loaded from the classpath by the [java.util.ServiceLoader]
+  ///
+  /// If no custom representation was registered or overridden in a specific [Configuration], the
+  /// [org.assertj.core.presentation.StandardRepresentation] is used.
+  ///
+  /// @return the default [Representation] that needs to be used within AssertJ
+  /// @since 2.9.0 / 3.9.0
+  /// @since 3.22.0 support for registered multiple [Representation]s with priority.
   public Representation representation() {
     return configuration.hasCustomRepresentation() ? configuration.representation() : compositeRepresentation;
   }

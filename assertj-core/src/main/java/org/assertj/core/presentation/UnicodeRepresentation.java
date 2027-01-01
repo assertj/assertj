@@ -22,18 +22,16 @@ import java.util.Formatter;
 /// @author Mariusz Smykula
 public class UnicodeRepresentation extends StandardRepresentation {
 
-  /** Shared Unicode representation. */
+  /// Shared Unicode representation.
   public static final UnicodeRepresentation UNICODE_REPRESENTATION = new UnicodeRepresentation();
 
-  /** Creates a Unicode representation. */
+  /// Creates a Unicode representation.
   public UnicodeRepresentation() {}
 
-  /**
-   * Returns hexadecimal the {@code toString} representation of the given String or Character.
-   *
-   * @param object the given object.
-   * @return the {@code toString} representation of the given object.
-   */
+  /// Returns hexadecimal the `toString` representation of the given String or Character.
+  ///
+  /// @param object the given object.
+  /// @return the `toString` representation of the given object.
   @Override
   public String toStringOf(Object object) {
     if (hasCustomFormatterFor(object)) return customFormat(object);

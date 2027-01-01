@@ -18,29 +18,23 @@ package org.assertj.core.configuration;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-/** Supported assumption exception implementations. */
+/// Supported assumption exception implementations.
 public enum PreferredAssumptionException {
 
   /// `org.testng.SkipException` - works with TestNG
   TEST_NG("org.testng.SkipException"),
-  /**
-   * {@code org.opentest4j.TestAbortedException} - works with JUnit 5
-   */
+  /// `org.opentest4j.TestAbortedException` - works with JUnit 5
   JUNIT5("org.opentest4j.TestAbortedException"),
-  /**
-   * AssertJ will try to build the exception to throw in this order:
-   * <ol>
-   * <li>{@code org.testng.SkipException} for TestNG (if available in the classpath)</li>
-   * <li>{@code org.opentest4j.TestAbortedException} for JUnit 5</li>
-   * </ol>
-   * If none are available, AssertJ throws an {@link IllegalStateException}.
-   */
+  /// AssertJ will try to build the exception to throw in this order:
+  ///
+  /// 1. `org.testng.SkipException` for TestNG (if available in the classpath)
+  /// 2. `org.opentest4j.TestAbortedException` for JUnit 5
+  ///
+  /// If none are available, AssertJ throws an [IllegalStateException].
   AUTO_DETECT(null) {
-    /**
-     * Returns the configured assumption exception class.
-     *
-     * @return the assumption exception class
-     */
+    /// Returns the configured assumption exception class.
+    ///
+    /// @return the assumption exception class
     @Override
     public Class<?> getAssumptionExceptionClass() {
       return autoDetectAssumptionExceptionClass();
@@ -67,11 +61,9 @@ public enum PreferredAssumptionException {
     this.assumptionExceptionClassName = assumptionExceptionClassName;
   }
 
-  /**
-   * Returns the configured assumption exception class.
-   *
-   * @return the assumption exception class
-   */
+  /// Returns the configured assumption exception class.
+  ///
+  /// @return the assumption exception class
   public Class<?> getAssumptionExceptionClass() {
     return loadAssumptionExceptionClass().orElseThrow(this::assumptionExceptionClassNotFound);
   }

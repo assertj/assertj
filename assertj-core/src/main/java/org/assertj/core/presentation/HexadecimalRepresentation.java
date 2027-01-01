@@ -22,24 +22,22 @@ import static org.assertj.core.util.Strings.concat;
 /// @author Mariusz Smykula
 public class HexadecimalRepresentation extends StandardRepresentation {
 
-  /** Shared hexadecimal representation instance. */
+  /// Shared hexadecimal representation instance.
   public static final HexadecimalRepresentation HEXA_REPRESENTATION = new HexadecimalRepresentation();
 
-  /** Prefix used for hexadecimal values. */
+  /// Prefix used for hexadecimal values.
   public static final String PREFIX = "0x";
-  /** Number of bits in a hexadecimal digit. */
+  /// Number of bits in a hexadecimal digit.
   public static final int NIBBLE_SIZE = 4;
 
-  /** Creates a hexadecimal representation. */
+  /// Creates a hexadecimal representation.
   public HexadecimalRepresentation() {}
 
-  /**
-   * Returns hexadecimal the {@code toString} representation of the given object. It may or not the object's own
-   * implementation of {@code toString}.
-   * 
-   * @param object the given object.
-   * @return the {@code toString} representation of the given object.
-   */
+  /// Returns hexadecimal the `toString` representation of the given object. It may or not the object's own
+  /// implementation of `toString`.
+  ///
+  /// @param object the given object.
+  /// @return the `toString` representation of the given object.
   @Override
   public String toStringOf(Object object) {
     if (hasCustomFormatterFor(object)) return customFormat(object);
@@ -60,32 +58,26 @@ public class HexadecimalRepresentation extends StandardRepresentation {
     else return number.toString();
   }
 
-  /**
-   * Returns the hexadecimal representation of a byte.
-   *
-   * @param b the byte to represent
-   * @return the hexadecimal representation
-   */
+  /// Returns the hexadecimal representation of a byte.
+  ///
+  /// @param b the byte to represent
+  /// @return the hexadecimal representation
   protected String toStringOf(Byte b) {
     return toGroupedHex(b, 8);
   }
 
-  /**
-   * Returns the hexadecimal representation of a short.
-   *
-   * @param s the short to represent
-   * @return the hexadecimal representation
-   */
+  /// Returns the hexadecimal representation of a short.
+  ///
+  /// @param s the short to represent
+  /// @return the hexadecimal representation
   protected String toStringOf(Short s) {
     return toGroupedHex(s, 16);
   }
 
-  /**
-   * Returns the hexadecimal representation of an integer.
-   *
-   * @param i the integer to represent
-   * @return the hexadecimal representation
-   */
+  /// Returns the hexadecimal representation of an integer.
+  ///
+  /// @param i the integer to represent
+  /// @return the hexadecimal representation
   protected String toStringOf(Integer i) {
     return toGroupedHex(i, 32);
   }
@@ -100,12 +92,10 @@ public class HexadecimalRepresentation extends StandardRepresentation {
     return toGroupedHex(Float.floatToIntBits(f), 32);
   }
 
-  /**
-   * Returns the hexadecimal representation of a double.
-   *
-   * @param d the double to represent
-   * @return the hexadecimal representation
-   */
+  /// Returns the hexadecimal representation of a double.
+  ///
+  /// @param d the double to represent
+  /// @return the hexadecimal representation
   protected String toStringOf(Double d) {
     return toGroupedHex(Double.doubleToRawLongBits(d), 64);
   }
@@ -115,13 +105,11 @@ public class HexadecimalRepresentation extends StandardRepresentation {
     return concat("'", toStringOf((short) (int) character), "'");
   }
 
-  /**
-   * Returns a hexadecimal representation of a string.
-   *
-   * @param representation the representation for the character array
-   * @param s the string to represent
-   * @return the hexadecimal representation
-   */
+  /// Returns a hexadecimal representation of a string.
+  ///
+  /// @param representation the representation for the character array
+  /// @param s the string to represent
+  /// @return the hexadecimal representation
   protected String toStringOf(Representation representation, String s) {
     return concat("\"", representation.toStringOf(s.toCharArray()), "\"");
   }
