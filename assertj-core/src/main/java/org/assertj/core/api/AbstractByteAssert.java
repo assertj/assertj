@@ -94,6 +94,40 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
     return executeAssertion(() -> assertEqual(info, comparisonStrategy, actual, expected));
   }
 
+  /// Verifies that the actual value is equal to the given long.
+  /// If the long value is not in the `byte` range, the assertion simply fails.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((byte) 1).isEqualTo(1);
+  /// assertThat((byte) 1).isEqualTo(1L);
+  ///
+  /// // assertions will fail:
+  /// assertThat((byte) 1).isEqualTo(2);
+  /// // 256 is out of the byte range, even though casting it to byte gives 0
+  /// assertThat((byte) 0).isEqualTo(256);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not equal to the given one.
+  /// @since 3.28.0
+  public SELF isEqualTo(long expected) {
+    return executeAssertion(() -> {
+      if (canBeCastToByte(expected)) {
+        assertEqual(info, comparisonStrategy, actual, (byte) expected);
+      } else {
+        assertEqual(info, comparisonStrategy, actual, expected);
+      }
+    });
+  }
+
+  private static boolean canBeCastToByte(long value) {
+    return value >= Byte.MIN_VALUE && value <= Byte.MAX_VALUE;
+  }
+
   /**
    * Verifies that the actual value is not equal to the given one.
    * <p>
@@ -113,6 +147,90 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
    */
   public SELF isNotEqualTo(byte other) {
     return executeAssertion(() -> assertNotEqual(info, comparisonStrategy, actual, other));
+  }
+
+  /// Verifies that the actual value is not equal to the given long.
+  /// If the long value is not in the `byte` range, the assertion passes for any non-null actual value.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((byte) 1).isNotEqualTo(2);
+  /// // 256 is out of the byte range, even though casting it to byte gives 0
+  /// assertThat((byte) 0).isNotEqualTo(256);
+  ///
+  /// // assertions will fail:
+  /// assertThat((byte) 1).isNotEqualTo(1);
+  /// assertThat((byte) 1).isNotEqualTo(1L);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to the given one.
+  /// @since 3.28.0
+  public SELF isNotEqualTo(long other) {
+    return executeAssertion(() -> {
+      if (canBeCastToByte(other)) {
+        assertNotEqual(info, comparisonStrategy, actual, (byte) other);
+      } else {
+        assertNotEqual(info, comparisonStrategy, actual, other);
+      }
+    });
+  }
+
+  /// Verifies that the actual value is the same instance as the given one, comparing **references** and not values.
+  ///
+  /// Primitive values are boxed before being compared.
+  /// All `byte` values are cached when boxed,
+  /// so for primitives this assertion adds nothing over an equality check,
+  /// while explicitly created [Byte] instances holding the same value are not the same.
+  ///
+  /// Example:
+  /// ```java
+  /// // fails: same value but different references
+  /// assertThat(new Byte((byte) 1)).isSameAs((byte) 1);
+  ///
+  /// // passes: compares the values
+  /// assertThat((byte) 1).isEqualTo((byte) 1);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual and given values do not refer to the same instance.
+  /// @deprecated use [#isEqualTo(byte)] to compare values.
+  ///             If you really need to compare [Byte] references, use [Assertions#assertThatObject(Object)].
+  @Override
+  @Deprecated
+  public SELF isSameAs(Object expected) {
+    return super.isSameAs(expected);
+  }
+
+  /// Verifies that the actual value is not the same instance as the given one, comparing **references** and not values.
+  ///
+  /// Primitive values are boxed before being compared.
+  /// All `byte` values are cached when boxed,
+  /// so for primitives this assertion adds nothing over an equality check,
+  /// while explicitly created [Byte] instances holding the same value are not the same.
+  ///
+  /// Example:
+  /// ```java
+  /// // passes although the values are equal: different references
+  /// assertThat(new Byte((byte) 1)).isNotSameAs((byte) 1);
+  ///
+  /// // fails as expected: compares the values
+  /// assertThat((byte) 1).isNotEqualTo((byte) 1);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual and given values refer to the same instance.
+  /// @deprecated use [#isNotEqualTo(byte)] to compare values.
+  ///             If you really need to compare [Byte] references, use [Assertions#assertThatObject(Object)].
+  @Override
+  @Deprecated
+  public SELF isNotSameAs(Object other) {
+    return super.isNotSameAs(other);
   }
 
   /** {@inheritDoc} */

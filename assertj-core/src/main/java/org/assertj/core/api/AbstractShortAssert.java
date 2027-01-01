@@ -92,6 +92,40 @@ public abstract class AbstractShortAssert<SELF extends AbstractShortAssert<SELF>
     return executeAssertion(() -> assertEqual(info, comparisonStrategy, actual, expected));
   }
 
+  /// Verifies that the actual value is equal to the given long.
+  /// If the long value is not in the `short` range, the assertion simply fails.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((short) 1).isEqualTo(1);
+  /// assertThat((short) 1).isEqualTo(1L);
+  ///
+  /// // assertions will fail:
+  /// assertThat((short) 1).isEqualTo(2);
+  /// // 65536 is out of the short range, even though casting it to short gives 0
+  /// assertThat((short) 0).isEqualTo(65536);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not equal to the given one.
+  /// @since 3.28.0
+  public SELF isEqualTo(long expected) {
+    return executeAssertion(() -> {
+      if (canBeCastToShort(expected)) {
+        assertEqual(info, comparisonStrategy, actual, (short) expected);
+      } else {
+        assertEqual(info, comparisonStrategy, actual, expected);
+      }
+    });
+  }
+
+  private static boolean canBeCastToShort(long value) {
+    return value >= Short.MIN_VALUE && value <= Short.MAX_VALUE;
+  }
+
   /**
    * Verifies that the actual value is not equal to the given one.
    * <p>
@@ -109,6 +143,88 @@ public abstract class AbstractShortAssert<SELF extends AbstractShortAssert<SELF>
    */
   public SELF isNotEqualTo(short other) {
     return executeAssertion(() -> assertNotEqual(info, comparisonStrategy, actual, other));
+  }
+
+  /// Verifies that the actual value is not equal to the given long.
+  /// If the long value is not in the `short` range, the assertion passes for any non-null actual value.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((short) 1).isNotEqualTo(2);
+  /// // 65536 is out of the short range, even though casting it to short gives 0
+  /// assertThat((short) 0).isNotEqualTo(65536);
+  ///
+  /// // assertions will fail:
+  /// assertThat((short) 1).isNotEqualTo(1);
+  /// assertThat((short) 1).isNotEqualTo(1L);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to the given one.
+  /// @since 3.28.0
+  public SELF isNotEqualTo(long other) {
+    return executeAssertion(() -> {
+      if (canBeCastToShort(other)) {
+        assertNotEqual(info, comparisonStrategy, actual, (short) other);
+      } else {
+        assertNotEqual(info, comparisonStrategy, actual, other);
+      }
+    });
+  }
+
+  /// Verifies that the actual value is the same instance as the given one, comparing **references** and not values.
+  ///
+  /// Primitive values are boxed before being compared.
+  /// Boxing the same value twice is only guaranteed to give the same instance for values between -128 and 127,
+  /// so the result depends on the value under test.
+  ///
+  /// Example:
+  /// ```java
+  /// // fails: same value but different references
+  /// assertThat((short) 128).isSameAs((short) 128);
+  ///
+  /// // passes: compares the values
+  /// assertThat((short) 128).isEqualTo((short) 128);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual and given values do not refer to the same instance.
+  /// @deprecated use [#isEqualTo(short)] to compare values.
+  ///             If you really need to compare [Short] references, use [Assertions#assertThatObject(Object)].
+  @Override
+  @Deprecated
+  public SELF isSameAs(Object expected) {
+    return super.isSameAs(expected);
+  }
+
+  /// Verifies that the actual value is not the same instance as the given one, comparing **references** and not values.
+  ///
+  /// Primitive values are boxed before being compared.
+  /// Boxing the same value twice is only guaranteed to give the same instance for values between -128 and 127,
+  /// so the result depends on the value under test.
+  ///
+  /// Example:
+  /// ```java
+  /// // passes although the values are equal: different references
+  /// assertThat((short) 128).isNotSameAs((short) 128);
+  ///
+  /// // fails as expected: compares the values
+  /// assertThat((short) 128).isNotEqualTo((short) 128);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual and given values refer to the same instance.
+  /// @deprecated use [#isNotEqualTo(short)] to compare values.
+  ///             If you really need to compare [Short] references, use [Assertions#assertThatObject(Object)].
+  @Override
+  @Deprecated
+  public SELF isNotSameAs(Object other) {
+    return super.isNotSameAs(other);
   }
 
   /** {@inheritDoc} */

@@ -461,28 +461,39 @@ public abstract class AbstractOptionalAssert<SELF extends AbstractOptionalAssert
     }, OptionalAssert::nullOptionalAssert);
   }
 
-  /**
-   * Call {@link Optional#map(Function) map} on the {@code Optional} under test, assertions chained afterward are performed on the {@code Optional} resulting from the map call.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions succeed
-   * assertThat(Optional.&lt;String&gt;empty()).map(String::length)
-   *                                     .isEmpty();
-   *
-   * assertThat(Optional.of("42")).contains("42")
-   *                              .map(String::length)
-   *                              .contains(2);
-   *
-   * // assertion fails
-   * assertThat(Optional.of("42")).map(String::length)
-   *                              .contains(3);</code></pre>
-   *
-   * @param <U>    the type wrapped in the {@link Optional} after the {@link Optional#map(Function) map} operation.
-   * @param mapper the {@link Function} to use in the {@link Optional#map(Function) map} operation.
-   * @return a new {@link AbstractOptionalAssert} for assertions chaining on the map of the Optional.
-   * @throws AssertionError if the actual {@link Optional} is null.
-   * @since 3.6.0
-   */
+  /// Call [map][Optional#map(Function)] on the `Optional` under test, assertions chained afterwards are performed on the
+  /// `Optional` resulting from the map call.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions succeed
+  /// assertThat(Optional.<String> empty()).map(String::length)
+  ///                                      .isEmpty();
+  ///
+  /// assertThat(Optional.of("42")).contains("42")
+  ///                              .map(String::length)
+  ///                              .contains(2);
+  ///
+  /// // assertion fails
+  /// assertThat(Optional.of("42")).map(String::length)
+  ///                              .contains(3);
+  /// ```
+  ///
+  /// **Mappers returning a wildcard-parameterized type**
+  ///
+  /// Since Java 26, a mapper returning a type with wildcards, such as `Class<?>`, makes the inferred `U` a captured type
+  /// that rejects the expected value. Specifying `U` explicitly avoids the issue, see also
+  /// [AbstractIterableAssert#extracting(Function)]:
+  ///
+  /// ```java
+  /// assertThat(Optional.of("text")).<Class<?>> map(Object::getClass).contains(String.class);
+  /// ```
+  ///
+  /// @param <U> the type wrapped in the [Optional] after the [map][Optional#map(Function)] operation.
+  /// @param mapper the [Function] to use in the [map][Optional#map(Function)] operation.
+  /// @return a new [AbstractOptionalAssert] for assertions chaining on the map of the Optional.
+  /// @throws AssertionError if the actual [Optional] is null.
+  /// @since 3.6.0
   @CheckReturnValue
   public <U> AbstractOptionalAssert<?, U> map(Function<? super VALUE, ? extends U> mapper) {
     return executeAssertionNavigation(() -> {
@@ -554,53 +565,50 @@ public abstract class AbstractOptionalAssert<SELF extends AbstractOptionalAssert
     return get().asInstanceOf(assertFactory);
   }
 
-  /**
-   * Enable using a recursive field by field comparison strategy when calling the chained {@link RecursiveComparisonAssert},
-   * <p>
-   * Example:
-   * <pre><code class='java'> public class Person {
-   *   String name;
-   *   boolean hasPhd;
-   * }
-   *
-   * public class Doctor {
-   *  String name;
-   *  boolean hasPhd;
-   * }
-   *
-   * Doctor drSheldon = new Doctor("Sheldon Cooper", true);
-   * Person sheldon = new Person("Sheldon Cooper", true);
-   *
-   * Optional&lt;Doctor&gt; doctor = Optional.of(drSheldon);
-   * Optional&lt;Person&gt; person = Optional.of(sheldon);
-   *
-   * // assertion succeeds as both maps contains equivalent items.
-   * assertThat(doctor).usingRecursiveComparison()
-   *                   .isEqualTo(person);
-   *
-   * // assertion fails because leonard names are different.
-   * drSheldon.setName("Sheldon Kooper");
-   * assertThat(doctor).usingRecursiveComparison()
-   *                   .isEqualTo(person);</code></pre>
-   * <p>
-   * A detailed documentation for the recursive comparison is available here: <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>.
-   * <p>
-   * The default recursive comparison behavior is {@link RecursiveComparisonConfiguration configured} as follows:
-   * <ul>
-   *   <li> different types of iterable can be compared by default as in the example, this can be turned off by calling {@link RecursiveComparisonAssert#withStrictTypeChecking() withStrictTypeChecking}.</li>
-   *   <li>overridden equals methods are used in the comparison (unless stated otherwise - see <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison-ignoring-equals">https://assertj.github.io/doc/#assertj-core-recursive-comparison-ignoring-equals</a>)</li>
-   *   <li>the following types are compared with these comparators:
-   *     <ul>
-   *       <li>{@code java.lang.Double}: {@code DoubleComparator} with precision of 1.0E-15</li>
-   *       <li>{@code java.lang.Float}: {@code FloatComparator }with precision of 1.0E-6</li>
-   *       <li>any comparators previously registered with {@link AbstractIterableAssert#usingComparatorForType(Comparator, Class)} </li>
-   *     </ul>
-   *   </li>
-   * </ul>
-   *
-   * @return a new {@link RecursiveComparisonAssert} instance
-   * @see RecursiveComparisonConfiguration RecursiveComparisonConfiguration
-   */
+  /// Enable using a recursive field by field comparison strategy when calling the chained [RecursiveComparisonAssert],
+  ///
+  /// Example:
+  ///
+  /// ```java
+  /// public class Person {
+  ///   String name;
+  ///   boolean hasPhd;
+  /// }
+  ///
+  /// public class Doctor {
+  ///   String name;
+  ///   boolean hasPhd;
+  /// }
+  ///
+  /// Doctor drSheldon = new Doctor("Sheldon Cooper", true);
+  /// Person sheldon = new Person("Sheldon Cooper", true);
+  ///
+  /// Optional<Doctor> doctor = Optional.of(drSheldon);
+  /// Optional<Person> person = Optional.of(sheldon);
+  ///
+  /// // assertion succeeds as both maps contains equivalent items.
+  /// assertThat(doctor).usingRecursiveComparison()
+  ///                   .isEqualTo(person);
+  ///
+  /// // assertion fails because leonard names are different.
+  /// drSheldon.setName("Sheldon Kooper");
+  /// assertThat(doctor).usingRecursiveComparison()
+  ///                   .isEqualTo(person);
+  /// ```
+  /// See [RecursiveComparisonAssert#isEqualTo(Object)] for recursive comparison details.
+  ///
+  /// The default recursive comparison behavior is [configured][RecursiveComparisonConfiguration] as follows:
+  ///
+  /// - different types of contained values can be compared by default as in the example, this can be turned off by calling
+  ///   [withStrictTypeChecking][RecursiveComparisonAssert#withStrictTypeChecking()].
+  /// - overridden equals methods are ignored by default except for Java types; use
+  ///   [RecursiveComparisonAssert#usingOverriddenEquals()] to enable them
+  /// - the following types are compared with these comparators:
+  ///   - `java.lang.Double`: `DoubleComparator` with precision of 1.0E-15
+  ///   - `java.lang.Float`: `FloatComparator` with precision of 1.0E-6
+  ///
+  /// @return a new [RecursiveComparisonAssert] instance
+  /// @see RecursiveComparisonConfiguration RecursiveComparisonConfiguration
   @Override
   @Beta
   public RecursiveComparisonAssert<?> usingRecursiveComparison() {

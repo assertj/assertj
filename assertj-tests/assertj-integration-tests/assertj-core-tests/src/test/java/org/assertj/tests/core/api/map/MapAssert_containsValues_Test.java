@@ -91,6 +91,15 @@ class MapAssert_containsValues_Test {
              .containsValues("VALUE2", "VALUE1");
   }
 
+  @Test
+  void should_compare_array_values_by_content() {
+    // GIVEN
+    Map<String, String[]> actual = mapOf(entry("key1", array("Yoda")), entry("key2", array("Luke", "Leia")));
+    String[][] expected = { { "Luke", "Leia" }, { "Yoda" } };
+    // WHEN/THEN
+    then(actual).containsValues(expected);
+  }
+
   @ParameterizedTest
   @MethodSource({
       "unmodifiableMapsSuccessfulTestCases",

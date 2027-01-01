@@ -62,6 +62,25 @@ class MapAssert_containsValue_Test {
              .containsValue("VALUE1");
   }
 
+  @Test
+  void should_compare_array_values_by_content() {
+    // GIVEN
+    Map<String, byte[]> actual = singletonMap("key", new byte[] { 1, 2 });
+    // WHEN/THEN
+    then(actual).containsValue(new byte[] { 1, 2 });
+  }
+
+  @Test
+  void should_fail_if_array_values_have_different_content() {
+    // GIVEN
+    Map<String, byte[]> actual = singletonMap("key", new byte[] { 1, 2 });
+    byte[] expected = { 1, 3 };
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).containsValue(expected));
+    // THEN
+    then(assertionError).hasMessage(shouldContainValue(actual, expected).create());
+  }
+
   @ParameterizedTest
   @MethodSource({
       "unmodifiableMapsSuccessfulTestCases",

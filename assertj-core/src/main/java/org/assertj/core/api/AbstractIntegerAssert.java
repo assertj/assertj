@@ -95,25 +95,27 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
     return executeAssertion(() -> assertEqual(info, comparisonStrategy, actual, expected));
   }
 
-  /**
-   * Verifies that the actual value is equal to the given long.
-   * If the long value is not in [{@link Integer#MIN_VALUE}, {@link Integer#MAX_VALUE}], the assertion simply fails.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(1).isEqualTo(1L);
-   * assertThat(-1).isEqualTo(-1L);
-   *
-   * // assertions will fail:
-   * assertThat(1).isEqualTo(2L);
-   * assertThat(1).isEqualTo(-1L);</code></pre>
-   *
-   * @param expected the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not equal to the given one.
-   * @since 3.10.0
-   */
+  /// Verifies that the actual value is equal to the given long.
+  /// If the long value is not in the `int` range, the assertion simply fails.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(1).isEqualTo(1L);
+  /// assertThat(-1).isEqualTo(-1L);
+  ///
+  /// // assertions will fail:
+  /// assertThat(1).isEqualTo(2L);
+  /// assertThat(1).isEqualTo(-1L);
+  /// // 4294967296L is out of the int range, even though casting it to int gives 0
+  /// assertThat(0).isEqualTo(4294967296L);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not equal to the given one.
+  /// @since 3.10.0
   public SELF isEqualTo(long expected) {
     return executeAssertion(() -> {
       if (canBeCastToInt(expected)) {
@@ -146,6 +148,87 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
    */
   public SELF isNotEqualTo(int other) {
     return executeAssertion(() -> assertNotEqual(info, comparisonStrategy, actual, other));
+  }
+
+  /// Verifies that the actual value is not equal to the given long.
+  /// If the long value is not in the `int` range, the assertion passes for any non-null actual value.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(1).isNotEqualTo(2L);
+  /// // 4294967296L is out of the int range, even though casting it to int gives 0
+  /// assertThat(0).isNotEqualTo(4294967296L);
+  ///
+  /// // assertion will fail:
+  /// assertThat(1).isNotEqualTo(1L);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to the given one.
+  /// @since 3.28.0
+  public SELF isNotEqualTo(long other) {
+    return executeAssertion(() -> {
+      if (canBeCastToInt(other)) {
+        assertNotEqual(info, comparisonStrategy, actual, (int) other);
+      } else {
+        assertNotEqual(info, comparisonStrategy, actual, other);
+      }
+    });
+  }
+
+  /// Verifies that the actual value is the same instance as the given one, comparing **references** and not values.
+  ///
+  /// Primitive values are boxed before being compared.
+  /// Boxing the same value twice is only guaranteed to give the same instance for values between -128 and 127,
+  /// so the result depends on the value under test.
+  ///
+  /// Example:
+  /// ```java
+  /// // fails: same value but different references
+  /// assertThat(128).isSameAs(128);
+  ///
+  /// // passes: compares the values
+  /// assertThat(128).isEqualTo(128);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual and given values do not refer to the same instance.
+  /// @deprecated use [#isEqualTo(int)] to compare values.
+  ///             If you really need to compare [Integer] references, use [Assertions#assertThatObject(Object)].
+  @Override
+  @Deprecated
+  public SELF isSameAs(Object expected) {
+    return super.isSameAs(expected);
+  }
+
+  /// Verifies that the actual value is not the same instance as the given one, comparing **references** and not values.
+  ///
+  /// Primitive values are boxed before being compared.
+  /// Boxing the same value twice is only guaranteed to give the same instance for values between -128 and 127,
+  /// so the result depends on the value under test.
+  ///
+  /// Example:
+  /// ```java
+  /// // passes although the values are equal: different references
+  /// assertThat(128).isNotSameAs(128);
+  ///
+  /// // fails as expected: compares the values
+  /// assertThat(128).isNotEqualTo(128);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual and given values refer to the same instance.
+  /// @deprecated use [#isNotEqualTo(int)] to compare values.
+  ///             If you really need to compare [Integer] references, use [Assertions#assertThatObject(Object)].
+  @Override
+  @Deprecated
+  public SELF isNotSameAs(Object other) {
+    return super.isNotSameAs(other);
   }
 
   /** {@inheritDoc} */

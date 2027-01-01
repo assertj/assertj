@@ -55,20 +55,11 @@ class IterableAssert_flatExtracting_Test {
 
   private static final Function<CartoonCharacter, List<CartoonCharacter>> children = CartoonCharacter::getChildren;
 
-  @SuppressWarnings("deprecation")
-  private static final Function<CartoonCharacter, List<CartoonCharacter>> childrenExtractor = new Function<CartoonCharacter, List<CartoonCharacter>>() {
-    @Override
-    public List<CartoonCharacter> apply(CartoonCharacter input) {
-      return input.getChildren();
-    }
-  };
+  private static final Function<CartoonCharacter, List<CartoonCharacter>> childrenExtractor = CartoonCharacter::getChildren;
 
-  private final ThrowingFunction<CartoonCharacter, List<CartoonCharacter>> throwingExtractor = new ThrowingFunction<CartoonCharacter, List<CartoonCharacter>>() {
-    @Override
-    public List<CartoonCharacter> applyWithException(CartoonCharacter cartoonCharacter) throws Exception {
-      if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
-      return cartoonCharacter.getChildren();
-    }
+  private final ThrowingFunction<CartoonCharacter, List<CartoonCharacter>> throwingExtractor = cartoonCharacter -> {
+    if (cartoonCharacter.getChildren().isEmpty()) throw new Exception("no children");
+    return cartoonCharacter.getChildren();
   };
 
   @BeforeEach

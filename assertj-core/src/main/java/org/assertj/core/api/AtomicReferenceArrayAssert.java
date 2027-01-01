@@ -43,7 +43,6 @@ import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.function.Consumer;
@@ -1011,8 +1010,9 @@ public class AtomicReferenceArrayAssert<T>
    * @param expectedTypes the expected types
    * @return {@code this} assertion object.
    * @throws NullPointerException if the given type array is {@code null}.
-   * @throws AssertionError       if actual is {@code null}.
-   * @throws AssertionError       if the actual elements types don't exactly match the given ones (in the given order).
+   * @throws AssertionError if actual is {@code null}.
+   * @throws AssertionError if the actual elements types don't exactly match the given ones (in the given order).
+   * @since 3.20.0
    */
   @Override
   public AtomicReferenceArrayAssert<T> hasExactlyElementsOfTypes(Class<?>... expectedTypes) {
@@ -1823,7 +1823,6 @@ public class AtomicReferenceArrayAssert<T>
   }
 
   /**
-   * /**
    * Enable using a recursive field by field comparison strategy similar to {@link #usingRecursiveComparison()} but contrary to the latter <b>you can chain any iterable assertions after this method</b> (this is why this method exists).
    * <p>
    * This method uses the default {@link RecursiveComparisonConfiguration}, if you need to customize it use {@link #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)} instead.
@@ -1881,112 +1880,130 @@ public class AtomicReferenceArrayAssert<T>
     return usingRecursiveFieldByFieldElementComparator(new RecursiveComparisonConfiguration(info.representation()));
   }
 
-  /**
-   * Enable using a recursive field by field comparison strategy similar to {@link #usingRecursiveComparison()} but contrary to the latter <b>you can chain any iterable assertions after this method</b> (this is why this method exists).
-   * <p>
-   * The given {@link RecursiveComparisonConfiguration} is used to tweak the comparison behavior, for example by {@link RecursiveComparisonConfiguration#ignoreCollectionOrder(boolean) ignoring collection order}.
-   * <p>
-   * RecursiveComparisonConfiguration exposes a {@link RecursiveComparisonConfiguration.Builder builder} to ease setting the comparison behaviour,
-   * call {@link RecursiveComparisonConfiguration#builder() RecursiveComparisonConfiguration.builder()} to start building your configuration.
-   * <p>
-   * There are differences between this approach and {@link #usingRecursiveComparison()}:
-   * <ul>
-   *   <li>contrary to {@link RecursiveComparisonAssert}, you can chain any iterable assertions after this method.</li>
-   *   <li><b>no</b> comparators registered with {@link AbstractIterableAssert#usingComparatorForType(Comparator, Class)} will be used, you need to register them in the configuration object.</li>
-   *   <li>the assertion errors won't be as detailed as {@link RecursiveComparisonAssert#isEqualTo(Object)} which shows the field differences.</li>
-   * </ul>
-   * <p>
-   * This last point makes sense, take the {@link #contains(Object...)} assertion, it would not be relevant to report the differences of all the iterable's elements differing from the values to look for.
-   * <p>
-   * Example:
-   * <pre><code class='java'> public record Person(String name, boolean hasPhd) {}
-   *
-   * Person drSheldon = new Person("Sheldon Cooper", true);
-   * Person drLeonard = new Person("Leonard Hofstadter", true);
-   * Person drRaj = new Person("Raj Koothrappali", true);
-   *
-   * Person sheldon = new Person("Sheldon Cooper", false);
-   * Person leonard = new Person("Leonard Hofstadter", false);
-   * Person raj = new Person("Raj Koothrappali", false);
-   * Person howard = new Person("Howard Wolowitz", false);
-   *
-   * AtomicReferenceArray&lt;Object&gt; doctors = new AtomicReferenceArray&lt;&gt;(array(drSheldon, drLeonard, drRaj));
-   * AtomicReferenceArray&lt;Person&gt; people = new AtomicReferenceArray&lt;&gt;(array(sheldon, leonard, raj));
-   *
-   * RecursiveComparisonConfiguration configuration = RecursiveComparisonConfiguration.builder()
-   *                                                                                  .withIgnoredFields("hasPhd")
-   *                                                                                  .build();
-   *
-   * // assertion succeeds: as both lists contains equivalent items in order since we ignored the hasPhd field
-   * assertThat(doctors).usingRecursiveFieldByFieldElementComparator(configuration)
-   *                    .containsExactlyElementsOf(List.of(sheldon, leonard, raj));
-   *
-   * // assertion fails because leonard names are different.
-   *  Person misspelledLeonard = new Person("Leonard Ofstater", true);
-   * assertThat(doctors).usingRecursiveFieldByFieldElementComparator(configuration)
-   *                    .contains(leonard);
-   *
-   * // assertion fails because howard is missing and leonard is not expected.
-   * people = new AtomicReferenceArray&lt;&gt;(array(howard, sheldon, raj));
-   * assertThat(doctors).usingRecursiveFieldByFieldElementComparator(configuration)
-   *                    .containsExactlyInAnyOrderElementsOf(List.of(howard, sheldon, raj));</code></pre>
-   * <p>
-   * A detailed documentation for the recursive comparison is available here: <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>.
-   * <p>
-   * A point worth mentioning: <b>elements order does matter if the expected iterable is ordered</b>, for example comparing a {@code Set<Person>} to a {@code List<Person>} fails as {@code List} is ordered and {@code Set} is not.<br>
-   * The ordering can be ignored by calling {@link RecursiveComparisonAssert#ignoringCollectionOrder ignoringCollectionOrder} allowing ordered/unordered iterable comparison, note that {@link RecursiveComparisonAssert#ignoringCollectionOrder ignoringCollectionOrder} is applied recursively on any nested iterable fields, if this behavior is too generic,
-   * use the more fine-grained {@link RecursiveComparisonAssert#ignoringCollectionOrderInFields(String...) ignoringCollectionOrderInFields} or
-   * {@link RecursiveComparisonAssert#ignoringCollectionOrderInFieldsMatchingRegexes(String...) ignoringCollectionOrderInFieldsMatchingRegexes}.
-   *
-   * @param configuration the recursive comparison configuration.
-   * @return {@code this} assertion object.
-   * @see RecursiveComparisonConfiguration
-   * @since 3.20.0
-   */
+  /// Enable using a recursive field by field comparison strategy similar to [#usingRecursiveComparison()] but contrary to the
+  /// latter **you can chain any iterable assertions after this method** (this is why this method exists).
+  ///
+  /// The given [RecursiveComparisonConfiguration] is used to tweak the comparison behavior, for example by [ignoring collection
+  /// order][RecursiveComparisonConfiguration#ignoreCollectionOrder(boolean)].
+  ///
+  /// RecursiveComparisonConfiguration exposes a [builder][RecursiveComparisonConfiguration.Builder] to ease setting the comparison
+  /// behaviour,
+  /// call [RecursiveComparisonConfiguration.builder()][RecursiveComparisonConfiguration#builder()] to start building your
+  /// configuration.
+  ///
+  /// There are differences between this approach and [#usingRecursiveComparison()]:
+  ///
+  /// - contrary to [RecursiveComparisonAssert], you can chain any iterable assertions after this method.
+  /// - **no** comparators registered with [AbstractIterableAssert#usingComparatorForType(Comparator, Class)] will be used, you
+  ///   need to register them in the configuration object.
+  /// - the assertion errors won't be as detailed as [RecursiveComparisonAssert#isEqualTo(Object)] which shows the field
+  ///   differences.
+  ///
+  /// This last point makes sense, take the [#contains(Object...)] assertion, it would not be relevant to report the differences of
+  /// all the iterable's elements differing from the values to look for.
+  ///
+  /// Example:
+  ///
+  /// ```java
+  /// public record Person(String name, boolean hasPhd) {
+  /// }
+  ///
+  /// Person drSheldon = new Person("Sheldon Cooper", true);
+  /// Person drLeonard = new Person("Leonard Hofstadter", true);
+  /// Person drRaj = new Person("Raj Koothrappali", true);
+  ///
+  /// Person sheldon = new Person("Sheldon Cooper", false);
+  /// Person leonard = new Person("Leonard Hofstadter", false);
+  /// Person raj = new Person("Raj Koothrappali", false);
+  /// Person howard = new Person("Howard Wolowitz", false);
+  ///
+  /// AtomicReferenceArray<Object> doctors = new AtomicReferenceArray<>(array(drSheldon, drLeonard, drRaj));
+  /// AtomicReferenceArray<Person> people = new AtomicReferenceArray<>(array(sheldon, leonard, raj));
+  ///
+  /// RecursiveComparisonConfiguration configuration = RecursiveComparisonConfiguration.builder()
+  ///                                                                                  .withIgnoredFields("hasPhd")
+  ///                                                                                  .build();
+  ///
+  /// // assertion succeeds: as both lists contains equivalent items in order since we ignored the hasPhd field
+  /// assertThat(doctors).usingRecursiveFieldByFieldElementComparator(configuration)
+  ///                    .containsExactlyElementsOf(List.of(sheldon, leonard, raj));
+  ///
+  /// // assertion fails because leonard names are different.
+  /// Person misspelledLeonard = new Person("Leonard Ofstater", true);
+  /// assertThat(doctors).usingRecursiveFieldByFieldElementComparator(configuration)
+  ///                    .contains(leonard);
+  ///
+  /// // assertion fails because howard is missing and leonard is not expected.
+  /// people = new AtomicReferenceArray<>(array(howard, sheldon, raj));
+  /// assertThat(doctors).usingRecursiveFieldByFieldElementComparator(configuration)
+  ///                    .containsExactlyInAnyOrderElementsOf(List.of(howard, sheldon, raj));
+  /// ```
+  /// See [RecursiveComparisonAssert#isEqualTo(Object)] for recursive comparison details.
+  ///
+  /// A point worth mentioning: **elements order does matter if the expected iterable is ordered**, for example comparing a
+  /// `Set<Person>` to a `List<Person>` fails as `List` is ordered and `Set` is not. The ordering can be ignored by calling
+  /// [ignoringCollectionOrder][RecursiveComparisonAssert#ignoringCollectionOrder] allowing ordered/unordered iterable comparison,
+  /// note that [ignoringCollectionOrder][RecursiveComparisonAssert#ignoringCollectionOrder] is applied recursively on any nested
+  /// iterable fields, if this behavior is too generic,
+  /// use the more fine-grained
+  /// [ignoringCollectionOrderInFields][RecursiveComparisonAssert#ignoringCollectionOrderInFields(String...)] or
+  /// [ignoringCollectionOrderInFieldsMatchingRegexes][RecursiveComparisonAssert#ignoringCollectionOrderInFieldsMatchingRegexes(String...)].
+  ///
+  /// @param configuration the recursive comparison configuration.
+  ///
+  /// @return `this` assertion object.
+  /// @see RecursiveComparisonConfiguration
+  /// @since 3.20.0
   public AtomicReferenceArrayAssert<T> usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration configuration) {
     return usingElementComparator(new ConfigurableRecursiveFieldByFieldComparator(configuration));
   }
 
-  /**
-   * The assertions chained after this method will use a recursive field by field comparison on the given fields (including
-   * inherited fields) instead of relying on the element <code>equals</code> method.
-   * This is handy when the element <code>equals</code> method is not overridden or implemented as you expect.
-   * <p>
-   * Nested fields are supported and are expressed like: {@code name.first}
-   * <p>
-   * The comparison is <b>recursive</b>: elements are compared field by field, if a field type has fields they are also compared
-   * field by field (and so on).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Player derrickRose = new Player(new Name("Derrick", "Rose"), "Chicago Bulls");
-   * derrickRose.nickname = new Name("Crazy", "Dunks");
-   *
-   * Player jalenRose = new Player(new Name("Jalen", "Rose"), "Chicago Bulls");
-   * jalenRose.nickname = new Name("Crazy", "Defense");
-   *
-   * // assertion succeeds as all compared fields match
-   * assertThat(atomicArray(derrickRose)).usingRecursiveFieldByFieldElementComparatorOnFields("name.last", "team", "nickname.first")
-   *                                     .contains(jalenRose);
-   *
-   * // assertion fails, name.first values differ
-   * assertThat(atomicArray(derrickRose)).usingRecursiveFieldByFieldElementComparatorOnFields("name")
-   *                                     .contains(jalenRose);</code></pre>
-   * <p>
-   * This method is actually a shortcut of {@link #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)}
-   * with a configuration comparing only the given fields, the previous example can be written as:
-   * <pre><code class='java'> RecursiveComparisonConfiguration configuration = RecursiveComparisonConfiguration.builder()
-   *                                                                                  .withComparedFields("name.last", "team", "nickname.first")
-   *                                                                                  .build();
-   *
-   * assertThat(atomicArray(derrickRose)).usingRecursiveFieldByFieldElementComparator(configuration)
-   *                                     .contains(jalenRose);</code></pre>
-   * The recursive comparison is documented here: <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
-   * @param fields the field names to exclude in the elements comparison.
-   * @return {@code this} assertion object.
-   * @see #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)
-   * @see <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
-   * @since 3.20.0
-   */
+  /// The assertions chained after this method will use a recursive field by field comparison on the given fields (including
+  /// inherited fields) instead of relying on the element `equals` method.
+  /// This is handy when the element `equals` method is not overridden or implemented as you expect.
+  ///
+  /// Nested fields are supported and are expressed like: `name.first`
+  ///
+  /// The comparison is **recursive**: elements are compared field by field, if a field type has fields they are also compared
+  /// field by field (and so on).
+  ///
+  /// Example:
+  ///
+  /// ```java
+  /// Player derrickRose = new Player(new Name("Derrick", "Rose"), "Chicago Bulls");
+  /// derrickRose.nickname = new Name("Crazy", "Dunks");
+  ///
+  /// Player jalenRose = new Player(new Name("Jalen", "Rose"), "Chicago Bulls");
+  /// jalenRose.nickname = new Name("Crazy", "Defense");
+  ///
+  /// // assertion succeeds as all compared fields match
+  /// assertThat(atomicArray(derrickRose)).usingRecursiveFieldByFieldElementComparatorOnFields("name.last", "team",
+  ///                                                                                          "nickname.first")
+  ///                                     .contains(jalenRose);
+  ///
+  /// // assertion fails, name.first values differ
+  /// assertThat(atomicArray(derrickRose)).usingRecursiveFieldByFieldElementComparatorOnFields("name")
+  ///                                     .contains(jalenRose);
+  /// ```
+  /// This method is actually a shortcut of
+  /// [#usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)] with a configuration
+  /// comparing only the given fields, the previous example can be written as:
+  ///
+  /// ```java
+  /// RecursiveComparisonConfiguration configuration = RecursiveComparisonConfiguration.builder()
+  ///                                                                                  .withComparedFields("name.last", "team",
+  ///                                                                                                      "nickname.first")
+  ///                                                                                  .build();
+  ///
+  /// assertThat(atomicArray(derrickRose)).usingRecursiveFieldByFieldElementComparator(configuration)
+  ///                                     .contains(jalenRose);
+  /// ```
+  /// See [RecursiveComparisonAssert#isEqualTo(Object)] for recursive comparison details.
+  ///
+  /// @param fields the field names to include in the elements comparison.
+  /// @return `this` assertion object.
+  /// @see #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)
+  /// @since 3.20.0
   @CheckReturnValue
   public AtomicReferenceArrayAssert<T> usingRecursiveFieldByFieldElementComparatorOnFields(String... fields) {
     RecursiveComparisonConfiguration recursiveComparisonConfiguration = RecursiveComparisonConfiguration.builder()
@@ -1995,46 +2012,51 @@ public class AtomicReferenceArrayAssert<T>
     return usingRecursiveFieldByFieldElementComparator(recursiveComparisonConfiguration);
   }
 
-  /**
-   * The assertions chained after this method will use a recursive field by field comparison on all fields (including inherited
-   * fields) <b>except</b> the given ones instead of relying on the element <code>equals</code> method.
-   * This is handy when the element <code>equals</code> method is not overridden or implemented as you expect.
-   * <p>
-   * Nested fields are supported and are expressed like: {@code name.first}
-   * <p>
-   * The comparison is <b>recursive</b>: elements are compared field by field, if a field type has fields they are also compared
-   * field by field (and so on).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Player derrickRose = new Player(new Name("Derrick", "Rose"), "Chicago Bulls");
-   * derrickRose.nickname = new Name("Crazy", "Dunks");
-   *
-   * Player jalenRose = new Player(new Name("Jalen", "Rose"), "Chicago Bulls");
-   * jalenRose.nickname = new Name("Crazy", "Defense");
-   *
-   * // assertion succeeds
-   * assertThat(atomicArray(derrickRose)).usingRecursiveFieldByFieldElementComparatorIgnoringFields("name.first", "nickname.last")
-   *                                     .contains(jalenRose);
-   *
-   * // assertion fails, names are ignored but nicknames are not and nickname.last values differ
-   * assertThat(atomicArray(derrickRose)).usingRecursiveFieldByFieldElementComparatorIgnoringFields("name")
-   *                                     .contains(jalenRose);</code></pre>
-   * <p>
-   * This method is actually a shortcut of {@link #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)}
-   * with a configuration ignoring the given fields, the previous example can be written as:
-   * <pre><code class='java'> RecursiveComparisonConfiguration configuration = RecursiveComparisonConfiguration.builder()
-   *                                                                                  .withIgnoredFields("name.first", "nickname.last")
-   *                                                                                  .build();
-   *
-   * assertThat(atomicArray(derrickRose)).usingRecursiveFieldByFieldElementComparator(configuration)
-   *                                     .contains(jalenRose);</code></pre>
-   * The recursive comparison is documented here: <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
-   * @param fields the field names to exclude in the elements comparison.
-   * @return {@code this} assertion object.
-   * @see #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)
-   * @see <a href="https://assertj.github.io/doc/#assertj-core-recursive-comparison">https://assertj.github.io/doc/#assertj-core-recursive-comparison</a>
-   * @since 3.20.0
-   */
+  /// The assertions chained after this method will use a recursive field by field comparison on all fields (including inherited
+  /// fields) **except** the given ones instead of relying on the element `equals` method.
+  /// This is handy when the element `equals` method is not overridden or implemented as you expect.
+  ///
+  /// Nested fields are supported and are expressed like: `name.first`
+  ///
+  /// The comparison is **recursive**: elements are compared field by field, if a field type has fields they are also compared
+  /// field by field (and so on).
+  ///
+  /// Example:
+  ///
+  /// ```java
+  /// Player derrickRose = new Player(new Name("Derrick", "Rose"), "Chicago Bulls");
+  /// derrickRose.nickname = new Name("Crazy", "Dunks");
+  ///
+  /// Player jalenRose = new Player(new Name("Jalen", "Rose"), "Chicago Bulls");
+  /// jalenRose.nickname = new Name("Crazy", "Defense");
+  ///
+  /// // assertion succeeds
+  /// assertThat(atomicArray(derrickRose)).usingRecursiveFieldByFieldElementComparatorIgnoringFields("name.first", "nickname.last")
+  ///                                     .contains(jalenRose);
+  ///
+  /// // assertion fails, names are ignored but nicknames are not and nickname.last values differ
+  /// assertThat(atomicArray(derrickRose)).usingRecursiveFieldByFieldElementComparatorIgnoringFields("name")
+  ///                                     .contains(jalenRose);
+  /// ```
+  /// This method is actually a shortcut of
+  /// [#usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)] with a configuration ignoring
+  /// the given fields, the previous example can be written as:
+  ///
+  /// ```java
+  /// RecursiveComparisonConfiguration configuration = RecursiveComparisonConfiguration.builder()
+  ///                                                                                  .withIgnoredFields("name.first",
+  ///                                                                                                     "nickname.last")
+  ///                                                                                  .build();
+  ///
+  /// assertThat(atomicArray(derrickRose)).usingRecursiveFieldByFieldElementComparator(configuration)
+  ///                                     .contains(jalenRose);
+  /// ```
+  /// See [RecursiveComparisonAssert#isEqualTo(Object)] for recursive comparison details.
+  ///
+  /// @param fields the field names to exclude in the elements comparison.
+  /// @return `this` assertion object.
+  /// @see #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)
+  /// @since 3.20.0
   @CheckReturnValue
   public AtomicReferenceArrayAssert<T> usingRecursiveFieldByFieldElementComparatorIgnoringFields(String... fields) {
     RecursiveComparisonConfiguration recursiveComparisonConfiguration = RecursiveComparisonConfiguration.builder()
@@ -2208,48 +2230,58 @@ public class AtomicReferenceArrayAssert<T>
     return new ObjectArrayAssert<>(result).withAssertionState(myself).as(description);
   }
 
-  /**
-   * Extract the values from the array's elements by applying an extracting function on them. The returned
-   * array becomes a new object under test.
-   * <p>
-   * It allows to test values from the elements in safer way than by using {@link #extracting(String)}, as it
-   * doesn't utilize introspection.
-   * <p>
-   * Let's take a look an example:
-   * <pre><code class='java'> // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
-   * // they can be public field or properties, both can be extracted.
-   * AtomicReferenceArray&lt;TolkienCharacter&gt; fellowshipOfTheRing = new AtomicReferenceArray&lt;&gt;(new TolkienCharacter[]{
-   *   new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT),
-   *   new TolkienCharacter(&quot;Sam&quot;, 38, HOBBIT),
-   *   new TolkienCharacter(&quot;Gandalf&quot;, 2020, MAIA),
-   *   new TolkienCharacter(&quot;Legolas&quot;, 1000, ELF),
-   *   new TolkienCharacter(&quot;Pippin&quot;, 28, HOBBIT),
-   *   new TolkienCharacter(&quot;Gimli&quot;, 139, DWARF),
-   *   new TolkienCharacter(&quot;Aragorn&quot;, 87, MAN,
-   *   new TolkienCharacter(&quot;Boromir&quot;, 37, MAN)
-   * };
-   *
-   *
-   * // this extracts the race
-   * Function&lt;TolkienCharacter, Race&gt; race = new Function&lt;TolkienCharacter, Race&gt;() {
-   *    {@literal @}Override
-   *    public Race extract(TolkienCharacter input) {
-   *        return input.getRace();
-   *    }
-   * }
-   *
-   * // fellowship has hobbits, right, my presioussss?
-   * assertThat(fellowshipOfTheRing).extracting(race).contains(HOBBIT);</code></pre>
-   * <p>
-   * Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
-   * test, for example if it's a {@link HashSet}, you won't be able to make any assumptions on the extracted values
-   * order.
-   *
-   * @param <U>       the extracted values type
-   * @param extractor the object transforming input object to desired one
-   * @return a new assertion object whose object under test is the list of values extracted
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Extract the values from the array's elements by applying an extracting function on them. The returned
+  /// array becomes a new object under test.
+  ///
+  /// It allows to test values from the elements in safer way than by using [#extracting(String)], as it
+  /// doesn't utilize introspection.
+  ///
+  /// Let's take a look an example:
+  /// ```java
+  /// // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
+  /// // they can be public field or properties, both can be extracted.
+  /// AtomicReferenceArray<TolkienCharacter> fellowshipOfTheRing = new AtomicReferenceArray<>(new TolkienCharacter[]{
+  ///   new TolkienCharacter("Frodo", 33, HOBBIT),
+  ///   new TolkienCharacter("Sam", 38, HOBBIT),
+  ///   new TolkienCharacter("Gandalf", 2020, MAIA),
+  ///   new TolkienCharacter("Legolas", 1000, ELF),
+  ///   new TolkienCharacter("Pippin", 28, HOBBIT),
+  ///   new TolkienCharacter("Gimli", 139, DWARF),
+  ///   new TolkienCharacter("Aragorn", 87, MAN,
+  ///   new TolkienCharacter("Boromir", 37, MAN)
+  /// };
+  ///
+  ///
+  /// // this extracts the race
+  /// Function<TolkienCharacter, Race> race = new Function<TolkienCharacter, Race>() {
+  ///    @Override
+  ///    public Race extract(TolkienCharacter input) {
+  ///        return input.getRace();
+  ///    }
+  /// }
+  ///
+  /// // fellowship has hobbits, right, my presioussss?
+  /// assertThat(fellowshipOfTheRing).extracting(race).contains(HOBBIT);
+  /// ```
+  ///
+  /// Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
+  /// test, for example if it's a [java.util.HashSet], you won't be able to make any assumptions on the extracted values
+  /// order.
+  ///
+  /// **Extractors returning a wildcard-parameterized type**
+  ///
+  /// Extractors returning a type with wildcards, such as `Class<?>`, are subject to the same limitation described in
+  /// [AbstractIterableAssert#extracting(Function)], which can be worked around by specifying `U` explicitly, e.g.
+  /// `.<Class<?>> extracting(Object::getClass)`.
+  ///
+  /// This overload is planned for removal in AssertJ 4.0, but is not deprecated in 3.x because the compiler's
+  /// overload resolution favors this one over [#extracting(Function)] for lambdas and method references, even when
+  /// they do not throw checked exceptions.
+  ///
+  /// @param <U> the extracted values type
+  /// @param extractor the object transforming input object to desired one
+  /// @return a new assertion object whose object under test is the list of values extracted
+  /// @since 2.7.0 / 3.7.0
   @CheckReturnValue
   public <U> ObjectArrayAssert<U> extracting(Function<? super T, U> extractor) {
     U[] extracted = FieldsOrPropertiesExtractor.extract(array, extractor);

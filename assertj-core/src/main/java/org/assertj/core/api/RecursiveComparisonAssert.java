@@ -36,7 +36,6 @@ import org.assertj.core.api.recursive.comparison.RecursiveComparisonIntrospectio
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.TypeComparators;
 import org.assertj.core.util.DualClass;
-import org.assertj.core.util.introspection.IntrospectionError;
 
 /**
  * Assertions comparing object graphs recursively.
@@ -61,103 +60,117 @@ public class RecursiveComparisonAssert<SELF extends RecursiveComparisonAssert<SE
     this.recursiveComparisonDifferenceCalculator = new RecursiveComparisonDifferenceCalculator();
   }
 
-  /**
-   * Asserts that the object under test (actual) is equal to the given object when compared field by field recursively (including
-   * inherited fields are included in the comparison). If the comparison fails it will report all the differences found and which
-   * effective {@link RecursiveComparisonConfiguration} was used to help users understand the failure.
-   * <p>
-   * This is typically useful when actual's {@code equals} was not overridden.
-   * <p>
-   * The comparison is <b>not symmetrical</b> since it is <b>limited to actual's fields</b>, the algorithm gather all actual's fields
-   * and then compare them to the corresponding expected's fields.<br>
-   * It is then possible for the expected object to have more fields than actual which is handy when comparing a base type to a subtype.
-   * <p>
-   * <strong>Strict/lenient recursive comparison</strong>
-   * <p>
-   * By default, the objects to compare can be of different types but must have the same properties/fields. For example if object under test has a {@code work} field of type {@code Address},
-   * the expected object to compare the object under test to must also have one, but it can of a different type like {@code AddressDto}.
-   * <p>
-   * It is possible to enforce strict type checking by calling {@link #withStrictTypeChecking()} and make the comparison fail whenever the compared objects or their fields do not have the same type.<br>
-   * For example if actual is an {@code Animal} and expected a {@code Dog}, they are considered different in strict type checking mode even if they have the same field values.
-   * <p>
-   * <strong>Ignoring null fields in the recursive comparison</strong>
-   * <p>
-   * When an object is partially populated, it can still be interesting to see if its populated values are correct against a fully populated object.
-   * <p>
-   * This possible by calling {@link #ignoringActualNullFields()} before {@link #isEqualTo(Object) isEqualTo}
-   * but bear in mind that <b>only actual null fields are ignored</b>, said otherwise the expected object null fields are used in the comparison.
-   * <p>
-   * <strong>Recursive comparison use of overridden {@code equals} methods</strong>
-   * <p>
-   * By default, the recursive comparison is <b>not</b> applied on fields whose classes have overridden the {@code equals} method,
-   * concretely it means {@code equals} is used to compare these fields instead of keeping on applying the recursive comparison.
-   * The rationale is that if a class has redefined {@code equals} then it should be used to compare instances unless having a good reason.
-   * <p>
-   * It is possible though to change this behavior and force recursive comparison by calling any of these methods (but before calling {@code isEqualTo} otherwise this has no effect!):
-   * <ol>
-   * <li> {@link #ignoringOverriddenEqualsForTypes(Class...)} Any fields of these classes are compared recursively</li>
-   * <li> {@link #ignoringOverriddenEqualsForFields(String...)} Any given fields are compared recursively</li>
-   * <li> {@link #ignoringOverriddenEqualsForFieldsMatchingRegexes(String...)} Any fields matching one of these regexes are compared recursively</li>
-   * <li> {@link #ignoringAllOverriddenEquals()} except for java types, all fields are compared field by field recursively.</li>
-   * </ol>
-   * <strong>Recursive comparison and cycles</strong>
-   * <p>
-   * The recursive comparison handles cycles.
-   * <p>
-   * <strong>Comparator used in the recursive comparison</strong>
-   * <p>
-   * By default {@code floats} are compared with a precision of 1.0E-6 and {@code doubles} with 1.0E-15.
-   * <p>
-   * You can specify a custom comparator or equals BiPredicate per (nested) fields or type with the methods below (but before calling {@code isEqualTo} otherwise this has no effect!):
-   * <ol>
-   * <li> {@link #withEqualsForType(BiPredicate, Class)} for a given type</li>
-   * <li> {@link #withEqualsForFields(BiPredicate, String...)} for one or multiple fields</li>
-   * <li> {@link #withComparatorForType(Comparator, Class)} for a given type</li>
-   * <li> {@link #withComparatorForFields(Comparator, String...)} for one or multiple fields</li>
-   * </ol>
-   * <p>
-   * Note that field comparators always take precedence over type comparators.
-   * <p>
-   * <strong>Example</strong>
-   * <p>
-   * Here is a basic example with a default {@link RecursiveComparisonConfiguration}, you can find other examples for each of the methods changing the recursive comparison behavior
-   * like {@link #ignoringFields(String...)}.
-   * <pre><code class='java'> class Person {
-   *   String name;
-   *   double height;
-   *   Home home = new Home();
-   * }
-   *
-   * class Home {
-   *   Address address = new Address();
-   *   Date ownedSince;
-   * }
-   *
-   * class Address {
-   *   int number;
-   *   String street;
-   * }
-   *
-   * Person sherlock = new Person("Sherlock", 1.80);
-   * sherlock.home.ownedSince = new Date(123);
-   * sherlock.home.address.street = "Baker Street";
-   * sherlock.home.address.number = 221;
-   *
-   * Person sherlock2 = new Person("Sherlock", 1.80);
-   * sherlock2.home.ownedSince = new Date(123);
-   * sherlock2.home.address.street = "Baker Street";
-   * sherlock2.home.address.number = 221;
-   *
-   * // assertion succeeds as the data of both objects are the same.
-   * assertThat(sherlock).usingRecursiveComparison()
-   *                     .isEqualTo(sherlock2);</code></pre>
-   *
-   * @param expected the object to compare {@code actual} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual object is {@code null}.
-   * @throws AssertionError if the actual and the given objects are not deeply equal property/field by property/field.
-   * @throws IntrospectionError if one property/field to compare cannot be found.
-   */
+  /// Asserts that the object under test (actual) is equal to the given object when compared field by field recursively,
+  /// including inherited fields. On failure, reports the differences and the effective
+  /// [RecursiveComparisonConfiguration].
+  ///
+  /// This is typically useful when actual's `equals` was not overridden.
+  ///
+  /// The comparison is **not symmetrical** since it is **limited to actual's fields**, the algorithm gather all actual's fields
+  /// and then compare them to the corresponding expected's fields.
+  ///
+  /// It is then possible for the expected object to have more fields than actual which is handy when comparing a base
+  /// type to a subtype.
+  /// The default introspection strategy discovers fields on the actual object. For each field it resolves the value using
+  /// a getter first, then the field, and finally a matching map key when applicable. Bare-name property methods can be
+  /// enabled with [Assertions#setExtractBareNamePropertyMethods(boolean)]. Use
+  /// [#withIntrospectionStrategy(RecursiveComparisonIntrospectionStrategy)] to customize discovery and value
+  /// resolution.
+  /// **Strict/lenient recursive comparison**
+  ///
+  /// By default, the objects to compare can be of different types but must have the same properties/fields. For example if object
+  /// under test has a `work` field of type `Address`,
+  /// the expected object to compare the object under test to must also have one, but it can of a different type like `AddressDto`.
+  ///
+  /// It is possible to enforce strict type checking by calling [#withStrictTypeChecking()] and make the comparison
+  /// fail whenever the compared objects or their fields do not have the same type.
+  ///
+  /// For example if actual is an `Animal` and expected a `Dog`, they are considered different in strict type checking
+  /// mode even if they have the same field values.
+  ///
+  /// **Ignoring null fields in the recursive comparison**
+  ///
+  /// When an object is partially populated, it can still be interesting to see if its populated values are correct against a fully
+  /// populated object.
+  ///
+  /// Call [#ignoringActualNullFields()] to ignore actual null fields, or [#ignoringExpectedNullFields()] to
+  /// ignore expected null fields. [#ignoringActualEmptyOptionalFields()] ignores empty actual optionals, including
+  /// primitive optionals; it does not ignore empty expected optionals. Fields can also be excluded by
+  /// [name][#ignoringFields(String...)], [pattern][#ignoringFieldsMatchingRegexes(String...)] or
+  /// [type][#ignoringFieldsOfTypes(Class...)].
+  ///
+  /// **Recursive comparison use of overridden `equals` methods**
+  ///
+  /// By default, fields are compared recursively even when their classes override `equals`. Java types are compared
+  /// using their equals methods. Call [#usingOverriddenEquals()] before the assertion to use overridden equals
+  /// methods for other types as well. After enabling them, [#ignoringOverriddenEqualsForTypes(Class...)],
+  /// [#ignoringOverriddenEqualsForFields(String...)] and
+  /// [#ignoringOverriddenEqualsForFieldsMatchingRegexes(String...)] can restore recursive comparison for specific
+  /// types or fields; [#ignoringAllOverriddenEquals()] restores the default.
+  ///
+  /// **Recursive comparison and cycles**
+  ///
+  /// The recursive comparison handles cycles.
+  ///
+  /// **Comparator used in the recursive comparison**
+  ///
+  /// By default `floats` are compared with a precision of 1.0E-6 and `doubles` with 1.0E-15.
+  ///
+  /// You can specify a custom comparator or equals BiPredicate per (nested) fields or type with the methods below (but
+  /// before calling `isEqualTo` otherwise this has no effect!):
+  ///
+  /// - [#withEqualsForType(BiPredicate, Class)] for a given type
+  /// - [#withEqualsForFields(BiPredicate, String...)] for one or multiple fields
+  /// - [#withComparatorForType(Comparator, Class)] for a given type
+  /// - [#withComparatorForFields(Comparator, String...)] for one or multiple fields
+  ///
+  /// Note that field comparators always take precedence over type comparators. Failure messages can likewise be
+  /// customized by [field][#withErrorMessageForFields(String, String...)] or
+  /// [type][#withErrorMessageForType(String, Class)]; field messages take precedence.
+  ///
+  /// **Example**
+  ///
+  /// Here is a basic example with a default [RecursiveComparisonConfiguration], you can find other examples for each of the
+  /// methods changing the recursive comparison behavior
+  /// like [#ignoringFields(String...)].
+  ///
+  /// ```java
+  /// class Person {
+  ///   String name;
+  ///   double height;
+  ///   Home home = new Home();
+  /// }
+  ///
+  /// class Home {
+  ///   Address address = new Address();
+  ///   Date ownedSince;
+  /// }
+  ///
+  /// class Address {
+  ///   int number;
+  ///   String street;
+  /// }
+  ///
+  /// Person sherlock = new Person("Sherlock", 1.80);
+  /// sherlock.home.ownedSince = new Date(123);
+  /// sherlock.home.address.street = "Baker Street";
+  /// sherlock.home.address.number = 221;
+  ///
+  /// Person sherlock2 = new Person("Sherlock", 1.80);
+  /// sherlock2.home.ownedSince = new Date(123);
+  /// sherlock2.home.address.street = "Baker Street";
+  /// sherlock2.home.address.number = 221;
+  ///
+  /// // assertion succeeds as the data of both objects are the same.
+  /// assertThat(sherlock).usingRecursiveComparison()
+  ///                     .isEqualTo(sherlock2);
+  /// ```
+  ///
+  /// @param expected the object to compare `actual` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual object is `null`.
+  /// @throws AssertionError if the actual and the given objects are not deeply equal property/field by property/field.
+  /// @throws org.assertj.core.util.introspection.IntrospectionError if one property/field to compare cannot be found.
   @Override
   public SELF isEqualTo(Object expected) {
     return executeAssertion(() -> {

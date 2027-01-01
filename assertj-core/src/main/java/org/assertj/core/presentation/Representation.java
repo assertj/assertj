@@ -17,42 +17,44 @@ package org.assertj.core.presentation;
 
 import java.util.ServiceLoader;
 
-import org.assertj.core.api.Assertions;
-import org.assertj.core.configuration.Configuration;
-
-/**
- * Controls the formatting (String representation) of types in assertion error messages.
- * <p>
- * There are several ways to replace the {@link StandardRepresentation} as the default {@link Representation}:
- * <ul>
- * <li>call {@link Assertions#useRepresentation(Representation)}, from this point all assertions will use the given representation.</li>
- * <li>use a {@link Configuration} overriding the default representation specified with {@link Configuration#representation()} as explained <a href="https://assertj.github.io/doc/#automatic-configuration-discovery">here</a>.</li>
- * <li>register a representation as a service discovered at program startup.</li>
- * </ul>
- * <p>
- * The advantage of registering a representation (or a  configuration overriding the default representation) is that you don't need to do anything in your tests,
- * the java runtime will discover it and AssertJ will use it but it requires a bit more work than a simple call to {@link Assertions#useRepresentation(Representation)}.
- * <p>
- * Note that a {@link Configuration} overriding the default representation takes precedence over any registered representation.
- * <p>
- * To register a {@link Representation}, you need to do several things:
- * <ul>
- * <li>create a file named {@code org.assertj.core.presentation.Representation} file in META-INF/services directory</li>
- * <li>put the fully qualified class name of your {@link Representation} in it</li>
- * <li>make sure {@code META-INF/services/org.assertj.core.presentation.Representation} is in the runtime classpath, usually putting it in {@code src/test/resources} is enough</li>
- * </ul>
- * <p>
- * The <a href="https://github.com/assertj/assertj-examples/tree/main/assertions-examples">assertj-examples</a> project provides a working example of registering a custom representation.
- * <p>
- * Registering a representation has been introduced in AssertJ 2.9.0/3.9.0.
- * <p>
- * Since 3.22.0, AssertJ can load multiples representations from the classpath, the idea behind is that different domain-specific libraries would be able to
- * independently register representations for their respective domain. AssertJ aggregate them in a {@link CompositeRepresentation} which loops over
- * the different representations and use the first non null representation value of the variable to display. If multiples representations overlap the highest priority one wins (see {@link #getPriority()}).
- * The {@link StandardRepresentation} is the fallback option when all the registered representations returned a null representation of the value to display (meaning they did not know how to represent the value).
- *
- * @author Mariusz Smykula
- */
+/// Controls the formatting (String representation) of types in assertion error messages.
+///
+/// There are several ways to replace the [StandardRepresentation] as the default [Representation]:
+///
+/// - call [org.assertj.core.api.Assertions#useRepresentation(Representation)], from this point all assertions will use the given
+///   representation.
+/// - use a [org.assertj.core.configuration.Configuration] overriding the default representation specified with
+///   [org.assertj.core.configuration.Configuration#representation()].
+/// - register a representation as a service discovered at program startup.
+///
+/// The advantage of registering a representation (or a configuration overriding the default representation) is that you don't need
+/// to do anything in your tests,
+/// the java runtime will discover it and AssertJ will use it but it requires a bit more work than a simple call to
+/// [org.assertj.core.api.Assertions#useRepresentation(Representation)].
+///
+/// Note that a [org.assertj.core.configuration.Configuration] overriding the default representation takes
+/// precedence over any registered representation.
+///
+/// To register a [Representation], you need to do several things:
+///
+/// - create a file named `org.assertj.core.presentation.Representation` file in META-INF/services directory
+/// - put the fully qualified class name of your [Representation] in it
+/// - make sure `META-INF/services/org.assertj.core.presentation.Representation` is in the runtime classpath, usually putting it in
+///   `src/test/resources` is enough
+///
+/// The [assertj-examples](https://github.com/assertj/assertj-examples/tree/main/assertions-examples) project provides a working
+/// example of registering a custom representation.
+///
+/// Registering a representation has been introduced in AssertJ 2.9.0/3.9.0.
+///
+/// Since 3.22.0, AssertJ can load multiple representations from the classpath. The idea is that different domain-specific
+/// libraries can independently register representations for their respective domain. AssertJ aggregates them in a
+/// [CompositeRepresentation] which loops over the different representations and uses the first non-null representation value
+/// of the variable to display. If multiple representations overlap, the highest priority one wins (see [#getPriority()]).
+/// The [StandardRepresentation] is the fallback option when all the registered representations returned a null representation of
+/// the value to display (meaning they did not know how to represent the value).
+///
+/// @author Mariusz Smykula
 public interface Representation {
 
   /** Default representation priority. */

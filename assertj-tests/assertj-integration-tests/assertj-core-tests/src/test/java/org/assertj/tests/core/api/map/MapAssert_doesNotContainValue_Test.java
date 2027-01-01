@@ -73,6 +73,25 @@ class MapAssert_doesNotContainValue_Test {
     then(assertionError).hasMessage(shouldNotContainValue(map, "Value").create());
   }
 
+  @Test
+  void should_fail_if_an_array_value_has_the_same_content() {
+    // GIVEN
+    Map<String, byte[]> actual = singletonMap("key", new byte[] { 1, 2 });
+    byte[] value = { 1, 2 };
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).doesNotContainValue(value));
+    // THEN
+    then(assertionError).hasMessage(shouldNotContainValue(actual, value).create());
+  }
+
+  @Test
+  void should_pass_if_array_values_have_different_content() {
+    // GIVEN
+    Map<String, byte[]> actual = singletonMap("key", new byte[] { 1, 2 });
+    // WHEN/THEN
+    then(actual).doesNotContainValue(new byte[] { 1, 3 });
+  }
+
   @ParameterizedTest
   @MethodSource({
       "unmodifiableMapsSuccessfulTestCases",
