@@ -28,7 +28,7 @@ import java.util.Objects;
 /// @param <T> the type of the offset value.
 public final class Offset<T extends Number> {
 
-  /** The offset value. */
+  /// The offset value.
   public final T value;
   /// When |actual-expected|=offset and strict is true the assertThat(actual).isCloseTo(expected, offset); assertion
   /// will fail.

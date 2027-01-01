@@ -27,9 +27,9 @@ import java.util.Objects;
 /// @param <V> the type of the value of this entry.
 public final class MapEntry<K, V> implements Map.Entry<K, V> {
 
-  /** The entry key. */
+  /// The entry key.
   public final K key;
-  /** The entry value. */
+  /// The entry value.
   public final V value;
 
   /// Creates a new [MapEntry].

@@ -24,12 +24,10 @@ import java.time.temporal.TemporalUnit;
 /// @since 3.7.0
 public class TemporalUnitWithinOffset extends TemporalUnitOffset {
 
-  /**
-   * Creates an inclusive temporal offset.
-   *
-   * @param value the offset value
-   * @param unit the temporal unit
-   */
+  /// Creates an inclusive temporal offset.
+  ///
+  /// @param value the offset value
+  /// @param unit the temporal unit
   public TemporalUnitWithinOffset(long value, TemporalUnit unit) {
     super(value, unit);
   }

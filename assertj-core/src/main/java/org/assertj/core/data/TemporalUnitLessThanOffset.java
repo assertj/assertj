@@ -23,22 +23,19 @@ import java.time.temporal.TemporalUnit;
 /// @since 3.7.0
 public class TemporalUnitLessThanOffset extends TemporalUnitOffset {
 
-  /**
-   * Creates an exclusive temporal offset.
-   *
-   * @param value the offset value
-   * @param unit the temporal unit
-   */
+  /// Creates an exclusive temporal offset.
+  ///
+  /// @param value the offset value
+  /// @param unit the temporal unit
   public TemporalUnitLessThanOffset(long value, TemporalUnit unit) {
     super(value, unit);
   }
 
-  /**
-   * Checks if difference between temporal values is less than offset.
-   * @param temporal1 first temporal value to be validated against second temporal value.
-   * @param temporal2 second temporal value.
-   * @return true if difference between temporal values is more or equal to offset value.
-   */
+  /// Checks if difference between temporal values is less than offset.
+  ///
+  /// @param temporal1 first temporal value to be validated against second temporal value.
+  /// @param temporal2 second temporal value.
+  /// @return true if difference between temporal values is more or equal to offset value.
   @Override
   public boolean isBeyondOffset(Temporal temporal1, Temporal temporal2) {
     return getDifference(temporal1, temporal2) >= value;

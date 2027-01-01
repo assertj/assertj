@@ -24,13 +24,11 @@ import static org.assertj.core.util.Objects.hashCodeFor;
 import java.util.Collection;
 import java.util.Iterator;
 
-/**
- * The {@code Description} combining multiple {@code Description}s. It'll honor the nested descriptions and will indent
- * them as appropriate.
- *
- * @author Edgar Asatryan
- * @author Joel Costigliola
- */
+/// The `Description` combining multiple `Description`s. It'll honor the nested descriptions and will indent
+/// them as appropriate.
+///
+/// @author Edgar Asatryan
+/// @author Joel Costigliola
 public class JoinDescription extends Description {
   private static final int DEFAULT_INDENTATION = 3;
   private static final String LINE_SEPARATOR = System.lineSeparator();

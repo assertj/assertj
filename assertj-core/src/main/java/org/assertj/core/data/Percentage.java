@@ -22,7 +22,7 @@ import static org.assertj.core.util.Preconditions.checkArgument;
 /// @author Alexander Bishcof
 public final class Percentage {
 
-  /** The percentage value. */
+  /// The percentage value.
   public final double value;
 
   /// Creates a new [Percentage].

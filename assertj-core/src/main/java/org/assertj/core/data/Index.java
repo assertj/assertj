@@ -22,7 +22,7 @@ import static org.assertj.core.util.Preconditions.checkArgument;
 /// @author Alex Ruiz
 public final class Index {
 
-  /** The zero-based index value. */
+  /// The zero-based index value.
   public final int value;
 
   /// Creates a new [Index].
