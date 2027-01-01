@@ -17,9 +17,7 @@ package org.assertj.core.api;
 
 import java.nio.file.Path;
 
-/**
- * Assertion class for {@link Path}s
- */
+/// Assertion class for [Path]s
 public class PathAssert extends AbstractPathAssert<PathAssert> {
 
   /**
@@ -32,11 +30,9 @@ public class PathAssert extends AbstractPathAssert<PathAssert> {
     return new PathAssert(actual);
   }
 
-  /**
-   * Constructor
-   *
-   * @param actual the path to test
-   */
+  /// Constructor
+  ///
+  /// @param actual the path to test
   public PathAssert(Path actual) {
     super(actual, PathAssert.class);
   }

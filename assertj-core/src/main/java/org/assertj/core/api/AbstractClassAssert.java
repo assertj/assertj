@@ -172,23 +172,25 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
     if (!other.isAssignableFrom(actual)) throw assertionError(shouldBeAssignableTo(actual, other));
   }
 
-  /**
-   * Verifies that the actual {@code Class} is not an interface.
-   * <p>
-   * Example:
-   * <pre><code class='java'> interface Jedi {}
-   * class HumanJedi implements Jedi {}
-   *
-   * // this assertion succeeds:
-   * assertThat(HumanJedi.class).isNotInterface();
-   *
-   * // this assertion fails:
-   * assertThat(Jedi.class).isNotInterface();</code></pre>
-   *
-   * @return {@code this} assertions object
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws AssertionError if the actual {@code Class} is not an interface.
-   */
+  /// Verifies that the actual `Class` is not an interface.
+  ///
+  /// Example:
+  /// ```java
+  /// interface Jedi {
+  /// }
+  /// class HumanJedi implements Jedi {
+  /// }
+  ///
+  /// // this assertion succeeds:
+  /// assertThat(HumanJedi.class).isNotInterface();
+  ///
+  /// // this assertion fails:
+  /// assertThat(Jedi.class).isNotInterface();
+  /// ```
+  ///
+  /// @return `this` assertions object
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws AssertionError if the actual `Class` is not an interface.
   public SELF isNotInterface() {
     return executeAssertion(() -> {
       isNotNull();
@@ -200,23 +202,25 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
     if (actual.isInterface()) throw assertionError(shouldNotBeInterface(actual));
   }
 
-  /**
-   * Verifies that the actual {@code Class} is an interface.
-   * <p>
-   * Example:
-   * <pre><code class='java'> interface Jedi {}
-   * class HumanJedi implements Jedi {}
-   *
-   * // this assertion succeeds:
-   * assertThat(Jedi.class).isInterface();
-   *
-   * // this assertion fails:
-   * assertThat(HumanJedi.class).isInterface();</code></pre>
-   *
-   * @return {@code this} assertions object
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws AssertionError if the actual {@code Class} is not an interface.
-   */
+  /// Verifies that the actual `Class` is an interface.
+  ///
+  /// Example:
+  /// ```java
+  /// interface Jedi {
+  /// }
+  /// class HumanJedi implements Jedi {
+  /// }
+  ///
+  /// // this assertion succeeds:
+  /// assertThat(Jedi.class).isInterface();
+  ///
+  /// // this assertion fails:
+  /// assertThat(HumanJedi.class).isInterface();
+  /// ```
+  ///
+  /// @return `this` assertions object
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws AssertionError if the actual `Class` is not an interface.
   public SELF isInterface() {
     return executeAssertion(() -> {
       isNotNull();
@@ -256,24 +260,24 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
     if (!Modifier.isAbstract(actual.getModifiers())) throw assertionError(shouldBeAbstract(actual));
   }
 
-  /**
-   * Verifies that the actual {@code Class} is an annotation.
-   * <p>
-   * Example:
-   * <pre><code class='java'> public @interface Jedi {}
-   *
-   * // these assertions succeed:
-   * assertThat(Jedi.class).isAnnotation();
-   * assertThat(Override.class).isAnnotation();
-   * assertThat(Deprecated.class).isAnnotation();
-   *
-   * // this assertion fails:
-   * assertThat(String.class).isAnnotation();</code></pre>
-   *
-   * @return {@code this} assertions object
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws AssertionError if the actual {@code Class} is not an annotation.
-   */
+  /// Verifies that the actual `Class` is an annotation.
+  ///
+  /// Example:
+  /// ```java
+  /// public @interface Jedi {}
+  ///
+  /// // these assertions succeed:
+  /// assertThat(Jedi.class).isAnnotation();
+  /// assertThat(Override.class).isAnnotation();
+  /// assertThat(Deprecated.class).isAnnotation();
+  ///
+  /// // this assertion fails:
+  /// assertThat(String.class).isAnnotation();
+  /// ```
+  ///
+  /// @return `this` assertions object
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws AssertionError if the actual `Class` is not an annotation.
   public SELF isAnnotation() {
     return executeAssertion(() -> {
       isNotNull();
@@ -285,24 +289,24 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
     if (!actual.isAnnotation()) throw assertionError(shouldBeAnnotation(actual));
   }
 
-  /**
-   * Verifies that the actual {@code Class} is not an annotation.
-   * <p>
-   * Example:
-   * <pre><code class='java'> public @interface Jedi {}
-   *
-   * // this assertion succeeds:
-   * assertThat(String.class).isNotAnnotation();
-   *
-   * // these assertions fail:
-   * assertThat(Jedi.class).isNotAnnotation();
-   * assertThat(Override.class).isNotAnnotation();
-   * assertThat(Deprecated.class).isNotAnnotation();</code></pre>
-   *
-   * @return {@code this} assertions object
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws AssertionError if the actual {@code Class} is an annotation.
-   */
+  /// Verifies that the actual `Class` is not an annotation.
+  ///
+  /// Example:
+  /// ```java
+  /// public @interface Jedi {}
+  ///
+  /// // this assertion succeeds:
+  /// assertThat(String.class).isNotAnnotation();
+  ///
+  /// // these assertions fail:
+  /// assertThat(Jedi.class).isNotAnnotation();
+  /// assertThat(Override.class).isNotAnnotation();
+  /// assertThat(Deprecated.class).isNotAnnotation();
+  /// ```
+  ///
+  /// @return `this` assertions object
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws AssertionError if the actual `Class` is an annotation.
   public SELF isNotAnnotation() {
     return executeAssertion(() -> {
       isNotNull();
@@ -439,22 +443,22 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
     }
   }
 
-  /**
-   * Verifies that the actual {@code Class} is final (has {@code final} modifier).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // these assertions succeed:
-   * assertThat(String.class).isFinal();
-   * assertThat(Math.class).isFinal();
-   *
-   * // these assertions fail:
-   * assertThat(Object.class).isFinal();
-   * assertThat(Throwable.class).isFinal();</code></pre>
-   *
-   * @return {@code this} assertions object
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws AssertionError if the actual {@code Class} is not final.
-   */
+  /// Verifies that the actual `Class` is final (has `final` modifier).
+  ///
+  /// Example:
+  /// ```java
+  /// // these assertions succeed:
+  /// assertThat(String.class).isFinal();
+  /// assertThat(Math.class).isFinal();
+  ///
+  /// // these assertions fail:
+  /// assertThat(Object.class).isFinal();
+  /// assertThat(Throwable.class).isFinal();
+  /// ```
+  ///
+  /// @return `this` assertions object
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws AssertionError if the actual `Class` is not final.
   public SELF isFinal() {
     return executeAssertion(() -> {
       isNotNull();
@@ -466,22 +470,22 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
     if (!Modifier.isFinal(actual.getModifiers())) throw assertionError(shouldBeFinal(actual));
   }
 
-  /**
-   * Verifies that the actual {@code Class} is not final (does not have {@code final} modifier).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // these assertions succeed:
-   * assertThat(Object.class).isNotFinal();
-   * assertThat(Throwable.class).isNotFinal();
-   *
-   * // these assertions fail:
-   * assertThat(String.class).isNotFinal();
-   * assertThat(Math.class).isNotFinal();</code></pre>
-   *
-   * @return {@code this} assertions object
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws AssertionError if the actual {@code Class} is final.
-   */
+  /// Verifies that the actual `Class` is not final (does not have `final` modifier).
+  ///
+  /// Example:
+  /// ```java
+  /// // these assertions succeed:
+  /// assertThat(Object.class).isNotFinal();
+  /// assertThat(Throwable.class).isNotFinal();
+  ///
+  /// // these assertions fail:
+  /// assertThat(String.class).isNotFinal();
+  /// assertThat(Math.class).isNotFinal();
+  /// ```
+  ///
+  /// @return `this` assertions object
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws AssertionError if the actual `Class` is final.
   public SELF isNotFinal() {
     return executeAssertion(() -> {
       isNotNull();
@@ -614,25 +618,26 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
     if (!Modifier.isPrivate(actual.getModifiers())) throw assertionError(shouldBePrivate(actual));
   }
 
-  /**
-   * Verifies that the actual {@code Class} is static (has {@code static} modifier).
-   * <p>
-   * Example:
-   * <pre><code class='java'> class OuterClass {
-   *    static class StaticNestedClass { }
-   * }
-   * // this assertion succeeds:
-   * assertThat(OuterClass.StaticNestedClass.class).isStatic();
-   *
-   * // these assertions fail:
-   * assertThat(Object.class).isStatic();
-   * assertThat(Throwable.class).isStatic();</code></pre>
-   *
-   * @return {@code this} assertions object
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws AssertionError if the actual {@code Class} is not static.
-   * @since 3.23.0
-   */
+  /// Verifies that the actual `Class` is static (has `static` modifier).
+  ///
+  /// Example:
+  /// ```java
+  /// class OuterClass {
+  ///   static class StaticNestedClass {
+  ///   }
+  /// }
+  /// // this assertion succeeds:
+  /// assertThat(OuterClass.StaticNestedClass.class).isStatic();
+  ///
+  /// // these assertions fail:
+  /// assertThat(Object.class).isStatic();
+  /// assertThat(Throwable.class).isStatic();
+  /// ```
+  ///
+  /// @return `this` assertions object
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws AssertionError if the actual `Class` is not static.
+  /// @since 3.23.0
   public SELF isStatic() {
     return executeAssertion(() -> {
       isNotNull();
@@ -644,25 +649,26 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
     if (!Modifier.isStatic(actual.getModifiers())) throw assertionError(shouldBeStatic(actual));
   }
 
-  /**
-   * Verifies that the actual {@code Class} is not static (does not have {@code static} modifier).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // these assertions succeed:
-   * assertThat(Object.class).isNotStatic();
-   * assertThat(Throwable.class).isNotStatic();
-   *
-   * class OuterClass {
-   *    static class StaticNestedClass { }
-   * }
-   * // this assertion fails:
-   * assertThat(OuterClass.StaticNestedClass.class).isNotStatic();</code></pre>
-   *
-   * @return {@code this} assertions object
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws AssertionError if the actual {@code Class} is static.
-   * @since 3.23.0
-   */
+  /// Verifies that the actual `Class` is not static (does not have `static` modifier).
+  ///
+  /// Example:
+  /// ```java
+  /// // these assertions succeed:
+  /// assertThat(Object.class).isNotStatic();
+  /// assertThat(Throwable.class).isNotStatic();
+  ///
+  /// class OuterClass {
+  ///   static class StaticNestedClass {
+  ///   }
+  /// }
+  /// // this assertion fails:
+  /// assertThat(OuterClass.StaticNestedClass.class).isNotStatic();
+  /// ```
+  ///
+  /// @return `this` assertions object
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws AssertionError if the actual `Class` is static.
+  /// @since 3.23.0
   public SELF isNotStatic() {
     return executeAssertion(() -> {
       isNotNull();
@@ -1384,29 +1390,32 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
     return actual.isSealed();
   }
 
-  /**
-   * Verifies that the actual {@code Class} permitted subclasses contains the given classes.
-   * <p>
-   * Example:
-   * <pre><code class='java'> sealed class SealedClass permits NonSealedClass, FinalClass {}
-   * non-sealed class NonSealedClass extends SealedClass {}
-   * final class FinalClass extends SealedClass {}
-   *
-   * // these assertions succeed:
-   * assertThat(SealedClass.class).hasPermittedSubclasses(NonSealedClass.class)
-   *                              .hasPermittedSubclasses(FinalClass.class)
-   *                              .hasPermittedSubclasses(NonSealedClass.class, FinalClass.class)
-   *                              .hasPermittedSubclasses();
-   *
-   * // these assertions fail:
-   * assertThat(SealedClass.class).hasPermittedSubclasses(String.class);
-   * assertThat(SealedClass.class).hasPermittedSubclasses(FinalClass.class, String.class);</code></pre>
-   *
-   * @param permittedSubclasses classes that must be permitted subclasses of the given class
-   * @return {@code this} assertions object
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws AssertionError if the actual {@code Class} does not have all of given permitted subclasses
-   */
+  /// Verifies that the actual `Class` permitted subclasses contains the given classes.
+  ///
+  /// Example:
+  /// ```java
+  /// sealed class SealedClass permits NonSealedClass, FinalClass {
+  /// }
+  /// non-sealed class NonSealedClass extends SealedClass {
+  /// }
+  /// final class FinalClass extends SealedClass {
+  /// }
+  ///
+  /// // these assertions succeed:
+  /// assertThat(SealedClass.class).hasPermittedSubclasses(NonSealedClass.class)
+  ///                              .hasPermittedSubclasses(FinalClass.class)
+  ///                              .hasPermittedSubclasses(NonSealedClass.class, FinalClass.class)
+  ///                              .hasPermittedSubclasses();
+  ///
+  /// // these assertions fail:
+  /// assertThat(SealedClass.class).hasPermittedSubclasses(String.class);
+  /// assertThat(SealedClass.class).hasPermittedSubclasses(FinalClass.class, String.class);
+  /// ```
+  ///
+  /// @param permittedSubclasses classes that must be permitted subclasses of the given class
+  /// @return `this` assertions object
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws AssertionError if the actual `Class` does not have all of given permitted subclasses
   public SELF hasPermittedSubclasses(Class<?>... permittedSubclasses) {
     return executeAssertion(() -> {
       isNotNull();
@@ -1438,28 +1447,28 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
     }
   }
 
-  /**
-   * Verifies that the actual {@code Class} is a primitive type.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // these assertions succeed:
-   * assertThat(byte.class).isPrimitive();
-   * assertThat(short.class).isPrimitive();
-   * assertThat(int.class).isPrimitive();
-   * assertThat(long.class).isPrimitive();
-   * assertThat(float.class).isPrimitive();
-   * assertThat(double.class).isPrimitive();
-   * assertThat(boolean.class).isPrimitive();
-   * assertThat(char.class).isPrimitive();
-   *
-   * // this assertion fails as Object is not a primitive type:
-   * assertThat(Object.class).isPrimitive(); </code></pre>
-   *
-   * @return {@code this} assertions object
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws AssertionError if the actual {@code Class} is not a primitive type.
-   * @see Class#isPrimitive()
-   */
+  /// Verifies that the actual `Class` is a primitive type.
+  ///
+  /// Example:
+  /// ```java
+  /// // these assertions succeed:
+  /// assertThat(byte.class).isPrimitive();
+  /// assertThat(short.class).isPrimitive();
+  /// assertThat(int.class).isPrimitive();
+  /// assertThat(long.class).isPrimitive();
+  /// assertThat(float.class).isPrimitive();
+  /// assertThat(double.class).isPrimitive();
+  /// assertThat(boolean.class).isPrimitive();
+  /// assertThat(char.class).isPrimitive();
+  ///
+  /// // this assertion fails as Object is not a primitive type:
+  /// assertThat(Object.class).isPrimitive();
+  /// ```
+  ///
+  /// @return `this` assertions object
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws AssertionError if the actual `Class` is not a primitive type.
+  /// @see Class#isPrimitive()
   public SELF isPrimitive() {
     return executeAssertion(() -> {
       isNotNull();
@@ -1467,28 +1476,28 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
     });
   }
 
-  /**
-   * Verifies that the actual {@code Class} is not a primitive type.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // this assertion succeeds as Object is not a primitive type:
-   * assertThat(Object.class).isNotPrimitive();
-   *
-   * // these assertions fail:
-   * assertThat(byte.class).isNotPrimitive();
-   * assertThat(short.class).isNotPrimitive();
-   * assertThat(int.class).isNotPrimitive();
-   * assertThat(long.class).isNotPrimitive();
-   * assertThat(float.class).isNotPrimitive();
-   * assertThat(double.class).isNotPrimitive();
-   * assertThat(boolean.class).isNotPrimitive();
-   * assertThat(char.class).isNotPrimitive(); </code></pre>
-   *
-   * @return {@code this} assertions object
-   * @throws AssertionError if {@code actual} is {@code null}.
-   * @throws AssertionError if the actual {@code Class} is a primitive type.
-   * @see Class#isPrimitive()
-   */
+  /// Verifies that the actual `Class` is not a primitive type.
+  ///
+  /// Example:
+  /// ```java
+  /// // this assertion succeeds as Object is not a primitive type:
+  /// assertThat(Object.class).isNotPrimitive();
+  ///
+  /// // these assertions fail:
+  /// assertThat(byte.class).isNotPrimitive();
+  /// assertThat(short.class).isNotPrimitive();
+  /// assertThat(int.class).isNotPrimitive();
+  /// assertThat(long.class).isNotPrimitive();
+  /// assertThat(float.class).isNotPrimitive();
+  /// assertThat(double.class).isNotPrimitive();
+  /// assertThat(boolean.class).isNotPrimitive();
+  /// assertThat(char.class).isNotPrimitive();
+  /// ```
+  ///
+  /// @return `this` assertions object
+  /// @throws AssertionError if `actual` is `null`.
+  /// @throws AssertionError if the actual `Class` is a primitive type.
+  /// @see Class#isPrimitive()
   public SELF isNotPrimitive() {
     return executeAssertion(() -> {
       isNotNull();

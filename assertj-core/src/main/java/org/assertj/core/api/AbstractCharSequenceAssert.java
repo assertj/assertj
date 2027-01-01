@@ -603,44 +603,44 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     return executeAssertion(() -> assertHasSameSizeAs(other));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is equal to the given one, ignoring case considerations.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(&quot;Gandalf the grey&quot;).isEqualToIgnoringCase(&quot;GaNdAlF tHe GREY&quot;);
-   * assertThat(&quot;Gandalf the grey&quot;).isEqualToIgnoringCase(&quot;Gandalf the grey&quot;);
-   *
-   * // assertion will fail
-   * assertThat(&quot;Gandalf the grey&quot;).isEqualToIgnoringCase(&quot;Gandalf the white&quot;);</code></pre>
-   *
-   * @param expected the given {@code CharSequence} to compare the actual {@code CharSequence} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not equal to the given one.
-   */
+  /// Verifies that the actual `CharSequence` is equal to the given one, ignoring case considerations.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat("Gandalf the grey").isEqualToIgnoringCase("GaNdAlF tHe GREY");
+  /// assertThat("Gandalf the grey").isEqualToIgnoringCase("Gandalf the grey");
+  ///
+  /// // assertion will fail
+  /// assertThat("Gandalf the grey").isEqualToIgnoringCase("Gandalf the white");
+  /// ```
+  ///
+  /// @param expected the given `CharSequence` to compare the actual `CharSequence` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not equal to the given one.
   public SELF isEqualToIgnoringCase(CharSequence expected) {
     return executeAssertion(() -> assertEqualsIgnoringCase(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is not equal to the given one, ignoring case considerations.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat("Gandalf").isNotEqualToIgnoringCase("Hobbit");
-   * assertThat("Gandalf").isNotEqualToIgnoringCase("HOBit");
-   * assertThat((String) null).isNotEqualToIgnoringCase("Gandalf");
-   * assertThat("Gandalf").isNotEqualToIgnoringCase(null);
-   *
-   * // assertions will fail
-   * assertThat("Gandalf").isNotEqualToIgnoringCase("Gandalf");
-   * assertThat("Gandalf").isNotEqualToIgnoringCase("GaNDalf");
-   * assertThat((String) null).isNotEqualToIgnoringCase(null);</code></pre>
-   *
-   * @param expected the given {@code CharSequence} to compare the actual {@code CharSequence} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not equal to the given one.
-   */
+  /// Verifies that the actual `CharSequence` is not equal to the given one, ignoring case considerations.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("Gandalf").isNotEqualToIgnoringCase("Hobbit");
+  /// assertThat("Gandalf").isNotEqualToIgnoringCase("HOBit");
+  /// assertThat((String) null).isNotEqualToIgnoringCase("Gandalf");
+  /// assertThat("Gandalf").isNotEqualToIgnoringCase(null);
+  ///
+  /// // assertions will fail
+  /// assertThat("Gandalf").isNotEqualToIgnoringCase("Gandalf");
+  /// assertThat("Gandalf").isNotEqualToIgnoringCase("GaNDalf");
+  /// assertThat((String) null).isNotEqualToIgnoringCase(null);
+  /// ```
+  ///
+  /// @param expected the given `CharSequence` to compare the actual `CharSequence` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not equal to the given one.
   public SELF isNotEqualToIgnoringCase(CharSequence expected) {
     return executeAssertion(() -> assertNotEqualsIgnoringCase(expected));
   }
@@ -1704,21 +1704,22 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     return executeAssertion(() -> assertEqualsNormalizingPunctuationAndWhitespace(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is a substring of the given one (opposite assertion of {@link #contains(CharSequence...) contains(CharSequence cs)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;Lego&quot;).isSubstringOf(&quot;Legolas&quot;);
-   * assertThat(&quot;Legolas&quot;).isSubstringOf(&quot;Legolas&quot;);
-   *
-   * // assertion will fail
-   * assertThat(&quot;Frodo&quot;).isSubstringOf(&quot;Frod&quot;);</code></pre>
-   *
-   * @param sequence the sequence that is expected to contain actual.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not a substring of the given parameter.
-   */
+  /// Verifies that the actual `CharSequence` is a substring of the given one (opposite assertion of
+  /// [contains(CharSequence cs)][#contains(CharSequence...)].
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("Lego").isSubstringOf("Legolas");
+  /// assertThat("Legolas").isSubstringOf("Legolas");
+  ///
+  /// // assertion will fail
+  /// assertThat("Frodo").isSubstringOf("Frod");
+  /// ```
+  ///
+  /// @param sequence the sequence that is expected to contain actual.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not a substring of the given parameter.
   public SELF isSubstringOf(CharSequence sequence) {
     return executeAssertion(() -> assertIsSubstringOf(sequence));
   }
@@ -1855,82 +1856,82 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     return executeAssertion(() -> assertIsEqualToIgnoringNewlines(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is a lowercase {@code CharSequence} by comparing it to
-   * a lowercase {@code actual} built with {@link String#toLowerCase()}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;lego&quot;).isLowerCase();
-   * assertThat("").isLowerCase();
-   * assertThat(" ").isLowerCase();
-   * assertThat(".").isLowerCase();
-   * assertThat("7").isLowerCase();
-   * assertThat("a.7").isLowerCase();
-   *
-   * // assertions will fail
-   * assertThat(&quot;Lego&quot;).isLowerCase();
-   * assertThat(&quot;LEGO&quot;).isLowerCase();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not lowercase.
-   * @see #isMixedCase()
-   * @see #isUpperCase()
-   */
+  /// Verifies that the actual `CharSequence` is a lowercase `CharSequence` by comparing it to
+  /// a lowercase `actual` built with [String#toLowerCase()].
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("lego").isLowerCase();
+  /// assertThat("").isLowerCase();
+  /// assertThat(" ").isLowerCase();
+  /// assertThat(".").isLowerCase();
+  /// assertThat("7").isLowerCase();
+  /// assertThat("a.7").isLowerCase();
+  ///
+  /// // assertions will fail
+  /// assertThat("Lego").isLowerCase();
+  /// assertThat("LEGO").isLowerCase();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not lowercase.
+  /// @see #isMixedCase()
+  /// @see #isUpperCase()
   public SELF isLowerCase() {
     return executeAssertion(() -> assertLowerCase());
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is a mixed case {@code CharSequence}, i.e.,
-   * neither uppercase nor lowercase.
-   * <p>
-   * If actual is empty or contains only case-independent characters, the assertion will pass.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;Capitalized&quot;).isMixedCase();
-   * assertThat(&quot;camelCase&quot;).isMixedCase();
-   * assertThat(&quot;rAndOMcAse1234&quot;).isMixedCase();
-   * assertThat(&quot;1@3$567&quot;).isMixedCase();
-   * assertThat(&quot;&quot;).isMixedCase();
-   *
-   * // assertions will fail
-   * assertThat(&quot;I AM GROOT!&quot;).isMixedCase();
-   * assertThat(&quot;please be quiet&quot;).isMixedCase();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not mixed case.
-   * @see #isLowerCase()
-   * @see #isUpperCase()
-   * @since 3.21.0
-   */
+  /// Verifies that the actual `CharSequence` is a mixed case `CharSequence`, i.e.,
+  /// neither uppercase nor lowercase.
+  ///
+  /// If actual is empty or contains only case-independent characters, the assertion will pass.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("Capitalized").isMixedCase();
+  /// assertThat("camelCase").isMixedCase();
+  /// assertThat("rAndOMcAse1234").isMixedCase();
+  /// assertThat("1@3$567").isMixedCase();
+  /// assertThat("").isMixedCase();
+  ///
+  /// // assertions will fail
+  /// assertThat("I AM GROOT!").isMixedCase();
+  /// assertThat("please be quiet").isMixedCase();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not mixed case.
+  /// @see #isLowerCase()
+  /// @see #isUpperCase()
+  /// @since 3.21.0
   public SELF isMixedCase() {
     return executeAssertion(() -> assertMixedCase());
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is an uppercase {@code CharSequence} by comparing it to
-   * an uppercase {@code actual} built with {@link String#toUpperCase()}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;LEGO&quot;).isUpperCase();
-   * assertThat("").isUpperCase();
-   * assertThat(" ").isUpperCase();
-   * assertThat(".").isUpperCase();
-   * assertThat("7").isUpperCase();
-   * assertThat("A.7").isUpperCase();
-   *
-   * // assertions will fail
-   * assertThat(&quot;Lego&quot;).isUpperCase();
-   * assertThat(&quot;lego&quot;).isUpperCase();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not uppercase.
-   * @see #isLowerCase()
-   * @see #isMixedCase()
-   */
+  /// Verifies that the actual `CharSequence` is an uppercase `CharSequence` by comparing it to
+  /// an uppercase `actual` built with [String#toUpperCase()].
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("LEGO").isUpperCase();
+  /// assertThat("").isUpperCase();
+  /// assertThat(" ").isUpperCase();
+  /// assertThat(".").isUpperCase();
+  /// assertThat("7").isUpperCase();
+  /// assertThat("A.7").isUpperCase();
+  ///
+  /// // assertions will fail
+  /// assertThat("Lego").isUpperCase();
+  /// assertThat("lego").isUpperCase();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not uppercase.
+  /// @see #isLowerCase()
+  /// @see #isMixedCase()
   public SELF isUpperCase() {
     return executeAssertion(() -> assertUpperCase());
   }
@@ -1964,26 +1965,26 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     return executeAssertion(() -> assertEqualsToNormalizingUnicode(expected));
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is alphabetic by checking it against the {@code \p{Alpha}+} regex pattern
-   * POSIX character classes (US-ASCII only).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;lego&quot;).isAlphabetic();
-   * assertThat(&quot;a&quot;).isAlphabetic();
-   * assertThat(&quot;Lego&quot;).isAlphabetic();
-   *
-   * // assertions will fail
-   * assertThat(&quot;1&quot;).isAlphabetic();
-   * assertThat(&quot; &quot;).isAlphabetic();
-   * assertThat(&quot;&quot;).isAlphabetic();
-   * assertThat(&quot;L3go&quot;).isAlphabetic();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not alphabetic.
-   * @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html">java.util.regex.Pattern</a>
-   */
+  /// Verifies that the actual `CharSequence` is alphabetic by checking it against the `\p{Alpha}+` regex pattern
+  /// POSIX character classes (US-ASCII only).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("lego").isAlphabetic();
+  /// assertThat("a").isAlphabetic();
+  /// assertThat("Lego").isAlphabetic();
+  ///
+  /// // assertions will fail
+  /// assertThat("1").isAlphabetic();
+  /// assertThat(" ").isAlphabetic();
+  /// assertThat("").isAlphabetic();
+  /// assertThat("L3go").isAlphabetic();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not alphabetic.
+  /// @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html">java.util.regex.Pattern</a>
   public SELF isAlphabetic() {
     return executeAssertion(() -> {
       isNotNull();
@@ -1991,26 +1992,26 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     });
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is alphanumeric by checking it against the {@code \p{Alnum}+} regex pattern
-   * POSIX character classes (US-ASCII only).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;lego&quot;).isAlphanumeric();
-   * assertThat(&quot;a1&quot;).isAlphanumeric();
-   * assertThat(&quot;L3go&quot;).isAlphanumeric();
-   *
-   * // assertions will fail
-   * assertThat(&quot;!&quot;).isAlphanumeric();
-   * assertThat(&quot;&quot;).isAlphanumeric();
-   * assertThat(&quot; &quot;).isAlphanumeric();
-   * assertThat(&quot;L3go!&quot;).isAlphanumeric();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not alphanumeric.
-   * @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html">java.util.regex.Pattern</a>
-   */
+  /// Verifies that the actual `CharSequence` is alphanumeric by checking it against the `\p{Alnum}+` regex pattern
+  /// POSIX character classes (US-ASCII only).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("lego").isAlphanumeric();
+  /// assertThat("a1").isAlphanumeric();
+  /// assertThat("L3go").isAlphanumeric();
+  ///
+  /// // assertions will fail
+  /// assertThat("!").isAlphanumeric();
+  /// assertThat("").isAlphanumeric();
+  /// assertThat(" ").isAlphanumeric();
+  /// assertThat("L3go!").isAlphanumeric();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not alphanumeric.
+  /// @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html">java.util.regex.Pattern</a>
   public SELF isAlphanumeric() {
     return executeAssertion(() -> {
       isNotNull();
@@ -2045,26 +2046,26 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     });
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is hexadecimal by checking it against the {@code \p{XDigit}+} regex pattern
-   * POSIX character classes (US-ASCII only).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;A&quot;).isHexadecimal();
-   * assertThat(&quot;2&quot;).isHexadecimal();
-   *
-   * // assertions will fail
-   * assertThat(&quot;!&quot;).isHexadecimal();
-   * assertThat(&quot;&quot;).isHexadecimal();
-   * assertThat(&quot; &quot;).isHexadecimal();
-   * assertThat(&quot;Z&quot;).isHexadecimal();
-   * assertThat(&quot;L3go!&quot;).isHexadecimal();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not hexadecimal.
-   * @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html">java.util.regex.Pattern</a>
-   */
+  /// Verifies that the actual `CharSequence` is hexadecimal by checking it against the `\p{XDigit}+` regex pattern
+  /// POSIX character classes (US-ASCII only).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("A").isHexadecimal();
+  /// assertThat("2").isHexadecimal();
+  ///
+  /// // assertions will fail
+  /// assertThat("!").isHexadecimal();
+  /// assertThat("").isHexadecimal();
+  /// assertThat(" ").isHexadecimal();
+  /// assertThat("Z").isHexadecimal();
+  /// assertThat("L3go!").isHexadecimal();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not hexadecimal.
+  /// @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html">java.util.regex.Pattern</a>
   public SELF isHexadecimal() {
     return executeAssertion(() -> {
       isNotNull();
@@ -2072,27 +2073,27 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     });
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is printable by checking it against the {@code \p{Print}+} regex pattern
-   * POSIX character classes (US-ASCII only).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;2&quot;).isPrintable();
-   * assertThat(&quot;a&quot;).isPrintable();
-   * assertThat(&quot;~&quot;).isPrintable();
-   * assertThat(&quot;&quot;).isPrintable();
-   *
-   * // assertions will fail
-   * assertThat(&quot;\t&quot;).isPrintable();
-   * assertThat(&quot;§&quot;).isPrintable();
-   * assertThat(&quot;©&quot;).isPrintable();
-   * assertThat(&quot;\n&quot;).isPrintable();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not printable.
-   * @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html">java.util.regex.Pattern</a>
-   */
+  /// Verifies that the actual `CharSequence` is printable by checking it against the `\p{Print}+` regex pattern
+  /// POSIX character classes (US-ASCII only).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("2").isPrintable();
+  /// assertThat("a").isPrintable();
+  /// assertThat("~").isPrintable();
+  /// assertThat("").isPrintable();
+  ///
+  /// // assertions will fail
+  /// assertThat("\t").isPrintable();
+  /// assertThat("§").isPrintable();
+  /// assertThat("©").isPrintable();
+  /// assertThat("\n").isPrintable();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not printable.
+  /// @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html">java.util.regex.Pattern</a>
   public SELF isPrintable() {
     return executeAssertion(() -> {
       isNotNull();
@@ -2100,26 +2101,26 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     });
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} is visible by checking it against the {@code \p{Graph}+} regex pattern
-   * POSIX character classes (US-ASCII only).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(&quot;2&quot;).isVisible();
-   * assertThat(&quot;a&quot;).isVisible();
-   * assertThat(&quot;.&quot;).isVisible();
-   *
-   * // assertions will fail
-   * assertThat(&quot;\t&quot;).isVisible();
-   * assertThat(&quot;\n&quot;).isVisible();
-   * assertThat(&quot;&quot;).isVisible();
-   * assertThat(&quot; &quot;).isVisible();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} is not visible.
-   * @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html">java.util.regex.Pattern</a>
-   */
+  /// Verifies that the actual `CharSequence` is visible by checking it against the `\p{Graph}+` regex pattern
+  /// POSIX character classes (US-ASCII only).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat("2").isVisible();
+  /// assertThat("a").isVisible();
+  /// assertThat(".").isVisible();
+  ///
+  /// // assertions will fail
+  /// assertThat("\t").isVisible();
+  /// assertThat("\n").isVisible();
+  /// assertThat("").isVisible();
+  /// assertThat(" ").isVisible();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` is not visible.
+  /// @see <a href="https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html">java.util.regex.Pattern</a>
   public SELF isVisible() {
     return executeAssertion(() -> {
       isNotNull();
@@ -2127,27 +2128,27 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     });
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not start with whitespaces (as per
-   * {@link Character#isWhitespace(int)} definition), it also checks it is not null as a prerequisite.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions succeed:
-   * assertThat(&quot;abc&quot;).doesNotStartWithWhitespaces();
-   * assertThat(&quot;abc  &quot;).doesNotStartWithWhitespaces();
-   * assertThat(&quot;abc\t\t&quot;).doesNotStartWithWhitespaces();
-   * assertThat(&quot;&quot;).doesNotStartWithWhitespaces();
-   *
-   * // assertions fail:
-   * assertThat(&quot;  abc&quot;).doesNotStartWithWhitespaces();
-   * assertThat(&quot;  abc  &quot;).doesNotStartWithWhitespaces();
-   * assertThat(&quot;\r\nabc&quot;).doesNotStartWithWhitespaces();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} starts with whitespace or is null.
-   * @see Character#isWhitespace(int)
-   * @since 3.26.0
-   */
+  /// Verifies that the actual `CharSequence` does not start with whitespaces (as per
+  /// [Character#isWhitespace(int)] definition), it also checks it is not null as a prerequisite.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat("abc").doesNotStartWithWhitespaces();
+  /// assertThat("abc  ").doesNotStartWithWhitespaces();
+  /// assertThat("abc\t\t").doesNotStartWithWhitespaces();
+  /// assertThat("").doesNotStartWithWhitespaces();
+  ///
+  /// // assertions fail:
+  /// assertThat("  abc").doesNotStartWithWhitespaces();
+  /// assertThat("  abc  ").doesNotStartWithWhitespaces();
+  /// assertThat("\r\nabc").doesNotStartWithWhitespaces();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` starts with whitespace or is null.
+  /// @see Character#isWhitespace(int)
+  /// @since 3.26.0
   public SELF doesNotStartWithWhitespaces() {
     return executeAssertion(() -> {
       isNotNull();
@@ -2156,27 +2157,27 @@ public abstract class AbstractCharSequenceAssert<SELF extends AbstractCharSequen
     });
   }
 
-  /**
-   * Verifies that the actual {@code CharSequence} does not end with whitespaces (as per
-   * {@link Character#isWhitespace(int)} definition), it also checks it is not null as a prerequisite.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions succeed:
-   * assertThat(&quot;abc&quot;).doesNotEndWithWhitespaces();
-   * assertThat(&quot;  abc&quot;).doesNotEndWithWhitespaces();
-   * assertThat(&quot;\t\tabc&quot;).doesNotEndWithWhitespaces();
-   * assertThat(&quot;&quot;).doesNotEndWithWhitespaces();
-   *
-   * // assertions fail:
-   * assertThat(&quot;abc  &quot;).doesNotEndWithWhitespaces();
-   * assertThat(&quot;  abc  &quot;).doesNotEndWithWhitespaces();
-   * assertThat(&quot;abc\r\n&quot;).doesNotEndWithWhitespaces();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual {@code CharSequence} ends with whitespace or is null.
-   * @see Character#isWhitespace(int)
-   * @since 3.26.0
-   */
+  /// Verifies that the actual `CharSequence` does not end with whitespaces (as per
+  /// [Character#isWhitespace(int)] definition), it also checks it is not null as a prerequisite.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat("abc").doesNotEndWithWhitespaces();
+  /// assertThat("  abc").doesNotEndWithWhitespaces();
+  /// assertThat("\t\tabc").doesNotEndWithWhitespaces();
+  /// assertThat("").doesNotEndWithWhitespaces();
+  ///
+  /// // assertions fail:
+  /// assertThat("abc  ").doesNotEndWithWhitespaces();
+  /// assertThat("  abc  ").doesNotEndWithWhitespaces();
+  /// assertThat("abc\r\n").doesNotEndWithWhitespaces();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual `CharSequence` ends with whitespace or is null.
+  /// @see Character#isWhitespace(int)
+  /// @since 3.26.0
   public SELF doesNotEndWithWhitespaces() {
     return executeAssertion(() -> {
       isNotNull();

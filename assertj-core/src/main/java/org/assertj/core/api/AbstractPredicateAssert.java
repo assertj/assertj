@@ -45,24 +45,24 @@ public abstract class AbstractPredicateAssert<SELF extends AbstractPredicateAsse
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the {@link Predicate} evaluates all given values to {@code true}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> Predicate&lt;String&gt; ballSportPredicate = sport -&gt; sport.contains("ball");
-   *
-   * // assertion succeeds:
-   * assertThat(ballSportPredicate).accepts("football")
-   *                               .accepts("football", "basketball", "handball");
-   *
-   * // assertions fail because of curling :p
-   * assertThat(ballSportPredicate).accepts("curling")
-   * assertThat(ballSportPredicate).accepts("football", "basketball", "curling");</code></pre>
-   *
-   * @param values values the actual {@code Predicate} should accept.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Predicate} does not accept all the given {@code Iterable}'s elements.
-   */
+  /// Verifies that the [Predicate] evaluates all given values to `true`.
+  ///
+  /// Example :
+  /// ```java
+  /// Predicate<String> ballSportPredicate = sport -> sport.contains("ball");
+  ///
+  /// // assertion succeeds:
+  /// assertThat(ballSportPredicate).accepts("football")
+  ///                               .accepts("football", "basketball", "handball");
+  ///
+  /// // assertions fail because of curling :p
+  /// assertThat(ballSportPredicate).accepts("curling")
+  /// assertThat(ballSportPredicate).accepts("football", "basketball", "curling");
+  /// ```
+  ///
+  /// @param values values the actual `Predicate` should accept.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Predicate` does not accept all the given `Iterable`'s elements.
   @SafeVarargs
   public final SELF accepts(T... values) {
     return executeAssertion(() -> assertAccepts(values));
@@ -82,24 +82,24 @@ public abstract class AbstractPredicateAssert<SELF extends AbstractPredicateAsse
     }
   }
 
-  /**
-   * Verifies that the {@link Predicate} evaluates all given values to {@code false}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> Predicate&lt;String&gt; ballSportPredicate = sport -&gt; sport.contains("ball");
-   *
-   * // assertion succeeds:
-   * assertThat(ballSportPredicate).rejects("curling")
-   *                               .rejects("curling", "judo", "marathon");
-   *
-   * // assertion fails because of football:
-   * assertThat(ballSportPredicate).rejects("football");
-   * assertThat(ballSportPredicate).rejects("curling", "judo", "football");</code></pre>
-   *
-   * @param values values the actual {@code Predicate} should reject.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Predicate} accepts one of the given {@code Iterable}'s elements.
-   */
+  /// Verifies that the [Predicate] evaluates all given values to `false`.
+  ///
+  /// Example :
+  /// ```java
+  /// Predicate<String> ballSportPredicate = sport -> sport.contains("ball");
+  ///
+  /// // assertion succeeds:
+  /// assertThat(ballSportPredicate).rejects("curling")
+  ///                               .rejects("curling", "judo", "marathon");
+  ///
+  /// // assertion fails because of football:
+  /// assertThat(ballSportPredicate).rejects("football");
+  /// assertThat(ballSportPredicate).rejects("curling", "judo", "football");
+  /// ```
+  ///
+  /// @param values values the actual `Predicate` should reject.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Predicate` accepts one of the given `Iterable`'s elements.
   @SafeVarargs
   public final SELF rejects(T... values) {
     return executeAssertion(() -> assertRejects(values));
@@ -119,22 +119,22 @@ public abstract class AbstractPredicateAssert<SELF extends AbstractPredicateAsse
     }
   }
 
-  /**
-   * Verifies that the {@link Predicate} evaluates all given {@link Iterable}'s elements to {@code true}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> Predicate&lt;String&gt; ballSportPredicate = sport -&gt; sport.contains("ball");
-   *
-   * // assertion succeeds:
-   * assertThat(ballSportPredicate).acceptsAll(list("football", "basketball", "handball"));
-   *
-   * // assertion fails because of curling :p
-   * assertThat(ballSportPredicate).acceptsAll(list("football", "basketball", "curling"));</code></pre>
-   *
-   * @param iterable {@code Iterable} whose elements the actual {@code Predicate} should accept.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Predicate} does not accept all the given {@code Iterable}'s elements.
-   */
+  /// Verifies that the [Predicate] evaluates all given [Iterable]'s elements to `true`.
+  ///
+  /// Example :
+  /// ```java
+  /// Predicate<String> ballSportPredicate = sport -> sport.contains("ball");
+  ///
+  /// // assertion succeeds:
+  /// assertThat(ballSportPredicate).acceptsAll(list("football", "basketball", "handball"));
+  ///
+  /// // assertion fails because of curling :p
+  /// assertThat(ballSportPredicate).acceptsAll(list("football", "basketball", "curling"));
+  /// ```
+  ///
+  /// @param iterable `Iterable` whose elements the actual `Predicate` should accept.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Predicate` does not accept all the given `Iterable`'s elements.
   public SELF acceptsAll(Iterable<? extends T> iterable) {
     return executeAssertion(() -> {
       isNotNull();
@@ -142,22 +142,22 @@ public abstract class AbstractPredicateAssert<SELF extends AbstractPredicateAsse
     });
   }
 
-  /**
-   * Verifies that the {@link Predicate} evaluates all given {@link Iterable}'s elements to {@code false}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> Predicate&lt;String&gt; ballSportPredicate = sport -&gt; sport.contains("ball");
-   *
-   * // assertion succeeds:
-   * assertThat(ballSportPredicate).rejectsAll(list("curling", "judo", "marathon"));
-   *
-   * // assertion fails because of football:
-   * assertThat(ballSportPredicate).rejectsAll(list("curling", "judo", "football"));</code></pre>
-   *
-   * @param iterable {@code Iterable} whose elements the actual {@code Predicate} should reject.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Predicate} accepts one of the given {@code Iterable}'s elements.
-   */
+  /// Verifies that the [Predicate] evaluates all given [Iterable]'s elements to `false`.
+  ///
+  /// Example :
+  /// ```java
+  /// Predicate<String> ballSportPredicate = sport -> sport.contains("ball");
+  ///
+  /// // assertion succeeds:
+  /// assertThat(ballSportPredicate).rejectsAll(list("curling", "judo", "marathon"));
+  ///
+  /// // assertion fails because of football:
+  /// assertThat(ballSportPredicate).rejectsAll(list("curling", "judo", "football"));
+  /// ```
+  ///
+  /// @param iterable `Iterable` whose elements the actual `Predicate` should reject.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Predicate` accepts one of the given `Iterable`'s elements.
   public SELF rejectsAll(Iterable<? extends T> iterable) {
     return executeAssertion(() -> {
       isNotNull();

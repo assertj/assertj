@@ -41,11 +41,9 @@ public class ThrowableTypeAssert<T extends Throwable> implements Descriptable<Th
   /** The assertion description. */
   protected Description description;
 
-  /**
-   * Default constructor.
-   *
-   * @param throwableType class representing the target (expected) exception.
-   */
+  /// Default constructor.
+  ///
+  /// @param throwableType class representing the target (expected) exception.
   public ThrowableTypeAssert(final Class<? extends T> throwableType) {
     this.expectedThrowableType = requireNonNull(throwableType, "throwableType");
   }

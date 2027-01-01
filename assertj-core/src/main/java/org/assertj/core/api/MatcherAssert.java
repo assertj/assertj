@@ -17,11 +17,9 @@ package org.assertj.core.api;
 
 import java.util.regex.Matcher;
 
-/**
- * Assertions for {@link java.util.regex.Matcher}.
- *
- * @author Jiashu Zhang
- */
+/// Assertions for [java.util.regex.Matcher].
+///
+/// @author Jiashu Zhang
 public class MatcherAssert extends AbstractMatcherAssert<MatcherAssert> {
 
   /**

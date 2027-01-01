@@ -225,22 +225,22 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     return executeAssertion(() -> assertNoneSatisfy(entryRequirements));
   }
 
-  /**
-   * Verifies that the {@link Map} is {@code null} or empty.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * Map&lt;Integer, String&gt; map = null;
-   * assertThat(map).isNullOrEmpty();
-   * assertThat(new HashMap()).isNullOrEmpty();
-   *
-   * // assertion will fail
-   * Map&lt;String, String&gt; keyToValue = new HashMap();
-   * keyToValue.put(&quot;key&quot;, &quot;value&quot;);
-   * assertThat(keyToValue).isNullOrEmpty()</code></pre>
-   *
-   * @throws AssertionError if the {@link Map} is not {@code null} or not empty.
-   */
+  /// Verifies that the [Map] is `null` or empty.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// Map<Integer, String> map = null;
+  /// assertThat(map).isNullOrEmpty();
+  /// assertThat(new HashMap()).isNullOrEmpty();
+  ///
+  /// // assertion will fail
+  /// Map<String, String> keyToValue = new HashMap();
+  /// keyToValue.put("key", "value");
+  /// assertThat(keyToValue).isNullOrEmpty()
+  /// ```
+  ///
+  /// @throws AssertionError if the [Map] is not `null` or not empty.
   @Override
   public void isNullOrEmpty() {
     executeAssertion(() -> {
@@ -248,20 +248,20 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     });
   }
 
-  /**
-   * Verifies that the {@link Map} is empty.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new HashMap()).isEmpty();
-   *
-   * // assertion will fail
-   * Map&lt;String, String&gt; map = new HashMap();
-   * map.put(&quot;key&quot;, &quot;value&quot;);
-   * assertThat(map).isEmpty();</code></pre>
-   *
-   * @throws AssertionError if the {@link Map} of values is not empty.
-   */
+  /// Verifies that the [Map] is empty.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new HashMap()).isEmpty();
+  ///
+  /// // assertion will fail
+  /// Map<String, String> map = new HashMap();
+  /// map.put("key", "value");
+  /// assertThat(map).isEmpty();
+  /// ```
+  ///
+  /// @throws AssertionError if the [Map] of values is not empty.
   @Override
   public void isEmpty() {
     executeAssertion(() -> {
@@ -270,22 +270,22 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     });
   }
 
-  /**
-   * Verifies that the {@link Map} is not empty.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Map&lt;String, String&gt; map = new HashMap();
-   * map.put(&quot;key&quot;, &quot;value&quot;);
-   *
-   * // assertion will pass
-   * assertThat(map).isNotEmpty();
-   *
-   * // assertion will fail
-   * assertThat(new HashMap()).isNotEmpty();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the {@link Map} is empty.
-   */
+  /// Verifies that the [Map] is not empty.
+  ///
+  /// Example:
+  /// ```java
+  /// Map<String, String> map = new HashMap();
+  /// map.put("key", "value");
+  ///
+  /// // assertion will pass
+  /// assertThat(map).isNotEmpty();
+  ///
+  /// // assertion will fail
+  /// assertThat(new HashMap()).isNotEmpty();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the [Map] is empty.
   @Override
   public SELF isNotEmpty() {
     return executeAssertion(() -> {
@@ -294,25 +294,24 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     });
   }
 
-  /**
-   * Verifies that the number of values in the {@link Map} is equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   * Map&lt;String, String&gt; map = new HashMap();
-   * map.put(&quot;key&quot;, &quot;value&quot;);
-   *
-   * // assertion will pass
-   * assertThat(map).hasSize(1);
-   *
-   * // assertions will fail
-   * assertThat(map).hasSize(0);
-   * assertThat(map).hasSize(2);</code></pre>
-   *
-   * @param expected the expected number of values in the {@link Map}.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the {@link Map} is not equal to the given one.
-   */
+  /// Verifies that the number of values in the [Map] is equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// Map<String, String> map = new HashMap();
+  /// map.put("key", "value");
+  ///
+  /// // assertion will pass
+  /// assertThat(map).hasSize(1);
+  ///
+  /// // assertions will fail
+  /// assertThat(map).hasSize(0);
+  /// assertThat(map).hasSize(2);
+  /// ```
+  ///
+  /// @param expected the expected number of values in the [Map].
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the [Map] is not equal to the given one.
   @Override
   public SELF hasSize(int expected) {
     return executeAssertion(() -> {
@@ -321,25 +320,25 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     });
   }
 
-  /**
-   * Verifies that the number of values in the {@link Map} is greater than the boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Map&lt;String, String&gt; map = new HashMap();
-   * map.put(&quot;key&quot;, &quot;value&quot;);
-   * map.put(&quot;key2&quot;, &quot;value2&quot;);
-   *
-   * // assertion will pass
-   * assertThat(map).hasSizeGreaterThan(1);
-   *
-   * // assertions will fail
-   * assertThat(map).hasSizeGreaterThan(3);</code></pre>
-   *
-   * @param boundary the given value to compare the size of {@code actual} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the {@link Map} is not greater than the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the [Map] is greater than the boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// Map<String, String> map = new HashMap();
+  /// map.put("key", "value");
+  /// map.put("key2", "value2");
+  ///
+  /// // assertion will pass
+  /// assertThat(map).hasSizeGreaterThan(1);
+  ///
+  /// // assertions will fail
+  /// assertThat(map).hasSizeGreaterThan(3);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the size of `actual` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the [Map] is not greater than the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeGreaterThan(int boundary) {
     return executeAssertion(() -> {
@@ -348,27 +347,27 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     });
   }
 
-  /**
-   * Verifies that the number of values in the {@link Map} is greater than or equal to the boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Map&lt;String, String&gt; map = new HashMap();
-   * map.put(&quot;key&quot;, &quot;value&quot;);
-   * map.put(&quot;key2&quot;, &quot;value2&quot;);
-   *
-   * // assertions will pass
-   * assertThat(map).hasSizeGreaterThanOrEqualTo(1)
-   *                .hasSizeGreaterThanOrEqualTo(2);
-   *
-   * // assertions will fail
-   * assertThat(map).hasSizeGreaterThanOrEqualTo(3);
-   * assertThat(map).hasSizeGreaterThanOrEqualTo(5);</code></pre>
-   *
-   * @param boundary the given value to compare the size of {@code actual} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the {@link Map} is not greater than or equal to the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the [Map] is greater than or equal to the boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// Map<String, String> map = new HashMap();
+  /// map.put("key", "value");
+  /// map.put("key2", "value2");
+  ///
+  /// // assertions will pass
+  /// assertThat(map).hasSizeGreaterThanOrEqualTo(1)
+  ///                .hasSizeGreaterThanOrEqualTo(2);
+  ///
+  /// // assertions will fail
+  /// assertThat(map).hasSizeGreaterThanOrEqualTo(3);
+  /// assertThat(map).hasSizeGreaterThanOrEqualTo(5);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the size of `actual` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the [Map] is not greater than or equal to the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeGreaterThanOrEqualTo(int boundary) {
     return executeAssertion(() -> {
@@ -377,26 +376,26 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     });
   }
 
-  /**
-   * Verifies that the number of values in the {@link Map} is less than the boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Map&lt;String, String&gt; map = new HashMap();
-   * map.put(&quot;key&quot;, &quot;value&quot;);
-   * map.put(&quot;key2&quot;, &quot;value2&quot;);
-   *
-   * // assertion will pass
-   * assertThat(map).hasSizeLessThan(3);
-   *
-   * // assertions will fail
-   * assertThat(map).hasSizeLessThan(1);
-   * assertThat(map).hasSizeLessThan(2);</code></pre>
-   *
-   * @param boundary the given value to compare the size of {@code actual} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the {@link Map} is not less than the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the [Map] is less than the boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// Map<String, String> map = new HashMap();
+  /// map.put("key", "value");
+  /// map.put("key2", "value2");
+  ///
+  /// // assertion will pass
+  /// assertThat(map).hasSizeLessThan(3);
+  ///
+  /// // assertions will fail
+  /// assertThat(map).hasSizeLessThan(1);
+  /// assertThat(map).hasSizeLessThan(2);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the size of `actual` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the [Map] is not less than the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeLessThan(int boundary) {
     return executeAssertion(() -> {
@@ -405,27 +404,27 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     });
   }
 
-  /**
-   * Verifies that the number of values in the {@link Map} is less than or equal to the boundary.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Map&lt;String, String&gt; map = new HashMap();
-   * map.put(&quot;key&quot;, &quot;value&quot;);
-   * map.put(&quot;key2&quot;, &quot;value2&quot;);
-   *
-   * // assertions will pass
-   * assertThat(map).hasSizeLessThanOrEqualTo(2)
-   *                .hasSizeLessThanOrEqualTo(3);
-   *
-   * // assertions will fail
-   * assertThat(map).hasSizeLessThanOrEqualTo(0);
-   * assertThat(map).hasSizeLessThanOrEqualTo(1);</code></pre>
-   *
-   * @param boundary the given value to compare the size of {@code actual} to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the {@link Map} is not less than the boundary.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the [Map] is less than or equal to the boundary.
+  ///
+  /// Example:
+  /// ```java
+  /// Map<String, String> map = new HashMap();
+  /// map.put("key", "value");
+  /// map.put("key2", "value2");
+  ///
+  /// // assertions will pass
+  /// assertThat(map).hasSizeLessThanOrEqualTo(2)
+  ///                .hasSizeLessThanOrEqualTo(3);
+  ///
+  /// // assertions will fail
+  /// assertThat(map).hasSizeLessThanOrEqualTo(0);
+  /// assertThat(map).hasSizeLessThanOrEqualTo(1);
+  /// ```
+  ///
+  /// @param boundary the given value to compare the size of `actual` to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the [Map] is not less than the boundary.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeLessThanOrEqualTo(int boundary) {
     return executeAssertion(() -> {
@@ -463,32 +462,32 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     });
   }
 
-  /**
-   * Verifies that the actual map has the same size as the given array.
-   * <p>
-   * Parameter is declared as Object to accept both Object[] and primitive arrays (e.g. int[]).
-   * <p>
-   * Example:
-   * <pre><code class='java'> int[] oneTwoThree = {1, 2, 3};
-   *
-   * Map&lt;Ring, TolkienCharacter&gt; elvesRingBearers = new HashMap&lt;&gt;();
-   * elvesRingBearers.put(nenya, galadriel);
-   * elvesRingBearers.put(narya, gandalf);
-   * elvesRingBearers.put(vilya, elrond);
-   *
-   * // assertion will pass
-   * assertThat(elvesRingBearers).hasSameSizeAs(oneTwoThree);
-   *
-   * // assertions will fail
-   * assertThat(elvesRingBearers).hasSameSizeAs(new int[] {1});
-   * assertThat(keyToValue).hasSameSizeAs(new char[] {'a', 'b', 'c', 'd'});</code></pre>
-   *
-   * @param other the array to compare size with actual group.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual group is {@code null}.
-   * @throws AssertionError if the array parameter is {@code null} or is not a true array.
-   * @throws AssertionError if actual group and given array don't have the same size.
-   */
+  /// Verifies that the actual map has the same size as the given array.
+  ///
+  /// Parameter is declared as Object to accept both Object[] and primitive arrays (e.g. int[]).
+  ///
+  /// Example:
+  /// ```java
+  /// int[] oneTwoThree = { 1, 2, 3 };
+  ///
+  /// Map<Ring, TolkienCharacter> elvesRingBearers = new HashMap<>();
+  /// elvesRingBearers.put(nenya, galadriel);
+  /// elvesRingBearers.put(narya, gandalf);
+  /// elvesRingBearers.put(vilya, elrond);
+  ///
+  /// // assertion will pass
+  /// assertThat(elvesRingBearers).hasSameSizeAs(oneTwoThree);
+  ///
+  /// // assertions will fail
+  /// assertThat(elvesRingBearers).hasSameSizeAs(new int[] { 1 });
+  /// assertThat(keyToValue).hasSameSizeAs(new char[] { 'a', 'b', 'c', 'd' });
+  /// ```
+  ///
+  /// @param other the array to compare size with actual group.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual group is `null`.
+  /// @throws AssertionError if the array parameter is `null` or is not a true array.
+  /// @throws AssertionError if actual group and given array don't have the same size.
   @Override
   public SELF hasSameSizeAs(Object other) {
     return executeAssertion(() -> {
@@ -498,28 +497,28 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     });
   }
 
-  /**
-   * Verifies that the actual map has the same size as the given {@link Iterable}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Map&lt;Ring, TolkienCharacter&gt; elvesRingBearers = new HashMap&lt;&gt;();
-   * elvesRingBearers.put(nenya, galadriel);
-   * elvesRingBearers.put(narya, gandalf);
-   * elvesRingBearers.put(vilya, elrond);
-   *
-   * // assertion will pass
-   * assertThat(elvesRingBearers).hasSameSizeAs(Array.asList(vilya, nenya, narya));
-   *
-   * // assertions will fail
-   * assertThat(elvesRingBearers).hasSameSizeAs(Array.asList(1));
-   * assertThat(keyToValue).hasSameSizeAs(Array.asList('a', 'b', 'c', 'd'));</code></pre>
-   *
-   * @param other the {@code Iterable} to compare size with actual group.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual map is {@code null}.
-   * @throws AssertionError if the other {@code Iterable} is {@code null}.
-   * @throws AssertionError if the actual map and the given {@code Iterable} don't have the same size
-   */
+  /// Verifies that the actual map has the same size as the given [Iterable].
+  ///
+  /// Examples:
+  /// ```java
+  /// Map<Ring, TolkienCharacter> elvesRingBearers = new HashMap<>();
+  /// elvesRingBearers.put(nenya, galadriel);
+  /// elvesRingBearers.put(narya, gandalf);
+  /// elvesRingBearers.put(vilya, elrond);
+  ///
+  /// // assertion will pass
+  /// assertThat(elvesRingBearers).hasSameSizeAs(Array.asList(vilya, nenya, narya));
+  ///
+  /// // assertions will fail
+  /// assertThat(elvesRingBearers).hasSameSizeAs(Array.asList(1));
+  /// assertThat(keyToValue).hasSameSizeAs(Array.asList('a', 'b', 'c', 'd'));
+  /// ```
+  ///
+  /// @param other the `Iterable` to compare size with actual group.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual map is `null`.
+  /// @throws AssertionError if the other `Iterable` is `null`.
+  /// @throws AssertionError if the actual map and the given `Iterable` don't have the same size
   @Override
   public SELF hasSameSizeAs(Iterable<?> other) {
     return executeAssertion(() -> {
@@ -1157,26 +1156,26 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     return executeAssertion(() -> assertDoesNotContain(array(entry(key, value))));
   }
 
-  /**
-   * Verifies that the actual map contains the given key.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Map&lt;Ring, TolkienCharacter&gt; ringBearers = new HashMap&lt;&gt;();
-   * ringBearers.put(nenya, galadriel);
-   * ringBearers.put(narya, gandalf);
-   * ringBearers.put(vilya, elrond);
-   *
-   * // assertion will pass
-   * assertThat(ringBearers).containsKey(vilya);
-   *
-   * // assertion will fail
-   * assertThat(ringBearers).containsKey(oneRing);</code></pre>
-   *
-   * @param key the given key
-   * @return {@code this} assertions object
-   * @throws AssertionError if the actual map is {@code null}.
-   * @throws AssertionError if the actual map does not contain the given key.
-   */
+  /// Verifies that the actual map contains the given key.
+  ///
+  /// Examples:
+  /// ```java
+  /// Map<Ring, TolkienCharacter> ringBearers = new HashMap<>();
+  /// ringBearers.put(nenya, galadriel);
+  /// ringBearers.put(narya, gandalf);
+  /// ringBearers.put(vilya, elrond);
+  ///
+  /// // assertion will pass
+  /// assertThat(ringBearers).containsKey(vilya);
+  ///
+  /// // assertion will fail
+  /// assertThat(ringBearers).containsKey(oneRing);
+  /// ```
+  ///
+  /// @param key the given key
+  /// @return `this` assertions object
+  /// @throws AssertionError if the actual map is `null`.
+  /// @throws AssertionError if the actual map does not contain the given key.
   public SELF containsKey(K key) {
     return containsKeys(key);
   }
@@ -1222,51 +1221,51 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     if (!notFound.isEmpty()) throwAssertionError(shouldContainKeys(actual, notFound));
   }
 
-  /**
-   * Verifies that the actual map does not contain the given key.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Map&lt;Ring, TolkienCharacter&gt; elvesRingBearers = new HashMap&lt;&gt;();
-   * elvesRingBearers.put(nenya, galadriel);
-   * elvesRingBearers.put(narya, gandalf);
-   * elvesRingBearers.put(vilya, elrond);
-   *
-   * // assertion will pass
-   * assertThat(elvesRingBearers).doesNotContainKey(oneRing);
-   *
-   * // assertion will fail
-   * assertThat(elvesRingBearers).doesNotContainKey(vilya);</code></pre>
-   *
-   * @param key the given key
-   * @return {@code this} assertions object
-   * @throws AssertionError if the actual map is {@code null}.
-   * @throws AssertionError if the actual map contains the given key.
-   */
+  /// Verifies that the actual map does not contain the given key.
+  ///
+  /// Examples:
+  /// ```java
+  /// Map<Ring, TolkienCharacter> elvesRingBearers = new HashMap<>();
+  /// elvesRingBearers.put(nenya, galadriel);
+  /// elvesRingBearers.put(narya, gandalf);
+  /// elvesRingBearers.put(vilya, elrond);
+  ///
+  /// // assertion will pass
+  /// assertThat(elvesRingBearers).doesNotContainKey(oneRing);
+  ///
+  /// // assertion will fail
+  /// assertThat(elvesRingBearers).doesNotContainKey(vilya);
+  /// ```
+  ///
+  /// @param key the given key
+  /// @return `this` assertions object
+  /// @throws AssertionError if the actual map is `null`.
+  /// @throws AssertionError if the actual map contains the given key.
   public SELF doesNotContainKey(K key) {
     return doesNotContainKeys(key);
   }
 
-  /**
-   * Verifies that the actual map does not contain any of the given keys.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Map&lt;Ring, TolkienCharacter&gt; elvesRingBearers = new HashMap&lt;&gt;();
-   * elvesRingBearers.put(nenya, galadriel);
-   * elvesRingBearers.put(narya, gandalf);
-   * elvesRingBearers.put(vilya, elrond);
-   *
-   * // assertion will pass
-   * assertThat(elvesRingBearers).doesNotContainKeys(oneRing, someManRing);
-   *
-   * // assertions will fail
-   * assertThat(elvesRingBearers).doesNotContainKeys(vilya, nenya);
-   * assertThat(elvesRingBearers).doesNotContainKeys(vilya, oneRing);</code></pre>
-   *
-   * @param keys the given keys
-   * @return {@code this} assertions object
-   * @throws AssertionError if the actual map is {@code null}.
-   * @throws AssertionError if the actual map contains the given key.
-   */
+  /// Verifies that the actual map does not contain any of the given keys.
+  ///
+  /// Examples:
+  /// ```java
+  /// Map<Ring, TolkienCharacter> elvesRingBearers = new HashMap<>();
+  /// elvesRingBearers.put(nenya, galadriel);
+  /// elvesRingBearers.put(narya, gandalf);
+  /// elvesRingBearers.put(vilya, elrond);
+  ///
+  /// // assertion will pass
+  /// assertThat(elvesRingBearers).doesNotContainKeys(oneRing, someManRing);
+  ///
+  /// // assertions will fail
+  /// assertThat(elvesRingBearers).doesNotContainKeys(vilya, nenya);
+  /// assertThat(elvesRingBearers).doesNotContainKeys(vilya, oneRing);
+  /// ```
+  ///
+  /// @param keys the given keys
+  /// @return `this` assertions object
+  /// @throws AssertionError if the actual map is `null`.
+  /// @throws AssertionError if the actual map contains the given key.
   @SafeVarargs
   public final SELF doesNotContainKeys(K... keys) {
     return executeAssertion(() -> assertDoesNotContainKeys(keys));
@@ -1368,27 +1367,27 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     });
   }
 
-  /**
-   * Verifies that the actual map contains the given value.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Map&lt;Ring, TolkienCharacter&gt; ringBearers = new HashMap&lt;&gt;();
-   * ringBearers.put(nenya, galadriel);
-   * ringBearers.put(narya, gandalf);
-   * ringBearers.put(vilya, elrond);
-   * ringBearers.put(oneRing, frodo);
-   *
-   * // assertion will pass
-   * assertThat(ringBearers).containsValue(frodo);
-   *
-   * // assertion will fail
-   * assertThat(ringBearers).containsValue(sauron);</code></pre>
-   *
-   * @param value the value to look for.
-   * @return {@code this} assertions object
-   * @throws AssertionError if the actual map is {@code null}.
-   * @throws AssertionError if the actual map does not contain the given value.
-   */
+  /// Verifies that the actual map contains the given value.
+  ///
+  /// Examples:
+  /// ```java
+  /// Map<Ring, TolkienCharacter> ringBearers = new HashMap<>();
+  /// ringBearers.put(nenya, galadriel);
+  /// ringBearers.put(narya, gandalf);
+  /// ringBearers.put(vilya, elrond);
+  /// ringBearers.put(oneRing, frodo);
+  ///
+  /// // assertion will pass
+  /// assertThat(ringBearers).containsValue(frodo);
+  ///
+  /// // assertion will fail
+  /// assertThat(ringBearers).containsValue(sauron);
+  /// ```
+  ///
+  /// @param value the value to look for.
+  /// @return `this` assertions object
+  /// @throws AssertionError if the actual map is `null`.
+  /// @throws AssertionError if the actual map does not contain the given value.
   public SELF containsValue(V value) {
     return executeAssertion(() -> {
       isNotNull();
@@ -1396,28 +1395,28 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     });
   }
 
-  /**
-   * Verifies that the actual map contains the given values.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Map&lt;Ring, TolkienCharacter&gt; ringBearers = new HashMap&lt;&gt;();
-   * ringBearers.put(nenya, galadriel);
-   * ringBearers.put(narya, gandalf);
-   * ringBearers.put(vilya, elrond);
-   * ringBearers.put(oneRing, frodo);
-   *
-   * // assertion will pass
-   * assertThat(ringBearers).containsValues(frodo, galadriel);
-   *
-   * // assertions will fail
-   * assertThat(ringBearers).containsValues(sauron, aragorn);
-   * assertThat(ringBearers).containsValues(sauron, frodo);</code></pre>
-   *
-   * @param values the values to look for in the actual map.
-   * @return {@code this} assertions object
-   * @throws AssertionError if the actual map is {@code null}.
-   * @throws AssertionError if the actual map does not contain the given values.
-   */
+  /// Verifies that the actual map contains the given values.
+  ///
+  /// Examples:
+  /// ```java
+  /// Map<Ring, TolkienCharacter> ringBearers = new HashMap<>();
+  /// ringBearers.put(nenya, galadriel);
+  /// ringBearers.put(narya, gandalf);
+  /// ringBearers.put(vilya, elrond);
+  /// ringBearers.put(oneRing, frodo);
+  ///
+  /// // assertion will pass
+  /// assertThat(ringBearers).containsValues(frodo, galadriel);
+  ///
+  /// // assertions will fail
+  /// assertThat(ringBearers).containsValues(sauron, aragorn);
+  /// assertThat(ringBearers).containsValues(sauron, frodo);
+  /// ```
+  ///
+  /// @param values the values to look for in the actual map.
+  /// @return `this` assertions object
+  /// @throws AssertionError if the actual map is `null`.
+  /// @throws AssertionError if the actual map does not contain the given values.
   @SafeVarargs
   public final SELF containsValues(V... values) {
     return executeAssertion(() -> assertContainsValues(values));
@@ -1440,27 +1439,27 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     if (!notFound.isEmpty()) throwAssertionError(shouldContainValues(actual, notFound));
   }
 
-  /**
-   * Verifies that the actual map does not contain the given value.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Map&lt;Ring, TolkienCharacter&gt; ringBearers = new HashMap&lt;&gt;();
-   * ringBearers.put(nenya, galadriel);
-   * ringBearers.put(narya, gandalf);
-   * ringBearers.put(vilya, elrond);
-   * ringBearers.put(oneRing, frodo);
-   *
-   * // assertion will pass
-   * assertThat(ringBearers).doesNotContainValue(aragorn);
-   *
-   * // assertion will fail
-   * assertThat(ringBearers).doesNotContainValue(frodo);</code></pre>
-   *
-   * @param value the value that should not be in actual map.
-   * @return {@code this} assertions object
-   * @throws AssertionError if the actual map is {@code null}.
-   * @throws AssertionError if the actual map contains the given value.
-   */
+  /// Verifies that the actual map does not contain the given value.
+  ///
+  /// Examples:
+  /// ```java
+  /// Map<Ring, TolkienCharacter> ringBearers = new HashMap<>();
+  /// ringBearers.put(nenya, galadriel);
+  /// ringBearers.put(narya, gandalf);
+  /// ringBearers.put(vilya, elrond);
+  /// ringBearers.put(oneRing, frodo);
+  ///
+  /// // assertion will pass
+  /// assertThat(ringBearers).doesNotContainValue(aragorn);
+  ///
+  /// // assertion will fail
+  /// assertThat(ringBearers).doesNotContainValue(frodo);
+  /// ```
+  ///
+  /// @param value the value that should not be in actual map.
+  /// @return `this` assertions object
+  /// @throws AssertionError if the actual map is `null`.
+  /// @throws AssertionError if the actual map contains the given value.
   public SELF doesNotContainValue(V value) {
     return executeAssertion(() -> {
       isNotNull();
@@ -1880,30 +1879,30 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     return super.withThreadDumpOnError();
   }
 
-  /**
-   * Returns an {@code Assert} object that allows performing assertions on the size of the {@link Map} under test.
-   * <p>
-   * Once this method is called, the object under test is no longer the {@link Map} but its size,
-   * to perform assertions on the {@link Map}, call {@link AbstractMapSizeAssert#returnToMap()}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Map&lt;Ring, TolkienCharacter&gt; ringBearers = newHashMap(entry(oneRing, frodo),
-   *                                                      entry(nenya, galadriel),
-   *                                                      entry(narya, gandalf));
-   *
-   * // assertion will pass:
-   * assertThat(ringBearers).size().isGreaterThan(1)
-   *                               .isLessThanOrEqualTo(3)
-   *                        .returnToMap().contains(entry(oneRing, frodo),
-   *                                               entry(nenya, galadriel),
-   *                                               entry(narya, gandalf));
-   *
-   * // assertion will fail:
-   * assertThat(ringBearers).size().isGreaterThan(5);</code></pre>
-   *
-   * @return a {@link AbstractMapSizeAssert} to allow assertions on the number of key-value mappings in this map
-   * @throws NullPointerException if the given map is {@code null}.
-   */
+  /// Returns an `Assert` object that allows performing assertions on the size of the [Map] under test.
+  ///
+  /// Once this method is called, the object under test is no longer the [Map] but its size,
+  /// to perform assertions on the [Map], call [AbstractMapSizeAssert#returnToMap()].
+  ///
+  /// Examples:
+  /// ```java
+  /// Map<Ring, TolkienCharacter> ringBearers = newHashMap(entry(oneRing, frodo),
+  ///                                                      entry(nenya, galadriel),
+  ///                                                      entry(narya, gandalf));
+  ///
+  /// // assertion will pass:
+  /// assertThat(ringBearers).size().isGreaterThan(1)
+  ///                        .isLessThanOrEqualTo(3)
+  ///                        .returnToMap().contains(entry(oneRing, frodo),
+  ///                                                entry(nenya, galadriel),
+  ///                                                entry(narya, gandalf));
+  ///
+  /// // assertion will fail:
+  /// assertThat(ringBearers).size().isGreaterThan(5);
+  /// ```
+  ///
+  /// @return a [AbstractMapSizeAssert] to allow assertions on the number of key-value mappings in this map
+  /// @throws NullPointerException if the given map is `null`.
   @SuppressWarnings({ "unchecked", "rawtypes" }) // FIXME gh-4210
   @CheckReturnValue
   public AbstractMapSizeAssert<SELF, ACTUAL, K, V> size() {
@@ -1916,33 +1915,32 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
 
   }
 
-  /**
-   * Extract the values of given keys from the map under test into an array, this new array becoming
-   * the object under test.
-   * <p>
-   * For example, if you specify "id", "name" and "email" keys then the array will contain the map values for
-   * these keys, you can then perform array assertions on the extracted values.
-   * <p>
-   * If a given key is not present in the map under test, a null value is extracted.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Map&lt;String, Object&gt; map = new HashMap&lt;&gt;();
-   * map.put("name", "kawhi");
-   * map.put("age", 25);
-   *
-   * assertThat(map).extractingByKeys("name", "age")
-   *                .contains("kawhi", 25);</code></pre>
-   * <p>
-   * Note that:
-   * <ul>
-   *   <li>The order of the extracted key values is consistent with the iteration order of given keys.</li>
-   *   <li>Providing no keys will result in an empty list.</li>
-   * </ul>
-   *
-   * @param keys the keys used to get values from the map under test
-   * @return a new assertion object whose object under test is the array containing the extracted map values
-   * @since 3.14.0
-   */
+  /// Extract the values of given keys from the map under test into an array, this new array becoming
+  /// the object under test.
+  ///
+  /// For example, if you specify "id", "name" and "email" keys then the array will contain the map values for
+  /// these keys, you can then perform array assertions on the extracted values.
+  ///
+  /// If a given key is not present in the map under test, a null value is extracted.
+  ///
+  /// Example:
+  /// ```java
+  /// Map<String, Object> map = new HashMap<>();
+  /// map.put("name", "kawhi");
+  /// map.put("age", 25);
+  ///
+  /// assertThat(map).extractingByKeys("name", "age")
+  ///                .contains("kawhi", 25);
+  /// ```
+  ///
+  /// Note that:
+  ///
+  /// - The order of the extracted key values is consistent with the iteration order of given keys.
+  /// - Providing no keys will result in an empty list.
+  ///
+  /// @param keys the keys used to get values from the map under test
+  /// @return a new assertion object whose object under test is the array containing the extracted map values
+  /// @since 3.14.0
   @CheckReturnValue
   @SafeVarargs
   public final AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> extractingByKeys(K... keys) {
@@ -2117,51 +2115,52 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     return newListAssertInstance(extractedTuples).withAssertionState(myself).as(info.description());
   }
 
-  /**
-   * Flatten the values of the given keys from the actual map under test into a new array, this new array becoming the object under test.
-   * <p>
-   * If a given key is not present in the map under test, a {@code null} value is extracted.
-   * <p>
-   * If a given key value is not an {@link Iterable} or an array, it is simply extracted but (obviously) not flattened.
-   * <p>
-   * Example:
-   * <pre><code class='java'> List&lt;String&gt; names = asList("Dave", "Jeff");
-   * LinkedHashSet&lt;String&gt; jobs = newLinkedHashSet("Plumber", "Builder");
-   * Iterable&lt;String&gt; cities = asList("Dover", "Boston", "Paris");
-   * int[] ranks = { 1, 2, 3 };
-   *
-   * Map&lt;String, Object&gt; map = new LinkedHashMap&lt;&gt;();
-   * map.put("name", names);
-   * map.put("job", jobs);
-   * map.put("city", cities);
-   * map.put("rank", ranks);
-   *
-   * assertThat(map).flatExtracting("name","job","city", "rank")
-   *                .containsExactly("Dave", "Jeff",
-   *                                 "Plumber", "Builder",
-   *                                 "Dover", "Boston", "Paris",
-   *                                 1, 2, 3);
-   *
-   * // the order of values in the resulting array is the order of map keys then key values:
-   * assertThat(map).flatExtracting("city", "job", "name")
-   *                .containsExactly("Dover", "Boston", "Paris",
-   *                                 "Plumber", "Builder",
-   *                                 "Dave", "Jeff");
-   *
-   * // contains exactly null twice (one for each unknown keys)
-   * assertThat(map).flatExtracting("foo", "name", "bar")
-   *                .containsExactly(null, "Dave", "Jeff", null);
-   *
-   * // if the key value is not an iterable/array, it will be simply extracted but not flattened.
-   * map.put("year", 2017));
-   * assertThat(map).flatExtracting("name","job","year")
-   *                .containsExactly("Dave", "Jeff", "Plumber", "Builder", "Dover", 2017);</code></pre>
-   * <p>
-   * Note that the order of values in the resulting array is the order of the map keys iteration then key values.
-   *
-   * @param keys the keys used to get values from the map under test
-   * @return a new assertion object whose object under test is the array containing the extracted flattened map values
-   */
+  /// Flatten the values of the given keys from the actual map under test into a new array, this new array becoming the
+  /// object under test.
+  ///
+  /// If a given key is not present in the map under test, a `null` value is extracted.
+  ///
+  /// If a given key value is not an [Iterable] or an array, it is simply extracted but (obviously) not flattened.
+  ///
+  /// Example:
+  /// ```java
+  /// List<String> names = asList("Dave", "Jeff");
+  /// LinkedHashSet<String> jobs = newLinkedHashSet("Plumber", "Builder");
+  /// Iterable<String> cities = asList("Dover", "Boston", "Paris");
+  /// int[] ranks = { 1, 2, 3 };
+  ///
+  /// Map<String, Object> map = new LinkedHashMap<>();
+  /// map.put("name", names);
+  /// map.put("job", jobs);
+  /// map.put("city", cities);
+  /// map.put("rank", ranks);
+  ///
+  /// assertThat(map).flatExtracting("name","job","city", "rank")
+  ///                .containsExactly("Dave", "Jeff",
+  ///                                 "Plumber", "Builder",
+  ///                                 "Dover", "Boston", "Paris",
+  ///                                 1, 2, 3);
+  ///
+  /// // the order of values in the resulting array is the order of map keys then key values:
+  /// assertThat(map).flatExtracting("city", "job", "name")
+  ///                .containsExactly("Dover", "Boston", "Paris",
+  ///                                 "Plumber", "Builder",
+  ///                                 "Dave", "Jeff");
+  ///
+  /// // contains exactly null twice (one for each unknown keys)
+  /// assertThat(map).flatExtracting("foo", "name", "bar")
+  ///                .containsExactly(null, "Dave", "Jeff", null);
+  ///
+  /// // if the key value is not an iterable/array, it will be simply extracted but not flattened.
+  /// map.put("year", 2017));
+  /// assertThat(map).flatExtracting("name","job","year")
+  ///                .containsExactly("Dave", "Jeff", "Plumber", "Builder", "Dover", 2017);
+  /// ```
+  ///
+  /// Note that the order of values in the resulting array is the order of the map keys iteration then key values.
+  ///
+  /// @param keys the keys used to get values from the map under test
+  /// @return a new assertion object whose object under test is the array containing the extracted flattened map values
   @CheckReturnValue
   public AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>> flatExtracting(String... keys) {
     return executeAssertionNavigation(() -> {
@@ -2330,26 +2329,22 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
     return super.usingRecursiveAssertion();
   }
 
-  /**
-   * <p>The same as {@link #usingRecursiveAssertion()}, but this method allows the developer to pass in an explicit recursion
-   * configuration. This configuration gives fine-grained control over what to include in the recursion, such as:</p>
-   *
-   * <ul>
-   *   <li>Exclusion of fields that are null</li>
-   *   <li>Exclusion of fields by path</li>
-   *   <li>Exclusion of fields by type</li>
-   *   <li>Exclusion of primitive fields</li>
-   *   <li>Inclusion of Java Class Library types in the recursive execution</li>
-   *   <li>Treatment of {@link Iterable} and array objects</li>
-   *   <li>Treatment of {@link java.util.Map} objects</li>
-   *   <li>Treatment of Optional and primitive Optional objects</li>
-   * </ul>
-   *
-   * <p>Please refer to the documentation of {@link RecursiveAssertionConfiguration.Builder} for more details.</p>
-   *
-   * @param recursiveAssertionConfiguration The recursion configuration described above.
-   * @return A new instance of {@link RecursiveAssertionAssert} built with a default {@link RecursiveAssertionConfiguration}.
-   */
+  /// The same as [#usingRecursiveAssertion()], but this method allows the developer to pass in an explicit recursion
+  /// configuration. This configuration gives fine-grained control over what to include in the recursion, such as:
+  ///
+  /// - Exclusion of fields that are null
+  /// - Exclusion of fields by path
+  /// - Exclusion of fields by type
+  /// - Exclusion of primitive fields
+  /// - Inclusion of Java Class Library types in the recursive execution
+  /// - Treatment of [Iterable] and array objects
+  /// - Treatment of [java.util.Map] objects
+  /// - Treatment of Optional and primitive Optional objects
+  ///
+  /// Please refer to the documentation of [RecursiveAssertionConfiguration.Builder] for more details.
+  ///
+  /// @param recursiveAssertionConfiguration The recursion configuration described above.
+  /// @return A new instance of [RecursiveAssertionAssert] built with a default [RecursiveAssertionConfiguration].
   @Override
   public RecursiveAssertionAssert usingRecursiveAssertion(RecursiveAssertionConfiguration recursiveAssertionConfiguration) {
     return super.usingRecursiveAssertion(recursiveAssertionConfiguration);

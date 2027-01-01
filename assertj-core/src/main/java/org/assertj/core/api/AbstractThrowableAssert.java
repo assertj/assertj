@@ -54,7 +54,6 @@ import java.util.Set;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
 
-import org.assertj.core.description.Description;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.error.BasicErrorMessageFactory;
 
@@ -110,81 +109,78 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     }, () -> myself);
   }
 
-  /**
-   * Sets the description of the assertion that is going to be called <b>after</b>.
-   * <p>
-   * You must set it <b>before</b> calling the assertion otherwise it is ignored as the failing assertion breaks
-   * the chained call by throwing an AssertionError.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // WRONG: assertion fails in assertThatThrown but "display me" won't appear in the error message
-   * assertThatThrownBy(() -&gt; {}).as("display me").isInstanceOf(Exception.class);
-   *
-   * // CORRECT: assertion fails  in assertThatThrown AND "display me" will appear in the error message
-   * assertThatThrownBy(() -&gt; {}, "display me").isInstanceOf(Exception.class);</code></pre>
-   * <p>
-   * This overloaded version of "describedAs" offers more flexibility than the one taking a {@code String} by allowing
-   * users to pass their own implementation of a description. For example, a description that creates its value lazily,
-   * only when an assertion failure occurs.
-   * </p>
-   *
-   * @param description the new description to set.
-   * @return {@code this} object.
-   * @throws NullPointerException if the description is {@code null}.
-   * @see #describedAs(Description)
-   */
+  /// Sets the description of the assertion that is going to be called **after**.
+  ///
+  /// You must set it **before** calling the assertion otherwise it is ignored as the failing assertion breaks
+  /// the chained call by throwing an AssertionError.
+  ///
+  /// Example:
+  /// ```java
+  /// // WRONG: assertion fails in assertThatThrown but "display me" won't appear in the error message
+  /// assertThatThrownBy(() -> {}).as("display me").isInstanceOf(Exception.class);
+  ///
+  /// // CORRECT: assertion fails in assertThatThrown AND "display me" will appear in the error message
+  /// assertThatThrownBy(() -> {}, "display me").isInstanceOf(Exception.class);
+  /// ```
+  ///
+  /// This overloaded version of "describedAs" offers more flexibility than the one taking a `String` by allowing
+  /// users to pass their own implementation of a description. For example, a description that creates its value lazily,
+  /// only when an assertion failure occurs.
+  ///
+  /// @param description the new description to set.
+  /// @return `this` object.
+  /// @throws NullPointerException if the description is `null`.
+  /// @see #describedAs(org.assertj.core.description.Description)
   @Override
   public SELF as(String description, Object... args) {
     return super.as(description, args);
   }
 
-  /**
-   * Lazily specifies the description of the assertion that is going to be called, the given description is <b>not</b> evaluated
-   * if the assertion succeeds.
-   * <p>
-   * Example :
-   * <pre><code class='java'> // set an incorrect age to Mr Frodo which we all know is 33 years old.
-   * frodo.setAge(50);
-   *
-   * // the lazy test description is <b>not</b> evaluated as the assertion succeeds
-   * assertThat(frodo.getAge()).as(() -&gt; &quot;check Frodo's age&quot;).isEqualTo(50);
-   *
-   * try
-   * {
-   *   // the lazy test description is evaluated as the assertion fails
-   *   assertThat(frodo.getAge()).as(() -&gt; &quot;check Frodo's age&quot;).isEqualTo(33);
-   * }
-   * catch (AssertionError e)
-   * {
-   *   assertThat(e).hasMessageContaining(&quot;[check Frodo's age]&quot;);
-   * }</code></pre>
-   * <p>
-   * The description must be set <b>before</b> calling the assertion otherwise it is ignored as the failing assertion breaks
-   * the chained call by throwing an AssertionError.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // WRONG: assertion fails in assertThatThrownBy but "display me" won't appear in the error message
-   * assertThatThrownBy(() -&gt; {}).as(() -&gt; &quot;display me&quot;).isInstanceOf(Exception.class);
-   *
-   * // CORRECT: assertion fails in assertThatThrownBy AND "display me" will appear in the error message
-   * assertThatThrownBy(() -&gt; {}, &quot;display me&quot;).isInstanceOf(Exception.class);</code></pre>
-   * @param descriptionSupplier the description {@link Supplier}.
-   * @return {@code this} object.
-   * @throws IllegalStateException if the descriptionSupplier is {@code null} when evaluated.
-   */
+  /// Lazily specifies the description of the assertion that is going to be called, the given description is **not**
+  /// evaluated if the assertion succeeds.
+  ///
+  /// Example :
+  /// ```java
+  /// // set an incorrect age to Mr Frodo which we all know is 33 years old.
+  /// frodo.setAge(50);
+  ///
+  /// // the lazy test description is not evaluated as the assertion succeeds
+  /// assertThat(frodo.getAge()).as(() -> "check Frodo's age").isEqualTo(50);
+  ///
+  /// try {
+  ///   // the lazy test description is evaluated as the assertion fails
+  ///   assertThat(frodo.getAge()).as(() -> "check Frodo's age").isEqualTo(33);
+  /// } catch (AssertionError e) {
+  ///   assertThat(e).hasMessageContaining("[check Frodo's age]");
+  /// }
+  /// ```
+  ///
+  /// The description must be set **before** calling the assertion otherwise it is ignored as the failing assertion
+  /// breaks the chained call by throwing an AssertionError.
+  ///
+  /// Example:
+  /// ```java
+  /// // WRONG: assertion fails in assertThatThrownBy but "display me" won't appear in the error message
+  /// assertThatThrownBy(() -> {}).as(() -> "display me").isInstanceOf(Exception.class);
+  ///
+  /// // CORRECT: assertion fails in assertThatThrownBy AND "display me" will appear in the error message
+  /// assertThatThrownBy(() -> {}, "display me").isInstanceOf(Exception.class);
+  /// ```
+  ///
+  /// @param descriptionSupplier the description [Supplier].
+  /// @return `this` object.
+  /// @throws IllegalStateException if the descriptionSupplier is `null` when evaluated.
   @Override
   public SELF as(Supplier<String> descriptionSupplier) {
     return super.as(descriptionSupplier);
   }
 
-  /**
-   * Verifies that the message of the actual {@code Throwable} is equal to the given one.
-   *
-   * @param message the expected message.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the message of the actual {@code Throwable} is not equal to the given one.
-   */
+  /// Verifies that the message of the actual `Throwable` is equal to the given one.
+  ///
+  /// @param message the expected message.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the actual `Throwable` is not equal to the given one.
   public SELF hasMessage(String message) {
     return executeAssertion(() -> assertHasMessage(message));
   }
@@ -216,38 +212,36 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return hasMessage(message.formatted(parameters));
   }
 
-  /**
-   * Verifies that the actual {@code Throwable} has a cause similar to the given one, that is with the same type and message
-   * (it does not use the {@link Throwable#equals(Object) equals} method for comparison).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Throwable invalidArgException = new IllegalArgumentException("invalid arg");
-   * Throwable throwable = new Throwable(invalidArgException);
-   *
-   * // This assertion succeeds:
-   * assertThat(throwable).hasCause(invalidArgException);
-   *
-   * // These assertions fail:
-   * assertThat(throwable).hasCause(new IllegalArgumentException("bad arg"));
-   * assertThat(throwable).hasCause(new NullPointerException());
-   * assertThat(throwable).hasCause(null); // prefer hasNoCause()</code></pre>
-   *
-   * @param cause the expected cause
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the actual {@code Throwable} has not the given cause.
-   */
+  /// Verifies that the actual `Throwable` has a cause similar to the given one, that is with the same type and message
+  /// (it does not use the [equals][Throwable#equals(Object)] method for comparison).
+  ///
+  /// Example:
+  /// ```java
+  /// Throwable invalidArgException = new IllegalArgumentException("invalid arg");
+  /// Throwable throwable = new Throwable(invalidArgException);
+  ///
+  /// // This assertion succeeds:
+  /// assertThat(throwable).hasCause(invalidArgException);
+  ///
+  /// // These assertions fail:
+  /// assertThat(throwable).hasCause(new IllegalArgumentException("bad arg"));
+  /// assertThat(throwable).hasCause(new NullPointerException());
+  /// assertThat(throwable).hasCause(null); // prefer hasNoCause()
+  /// ```
+  ///
+  /// @param cause the expected cause
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the actual `Throwable` has not the given cause.
   public SELF hasCause(Throwable cause) {
     return executeAssertion(() -> assertHasCause(cause));
   }
 
-  /**
-   * Verifies that the actual {@code Throwable} does not have a cause.
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the actual {@code Throwable} has a cause.
-   */
+  /// Verifies that the actual `Throwable` does not have a cause.
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the actual `Throwable` has a cause.
   public SELF hasNoCause() {
     return executeAssertion(() -> assertHasNoCause());
   }
@@ -339,23 +333,23 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return throwables;
   }
 
-  /**
-   * Verifies that the message of the actual {@code Throwable} starts with the given description.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
-   *
-   * // assertion will pass:
-   * assertThat(throwableWithMessage).hasMessageStartingWith("wrong amount");
-   *
-   * // assertions will fail:
-   * assertThat(throwableWithMessage).hasMessageStartingWith("right amount"); </code></pre>
-   *
-   * @param description the description expected to start the actual {@code Throwable}'s message.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the message of the actual {@code Throwable} does not start with the given description.
-   */
+  /// Verifies that the message of the actual `Throwable` starts with the given description.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
+  ///
+  /// // assertion will pass:
+  /// assertThat(throwableWithMessage).hasMessageStartingWith("wrong amount");
+  ///
+  /// // assertions will fail:
+  /// assertThat(throwableWithMessage).hasMessageStartingWith("right amount");
+  /// ```
+  ///
+  /// @param description the description expected to start the actual `Throwable`'s message.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the actual `Throwable` does not start with the given description.
   public SELF hasMessageStartingWith(String description) {
     return executeAssertion(() -> assertHasMessageStartingWith(description));
   }
@@ -384,117 +378,117 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return executeAssertion(() -> assertHasMessageStartingWith(description.formatted(parameters)));
   }
 
-  /**
-   * Verifies that the message of the actual {@code Throwable} contains the given description.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
-   * Throwable throwableWithoutMessage = new IllegalArgumentException();
-   *
-   * // assertion will pass:
-   * assertThat(throwableWithMessage).hasMessageContaining("123");
-   *
-   * // assertions will fail:
-   * assertThat(throwableWithoutMessage).hasMessageContaining("123");
-   * assertThat(throwableWithMessage).hasMessageContaining("234"); </code></pre>
-   *
-   * @param description the description expected to be contained in the actual {@code Throwable}'s message.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the message of the actual {@code Throwable} does not contain the given description.
-   */
+  /// Verifies that the message of the actual `Throwable` contains the given description.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
+  /// Throwable throwableWithoutMessage = new IllegalArgumentException();
+  ///
+  /// // assertion will pass:
+  /// assertThat(throwableWithMessage).hasMessageContaining("123");
+  ///
+  /// // assertions will fail:
+  /// assertThat(throwableWithoutMessage).hasMessageContaining("123");
+  /// assertThat(throwableWithMessage).hasMessageContaining("234");
+  /// ```
+  ///
+  /// @param description the description expected to be contained in the actual `Throwable`'s message.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the actual `Throwable` does not contain the given description.
   public SELF hasMessageContaining(String description) {
     return executeAssertion(() -> assertHasMessageContaining(description));
   }
 
-  /**
-   * Verifies that the message of the actual {@code Throwable} contains all the given values.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
-   * Throwable throwableWithoutMessage = new IllegalArgumentException();
-   *
-   * // assertion will pass:
-   * assertThat(throwableWithMessage).hasMessageContainingAll("amount", "123");
-   *
-   * // assertions will fail:
-   * assertThat(throwableWithoutMessage).hasMessageContainingAll("123");
-   * assertThat(throwableWithMessage).hasMessageContainingAll("234"); </code></pre>
-   *
-   * @param values the Strings expected to be contained in the actual {@code Throwable}'s message.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the message of the actual {@code Throwable} does not contain all the given values.
-   */
+  /// Verifies that the message of the actual `Throwable` contains all the given values.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
+  /// Throwable throwableWithoutMessage = new IllegalArgumentException();
+  ///
+  /// // assertion will pass:
+  /// assertThat(throwableWithMessage).hasMessageContainingAll("amount", "123");
+  ///
+  /// // assertions will fail:
+  /// assertThat(throwableWithoutMessage).hasMessageContainingAll("123");
+  /// assertThat(throwableWithMessage).hasMessageContainingAll("234");
+  /// ```
+  ///
+  /// @param values the Strings expected to be contained in the actual `Throwable`'s message.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the actual `Throwable` does not contain all the given values.
   public SELF hasMessageContainingAll(CharSequence... values) {
     return executeAssertion(() -> assertHasMessageContainingAll(values));
   }
 
-  /**
-   * Verifies that the message of the actual {@code Throwable} does not contain the given content or is {@code null}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
-   * Throwable throwableWithoutMessage = new IllegalArgumentException();
-   *
-   * // assertions will pass:
-   * assertThat(throwableWithMessage).hasMessageNotContaining("234");
-   * assertThat(throwableWithoutMessage).hasMessageNotContaining("foo");
-   *
-   * // assertion will fail:
-   * assertThat(throwableWithMessage).hasMessageNotContaining("amount");</code></pre>
-   *
-   * @param content the content expected not to be contained in the actual {@code Throwable}'s message.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the message of the actual {@code Throwable} contains the given content.
-   * @since 3.12.0
-   */
+  /// Verifies that the message of the actual `Throwable` does not contain the given content or is `null`.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
+  /// Throwable throwableWithoutMessage = new IllegalArgumentException();
+  ///
+  /// // assertions will pass:
+  /// assertThat(throwableWithMessage).hasMessageNotContaining("234");
+  /// assertThat(throwableWithoutMessage).hasMessageNotContaining("foo");
+  ///
+  /// // assertion will fail:
+  /// assertThat(throwableWithMessage).hasMessageNotContaining("amount");
+  /// ```
+  ///
+  /// @param content the content expected not to be contained in the actual `Throwable`'s message.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the actual `Throwable` contains the given content.
+  /// @since 3.12.0
   public SELF hasMessageNotContaining(String content) {
     return executeAssertion(() -> assertHasMessageNotContaining(content));
   }
 
-  /**
-   * Verifies that the message of the actual {@code Throwable} does not contain any of the given values or is {@code null}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
-   * Throwable throwableWithoutMessage = new IllegalArgumentException();
-   *
-   * // assertions will pass:
-   * assertThat(throwableWithMessage).hasMessageNotContainingAny("234");
-   * assertThat(throwableWithoutMessage).hasMessageNotContainingAny("foo");
-   *
-   * // assertion will fail:
-   * assertThat(throwableWithMessage).hasMessageNotContainingAny("foo", "amount");</code></pre>
-   *
-   * @param values the contents expected to not be contained in the actual {@code Throwable}'s message.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the message of the actual {@code Throwable} contains any of the given values.
-   * @since 3.12.0
-   */
+  /// Verifies that the message of the actual `Throwable` does not contain any of the given values or is `null`.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
+  /// Throwable throwableWithoutMessage = new IllegalArgumentException();
+  ///
+  /// // assertions will pass:
+  /// assertThat(throwableWithMessage).hasMessageNotContainingAny("234");
+  /// assertThat(throwableWithoutMessage).hasMessageNotContainingAny("foo");
+  ///
+  /// // assertion will fail:
+  /// assertThat(throwableWithMessage).hasMessageNotContainingAny("foo", "amount");
+  /// ```
+  ///
+  /// @param values the contents expected to not be contained in the actual `Throwable`'s message.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the actual `Throwable` contains any of the given values.
+  /// @since 3.12.0
   public SELF hasMessageNotContainingAny(CharSequence... values) {
     return executeAssertion(() -> assertHasMessageNotContainingAny(values));
   }
 
-  /**
-   * Verifies that the stack trace of the actual {@code Throwable} contains the given description.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
-   *
-   * // assertion will pass
-   * assertThat(throwableWithMessage).hasStackTraceContaining("amount 123");
-   *
-   * // assertion will fail
-   * assertThat(throwableWithMessage).hasStackTraceContaining("456");</code></pre>
-   *
-   * @param description the description expected to be contained in the actual {@code Throwable}'s stack trace.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the stack trace of the actual {@code Throwable} does not contain the given description.
-   */
+  /// Verifies that the stack trace of the actual `Throwable` contains the given description.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
+  ///
+  /// // assertion will pass
+  /// assertThat(throwableWithMessage).hasStackTraceContaining("amount 123");
+  ///
+  /// // assertion will fail
+  /// assertThat(throwableWithMessage).hasStackTraceContaining("456");
+  /// ```
+  ///
+  /// @param description the description expected to be contained in the actual `Throwable`'s stack trace.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the stack trace of the actual `Throwable` does not contain the given description.
   public SELF hasStackTraceContaining(String description) {
     return executeAssertion(() -> assertHasStackTraceContaining(description));
   }
@@ -594,23 +588,23 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return executeAssertion(() -> assertHasMessageFindingMatch(regex));
   }
 
-  /**
-   * Verifies that the message of the actual {@code Throwable} ends with the given description.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
-   *
-   * // assertion will pass
-   * assertThat(throwableWithMessage).hasMessageEndingWith("123");
-   *
-   * // assertion will fail
-   * assertThat(throwableWithMessage).hasMessageEndingWith("456");</code></pre>
-   *
-   * @param description the description expected to end the actual {@code Throwable}'s message.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the message of the actual {@code Throwable} does not end with the given description.
-   */
+  /// Verifies that the message of the actual `Throwable` ends with the given description.
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwableWithMessage = new IllegalArgumentException("wrong amount 123");
+  ///
+  /// // assertion will pass
+  /// assertThat(throwableWithMessage).hasMessageEndingWith("123");
+  ///
+  /// // assertion will fail
+  /// assertThat(throwableWithMessage).hasMessageEndingWith("456");
+  /// ```
+  ///
+  /// @param description the description expected to end the actual `Throwable`'s message.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the actual `Throwable` does not end with the given description.
   public SELF hasMessageEndingWith(String description) {
     return executeAssertion(() -> assertHasMessageEndingWith(description));
   }
@@ -688,28 +682,28 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return executeAssertion(() -> assertHasCauseExactlyInstanceOf(type));
   }
 
-  /**
-   * Verifies that the actual {@code Throwable} has a root cause similar to the given one, that is with the same type and message
-   * (it does not use the {@link Throwable#equals(Object) equals} method for comparison).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Throwable invalidArgException = new IllegalArgumentException("invalid arg");
-   * Throwable throwable = new Throwable(new RuntimeException(invalidArgException));
-   *
-   * // This assertion succeeds:
-   * assertThat(throwable).hasRootCause(invalidArgException);
-   *
-   * // These assertions fail:
-   * assertThat(throwable).hasRootCause(new IllegalArgumentException("bad arg"));
-   * assertThat(throwable).hasRootCause(new RuntimeException());
-   * assertThat(throwable).hasRootCause(null); // prefer hasNoCause()</code></pre>
-   *
-   * @param cause the expected root cause
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the actual {@code Throwable} has not the given cause.
-   * @since 3.12.0
-   */
+  /// Verifies that the actual `Throwable` has a root cause similar to the given one, that is with the same type and
+  /// message (it does not use the [equals][Throwable#equals(Object)] method for comparison).
+  ///
+  /// Example:
+  /// ```java
+  /// Throwable invalidArgException = new IllegalArgumentException("invalid arg");
+  /// Throwable throwable = new Throwable(new RuntimeException(invalidArgException));
+  ///
+  /// // This assertion succeeds:
+  /// assertThat(throwable).hasRootCause(invalidArgException);
+  ///
+  /// // These assertions fail:
+  /// assertThat(throwable).hasRootCause(new IllegalArgumentException("bad arg"));
+  /// assertThat(throwable).hasRootCause(new RuntimeException());
+  /// assertThat(throwable).hasRootCause(null); // prefer hasNoCause()
+  /// ```
+  ///
+  /// @param cause the expected root cause
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the actual `Throwable` has not the given cause.
+  /// @since 3.12.0
   public SELF hasRootCause(Throwable cause) {
     return executeAssertion(() -> assertHasRootCause(cause));
   }
@@ -763,29 +757,29 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return executeAssertion(() -> assertHasRootCauseExactlyInstanceOf(type));
   }
 
-  /**
-   * Verifies that the message of the root cause of the actual {@code Throwable} is equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Throwable throwable = new Throwable(new IllegalStateException(new NullPointerException("object")));
-   *
-   * // assertion will pass
-   * assertThat(throwable).hasRootCauseMessage("object");
-   *
-   * // assertions will fail
-   * assertThat((Throwable) null).hasRootCauseMessage("object");
-   * assertThat(throwable).hasRootCauseMessage("another object");
-   * assertThat(new Throwable()).hasRootCauseMessage("object");
-   * assertThat(new Throwable(new NullPointerException())).hasRootCauseMessage("object");</code></pre>
-   *
-   * @param message the expected root cause message.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the root cause of the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the message of the root cause of the actual {@code Throwable} is not equal to
-   *                        the given one.
-   * @since 3.14.0
-   */
+  /// Verifies that the message of the root cause of the actual `Throwable` is equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// Throwable throwable = new Throwable(new IllegalStateException(new NullPointerException("object")));
+  ///
+  /// // assertion will pass
+  /// assertThat(throwable).hasRootCauseMessage("object");
+  ///
+  /// // assertions will fail
+  /// assertThat((Throwable) null).hasRootCauseMessage("object");
+  /// assertThat(throwable).hasRootCauseMessage("another object");
+  /// assertThat(new Throwable()).hasRootCauseMessage("object");
+  /// assertThat(new Throwable(new NullPointerException())).hasRootCauseMessage("object");
+  /// ```
+  ///
+  /// @param message the expected root cause message.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the root cause of the actual `Throwable` is `null`.
+  /// @throws AssertionError if the message of the root cause of the actual `Throwable` is not equal to
+  ///           the given one.
+  /// @since 3.14.0
   public SELF hasRootCauseMessage(String message) {
     return executeAssertion(() -> assertHasRootCauseMessage(message));
   }
@@ -840,63 +834,63 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     return executeAssertion(() -> assertHasNoSuppressedExceptions());
   }
 
-  /**
-   * Verifies that the actual {@code Throwable} has a suppressed exception similar to the given one, that is with the same type and message
-   * (it does not use the {@link Throwable#equals(Object) equals} method for comparison).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Throwable throwable = new Throwable();
-   * Throwable invalidArgException = new IllegalArgumentException("invalid argument");
-   * throwable.addSuppressed(invalidArgException);
-   *
-   * // These assertions succeed:
-   * assertThat(throwable).hasSuppressedException(invalidArgException);
-   * assertThat(throwable).hasSuppressedException(new IllegalArgumentException("invalid argument"));
-   *
-   * // These assertions fail:
-   * assertThat(throwable).hasSuppressedException(new IllegalArgumentException("invalid parameter"));
-   * assertThat(throwable).hasSuppressedException(new NullPointerException());</code></pre>
-   *
-   * @param suppressedException the expected suppressed exception
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @throws AssertionError if the actual {@code Throwable} does not have the given suppressed exception.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual `Throwable` has a suppressed exception similar to the given one, that is with the same
+  /// type and message (it does not use the [equals][Throwable#equals(Object)] method for comparison).
+  ///
+  /// Example:
+  /// ```java
+  /// Throwable throwable = new Throwable();
+  /// Throwable invalidArgException = new IllegalArgumentException("invalid argument");
+  /// throwable.addSuppressed(invalidArgException);
+  ///
+  /// // These assertions succeed:
+  /// assertThat(throwable).hasSuppressedException(invalidArgException);
+  /// assertThat(throwable).hasSuppressedException(new IllegalArgumentException("invalid argument"));
+  ///
+  /// // These assertions fail:
+  /// assertThat(throwable).hasSuppressedException(new IllegalArgumentException("invalid parameter"));
+  /// assertThat(throwable).hasSuppressedException(new NullPointerException());
+  /// ```
+  ///
+  /// @param suppressedException the expected suppressed exception
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @throws AssertionError if the actual `Throwable` does not have the given suppressed exception.
+  /// @since 2.6.0 / 3.6.0
   public SELF hasSuppressedException(Throwable suppressedException) {
     return executeAssertion(() -> assertHasSuppressedException(suppressedException));
   }
 
-  /**
-   * Returns a new assertion object with the current {@link Throwable} suppressed exceptions as the object under test.
-   * <p>
-   * As suppressed exceptions are contained in a {@code Throwable[]} instance,
-   * {@linkplain AbstractObjectArrayAssert array assertions} can be chained after this invocation.
-   * <p>
-   * You can navigate back to the current {@code Throwable} with
-   * {@link SuppressedExceptionsAssert#returnToThrowable() returnToThrowable()}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'>Throwable throwable = new Throwable("boom!");
-   * Throwable invalidArgException = new IllegalArgumentException("invalid argument");
-   * Throwable ioException = new IOException("IO error");
-   * throwable.addSuppressed(invalidArgException);
-   * throwable.addSuppressed(ioException);
-   *
-   * // these assertions succeed:
-   * assertThat(throwable).suppressedExceptions()
-   *                      .containsOnly(invalidArgException, ioException)
-   *                      .returnToThrowable()
-   *                      .hasMessage("boom!");
-   *
-   * // this assertion fails:
-   * assertThat(throwable).suppressedExceptions()
-   *                      .isEmpty();</code></pre>
-   *
-   * @return a new assertion object
-   * @throws AssertionError if the actual {@code Throwable} is {@code null}.
-   * @since 3.28.0
-   */
+  /// Returns a new assertion object with the current [Throwable] suppressed exceptions as the object under test.
+  ///
+  /// As suppressed exceptions are contained in a `Throwable[]` instance,
+  /// [array assertions][AbstractObjectArrayAssert] can be chained after this invocation.
+  ///
+  /// You can navigate back to the current `Throwable` with
+  /// [returnToThrowable()][SuppressedExceptionsAssert#returnToThrowable()].
+  ///
+  /// Examples:
+  /// ```java
+  /// Throwable throwable = new Throwable("boom!");
+  /// Throwable invalidArgException = new IllegalArgumentException("invalid argument");
+  /// Throwable ioException = new IOException("IO error");
+  /// throwable.addSuppressed(invalidArgException);
+  /// throwable.addSuppressed(ioException);
+  ///
+  /// // these assertions succeed:
+  /// assertThat(throwable).suppressedExceptions()
+  ///                      .containsOnly(invalidArgException, ioException)
+  ///                      .returnToThrowable()
+  ///                      .hasMessage("boom!");
+  ///
+  /// // this assertion fails:
+  /// assertThat(throwable).suppressedExceptions()
+  ///                      .isEmpty();
+  /// ```
+  ///
+  /// @return a new assertion object
+  /// @throws AssertionError if the actual `Throwable` is `null`.
+  /// @since 3.28.0
   public SuppressedExceptionsAssert<SELF, ACTUAL> suppressedExceptions() {
     return executeAssertionNavigation(() -> {
       isNotNull();
@@ -905,48 +899,48 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
     }, () -> new SuppressedExceptionsAssert<>(myself, new Throwable[0]));
   }
 
-  /**
-   * Verifies that the {@link org.assertj.core.api.ThrowableAssert.ThrowingCallable} didn't raise a throwable.
-   * <p>
-   * Example :
-   * <pre><code class='java'> assertThatCode(() -&gt; foo.bar()).doesNotThrowAnyException();</code></pre>
-   *
-   * @throws AssertionError if the actual statement raised a {@code Throwable}.
-   * @since 3.7.0
-   */
+  /// Verifies that the [org.assertj.core.api.ThrowableAssert.ThrowingCallable] didn't raise a throwable.
+  ///
+  /// Example :
+  /// ```java
+  /// assertThatCode(() -> foo.bar()).doesNotThrowAnyException();
+  /// ```
+  ///
+  /// @throws AssertionError if the actual statement raised a `Throwable`.
+  /// @since 3.7.0
   public void doesNotThrowAnyException() {
     executeAssertion(() -> {
       if (actual != null) throw AssertionErrorCreator.instance().assertionError(info, shouldNotHaveThrown(actual));
     });
   }
 
-  /**
-   * Verifies that the {@link org.assertj.core.api.ThrowableAssert.ThrowingCallable} didn't raise a throwable
-   * except matching the provided type(s).
-   * <p>
-   * Example:
-   * <pre><code class='java'> void foo() {
-   *   throw new IllegalArgumentException();
-   * }
-   *
-   * void bar() {
-   * }
-   *
-   * // assertions succeed:
-   * assertThatCode(() -&gt; foo()).doesNotThrowAnyExceptionExcept(IllegalArgumentException.class);
-   * assertThatCode(() -&gt; foo()).doesNotThrowAnyExceptionExcept(RuntimeException.class);
-   * assertThatCode(() -&gt; foo()).doesNotThrowAnyExceptionExcept(IllegalArgumentException.class, IllegalStateException.class);
-   * assertThatCode(() -&gt; bar()).doesNotThrowAnyExceptionExcept();
-   *
-   * // assertions fails:
-   * assertThatCode(() -&gt; foo()).doesNotThrowAnyExceptionExcept();
-   * assertThatCode(() -&gt; foo()).doesNotThrowAnyExceptionExcept(NumberFormatException.class);
-   * assertThatCode(() -&gt; foo()).doesNotThrowAnyExceptionExcept(NumberFormatException.class, IOException.class);</code></pre>
-   *
-   * @param ignoredExceptionTypes types allowed to be thrown.
-   * @throws AssertionError if the actual statement raised a {@code Throwable} with type other than provided one(s).
-   * @since 3.26.0
-   */
+  /// Verifies that the [org.assertj.core.api.ThrowableAssert.ThrowingCallable] didn't raise a throwable
+  /// except matching the provided type(s).
+  ///
+  /// Example:
+  /// ```java
+  /// void foo() {
+  ///   throw new IllegalArgumentException();
+  /// }
+  ///
+  /// void bar() {
+  /// }
+  ///
+  /// // assertions succeed:
+  /// assertThatCode(() -> foo()).doesNotThrowAnyExceptionExcept(IllegalArgumentException.class);
+  /// assertThatCode(() -> foo()).doesNotThrowAnyExceptionExcept(RuntimeException.class);
+  /// assertThatCode(() -> foo()).doesNotThrowAnyExceptionExcept(IllegalArgumentException.class, IllegalStateException.class);
+  /// assertThatCode(() -> bar()).doesNotThrowAnyExceptionExcept();
+  ///
+  /// // assertions fails:
+  /// assertThatCode(() -> foo()).doesNotThrowAnyExceptionExcept();
+  /// assertThatCode(() -> foo()).doesNotThrowAnyExceptionExcept(NumberFormatException.class);
+  /// assertThatCode(() -> foo()).doesNotThrowAnyExceptionExcept(NumberFormatException.class, IOException.class);
+  /// ```
+  ///
+  /// @param ignoredExceptionTypes types allowed to be thrown.
+  /// @throws AssertionError if the actual statement raised a `Throwable` with type other than provided one(s).
+  /// @since 3.26.0
   @SafeVarargs
   public final void doesNotThrowAnyExceptionExcept(Class<? extends Throwable>... ignoredExceptionTypes) {
     executeAssertion(() -> {

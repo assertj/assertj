@@ -20,19 +20,17 @@ import static org.assertj.core.error.ShouldNotBeNull.shouldNotBeNull;
 
 import org.assertj.core.annotation.CheckReturnValue;
 
-/**
- * Assertions for {@link Throwable#getSuppressed() suppressed exceptions} of a {@link Throwable}.
- * <p>
- * This class is instantiated via the {@link AbstractThrowableAssert#suppressedExceptions() suppressedExceptions()}
- * navigation method, and allows returning to the source assertion instance via {@link #returnToThrowable()}.
- * <p>
- * This class is intended for internal AssertJ use and is not meant to be subclassed
- * outside {@link org.assertj.core.api}.
- *
- * @param <ORIGIN>    the type of the source assertion.
- * @param <THROWABLE> the type of the throwable under test in the source assertion.
- * @since 3.28.0
- */
+/// Assertions for [suppressed exceptions][Throwable#getSuppressed()] of a [Throwable].
+///
+/// This class is instantiated via the [suppressedExceptions()][AbstractThrowableAssert#suppressedExceptions()]
+/// navigation method, and allows returning to the source assertion instance via [#returnToThrowable()].
+///
+/// This class is intended for internal AssertJ use and is not meant to be subclassed
+/// outside [org.assertj.core.api].
+///
+/// @param <ORIGIN> the type of the source assertion.
+/// @param <THROWABLE> the type of the throwable under test in the source assertion.
+/// @since 3.28.0
 public class SuppressedExceptionsAssert<ORIGIN extends AbstractThrowableAssert<ORIGIN, THROWABLE>, THROWABLE extends Throwable>
     extends AbstractObjectArrayAssert<SuppressedExceptionsAssert<ORIGIN, THROWABLE>, Throwable> {
 
@@ -52,23 +50,23 @@ public class SuppressedExceptionsAssert<ORIGIN extends AbstractThrowableAssert<O
     return new SuppressedExceptionsAssert<>(originAssert, suppressedExceptions);
   }
 
-  /**
-   * Returns to the origin {@link AbstractThrowableAssert} instance that initiated the navigation.
-   * <p>
-   * Example:
-   * <pre><code class='java'>Throwable throwable = new Throwable("boom!");
-   * Throwable invalidArgException = new IllegalArgumentException("invalid argument");
-   * Throwable ioException = new IOException("IO error");
-   * throwable.addSuppressed(invalidArgException);
-   * throwable.addSuppressed(ioException);
-   *
-   * assertThat(throwable).suppressedExceptions()
-   *                      .containsOnly(invalidArgException, ioException)
-   *                      .returnToThrowable()
-   *                      .hasMessage("boom!");</code></pre>
-   *
-   * @return the origin {@link AbstractThrowableAssert} instance.
-   */
+  /// Returns to the origin [AbstractThrowableAssert] instance that initiated the navigation.
+  ///
+  /// Example:
+  /// ```java
+  /// Throwable throwable = new Throwable("boom!");
+  /// Throwable invalidArgException = new IllegalArgumentException("invalid argument");
+  /// Throwable ioException = new IOException("IO error");
+  /// throwable.addSuppressed(invalidArgException);
+  /// throwable.addSuppressed(ioException);
+  ///
+  /// assertThat(throwable).suppressedExceptions()
+  ///                      .containsOnly(invalidArgException, ioException)
+  ///                      .returnToThrowable()
+  ///                      .hasMessage("boom!");
+  /// ```
+  ///
+  /// @return the origin [AbstractThrowableAssert] instance.
   @CheckReturnValue
   public ORIGIN returnToThrowable() {
     return originAssert;

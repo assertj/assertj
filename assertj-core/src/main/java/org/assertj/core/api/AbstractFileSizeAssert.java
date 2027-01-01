@@ -28,12 +28,10 @@ public abstract class AbstractFileSizeAssert<ORIGIN extends AbstractFileAssert<O
 
   private final AbstractFileAssert<ORIGIN> originAssert;
 
-  /**
-   * Creates a new instance from an origin {@link AbstractFileAssert} instance.
-   *
-   * @param originAssert the origin {@link AbstractFileAssert} that initiated the navigation.
-   * @since 3.28.0
-   */
+  /// Creates a new instance from an origin [AbstractFileAssert] instance.
+  ///
+  /// @param originAssert the origin [AbstractFileAssert] that initiated the navigation.
+  /// @since 3.28.0
   protected AbstractFileSizeAssert(AbstractFileAssert<ORIGIN> originAssert) {
     this(originAssert, originAssert.actual.length());
   }
