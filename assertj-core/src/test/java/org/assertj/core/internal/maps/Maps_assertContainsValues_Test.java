@@ -83,6 +83,15 @@ class Maps_assertContainsValues_Test extends MapsBaseTest {
     then(thrown).isInstanceOf(IllegalArgumentException.class).hasMessage("The array of values to look for should not be empty");
   }
 
+  @Test
+  void should_compare_array_values_by_content() {
+    // GIVEN
+    Map<String, String[]> actual = mapOf(entry("key1", array("Yoda")), entry("key2", array("Luke", "Leia")));
+    String[][] expected = { { "Luke", "Leia" }, { "Yoda" } };
+    // WHEN/THEN
+    maps.assertContainsValues(info, actual, expected);
+  }
+
   @ParameterizedTest
   @MethodSource({
       "unmodifiableMapsSuccessfulTestCases",

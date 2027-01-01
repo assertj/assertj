@@ -58,6 +58,25 @@ class Maps_assertDoesNotContainValue_Test extends MapsBaseTest {
     then(assertionError).hasMessage(actualIsNull());
   }
 
+  @Test
+  void should_fail_if_an_array_value_has_the_same_content() {
+    // GIVEN
+    Map<String, byte[]> actual = singletonMap("key", new byte[] { 1, 2 });
+    byte[] value = { 1, 2 };
+    // WHEN
+    AssertionError assertionError = expectAssertionError(() -> maps.assertDoesNotContainValue(info, actual, value));
+    // THEN
+    then(assertionError).hasMessage(shouldNotContainValue(actual, value).create());
+  }
+
+  @Test
+  void should_pass_if_array_values_have_different_content() {
+    // GIVEN
+    Map<String, byte[]> actual = singletonMap("key", new byte[] { 1, 2 });
+    // WHEN/THEN
+    maps.assertDoesNotContainValue(info, actual, new byte[] { 1, 3 });
+  }
+
   @ParameterizedTest
   @MethodSource({
       "unmodifiableMapsSuccessfulTestCases",
