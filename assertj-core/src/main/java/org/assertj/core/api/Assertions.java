@@ -2732,49 +2732,60 @@ public class Assertions implements InstanceOfAssertFactories {
   // Filter methods : not assertions but here to have a single entry point to all AssertJ features.
   // --------------------------------------------------------------------------------------------------
 
-  /**
-   * Only delegate to {@link Filters#filter(Object[])} so that Assertions offers a full feature entry point to all
-   * AssertJ features (but you can use {@link Filters} if you prefer).
-   * <p>
-   * Note that the given array is not modified, the filters are performed on an {@link Iterable} copy of the array.
-   * <p>
-   * Typical usage with {@link Condition} :
-   *
-   * <pre><code class='java'> assertThat(filter(players).being(potentialMVP).get()).containsOnly(james, rose);</code></pre>
-   * <p>
-   * and with filter language based on java bean property :
-   *
-   * <pre><code class='java'> assertThat(filter(players).with(&quot;pointsPerGame&quot;).greaterThan(20).and(&quot;assistsPerGame&quot;).greaterThan(7).get())
-   *           .containsOnly(james, rose);</code></pre>
-   *
-   * @param <E> the array elements type.
-   * @param array the array to filter.
-   * @return the created <code>{@link Filters}</code>.
-   */
+  /// Only delegate to [Filters#filter(Object\[\])] so that Assertions offers a full feature entry point to all
+  /// AssertJ features (but you can use [Filters] if you prefer).
+  ///
+  /// Note that the given array is not modified, the filters are performed on an [Iterable] copy of the array.
+  ///
+  /// Typical usage with [Condition] :
+  ///
+  /// ```java
+  /// assertThat(filter(players).being(potentialMVP).get()).containsOnly(james, rose);
+  /// ```
+  ///
+  /// and with filter language based on java bean property :
+  ///
+  /// ```java
+  /// Condition<Integer> greaterThan20 = new Condition<>(i -> i > 20, "> 20");
+  /// Condition<Integer> greaterThan7 = new Condition<>(i -> i > 7, "> 7");
+  ///
+  /// List<Player> filtered = filter(players).with("pointsPerGame").matching(greaterThan20)
+  ///                                        .and("assistsPerGame").matching(greaterThan7).get();
+  /// assertThat(filtered).containsOnly(james, rose);
+  /// ```
+  ///
+  /// @param <E> the array elements type.
+  /// @param array the array to filter.
+  /// @return the created [Filters].
   public static <E> Filters<E> filter(E[] array) {
     return Filters.filter(array);
   }
 
-  /**
-   * Only delegate to {@link Filters#filter(Object[])} so that Assertions offers a full feature entry point to all
-   * AssertJ features (but you can use {@link Filters} if you prefer).
-   * <p>
-   * Note that the given {@link Iterable} is not modified, the filters are performed on a copy.
-   * <p>
-   * Typical usage with {@link Condition} :
-   *
-   * <pre><code class='java'> assertThat(filter(players).being(potentialMVP).get()).containsOnly(james, rose);</code></pre>
-   * <p>
-   * and with filter language based on java bean property :
-   *
-   * <pre><code class='java'> assertThat(filter(players).with(&quot;pointsPerGame&quot;).greaterThan(20)
-   *                           .and(&quot;assistsPerGame&quot;).greaterThan(7).get())
-   *           .containsOnly(james, rose);</code></pre>
-   *
-   * @param <E> the {@link Iterable} elements type.
-   * @param iterableToFilter the {@code Iterable} to filter.
-   * @return the created <code>{@link Filters}</code>.
-   */
+  /// Only delegate to [Filters#filter(Object\[\])] so that Assertions offers a full feature entry point to all
+  /// AssertJ features (but you can use [Filters] if you prefer).
+  ///
+  /// Note that the given [Iterable] is not modified, the filters are performed on a copy.
+  ///
+  /// Typical usage with [Condition] :
+  ///
+  /// ```java
+  /// assertThat(filter(players).being(potentialMVP).get()).containsOnly(james, rose);
+  /// ```
+  ///
+  /// and with filter language based on java bean property :
+  ///
+  /// ```java
+  /// Condition<Integer> greaterThan20 = new Condition<>(i -> i > 20, "> 20");
+  /// Condition<Integer> greaterThan7 = new Condition<>(i -> i > 7, "> 7");
+  ///
+  /// List<Player> filtered = filter(players).with("pointsPerGame").matching(greaterThan20)
+  ///                                        .and("assistsPerGame").matching(greaterThan7).get();
+  /// assertThat(filtered).containsOnly(james, rose);
+  /// ```
+  ///
+  /// @param <E> the [Iterable] elements type.
+  /// @param iterableToFilter the `Iterable` to filter.
+  /// @return the created [Filters].
   public static <E> Filters<E> filter(Iterable<E> iterableToFilter) {
     return Filters.filter(iterableToFilter);
   }

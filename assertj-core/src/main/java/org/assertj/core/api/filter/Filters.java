@@ -52,7 +52,7 @@ import org.assertj.core.util.introspection.PropertyOrFieldSupport;
 /// assertThat(filter(players).being(potentialMVP).get()).containsOnly(james, rose);
 /// ```
 ///
-/// Example of usage with selection of and fields using matches:
+/// Example of usage with selection of properties and fields using matching:
 /// ```java
 /// Condition<Integer> greaterThan20 = new Condition<>(i -> i > 20, "> 20");
 /// Condition<Integer> greaterThan7 = new Condition<>(i -> i > 7, "> 7");
@@ -98,6 +98,7 @@ public class Filters<E> {
   ///
   /// With [Condition] :
   /// ```java
+  /// Condition<Player> potentialMVP = new Condition<Player>("is a possible MVP") {
   ///   public boolean matches(Player player) {
   ///     return player.getPointsPerGame() > 20 && player.getAssistsPerGame() > 7;
   ///   };
