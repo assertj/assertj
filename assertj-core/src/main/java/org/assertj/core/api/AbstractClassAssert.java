@@ -662,10 +662,10 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
   /// class Jedi implements Jedi {}
   ///
   /// // this assertion succeeds:
-  /// assertThat(Jedi.class).containsAnnotations(Force.class, Hero.class);
+  /// assertThat(Jedi.class).hasAnnotations(Force.class, Hero.class);
   ///
   /// // this assertion fails:
-  /// assertThat(Jedi.class).containsAnnotations(Force.class, DarkSide.class);
+  /// assertThat(Jedi.class).hasAnnotations(Force.class, DarkSide.class);
   /// ```
   ///
   /// @param annotations annotations who must be attached to the class
@@ -696,10 +696,10 @@ public abstract class AbstractClassAssert<SELF extends AbstractClassAssert<SELF>
   /// class Jedi implements Jedi {}
   ///
   /// // this assertion succeeds:
-  /// assertThat(Jedi.class).containsAnnotation(Force.class);
+  /// assertThat(Jedi.class).hasAnnotation(Force.class);
   ///
   /// // this assertion fails:
-  /// assertThat(Jedi.class).containsAnnotation(DarkSide.class);
+  /// assertThat(Jedi.class).hasAnnotation(DarkSide.class);
   /// ```
   ///
   /// @param annotation annotations who must be attached to the class

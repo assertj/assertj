@@ -163,19 +163,15 @@ public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, A
   /// List<TolkienCharacter> ringBearers = List.of(frodo, elrond, gandalf);
   ///
   /// // this assertion will pass
-  /// assertThat(ringBearers).satisfies(
-  ///     ringBearer -> {
-  ///         assertThat(ringBearer.getAge()).isGreaterThan(200);
-  ///         assertThat(ringBearer.getRace()).isEqualTo(ELF);
-  ///     },
-  ///     atIndex(1));
+  /// assertThat(ringBearers).satisfies(ringBearer -> {
+  ///   assertThat(ringBearer.getAge()).isGreaterThan(200);
+  ///   assertThat(ringBearer.getRace()).isEqualTo(ELF);
+  /// }, atIndex(1));
   ///
   /// // this assertion will fail
-  /// assertThat(ringBearers).satisfies(
-  ///     ringBearer -> {
-  ///         assertThat(ringBearer.getRace()).isEqualTo(ELF);
-  ///     },
-  ///     atIndex(0);
+  /// assertThat(ringBearers).satisfies(ringBearer -> {
+  ///   assertThat(ringBearer.getRace()).isEqualTo(ELF);
+  /// }, atIndex(0));
   /// ```
   ///
   /// @param requirements the given requirements for the element at `Index` to meet.

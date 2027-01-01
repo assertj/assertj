@@ -101,7 +101,7 @@ public abstract class AbstractPathAssert<SELF extends AbstractPathAssert<SELF>> 
   /// // The following assertion succeeds (default charset is used):
   /// assertThat(xFile).hasSameContentAs(xFileClone);
   /// // The following assertion succeeds (UTF-8 charset is used to read xFile):
-  /// assertThat(xFileUTF8).usingCharset("UTF-8").hasContent(xFileClone);
+  /// assertThat(xFileUTF8).usingCharset("UTF-8").hasSameContentAs(xFileClone);
   ///
   /// // The following assertion fails:
   /// assertThat(xFile).hasSameContentAs(xFileFrench);
@@ -137,7 +137,7 @@ public abstract class AbstractPathAssert<SELF extends AbstractPathAssert<SELF>> 
   /// // The following assertion succeeds (default charset is used):
   /// assertThat(xFile).hasSameTextualContentAs(xFileClone);
   /// // The following assertion succeeds (UTF-8 charset is used to read xFile):
-  /// assertThat(xFileUTF8).usingCharset("UTF-8").hasContent(xFileClone);
+  /// assertThat(xFileUTF8).usingCharset("UTF-8").hasSameTextualContentAs(xFileClone);
   ///
   /// // The following assertion fails:
   /// assertThat(xFile).hasSameTextualContentAs(xFileFrench);

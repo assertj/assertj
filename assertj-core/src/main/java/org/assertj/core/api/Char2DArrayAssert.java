@@ -307,31 +307,29 @@ public class Char2DArrayAssert extends Abstract2DArrayAssert<Char2DArrayAssert, 
     return myself;
   }
 
-  /// Use unicode character representation instead of standard representation in error messages.
-  ///
-  /// With standard error message:
-  /// ```java
-  /// assertThat(new char[][] {{'a', 'b'}, {'ć', 'd'}}).isDeepEqualTo(new char[][] {{'a', 'b'}, {'c', 'd'}});
-  ///
-  /// org.opentest4j.AssertionFailedError:
-  /// Expecting "actual[1][0]" value to be equal to:
-  ///  <'c'>
-  /// but was
-  ///  <'ć'>
-  /// ```
-  ///
-  /// With unicode based error message:
-  /// ```java
-  /// assertThat(new char[][] {{'a', 'b'}, {'ć', 'd'}}).inUnicode().isDeepEqualTo(new char[][] {{'a', 'b'}, {'c', 'd'}});
-  ///
-  /// org.opentest4j.AssertionFailedError:
-  /// Expecting actual[1][0] value to be equal to:
-  ///  <c>
-  /// but was
-  ///  <\0107>
-  /// ```
-  ///
-  /// @return `this` assertion object.
+  /**
+   * Use unicode character representation instead of standard representation in error messages.
+   * <p>
+   * With standard error message:
+   * <pre><code class='java'> assertThat(new char[][] {{'a', 'b'}, {'ć', 'd'}}).isDeepEqualTo(new char[][] {{'a', 'b'}, {'c', 'd'}});
+   *
+   * org.opentest4j.AssertionFailedError:
+   * Expecting "actual[1][0]" value to be equal to:
+   *  &lt;'c'&gt;
+   * but was
+   *  &lt;'ć'&gt;</code></pre>
+   *
+   * With unicode based error message:
+   * <pre><code class='java'> assertThat(new char[][] {{'a', 'b'}, {'ć', 'd'}}).inUnicode().isDeepEqualTo(new char[][] {{'a', 'b'}, {'c', 'd'}});
+   *
+   * org.opentest4j.AssertionFailedError:
+   * Expecting actual[1][0] value to be equal to:
+   *  &lt;c&gt;
+   * but was
+   *  &lt;&bsol;u0107&gt;</code></pre>
+   *
+   * @return {@code this} assertion object.
+   */
   @CheckReturnValue
   public Char2DArrayAssert inUnicode() {
     info.useUnicodeRepresentation();

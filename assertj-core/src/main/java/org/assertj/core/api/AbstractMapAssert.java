@@ -154,7 +154,7 @@ public abstract class AbstractMapAssert<SELF extends AbstractMapAssert<SELF, ACT
   ///
   /// // this assertion succeeds:
   /// assertThat(elvesRingBearers).noneSatisfy((character, ring) -> {
-  ///   assertThat(character.getRace()).isIn(HOBBIT, DWARF);M
+  ///   assertThat(character.getRace()).isIn(HOBBIT, DWARF);
   ///   assertThat(ring).isIn(nenya, narya, vilya);
   /// });
   ///

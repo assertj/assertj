@@ -148,6 +148,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
   /// @throws org.assertj.core.util.introspection.IntrospectionError if one of actual's field to compare can't be found
   ///           in the other object.
   /// @deprecated Use the recursive comparison by calling [#usingRecursiveComparison()] and chain with
+  ///             [ignoringExpectedNullFields()][RecursiveComparisonAssert#ignoringExpectedNullFields()].
   @Deprecated
   public SELF isEqualToIgnoringNullFields(Object other) {
     objects.assertIsEqualToIgnoringNullFields(info, actual, other, comparatorsByPropertyOrField, getComparatorsByType());

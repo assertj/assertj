@@ -2101,14 +2101,12 @@ public interface WithAssertions extends InstanceOfAssertFactories {
     return Assertions.anyOf(consumers);
   }
 
-  /**
-   * @deprecated as it clashes with {@link AbstractAssert#doesNotHave(Condition)} method when a subclass of
-   * AbstractAssert implements WithAssertions, use {@link Assertions#doesNotHave(Condition)} instead.
-   *
-   * @param <T> the type of object the given condition accept.
-   * @param condition the condition to inverse.
-   * @return The DoesNotHave condition created.
-   */
+  /// @param <T> the type of object the given condition accept.
+  /// @param condition the condition to inverse.
+  /// @return The DoesNotHave condition created.
+  /// @deprecated as it clashes with [AbstractAssert#doesNotHave(Condition)] method when a subclass of
+  ///             AbstractAssert implements WithAssertions, use [Assertions#doesNotHave(Condition)] instead.
+  @Deprecated
   default <T> DoesNotHave<T> doesNotHave(final Condition<? super T> condition) {
     return Assertions.doesNotHave(condition);
   }
