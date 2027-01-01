@@ -45,24 +45,32 @@ public abstract class AbstractPredicateAssert<SELF extends AbstractPredicateAsse
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the {@link Predicate} evaluates all given values to {@code true}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> Predicate&lt;String&gt; ballSportPredicate = sport -&gt; sport.contains("ball");
-   *
-   * // assertion succeeds:
-   * assertThat(ballSportPredicate).accepts("football")
-   *                               .accepts("football", "basketball", "handball");
-   *
-   * // assertions fail because of curling :p
-   * assertThat(ballSportPredicate).accepts("curling")
-   * assertThat(ballSportPredicate).accepts("football", "basketball", "curling");</code></pre>
-   *
-   * @param values values the actual {@code Predicate} should accept.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Predicate} does not accept all the given {@code Iterable}'s elements.
-   */
+  /// Verifies that the [Predicate] evaluates all given values to `true`.
+  ///
+  /// Example:
+  /// ```java
+  /// Predicate<String> ballSportPredicate = sport -> sport.contains("ball");
+  ///
+  /// // assertion succeeds:
+  /// assertThat(ballSportPredicate).accepts("football")
+  ///                               .accepts("football", "basketball", "handball");
+  ///
+  /// // assertions fail because of curling:
+  /// assertThat(ballSportPredicate).accepts("curling");
+  /// assertThat(ballSportPredicate).accepts("football", "basketball", "curling");
+  /// ```
+  ///
+  /// `accepts(null)` passes a `null` varargs array, not a single `null` value.
+  /// To test a single `null` value, cast it to the predicate's input type:
+  /// ```java
+  /// Predicate<String> isNull = value -> value == null;
+  /// assertThat(isNull).accepts((String) null);
+  /// ```
+  ///
+  /// @param values values the actual [Predicate] should accept.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the `values` array is `null`.
+  /// @throws AssertionError if the actual [Predicate] does not accept all the given values.
   @SafeVarargs
   public final SELF accepts(T... values) {
     return executeAssertion(() -> assertAccepts(values));
@@ -82,24 +90,32 @@ public abstract class AbstractPredicateAssert<SELF extends AbstractPredicateAsse
     }
   }
 
-  /**
-   * Verifies that the {@link Predicate} evaluates all given values to {@code false}.
-   * <p>
-   * Example :
-   * <pre><code class='java'> Predicate&lt;String&gt; ballSportPredicate = sport -&gt; sport.contains("ball");
-   *
-   * // assertion succeeds:
-   * assertThat(ballSportPredicate).rejects("curling")
-   *                               .rejects("curling", "judo", "marathon");
-   *
-   * // assertion fails because of football:
-   * assertThat(ballSportPredicate).rejects("football");
-   * assertThat(ballSportPredicate).rejects("curling", "judo", "football");</code></pre>
-   *
-   * @param values values the actual {@code Predicate} should reject.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code Predicate} accepts one of the given {@code Iterable}'s elements.
-   */
+  /// Verifies that the [Predicate] evaluates all given values to `false`.
+  ///
+  /// Example:
+  /// ```java
+  /// Predicate<String> ballSportPredicate = sport -> sport.contains("ball");
+  ///
+  /// // assertion succeeds:
+  /// assertThat(ballSportPredicate).rejects("curling")
+  ///                               .rejects("curling", "judo", "marathon");
+  ///
+  /// // assertions fail because of football:
+  /// assertThat(ballSportPredicate).rejects("football");
+  /// assertThat(ballSportPredicate).rejects("curling", "judo", "football");
+  /// ```
+  ///
+  /// `rejects(null)` passes a `null` varargs array, not a single `null` value.
+  /// To test a single `null` value, cast it to the predicate's input type:
+  /// ```java
+  /// Predicate<String> isNotNull = value -> value != null;
+  /// assertThat(isNotNull).rejects((String) null);
+  /// ```
+  ///
+  /// @param values values the actual [Predicate] should reject.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the `values` array is `null`.
+  /// @throws AssertionError if the actual [Predicate] accepts any of the given values.
   @SafeVarargs
   public final SELF rejects(T... values) {
     return executeAssertion(() -> assertRejects(values));
