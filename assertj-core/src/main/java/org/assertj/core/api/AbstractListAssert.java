@@ -38,21 +38,19 @@ import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.data.Index;
 import org.assertj.core.description.Description;
 
-/**
- * Base class for all implementations of assertions for {@link List}s.
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *          target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *          for more details.
- * @param <ACTUAL> the type of the "actual" value.
- * @param <ELEMENT> the type of elements of the "actual" value.
- * @param <ELEMENT_ASSERT> used for navigational assertions to return the right assert type.
- *
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Jacek Jackowiak
- */
+/// Base class for all implementations of assertions for [List]s.
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Jacek Jackowiak
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
+/// @param <ELEMENT> the type of elements of the "actual" value.
+/// @param <ELEMENT_ASSERT> used for navigational assertions to return the right assert type.
 //@format:off
 public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, ACTUAL, ELEMENT, ELEMENT_ASSERT>,
                                          ACTUAL extends List<? extends ELEMENT>,
@@ -62,12 +60,10 @@ public abstract class AbstractListAssert<SELF extends AbstractListAssert<SELF, A
        implements IndexedObjectEnumerableAssert<SELF, ELEMENT> {
 // @format:on
 
-  /**
-   * Creates a new list assertion.
-   *
-   * @param actual the actual list to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new list assertion.
+  ///
+  /// @param actual the actual list to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractListAssert(ACTUAL actual, Class<?> selfType) {
     super(actual, selfType);
   }

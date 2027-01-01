@@ -34,125 +34,101 @@ import java.util.stream.Stream;
 
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Assertion methods for {@link List}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(List)}</code>.
- *
- * @param <ELEMENT> the type of elements of the "actual" value.
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Assertion methods for [List]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(List)].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @param <ELEMENT> the type of elements of the "actual" value.
 public class ListAssert<ELEMENT> extends
     FactoryBasedNavigableListAssert<ListAssert<ELEMENT>, List<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> {
 
-  /**
-   * Creates a new list assertion.
-   *
-   * @param <ELEMENT> the element type
-   * @param actual the actual list to verify
-   * @return the created assertion
-   */
+  /// Creates a new list assertion.
+  ///
+  /// @param <ELEMENT> the element type
+  /// @param actual the actual list to verify
+  /// @return the created assertion
   public static <ELEMENT> ListAssert<ELEMENT> assertThatList(List<? extends ELEMENT> actual) {
     return new ListAssert<>(actual);
   }
 
-  /**
-   * Creates a list assertion from a stream.
-   *
-   * @param <ELEMENT> the element type
-   * @param actual the actual stream to verify
-   * @return the created assertion
-   */
+  /// Creates a list assertion from a stream.
+  ///
+  /// @param <ELEMENT> the element type
+  /// @param actual the actual stream to verify
+  /// @return the created assertion
   public static <ELEMENT> ListAssert<ELEMENT> assertThatStream(Stream<? extends ELEMENT> actual) {
     return new ListAssert<>(actual);
   }
 
-  /**
-   * Creates a list assertion from a double stream.
-   *
-   * @param actual the actual stream to verify
-   * @return the created assertion
-   */
+  /// Creates a list assertion from a double stream.
+  ///
+  /// @param actual the actual stream to verify
+  /// @return the created assertion
   public static ListAssert<Double> assertThatDoubleStream(DoubleStream actual) {
     return new ListAssert<>(actual);
   }
 
-  /**
-   * Creates a list assertion from a long stream.
-   *
-   * @param actual the actual stream to verify
-   * @return the created assertion
-   */
+  /// Creates a list assertion from a long stream.
+  ///
+  /// @param actual the actual stream to verify
+  /// @return the created assertion
   public static ListAssert<Long> assertThatLongStream(LongStream actual) {
     return new ListAssert<>(actual);
   }
 
-  /**
-   * Creates a list assertion from an int stream.
-   *
-   * @param actual the actual stream to verify
-   * @return the created assertion
-   */
+  /// Creates a list assertion from an int stream.
+  ///
+  /// @param actual the actual stream to verify
+  /// @return the created assertion
   public static ListAssert<Integer> assertThatIntStream(IntStream actual) {
     return new ListAssert<>(actual);
   }
 
-  /**
-   * Creates a list assertion whose actual value is {@code null}.
-   *
-   * @param <ELEMENT> the element type
-   * @return a null list assertion
-   */
+  /// Creates a list assertion whose actual value is `null`.
+  ///
+  /// @param <ELEMENT> the element type
+  /// @return a null list assertion
   public static <ELEMENT> ListAssert<ELEMENT> nullListAssert() {
     return new ListAssert<>((List<? extends ELEMENT>) null);
   }
 
-  /**
-   * Creates a new list assertion.
-   *
-   * @param actual the actual list to verify
-   */
+  /// Creates a new list assertion.
+  ///
+  /// @param actual the actual list to verify
   public ListAssert(List<? extends ELEMENT> actual) {
     super(actual, ListAssert.class, ObjectAssert::new);
   }
 
-  /**
-   * Creates a list assertion from a stream.
-   *
-   * @param actual the actual stream to verify
-   */
+  /// Creates a list assertion from a stream.
+  ///
+  /// @param actual the actual stream to verify
   public ListAssert(Stream<? extends ELEMENT> actual) {
     this(actual == null ? null : new ListFromStream<>(actual));
   }
 
-  /**
-   * Creates a list assertion from an int stream.
-   *
-   * @param actual the actual stream to verify
-   */
+  /// Creates a list assertion from an int stream.
+  ///
+  /// @param actual the actual stream to verify
   @SuppressWarnings({ "unchecked", "rawtypes" })
   public ListAssert(IntStream actual) {
     this(actual == null ? null : new ListFromStream(actual));
   }
 
-  /**
-   * Creates a list assertion from a long stream.
-   *
-   * @param actual the actual stream to verify
-   */
+  /// Creates a list assertion from a long stream.
+  ///
+  /// @param actual the actual stream to verify
   @SuppressWarnings({ "unchecked", "rawtypes" })
   public ListAssert(LongStream actual) {
     this(actual == null ? null : new ListFromStream(actual));
   }
 
-  /**
-   * Creates a list assertion from a double stream.
-   *
-   * @param actual the actual stream to verify
-   */
+  /// Creates a list assertion from a double stream.
+  ///
+  /// @param actual the actual stream to verify
   @SuppressWarnings({ "unchecked", "rawtypes" })
   public ListAssert(DoubleStream actual) {
     this(actual == null ? null : new ListFromStream(actual));

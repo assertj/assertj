@@ -25,11 +25,9 @@ import java.io.InputStream;
 /// @author Mikhail Mazursky
 public class InputStreamAssert extends AbstractInputStreamAssert<InputStreamAssert, InputStream> {
 
-  /**
-   * Creates a new input stream assertion.
-   *
-   * @param actual the actual input stream to verify
-   */
+  /// Creates a new input stream assertion.
+  ///
+  /// @param actual the actual input stream to verify
   public InputStreamAssert(InputStream actual) {
     super(actual, InputStreamAssert.class);
   }

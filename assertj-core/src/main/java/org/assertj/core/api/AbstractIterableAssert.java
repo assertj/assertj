@@ -101,7 +101,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.LinkedList;
@@ -142,29 +141,26 @@ import org.assertj.core.presentation.PredicateDescription;
 import org.assertj.core.util.IterableUtil;
 import org.assertj.core.util.Streams;
 import org.assertj.core.util.Strings;
-import org.assertj.core.util.introspection.IntrospectionError;
 
-/**
- * Base class for implementations of <code>{@link ObjectEnumerableAssert}</code> whose actual value type is
- * <code>{@link Collection}</code>.
- *
- * @param <SELF>           the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *                         target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *                         for more details.
- * @param <ACTUAL>         the type of the "actual" value.
- * @param <ELEMENT>        the type of elements of the "actual" value.
- * @param <ELEMENT_ASSERT> used for navigational assertions to return the right assert type.
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Mathieu Baechler
- * @author Joel Costigliola
- * @author Maciej Jaskowski
- * @author Nicolas François
- * @author Mikhail Mazursky
- * @author Mateusz Haligowski
- * @author Lovro Pandzic
- * @author Marko Bekhta
- */
+/// Base class for implementations of [ObjectEnumerableAssert] whose actual value type is
+/// [Collection].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Mathieu Baechler
+/// @author Joel Costigliola
+/// @author Maciej Jaskowski
+/// @author Nicolas François
+/// @author Mikhail Mazursky
+/// @author Mateusz Haligowski
+/// @author Lovro Pandzic
+/// @author Marko Bekhta
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
+/// @param <ELEMENT> the type of elements of the "actual" value.
+/// @param <ELEMENT_ASSERT> used for navigational assertions to return the right assert type.
 //@format:off
 // suppression of deprecation works in Eclipse to hide warning for the deprecated classes in the imports
 public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert<SELF, ACTUAL, ELEMENT, ELEMENT_ASSERT>,
@@ -183,12 +179,10 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
 
   private ComparisonStrategy elementComparisonStrategy = StandardComparisonStrategy.instance();
 
-  /**
-   * Creates a new iterable assertion.
-   *
-   * @param actual   the actual iterable to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new iterable assertion.
+  ///
+  /// @param actual the actual iterable to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractIterableAssert(ACTUAL actual, Class<?> selfType) {
     super(actual, selfType);
 
@@ -200,38 +194,36 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     }
   }
 
-  /**
-   * Configures the {@link AssertFactory} used to create assertions whenever a navigation method is invoked.
-   * <p>
-   * For example, given an {@code Iterable<String>}, {@link Assertions#assertThat(String)} can be configured
-   * as the {@code AssertFactory} to be used for navigation methods like
-   * {@link #first()}, {@link #last()}, {@link #element(int)}, and {@link #singleElement()}:
-   * <pre><code class="java">
-   * Iterable&lt;String&gt; people = List.of("Luke", "Leia");
-   *
-   * assertThat(people).withElementAssert(Assertions::assertThat)
-   *                   .first()
-   *                   .startsWith("Lu");
-   * </code></pre>
-   * This is also helpful for custom assertions, where users of such assertions can already benefit from
-   * type-specific assertions when invoking a navigation method, without additional effort. For example,
-   * given a {@code Iterable<Person>} and a {@code PersonAssert} custom assertion, you can write:
-   * <pre><code class="java">
-   * Iterable&lt;Person&gt; people = getPeople();
-   *
-   * assertThat(people).withElementAssert(PersonAssert::new)
-   *                   .first()
-   *                   .hasName("Luke")
-   *                   .hasLightSaber();
-   * </code></pre>
-   *
-   * @param <ASSERT>      the type of the assertion to be created when a navigation method is invoked
-   * @param assertFactory the factory responsible for creating an {@link ASSERT} instance from an {@link ELEMENT};
-   *                      must not be {@code null}.
-   * @return an {@link AbstractIterableAssert} whose element assertions are created using the given {@code assertFactory};
-   * the returned instance allows fluent type-specific assertions when navigating to a specific element.
-   * @since 3.28.0
-   */
+  /// Configures the [AssertFactory] used to create assertions whenever a navigation method is invoked.
+  ///
+  /// For example, given an `Iterable<String>`, [Assertions#assertThat(String)] can be configured
+  /// as the `AssertFactory` to be used for navigation methods like
+  /// [#first()], [#last()], [#element(int)], and [#singleElement()][#singleElement()]:
+  /// ```java
+  /// Iterable<String> people = List.of("Luke", "Leia");
+  ///
+  /// assertThat(people).withElementAssert(Assertions::assertThat)
+  ///                   .first()
+  ///                   .startsWith("Lu");
+  /// ```
+  /// This is also helpful for custom assertions, where users of such assertions can already benefit from
+  /// type-specific assertions when invoking a navigation method, without additional effort. For example,
+  /// given a `Iterable<Person>` and a `PersonAssert` custom assertion, you can write:
+  /// ```java
+  /// Iterable<Person> people = getPeople();
+  ///
+  /// assertThat(people).withElementAssert(PersonAssert::new)
+  ///                   .first()
+  ///                   .hasName("Luke")
+  ///                   .hasLightSaber();
+  /// ```
+  ///
+  /// @param <ASSERT> the type of the assertion to be created when a navigation method is invoked
+  /// @param assertFactory the factory responsible for creating an [ASSERT] instance from an [ELEMENT];
+  ///          must not be `null`.
+  /// @return an [AbstractIterableAssert] whose element assertions are created using the given `assertFactory`;
+  ///         the returned instance allows fluent type-specific assertions when navigating to a specific element.
+  /// @since 3.28.0
   public <ASSERT extends AbstractAssert<? extends ASSERT, ELEMENT>> AbstractIterableAssert<?, ACTUAL, ELEMENT, ASSERT> withElementAssert(AssertFactory<ELEMENT, ASSERT> assertFactory) {
     return new FactoryBasedAssert<>(actual, assertFactory).withAssertionState(myself);
   }
@@ -353,24 +345,24 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertHasSizeLessThanOrEqualTo(boundary));
   }
 
-  /**
-   * Verifies that the number of values in the actual iterable is between the given boundaries (inclusive).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(Arrays.asList(1, 2, 3)).hasSizeBetween(2, 3)
-   *                                   .hasSizeBetween(3, 4)
-   *                                   .hasSizeBetween(3, 3);
-   *
-   * // assertion will fail
-   * assertThat(Arrays.asList(1, 2, 3)).hasSizeBetween(4, 6);</code></pre>
-   *
-   * @param lowerBoundary  the lower boundary compared to which actual size should be greater than or equal to.
-   * @param higherBoundary the higher boundary compared to which actual size should be less than or equal to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the number of values of the actual iterable is not between the boundaries.
-   * @since 3.12.0
-   */
+  /// Verifies that the number of values in the actual iterable is between the given boundaries (inclusive).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(Arrays.asList(1, 2, 3)).hasSizeBetween(2, 3)
+  ///                                   .hasSizeBetween(3, 4)
+  ///                                   .hasSizeBetween(3, 3);
+  ///
+  /// // assertion will fail
+  /// assertThat(Arrays.asList(1, 2, 3)).hasSizeBetween(4, 6);
+  /// ```
+  ///
+  /// @param lowerBoundary the lower boundary compared to which actual size should be greater than or equal to.
+  /// @param higherBoundary the higher boundary compared to which actual size should be less than or equal to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the number of values of the actual iterable is not between the boundaries.
+  /// @since 3.12.0
   @Override
   public SELF hasSizeBetween(int lowerBoundary, int higherBoundary) {
     return executeAssertion(() -> assertHasSizeBetween(lowerBoundary, higherBoundary));
@@ -392,11 +384,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertContains(values));
   }
 
-  /**
-   * Verifies that the actual iterable contains the given values.
-   *
-   * @param values the values expected in the actual iterable
-   */
+  /// Verifies that the actual iterable contains the given values.
+  ///
+  /// @param values the values expected in the actual iterable
   protected void assertContains(ELEMENT[] values) {
     assertIterableContains(values);
   }
@@ -407,11 +397,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertContainsOnly(values));
   }
 
-  /**
-   * Verifies that the actual iterable contains only the given values.
-   *
-   * @param values the values expected in the actual iterable
-   */
+  /// Verifies that the actual iterable contains only the given values.
+  ///
+  /// @param values the values expected in the actual iterable
   protected void assertContainsOnly(ELEMENT[] values) {
     assertIterableContainsOnly(values);
   }
@@ -422,11 +410,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertContainsOnlyOnce(values));
   }
 
-  /**
-   * Verifies that the actual iterable contains each given value only once.
-   *
-   * @param values the values expected once in the actual iterable
-   */
+  /// Verifies that the actual iterable contains each given value only once.
+  ///
+  /// @param values the values expected once in the actual iterable
   protected void assertContainsOnlyOnce(ELEMENT[] values) {
     assertIterableContainsOnlyOnce(values);
   }
@@ -442,29 +428,23 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertContainsExactly(values));
   }
 
-  /**
-   * Verifies that the actual iterable contains exactly the given values in order.
-   *
-   * @param values the values expected in the actual iterable
-   */
+  /// Verifies that the actual iterable contains exactly the given values in order.
+  ///
+  /// @param values the values expected in the actual iterable
   protected void assertContainsExactly(ELEMENT[] values) {
     assertIterableContainsExactly(values);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @SafeVarargs
   public final SELF containsExactlyInAnyOrder(ELEMENT... values) {
     return executeAssertion(() -> assertContainsExactlyInAnyOrder(values));
   }
 
-  /**
-   * Verifies that the actual iterable contains exactly the given values in any order.
-   *
-   * @param values the values expected in the actual iterable
-   */
+  /// Verifies that the actual iterable contains exactly the given values in any order.
+  ///
+  /// @param values the values expected in the actual iterable
   protected void assertContainsExactlyInAnyOrder(ELEMENT[] values) {
     assertIterableContainsExactlyInAnyOrder(values);
   }
@@ -485,11 +465,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return isSubsetOf(asList(values));
   }
 
-  /**
-   * Verifies that the actual iterable is a subset of the given values.
-   *
-   * @param values the values that may be present
-   */
+  /// Verifies that the actual iterable is a subset of the given values.
+  ///
+  /// @param values the values that may be present
   protected void assertIsSubsetOf(Iterable<? extends ELEMENT> values) {
     assertIsSubsetOf(values, elementComparisonStrategy);
   }
@@ -500,11 +478,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertContainsSequence(sequence));
   }
 
-  /**
-   * Verifies that the actual iterable contains the given sequence.
-   *
-   * @param sequence the expected sequence
-   */
+  /// Verifies that the actual iterable contains the given sequence.
+  ///
+  /// @param sequence the expected sequence
   protected void assertContainsSequence(ELEMENT[] sequence) {
     assertIterableContainsSequence(sequence);
   }
@@ -523,11 +499,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertDoesNotContainSequence(sequence));
   }
 
-  /**
-   * Verifies that the actual iterable does not contain the given sequence.
-   *
-   * @param sequence the sequence expected to be absent
-   */
+  /// Verifies that the actual iterable does not contain the given sequence.
+  ///
+  /// @param sequence the sequence expected to be absent
   protected void assertDoesNotContainSequence(ELEMENT[] sequence) {
     assertIterableDoesNotContainSequence(sequence);
   }
@@ -546,11 +520,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertContainsSubsequence(subsequence));
   }
 
-  /**
-   * Verifies that the actual iterable contains the given subsequence.
-   *
-   * @param subsequence the expected subsequence
-   */
+  /// Verifies that the actual iterable contains the given subsequence.
+  ///
+  /// @param subsequence the expected subsequence
   protected void assertContainsSubsequence(ELEMENT[] subsequence) {
     assertIterableContainsSubsequence(subsequence);
   }
@@ -569,11 +541,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertDoesNotContainSubsequence(subsequence));
   }
 
-  /**
-   * Verifies that the actual iterable does not contain the given subsequence.
-   *
-   * @param subsequence the subsequence expected to be absent
-   */
+  /// Verifies that the actual iterable does not contain the given subsequence.
+  ///
+  /// @param subsequence the subsequence expected to be absent
   protected void assertDoesNotContainSubsequence(ELEMENT[] subsequence) {
     assertIterableDoesNotContainSubsequence(subsequence);
   }
@@ -592,11 +562,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertDoesNotContain(values));
   }
 
-  /**
-   * Verifies that the actual iterable does not contain the given values.
-   *
-   * @param values the values expected to be absent
-   */
+  /// Verifies that the actual iterable does not contain the given values.
+  ///
+  /// @param values the values expected to be absent
   protected void assertDoesNotContain(ELEMENT[] values) {
     assertIterableDoesNotContain(values);
   }
@@ -617,11 +585,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertStartsWith(sequence));
   }
 
-  /**
-   * Verifies that the actual iterable starts with the given sequence.
-   *
-   * @param sequence the expected starting sequence
-   */
+  /// Verifies that the actual iterable starts with the given sequence.
+  ///
+  /// @param sequence the expected starting sequence
   protected void assertStartsWith(ELEMENT[] sequence) {
     assertIterableStartsWith(sequence);
   }
@@ -632,12 +598,10 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertEndsWith(first, rest));
   }
 
-  /**
-   * Verifies that the actual iterable ends with the given elements.
-   *
-   * @param first the first expected ending element
-   * @param rest  the remaining expected ending elements
-   */
+  /// Verifies that the actual iterable ends with the given elements.
+  ///
+  /// @param first the first expected ending element
+  /// @param rest the remaining expected ending elements
   protected void assertEndsWith(ELEMENT first, ELEMENT[] rest) {
     assertIterableEndsWith(prepend(first, rest));
   }
@@ -698,9 +662,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertAreExactly(times, condition));
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF haveAtLeastOne(Condition<? super ELEMENT> condition) {
     return haveAtLeast(1, condition);
@@ -721,26 +683,26 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertHaveExactly(times, condition));
   }
 
-  /**
-   * Verifies that at least one element in the actual {@code Iterable} has the specified type (matching includes
-   * subclasses of the given type).
-   * <p>
-   * Example:
-   * <pre><code class='java'> List&lt;Number&gt; numbers = new ArrayList&lt;Number&gt;();
-   * numbers.add(1);
-   * numbers.add(2L);
-   *
-   * // successful assertion:
-   * assertThat(numbers).hasAtLeastOneElementOfType(Long.class);
-   *
-   * // assertion failure:
-   * assertThat(numbers).hasAtLeastOneElementOfType(Float.class);</code></pre>
-   *
-   * @param expectedType the expected type.
-   * @return this assertion object.
-   * @throws NullPointerException if the given type is {@code null}.
-   * @throws AssertionError       if the actual {@code Object} group does not have any elements of the given type.
-   */
+  /// Verifies that at least one element in the actual `Iterable` has the specified type (matching includes
+  /// subclasses of the given type).
+  ///
+  /// Example:
+  /// ```java
+  /// List<Number> numbers = new ArrayList<Number>();
+  /// numbers.add(1);
+  /// numbers.add(2L);
+  ///
+  /// // successful assertion:
+  /// assertThat(numbers).hasAtLeastOneElementOfType(Long.class);
+  ///
+  /// // assertion failure:
+  /// assertThat(numbers).hasAtLeastOneElementOfType(Float.class);
+  /// ```
+  ///
+  /// @param expectedType the expected type.
+  /// @return this assertion object.
+  /// @throws NullPointerException if the given type is `null`.
+  /// @throws AssertionError if the actual `Object` group does not have any elements of the given type.
   @Override
   public SELF hasAtLeastOneElementOfType(Class<?> expectedType) {
     // reuse code from object arrays as the logic is the same
@@ -751,28 +713,28 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
                                                                    expectedType));
   }
 
-  /**
-   * Verifies that all elements in the actual {@code Iterable} have the specified type (matching includes
-   * subclasses of the given type).
-   * <p>
-   * Example:
-   * <pre><code class='java'> List&lt;Number&gt; numbers = new ArrayList&lt;Number&gt;();
-   * numbers.add(1);
-   * numbers.add(2);
-   * numbers.add(3);
-   *
-   * // successful assertions:
-   * assertThat(numbers).hasOnlyElementsOfType(Number.class);
-   * assertThat(numbers).hasOnlyElementsOfType(Integer.class);
-   *
-   * // assertion failure:
-   * assertThat(numbers).hasOnlyElementsOfType(Long.class);</code></pre>
-   *
-   * @param expectedType the expected type.
-   * @return this assertion object.
-   * @throws NullPointerException if the given type is {@code null}.
-   * @throws AssertionError       if one element is not of the expected type.
-   */
+  /// Verifies that all elements in the actual `Iterable` have the specified type (matching includes
+  /// subclasses of the given type).
+  ///
+  /// Example:
+  /// ```java
+  /// List<Number> numbers = new ArrayList<Number>();
+  /// numbers.add(1);
+  /// numbers.add(2);
+  /// numbers.add(3);
+  ///
+  /// // successful assertions:
+  /// assertThat(numbers).hasOnlyElementsOfType(Number.class);
+  /// assertThat(numbers).hasOnlyElementsOfType(Integer.class);
+  ///
+  /// // assertion failure:
+  /// assertThat(numbers).hasOnlyElementsOfType(Long.class);
+  /// ```
+  ///
+  /// @param expectedType the expected type.
+  /// @return this assertion object.
+  /// @throws NullPointerException if the given type is `null`.
+  /// @throws AssertionError if one element is not of the expected type.
   @Override
   public SELF hasOnlyElementsOfType(Class<?> expectedType) {
     // reuse code from object arrays as the logic is the same
@@ -782,27 +744,27 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
                                                               toArray(actual), expectedType));
   }
 
-  /**
-   * Verifies that all elements in the actual {@code Iterable} do not have the specified types (including subclasses).
-   * <p>
-   * Example:
-   * <pre><code class='java'> List&lt;Number&gt; numbers = new ArrayList&lt;&gt;();
-   * numbers.add(1);
-   * numbers.add(2);
-   * numbers.add(3.0);
-   *
-   * // successful assertions:
-   * assertThat(numbers).doesNotHaveAnyElementsOfTypes(Long.class, Float.class);
-   *
-   * // assertion failure:
-   * assertThat(numbers).doesNotHaveAnyElementsOfTypes(Long.class, Integer.class);</code></pre>
-   *
-   * @param unexpectedTypes the not expected types.
-   * @return this assertion object.
-   * @throws NullPointerException if the given type is {@code null}.
-   * @throws AssertionError       if one element's type matches the given types.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Verifies that all elements in the actual `Iterable` do not have the specified types (including subclasses).
+  ///
+  /// Example:
+  /// ```java
+  /// List<Number> numbers = new ArrayList<>();
+  /// numbers.add(1);
+  /// numbers.add(2);
+  /// numbers.add(3.0);
+  ///
+  /// // successful assertions:
+  /// assertThat(numbers).doesNotHaveAnyElementsOfTypes(Long.class, Float.class);
+  ///
+  /// // assertion failure:
+  /// assertThat(numbers).doesNotHaveAnyElementsOfTypes(Long.class, Integer.class);
+  /// ```
+  ///
+  /// @param unexpectedTypes the not expected types.
+  /// @return this assertion object.
+  /// @throws NullPointerException if the given type is `null`.
+  /// @throws AssertionError if one element's type matches the given types.
+  /// @since 2.9.0 / 3.9.0
   @Override
   public SELF doesNotHaveAnyElementsOfTypes(Class<?>... unexpectedTypes) {
     return executeAssertion(() -> assertDoesNotHaveAnyElementsOfTypes(info,
@@ -811,9 +773,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
                                                                       unexpectedTypes));
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF hasOnlyElementsOfTypes(Class<?>... types) {
     return executeAssertion(() -> assertHasOnlyElementsOfTypes(info,
@@ -821,9 +781,7 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
                                                                toArray(actual), types));
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF hasExactlyElementsOfTypes(Class<?>... types) {
     return executeAssertion(() -> assertHasExactlyElementsOfTypes(info,
@@ -853,157 +811,160 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return usingDefaultComparator();
   }
 
-  /**
-   * Verifies that the actual {@link Iterable} contains at least one of the given values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Iterable&lt;String&gt; abc = Arrays.asList("a", "b", "c");
-   *
-   * // assertions will pass
-   * assertThat(abc).containsAnyOf("b")
-   *                .containsAnyOf("b", "c")
-   *                .containsAnyOf("a", "b", "c")
-   *                .containsAnyOf("a", "b", "c", "d")
-   *                .containsAnyOf("e", "f", "g", "b");
-   *
-   * // assertions will fail
-   * assertThat(abc).containsAnyOf("d");
-   * assertThat(abc).containsAnyOf("d", "e", "f", "g");</code></pre>
-   *
-   * @param values the values whose at least one which is expected to be in the {@code Iterable} under test.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the array of values is {@code null}.
-   * @throws IllegalArgumentException if the array of values is empty and the {@code Iterable} under test is not empty.
-   * @throws AssertionError           if the {@code Iterable} under test is {@code null}.
-   * @throws AssertionError           if the {@code Iterable} under test does not contain any of the given {@code values}.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Verifies that the actual [Iterable] contains at least one of the given values.
+  ///
+  /// Example:
+  /// ```java
+  /// Iterable<String> abc = Arrays.asList("a", "b", "c");
+  ///
+  /// // assertions will pass
+  /// assertThat(abc).containsAnyOf("b")
+  ///                .containsAnyOf("b", "c")
+  ///                .containsAnyOf("a", "b", "c")
+  ///                .containsAnyOf("a", "b", "c", "d")
+  ///                .containsAnyOf("e", "f", "g", "b");
+  ///
+  /// // assertions will fail
+  /// assertThat(abc).containsAnyOf("d");
+  /// assertThat(abc).containsAnyOf("d", "e", "f", "g");
+  /// ```
+  ///
+  /// @param values the values whose at least one which is expected to be in the `Iterable` under test.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the array of values is `null`.
+  /// @throws IllegalArgumentException if the array of values is empty and the `Iterable` under test is not empty.
+  /// @throws AssertionError if the `Iterable` under test is `null`.
+  /// @throws AssertionError if the `Iterable` under test does not contain any of the given `values`.
+  /// @since 2.9.0 / 3.9.0
   @Override
   @SafeVarargs
   public final SELF containsAnyOf(ELEMENT... values) {
     return executeAssertion(() -> assertContainsAnyOf(values));
   }
 
-  /**
-   * Verifies that the actual iterable contains at least one of the given values.
-   *
-   * @param values the values of which at least one is expected
-   */
+  /// Verifies that the actual iterable contains at least one of the given values.
+  ///
+  /// @param values the values of which at least one is expected
   protected void assertContainsAnyOf(ELEMENT[] values) {
     assertIterableContainsAnyOf(values);
   }
 
-  /**
-   * Verifies that the {@link Iterable} under test contains at least one of the given {@link Iterable} elements.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Iterable&lt;String&gt; abc = Arrays.asList("a", "b", "c");
-   *
-   * // assertions will pass
-   * assertThat(abc).containsAnyElementsOf(Arrays.asList("b"))
-   *                .containsAnyElementsOf(Arrays.asList("b", "c"))
-   *                .containsAnyElementsOf(Arrays.asList("a", "b", "c"))
-   *                .containsAnyElementsOf(Arrays.asList("a", "b", "c", "d"))
-   *                .containsAnyElementsOf(Arrays.asList("e", "f", "g", "b"));
-   *
-   * // assertions will fail
-   * assertThat(abc).containsAnyElementsOf(Arrays.asList("d"));
-   * assertThat(abc).containsAnyElementsOf(Arrays.asList("d", "e", "f", "g"));</code></pre>
-   *
-   * @param iterable the iterable whose at least one element is expected to be in the {@code Iterable} under test.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException     if the iterable of expected values is {@code null}.
-   * @throws IllegalArgumentException if the iterable of expected values is empty and the {@code Iterable} under test is not empty.
-   * @throws AssertionError           if the {@code Iterable} under test is {@code null}.
-   * @throws AssertionError           if the {@code Iterable} under test does not contain any of elements from the given {@code Iterable}.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Verifies that the [Iterable] under test contains at least one of the given [Iterable] elements.
+  ///
+  /// Example:
+  /// ```java
+  /// Iterable<String> abc = Arrays.asList("a", "b", "c");
+  ///
+  /// // assertions will pass
+  /// assertThat(abc).containsAnyElementsOf(Arrays.asList("b"))
+  ///                .containsAnyElementsOf(Arrays.asList("b", "c"))
+  ///                .containsAnyElementsOf(Arrays.asList("a", "b", "c"))
+  ///                .containsAnyElementsOf(Arrays.asList("a", "b", "c", "d"))
+  ///                .containsAnyElementsOf(Arrays.asList("e", "f", "g", "b"));
+  ///
+  /// // assertions will fail
+  /// assertThat(abc).containsAnyElementsOf(Arrays.asList("d"));
+  /// assertThat(abc).containsAnyElementsOf(Arrays.asList("d", "e", "f", "g"));
+  /// ```
+  ///
+  /// @param iterable the iterable whose at least one element is expected to be in the `Iterable` under test.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the iterable of expected values is `null`.
+  /// @throws IllegalArgumentException if the iterable of expected values is empty and the `Iterable` under test is not
+  ///           empty.
+  /// @throws AssertionError if the `Iterable` under test is `null`.
+  /// @throws AssertionError if the `Iterable` under test does not contain any of elements from the given `Iterable`.
+  /// @since 2.9.0 / 3.9.0
   @Override
   public SELF containsAnyElementsOf(Iterable<? extends ELEMENT> iterable) {
     return containsAnyOf(toArray(iterable));
   }
 
-  /**
-   * Extract the values of the given field or property from the Iterable's elements under test into a new Iterable, this new
-   * Iterable becoming the Iterable under test.
-   * <p>
-   * It allows you to test a property/field of the Iterable's elements instead of testing the elements themselves, which
-   * can be much less work!
-   * <p>
-   * Let's take a look at an example to make things clearer:
-   * <pre><code class='java'> // build a list of TolkienCharacters: a TolkienCharacter has a name, and age and a Race (a specific class)
-   * // they can be public field or properties, both can be extracted.
-   * List&lt;TolkienCharacter&gt; fellowshipOfTheRing = new ArrayList&lt;TolkienCharacter&gt;();
-   *
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Sam&quot;, 38, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gandalf&quot;, 2020, MAIA));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Legolas&quot;, 1000, ELF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Pippin&quot;, 28, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gimli&quot;, 139, DWARF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Aragorn&quot;, 87, MAN);
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Boromir&quot;, 37, MAN));
-   *
-   * // let's verify the names of the TolkienCharacters in fellowshipOfTheRing:
-   *
-   * assertThat(fellowshipOfTheRing).extracting(&quot;name&quot;)
-   *           .contains(&quot;Boromir&quot;, &quot;Gandalf&quot;, &quot;Frodo&quot;)
-   *           .doesNotContain(&quot;Sauron&quot;, &quot;Elrond&quot;);
-   *
-   * // you can extract nested properties/fields like the name of the race:
-   *
-   * assertThat(fellowshipOfTheRing).extracting(&quot;race.name&quot;)
-   *                                .contains(&quot;Hobbit&quot;, &quot;Elf&quot;)
-   *                                .doesNotContain(&quot;Orc&quot;);</code></pre>
-   * <p>
-   * A property with the given name is searched for first. If it doesn't exist a field with the given name is looked
-   * for. If the field does not exist an {@link IntrospectionError} is thrown. By default, private fields are read but,
-   * you can change this with {@link Assertions#setAllowComparingPrivateFields(boolean)}. Trying to read a private field
-   * when it's not allowed leads to an {@link IntrospectionError}.
-   * <p>
-   * Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
-   * test, for example if it's a {@link HashSet}, you won't be able to make any assumptions on the extracted values
-   * order.
-   * <hr>
-   * <p>
-   * Extracting also support maps, that is, instead of extracting values from an Object, it extracts maps values
-   * corresponding to the given keys.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Employee yoda = new Employee(1L, new Name("Yoda"), 800);
-   * Employee luke = new Employee(2L, new Name("Luke"), 22);
-   * Employee han = new Employee(3L, new Name("Han"), 31);
-   *
-   * // build two maps
-   * Map&lt;String, Employee&gt; map1 = new HashMap&lt;&gt;();
-   * map1.put("key1", yoda);
-   * map1.put("key2", luke);
-   *
-   * Map&lt;String, Employee&gt; map2 = new HashMap&lt;&gt;();
-   * map2.put("key1", yoda);
-   * map2.put("key2", han);
-   *
-   * // instead of a list of objects, we have a list of maps
-   * List&lt;Map&lt;String, Employee&gt;&gt; maps = asList(map1, map2);
-   *
-   * // extracting a property in that case = get values from maps using the property as a key
-   * assertThat(maps).extracting("key2").containsExactly(luke, han);
-   * assertThat(maps).extracting("key1").containsExactly(yoda, yoda);
-   *
-   * // type safe version
-   * assertThat(maps).extracting(key2, Employee.class).containsExactly(luke, han);
-   *
-   * // it works with several keys, extracted values being wrapped in a Tuple
-   * assertThat(maps).extracting("key1", "key2").containsExactly(tuple(yoda, luke), tuple(yoda, han));
-   *
-   * // unknown keys leads to null (map behavior)
-   * assertThat(maps).extracting("bad key").containsExactly(null, null);</code></pre>
-   *
-   * @param propertyOrField the property/field to extract from the elements of the Iterable under test
-   * @return a new assertion object whose object under test is the list of extracted property/field values.
-   * @throws IntrospectionError if no field or property exists with the given name in one of the initial
-   *                            Iterable's element.
-   */
+  /// Extract the values of the given field or property from the Iterable's elements under test into a new Iterable,
+  /// this new Iterable becoming the Iterable under test.
+  ///
+  /// It allows you to test a property/field of the Iterable's elements instead of testing the elements themselves,
+  /// which can be much less work!
+  ///
+  /// Let's take a look at an example to make things clearer:
+  /// ```java
+  /// // build a list of TolkienCharacters: a TolkienCharacter has a name, and age and a Race (a specific class)
+  /// // they can be public field or properties, both can be extracted.
+  /// List<TolkienCharacter> fellowshipOfTheRing = new ArrayList<TolkienCharacter>();
+  ///
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Frodo", 33, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Sam", 38, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gandalf", 2020, MAIA));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Legolas", 1000, ELF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Pippin", 28, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gimli", 139, DWARF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Aragorn", 87, MAN);
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Boromir", 37, MAN));
+  ///
+  /// // let's verify the names of the TolkienCharacters in fellowshipOfTheRing:
+  ///
+  /// assertThat(fellowshipOfTheRing).extracting("name")
+  ///           .contains("Boromir", "Gandalf", "Frodo")
+  ///           .doesNotContain("Sauron", "Elrond");
+  ///
+  /// // you can extract nested properties/fields like the name of the race:
+  ///
+  /// assertThat(fellowshipOfTheRing).extracting("race.name")
+  ///                                .contains("Hobbit", "Elf")
+  ///                                .doesNotContain("Orc");
+  /// ```
+  ///
+  /// A property with the given name is searched for first. If it doesn't exist a field with the given name is looked
+  /// for. If the field does not exist an [org.assertj.core.util.introspection.IntrospectionError] is thrown. By
+  /// default, private fields are read but, you can change this with
+  /// [Assertions#setAllowComparingPrivateFields(boolean)]. Trying to read a private field when it's not allowed leads
+  /// to an [org.assertj.core.util.introspection.IntrospectionError].
+  ///
+  /// Note that the order of extracted property/field values is consistent with the iteration order of the Iterable
+  /// under test, for example if it's a [java.util.HashSet], you won't be able to make any assumptions on the extracted
+  /// values order.
+  ///
+  /// ---
+  ///
+  /// Extracting also support maps, that is, instead of extracting values from an Object, it extracts maps values
+  /// corresponding to the given keys.
+  ///
+  /// Example:
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee luke = new Employee(2L, new Name("Luke"), 22);
+  /// Employee han = new Employee(3L, new Name("Han"), 31);
+  ///
+  /// // build two maps
+  /// Map<String, Employee> map1 = new HashMap<>();
+  /// map1.put("key1", yoda);
+  /// map1.put("key2", luke);
+  ///
+  /// Map<String, Employee> map2 = new HashMap<>();
+  /// map2.put("key1", yoda);
+  /// map2.put("key2", han);
+  ///
+  /// // instead of a list of objects, we have a list of maps
+  /// List<Map<String, Employee>> maps = asList(map1, map2);
+  ///
+  /// // extracting a property in that case = get values from maps using the property as a key
+  /// assertThat(maps).extracting("key2").containsExactly(luke, han);
+  /// assertThat(maps).extracting("key1").containsExactly(yoda, yoda);
+  ///
+  /// // type safe version
+  /// assertThat(maps).extracting(key2, Employee.class).containsExactly(luke, han);
+  ///
+  /// // it works with several keys, extracted values being wrapped in a Tuple
+  /// assertThat(maps).extracting("key1", "key2").containsExactly(tuple(yoda, luke), tuple(yoda, han));
+  ///
+  /// // unknown keys leads to null (map behavior)
+  /// assertThat(maps).extracting("bad key").containsExactly(null, null);
+  /// ```
+  ///
+  /// @param propertyOrField the property/field to extract from the elements of the Iterable under test
+  /// @return a new assertion object whose object under test is the list of extracted property/field values.
+  /// @throws org.assertj.core.util.introspection.IntrospectionError if no field or property exists with the given name
+  ///           in one of the initial Iterable's element.
   @CheckReturnValue
   public AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>> extracting(String propertyOrField) {
     return executeAssertionNavigation(() -> {
@@ -1015,91 +976,89 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     }, ListAssert::nullListAssert);
   }
 
-  /**
-   * Extract the result of given method invocation on the Iterable's elements under test into a new Iterable, this new
-   * Iterable becoming the Iterable under test.
-   * <p>
-   * It allows you to test the method results of the Iterable's elements instead of testing the elements themselves. This
-   * is especially useful for classes that do not conform to the Java Bean's getter specification (i.e. public String
-   * toString() or public String status() instead of public String getStatus()).
-   * <p>
-   * Let's take a look at an example to make things clearer:
-   * <pre><code class='java'> // Build an array of WesterosHouse, a WesterosHouse has a method: public String sayTheWords()
-   *
-   * List&lt;WesterosHouse&gt; greatHouses = new ArrayList&lt;WesterosHouse&gt;();
-   * greatHouses.add(new WesterosHouse(&quot;Stark&quot;, &quot;Winter is Coming&quot;));
-   * greatHouses.add(new WesterosHouse(&quot;Lannister&quot;, &quot;Hear Me Roar!&quot;));
-   * greatHouses.add(new WesterosHouse(&quot;Greyjoy&quot;, &quot;We Do Not Sow&quot;));
-   * greatHouses.add(new WesterosHouse(&quot;Baratheon&quot;, &quot;Our is the Fury&quot;));
-   * greatHouses.add(new WesterosHouse(&quot;Martell&quot;, &quot;Unbowed, Unbent, Unbroken&quot;));
-   * greatHouses.add(new WesterosHouse(&quot;Tyrell&quot;, &quot;Growing Strong&quot;));
-   *
-   * // let's verify the words of the great houses of Westeros:
-   * assertThat(greatHouses).extractingResultOf(&quot;sayTheWords&quot;)
-   *                        .contains(&quot;Winter is Coming&quot;, &quot;We Do Not Sow&quot;, &quot;Hear Me Roar&quot;)
-   *                        .doesNotContain(&quot;Lannisters always pay their debts&quot;);</code></pre>
-   * <p>
-   * Following requirements have to be met to extract method results:
-   * <ul>
-   * <li>method has to be public,</li>
-   * <li>method cannot accept any arguments,</li>
-   * <li>method cannot return void.</li>
-   * </ul>
-   * <p>
-   * Note that the order of extracted results is consistent with the iteration order of the Iterable under test, for
-   * example if it's a {@link HashSet}, you won't be able to make any assumptions on the extracted results order.
-   *
-   * @param method the name of the method which result is to be extracted from the array under test
-   * @return a new assertion object whose object under test is the Iterable of extracted values.
-   * @throws IllegalArgumentException if no method exists with the given name, or method is not public, or method does
-   *                                  return void, or method accepts arguments.
-   */
+  /// Extract the result of given method invocation on the Iterable's elements under test into a new Iterable, this new
+  /// Iterable becoming the Iterable under test.
+  ///
+  /// It allows you to test the method results of the Iterable's elements instead of testing the elements themselves.
+  /// This is especially useful for classes that do not conform to the Java Bean's getter specification (i.e. public
+  /// String toString() or public String status() instead of public String getStatus()).
+  ///
+  /// Let's take a look at an example to make things clearer:
+  /// ```java
+  /// // Build an array of WesterosHouse, a WesterosHouse has a method: public String sayTheWords()
+  ///
+  /// List<WesterosHouse> greatHouses = new ArrayList<WesterosHouse>();
+  /// greatHouses.add(new WesterosHouse("Stark", "Winter is Coming"));
+  /// greatHouses.add(new WesterosHouse("Lannister", "Hear Me Roar!"));
+  /// greatHouses.add(new WesterosHouse("Greyjoy", "We Do Not Sow"));
+  /// greatHouses.add(new WesterosHouse("Baratheon", "Our is the Fury"));
+  /// greatHouses.add(new WesterosHouse("Martell", "Unbowed, Unbent, Unbroken"));
+  /// greatHouses.add(new WesterosHouse("Tyrell", "Growing Strong"));
+  ///
+  /// // let's verify the words of the great houses of Westeros:
+  /// assertThat(greatHouses).extractingResultOf("sayTheWords")
+  ///                        .contains("Winter is Coming", "We Do Not Sow", "Hear Me Roar")
+  ///                        .doesNotContain("Lannisters always pay their debts");
+  /// ```
+  ///
+  /// Following requirements have to be met to extract method results:
+  ///
+  /// - method has to be public,
+  /// - method cannot accept any arguments,
+  /// - method cannot return void.
+  ///
+  /// Note that the order of extracted results is consistent with the iteration order of the Iterable under test, for
+  /// example if it's a [java.util.HashSet], you won't be able to make any assumptions on the extracted results order.
+  ///
+  /// @param method the name of the method which result is to be extracted from the array under test
+  /// @return a new assertion object whose object under test is the Iterable of extracted values.
+  /// @throws IllegalArgumentException if no method exists with the given name, or method is not public, or method does
+  ///           return void, or method accepts arguments.
   @CheckReturnValue
   public AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>> extractingResultOf(String method) {
     return extractingResultOf(method, Object.class);
   }
 
-  /**
-   * Extract the result of given method invocation on the Iterable's elements under test into a new list of the given
-   * class, this new List becoming the object under test.
-   * <p>
-   * It allows you to test the method results of the Iterable's elements instead of testing the elements themselves, it
-   * is especially useful for classes that do not conform to the Java Bean's getter specification (i.e. public String
-   * toString() or public String status() instead of public String getStatus()).
-   * <p>
-   * Let's take an example to make things clearer:
-   * <pre><code class='java'> // Build an array of WesterosHouse, a WesterosHouse has a method: public String sayTheWords()
-   * List&lt;WesterosHouse&gt; greatHouses = new ArrayList&lt;WesterosHouse&gt;();
-   * greatHouses.add(new WesterosHouse(&quot;Stark&quot;, &quot;Winter is Coming&quot;));
-   * greatHouses.add(new WesterosHouse(&quot;Lannister&quot;, &quot;Hear Me Roar!&quot;));
-   * greatHouses.add(new WesterosHouse(&quot;Greyjoy&quot;, &quot;We Do Not Sow&quot;));
-   * greatHouses.add(new WesterosHouse(&quot;Baratheon&quot;, &quot;Our is the Fury&quot;));
-   * greatHouses.add(new WesterosHouse(&quot;Martell&quot;, &quot;Unbowed, Unbent, Unbroken&quot;));
-   * greatHouses.add(new WesterosHouse(&quot;Tyrell&quot;, &quot;Growing Strong&quot;));
-   *
-   * // let's verify the words of the great houses of Westeros:
-   * assertThat(greatHouses).extractingResultOf(&quot;sayTheWords&quot;, String.class)
-   *                        .contains(&quot;Winter is Coming&quot;, &quot;We Do Not Sow&quot;, &quot;Hear Me Roar&quot;)
-   *                        .doesNotContain(&quot;Lannisters always pay their debts&quot;);</code></pre>
-   * <p>
-   * Following requirements have to be met to extract method results:
-   * <ul>
-   * <li>method has to be public,</li>
-   * <li>method cannot accept any arguments,</li>
-   * <li>method cannot return void.</li>
-   * </ul>
-   * <p>
-   * Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
-   * test, for example if it's a {@link HashSet}, you won't be able to make any assumptions of the extracted values
-   * order.
-   *
-   * @param <P>           the type of elements extracted.
-   * @param method        the name of the method which result is to be extracted from the array under test
-   * @param extractedType type of element of the extracted List
-   * @return a new assertion object whose object under test is the Iterable of extracted values.
-   * @throws IllegalArgumentException if no method exists with the given name, or method is not public, or method does
-   *                                  return void or method accepts arguments.
-   */
+  /// Extract the result of given method invocation on the Iterable's elements under test into a new list of the given
+  /// class, this new List becoming the object under test.
+  ///
+  /// It allows you to test the method results of the Iterable's elements instead of testing the elements themselves, it
+  /// is especially useful for classes that do not conform to the Java Bean's getter specification (i.e. public String
+  /// toString() or public String status() instead of public String getStatus()).
+  ///
+  /// Let's take an example to make things clearer:
+  /// ```java
+  /// // Build an array of WesterosHouse, a WesterosHouse has a method: public String sayTheWords()
+  /// List<WesterosHouse> greatHouses = new ArrayList<WesterosHouse>();
+  /// greatHouses.add(new WesterosHouse("Stark", "Winter is Coming"));
+  /// greatHouses.add(new WesterosHouse("Lannister", "Hear Me Roar!"));
+  /// greatHouses.add(new WesterosHouse("Greyjoy", "We Do Not Sow"));
+  /// greatHouses.add(new WesterosHouse("Baratheon", "Our is the Fury"));
+  /// greatHouses.add(new WesterosHouse("Martell", "Unbowed, Unbent, Unbroken"));
+  /// greatHouses.add(new WesterosHouse("Tyrell", "Growing Strong"));
+  ///
+  /// // let's verify the words of the great houses of Westeros:
+  /// assertThat(greatHouses).extractingResultOf("sayTheWords", String.class)
+  ///                        .contains("Winter is Coming", "We Do Not Sow", "Hear Me Roar")
+  ///                        .doesNotContain("Lannisters always pay their debts");
+  /// ```
+  ///
+  /// Following requirements have to be met to extract method results:
+  ///
+  /// - method has to be public,
+  /// - method cannot accept any arguments,
+  /// - method cannot return void.
+  ///
+  /// Note that the order of extracted property/field values is consistent with the iteration order of the Iterable
+  /// under test, for example if it's a [java.util.HashSet], you won't be able to make any assumptions of the extracted
+  /// values order.
+  ///
+  /// @param <P> the type of elements extracted.
+  /// @param method the name of the method which result is to be extracted from the array under test
+  /// @param extractedType type of element of the extracted List
+  /// @return a new assertion object whose object under test is the Iterable of extracted values.
+  /// @throws IllegalArgumentException if no method exists with the given name, or method is not public, or method does
+  ///           return void or method accepts arguments.
   @CheckReturnValue
   public <P> AbstractListAssert<?, List<? extends P>, P, ObjectAssert<P>> extractingResultOf(String method,
                                                                                              Class<P> extractedType) {
@@ -1112,87 +1071,91 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     }, ListAssert::nullListAssert);
   }
 
-  /**
-   * Extract the values of given field or property from the Iterable's elements under test into a new Iterable, this new
-   * Iterable becoming the Iterable under test.
-   * <p>
-   * It allows you to test a property/field of the Iterable's elements instead of testing the elements themselves,
-   * which can be much less work!
-   * <p>
-   * Let's take an example to make things clearer:
-   * <pre><code class='java'> // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
-   * // they can be public field or properties, both can be extracted.
-   * List&lt;TolkienCharacter&gt; fellowshipOfTheRing = new ArrayList&lt;TolkienCharacter&gt;();
-   *
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Sam&quot;, 38, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gandalf&quot;, 2020, MAIA));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Legolas&quot;, 1000, ELF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Pippin&quot;, 28, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gimli&quot;, 139, DWARF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Aragorn&quot;, 87, MAN);
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Boromir&quot;, 37, MAN));
-   *
-   * // let's verify the names of TolkienCharacter in fellowshipOfTheRing:
-   * assertThat(fellowshipOfTheRing).extracting(&quot;name&quot;, String.class)
-   *           .contains(&quot;Boromir&quot;, &quot;Gandalf&quot;, &quot;Frodo&quot;)
-   *           .doesNotContain(&quot;Sauron&quot;, &quot;Elrond&quot;);
-   *
-   * // you can extract nested property/field like the name of Race:
-   * assertThat(fellowshipOfTheRing).extracting(&quot;race.name&quot;, String.class)
-   *                                .contains(&quot;Hobbit&quot;, &quot;Elf&quot;)
-   *                                .doesNotContain(&quot;Orc&quot;);</code></pre>
-   * <p>
-   * A property with the given name is looked for first, if it doesn't exist then a field with the given name is looked
-   * for, if the field does not exist an {@link IntrospectionError} is thrown, by default private fields are read but,
-   * you can change this with {@link Assertions#setAllowComparingPrivateFields(boolean)}, trying to read a private field
-   * when it's not allowed leads to an {@link IntrospectionError}.
-   * <p>
-   * Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
-   * test, for example if it's a {@link HashSet}, you won't be able to make any assumptions on the extracted values
-   * order.
-   * <hr>
-   * <p>
-   * Extracting also support maps, that is, instead of extracting values from an Object, it extract maps values
-   * corresponding to the given keys.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Employee yoda = new Employee(1L, new Name("Yoda"), 800);
-   * Employee luke = new Employee(2L, new Name("Luke"), 22);
-   * Employee han = new Employee(3L, new Name("Han"), 31);
-   *
-   * // build two maps
-   * Map&lt;String, Employee&gt; map1 = new HashMap&lt;&gt;();
-   * map1.put("key1", yoda);
-   * map1.put("key2", luke);
-   *
-   * Map&lt;String, Employee&gt; map2 = new HashMap&lt;&gt;();
-   * map2.put("key1", yoda);
-   * map2.put("key2", han);
-   *
-   * // instead of a list of objects, we have a list of maps
-   * List&lt;Map&lt;String, Employee&gt;&gt; maps = asList(map1, map2);
-   *
-   * // extracting a property in that case = get values from maps using property as a key
-   * assertThat(maps).extracting(key2, Employee.class).containsExactly(luke, han);
-   *
-   * // non type safe version
-   * assertThat(maps).extracting("key2").containsExactly(luke, han);
-   * assertThat(maps).extracting("key1").containsExactly(yoda, yoda);
-   *
-   * // it works with several keys, extracted values being wrapped in a Tuple
-   * assertThat(maps).extracting("key1", "key2").containsExactly(tuple(yoda, luke), tuple(yoda, han));
-   *
-   * // unknown keys leads to null (map behavior)
-   * assertThat(maps).extracting("bad key").containsExactly(null, null);</code></pre>
-   *
-   * @param <P>             the type of elements extracted.
-   * @param propertyOrField the property/field to extract from the Iterable under test
-   * @param extractingType  type to return
-   * @return a new assertion object whose object under test is the list of extracted property/field values.
-   * @throws IntrospectionError if no field or property exists with the given name in one of the initial
-   *                            Iterable's element.
-   */
+  /// Extract the values of given field or property from the Iterable's elements under test into a new Iterable, this
+  /// new Iterable becoming the Iterable under test.
+  ///
+  /// It allows you to test a property/field of the Iterable's elements instead of testing the elements themselves,
+  /// which can be much less work!
+  ///
+  /// Let's take an example to make things clearer:
+  /// ```java
+  /// // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
+  /// // they can be public field or properties, both can be extracted.
+  /// List<TolkienCharacter> fellowshipOfTheRing = new ArrayList<TolkienCharacter>();
+  ///
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Frodo", 33, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Sam", 38, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gandalf", 2020, MAIA));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Legolas", 1000, ELF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Pippin", 28, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gimli", 139, DWARF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Aragorn", 87, MAN);
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Boromir", 37, MAN));
+  ///
+  /// // let's verify the names of TolkienCharacter in fellowshipOfTheRing:
+  /// assertThat(fellowshipOfTheRing).extracting("name", String.class)
+  ///           .contains("Boromir", "Gandalf", "Frodo")
+  ///           .doesNotContain("Sauron", "Elrond");
+  ///
+  /// // you can extract nested property/field like the name of Race:
+  /// assertThat(fellowshipOfTheRing).extracting("race.name", String.class)
+  ///                                .contains("Hobbit", "Elf")
+  ///                                .doesNotContain("Orc");
+  /// ```
+  ///
+  /// A property with the given name is looked for first, if it doesn't exist then a field with the given name is looked
+  /// for, if the field does not exist an [org.assertj.core.util.introspection.IntrospectionError] is thrown, by default
+  /// private fields are read but, you can change this with [Assertions#setAllowComparingPrivateFields(boolean)], trying
+  /// to read a private field when it's not allowed leads to an
+  /// [org.assertj.core.util.introspection.IntrospectionError].
+  ///
+  /// Note that the order of extracted property/field values is consistent with the iteration order of the Iterable
+  /// under test, for example if it's a [java.util.HashSet], you won't be able to make any assumptions on the extracted
+  /// values order.
+  ///
+  /// ---
+  ///
+  /// Extracting also support maps, that is, instead of extracting values from an Object, it extract maps values
+  /// corresponding to the given keys.
+  ///
+  /// Example:
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee luke = new Employee(2L, new Name("Luke"), 22);
+  /// Employee han = new Employee(3L, new Name("Han"), 31);
+  ///
+  /// // build two maps
+  /// Map<String, Employee> map1 = new HashMap<>();
+  /// map1.put("key1", yoda);
+  /// map1.put("key2", luke);
+  ///
+  /// Map<String, Employee> map2 = new HashMap<>();
+  /// map2.put("key1", yoda);
+  /// map2.put("key2", han);
+  ///
+  /// // instead of a list of objects, we have a list of maps
+  /// List<Map<String, Employee>> maps = asList(map1, map2);
+  ///
+  /// // extracting a property in that case = get values from maps using property as a key
+  /// assertThat(maps).extracting(key2, Employee.class).containsExactly(luke, han);
+  ///
+  /// // non type safe version
+  /// assertThat(maps).extracting("key2").containsExactly(luke, han);
+  /// assertThat(maps).extracting("key1").containsExactly(yoda, yoda);
+  ///
+  /// // it works with several keys, extracted values being wrapped in a Tuple
+  /// assertThat(maps).extracting("key1", "key2").containsExactly(tuple(yoda, luke), tuple(yoda, han));
+  ///
+  /// // unknown keys leads to null (map behavior)
+  /// assertThat(maps).extracting("bad key").containsExactly(null, null);
+  /// ```
+  ///
+  /// @param <P> the type of elements extracted.
+  /// @param propertyOrField the property/field to extract from the Iterable under test
+  /// @param extractingType type to return
+  /// @return a new assertion object whose object under test is the list of extracted property/field values.
+  /// @throws org.assertj.core.util.introspection.IntrospectionError if no field or property exists with the given name
+  ///           in one of the initial Iterable's element.
   @CheckReturnValue
   public <P> AbstractListAssert<?, List<? extends P>, P, ObjectAssert<P>> extracting(String propertyOrField,
                                                                                      Class<P> extractingType) {
@@ -1205,90 +1168,94 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     }, ListAssert::nullListAssert);
   }
 
-  /**
-   * Extract the values of the given fields/properties from the Iterable's elements under test into a new Iterable composed
-   * of Tuples (a simple data structure), this new Iterable becoming the Iterable under test.
-   * <p>
-   * It allows you to test fields/properties of the Iterable's elements instead of testing the elements themselves,
-   * which can be much less work!
-   * <p>
-   * The Tuple data corresponds to the extracted values of the given fields/properties, for instance if you ask to
-   * extract "id", "name" and "email" then each Tuple data will be composed of id, name and email extracted from the
-   * element of the initial Iterable (the Tuple's data order is the same as the given fields/properties order).
-   * <p>
-   * Let's take an example to make things clearer:
-   * <pre><code class='java'> // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
-   * // they can be public field or properties, both can be extracted.
-   * List&lt;TolkienCharacter&gt; fellowshipOfTheRing = new ArrayList&lt;TolkienCharacter&gt;();
-   *
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Frodo&quot;, 33, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Sam&quot;, 38, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gandalf&quot;, 2020, MAIA));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Legolas&quot;, 1000, ELF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Pippin&quot;, 28, HOBBIT));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Gimli&quot;, 139, DWARF));
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Aragorn&quot;, 87, MAN);
-   * fellowshipOfTheRing.add(new TolkienCharacter(&quot;Boromir&quot;, 37, MAN));
-   *
-   * // let's verify 'name' and 'age' of some TolkienCharacter in fellowshipOfTheRing:
-   * assertThat(fellowshipOfTheRing).extracting(&quot;name&quot;, &quot;age&quot;)
-   *                                .contains(tuple(&quot;Boromir&quot;, 37),
-   *                                          tuple(&quot;Sam&quot;, 38),
-   *                                          tuple(&quot;Legolas&quot;, 1000));
-   *
-   *
-   * // extract 'name', 'age' and Race name values:
-   * assertThat(fellowshipOfTheRing).extracting(&quot;name&quot;, &quot;age&quot;, &quot;race.name&quot;)
-   *                                .contains(tuple(&quot;Boromir&quot;, 37, &quot;Man&quot;),
-   *                                          tuple(&quot;Sam&quot;, 38, &quot;Hobbit&quot;),
-   *                                          tuple(&quot;Legolas&quot;, 1000, &quot;Elf&quot;));</code></pre>
-   * <p>
-   * A property with the given name is looked for first, if it doesn't exist then a field with the given name is looked
-   * for, if the field does not exist an {@link IntrospectionError} is thrown, by default private fields are read but,
-   * you can change this with {@link Assertions#setAllowComparingPrivateFields(boolean)}, trying to read a private field
-   * when it's not allowed leads to an {@link IntrospectionError}.
-   * <p>
-   * Note that the order of extracted property/field values is consistent with the iteration order of the Iterable under
-   * test, for example if it's a {@link HashSet}, you won't be able to make any assumptions on the extracted values
-   * order.
-   * <hr>
-   * <p>
-   * Extracting also support maps, that is, instead of extracting values from an Object, it extract maps values
-   * corresponding to the given keys.
-   * <p>
-   * Example:
-   * <pre><code class='java'> Employee yoda = new Employee(1L, new Name("Yoda"), 800);
-   * Employee luke = new Employee(2L, new Name("Luke"), 22);
-   * Employee han = new Employee(3L, new Name("Han"), 31);
-   *
-   * // build two maps
-   * Map&lt;String, Employee&gt; map1 = new HashMap&lt;&gt;();
-   * map1.put("key1", yoda);
-   * map1.put("key2", luke);
-   *
-   * Map&lt;String, Employee&gt; map2 = new HashMap&lt;&gt;();
-   * map2.put("key1", yoda);
-   * map2.put("key2", han);
-   *
-   * // instead of a list of objects, we have a list of maps
-   * List&lt;Map&lt;String, Employee&gt;&gt; maps = asList(map1, map2);
-   *
-   * // extracting a property in that case = get values from maps using property as a key
-   * assertThat(maps).extracting("key2").containsExactly(luke, han);
-   * assertThat(maps).extracting("key1").containsExactly(yoda, yoda);
-   *
-   * // it works with several keys, extracted values being wrapped in a Tuple
-   * assertThat(maps).extracting("key1", "key2").containsExactly(tuple(yoda, luke), tuple(yoda, han));
-   *
-   * // unknown keys leads to null (map behavior)
-   * assertThat(maps).extracting("bad key").containsExactly(null, null);</code></pre>
-   *
-   * @param propertiesOrFields the properties/fields to extract from the elements of the Iterable under test
-   * @return a new assertion object whose object under test is the list of Tuple with extracted properties/fields values
-   * as data.
-   * @throws IntrospectionError if one of the given name does not match a field or property in one of the initial
-   *                            Iterable's element.
-   */
+  /// Extract the values of the given fields/properties from the Iterable's elements under test into a new Iterable
+  /// composed of Tuples (a simple data structure), this new Iterable becoming the Iterable under test.
+  ///
+  /// It allows you to test fields/properties of the Iterable's elements instead of testing the elements themselves,
+  /// which can be much less work!
+  ///
+  /// The Tuple data corresponds to the extracted values of the given fields/properties, for instance if you ask to
+  /// extract "id", "name" and "email" then each Tuple data will be composed of id, name and email extracted from the
+  /// element of the initial Iterable (the Tuple's data order is the same as the given fields/properties order).
+  ///
+  /// Let's take an example to make things clearer:
+  /// ```java
+  /// // Build a list of TolkienCharacter, a TolkienCharacter has a name, and age and a Race (a specific class)
+  /// // they can be public field or properties, both can be extracted.
+  /// List<TolkienCharacter> fellowshipOfTheRing = new ArrayList<TolkienCharacter>();
+  ///
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Frodo", 33, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Sam", 38, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gandalf", 2020, MAIA));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Legolas", 1000, ELF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Pippin", 28, HOBBIT));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Gimli", 139, DWARF));
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Aragorn", 87, MAN);
+  /// fellowshipOfTheRing.add(new TolkienCharacter("Boromir", 37, MAN));
+  ///
+  /// // let's verify 'name' and 'age' of some TolkienCharacter in fellowshipOfTheRing:
+  /// assertThat(fellowshipOfTheRing).extracting("name", "age")
+  ///                                .contains(tuple("Boromir", 37),
+  ///                                          tuple("Sam", 38),
+  ///                                          tuple("Legolas", 1000));
+  ///
+  ///
+  /// // extract 'name', 'age' and Race name values:
+  /// assertThat(fellowshipOfTheRing).extracting("name", "age", "race.name")
+  ///                                .contains(tuple("Boromir", 37, "Man"),
+  ///                                          tuple("Sam", 38, "Hobbit"),
+  ///                                          tuple("Legolas", 1000, "Elf"));
+  /// ```
+  ///
+  /// A property with the given name is looked for first, if it doesn't exist then a field with the given name is looked
+  /// for, if the field does not exist an [org.assertj.core.util.introspection.IntrospectionError] is thrown, by default
+  /// private fields are read but, you can change this with [Assertions#setAllowComparingPrivateFields(boolean)], trying
+  /// to read a private field when it's not allowed leads to an
+  /// [org.assertj.core.util.introspection.IntrospectionError].
+  ///
+  /// Note that the order of extracted property/field values is consistent with the iteration order of the Iterable
+  /// under test, for example if it's a [java.util.HashSet], you won't be able to make any assumptions on the extracted
+  /// values order.
+  ///
+  /// ---
+  ///
+  /// Extracting also support maps, that is, instead of extracting values from an Object, it extract maps values
+  /// corresponding to the given keys.
+  ///
+  /// Example:
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee luke = new Employee(2L, new Name("Luke"), 22);
+  /// Employee han = new Employee(3L, new Name("Han"), 31);
+  ///
+  /// // build two maps
+  /// Map<String, Employee> map1 = new HashMap<>();
+  /// map1.put("key1", yoda);
+  /// map1.put("key2", luke);
+  ///
+  /// Map<String, Employee> map2 = new HashMap<>();
+  /// map2.put("key1", yoda);
+  /// map2.put("key2", han);
+  ///
+  /// // instead of a list of objects, we have a list of maps
+  /// List<Map<String, Employee>> maps = asList(map1, map2);
+  ///
+  /// // extracting a property in that case = get values from maps using property as a key
+  /// assertThat(maps).extracting("key2").containsExactly(luke, han);
+  /// assertThat(maps).extracting("key1").containsExactly(yoda, yoda);
+  ///
+  /// // it works with several keys, extracted values being wrapped in a Tuple
+  /// assertThat(maps).extracting("key1", "key2").containsExactly(tuple(yoda, luke), tuple(yoda, han));
+  ///
+  /// // unknown keys leads to null (map behavior)
+  /// assertThat(maps).extracting("bad key").containsExactly(null, null);
+  /// ```
+  ///
+  /// @param propertiesOrFields the properties/fields to extract from the elements of the Iterable under test
+  /// @return a new assertion object whose object under test is the list of Tuple with extracted properties/fields
+  ///         values as data.
+  /// @throws org.assertj.core.util.introspection.IntrospectionError if one of the given name does not match a field or
+  ///           property in one of the initial Iterable's element.
   @CheckReturnValue
   public AbstractListAssert<?, List<? extends Tuple>, Tuple, ObjectAssert<Tuple>> extracting(String... propertiesOrFields) {
     return executeAssertionNavigation(() -> {
@@ -1421,72 +1388,72 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return newListAssertInstance(values).withAssertionState(myself);
   }
 
-  /**
-   * Extracts Iterable elements values by applying a function and concatenates the result into a list that becomes the instance
-   * under test.
-   * <p>
-   * Example:
-   * <pre><code class='java'> CartoonCharacter bart = new CartoonCharacter("Bart Simpson");
-   * CartoonCharacter lisa = new CartoonCharacter("Lisa Simpson");
-   * CartoonCharacter maggie = new CartoonCharacter("Maggie Simpson");
-   *
-   * CartoonCharacter homer = new CartoonCharacter("Homer Simpson");
-   * homer.getChildren().add(bart);
-   * homer.getChildren().add(lisa);
-   * homer.getChildren().add(maggie);
-   *
-   * CartoonCharacter pebbles = new CartoonCharacter("Pebbles Flintstone");
-   * CartoonCharacter fred = new CartoonCharacter("Fred Flintstone");
-   * fred.getChildren().add(pebbles);
-   *
-   * List&lt;CartoonCharacter&gt; parents = list(homer, fred);
-   *
-   * // check children property which is a List&lt;CartoonCharacter&gt;
-   * assertThat(parents).flatExtracting(CartoonCharacter::getChildren)
-   *                    .containsOnly(bart, lisa, maggie, pebbles);</code></pre>
-   * <p>
-   * The extracted values order is consistent with both the order of the iterable itself and the extracted collections.
-   *
-   * @param <V>       the type of extracted elements.
-   * @param extractor the {@link Function} transforming input object to an {@code Iterable} of desired ones
-   * @return a new assertion object whose object under test is the list of values extracted
-   */
+  /// Extracts Iterable elements values by applying a function and concatenates the result into a list that becomes the
+  /// instance under test.
+  ///
+  /// Example:
+  /// ```java
+  /// CartoonCharacter bart = new CartoonCharacter("Bart Simpson");
+  /// CartoonCharacter lisa = new CartoonCharacter("Lisa Simpson");
+  /// CartoonCharacter maggie = new CartoonCharacter("Maggie Simpson");
+  ///
+  /// CartoonCharacter homer = new CartoonCharacter("Homer Simpson");
+  /// homer.getChildren().add(bart);
+  /// homer.getChildren().add(lisa);
+  /// homer.getChildren().add(maggie);
+  ///
+  /// CartoonCharacter pebbles = new CartoonCharacter("Pebbles Flintstone");
+  /// CartoonCharacter fred = new CartoonCharacter("Fred Flintstone");
+  /// fred.getChildren().add(pebbles);
+  ///
+  /// List<CartoonCharacter> parents = list(homer, fred);
+  ///
+  /// // check children property which is a List<CartoonCharacter>
+  /// assertThat(parents).flatExtracting(CartoonCharacter::getChildren)
+  ///                    .containsOnly(bart, lisa, maggie, pebbles);
+  /// ```
+  ///
+  /// The extracted values order is consistent with both the order of the iterable itself and the extracted collections.
+  ///
+  /// @param <V> the type of extracted elements.
+  /// @param extractor the [Function] transforming input object to an `Iterable` of desired ones
+  /// @return a new assertion object whose object under test is the list of values extracted
   @CheckReturnValue
   public <V> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> flatExtracting(Function<? super ELEMENT, ? extends Collection<V>> extractor) {
     return internalFlatMap(extractor, "flatExtracting");
   }
 
-  /**
-   * Maps the Iterable's elements under test by applying the given {@link Function} and flattens the resulting collections in a
-   * list becoming the object under test.
-   * <p>
-   * Example:
-   * <pre><code class='java'> CartoonCharacter bart = new CartoonCharacter("Bart Simpson");
-   * CartoonCharacter lisa = new CartoonCharacter("Lisa Simpson");
-   * CartoonCharacter maggie = new CartoonCharacter("Maggie Simpson");
-   *
-   * CartoonCharacter homer = new CartoonCharacter("Homer Simpson");
-   * homer.getChildren().add(bart);
-   * homer.getChildren().add(lisa);
-   * homer.getChildren().add(maggie);
-   *
-   * CartoonCharacter pebbles = new CartoonCharacter("Pebbles Flintstone");
-   * CartoonCharacter fred = new CartoonCharacter("Fred Flintstone");
-   * fred.getChildren().add(pebbles);
-   *
-   * List&lt;CartoonCharacter&gt; parents = list(homer, fred);
-   *
-   * // check children property which is a List&lt;CartoonCharacter&gt;
-   * assertThat(parents).flatMap(CartoonCharacter::getChildren)
-   *                    .containsOnly(bart, lisa, maggie, pebbles);</code></pre>
-   * <p>
-   * The mapped values order is consistent with both the order of the iterable itself and the mapped collections.
-   *
-   * @param <V>    the type of mapped elements.
-   * @param mapper the {@link Function} transforming input object to an {@code Iterable} of desired ones
-   * @return a new assertion object whose object under test is the list of values extracted
-   * @since 3.19.0
-   */
+  /// Maps the Iterable's elements under test by applying the given [Function] and flattens the resulting collections in
+  /// a list becoming the object under test.
+  ///
+  /// Example:
+  /// ```java
+  /// CartoonCharacter bart = new CartoonCharacter("Bart Simpson");
+  /// CartoonCharacter lisa = new CartoonCharacter("Lisa Simpson");
+  /// CartoonCharacter maggie = new CartoonCharacter("Maggie Simpson");
+  ///
+  /// CartoonCharacter homer = new CartoonCharacter("Homer Simpson");
+  /// homer.getChildren().add(bart);
+  /// homer.getChildren().add(lisa);
+  /// homer.getChildren().add(maggie);
+  ///
+  /// CartoonCharacter pebbles = new CartoonCharacter("Pebbles Flintstone");
+  /// CartoonCharacter fred = new CartoonCharacter("Fred Flintstone");
+  /// fred.getChildren().add(pebbles);
+  ///
+  /// List<CartoonCharacter> parents = list(homer, fred);
+  ///
+  /// // check children property which is a List<CartoonCharacter>
+  /// assertThat(parents).flatMap(CartoonCharacter::getChildren)
+  ///                    .containsOnly(bart, lisa, maggie, pebbles);
+  /// ```
+  ///
+  /// The mapped values order is consistent with both the order of the iterable itself and the mapped collections.
+  ///
+  /// @param <V> the type of mapped elements.
+  /// @param mapper the [Function] transforming input object to an `Iterable` of desired ones
+  /// @return a new assertion object whose object under test is the list of values extracted
+  /// @since 3.19.0
   @CheckReturnValue
   public <V> AbstractListAssert<?, List<? extends V>, V, ObjectAssert<V>> flatMap(Function<? super ELEMENT, ? extends Collection<V>> mapper) {
     return internalFlatMap(mapper, "flatMap");
@@ -1503,85 +1470,89 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     }, ListAssert::nullListAssert);
   }
 
-  /**
-   * Extracts multiple values from each {@code Iterable}'s element according to the given {@code Function}s and
-   * concatenates/flattens them in a list that becomes the instance under test.
-   * <p>
-   * If extracted values were not flattened, instead of a simple list like (given 2 extractors):
-   * <pre>  element1.value1, element1.value2, element2.value1, element2.value2, ...  </pre>
-   * we would get a list of list like:
-   * <pre>  list(element1.value1, element1.value2), list(element2.value1, element2.value2), ...  </pre>
-   * <p>
-   * Example:
-   * <pre><code class='java'> // fellowshipOfTheRing is a List&lt;TolkienCharacter&gt;
-   *
-   * // values are extracted in order and flattened: age1, name1, age2, name2, age3 ...
-   * assertThat(fellowshipOfTheRing).flatExtracting(TolkienCharacter::getAge,
-   *                                                TolkienCharacter::getName)
-   *                                .contains(33 ,"Frodo",
-   *                                          1000, "Legolas",
-   *                                          87, "Aragorn");</code></pre>
-   * <p>
-   * The resulting extracted values list is ordered by {@code Iterable}'s element first and then extracted values,
-   * this is why is in the example age values come before names.
-   *
-   * @param extractors all the extractors to apply on each actual {@code Iterable}'s elements
-   * @return a new assertion object whose object under test is a flattened list of all extracted values.
-   */
+  /// Extracts multiple values from each `Iterable`'s element according to the given `Function`s and
+  /// concatenates/flattens them in a list that becomes the instance under test.
+  ///
+  /// If extracted values were not flattened, instead of a simple list like (given 2 extractors):
+  /// ```text
+  ///  element1.value1, element1.value2, element2.value1, element2.value2, ...
+  /// ```
+  /// we would get a list of list like:
+  /// ```text
+  ///  list(element1.value1, element1.value2), list(element2.value1, element2.value2), ...
+  /// ```
+  ///
+  /// Example:
+  /// ```java
+  /// // fellowshipOfTheRing is a List<TolkienCharacter>
+  ///
+  /// // values are extracted in order and flattened: age1, name1, age2, name2, age3 ...
+  /// assertThat(fellowshipOfTheRing).flatExtracting(TolkienCharacter::getAge,
+  ///                                                TolkienCharacter::getName)
+  ///                                .contains(33, "Frodo",
+  ///                                          1000, "Legolas",
+  ///                                          87, "Aragorn");
+  /// ```
+  ///
+  /// The resulting extracted values list is ordered by `Iterable`'s element first and then extracted values,
+  /// this is why is in the example age values come before names.
+  ///
+  /// @param extractors all the extractors to apply on each actual `Iterable`'s elements
+  /// @return a new assertion object whose object under test is a flattened list of all extracted values.
   @CheckReturnValue
   @SafeVarargs
   public final AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>> flatExtracting(Function<? super ELEMENT, ?>... extractors) {
     return executeAssertionNavigation(() -> doFlatExtracting(extractors), ListAssert::nullListAssert);
   }
 
-  /**
-   * Maps multiple values from each {@code Iterable}'s element according to the given {@code Function}s
-   * and concatenates/flattens them in a list that becomes the instance under test.
-   * <p>
-   * If mapped values were not flattened, instead of a simple list like (given 2 extractors):
-   * <pre>  element1.value1, element1.value2, element2.value1, element2.value2, ...  </pre>
-   * we would get a list of list like:
-   * <pre>  list(element1.value1, element1.value2), list(element2.value1, element2.value2), ...  </pre>
-   * <p>
-   * Example:
-   * <pre><code class='java'> // fellowshipOfTheRing is a List&lt;TolkienCharacter&gt;
-   *
-   * // values are extracted in order and flattened: age1, name1, age2, name2, age3 ...
-   * assertThat(fellowshipOfTheRing).flatMap(TolkienCharacter::getAge,
-   *                                         TolkienCharacter::getName)
-   *                                .contains(33 ,"Frodo",
-   *                                          1000, "Legolas",
-   *                                          87, "Aragorn");</code></pre>
-   * <p>
-   * The resulting mapped values list is ordered by {@code Iterable}'s element first and then mapped values, this is why is
-   * in the example age values come before names.
-   *
-   * @param mappers all the mappers to apply on each actual {@code Iterable}'s elements
-   * @return a new assertion object whose object under test is a flattened list of all mapped values.
-   * @since 3.19.0
-   */
+  /// Maps multiple values from each `Iterable`'s element according to the given `Function`s
+  /// and concatenates/flattens them in a list that becomes the instance under test.
+  ///
+  /// If mapped values were not flattened, instead of a simple list like (given 2 extractors):
+  /// ```text
+  ///  element1.value1, element1.value2, element2.value1, element2.value2, ...
+  /// ```
+  /// we would get a list of list like:
+  /// ```text
+  ///  list(element1.value1, element1.value2), list(element2.value1, element2.value2), ...
+  /// ```
+  ///
+  /// Example:
+  /// ```java
+  /// // fellowshipOfTheRing is a List<TolkienCharacter>
+  ///
+  /// // values are extracted in order and flattened: age1, name1, age2, name2, age3 ...
+  /// assertThat(fellowshipOfTheRing).flatMap(TolkienCharacter::getAge,
+  ///                                         TolkienCharacter::getName)
+  ///                                .contains(33, "Frodo",
+  ///                                          1000, "Legolas",
+  ///                                          87, "Aragorn");
+  /// ```
+  ///
+  /// The resulting mapped values list is ordered by `Iterable`'s element first and then mapped values, this is why is
+  /// in the example age values come before names.
+  ///
+  /// @param mappers all the mappers to apply on each actual `Iterable`'s elements
+  /// @return a new assertion object whose object under test is a flattened list of all mapped values.
+  /// @since 3.19.0
   @CheckReturnValue
   @SafeVarargs
   public final AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>> flatMap(Function<? super ELEMENT, ?>... mappers) {
     return executeAssertionNavigation(() -> doFlatMap(mappers), ListAssert::nullListAssert);
   }
 
-  /**
-   * Applies the given extractors and flattens the extracted values.
-   *
-   * @param extractors the extractors to apply
-   * @return assertions on the flattened values
-   */
+  /// Applies the given extractors and flattens the extracted values.
+  ///
+  /// @param extractors the extractors to apply
+  /// @return assertions on the flattened values
   protected AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>> doFlatExtracting(Function<? super ELEMENT, ?>[] extractors) {
     return internalFlatMap(extractors, "flatExtracting");
   }
 
-  /**
-   * Applies the given extractors and flattens the extracted values.
-   *
-   * @param extractors the extractors to apply
-   * @return assertions on the flattened values
-   */
+  /// Applies the given extractors and flattens the extracted values.
+  ///
+  /// @param extractors the extractors to apply
+  /// @return assertions on the flattened values
   protected AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>> doFlatMap(Function<? super ELEMENT, ?>[] extractors) {
     return internalFlatMap(extractors, "flatMap");
   }
@@ -1595,37 +1566,38 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return newListAssertInstanceForMethodsChangingElementType(result);
   }
 
-  /**
-   * Extract Iterable's elements values corresponding to the given property/field name and concatenates them into a list becoming
-   * the new instance under test.
-   * <p>
-   * This allows testing the elements extracted values that are iterables or arrays.
-   * <p>
-   * For example:
-   * <pre><code class='java'> CartoonCharacter bart = new CartoonCharacter("Bart Simpson");
-   * CartoonCharacter lisa = new CartoonCharacter("Lisa Simpson");
-   * CartoonCharacter maggie = new CartoonCharacter("Maggie Simpson");
-   * CartoonCharacter homer = new CartoonCharacter("Homer Simpson");
-   * homer.getChildren().add(bart);
-   * homer.getChildren().add(lisa);
-   * homer.getChildren().add(maggie);
-   *
-   * CartoonCharacter pebbles = new CartoonCharacter("Pebbles Flintstone");
-   * CartoonCharacter fred = new CartoonCharacter("Fred Flintstone");
-   * fred.getChildren().add(pebbles);
-   *
-   * List&lt;CartoonCharacter&gt; parents = list(homer, fred);
-   *
-   * // check children which is a List&lt;CartoonCharacter&gt;
-   * assertThat(parents).flatExtracting("children")
-   *                    .containsOnly(bart, lisa, maggie, pebbles);</code></pre>
-   * <p>
-   * The order of extracted values is consisted with both the order of the iterable itself and the extracted collections.
-   *
-   * @param fieldOrPropertyName the object transforming input object to an Iterable of desired ones
-   * @return a new assertion object whose object under test is the list of values extracted
-   * @throws IllegalArgumentException if one of the extracted property value was not an array or an iterable.
-   */
+  /// Extract Iterable's elements values corresponding to the given property/field name and concatenates them into a
+  /// list becoming the new instance under test.
+  ///
+  /// This allows testing the elements extracted values that are iterables or arrays.
+  ///
+  /// For example:
+  /// ```java
+  /// CartoonCharacter bart = new CartoonCharacter("Bart Simpson");
+  /// CartoonCharacter lisa = new CartoonCharacter("Lisa Simpson");
+  /// CartoonCharacter maggie = new CartoonCharacter("Maggie Simpson");
+  /// CartoonCharacter homer = new CartoonCharacter("Homer Simpson");
+  /// homer.getChildren().add(bart);
+  /// homer.getChildren().add(lisa);
+  /// homer.getChildren().add(maggie);
+  ///
+  /// CartoonCharacter pebbles = new CartoonCharacter("Pebbles Flintstone");
+  /// CartoonCharacter fred = new CartoonCharacter("Fred Flintstone");
+  /// fred.getChildren().add(pebbles);
+  ///
+  /// List<CartoonCharacter> parents = list(homer, fred);
+  ///
+  /// // check children which is a List<CartoonCharacter>
+  /// assertThat(parents).flatExtracting("children")
+  ///                    .containsOnly(bart, lisa, maggie, pebbles);
+  /// ```
+  ///
+  /// The order of extracted values is consisted with both the order of the iterable itself and the extracted
+  /// collections.
+  ///
+  /// @param fieldOrPropertyName the object transforming input object to an Iterable of desired ones
+  /// @return a new assertion object whose object under test is the list of values extracted
+  /// @throws IllegalArgumentException if one of the extracted property value was not an array or an iterable.
   @CheckReturnValue
   public AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>> flatExtracting(String fieldOrPropertyName) {
     return executeAssertionNavigation(() -> {
@@ -1763,22 +1735,18 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertionNavigation(() -> doMap(mappers), ListAssert::nullListAssert);
   }
 
-  /**
-   * Applies the given extractors to each element.
-   *
-   * @param extractors the extractors to apply
-   * @return assertions on tuples of extracted values
-   */
+  /// Applies the given extractors to each element.
+  ///
+  /// @param extractors the extractors to apply
+  /// @return assertions on tuples of extracted values
   protected AbstractListAssert<?, List<? extends Tuple>, Tuple, ObjectAssert<Tuple>> doMap(Function<? super ELEMENT, ?>[] extractors) {
     return internalMap(extractors, "map");
   }
 
-  /**
-   * Applies the given extractors to each element.
-   *
-   * @param extractors the extractors to apply
-   * @return assertions on tuples of extracted values
-   */
+  /// Applies the given extractors to each element.
+  ///
+  /// @param extractors the extractors to apply
+  /// @return assertions on tuples of extracted values
   protected AbstractListAssert<?, List<? extends Tuple>, Tuple, ObjectAssert<Tuple>> doExtracting(Function<? super ELEMENT, ?>[] extractors) {
     return internalMap(extractors, "extracting");
   }
@@ -1849,23 +1817,20 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return containsOnly(toArray(iterable));
   }
 
-  /**
-   * Allows to set a specific comparator for the given type of elements or their fields.
-   * <p>
-   * Example:
-   * <pre><code class='java'>
-   *     // assertion will pass
-   *     assertThat(asList("some", new BigDecimal("4.2")))
-   *         .usingComparatorForType(BIG_DECIMAL_COMPARATOR, BigDecimal.class)
-   *         .contains(new BigDecimal("4.20"));
-   * </code></pre>
-   *
-   * @param <T>        the type of elements to compare.
-   * @param comparator the {@link java.util.Comparator} to use
-   * @param type       the {@link java.lang.Class} of the type of the element or element fields the comparator should be used for
-   * @return {@code this} assertions object
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Allows to set a specific comparator for the given type of elements or their fields.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(asList("some", new BigDecimal("4.2"))).usingComparatorForType(BIG_DECIMAL_COMPARATOR, BigDecimal.class)
+  ///                                                  .contains(new BigDecimal("4.20"));
+  /// ```
+  ///
+  /// @param <T> the type of elements to compare.
+  /// @param comparator the [java.util.Comparator] to use
+  /// @param type the [java.lang.Class] of the type of the element or element fields the comparator should be used for
+  /// @return `this` assertions object
+  /// @since 2.9.0 / 3.9.0
   @CheckReturnValue
   public <T> SELF usingComparatorForType(Comparator<T> comparator, Class<T> type) {
     if (!(elementComparisonStrategy instanceof ComparatorBasedComparisonStrategy)) {
@@ -1878,59 +1843,68 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return myself;
   }
 
-  /**
-   * Enable using a recursive field by field comparison strategy similar to {@link #usingRecursiveComparison()} but contrary to the latter <b>you can chain any iterable assertions after this method</b> (this is why this method exists).
-   * <p>
-   * This method uses the default {@link RecursiveComparisonConfiguration}, if you need to customize it use {@link #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)} instead.
-   * <p>
-   * There are differences between this approach and {@link #usingRecursiveComparison()}:
-   * <ul>
-   *   <li>contrary to {@link RecursiveComparisonAssert}, you can chain any iterable assertions after this method.</li>
-   *   <li><b>no</b> comparators registered with {@link AbstractIterableAssert#usingComparatorForType(Comparator, Class)} will be used, you need to register them in the configuration object.</li>
-   *   <li>the assertion errors won't be as detailed as {@link RecursiveComparisonAssert#isEqualTo(Object)} which shows the field differences.</li>
-   * </ul>
-   * <p>
-   * This last point makes sense, take the {@link #contains(Object...)} assertion, it would not be relevant to report the differences of all the iterable's elements differing from the values to look for.
-   * <p>
-   * Example:
-   * <pre><code class='java'> public record Person(String name, boolean hasPhd) {}
-   *
-   * Person drSheldon = new Person("Sheldon Cooper", true);
-   * Person drLeonard = new Person("Leonard Hofstadter", true);
-   * Person drRaj = new Person("Raj Koothrappali", true);
-   *
-   * Person sheldon = new Person("Sheldon Cooper", true);
-   * Person leonard = new Person("Leonard Hofstadter", true);
-   * Person raj = new Person("Raj Koothrappali", true);
-   * Person howard = new Person("Howard Wolowitz", true);
-   *
-   * List&lt;Object&gt; doctors = list(drSheldon, drLeonard, drRaj);
-   * List&lt;Person&gt; people = list(sheldon, leonard, raj);
-   *
-   * // assertion succeeds as both lists contains equivalent items in order.
-   * assertThat(doctors).usingRecursiveFieldByFieldElementComparator()
-   *                    .containsExactlyElementsOf(List.of(sheldon, leonard, raj));
-   *
-   * // assertion fails because drLeonard and misspelledLeonard names are different.
-   * Person misspelledLeonard = new Person("Leonard Ofstater", true);
-   * assertThat(doctors).usingRecursiveFieldByFieldElementComparator()
-   *                    .contains(misspelledLeonard);
-   *
-   * // assertion fails because howard is missing and leonard is not expected.
-   * people = list(howard, sheldon, raj);
-   * assertThat(doctors).usingRecursiveFieldByFieldElementComparator()
-   *                    .containsExactlyInAnyOrderElementsOf(List.of(howard, sheldon, raj));</code></pre>
-   * <p>
-   * Another point worth mentioning: <b>elements order does matter if the expected iterable is ordered</b>, for example comparing a {@code Set<Person>} to a {@code List<Person>} fails as {@code List} is ordered and {@code Set} is not.<br>
-   * The ordering can be ignored by calling {@link RecursiveComparisonAssert#ignoringCollectionOrder ignoringCollectionOrder} allowing ordered/unordered iterable comparison, note that {@link RecursiveComparisonAssert#ignoringCollectionOrder ignoringCollectionOrder} is applied recursively on any nested iterable fields, if this behavior is too generic,
-   * use the more fine-grained {@link RecursiveComparisonAssert#ignoringCollectionOrderInFields(String...) ignoringCollectionOrderInFields} or
-   * {@link RecursiveComparisonAssert#ignoringCollectionOrderInFieldsMatchingRegexes(String...) ignoringCollectionOrderInFieldsMatchingRegexes}.
-   *
-   * @return {@code this} assertion object.
-   * @see RecursiveComparisonConfiguration
-   * @see #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)
-   * @since 2.5.0 / 3.5.0 - breaking change in 3.20.0
-   */
+  /// Enable using a recursive field by field comparison strategy similar to [#usingRecursiveComparison()] but contrary
+  /// to the latter **you can chain any iterable assertions after this method** (this is why this method exists).
+  ///
+  /// This method uses the default [RecursiveComparisonConfiguration], if you need to customize it use
+  /// [#usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)] instead.
+  ///
+  /// There are differences between this approach and [#usingRecursiveComparison()][#usingRecursiveComparison()]:
+  ///
+  /// - contrary to [RecursiveComparisonAssert], you can chain any iterable assertions after this method.
+  /// - **no** comparators registered with [AbstractIterableAssert#usingComparatorForType(Comparator, Class)] will be
+  ///   used, you need to register them in the configuration object.
+  /// - the assertion errors won't be as detailed as [RecursiveComparisonAssert#isEqualTo(Object)] which shows the field
+  ///   differences.
+  ///
+  /// This last point makes sense, take the [#contains(Object...)] assertion, it would not be relevant to report the
+  /// differences of all the iterable's elements differing from the values to look for.
+  ///
+  /// Example:
+  /// ```java
+  /// public record Person(String name, boolean hasPhd) {
+  /// }
+  ///
+  /// Person drSheldon = new Person("Sheldon Cooper", true);
+  /// Person drLeonard = new Person("Leonard Hofstadter", true);
+  /// Person drRaj = new Person("Raj Koothrappali", true);
+  ///
+  /// Person sheldon = new Person("Sheldon Cooper", true);
+  /// Person leonard = new Person("Leonard Hofstadter", true);
+  /// Person raj = new Person("Raj Koothrappali", true);
+  /// Person howard = new Person("Howard Wolowitz", true);
+  ///
+  /// List<Object> doctors = list(drSheldon, drLeonard, drRaj);
+  /// List<Person> people = list(sheldon, leonard, raj);
+  ///
+  /// // assertion succeeds as both lists contains equivalent items in order.
+  /// assertThat(doctors).usingRecursiveFieldByFieldElementComparator()
+  ///                    .containsExactlyElementsOf(List.of(sheldon, leonard, raj));
+  ///
+  /// // assertion fails because drLeonard and misspelledLeonard names are different.
+  /// Person misspelledLeonard = new Person("Leonard Ofstater", true);
+  /// assertThat(doctors).usingRecursiveFieldByFieldElementComparator()
+  ///                    .contains(misspelledLeonard);
+  ///
+  /// // assertion fails because howard is missing and leonard is not expected.
+  /// people = list(howard, sheldon, raj);
+  /// assertThat(doctors).usingRecursiveFieldByFieldElementComparator()
+  ///                    .containsExactlyInAnyOrderElementsOf(List.of(howard, sheldon, raj));
+  /// ```
+  ///
+  /// Another point worth mentioning: **elements order does matter if the expected iterable is ordered**, for example
+  /// comparing a `Set<Person>` to a `List<Person>` fails as `List` is ordered and `Set` is not.
+  /// The ordering can be ignored by calling
+  /// [ignoringCollectionOrder][RecursiveComparisonAssert#ignoringCollectionOrder] allowing ordered/unordered iterable
+  /// comparison, note that [ignoringCollectionOrder][RecursiveComparisonAssert#ignoringCollectionOrder] is applied
+  /// recursively on any nested iterable fields, if this behavior is too generic, use the more fine-grained
+  /// [ignoringCollectionOrderInFields][RecursiveComparisonAssert#ignoringCollectionOrderInFields(String...)] or
+  /// [ignoringCollectionOrderInFieldsMatchingRegexes][RecursiveComparisonAssert#ignoringCollectionOrderInFieldsMatchingRegexes(String...)].
+  ///
+  /// @return `this` assertion object.
+  /// @see RecursiveComparisonConfiguration
+  /// @see #usingRecursiveFieldByFieldElementComparator(RecursiveComparisonConfiguration)
+  /// @since 2.5.0 / 3.5.0 - breaking change in 3.20.0
   @CheckReturnValue
   public SELF usingRecursiveFieldByFieldElementComparator() {
     return usingRecursiveFieldByFieldElementComparator(new RecursiveComparisonConfiguration(info.representation()));
@@ -2109,15 +2083,15 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return super.usingRecursiveComparison();
   }
 
-  /**
-   * Same as {@link #usingRecursiveComparison()} but allows to specify your own {@link RecursiveComparisonConfiguration}.
-   * <p>
-   * Another difference is that any comparators previously registered with {@link AbstractIterableAssert#usingComparatorForType(Comparator, Class)} will be used in the comparison.
-   *
-   * @param recursiveComparisonConfiguration the {@link RecursiveComparisonConfiguration} used in the chained {@link RecursiveComparisonAssert#isEqualTo(Object) isEqualTo} assertion.
-   * @return a new {@link RecursiveComparisonAssert} instance built with the given {@link RecursiveComparisonConfiguration}.
-   * @since 3.15.0
-   */
+  /// Same as [#usingRecursiveComparison()] but allows to specify your own [RecursiveComparisonConfiguration].
+  ///
+  /// Another difference is that any comparators previously registered with
+  /// [AbstractIterableAssert#usingComparatorForType(Comparator, Class)] will be used in the comparison.
+  ///
+  /// @param recursiveComparisonConfiguration the [RecursiveComparisonConfiguration] used in the chained
+  ///          [isEqualTo][RecursiveComparisonAssert#isEqualTo(Object)] assertion.
+  /// @return a new [RecursiveComparisonAssert] instance built with the given [RecursiveComparisonConfiguration].
+  /// @since 3.15.0
   @Beta
   @Override
   public RecursiveComparisonAssert<?> usingRecursiveComparison(RecursiveComparisonConfiguration recursiveComparisonConfiguration) {
@@ -2279,12 +2253,10 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return usingRecursiveFieldByFieldElementComparator(recursiveComparisonConfiguration);
   }
 
-  /**
-   * Uses the given comparison strategy for iterable assertions.
-   *
-   * @param comparisonStrategy the comparison strategy to use
-   * @return this assertion object
-   */
+  /// Uses the given comparison strategy for iterable assertions.
+  ///
+  /// @param comparisonStrategy the comparison strategy to use
+  /// @return this assertion object
   protected SELF usingComparisonStrategy(ComparisonStrategy comparisonStrategy) {
     useElementComparisonStrategy(comparisonStrategy);
     return myself;
@@ -2357,37 +2329,38 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return usingRecursiveFieldByFieldElementComparator(recursiveComparisonConfiguration);
   }
 
-  /**
-   * In the recursive comparison, allows to ignore non-existent fields in the object under test when using
-   * {@link #usingRecursiveFieldByFieldElementComparatorOnFields(String...)}.
-   * <p>
-   * This is useful when comparing collections of polymorphic objects where some fields might not exist in all subtypes.
-   * <p>
-   * Example:
-   * <pre><code class='java'> class BaseClass {
-   *   String common = "same";
-   * }
-   *
-   * class SubType1 extends BaseClass {
-   *   // No 'inSubType2' field
-   *   String inSubType1 = "type1";
-   * }
-   *
-   * class SubType2 extends SubType1 {
-   *   String inSubType2 = "type2";
-   * }
-   *
-   * List&lt;BaseClass&gt; list1 = List.of(new SubType1(), new SubType2());
-   * List&lt;BaseClass&gt; list2 = List.of(new SubType1(), new SubType2());
-   *
-   * // Without ignoringNonExistentComparedFields(), this would fail with an IllegalArgumentException
-   * // indicating that 'inSubType2' field doesn't exist in SubType1.
-   * assertThat(list1).usingRecursiveFieldByFieldElementComparatorOnFields("common", "inSubType1", "inSubType2")
-   *                  .ignoringNonExistentComparedFields()
-   *                  .containsAll(list2); </code></pre>
-   *
-   * @return {@code this} assertion object.
-   */
+  /// In the recursive comparison, allows to ignore non-existent fields in the object under test when using
+  /// [#usingRecursiveFieldByFieldElementComparatorOnFields(String...)].
+  ///
+  /// This is useful when comparing collections of polymorphic objects where some fields might not exist in all
+  /// subtypes.
+  ///
+  /// Example:
+  /// ```java
+  /// class BaseClass {
+  ///   String common = "same";
+  /// }
+  ///
+  /// class SubType1 extends BaseClass {
+  ///   // No 'inSubType2' field
+  ///   String inSubType1 = "type1";
+  /// }
+  ///
+  /// class SubType2 extends SubType1 {
+  ///   String inSubType2 = "type2";
+  /// }
+  ///
+  /// List<BaseClass> list1 = List.of(new SubType1(), new SubType2());
+  /// List<BaseClass> list2 = List.of(new SubType1(), new SubType2());
+  ///
+  /// // Without ignoringNonExistentComparedFields(), this would fail with an IllegalArgumentException
+  /// // indicating that 'inSubType2' field doesn't exist in SubType1.
+  /// assertThat(list1).usingRecursiveFieldByFieldElementComparatorOnFields("common", "inSubType1", "inSubType2")
+  ///                  .ignoringNonExistentComparedFields()
+  ///                  .containsAll(list2);
+  /// ```
+  ///
+  /// @return `this` assertion object.
   @CheckReturnValue
   public SELF ignoringNonExistentComparedFields() {
     RecursiveComparisonConfiguration recursiveComparisonConfiguration = RecursiveComparisonConfiguration.builder()
@@ -2396,134 +2369,147 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return usingRecursiveFieldByFieldElementComparator(recursiveComparisonConfiguration);
   }
 
-  /**
-   * Enable hexadecimal representation of Iterable elements instead of standard representation in error messages.
-   * <p>
-   * It can be useful to better understand what the error was with a more meaningful error message.
-   * <p>
-   * Example
-   * <pre><code class='java'> List&lt;Byte&gt; bytes = List.of((byte) 0x10, (byte) 0x20);</code></pre>
-   * <p>
-   * With standard error message:
-   * <pre><code class='java'> assertThat(bytes).contains((byte) 0x30);
-   *
-   * Expecting:
-   *  &lt;[16, 32]&gt;
-   * to contain:
-   *  &lt;[48]&gt;
-   * but could not find:
-   *  &lt;[48]&gt;</code></pre>
-   * <p>
-   * With Hexadecimal error message:
-   * <pre><code class='java'> assertThat(bytes).inHexadecimal().contains((byte) 0x30);
-   *
-   * Expecting:
-   *  &lt;[0x10, 0x20]&gt;
-   * to contain:
-   *  &lt;[0x30]&gt;
-   * but could not find:
-   *  &lt;[0x30]&gt;</code></pre>
-   *
-   * @return {@code this} assertion object.
-   */
+  /// Enable hexadecimal representation of Iterable elements instead of standard representation in error messages.
+  ///
+  /// It can be useful to better understand what the error was with a more meaningful error message.
+  ///
+  /// Example
+  /// ```java
+  /// List<Byte> bytes = List.of((byte) 0x10, (byte) 0x20);
+  /// ```
+  ///
+  /// With standard error message:
+  /// ```java
+  /// assertThat(bytes).contains((byte) 0x30);
+  ///
+  /// Expecting:
+  ///  <[16, 32]>
+  /// to contain:
+  ///  <[48]>
+  /// but could not find:
+  ///  <[48]>
+  /// ```
+  ///
+  /// With Hexadecimal error message:
+  /// ```java
+  /// assertThat(bytes).inHexadecimal().contains((byte) 0x30);
+  ///
+  /// Expecting:
+  ///  <[0x10, 0x20]>
+  /// to contain:
+  ///  <[0x30]>
+  /// but could not find:
+  ///  <[0x30]>
+  /// ```
+  ///
+  /// @return `this` assertion object.
   @Override
   @CheckReturnValue
   public SELF inHexadecimal() {
     return super.inHexadecimal();
   }
 
-  /**
-   * Enable binary representation of Iterable elements instead of standard representation in error messages.
-   * <p>
-   * Example:
-   * <pre><code class='java'> List&lt;Byte&gt; bytes = List.of((byte) 0x10, (byte) 0x20);</code></pre>
-   * <p>
-   * With standard error message:
-   * <pre><code class='java'> assertThat(bytes).contains((byte) 0x30);
-   *
-   * Expecting:
-   *  &lt;[16, 32]&gt;
-   * to contain:
-   *  &lt;[48]&gt;
-   * but could not find:
-   *  &lt;[48]&gt;</code></pre>
-   * <p>
-   * With binary error message:
-   * <pre><code class='java'> assertThat(bytes).inBinary().contains((byte) 0x30);
-   *
-   * Expecting:
-   *  &lt;[0b00010000, 0b00100000]&gt;
-   * to contain:
-   *  &lt;[0b00110000]&gt;
-   * but could not find:
-   *  &lt;[0b00110000]&gt;</code></pre>
-   *
-   * @return {@code this} assertion object.
-   */
+  /// Enable binary representation of Iterable elements instead of standard representation in error messages.
+  ///
+  /// Example:
+  /// ```java
+  /// List<Byte> bytes = List.of((byte) 0x10, (byte) 0x20);
+  /// ```
+  ///
+  /// With standard error message:
+  /// ```java
+  /// assertThat(bytes).contains((byte) 0x30);
+  ///
+  /// Expecting:
+  ///  <[16, 32]>
+  /// to contain:
+  ///  <[48]>
+  /// but could not find:
+  ///  <[48]>
+  /// ```
+  ///
+  /// With binary error message:
+  /// ```java
+  /// assertThat(bytes).inBinary().contains((byte) 0x30);
+  ///
+  /// Expecting:
+  ///  <[0b00010000, 0b00100000]>
+  /// to contain:
+  ///  <[0b00110000]>
+  /// but could not find:
+  ///  <[0b00110000]>
+  /// ```
+  ///
+  /// @return `this` assertion object.
   @Override
   @CheckReturnValue
   public SELF inBinary() {
     return super.inBinary();
   }
 
-  /**
-   * Filters the iterable under test keeping only elements having a property or field equal to {@code expectedValue}, the
-   * property/field is specified by {@code propertyOrFieldName} parameter.
-   * <p>
-   * The filter first tries to get the value from a property (named {@code propertyOrFieldName}), if no such property
-   * exists it tries to read the value from a field. Reading private fields is supported by default, this can be
-   * globally disabled by calling {@link Assertions#setAllowExtractingPrivateFields(boolean)
-   * Assertions.setAllowExtractingPrivateFields(false)}.
-   * <p>
-   * If the field is an array or a list, you can access a specific elements using brackets notation,
-   * ex: {@code friends[1]} to get the second element of the friends array/list field.
-   * <p>
-   * When reading <b>nested</b> property/field, if an intermediate value is null the whole nested property/field is
-   * considered to be null, thus reading "address.street.name" value will return null if "street" value is null.
-   * <p>
-   * As an example, let's check all employees 800 years old (yes, special employees):
-   * <pre><code class='java'> Employee yoda   = new Employee(1L, new Name("Yoda"), 800);
-   * Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
-   * Employee luke   = new Employee(3L, new Name("Luke", "Skywalker"), 26);
-   * Employee noname = new Employee(4L, null, 50);
-   *
-   * List&lt;Employee&gt; employees = List.of(yoda, luke, obiwan, noname);
-   *
-   * assertThat(employees).filteredOn("age", 800)
-   *                      .containsOnly(yoda, obiwan);</code></pre>
-   * <p>
-   * Nested properties/fields are supported:
-   * <pre><code class='java'> // Name is bean class with 'first' and 'last' String properties
-   *
-   * // name is null for noname =&gt; it does not match the filter on "name.first"
-   * assertThat(employees).filteredOn("name.first", "Luke")
-   *                      .containsOnly(luke);
-   *
-   * assertThat(employees).filteredOn("name.last", "Vader")
-   *                      .isEmpty();</code></pre>
-   * <p>
-   * If you want to filter on null value, use {@link #filteredOnNull(String)} as Java will resolve the call to
-   * {@link #filteredOn(String, FilterOperator)} instead of this method.
-   * <p>
-   * An {@link IntrospectionError} is thrown if the given propertyOrFieldName can't be found in one of the iterable
-   * elements.
-   * <p>
-   * You can chain filters:
-   * <pre><code class='java'> // fellowshipOfTheRing is a list of TolkienCharacter having race and name fields
-   * // 'not' filter is statically imported from Assertions.not
-   *
-   * assertThat(fellowshipOfTheRing).filteredOn("race.name", "Man")
-   *                                .filteredOn("name", not("Boromir"))
-   *                                .containsOnly(aragorn);</code></pre>
-   * <p>
-   * If you need more complex filter, use {@link #filteredOn(Predicate)} or {@link #filteredOn(Condition)}.
-   *
-   * @param propertyOrFieldName the name of the property or field to read
-   * @param expectedValue       the value to compare element's property or field with
-   * @return a new assertion object with the filtered iterable under test
-   * @throws IllegalArgumentException if the given propertyOrFieldName is {@code null} or empty.
-   * @throws IntrospectionError       if the given propertyOrFieldName can't be found in one of the iterable elements.
-   */
+  /// Filters the iterable under test keeping only elements having a property or field equal to `expectedValue`, the
+  /// property/field is specified by `propertyOrFieldName` parameter.
+  ///
+  /// The filter first tries to get the value from a property (named `propertyOrFieldName`), if no such property exists
+  /// it tries to read the value from a field. Reading private fields is supported by default, this can be globally
+  /// disabled by calling
+  /// [Assertions.setAllowExtractingPrivateFields(false)][Assertions#setAllowExtractingPrivateFields(boolean)].
+  ///
+  /// If the field is an array or a list, you can access a specific elements using brackets notation,
+  /// ex: `friends[1]` to get the second element of the friends array/list field.
+  ///
+  /// When reading **nested** property/field, if an intermediate value is null the whole nested property/field is
+  /// considered to be null, thus reading "address.street.name" value will return null if "street" value is null.
+  ///
+  /// As an example, let's check all employees 800 years old (yes, special employees):
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
+  /// Employee luke = new Employee(3L, new Name("Luke", "Skywalker"), 26);
+  /// Employee noname = new Employee(4L, null, 50);
+  ///
+  /// List<Employee> employees = List.of(yoda, luke, obiwan, noname);
+  ///
+  /// assertThat(employees).filteredOn("age", 800)
+  ///                      .containsOnly(yoda, obiwan);
+  /// ```
+  ///
+  /// Nested properties/fields are supported:
+  /// ```java
+  /// // Name is bean class with 'first' and 'last' String properties
+  ///
+  /// // name is null for noname => it does not match the filter on "name.first"
+  /// assertThat(employees).filteredOn("name.first", "Luke")
+  ///                      .containsOnly(luke);
+  ///
+  /// assertThat(employees).filteredOn("name.last", "Vader")
+  ///                      .isEmpty();
+  /// ```
+  ///
+  /// If you want to filter on null value, use [#filteredOnNull(String)] as Java will resolve the call to
+  /// [#filteredOn(String, FilterOperator)] instead of this method.
+  ///
+  /// An [org.assertj.core.util.introspection.IntrospectionError] is thrown if the given propertyOrFieldName can't be
+  /// found in one of the iterable elements.
+  ///
+  /// You can chain filters:
+  /// ```java
+  /// // fellowshipOfTheRing is a list of TolkienCharacter having race and name fields
+  /// // 'not' filter is statically imported from Assertions.not
+  ///
+  /// assertThat(fellowshipOfTheRing).filteredOn("race.name", "Man")
+  ///                                .filteredOn("name", not("Boromir"))
+  ///                                .containsOnly(aragorn);
+  /// ```
+  ///
+  /// If you need more complex filter, use [#filteredOn(Predicate)] or [#filteredOn(Condition)].
+  ///
+  /// @param propertyOrFieldName the name of the property or field to read
+  /// @param expectedValue the value to compare element's property or field with
+  /// @return a new assertion object with the filtered iterable under test
+  /// @throws IllegalArgumentException if the given propertyOrFieldName is `null` or empty.
+  /// @throws org.assertj.core.util.introspection.IntrospectionError if the given propertyOrFieldName can't be found in
+  ///           one of the iterable elements.
   @CheckReturnValue
   public SELF filteredOn(String propertyOrFieldName, Object expectedValue) {
     Filters<? extends ELEMENT> filter = filter((Iterable<? extends ELEMENT>) actual);
@@ -2531,118 +2517,124 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return newAbstractIterableAssert(filteredIterable).withAssertionState(myself);
   }
 
-  /**
-   * Filters the iterable under test keeping only elements whose property or field specified by
-   * {@code propertyOrFieldName} is null.
-   * <p>
-   * The filter first tries to get the value from a property (named {@code propertyOrFieldName}), if no such property
-   * exists it tries to read the value from a field. Reading private fields is supported by default, this can be
-   * globally disabled by calling {@link Assertions#setAllowExtractingPrivateFields(boolean)
-   * Assertions.setAllowExtractingPrivateFields(false)}.
-   * <p>
-   * When reading <b>nested</b> property/field, if an intermediate value is null the whole nested property/field is
-   * considered to be null, thus reading "address.street.name" value will return null if "street" value is null.
-   * <p>
-   * If the field is an array or a list, you can access a specific elements using brackets notation,
-   * ex: {@code friends[1]} to get the second element of the friends array/list field.
-   * <p>
-   * As an example, let's check all employees 800 years old (yes, special employees):
-   * <pre><code class='java'> Employee yoda   = new Employee(1L, new Name("Yoda"), 800);
-   * Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
-   * Employee luke   = new Employee(3L, new Name("Luke", "Skywalker"), 26);
-   * Employee noname = new Employee(4L, null, 50);
-   *
-   * List&lt;Employee&gt; employees = List.of(yoda, luke, obiwan, noname);
-   *
-   * assertThat(employees).filteredOnNull("name")
-   *                      .containsOnly(noname);</code></pre>
-   * <p>
-   * Nested properties/fields are supported:
-   * <pre><code class='java'> // Name is bean class with 'first' and 'last' String properties
-   *
-   * assertThat(employees).filteredOnNull("name.last")
-   *                      .containsOnly(yoda, obiwan, noname);</code></pre>
-   * <p>
-   * An {@link IntrospectionError} is thrown if the given propertyOrFieldName can't be found in one of the iterable
-   * elements.
-   * <p>
-   * If you need more complex filter, use {@link #filteredOn(Predicate)} or {@link #filteredOn(Condition)}.
-   *
-   * @param propertyOrFieldName the name of the property or field to read
-   * @return a new assertion object with the filtered iterable under test
-   * @throws IntrospectionError if the given propertyOrFieldName can't be found in one of the iterable elements.
-   */
+  /// Filters the iterable under test keeping only elements whose property or field specified by
+  /// `propertyOrFieldName` is null.
+  ///
+  /// The filter first tries to get the value from a property (named `propertyOrFieldName`), if no such property exists
+  /// it tries to read the value from a field. Reading private fields is supported by default, this can be globally
+  /// disabled by calling
+  /// [Assertions.setAllowExtractingPrivateFields(false)][Assertions#setAllowExtractingPrivateFields(boolean)].
+  ///
+  /// When reading **nested** property/field, if an intermediate value is null the whole nested property/field is
+  /// considered to be null, thus reading "address.street.name" value will return null if "street" value is null.
+  ///
+  /// If the field is an array or a list, you can access a specific elements using brackets notation,
+  /// ex: `friends[1]` to get the second element of the friends array/list field.
+  ///
+  /// As an example, let's check all employees 800 years old (yes, special employees):
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
+  /// Employee luke = new Employee(3L, new Name("Luke", "Skywalker"), 26);
+  /// Employee noname = new Employee(4L, null, 50);
+  ///
+  /// List<Employee> employees = List.of(yoda, luke, obiwan, noname);
+  ///
+  /// assertThat(employees).filteredOnNull("name")
+  ///                      .containsOnly(noname);
+  /// ```
+  ///
+  /// Nested properties/fields are supported:
+  /// ```java
+  /// // Name is bean class with 'first' and 'last' String properties
+  ///
+  /// assertThat(employees).filteredOnNull("name.last")
+  ///                      .containsOnly(yoda, obiwan, noname);
+  /// ```
+  ///
+  /// An [org.assertj.core.util.introspection.IntrospectionError] is thrown if the given propertyOrFieldName can't be
+  /// found in one of the iterable elements.
+  ///
+  /// If you need more complex filter, use [#filteredOn(Predicate)] or [#filteredOn(Condition)].
+  ///
+  /// @param propertyOrFieldName the name of the property or field to read
+  /// @return a new assertion object with the filtered iterable under test
+  /// @throws org.assertj.core.util.introspection.IntrospectionError if the given propertyOrFieldName can't be found in
+  ///           one of the iterable elements.
   @CheckReturnValue
   public SELF filteredOnNull(String propertyOrFieldName) {
     return filteredOn(propertyOrFieldName, (Object) null);
   }
 
-  /**
-   * Filters the iterable under test keeping only elements having a property or field matching the filter expressed with
-   * the {@link FilterOperator}, the property/field is specified by {@code propertyOrFieldName} parameter.
-   * <p>
-   * The existing filters are:
-   * <ul>
-   * <li> {@link Assertions#not(Object) not(Object)}</li>
-   * <li> {@link Assertions#in(Object...) in(Object...)}</li>
-   * <li> {@link Assertions#notIn(Object...) notIn(Object...)}</li>
-   * </ul>
-   * <p>
-   * Whatever filter is applied, it first tries to get the value from a property (named {@code propertyOrFieldName}), if
-   * no such property exists it tries to read the value from a field. Reading private fields is supported by default,
-   * this can be globally disabled by calling {@link Assertions#setAllowExtractingPrivateFields(boolean)
-   * Assertions.setAllowExtractingPrivateFields(false)}.
-   * <p>
-   * When reading <b>nested</b> property/field, if an intermediate value is null the whole nested property/field is
-   * considered to be null, thus reading "address.street.name" value will return null if "street" value is null.
-   * <p>
-   * If the field is an array or a list, you can access a specific elements using brackets notation,
-   * ex: {@code friends[1]} to get the second element of the friends array/list field.
-   * <p>
-   * As an example, let's check stuff on some special employees:
-   * <pre><code class='java'> Employee yoda   = new Employee(1L, new Name("Yoda"), 800);
-   * Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
-   * Employee luke   = new Employee(3L, new Name("Luke", "Skywalker"), 26);
-   *
-   * List&lt;Employee&gt; employees = List.of(yoda, luke, obiwan, noname);
-   *
-   * // 'not' filter is statically imported from Assertions.not
-   * assertThat(employees).filteredOn("age", not(800))
-   *                      .containsOnly(luke);
-   *
-   * // 'in' filter is statically imported from Assertions.in
-   * // Name is bean class with 'first' and 'last' String properties
-   * assertThat(employees).filteredOn("name.first", in("Yoda", "Luke"))
-   *                      .containsOnly(yoda, luke);
-   *
-   * // 'notIn' filter is statically imported from Assertions.notIn
-   * assertThat(employees).filteredOn("name.first", notIn("Yoda", "Luke"))
-   *                      .containsOnly(obiwan);</code></pre>
-   * <p>
-   * An {@link IntrospectionError} is thrown if the given propertyOrFieldName can't be found in one of the iterable
-   * elements.
-   * <p>
-   * Note that combining filter operators is not supported, thus the following code is not correct:
-   * <pre><code class='java'> // Combining filter operators like not(in(800)) is NOT supported
-   * // -&gt; throws UnsupportedOperationException
-   * assertThat(employees).filteredOn("age", not(in(800)))
-   *                      .contains(luke);</code></pre>
-   * <p>
-   * You can chain filters:
-   * <pre><code class='java'> // fellowshipOfTheRing is a list of TolkienCharacter having race and name fields
-   * // 'not' filter is statically imported from Assertions.not
-   *
-   * assertThat(fellowshipOfTheRing).filteredOn("race.name", "Man")
-   *                                .filteredOn("name", not("Boromir"))
-   *                                .containsOnly(aragorn);</code></pre>
-   * <p>
-   * If you need more complex filter, use {@link #filteredOn(Predicate)} or {@link #filteredOn(Condition)}.
-   *
-   * @param propertyOrFieldName the name of the property or field to read
-   * @param filterOperator      the filter operator to apply
-   * @return a new assertion object with the filtered iterable under test
-   * @throws IllegalArgumentException if the given propertyOrFieldName is {@code null} or empty.
-   */
+  /// Filters the iterable under test keeping only elements having a property or field matching the filter expressed
+  /// with the [FilterOperator], the property/field is specified by `propertyOrFieldName` parameter.
+  ///
+  /// The existing filters are:
+  ///
+  /// - [not(Object)][Assertions#not(Object)]
+  /// - [in(Object...)][Assertions#in(Object...)]
+  /// - [notIn(Object...)][Assertions#notIn(Object...)]
+  ///
+  /// Whatever filter is applied, it first tries to get the value from a property (named `propertyOrFieldName`), if no
+  /// such property exists it tries to read the value from a field. Reading private fields is supported by default, this
+  /// can be globally disabled by calling
+  /// [Assertions.setAllowExtractingPrivateFields(false)][Assertions#setAllowExtractingPrivateFields(boolean)].
+  ///
+  /// When reading **nested** property/field, if an intermediate value is null the whole nested property/field is
+  /// considered to be null, thus reading "address.street.name" value will return null if "street" value is null.
+  ///
+  /// If the field is an array or a list, you can access a specific elements using brackets notation,
+  /// ex: `friends[1]` to get the second element of the friends array/list field.
+  ///
+  /// As an example, let's check stuff on some special employees:
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
+  /// Employee luke = new Employee(3L, new Name("Luke", "Skywalker"), 26);
+  ///
+  /// List<Employee> employees = List.of(yoda, luke, obiwan, noname);
+  ///
+  /// // 'not' filter is statically imported from Assertions.not
+  /// assertThat(employees).filteredOn("age", not(800))
+  ///                      .containsOnly(luke);
+  ///
+  /// // 'in' filter is statically imported from Assertions.in
+  /// // Name is bean class with 'first' and 'last' String properties
+  /// assertThat(employees).filteredOn("name.first", in("Yoda", "Luke"))
+  ///                      .containsOnly(yoda, luke);
+  ///
+  /// // 'notIn' filter is statically imported from Assertions.notIn
+  /// assertThat(employees).filteredOn("name.first", notIn("Yoda", "Luke"))
+  ///                      .containsOnly(obiwan);
+  /// ```
+  ///
+  /// An [org.assertj.core.util.introspection.IntrospectionError] is thrown if the given propertyOrFieldName can't be
+  /// found in one of the iterable elements.
+  ///
+  /// Note that combining filter operators is not supported, thus the following code is not correct:
+  /// ```java
+  /// // Combining filter operators like not(in(800)) is NOT supported
+  /// // -> throws UnsupportedOperationException
+  /// assertThat(employees).filteredOn("age", not(in(800)))
+  ///                      .contains(luke);
+  /// ```
+  ///
+  /// You can chain filters:
+  /// ```java
+  /// // fellowshipOfTheRing is a list of TolkienCharacter having race and name fields
+  /// // 'not' filter is statically imported from Assertions.not
+  ///
+  /// assertThat(fellowshipOfTheRing).filteredOn("race.name", "Man")
+  ///                                .filteredOn("name", not("Boromir"))
+  ///                                .containsOnly(aragorn);
+  /// ```
+  ///
+  /// If you need more complex filter, use [#filteredOn(Predicate)] or [#filteredOn(Condition)].
+  ///
+  /// @param propertyOrFieldName the name of the property or field to read
+  /// @param filterOperator the filter operator to apply
+  /// @return a new assertion object with the filtered iterable under test
+  /// @throws IllegalArgumentException if the given propertyOrFieldName is `null` or empty.
   @CheckReturnValue
   public SELF filteredOn(String propertyOrFieldName, FilterOperator<?> filterOperator) {
     checkNotNull(filterOperator);
@@ -2692,34 +2684,36 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return newAbstractIterableAssert(filteredIterable).withAssertionState(myself);
   }
 
-  /**
-   * Filters the iterable under test keeping only elements for which the result of the {@code function} is equal to {@code expectedValue}.
-   * <p>
-   * It allows to filter elements more safely than by using {@link #filteredOn(String, Object)} as it doesn't utilize introspection.
-   * <p>
-   * As an example, let's check all employees 800 years old (yes, special employees):
-   * <pre><code class='java'> Employee yoda   = new Employee(1L, new Name("Yoda"), 800);
-   * Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
-   * Employee luke   = new Employee(3L, new Name("Luke", "Skywalker"), 26);
-   * Employee noname = new Employee(4L, null, 50);
-   *
-   * List&lt;Employee&gt; employees = List.of(yoda, luke, obiwan, noname);
-   *
-   * assertThat(employees).filteredOn(Employee::getAge, 800)
-   *                      .containsOnly(yoda, obiwan);
-   *
-   * assertThat(employees).filteredOn(e -&gt; e.getName(), null)
-   *                      .containsOnly(noname);</code></pre>
-   * <p>
-   * If you need more complex filter, use {@link #filteredOn(Predicate)} or {@link #filteredOn(Condition)}.
-   *
-   * @param <T>           result type of the filter function
-   * @param function      the filter function
-   * @param expectedValue the expected value of the filter function
-   * @return a new assertion object with the filtered iterable under test
-   * @throws IllegalArgumentException if the given function is {@code null}.
-   * @since 3.17.0
-   */
+  /// Filters the iterable under test keeping only elements for which the result of the `function` is equal to
+  /// `expectedValue`.
+  ///
+  /// It allows to filter elements more safely than by using [#filteredOn(String, Object)] as it doesn't utilize
+  /// introspection.
+  ///
+  /// As an example, let's check all employees 800 years old (yes, special employees):
+  /// ```java
+  /// Employee yoda = new Employee(1L, new Name("Yoda"), 800);
+  /// Employee obiwan = new Employee(2L, new Name("Obiwan"), 800);
+  /// Employee luke = new Employee(3L, new Name("Luke", "Skywalker"), 26);
+  /// Employee noname = new Employee(4L, null, 50);
+  ///
+  /// List<Employee> employees = List.of(yoda, luke, obiwan, noname);
+  ///
+  /// assertThat(employees).filteredOn(Employee::getAge, 800)
+  ///                      .containsOnly(yoda, obiwan);
+  ///
+  /// assertThat(employees).filteredOn(e -> e.getName(), null)
+  ///                      .containsOnly(noname);
+  /// ```
+  ///
+  /// If you need more complex filter, use [#filteredOn(Predicate)] or [#filteredOn(Condition)].
+  ///
+  /// @param <T> result type of the filter function
+  /// @param function the filter function
+  /// @param expectedValue the expected value of the filter function
+  /// @return a new assertion object with the filtered iterable under test
+  /// @throws IllegalArgumentException if the given function is `null`.
+  /// @since 3.17.0
   @CheckReturnValue
   public <T> SELF filteredOn(Function<? super ELEMENT, T> function, T expectedValue) {
     checkArgument(function != null, "The filter function should not be null");
@@ -2786,61 +2780,61 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
 
   // navigable assertions
 
-  /**
-   * Navigate and allow to perform assertions on the first element of the {@link Iterable} under test.
-   * <p>
-   * By default, available assertions after {@code first()} are {@code Object} assertions, it is possible though to
-   * get more specific assertions with {@link #first(InstanceOfAssertFactory)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // default iterable assert =&gt; element assert is ObjectAssert
-   * Iterable&lt;TolkienCharacter&gt; hobbits = List.of(frodo, sam, pippin);
-   *
-   * // assertion succeeds, only Object assertions are available after first()
-   * assertThat(hobbits).first()
-   *                    .isEqualTo(frodo);
-   *
-   * // assertion fails
-   * assertThat(hobbits).first()
-   *                    .isEqualTo(pippin);</code></pre>
-   *
-   * @return the assertion on the first element
-   * @throws AssertionError if the actual {@link Iterable} is empty.
-   * @see #first(InstanceOfAssertFactory)
-   * @since 2.5.0 / 3.5.0
-   */
+  /// Navigate and allow to perform assertions on the first element of the [Iterable] under test.
+  ///
+  /// By default, available assertions after `first()` are `Object` assertions, it is possible though to
+  /// get more specific assertions with [#first(InstanceOfAssertFactory)].
+  ///
+  /// Example:
+  /// ```java
+  /// // default iterable assert => element assert is ObjectAssert
+  /// Iterable<TolkienCharacter> hobbits = List.of(frodo, sam, pippin);
+  ///
+  /// // assertion succeeds, only Object assertions are available after first()
+  /// assertThat(hobbits).first()
+  ///                    .isEqualTo(frodo);
+  ///
+  /// // assertion fails
+  /// assertThat(hobbits).first()
+  ///                    .isEqualTo(pippin);
+  /// ```
+  ///
+  /// @return the assertion on the first element
+  /// @throws AssertionError if the actual [Iterable] is empty.
+  /// @see #first(InstanceOfAssertFactory)
+  /// @since 2.5.0 / 3.5.0
   @CheckReturnValue
   public ELEMENT_ASSERT first() {
     return executeAssertionNavigation(this::internalFirst, () -> nullElementNavigationAssert("check first element"));
   }
 
-  /**
-   * Navigate and allow to perform assertions on the first element of the {@link Iterable} under test.
-   * <p>
-   * The {@code assertFactory} parameter allows to specify an {@link InstanceOfAssertFactory}, which is used to get the
-   * assertions narrowed to the factory type.
-   * <p>
-   * Example: use of {@code String} assertions after {@code first(as(InstanceOfAssertFactories.STRING)}
-   * <pre><code class='java'> Iterable&lt;String&gt; hobbits = List.of("Frodo", "Sam", "Pippin");
-   *
-   * // assertion succeeds
-   * assertThat(hobbits).first(as(InstanceOfAssertFactories.STRING))
-   *                    .startsWith("Fro")
-   *                    .endsWith("do");
-   * // assertion fails
-   * assertThat(hobbits).first(as(InstanceOfAssertFactories.STRING))
-   *                    .startsWith("Pip");
-   * // assertion fails because of wrong factory type
-   * assertThat(hobbits).first(as(InstanceOfAssertFactories.INTEGER))
-   *                    .isZero();</code></pre>
-   *
-   * @param <ASSERT>      the type of the resulting {@code Assert}
-   * @param assertFactory the factory which verifies the type and creates the new {@code Assert}
-   * @return a new narrowed {@link Assert} instance for assertions chaining on the first element
-   * @throws AssertionError       if the actual {@link Iterable} is empty.
-   * @throws NullPointerException if the given factory is {@code null}
-   * @since 3.14.0
-   */
+  /// Navigate and allow to perform assertions on the first element of the [Iterable] under test.
+  ///
+  /// The `assertFactory` parameter allows to specify an [InstanceOfAssertFactory], which is used to get the
+  /// assertions narrowed to the factory type.
+  ///
+  /// Example: use of `String` assertions after `first(as(InstanceOfAssertFactories.STRING)`
+  /// ```java
+  /// Iterable<String> hobbits = List.of("Frodo", "Sam", "Pippin");
+  ///
+  /// // assertion succeeds
+  /// assertThat(hobbits).first(as(InstanceOfAssertFactories.STRING))
+  ///                    .startsWith("Fro")
+  ///                    .endsWith("do");
+  /// // assertion fails
+  /// assertThat(hobbits).first(as(InstanceOfAssertFactories.STRING))
+  ///                    .startsWith("Pip");
+  /// // assertion fails because of wrong factory type
+  /// assertThat(hobbits).first(as(InstanceOfAssertFactories.INTEGER))
+  ///                    .isZero();
+  /// ```
+  ///
+  /// @param <ASSERT> the type of the resulting `Assert`
+  /// @param assertFactory the factory which verifies the type and creates the new `Assert`
+  /// @return a new narrowed [Assert] instance for assertions chaining on the first element
+  /// @throws AssertionError if the actual [Iterable] is empty.
+  /// @throws NullPointerException if the given factory is `null`
+  /// @since 3.14.0
   @CheckReturnValue
   public <ASSERT extends AbstractAssert<?, ?>> ASSERT first(InstanceOfAssertFactory<?, ASSERT> assertFactory) {
     return executeAssertionNavigation(() -> internalFirst().asInstanceOf(assertFactory),
@@ -2852,60 +2846,60 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return toAssert(actual.iterator().next(), navigationDescription("check first element"));
   }
 
-  /**
-   * Navigate and allow to perform assertions on the last element of the {@link Iterable} under test.
-   * <p>
-   * By default, available assertions after {@code last()} are {@code Object} assertions, it is possible though to
-   * get more specific assertions with {@link #last(InstanceOfAssertFactory)}.
-   * <p>
-   * Example: default {@code Object} assertions
-   * <pre><code class='java'> Iterable&lt;TolkienCharacter&gt; hobbits = List.of(frodo, sam, pippin);
-   *
-   * // assertion succeeds, only Object assertions are available after last()
-   * assertThat(hobbits).last()
-   *                    .isEqualTo(pippin);
-   *
-   * // assertion fails
-   * assertThat(hobbits).last()
-   *                    .isEqualTo(frodo);</code></pre>
-   *
-   * @return the assertion on the last element
-   * @throws AssertionError if the actual {@link Iterable} is empty.
-   * @see #last(InstanceOfAssertFactory)
-   * @since 2.5.0 / 3.5.0
-   */
+  /// Navigate and allow to perform assertions on the last element of the [Iterable] under test.
+  ///
+  /// By default, available assertions after `last()` are `Object` assertions, it is possible though to
+  /// get more specific assertions with [#last(InstanceOfAssertFactory)].
+  ///
+  /// Example: default `Object` assertions
+  /// ```java
+  /// Iterable<TolkienCharacter> hobbits = List.of(frodo, sam, pippin);
+  ///
+  /// // assertion succeeds, only Object assertions are available after last()
+  /// assertThat(hobbits).last()
+  ///                    .isEqualTo(pippin);
+  ///
+  /// // assertion fails
+  /// assertThat(hobbits).last()
+  ///                    .isEqualTo(frodo);
+  /// ```
+  ///
+  /// @return the assertion on the last element
+  /// @throws AssertionError if the actual [Iterable] is empty.
+  /// @see #last(InstanceOfAssertFactory)
+  /// @since 2.5.0 / 3.5.0
   @CheckReturnValue
   public ELEMENT_ASSERT last() {
     return executeAssertionNavigation(this::internalLast, () -> nullElementNavigationAssert("check last element"));
   }
 
-  /**
-   * Navigate and allow to perform assertions on the last element of the {@link Iterable} under test.
-   * <p>
-   * The {@code assertFactory} parameter allows to specify an {@link InstanceOfAssertFactory}, which is used to get the
-   * assertions narrowed to the factory type.
-   * <p>
-   * Example: use of {@code String} assertions after {@code last(as(InstanceOfAssertFactories.STRING)}
-   * <pre><code class='java'> Iterable&lt;String&gt; hobbits = List.of("Frodo", "Sam", "Pippin");
-   *
-   * // assertion succeeds
-   * assertThat(hobbits).last(as(InstanceOfAssertFactories.STRING))
-   *                    .startsWith("Pip")
-   *                    .endsWith("pin");
-   * // assertion fails
-   * assertThat(hobbits).last(as(InstanceOfAssertFactories.STRING))
-   *                    .startsWith("Fro");
-   * // assertion fails because of wrong factory type
-   * assertThat(hobbits).last(as(InstanceOfAssertFactories.INTEGER))
-   *                    .isZero();</code></pre>
-   *
-   * @param <ASSERT>      the type of the resulting {@code Assert}
-   * @param assertFactory the factory which verifies the type and creates the new {@code Assert}
-   * @return a new narrowed {@link Assert} instance for assertions chaining on the last element
-   * @throws AssertionError       if the actual {@link Iterable} is empty.
-   * @throws NullPointerException if the given factory is {@code null}
-   * @since 3.14.0
-   */
+  /// Navigate and allow to perform assertions on the last element of the [Iterable] under test.
+  ///
+  /// The `assertFactory` parameter allows to specify an [InstanceOfAssertFactory], which is used to get the
+  /// assertions narrowed to the factory type.
+  ///
+  /// Example: use of `String` assertions after `last(as(InstanceOfAssertFactories.STRING)`
+  /// ```java
+  /// Iterable<String> hobbits = List.of("Frodo", "Sam", "Pippin");
+  ///
+  /// // assertion succeeds
+  /// assertThat(hobbits).last(as(InstanceOfAssertFactories.STRING))
+  ///                    .startsWith("Pip")
+  ///                    .endsWith("pin");
+  /// // assertion fails
+  /// assertThat(hobbits).last(as(InstanceOfAssertFactories.STRING))
+  ///                    .startsWith("Fro");
+  /// // assertion fails because of wrong factory type
+  /// assertThat(hobbits).last(as(InstanceOfAssertFactories.INTEGER))
+  ///                    .isZero();
+  /// ```
+  ///
+  /// @param <ASSERT> the type of the resulting `Assert`
+  /// @param assertFactory the factory which verifies the type and creates the new `Assert`
+  /// @return a new narrowed [Assert] instance for assertions chaining on the last element
+  /// @throws AssertionError if the actual [Iterable] is empty.
+  /// @throws NullPointerException if the given factory is `null`
+  /// @since 3.14.0
   @CheckReturnValue
   public <ASSERT extends AbstractAssert<?, ?>> ASSERT last(InstanceOfAssertFactory<?, ASSERT> assertFactory) {
     return executeAssertionNavigation(() -> internalLast().asInstanceOf(assertFactory),
@@ -2930,58 +2924,58 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return last;
   }
 
-  /**
-   * Navigate and allow to perform assertions on the chosen element of the {@link Iterable} under test.
-   * <p>
-   * By default, available assertions after {@code element(index)} are {@code Object} assertions, it is possible though to
-   * get more specific assertions with {@link #element(int, InstanceOfAssertFactory)}.
-   * <p>
-   * Example: default {@code Object} assertions
-   * <pre><code class='java'> // default iterable assert =&gt; element assert is ObjectAssert
-   * Iterable&lt;TolkienCharacter&gt; hobbits = List.of(frodo, sam, pippin);
-   *
-   * // assertion succeeds, only Object assertions are available after element(index)
-   * assertThat(hobbits).element(1)
-   *                    .isEqualTo(sam);
-   *
-   * // assertion fails
-   * assertThat(hobbits).element(1)
-   *                    .isEqualTo(pippin);</code></pre>
-   *
-   * @param index the element's index
-   * @return the assertion on the given element
-   * @throws AssertionError if the given index is out of bound.
-   * @see #element(int, InstanceOfAssertFactory)
-   * @since 2.5.0 / 3.5.0
-   */
+  /// Navigate and allow to perform assertions on the chosen element of the [Iterable] under test.
+  ///
+  /// By default, available assertions after `element(index)` are `Object` assertions, it is possible though to
+  /// get more specific assertions with [#element(int, InstanceOfAssertFactory)].
+  ///
+  /// Example: default `Object` assertions
+  /// ```java
+  /// // default iterable assert => element assert is ObjectAssert
+  /// Iterable<TolkienCharacter> hobbits = List.of(frodo, sam, pippin);
+  ///
+  /// // assertion succeeds, only Object assertions are available after element(index)
+  /// assertThat(hobbits).element(1)
+  ///                    .isEqualTo(sam);
+  ///
+  /// // assertion fails
+  /// assertThat(hobbits).element(1)
+  ///                    .isEqualTo(pippin);
+  /// ```
+  ///
+  /// @param index the element's index
+  /// @return the assertion on the given element
+  /// @throws AssertionError if the given index is out of bound.
+  /// @see #element(int, InstanceOfAssertFactory)
+  /// @since 2.5.0 / 3.5.0
   @CheckReturnValue
   public ELEMENT_ASSERT element(int index) {
     return executeAssertionNavigation(() -> internalElement(index),
                                       () -> nullElementNavigationAssert("element at index " + index));
   }
 
-  /**
-   * Allow to perform assertions on the elements corresponding to the given indices
-   * (the iterable {@link Iterable} under test is changed to an iterable with the selected elements).
-   * <p>
-   * Example:
-   * <pre><code class='java'> Iterable&lt;TolkienCharacter&gt; hobbits = List.of(frodo, sam, pippin);
-   *
-   * // assertion succeeds
-   * assertThat(hobbits).elements(1, 2)
-   *                    .hasSize(2)
-   *                    .containsExactly(sam, pippin);
-   *
-   * // assertion fails
-   * assertThat(hobbits).element(1, 2)
-   *                    .containsExactly(frodo, pippin);</code></pre>
-   *
-   * @param indices the elements indices
-   * @return the assertion on the given elements
-   * @throws IllegalArgumentException if indices array is null or empty
-   * @throws AssertionError           if one of the given indices is out of bound or if the actual is empty
-   * @since 3.20
-   */
+  /// Allow to perform assertions on the elements corresponding to the given indices
+  /// (the iterable [Iterable] under test is changed to an iterable with the selected elements).
+  ///
+  /// Example:
+  /// ```java
+  /// Iterable<TolkienCharacter> hobbits = List.of(frodo, sam, pippin);
+  ///
+  /// // assertion succeeds
+  /// assertThat(hobbits).elements(1, 2)
+  ///                    .hasSize(2)
+  ///                    .containsExactly(sam, pippin);
+  ///
+  /// // assertion fails
+  /// assertThat(hobbits).element(1, 2)
+  ///                    .containsExactly(frodo, pippin);
+  /// ```
+  ///
+  /// @param indices the elements indices
+  /// @return the assertion on the given elements
+  /// @throws IllegalArgumentException if indices array is null or empty
+  /// @throws AssertionError if one of the given indices is out of bound or if the actual is empty
+  /// @since 3.20
   @CheckReturnValue
   @SuppressWarnings("unchecked")
   public SELF elements(int... indices) {
@@ -3013,34 +3007,34 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
                              .hasSizeGreaterThan(index);
   }
 
-  /**
-   * Navigate and allow to perform assertions on the chosen element of the {@link Iterable} under test.
-   * <p>
-   * The {@code assertFactory} parameter allows to specify an {@link InstanceOfAssertFactory}, which is used to get the
-   * assertions narrowed to the factory type.
-   * <p>
-   * Example: use of {@code String} assertions after {@code element(index, as(InstanceOfAssertFactories.STRING)}
-   * <pre><code class='java'> Iterable&lt;String&gt; hobbits = List.of("Frodo", "Sam", "Pippin");
-   *
-   * // assertion succeeds
-   * assertThat(hobbits).element(1, as(InstanceOfAssertFactories.STRING))
-   *                    .startsWith("Sa")
-   *                    .endsWith("am");
-   * // assertion fails
-   * assertThat(hobbits).element(1, as(InstanceOfAssertFactories.STRING))
-   *                    .startsWith("Fro");
-   * // assertion fails because of wrong factory type
-   * assertThat(hobbits).element(1, as(InstanceOfAssertFactories.INTEGER))
-   *                    .isZero();</code></pre>
-   *
-   * @param <ASSERT>      the type of the resulting {@code Assert}
-   * @param index         the element's index
-   * @param assertFactory the factory which verifies the type and creates the new {@code Assert}
-   * @return a new narrowed {@link Assert} instance for assertions chaining on the element at the given index
-   * @throws AssertionError       if the given index is out of bound.
-   * @throws NullPointerException if the given factory is {@code null}
-   * @since 3.14.0
-   */
+  /// Navigate and allow to perform assertions on the chosen element of the [Iterable] under test.
+  ///
+  /// The `assertFactory` parameter allows to specify an [InstanceOfAssertFactory], which is used to get the
+  /// assertions narrowed to the factory type.
+  ///
+  /// Example: use of `String` assertions after `element(index, as(InstanceOfAssertFactories.STRING)`
+  /// ```java
+  /// Iterable<String> hobbits = List.of("Frodo", "Sam", "Pippin");
+  ///
+  /// // assertion succeeds
+  /// assertThat(hobbits).element(1, as(InstanceOfAssertFactories.STRING))
+  ///                    .startsWith("Sa")
+  ///                    .endsWith("am");
+  /// // assertion fails
+  /// assertThat(hobbits).element(1, as(InstanceOfAssertFactories.STRING))
+  ///                    .startsWith("Fro");
+  /// // assertion fails because of wrong factory type
+  /// assertThat(hobbits).element(1, as(InstanceOfAssertFactories.INTEGER))
+  ///                    .isZero();
+  /// ```
+  ///
+  /// @param <ASSERT> the type of the resulting `Assert`
+  /// @param index the element's index
+  /// @param assertFactory the factory which verifies the type and creates the new `Assert`
+  /// @return a new narrowed [Assert] instance for assertions chaining on the element at the given index
+  /// @throws AssertionError if the given index is out of bound.
+  /// @throws NullPointerException if the given factory is `null`
+  /// @since 3.14.0
   @CheckReturnValue
   public <ASSERT extends AbstractAssert<?, ?>> ASSERT element(int index, InstanceOfAssertFactory<?, ASSERT> assertFactory) {
     return executeAssertionNavigation(() -> internalElement(index).asInstanceOf(assertFactory),
@@ -3066,83 +3060,83 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return toAssert(elementAtIndex, navigationDescription("element at index " + index));
   }
 
-  /**
-   * Verifies that the {@link Iterable} under test contains a single element and allows to perform assertions on that element.
-   * <p>
-   * This is a shorthand for <code>hasSize(1).first()</code>.
-   * <p>
-   * By default, available assertions after {@code singleElement()} are {@code Object} assertions, it is possible though to
-   * get more specific assertions with {@link #singleElement(InstanceOfAssertFactory)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> List&lt;String&gt; babySimpsons = list("Maggie");
-   *
-   * // assertion succeeds, only Object assertions are available after singleElement()
-   * assertThat(babySimpsons).singleElement()
-   *                         .isEqualTo("Maggie");
-   *
-   * // assertion fails
-   * assertThat(babySimpsons).singleElement()
-   *                         .isEqualTo("Homer");
-   *
-   * // assertion fails because list contains no elements
-   * assertThat(emptyList()).singleElement();
-   *
-   *
-   * // assertion fails because list contains more than one element
-   * List&lt;String&gt; simpsons = list("Homer", "Marge", "Lisa", "Bart", "Maggie");
-   * assertThat(simpsons).singleElement();</code></pre>
-   *
-   * @return the assertion on the first element
-   * @throws AssertionError if the actual {@link Iterable} does not contain exactly one element.
-   * @see #singleElement(InstanceOfAssertFactory)
-   * @since 3.17.0
-   */
+  /// Verifies that the [Iterable] under test contains a single element and allows to perform assertions on that
+  /// element.
+  ///
+  /// This is a shorthand for `hasSize(1).first()`.
+  ///
+  /// By default, available assertions after `singleElement()` are `Object` assertions, it is possible though to
+  /// get more specific assertions with [#singleElement(InstanceOfAssertFactory)].
+  ///
+  /// Example:
+  /// ```java
+  /// List<String> babySimpsons = list("Maggie");
+  ///
+  /// // assertion succeeds, only Object assertions are available after singleElement()
+  /// assertThat(babySimpsons).singleElement()
+  ///                         .isEqualTo("Maggie");
+  ///
+  /// // assertion fails
+  /// assertThat(babySimpsons).singleElement()
+  ///                         .isEqualTo("Homer");
+  ///
+  /// // assertion fails because list contains no elements
+  /// assertThat(emptyList()).singleElement();
+  ///
+  /// // assertion fails because list contains more than one element
+  /// List<String> simpsons = list("Homer", "Marge", "Lisa", "Bart", "Maggie");
+  /// assertThat(simpsons).singleElement();
+  /// ```
+  ///
+  /// @return the assertion on the first element
+  /// @throws AssertionError if the actual [Iterable] does not contain exactly one element.
+  /// @see #singleElement(InstanceOfAssertFactory)
+  /// @since 3.17.0
   @CheckReturnValue
   public ELEMENT_ASSERT singleElement() {
     return executeAssertionNavigation(this::internalSingleElement,
                                       () -> nullElementNavigationAssert("check single element"));
   }
 
-  /**
-   * Verifies that the {@link Iterable} under test contains a single element and allows to perform assertions on that element,
-   * the assertions are strongly typed according to the given {@link AssertFactory} parameter.
-   * <p>
-   * This is a shorthand for <code>hasSize(1).first(assertFactory)</code>.
-   * <p>
-   * Example: use of {@code String} assertions after {@code singleElement(as(STRING))}
-   * <pre><code class='java'> import static org.assertj.core.api.InstanceOfAssertFactories.STRING;
-   * import static org.assertj.core.api.InstanceOfAssertFactories.INTEGER;
-   * import static org.assertj.core.api.Assertions.as; // syntactic sugar
-   *
-   * List&lt;String&gt; babySimpsons = list("Maggie");
-   *
-   * // assertion succeeds
-   * assertThat(babySimpsons).singleElement(as(STRING))
-   *                         .startsWith("Mag");
-   *
-   * // assertion fails
-   * assertThat(babySimpsons).singleElement(as(STRING))
-   *                         .startsWith("Lis");
-   *
-   * // assertion fails because of wrong factory type
-   * assertThat(babySimpsons).singleElement(as(INTEGER))
-   *                         .isZero();
-   *
-   * // assertion fails because list contains no elements
-   * assertThat(emptyList()).singleElement(as(STRING));
-   *
-   * // assertion fails because list contains more than one element
-   * List&lt;String&gt; simpsons = list("Homer", "Marge", "Lisa", "Bart", "Maggie");
-   * assertThat(simpsons).singleElement(as(STRING));</code></pre>
-   *
-   * @param <ASSERT>      the type of the resulting {@code Assert}
-   * @param assertFactory the factory which verifies the type and creates the new {@code Assert}
-   * @return a new narrowed {@link Assert} instance for assertions chaining on the single element
-   * @throws AssertionError       if the actual {@link Iterable} does not contain exactly one element.
-   * @throws NullPointerException if the given factory is {@code null}.
-   * @since 3.17.0
-   */
+  /// Verifies that the [Iterable] under test contains a single element and allows to perform assertions on that
+  /// element, the assertions are strongly typed according to the given [AssertFactory] parameter.
+  ///
+  /// This is a shorthand for `hasSize(1).first(assertFactory)`.
+  ///
+  /// Example: use of `String` assertions after `singleElement(as(STRING))`
+  /// ```java
+  /// import static org.assertj.core.api.InstanceOfAssertFactories.STRING;
+  /// import static org.assertj.core.api.InstanceOfAssertFactories.INTEGER;
+  /// import static org.assertj.core.api.Assertions.as; // syntactic sugar
+  ///
+  /// List<String> babySimpsons = list("Maggie");
+  ///
+  /// // assertion succeeds
+  /// assertThat(babySimpsons).singleElement(as(STRING))
+  ///                         .startsWith("Mag");
+  ///
+  /// // assertion fails
+  /// assertThat(babySimpsons).singleElement(as(STRING))
+  ///                         .startsWith("Lis");
+  ///
+  /// // assertion fails because of wrong factory type
+  /// assertThat(babySimpsons).singleElement(as(INTEGER))
+  ///                         .isZero();
+  ///
+  /// // assertion fails because list contains no elements
+  /// assertThat(emptyList()).singleElement(as(STRING));
+  ///
+  /// // assertion fails because list contains more than one element
+  /// List<String> simpsons = list("Homer", "Marge", "Lisa", "Bart", "Maggie");
+  /// assertThat(simpsons).singleElement(as(STRING));
+  /// ```
+  ///
+  /// @param <ASSERT> the type of the resulting `Assert`
+  /// @param assertFactory the factory which verifies the type and creates the new `Assert`
+  /// @return a new narrowed [Assert] instance for assertions chaining on the single element
+  /// @throws AssertionError if the actual [Iterable] does not contain exactly one element.
+  /// @throws NullPointerException if the given factory is `null`.
+  /// @since 3.17.0
   @CheckReturnValue
   public <ASSERT extends AbstractAssert<?, ?>> ASSERT singleElement(InstanceOfAssertFactory<?, ASSERT> assertFactory) {
     return executeAssertionNavigation(() -> internalSingleElement().asInstanceOf(assertFactory),
@@ -3158,36 +3152,30 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return toAssert(null, navigationDescription(description));
   }
 
-  /**
-   * This method is used in navigating assertions like {@link #first()}, {@link #last()} and {@link #element(int)} to build the
-   * assertion for the given element navigated to.
-   * <p>
-   * Typical implementation is returning an {@link ObjectAssert} but it is possible to return a more specialized assertions
-   * should you know what type of elements the iterables contain.
-   *
-   * @param value       the element value
-   * @param description describes the element, ex: "check first element" for {@link #first()}, used in assertion description.
-   * @return the assertion for the given element
-   */
+  /// This method is used in navigating assertions like [#first()], [#last()] and [#element(int)] to build the
+  /// assertion for the given element navigated to.
+  ///
+  /// Typical implementation is returning an [ObjectAssert] but it is possible to return a more specialized assertions
+  /// should you know what type of elements the iterables contain.
+  ///
+  /// @param value the element value
+  /// @param description describes the element, ex: "check first element" for [#first()], used in assertion description.
+  /// @return the assertion for the given element
   @SuppressWarnings("unchecked")
   protected ELEMENT_ASSERT toAssert(ELEMENT value, String description) {
     return toAssert(value).withAssertionState(myself).as("%s", description);
   }
 
-  /**
-   * Creates an assertion for the given element.
-   *
-   * @param value the element value
-   * @return the element assertion
-   */
+  /// Creates an assertion for the given element.
+  ///
+  /// @param value the element value
+  /// @return the element assertion
   protected abstract ELEMENT_ASSERT toAssert(ELEMENT value);
 
-  /**
-   * Builds the description used for a navigation assertion.
-   *
-   * @param propertyName the navigated property name
-   * @return the navigation description
-   */
+  /// Builds the description used for a navigation assertion.
+  ///
+  /// @param propertyName the navigated property name
+  /// @return the navigation description
   protected String navigationDescription(String propertyName) {
     String text = descriptionText();
     if (Strings.isNullOrEmpty(text)) {
@@ -3256,34 +3244,34 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
                                                                             new PredicateDescription(predicateDescription)));
   }
 
-  /**
-   * Verifies that the zipped pairs of actual and other elements, i.e: (actual 1st element, other 1st element), (actual 2nd element, other 2nd element), ...
-   * all satisfy the given {@code zipRequirements}.
-   * <p>
-   * This assertion assumes that actual and other have the same size but, they can contain different type of elements
-   * making it handy to compare objects converted to another type, for example Domain and View/DTO objects.
-   * <p>
-   * Example:
-   * <pre><code class='java'> List&lt;Address&gt; addressModels = findGoodRestaurants();
-   * List&lt;AddressView&gt; addressViews = convertToView(addressModels);
-   *
-   * // compare addressViews and addressModels respective paired elements.
-   * assertThat(addressViews).zipSatisfy(addressModels, (AddressView view, Address model) -&gt; {
-   *    assertThat(view.getZipcode() + ' ' + view.getCity()).isEqualTo(model.getCityLine());
-   *    assertThat(view.getStreet()).isEqualTo(model.getStreet().toUpperCase());
-   * });</code></pre>
-   *
-   * @param <OTHER_ELEMENT> the type of the other iterable elements.
-   * @param other           the iterable to zip actual with.
-   * @param zipRequirements the given requirements that each pair must satisfy.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given zipRequirements {@link BiConsumer} is {@code null}.
-   * @throws NullPointerException if the other iterable to zip actual with is {@code null}.
-   * @throws AssertionError       if the {@code Iterable} under test is {@code null}.
-   * @throws AssertionError       if actual and other don't have the same size.
-   * @throws AssertionError       if one or more pairs don't satisfy the given requirements.
-   * @since 3.9.0
-   */
+  /// Verifies that the zipped pairs of actual and other elements, i.e: (actual 1st element, other 1st element), (actual
+  /// 2nd element, other 2nd element), ... all satisfy the given `zipRequirements`.
+  ///
+  /// This assertion assumes that actual and other have the same size but, they can contain different type of elements
+  /// making it handy to compare objects converted to another type, for example Domain and View/DTO objects.
+  ///
+  /// Example:
+  /// ```java
+  /// List<Address> addressModels = findGoodRestaurants();
+  /// List<AddressView> addressViews = convertToView(addressModels);
+  ///
+  /// // compare addressViews and addressModels respective paired elements.
+  /// assertThat(addressViews).zipSatisfy(addressModels, (AddressView view, Address model) -> {
+  ///   assertThat(view.getZipcode() + ' ' + view.getCity()).isEqualTo(model.getCityLine());
+  ///   assertThat(view.getStreet()).isEqualTo(model.getStreet().toUpperCase());
+  /// });
+  /// ```
+  ///
+  /// @param <OTHER_ELEMENT> the type of the other iterable elements.
+  /// @param other the iterable to zip actual with.
+  /// @param zipRequirements the given requirements that each pair must satisfy.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given zipRequirements [BiConsumer] is `null`.
+  /// @throws NullPointerException if the other iterable to zip actual with is `null`.
+  /// @throws AssertionError if the `Iterable` under test is `null`.
+  /// @throws AssertionError if actual and other don't have the same size.
+  /// @throws AssertionError if one or more pairs don't satisfy the given requirements.
+  /// @since 3.9.0
   public <OTHER_ELEMENT> SELF zipSatisfy(Iterable<OTHER_ELEMENT> other,
                                          BiConsumer<? super ELEMENT, OTHER_ELEMENT> zipRequirements) {
     return executeAssertion(() -> IterableElementsAssertions.assertZipSatisfy(info, actual, other, zipRequirements));
@@ -3321,11 +3309,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertSatisfiesExactly(requirements));
   }
 
-  /**
-   * Verifies that elements satisfy the given requirements in order.
-   *
-   * @param requirements the requirements to satisfy
-   */
+  /// Verifies that elements satisfy the given requirements in order.
+  ///
+  /// @param requirements the requirements to satisfy
   protected void assertSatisfiesExactly(Consumer<? super ELEMENT>[] requirements) {
     IterableElementsAssertions.assertSatisfiesExactly(info, actual, requirements);
   }
@@ -3342,11 +3328,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertSatisfiesExactlyInAnyOrder(requirements));
   }
 
-  /**
-   * Verifies that elements satisfy the given requirements in any order.
-   *
-   * @param requirements the requirements to satisfy
-   */
+  /// Verifies that elements satisfy the given requirements in any order.
+  ///
+  /// @param requirements the requirements to satisfy
   protected void assertSatisfiesExactlyInAnyOrder(Consumer<? super ELEMENT>[] requirements) {
     IterableElementsAssertions.assertSatisfiesExactlyInAnyOrder(info, actual, requirements);
   }
@@ -3361,11 +3345,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
     return executeAssertion(() -> assertSatisfiesOnlyOnce(requirements));
   }
 
-  /**
-   * Verifies that exactly one element satisfies the given requirement.
-   *
-   * @param requirements the requirement to satisfy once
-   */
+  /// Verifies that exactly one element satisfies the given requirement.
+  ///
+  /// @param requirements the requirement to satisfy once
   protected void assertSatisfiesOnlyOnce(Consumer<? super ELEMENT> requirements) {
     IterableElementsAssertions.assertSatisfiesOnlyOnce(info, actual, requirements);
   }
@@ -3599,11 +3581,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
 
   // lazy init TypeComparators
 
-  /**
-   * Returns the comparators registered by element type.
-   *
-   * @return the registered comparators
-   */
+  /// Returns the comparators registered by element type.
+  ///
+  /// @return the registered comparators
   protected TypeComparators getComparatorsByType() {
     if (comparatorsByType == null) comparatorsByType = defaultTypeComparators();
     return comparatorsByType;
@@ -3611,11 +3591,9 @@ public abstract class AbstractIterableAssert<SELF extends AbstractIterableAssert
 
   // lazy init TypeComparators
 
-  /**
-   * Returns the comparators registered by element property or field type.
-   *
-   * @return the registered comparators
-   */
+  /// Returns the comparators registered by element property or field type.
+  ///
+  /// @return the registered comparators
   protected TypeComparators getComparatorsForElementPropertyOrFieldTypes() {
     if (comparatorsForElementPropertyOrFieldTypes == null)
       comparatorsForElementPropertyOrFieldTypes = defaultTypeComparators();

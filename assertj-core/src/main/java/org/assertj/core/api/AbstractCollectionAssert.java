@@ -26,17 +26,15 @@ import java.util.NavigableSet;
 
 import org.assertj.core.annotation.Beta;
 
-/**
- * Base class for all implementations of assertions for {@link Collection}s.
- * @param <SELF> the "self" type of this assertion class. Please read &quot;<a href="https://bit.ly/1IZIRcY"
- *          target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *          for more details.
- * @param <ACTUAL> the type of the "actual" value.
- * @param <ELEMENT> the type of elements of the "actual" value.
- * @param <ELEMENT_ASSERT> used for navigational assertions to return the right assert type.
- *
- * @since 3.21.0
- */
+/// Base class for all implementations of assertions for [Collection]s.
+///
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](https://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
+/// @param <ELEMENT> the type of elements of the "actual" value.
+/// @param <ELEMENT_ASSERT> used for navigational assertions to return the right assert type.
+/// @since 3.21.0
 //@format:off
 public abstract class AbstractCollectionAssert<SELF extends AbstractCollectionAssert<SELF, ACTUAL, ELEMENT, ELEMENT_ASSERT>,
                                                ACTUAL extends Collection<? extends ELEMENT>,
@@ -45,12 +43,10 @@ public abstract class AbstractCollectionAssert<SELF extends AbstractCollectionAs
     extends AbstractIterableAssert<SELF, ACTUAL, ELEMENT, ELEMENT_ASSERT> {
 //@format:on
 
-  /**
-   * Creates a new collection assertion.
-   *
-   * @param actual the actual collection to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new collection assertion.
+  ///
+  /// @param actual the actual collection to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractCollectionAssert(ACTUAL actual, Class<?> selfType) {
     super(actual, selfType);
   }
@@ -68,26 +64,26 @@ public abstract class AbstractCollectionAssert<SELF extends AbstractCollectionAs
     return new FactoryBasedAssert<>(actual, assertFactory).withAssertionState(myself);
   }
 
-  /**
-   * Verifies that the actual collection is unmodifiable, i.e., throws an {@link UnsupportedOperationException} with
-   * any attempt to modify the collection.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(Collections.unmodifiableCollection(new ArrayList&lt;&gt;())).isUnmodifiable();
-   * assertThat(Collections.unmodifiableList(new ArrayList&lt;&gt;())).isUnmodifiable();
-   * assertThat(Collections.unmodifiableSet(new HashSet&lt;&gt;())).isUnmodifiable();
-   *
-   * // assertions will fail
-   * assertThat(new ArrayList&lt;&gt;()).isUnmodifiable();
-   * assertThat(new HashSet&lt;&gt;()).isUnmodifiable();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual collection is modifiable.
-   * @see Collections#unmodifiableCollection(java.util.Collection)
-   * @see Collections#unmodifiableList(java.util.List)
-   * @see Collections#unmodifiableSet(java.util.Set)
-   */
+  /// Verifies that the actual collection is unmodifiable, i.e., throws an [UnsupportedOperationException] with
+  /// any attempt to modify the collection.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(Collections.unmodifiableCollection(new ArrayList<>())).isUnmodifiable();
+  /// assertThat(Collections.unmodifiableList(new ArrayList<>())).isUnmodifiable();
+  /// assertThat(Collections.unmodifiableSet(new HashSet<>())).isUnmodifiable();
+  ///
+  /// // assertions will fail
+  /// assertThat(new ArrayList<>()).isUnmodifiable();
+  /// assertThat(new HashSet<>()).isUnmodifiable();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual collection is modifiable.
+  /// @see Collections#unmodifiableCollection(java.util.Collection)
+  /// @see Collections#unmodifiableList(java.util.List)
+  /// @see Collections#unmodifiableSet(java.util.Set)
   @Beta
   public SELF isUnmodifiable() {
     return executeAssertion(() -> {
