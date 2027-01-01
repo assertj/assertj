@@ -23,11 +23,9 @@ import java.util.OptionalDouble;
 /// @author Alexander Bischof
 public class OptionalDoubleAssert extends AbstractOptionalDoubleAssert<OptionalDoubleAssert> {
 
-  /**
-   * Creates a new optional double assertion.
-   *
-   * @param actual the actual optional to verify
-   */
+  /// Creates a new optional double assertion.
+  ///
+  /// @param actual the actual optional to verify
   protected OptionalDoubleAssert(OptionalDouble actual) {
     super(actual, OptionalDoubleAssert.class);
   }

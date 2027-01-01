@@ -35,7 +35,6 @@ import java.util.Objects;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.function.Consumer;
@@ -45,38 +44,37 @@ import java.util.function.Supplier;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.presentation.PredicateDescription;
 
-/**
- * Assertions for {@link CompletableFuture}.
- *
- * @param <SELF>  the "self" type of this assertion class.
- * @param <RESULT> type of the value contained in the {@link CompletableFuture}.
- */
+/// Assertions for [CompletableFuture].
+///
+/// @param <SELF> the "self" type of this assertion class.
+/// @param <RESULT> type of the value contained in the [CompletableFuture].
 // TODO deprecate completed for succeeds?
 public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompletableFutureAssert<SELF, RESULT>, RESULT> extends
     AbstractAssertWithComparator<SELF, CompletableFuture<RESULT>> {
 
-  /**
-   * Creates a new {@link CompletableFuture} assertion.
-   *
-   * @param actual the actual future to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [CompletableFuture] assertion.
+  ///
+  /// @param actual the actual future to verify
+  /// @param selfType the type of the concrete assertion
   protected AbstractCompletableFutureAssert(CompletableFuture<RESULT> actual, Class<?> selfType) {
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the {@link CompletableFuture} is {@link CompletableFuture#isDone() done} i.e. completed normally, exceptionally, or via cancellation.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(CompletableFuture.completedFuture("something")).isDone();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(new CompletableFuture()).isDone();</code></pre>
-   *
-   * @return this assertion object.
-   * @see CompletableFuture#isDone()
-   */
+  /// Verifies that the [CompletableFuture] is [done][CompletableFuture#isDone()] i.e. completed normally,
+  /// exceptionally, or via cancellation.
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(CompletableFuture.completedFuture("something")).isDone();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(new CompletableFuture()).isDone();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @see CompletableFuture#isDone()
   public SELF isDone() {
     return executeAssertion(() -> {
       isNotNull();
@@ -84,18 +82,20 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
     });
   }
 
-  /**
-   * Verifies that the {@link CompletableFuture} is not done.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(new CompletableFuture()).isNotDone();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(CompletableFuture.completedFuture("something")).isNotDone();</code></pre>
-   *
-   * @return this assertion object.
-   * @see CompletableFuture#isDone()
-   */
+  /// Verifies that the [CompletableFuture] is not done.
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(new CompletableFuture()).isNotDone();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(CompletableFuture.completedFuture("something")).isNotDone();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @see CompletableFuture#isDone()
   public SELF isNotDone() {
     return executeAssertion(() -> {
       isNotNull();
@@ -103,22 +103,25 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
     });
   }
 
-  /**
-   * Verifies that the {@link CompletableFuture} is {@link CompletableFuture#isCompletedExceptionally() completed exceptionally}.
-   * <p>
-   * Possible causes include cancellation, explicit invocation of completeExceptionally, and abrupt termination of a CompletionStage action.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> CompletableFuture future = new CompletableFuture();
-   * future.completeExceptionally(new RuntimeException());
-   * assertThat(future).isCompletedExceptionally();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(CompletableFuture.completedFuture("something")).isCompletedExceptionally();</code></pre>
-   *
-   * @return this assertion object.
-   * @see CompletableFuture#isCompletedExceptionally()
-   */
+  /// Verifies that the [CompletableFuture] is [completed exceptionally][CompletableFuture#isCompletedExceptionally()].
+  ///
+  /// Possible causes include cancellation, explicit invocation of completeExceptionally, and abrupt termination of a
+  /// CompletionStage action.
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// CompletableFuture future = new CompletableFuture();
+  /// future.completeExceptionally(new RuntimeException());
+  /// assertThat(future).isCompletedExceptionally();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(CompletableFuture.completedFuture("something")).isCompletedExceptionally();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @see CompletableFuture#isCompletedExceptionally()
   public SELF isCompletedExceptionally() {
     return executeAssertion(() -> {
       isNotNull();
@@ -126,20 +129,22 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
     });
   }
 
-  /**
-   * Verifies that the {@link CompletableFuture} is not completed exceptionally.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(CompletableFuture.completedFuture("something")).isNotCompletedExceptionally();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> CompletableFuture future = new CompletableFuture();
-   * future.completeExceptionally(new RuntimeException());
-   * assertThat(future).isNotCompletedExceptionally();</code></pre>
-   *
-   * @return this assertion object.
-   * @see CompletableFuture#isCompletedExceptionally()
-   */
+  /// Verifies that the [CompletableFuture] is not completed exceptionally.
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(CompletableFuture.completedFuture("something")).isNotCompletedExceptionally();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// CompletableFuture future = new CompletableFuture();
+  /// future.completeExceptionally(new RuntimeException());
+  /// assertThat(future).isNotCompletedExceptionally();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @see CompletableFuture#isCompletedExceptionally()
   public SELF isNotCompletedExceptionally() {
     return executeAssertion(() -> {
       isNotNull();
@@ -147,20 +152,22 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
     });
   }
 
-  /**
-   * Verifies that the {@link CompletableFuture} is {@link CompletableFuture#isCancelled() cancelled}.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> CompletableFuture future = new CompletableFuture();
-   * future.cancel(true);
-   * assertThat(future).isCancelled();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(new CompletableFuture()).isCancelled();</code></pre>
-   *
-   * @return this assertion object.
-   * @see CompletableFuture#isCancelled()
-   */
+  /// Verifies that the [CompletableFuture] is [cancelled][CompletableFuture#isCancelled()].
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// CompletableFuture future = new CompletableFuture();
+  /// future.cancel(true);
+  /// assertThat(future).isCancelled();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(new CompletableFuture()).isCancelled();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @see CompletableFuture#isCancelled()
   public SELF isCancelled() {
     return executeAssertion(() -> {
       isNotNull();
@@ -168,20 +175,22 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
     });
   }
 
-  /**
-   * Verifies that the {@link CompletableFuture} is not cancelled.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(new CompletableFuture()).isNotCancelled();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> CompletableFuture future = new CompletableFuture();
-   * future.cancel(true);
-   * assertThat(future).isNotCancelled();</code></pre>
-   *
-   * @return this assertion object.
-   * @see CompletableFuture#isCancelled()
-   */
+  /// Verifies that the [CompletableFuture] is not cancelled.
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(new CompletableFuture()).isNotCancelled();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// CompletableFuture future = new CompletableFuture();
+  /// future.cancel(true);
+  /// assertThat(future).isNotCancelled();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @see CompletableFuture#isCancelled()
   public SELF isNotCancelled() {
     return executeAssertion(() -> {
       isNotNull();
@@ -189,18 +198,21 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
     });
   }
 
-  /**
-   * Verifies that the {@link CompletableFuture} is completed normally (i.e.{@link CompletableFuture#isDone() done} but not
-   * {@link CompletableFuture#isCompletedExceptionally() completed exceptionally}) or {@link CompletableFuture#isCancelled() cancelled}.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(CompletableFuture.completedFuture("something")).isCompleted();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(new CompletableFuture()).isCompleted();</code></pre>
-   *
-   * @return this assertion object.
-   */
+  /// Verifies that the [CompletableFuture] is completed normally (i.e.[done][CompletableFuture#isDone()] but not
+  /// [completed exceptionally][CompletableFuture#isCompletedExceptionally()]) or
+  /// [cancelled][CompletableFuture#isCancelled()].
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(CompletableFuture.completedFuture("something")).isCompleted();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(new CompletableFuture()).isCompleted();
+  /// ```
+  ///
+  /// @return this assertion object.
   public SELF isCompleted() {
     return executeAssertion(() -> {
       isNotNull();
@@ -209,17 +221,19 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
     });
   }
 
-  /**
-   * Verifies that the {@link CompletableFuture} is not completed normally (i.e. incomplete, failed or cancelled).
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(new CompletableFuture()).isNotCompleted();</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(CompletableFuture.completedFuture("something")).isNotCompleted();</code></pre>
-   *
-   * @return this assertion object.
-   */
+  /// Verifies that the [CompletableFuture] is not completed normally (i.e. incomplete, failed or cancelled).
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(new CompletableFuture()).isNotCompleted();
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(CompletableFuture.completedFuture("something")).isNotCompleted();
+  /// ```
+  ///
+  /// @return this assertion object.
   public SELF isNotCompleted() {
     return executeAssertion(() -> {
       isNotNull();
@@ -227,20 +241,20 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
     });
   }
 
-  /**
-   * Verifies that the {@link CompletableFuture} is completed normally with the {@code expected} result.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(CompletableFuture.completedFuture("something"))
-   *           .isCompletedWithValue("something");</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(CompletableFuture.completedFuture("something"))
-   *           .isCompletedWithValue("something else");</code></pre>
-   *
-   * @param expected the expected result value of the {@link CompletableFuture}.
-   * @return this assertion object.
-   */
+  /// Verifies that the [CompletableFuture] is completed normally with the `expected` result.
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(CompletableFuture.completedFuture("something")).isCompletedWithValue("something");
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(CompletableFuture.completedFuture("something")).isCompletedWithValue("something else");
+  /// ```
+  ///
+  /// @param expected the expected result value of the [CompletableFuture].
+  /// @return this assertion object.
   public SELF isCompletedWithValue(RESULT expected) {
     return executeAssertion(() -> {
       isCompleted();
@@ -279,44 +293,48 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
     return myself.withAssertionState(objectAssert); // withAssertionState needed to propagate skipping assertions
   }
 
-  /**
-   * Verifies that the {@link CompletableFuture} is completed normally with a result matching the {@code predicate}.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(CompletableFuture.completedFuture("something"))
-   *           .isCompletedWithValueMatching(result -&gt; result.equals("something"));</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(CompletableFuture.completedFuture("something"))
-   *           .isCompletedWithValueMatching(result -&gt; result.equals("something else"));</code></pre>
-   *
-   * @param predicate the {@link Predicate} to apply.
-   * @return this assertion object.
-   */
+  /// Verifies that the [CompletableFuture] is completed normally with a result matching the `predicate`.
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(CompletableFuture.completedFuture("something")).isCompletedWithValueMatching(result -> result.equals("something"));
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(CompletableFuture.completedFuture("something")).isCompletedWithValueMatching(result -> result.equals("something else"));
+  /// ```
+  ///
+  /// @param predicate the [Predicate] to apply.
+  /// @return this assertion object.
   public SELF isCompletedWithValueMatching(Predicate<? super RESULT> predicate) {
     return isCompletedWithValueMatching(predicate, PredicateDescription.GIVEN);
   }
 
-  /**
-   * Verifies that the {@link CompletableFuture} is completed normally with a result matching the {@code predicate},
-   * the String parameter is used in the error message.
-   * <p>
-   * Assertion will pass :
-   * <pre><code class='java'> assertThat(CompletableFuture.completedFuture("something"))
-   *           .isCompletedWithValueMatching(result -&gt; result != null, "expected not null");</code></pre>
-   * <p>
-   * Assertion will fail :
-   * <pre><code class='java'> assertThat(CompletableFuture.completedFuture("something"))
-   *           .isCompletedWithValueMatching(result -&gt; result == null, "expected null");</code></pre>
-   * Error message is:
-   * <pre><code class='java'> Expecting:
-   *   &lt;"something"&gt;
-   * to match 'expected null' predicate.</code></pre>
-   *
-   * @param predicate   the {@link Predicate} to apply on the resulting value.
-   * @param description the {@link Predicate} description.
-   * @return this assertion object.
-   */
+  /// Verifies that the [CompletableFuture] is completed normally with a result matching the `predicate`,
+  /// the String parameter is used in the error message.
+  ///
+  /// Assertion will pass :
+  /// ```java
+  /// assertThat(CompletableFuture.completedFuture("something")).isCompletedWithValueMatching(result -> result != null,
+  ///                                                                                         "expected not null");
+  /// ```
+  ///
+  /// Assertion will fail :
+  /// ```java
+  /// assertThat(CompletableFuture.completedFuture("something")).isCompletedWithValueMatching(result -> result == null,
+  ///                                                                                         "expected null");
+  /// ```
+  /// Error message is:
+  /// ```java
+  /// Expecting:
+  ///   <"something">
+  /// to match 'expected null' predicate.
+  /// ```
+  ///
+  /// @param predicate the [Predicate] to apply on the resulting value.
+  /// @param description the [Predicate] description.
+  /// @return this assertion object.
   public SELF isCompletedWithValueMatching(Predicate<? super RESULT> predicate, String description) {
     return isCompletedWithValueMatching(predicate, new PredicateDescription(description));
   }
@@ -331,55 +349,56 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
     });
   }
 
-  /**
-   * Verifies that the {@link CompletableFuture} is completed normally with a result that satisfies the given assertions
-   * expressed as a {@link Consumer}, if it does not, only the first error is reported, use {@link SoftAssertions} to get all the errors.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // second constructor parameter is the light saber color
-   * Jedi yoda = new Jedi("Yoda", "Green");
-   * Jedi vader = new Jedi("Darth Vader", "Red");
-   *
-   * CompletableFuture&lt;Jedi&gt; completedYoda = CompletableFuture.completedFuture(yoda);
-   * CompletableFuture&lt;Jedi&gt; completedVader = CompletableFuture.completedFuture(vader);
-   *
-   * // assertions succeeds:
-   * assertThat(completedYoda).isCompletedWithValueSatisfying(jedi -&gt; assertThat(jedi.getName()).isEqualTo("Yoda"));
-   *
-   * assertThat(completedYoda).isCompletedWithValueSatisfying(jedi -&gt; {
-   *   assertThat(jedi.getName()).isEqualTo("Yoda");
-   *   assertThat(jedi.getLightSaberColor()).isEqualTo("Green");
-   * });
-   *
-   * // assertion fails
-   * assertThat(completedVader).isCompletedWithValueSatisfying(jedi -&gt; assertThat(jedi.getName()).isEqualTo("Yoda"));
-   *
-   * // fails as one of the assertions is not satisfied
-   * assertThat(completedVader).isCompletedWithValueSatisfying(jedi -&gt; {
-   *   assertThat(jedi.getName()).isEqualTo("Darth Vader");
-   *   assertThat(jedi.getLightSaberColor()).isEqualTo("Green");
-   * });
-   *
-   * // fails but only reports the first error
-   * assertThat(completedVader).isCompletedWithValueSatisfying(jedi -&gt; {
-   *   assertThat(jedi.getName()).isEqualTo("Yoda");
-   *   assertThat(jedi.getLightSaberColor()).isEqualTo("Green");
-   * });
-   *
-   * // fails and reports all the errors thanks to Soft assertions
-   * assertThat(completedVader).isCompletedWithValueSatisfying(jedi -&gt; {
-   *   SoftAssertions softly = new SoftAssertions();
-   *   softly.assertThat(jedi.getName()).isEqualTo("Yoda");
-   *   softly.assertThat(jedi.getLightSaberColor()).isEqualTo("Green");
-   *   softly.assertAll();
-   * }); </code></pre>
-   *
-   * @param requirements the assertions to perform on the completed value.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code CompletableFuture} is {@code null}.
-   * @throws AssertionError if the actual {@code CompletableFuture} value does not satisfy the given requirements.
-   * @since 4.0
-   */
+  /// Verifies that the [CompletableFuture] is completed normally with a result that satisfies the given assertions
+  /// expressed as a [Consumer], if it does not, only the first error is reported, use [SoftAssertions] to get all the
+  /// errors.
+  ///
+  /// Examples:
+  /// ```java
+  /// // second constructor parameter is the light saber color
+  /// Jedi yoda = new Jedi("Yoda", "Green");
+  /// Jedi vader = new Jedi("Darth Vader", "Red");
+  ///
+  /// CompletableFuture<Jedi> completedYoda = CompletableFuture.completedFuture(yoda);
+  /// CompletableFuture<Jedi> completedVader = CompletableFuture.completedFuture(vader);
+  ///
+  /// // assertions succeeds:
+  /// assertThat(completedYoda).isCompletedWithValueSatisfying(jedi -> assertThat(jedi.getName()).isEqualTo("Yoda"));
+  ///
+  /// assertThat(completedYoda).isCompletedWithValueSatisfying(jedi -> {
+  ///   assertThat(jedi.getName()).isEqualTo("Yoda");
+  ///   assertThat(jedi.getLightSaberColor()).isEqualTo("Green");
+  /// });
+  ///
+  /// // assertion fails
+  /// assertThat(completedVader).isCompletedWithValueSatisfying(jedi -> assertThat(jedi.getName()).isEqualTo("Yoda"));
+  ///
+  /// // fails as one of the assertions is not satisfied
+  /// assertThat(completedVader).isCompletedWithValueSatisfying(jedi -> {
+  ///   assertThat(jedi.getName()).isEqualTo("Darth Vader");
+  ///   assertThat(jedi.getLightSaberColor()).isEqualTo("Green");
+  /// });
+  ///
+  /// // fails but only reports the first error
+  /// assertThat(completedVader).isCompletedWithValueSatisfying(jedi -> {
+  ///   assertThat(jedi.getName()).isEqualTo("Yoda");
+  ///   assertThat(jedi.getLightSaberColor()).isEqualTo("Green");
+  /// });
+  ///
+  /// // fails and reports all the errors thanks to Soft assertions
+  /// assertThat(completedVader).isCompletedWithValueSatisfying(jedi -> {
+  ///   SoftAssertions softly = new SoftAssertions();
+  ///   softly.assertThat(jedi.getName()).isEqualTo("Yoda");
+  ///   softly.assertThat(jedi.getLightSaberColor()).isEqualTo("Green");
+  ///   softly.assertAll();
+  /// });
+  /// ```
+  ///
+  /// @param requirements the assertions to perform on the completed value.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `CompletableFuture` is `null`.
+  /// @throws AssertionError if the actual `CompletableFuture` value does not satisfy the given requirements.
+  /// @since 4.0
   public SELF isCompletedWithValueSatisfying(Consumer<? super RESULT> requirements) {
     return executeAssertion(() -> {
       isCompleted();
@@ -388,27 +407,27 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
     });
   }
 
-  /**
-   * Verifies that the {@link CompletableFuture} is completed normally with a result that satisfies the given {@link Condition}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> Condition&lt;Jedi&gt; isYoda = new Condition&lt;&gt;(jedi -&gt; jedi.getName().equals("Yoda"), "yoda");
-   *
-   * Jedi yoda = new Jedi("Yoda", "Green");
-   * Jedi luke = new Jedi("Luke Skywalker", "Green");
-   *
-   * // assertion succeeds
-   * assertThat(CompletableFuture.completedFuture(yoda)).isCompletedWithValueSatisfying(isYoda);
-   *
-   * // assertion fails
-   * assertThat(CompletableFuture.completedFuture(luke)).isCompletedWithValueSatisfying(isYoda); </code></pre>
-   *
-   * @param condition the {@link Condition} to be met by the completed value.
-   * @return this assertion object.
-   * @throws AssertionError if the actual {@code CompletableFuture} is {@code null}.
-   * @throws AssertionError if the actual {@code CompletableFuture} value does not satisfy the given condition.
-   * @since 4.0
-   */
+  /// Verifies that the [CompletableFuture] is completed normally with a result that satisfies the given [Condition].
+  ///
+  /// Examples:
+  /// ```java
+  /// Condition<Jedi> isYoda = new Condition<>(jedi -> jedi.getName().equals("Yoda"), "yoda");
+  ///
+  /// Jedi yoda = new Jedi("Yoda", "Green");
+  /// Jedi luke = new Jedi("Luke Skywalker", "Green");
+  ///
+  /// // assertion succeeds
+  /// assertThat(CompletableFuture.completedFuture(yoda)).isCompletedWithValueSatisfying(isYoda);
+  ///
+  /// // assertion fails
+  /// assertThat(CompletableFuture.completedFuture(luke)).isCompletedWithValueSatisfying(isYoda);
+  /// ```
+  ///
+  /// @param condition the [Condition] to be met by the completed value.
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual `CompletableFuture` is `null`.
+  /// @throws AssertionError if the actual `CompletableFuture` value does not satisfy the given condition.
+  /// @since 4.0
   public SELF isCompletedWithValueSatisfying(Condition<? super RESULT> condition) {
     return executeAssertion(() -> {
       isCompleted();
@@ -453,107 +472,107 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
   }
 
   // introduced to be proxied for assumptions and soft assertions.
-  /**
-   * Creates an object assertion for the given future result.
-   *
-   * @param objectUnderTest the future result
-   * @return an assertion for the result
-   */
+  /// Creates an object assertion for the given future result.
+  ///
+  /// @param objectUnderTest the future result
+  /// @return an assertion for the result
   protected ObjectAssert<RESULT> newObjectAssert(RESULT objectUnderTest) {
     return new ObjectAssert<>(objectUnderTest).withAssertionState(myself);
   }
 
-  /**
-   * Waits if necessary for at most the given time for this future to complete, and then returns its result for further assertions.
-   * <p>
-   * If the future's result is not available for any reason an assertion error is thrown.
-   * <p>
-   * To get assertions for the future result's type use {@link #succeedsWithin(long, TimeUnit, InstanceOfAssertFactory)} instead.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> CompletableFuture&lt;String&gt; future = CompletableFuture.completedFuture("ook!");
-   *
-   * // assertion succeeds
-   * assertThat(future).succeedsWithin(100, TimeUnit.MILLISECONDS)
-   *                   .isEqualTo("ook!");
-   *
-   * // fails assuming the future is not done after the given timeout
-   * CompletableFuture&lt;String&gt; future = ... ; // future too long to complete
-   * assertThat(future).succeedsWithin(100, TimeUnit.MILLISECONDS);
-   *
-   * // fails as the future is cancelled
-   * CompletableFuture future = new CompletableFuture();
-   * future.cancel(false);
-   * assertThat(future).succeedsWithin(100, TimeUnit.MILLISECONDS);</code></pre>
-   *
-   * @param timeout the maximum time to wait
-   * @param unit    the time unit of the timeout argument
-   * @return a new assertion object on the future's result.
-   * @throws AssertionError if the actual {@code CompletableFuture} is {@code null}.
-   * @throws AssertionError if the actual {@code CompletableFuture} does not succeed within the given timeout.
-   */
+  /// Waits if necessary for at most the given time for this future to complete, and then returns its result for further
+  /// assertions.
+  ///
+  /// If the future's result is not available for any reason an assertion error is thrown.
+  ///
+  /// To get assertions for the future result's type use [#succeedsWithin(long, TimeUnit, InstanceOfAssertFactory)]
+  /// instead.
+  ///
+  /// Examples:
+  /// ```java
+  /// CompletableFuture<String> future = CompletableFuture.completedFuture("ook!");
+  ///
+  /// // assertion succeeds
+  /// assertThat(future).succeedsWithin(100, TimeUnit.MILLISECONDS)
+  ///                   .isEqualTo("ook!");
+  ///
+  /// // fails assuming the future is not done after the given timeout
+  /// CompletableFuture<String> future = ... ; // future too long to complete
+  /// assertThat(future).succeedsWithin(100, TimeUnit.MILLISECONDS);
+  ///
+  /// // fails as the future is cancelled
+  /// CompletableFuture future = new CompletableFuture();
+  /// future.cancel(false);
+  /// assertThat(future).succeedsWithin(100, TimeUnit.MILLISECONDS);
+  /// ```
+  ///
+  /// @param timeout the maximum time to wait
+  /// @param unit the time unit of the timeout argument
+  /// @return a new assertion object on the future's result.
+  /// @throws AssertionError if the actual `CompletableFuture` is `null`.
+  /// @throws AssertionError if the actual `CompletableFuture` does not succeed within the given timeout.
   public ObjectAssert<RESULT> succeedsWithin(long timeout, TimeUnit unit) {
     return executeAssertionNavigation(() -> newObjectAssert(assertSucceededWithin(timeout, unit)),
                                       ObjectAssert::nullObjectAssert);
   }
 
-  /**
-   * Waits if necessary for at most the given time for this future to complete, the {@link InstanceOfAssertFactory}
-   * parameter is used to return assertions specific to the future's result type.
-   * <p>
-   * If the future's result is not available for any reason an assertion error is thrown.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> CompletableFuture&lt;String&gt; future = CompletableFuture.completedFuture("ook!");
-   * Duration timeout = Duration.ofMillis(100);
-   *
-   * // assertion succeeds
-   * // using asInstanceOf is recommended to get assertions for the future result's type
-   * assertThat(future).succeedsWithin(timeout, InstanceOfAssertFactories.STRING)
-   *                   .contains("ok");
-   *
-   * // assertion fails if the narrowed type for assertions is incompatible with the future's result type.
-   * assertThat(future).succeedsWithin(timeout, InstanceOfAssertFactories.DATE)
-   *                   .isToday();</code></pre>
-   *
-   * @param <ASSERT>      the type of the resulting {@code Assert}
-   * @param timeout       the maximum time to wait
-   * @param assertFactory the factory which verifies the type and creates the new {@code Assert}
-   * @return a new narrowed {@link Assert} instance for assertions chaining on the value of the {@link CompletableFuture}
-   * @throws AssertionError        if the actual {@code CompletableFuture} is {@code null}.
-   * @throws IllegalStateException if the actual {@code CompletableFuture} does not succeed within the given timeout.
-   */
+  /// Waits if necessary for at most the given time for this future to complete, the [InstanceOfAssertFactory]
+  /// parameter is used to return assertions specific to the future's result type.
+  ///
+  /// If the future's result is not available for any reason an assertion error is thrown.
+  ///
+  /// Examples:
+  /// ```java
+  /// CompletableFuture<String> future = CompletableFuture.completedFuture("ook!");
+  /// Duration timeout = Duration.ofMillis(100);
+  ///
+  /// // assertion succeeds
+  /// // using asInstanceOf is recommended to get assertions for the future result's type
+  /// assertThat(future).succeedsWithin(timeout, InstanceOfAssertFactories.STRING)
+  ///                   .contains("ok");
+  ///
+  /// // assertion fails if the narrowed type for assertions is incompatible with the future's result type.
+  /// assertThat(future).succeedsWithin(timeout, InstanceOfAssertFactories.DATE)
+  ///                   .isToday();
+  /// ```
+  ///
+  /// @param <ASSERT> the type of the resulting `Assert`
+  /// @param timeout the maximum time to wait
+  /// @param assertFactory the factory which verifies the type and creates the new `Assert`
+  /// @return a new narrowed [Assert] instance for assertions chaining on the value of the [CompletableFuture]
+  /// @throws AssertionError if the actual `CompletableFuture` is `null`.
+  /// @throws IllegalStateException if the actual `CompletableFuture` does not succeed within the given timeout.
   public <ASSERT extends AbstractAssert<?, ?>> ASSERT succeedsWithin(Duration timeout,
                                                                      InstanceOfAssertFactory<RESULT, ASSERT> assertFactory) {
     return succeedsWithin(timeout).asInstanceOf(assertFactory);
   }
 
-  /**
-   * Waits if necessary for at most the given time for this future to complete, the {@link InstanceOfAssertFactory}
-   * parameter is used to return assertions specific to the future's result type.
-   * <p>
-   * If the future's result is not available for any reason an assertion error is thrown.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> CompletableFuture&lt;String&gt; future = CompletableFuture.completedFuture("ook!");
-   *
-   * // assertion succeeds
-   * // using asInstanceOf is recommended to get assertions for the future result's type
-   * assertThat(future).succeedsWithin(100, TimeUnit.MILLISECONDS, InstanceOfAssertFactories.STRING)
-   *                   .contains("ok");
-   *
-   * // assertion  fails if the narrowed type for assertions is incompatible with the future's result type.
-   * assertThat(future).succeedsWithin(100, TimeUnit.MILLISECONDS, InstanceOfAssertFactories.DATE)
-   *                   .isToday();</code></pre>
-   *
-   * @param <ASSERT>      the type of the resulting {@code Assert}
-   * @param timeout       the maximum time to wait
-   * @param unit          the time unit of the timeout argument
-   * @param assertFactory the factory which verifies the type and creates the new {@code Assert}
-   * @return a new narrowed {@link Assert} instance for assertions chaining on the value of the {@link CompletableFuture}
-   * @throws AssertionError if the actual {@code CompletableFuture} is {@code null}.
-   * @throws AssertionError if the actual {@code CompletableFuture} does not succeed within the given timeout.
-   */
+  /// Waits if necessary for at most the given time for this future to complete, the [InstanceOfAssertFactory]
+  /// parameter is used to return assertions specific to the future's result type.
+  ///
+  /// If the future's result is not available for any reason an assertion error is thrown.
+  ///
+  /// Examples:
+  /// ```java
+  /// CompletableFuture<String> future = CompletableFuture.completedFuture("ook!");
+  ///
+  /// // assertion succeeds
+  /// // using asInstanceOf is recommended to get assertions for the future result's type
+  /// assertThat(future).succeedsWithin(100, TimeUnit.MILLISECONDS, InstanceOfAssertFactories.STRING)
+  ///                   .contains("ok");
+  ///
+  /// // assertion fails if the narrowed type for assertions is incompatible with the future's result type.
+  /// assertThat(future).succeedsWithin(100, TimeUnit.MILLISECONDS, InstanceOfAssertFactories.DATE)
+  ///                   .isToday();
+  /// ```
+  ///
+  /// @param <ASSERT> the type of the resulting `Assert`
+  /// @param timeout the maximum time to wait
+  /// @param unit the time unit of the timeout argument
+  /// @param assertFactory the factory which verifies the type and creates the new `Assert`
+  /// @return a new narrowed [Assert] instance for assertions chaining on the value of the [CompletableFuture]
+  /// @throws AssertionError if the actual `CompletableFuture` is `null`.
+  /// @throws AssertionError if the actual `CompletableFuture` does not succeed within the given timeout.
   public <ASSERT extends AbstractAssert<?, ?>> ASSERT succeedsWithin(long timeout, TimeUnit unit,
                                                                      InstanceOfAssertFactory<RESULT, ASSERT> assertFactory) {
     return succeedsWithin(timeout, unit).asInstanceOf(assertFactory);
@@ -595,37 +614,38 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
     return executeWithThrowableAssertionNavigation(() -> new WithThrowable(assertFailedWithin(timeout)));
   }
 
-  /**
-   * Checks that the future does not complete within the given time (by calling {@link Future#get(long, TimeUnit)}) and returns
-   * the exception that caused the failure for further (exception) assertions, the exception can be any of
-   * {@link InterruptedException}, {@link ExecutionException}, {@link TimeoutException} or {@link CancellationException}.
-   * <p>
-   * <b>WARNING</b>
-   * <p>
-   * {@code failsWithin} does not fully integrate with soft assertions, if the future completes the test will fail immediately (the
-   * error is not collected as a soft assertion error), if the assertion succeeds the chained assertions are executed and any
-   * errors will be collected as a soft assertion errors.<br>
-   * The rationale is that if we collect {@code failsWithin} error as a soft assertion error, the chained assertions would be
-   * executed but that does not make sense since there is no exception to check as the future has completed.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> CompletableFuture&lt;?&gt; future = futureCompletingAfterMs(100);
-   *
-   * // assertion succeeds as the future is not completed after 50ms
-   * assertThat(future).failsWithin(50, TimeUnit.MILLISECONDS)
-   *                   .withThrowableOfType(TimeoutException.class)
-   *                   .withMessage(null);
-   *
-   * // fails as the future is completed after within 200ms
-   * assertThat(future).failsWithin(200, TimeUnit.MILLISECONDS);</code></pre>
-   *
-   * @param timeout the maximum time to wait
-   * @param unit    the time unit
-   * @return a new assertion instance on the future's exception.
-   * @throws AssertionError if the actual {@code CompletableFuture} is {@code null}.
-   * @throws AssertionError if the actual {@code CompletableFuture} succeeds within the given timeout.
-   * @since 3.18.0
-   */
+  /// Checks that the future does not complete within the given time (by calling
+  /// [java.util.concurrent.Future#get(long, TimeUnit)]) and returns the exception that caused the failure for further
+  /// (exception) assertions, the exception can be any of [InterruptedException], [ExecutionException],
+  /// [TimeoutException] or [CancellationException].
+  ///
+  /// **WARNING**
+  ///
+  /// `failsWithin` does not fully integrate with soft assertions, if the future completes the test will fail
+  /// immediately (the error is not collected as a soft assertion error), if the assertion succeeds the chained
+  /// assertions are executed and any errors will be collected as a soft assertion errors.
+  /// The rationale is that if we collect `failsWithin` error as a soft assertion error, the chained assertions would be
+  /// executed but that does not make sense since there is no exception to check as the future has completed.
+  ///
+  /// Examples:
+  /// ```java
+  /// CompletableFuture<?> future = futureCompletingAfterMs(100);
+  ///
+  /// // assertion succeeds as the future is not completed after 50ms
+  /// assertThat(future).failsWithin(50, TimeUnit.MILLISECONDS)
+  ///                   .withThrowableOfType(TimeoutException.class)
+  ///                   .withMessage(null);
+  ///
+  /// // fails as the future is completed after within 200ms
+  /// assertThat(future).failsWithin(200, TimeUnit.MILLISECONDS);
+  /// ```
+  ///
+  /// @param timeout the maximum time to wait
+  /// @param unit the time unit
+  /// @return a new assertion instance on the future's exception.
+  /// @throws AssertionError if the actual `CompletableFuture` is `null`.
+  /// @throws AssertionError if the actual `CompletableFuture` succeeds within the given timeout.
+  /// @since 3.18.0
   public WithThrowable failsWithin(long timeout, TimeUnit unit) {
     return executeWithThrowableAssertionNavigation(() -> new WithThrowable(assertFailedWithin(timeout,
                                                                                               unit)));
@@ -659,29 +679,30 @@ public abstract class AbstractCompletableFutureAssert<SELF extends AbstractCompl
     return executeWithThrowableAssertionNavigation(() -> new WithThrowable(assertCompletedExceptionallyWithin(timeout)));
   }
 
-  /**
-   * Checks that the future completes exceptionally within the given time (by calling {@link Future#get(long, TimeUnit)})
-   * and returns the exception that caused the failure for further (exception) assertions.
-   * The exception can be {@link ExecutionException} or {@link CancellationException}.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> CompletableFuture&lt;Void&gt; completableFuture = futureThrowingExceptionAfterMs(100);
-   *
-   * // assertion fails as the future is not completed (neither successfully nor exceptionally) within 1 ms
-   * assertThat(completableFuture).completesExceptionallyWithin(Duration.ofMillis(1));
-   *
-   * // assertion succeeds as after a longer wait the future is completed with the expected exception
-   * assertThat(completableFuture).completesExceptionallyWithin(Duration.ofMillis(200))
-   *                              .withThrowableOfType(ExecutionException.class)
-   *                              .withMessageContaining("boom!");</code></pre>
-   *
-   * @param timeout the maximum time to wait
-   * @param unit    the timeout unit
-   * @return a new assertion instance on the future's exception.
-   * @throws AssertionError if the actual {@code CompletableFuture} is {@code null}.
-   * @throws AssertionError if the actual {@code CompletableFuture} succeeds or doesn't complete at all within the given timeout.
-   * @since 3.27.0
-   */
+  /// Checks that the future completes exceptionally within the given time (by calling
+  /// [java.util.concurrent.Future#get(long, TimeUnit)]) and returns the exception that caused the failure for further
+  /// (exception) assertions. The exception can be [ExecutionException] or [CancellationException].
+  ///
+  /// Examples:
+  /// ```java
+  /// CompletableFuture<Void> completableFuture = futureThrowingExceptionAfterMs(100);
+  ///
+  /// // assertion fails as the future is not completed (neither successfully nor exceptionally) within 1 ms
+  /// assertThat(completableFuture).completesExceptionallyWithin(Duration.ofMillis(1));
+  ///
+  /// // assertion succeeds as after a longer wait the future is completed with the expected exception
+  /// assertThat(completableFuture).completesExceptionallyWithin(Duration.ofMillis(200))
+  ///                              .withThrowableOfType(ExecutionException.class)
+  ///                              .withMessageContaining("boom!");
+  /// ```
+  ///
+  /// @param timeout the maximum time to wait
+  /// @param unit the timeout unit
+  /// @return a new assertion instance on the future's exception.
+  /// @throws AssertionError if the actual `CompletableFuture` is `null`.
+  /// @throws AssertionError if the actual `CompletableFuture` succeeds or doesn't complete at all within the given
+  ///           timeout.
+  /// @since 3.27.0
   public WithThrowable completesExceptionallyWithin(long timeout, TimeUnit unit) {
     return executeWithThrowableAssertionNavigation(() -> new WithThrowable(assertCompletedExceptionallyWithin(timeout,
                                                                                                               unit)));

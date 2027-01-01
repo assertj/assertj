@@ -28,9 +28,7 @@ import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.ArrayElementsAssertions;
 
-/**
- * Assertions for {@link AtomicLongArray} values.
- */
+/// Assertions for [AtomicLongArray] values.
 public class AtomicLongArrayAssert
     extends AbstractEnumerableAssert<AtomicLongArrayAssert, AtomicLongArray, Long> {
 
@@ -39,11 +37,9 @@ public class AtomicLongArrayAssert
 
   private long[] array;
 
-  /**
-   * Creates a new atomic long array assertion.
-   *
-   * @param actual the actual atomic long array
-   */
+  /// Creates a new atomic long array assertion.
+  ///
+  /// @param actual the actual atomic long array
   public AtomicLongArrayAssert(AtomicLongArray actual) {
     super(actual, AtomicLongArrayAssert.class);
     array = array(actual);

@@ -40,18 +40,14 @@ import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.internal.NumberType;
 
-/**
- * Assertions for {@link AtomicLong} values.
- */
+/// Assertions for [AtomicLong] values.
 public class AtomicLongAssert extends AbstractAssertWithComparator<AtomicLongAssert, AtomicLong> {
 
   private ComparisonStrategy valueComparisonStrategy = StandardComparisonStrategy.instance();
 
-  /**
-   * Creates a new atomic long assertion.
-   *
-   * @param actual the actual atomic long
-   */
+  /// Creates a new atomic long assertion.
+  ///
+  /// @param actual the actual atomic long
   public AtomicLongAssert(AtomicLong actual) {
     super(actual, AtomicLongAssert.class);
   }

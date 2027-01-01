@@ -25,11 +25,9 @@ import java.util.concurrent.Future;
 /// @param <RESULT> the type contained within the Future
 public class FutureAssert<RESULT> extends AbstractFutureAssert<FutureAssert<RESULT>, Future<RESULT>, RESULT> {
 
-  /**
-   * Creates a new future assertion.
-   *
-   * @param actual the actual future to verify
-   */
+  /// Creates a new future assertion.
+  ///
+  /// @param actual the actual future to verify
   protected FutureAssert(Future<RESULT> actual) {
     super(actual, FutureAssert.class);
   }

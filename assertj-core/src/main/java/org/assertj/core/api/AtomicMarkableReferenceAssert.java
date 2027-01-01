@@ -20,24 +20,19 @@ import static org.assertj.core.error.ShouldBeMarked.shouldNotBeMarked;
 
 import java.util.concurrent.atomic.AtomicMarkableReference;
 
-/**
- * Assertion methods for {@link AtomicMarkableReference}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(AtomicMarkableReference)}</code>.
- * </p>
- *
- * @param <VALUE> the reference value type
- * @author epeee
- * @since 2.7.0 / 3.7.0
- */
+/// Assertion methods for [AtomicMarkableReference]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(AtomicMarkableReference)].
+///
+/// @author epeee
+/// @param <VALUE> the reference value type
+/// @since 2.7.0 / 3.7.0
 public class AtomicMarkableReferenceAssert<VALUE>
     extends AbstractAtomicReferenceAssert<AtomicMarkableReferenceAssert<VALUE>, VALUE, AtomicMarkableReference<VALUE>> {
 
-  /**
-   * Creates a new atomic markable reference assertion.
-   *
-   * @param actual the actual atomic reference
-   */
+  /// Creates a new atomic markable reference assertion.
+  ///
+  /// @param actual the actual atomic reference
   public AtomicMarkableReferenceAssert(AtomicMarkableReference<VALUE> actual) {
     super(actual, AtomicMarkableReferenceAssert.class);
   }

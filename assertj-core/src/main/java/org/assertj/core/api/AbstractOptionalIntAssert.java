@@ -23,24 +23,19 @@ import java.util.OptionalInt;
 
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Assertions for {@link java.util.OptionalInt}.
- *
- * @param <SELF>  the "self" type of this assertion class.
- *
- * @author Jean-Christophe Gay
- * @author Alexander Bischof
- * @author Grzegorz Piwowarek
- */
+/// Assertions for [java.util.OptionalInt].
+///
+/// @author Jean-Christophe Gay
+/// @author Alexander Bischof
+/// @author Grzegorz Piwowarek
+/// @param <SELF> the "self" type of this assertion class.
 public abstract class AbstractOptionalIntAssert<SELF extends AbstractOptionalIntAssert<SELF>> extends
     AbstractAssertWithComparator<SELF, OptionalInt> {
 
-  /**
-   * Creates a new {@link OptionalInt} assertion.
-   *
-   * @param actual the actual optional to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [OptionalInt] assertion.
+  ///
+  /// @param actual the actual optional to verify
+  /// @param selfType the type of the concrete assertion
   @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
   protected AbstractOptionalIntAssert(OptionalInt actual, Class<?> selfType) {
     super(actual, selfType);

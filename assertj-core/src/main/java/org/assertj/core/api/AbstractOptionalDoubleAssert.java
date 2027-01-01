@@ -30,24 +30,19 @@ import org.assertj.core.data.Percentage;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.NumberType;
 
-/**
- * Assertions for {@link java.util.OptionalDouble}.
- *
- * @param <SELF>  the "self" type of this assertion class.
- *
- * @author Jean-Christophe Gay
- * @author Alexander Bischof
- * @author Grzegorz Piwowarek
- */
+/// Assertions for [java.util.OptionalDouble].
+///
+/// @author Jean-Christophe Gay
+/// @author Alexander Bischof
+/// @author Grzegorz Piwowarek
+/// @param <SELF> the "self" type of this assertion class.
 public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptionalDoubleAssert<SELF>>
     extends AbstractAssertWithComparator<SELF, OptionalDouble> {
 
-  /**
-   * Creates a new {@link OptionalDouble} assertion.
-   *
-   * @param actual the actual optional to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [OptionalDouble] assertion.
+  ///
+  /// @param actual the actual optional to verify
+  /// @param selfType the type of the concrete assertion
   @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
   protected AbstractOptionalDoubleAssert(OptionalDouble actual, Class<?> selfType) {
     super(actual, selfType);
@@ -133,26 +128,26 @@ public abstract class AbstractOptionalDoubleAssert<SELF extends AbstractOptional
     return isPresent();
   }
 
-  /**
-   * Verifies that the actual {@link java.util.OptionalDouble} has the value in argument. The check is consistent
-   * with {@link java.util.OptionalDouble#equals(Object)} since 3.26.0.
-   * <pre><code class='java'> // assertions succeed:
-   * assertThat(OptionalDouble.of(8.0)).hasValue(8.0);
-   * assertThat(OptionalDouble.of(8.0)).hasValue(Double.valueOf(8.0));
-   * assertThat(OptionalDouble.of(Double.NaN)).hasValue(Double.NaN);
-   * assertThat(OptionalDouble.of(Double.POSITIVE_INFINITY)).hasValue(Double.POSITIVE_INFINITY);
-   * assertThat(OptionalDouble.of(Double.NEGATIVE_INFINITY)).hasValue(Double.NEGATIVE_INFINITY);
-   *
-   * // assertions fail:
-   * assertThat(OptionalDouble.empty()).hasValue(8.0);
-   * assertThat(OptionalDouble.of(7)).hasValue(8.0);</code></pre>
-   *
-   * @param expectedValue the expected value inside the {@link java.util.OptionalDouble}.
-   * @return this assertion object.
-   * @throws java.lang.AssertionError if actual value is empty.
-   * @throws java.lang.AssertionError if actual is null.
-   * @throws java.lang.AssertionError if actual does not have the expected value.
-   */
+  /// Verifies that the actual [java.util.OptionalDouble] has the value in argument. The check is consistent
+  /// with [java.util.OptionalDouble#equals(Object)] since 3.26.0.
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat(OptionalDouble.of(8.0)).hasValue(8.0);
+  /// assertThat(OptionalDouble.of(8.0)).hasValue(Double.valueOf(8.0));
+  /// assertThat(OptionalDouble.of(Double.NaN)).hasValue(Double.NaN);
+  /// assertThat(OptionalDouble.of(Double.POSITIVE_INFINITY)).hasValue(Double.POSITIVE_INFINITY);
+  /// assertThat(OptionalDouble.of(Double.NEGATIVE_INFINITY)).hasValue(Double.NEGATIVE_INFINITY);
+  ///
+  /// // assertions fail:
+  /// assertThat(OptionalDouble.empty()).hasValue(8.0);
+  /// assertThat(OptionalDouble.of(7)).hasValue(8.0);
+  /// ```
+  ///
+  /// @param expectedValue the expected value inside the [java.util.OptionalDouble].
+  /// @return this assertion object.
+  /// @throws java.lang.AssertionError if actual value is empty.
+  /// @throws java.lang.AssertionError if actual is null.
+  /// @throws java.lang.AssertionError if actual does not have the expected value.
   public SELF hasValue(double expectedValue) {
     return executeAssertion(() -> {
       isNotNull();

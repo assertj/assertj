@@ -23,24 +23,19 @@ import java.util.OptionalLong;
 
 import org.assertj.core.error.AssertionErrorCreator;
 
-/**
- * Assertions for {@link java.util.OptionalLong}.
- *
- * @param <SELF>  the "self" type of this assertion class.
- *
- * @author Jean-Christophe Gay
- * @author Alexander Bischof
- * @author Grzegorz Piwowarek
- */
+/// Assertions for [java.util.OptionalLong].
+///
+/// @author Jean-Christophe Gay
+/// @author Alexander Bischof
+/// @author Grzegorz Piwowarek
+/// @param <SELF> the "self" type of this assertion class.
 public abstract class AbstractOptionalLongAssert<SELF extends AbstractOptionalLongAssert<SELF>> extends
     AbstractAssertWithComparator<SELF, OptionalLong> {
 
-  /**
-   * Creates a new {@link OptionalLong} assertion.
-   *
-   * @param actual the actual optional to verify
-   * @param selfType the type of the concrete assertion
-   */
+  /// Creates a new [OptionalLong] assertion.
+  ///
+  /// @param actual the actual optional to verify
+  /// @param selfType the type of the concrete assertion
   @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
   protected AbstractOptionalLongAssert(OptionalLong actual, Class<?> selfType) {
     super(actual, selfType);

@@ -40,18 +40,14 @@ import org.assertj.core.data.Offset;
 import org.assertj.core.data.Percentage;
 import org.assertj.core.internal.NumberType;
 
-/**
- * Assertions for {@link AtomicInteger} values.
- */
+/// Assertions for [AtomicInteger] values.
 public class AtomicIntegerAssert extends AbstractAssertWithComparator<AtomicIntegerAssert, AtomicInteger> {
 
   private ComparisonStrategy valueComparisonStrategy = StandardComparisonStrategy.instance();
 
-  /**
-   * Creates a new atomic integer assertion.
-   *
-   * @param actual the actual atomic integer
-   */
+  /// Creates a new atomic integer assertion.
+  ///
+  /// @param actual the actual atomic integer
   public AtomicIntegerAssert(AtomicInteger actual) {
     super(actual, AtomicIntegerAssert.class);
   }

@@ -28,9 +28,7 @@ import org.assertj.core.data.Index;
 import org.assertj.core.error.AssertionErrorCreator;
 import org.assertj.core.internal.ArrayElementsAssertions;
 
-/**
- * Assertions for {@link AtomicIntegerArray} values.
- */
+/// Assertions for [AtomicIntegerArray] values.
 public class AtomicIntegerArrayAssert
     extends AbstractEnumerableAssert<AtomicIntegerArrayAssert, AtomicIntegerArray, Integer> {
 
@@ -39,11 +37,9 @@ public class AtomicIntegerArrayAssert
 
   private int[] array;
 
-  /**
-   * Creates a new atomic integer array assertion.
-   *
-   * @param actual the actual atomic integer array
-   */
+  /// Creates a new atomic integer array assertion.
+  ///
+  /// @param actual the actual atomic integer array
   public AtomicIntegerArrayAssert(AtomicIntegerArray actual) {
     super(actual, AtomicIntegerArrayAssert.class);
     array = array(actual);

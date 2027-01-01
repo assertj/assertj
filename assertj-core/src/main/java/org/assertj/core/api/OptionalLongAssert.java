@@ -23,11 +23,9 @@ import java.util.OptionalLong;
 /// @author Alexander Bischof
 public class OptionalLongAssert extends AbstractOptionalLongAssert<OptionalLongAssert> {
 
-  /**
-   * Creates a new optional long assertion.
-   *
-   * @param actual the actual optional to verify
-   */
+  /// Creates a new optional long assertion.
+  ///
+  /// @param actual the actual optional to verify
   protected OptionalLongAssert(OptionalLong actual) {
     super(actual, OptionalLongAssert.class);
   }
