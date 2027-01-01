@@ -1279,290 +1279,233 @@ public interface BDDSoftAssertionsProvider extends SoftAssertionsProvider {
     return thenExceptionOfType(IndexOutOfBoundsException.class);
   }
 
-  /**
-   * Creates a new, proxied instance of a {@link PathAssert}
-   *
-   * @param actual the path
-   * @return the created assertion object
-   */
+  /// Creates a new, proxied instance of a [PathAssert]
+  ///
+  /// @param actual the path
+  /// @return the created assertion object
   default PathAssert then(Path actual) {
     return (PathAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of {@link PathAssert}
-   * <p>
-   * Use this over {@link #then(Path)} in case of ambiguous method resolution when the object under test 
-   * implements several interfaces Assertj provides <code>then</code> for. 
-   *
-   * @param actual the path to test
-   * @return the created assertion object
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [PathAssert]
+  ///
+  /// Use this over [#then(Path)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param actual the path to test
+  /// @return the created assertion object
+  /// @since 3.23.0
   default AbstractPathAssert<?> thenPath(Path actual) {
     return then(actual);
   }
 
-  /**
-   * Create assertion for {@link Optional}.
-   *
-   * @param actual the actual value.
-   * @param <VALUE> the type of the value contained in the {@link Optional}.
-   *
-   * @return the created assertion object.
-   */
+  /// Create assertion for [Optional].
+  ///
+  /// @param actual the actual value.
+  /// @param <VALUE> the type of the value contained in the [Optional].
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default <VALUE> OptionalAssert<VALUE> then(Optional<VALUE> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link java.util.OptionalDouble}.
-   *
-   * @param actual the actual value.
-   *
-   * @return the created assertion object.
-   */
+  /// Create assertion for [java.util.OptionalDouble].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default OptionalDoubleAssert then(OptionalDouble actual) {
     return (OptionalDoubleAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link java.util.OptionalInt}.
-   *
-   * @param actual the actual value.
-   *
-   * @return the created assertion object.
-   */
+  /// Create assertion for [java.util.OptionalInt].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default OptionalIntAssert then(OptionalInt actual) {
     return (OptionalIntAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link java.util.OptionalLong}.
-   *
-   * @param actual the actual value.
-   *
-   * @return the created assertion object.
-   */
+  /// Create assertion for [java.util.OptionalLong].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default OptionalLongAssert then(OptionalLong actual) {
     return (OptionalLongAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link java.util.regex.Matcher}.
-   *
-   * @param actual the actual matcher
-   *
-   * @return the created assertion object.
-   */
+  /// Create assertion for [java.util.regex.Matcher].
+  ///
+  /// @param actual the actual matcher
+  /// @return the created assertion object.
   @CheckReturnValue
   default MatcherAssert then(Matcher actual) {
     return (MatcherAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-  * Creates a new instance of <code>{@link TemporalAssert}</code>.
-  *
-  * @param actual the actual value.
-  * @return the created assertion object.
-  * @since 3.26.1
-  */
+  /// Creates a new instance of [TemporalAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.26.1
   default TemporalAssert thenTemporal(Temporal actual) {
     return soft(Assertions.assertThatTemporal(actual));
   }
 
-  /**
-  * Creates a new instance of <code>{@link LocalDateAssert}</code>.
-  *
-  * @param actual the actual value.
-  * @return the created assertion object.
-  */
+  /// Creates a new instance of [LocalDateAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default LocalDateAssert then(LocalDate actual) {
     return (LocalDateAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link YearMonthAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.26.0
-   */
+  /// Creates a new instance of [YearMonthAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.26.0
   default YearMonthAssert then(YearMonth actual) {
     return (YearMonthAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link LocalDateTimeAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [LocalDateTimeAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default LocalDateTimeAssert then(LocalDateTime actual) {
     return (LocalDateTimeAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ZonedDateTimeAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [ZonedDateTimeAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default ZonedDateTimeAssert then(ZonedDateTime actual) {
     return (ZonedDateTimeAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link LocalTimeAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [LocalTimeAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default LocalTimeAssert then(LocalTime actual) {
     return (LocalTimeAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link OffsetTimeAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [OffsetTimeAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default OffsetTimeAssert then(OffsetTime actual) {
     return (OffsetTimeAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link OffsetDateTimeAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   */
+  /// Creates a new instance of [OffsetDateTimeAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
   default OffsetDateTimeAssert then(OffsetDateTime actual) {
     return (OffsetDateTimeAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link InstantAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.7.0
-   */
+  /// Creates a new instance of [InstantAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.7.0
   default InstantAssert then(Instant actual) {
     return (InstantAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link DurationAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.15.0
-   */
+  /// Creates a new instance of [DurationAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.15.0
   default DurationAssert then(Duration actual) {
     return (DurationAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link PeriodAssert}</code>.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [PeriodAssert].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   default PeriodAssert then(Period actual) {
     return (PeriodAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link java.util.concurrent.CompletableFuture}.
-   *
-   * @param actual the actual value.
-   * @param <RESULT> the type of the value contained in the {@link java.util.concurrent.CompletableFuture}.
-   *
-   * @return the created assertion object.
-   */
+  /// Create assertion for [java.util.concurrent.CompletableFuture].
+  ///
+  /// @param actual the actual value.
+  /// @param <RESULT> the type of the value contained in the [java.util.concurrent.CompletableFuture].
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default <RESULT> CompletableFutureAssert<RESULT> then(CompletableFuture<RESULT> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link java.util.concurrent.CompletionStage} by converting it to a {@link CompletableFuture} and returning a {@link CompletableFutureAssert}.
-   * <p>
-   * If the given {@link java.util.concurrent.CompletionStage} is null, the {@link CompletableFuture} in the returned {@link CompletableFutureAssert} will also be null.
-   *
-   * @param actual the actual value.
-   * @param <RESULT> the type of the value contained in the {@link java.util.concurrent.CompletionStage}.
-   *
-   * @return the created assertion object.
-   */
+  /// Create assertion for [java.util.concurrent.CompletionStage] by converting it to a [CompletableFuture] and
+  /// returning a [CompletableFutureAssert].
+  ///
+  /// If the given [java.util.concurrent.CompletionStage] is null, the [CompletableFuture] in the returned
+  /// [CompletableFutureAssert] will also be null.
+  ///
+  /// @param actual the actual value.
+  /// @param <RESULT> the type of the value contained in the [java.util.concurrent.CompletionStage].
+  /// @return the created assertion object.
   @SuppressWarnings("unchecked")
   default <RESULT> CompletableFutureAssert<RESULT> then(CompletionStage<RESULT> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link Predicate}.
-   *
-   * @param actual the actual value.
-   * @param <T> the type of the value contained in the {@link Predicate}.
-   *
-   * @return the created assertion object.
-   *
-   * @since 3.5.0
-   */
+  /// Create assertion for [Predicate].
+  ///
+  /// @param actual the actual value.
+  /// @param <T> the type of the value contained in the [Predicate].
+  /// @return the created assertion object.
+  /// @since 3.5.0
   @SuppressWarnings("unchecked")
   default <T> PredicateAssert<T> then(Predicate<T> actual) {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link Predicate}.
-   * <p>
-   * Use this over {@link #then(Predicate)} in case of ambiguous method resolution when the object under test 
-   * implements several interfaces Assertj provides <code>then</code> for. 
-   *
-   * @param actual the actual value.
-   * @param <T> the type of the value contained in the {@link Predicate}.
-   * @return the created assertion object.
-   * @since 3.23.0
-   */
+  /// Create assertion for [Predicate].
+  ///
+  /// Use this over [#then(Predicate)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `then` for.
+  ///
+  /// @param actual the actual value.
+  /// @param <T> the type of the value contained in the [Predicate].
+  /// @return the created assertion object.
+  /// @since 3.23.0
   default <T> PredicateAssert<T> thenPredicate(Predicate<T> actual) {
     return then(actual);
   }
 
-  /**
-   * Create assertion for {@link IntPredicate}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.5.0
-   */
+  /// Create assertion for [IntPredicate].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.5.0
   default IntPredicateAssert then(IntPredicate actual) {
     return (IntPredicateAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link DoublePredicate}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.5.0
-   */
+  /// Create assertion for [DoublePredicate].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.5.0
   default DoublePredicateAssert then(DoublePredicate actual) {
     return (DoublePredicateAssert) soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link DoublePredicate}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.5.0
-   */
+  /// Create assertion for [DoublePredicate].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.5.0
   default LongPredicateAssert then(LongPredicate actual) {
     return (LongPredicateAssert) soft(Assertions.assertThat(actual));
   }
@@ -1648,14 +1591,12 @@ public interface BDDSoftAssertionsProvider extends SoftAssertionsProvider {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Creates a new instance of <code>{@link SpliteratorAssert}</code> from the given {@link Spliterator}.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual {@link Spliterator} value.
-   * @return the created assertion object.
-   * @since 3.14.0
-   */
+  /// Creates a new instance of [SpliteratorAssert] from the given [Spliterator].
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual [Spliterator] value.
+  /// @return the created assertion object.
+  /// @since 3.14.0
   @SuppressWarnings("unchecked")
   default <ELEMENT> SpliteratorAssert<ELEMENT> then(Spliterator<ELEMENT> actual) {
     return soft(Assertions.assertThat(actual));
@@ -1673,13 +1614,11 @@ public interface BDDSoftAssertionsProvider extends SoftAssertionsProvider {
     return soft(Assertions.assertThat(actual));
   }
 
-  /**
-   * Create assertion for {@link LongAdder}.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.16.0
-   */
+  /// Create assertion for [LongAdder].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.16.0
   default LongAdderAssert then(LongAdder actual) {
     return (LongAdderAssert) soft(Assertions.assertThat(actual));
   }

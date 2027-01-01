@@ -20,13 +20,11 @@ import java.util.function.Consumer;
 
 import org.opentest4j.MultipleFailuresError;
 
-/**
- * Parent interface for soft assertion implementations.
- *
- * @author Fr Jeremy Krieg
- * @see AbstractSoftAssertions
- * @see SoftAssertions
- */
+/// Parent interface for soft assertion implementations.
+///
+/// @author Fr Jeremy Krieg
+/// @see AbstractSoftAssertions
+/// @see SoftAssertions
 public interface SoftAssertionsProvider extends AssertionErrorCollector {
 
   /** Operation that may throw an exception. */
@@ -92,33 +90,30 @@ public interface SoftAssertionsProvider extends AssertionErrorCollector {
     return assertion;
   }
 
-  /**
-   * Verifies that no soft assertions have failed.
-   *
-   * @throws MultipleFailuresError if possible or SoftAssertionError if any proxied assertion objects threw an {@link AssertionError}
-   */
+  /// Verifies that no soft assertions have failed.
+  ///
+  /// @throws org.opentest4j.MultipleFailuresError if possible or SoftAssertionError if any proxied assertion objects
+  ///           threw an [AssertionError]
   void assertAll();
 
-  /**
-   * Add all errors of <code>collector</code> argument to current <code>{@link SoftAssertionsProvider}</code> instance.
-   *
-   * @param collector the <code>{@link AssertionErrorCollector}</code> error source
-   */
+  /// Add all errors of `collector` argument to current [SoftAssertionsProvider] instance.
+  ///
+  /// @param collector the [AssertionErrorCollector] error source
   default void assertAlso(AssertionErrorCollector collector) {
     collector.assertionErrorsCollected().forEach(this::collectAssertionError);
   }
 
-  /**
-   * Catch and collect assertion errors coming from standard and <b>custom</b> assertions.
-   * <p>
-   * Example :
-   * <pre><code class='java'> SoftAssertions softly = new SoftAssertions();
-   * softly.check(() -&gt; Assertions.assertThat(…).…);
-   * softly.check(() -&gt; CustomAssertions.assertThat(…).…);
-   * softly.assertAll(); </code></pre>
-   *
-   * @param assertion an assertion call.
-   */
+  /// Catch and collect assertion errors coming from standard and **custom** assertions.
+  ///
+  /// Example :
+  /// ```java
+  /// SoftAssertions softly = new SoftAssertions();
+  /// softly.check(() -> Assertions.assertThat(…).…);
+  /// softly.check(() -> CustomAssertions.assertThat(…).…);
+  /// softly.assertAll();
+  /// ```
+  ///
+  /// @param assertion an assertion call.
   default void check(ThrowingRunnable assertion) {
     try {
       assertion.run();

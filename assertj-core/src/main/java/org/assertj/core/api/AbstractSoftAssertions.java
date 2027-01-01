@@ -61,14 +61,14 @@ public abstract class AbstractSoftAssertions extends DefaultAssertionErrorCollec
     return null;
   }
 
-  /**
-   * Fails with an empty message to be used in code like:
-   * <pre><code class='java'> doSomething(optional.orElseGet(() -> softly.fail()));</code></pre>
-   *
-   * @param <T> dummy return value type
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> softly.fail()));}.
-   * @since 3.26.0
-   */
+  /// Fails with an empty message to be used in code like:
+  /// ```java
+  /// doSomething(optional.orElseGet(() -> softly.fail()));
+  /// ```
+  ///
+  /// @param <T> dummy return value type
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> softly.fail()));`.
+  /// @since 3.26.0
   @CanIgnoreReturnValue
   @Contract(" -> fail")
   public <T> T fail() {

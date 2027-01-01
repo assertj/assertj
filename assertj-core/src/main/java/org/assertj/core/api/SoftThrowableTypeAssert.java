@@ -28,12 +28,10 @@ public class SoftThrowableTypeAssert<T extends Throwable> extends ThrowableTypeA
 
   private final SoftAssertionsProvider softAssertionsProvider;
 
-  /**
-   * Default constructor.
-   *
-   * @param throwableType class representing the target (expected) exception
-   * @param softAssertionsProvider the soft assertion instance used later on to proxy {@link ThrowableAssert}
-   */
+  /// Default constructor.
+  ///
+  /// @param throwableType class representing the target (expected) exception
+  /// @param softAssertionsProvider the soft assertion instance used later on to proxy [ThrowableAssert]
   public SoftThrowableTypeAssert(final Class<? extends T> throwableType, SoftAssertionsProvider softAssertionsProvider) {
     super(throwableType);
     this.softAssertionsProvider = softAssertionsProvider;
