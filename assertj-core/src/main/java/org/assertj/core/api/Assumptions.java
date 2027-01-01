@@ -99,17 +99,14 @@ import net.bytebuddy.implementation.bind.annotation.RuntimeType;
 import net.bytebuddy.implementation.bind.annotation.SuperCall;
 import net.bytebuddy.implementation.bind.annotation.This;
 
-/**
- * Entry point for assumption methods for different types, which allow to skip test execution on failed assumptions.
- * @since 2.9.0 / 3.9.0
- */
+/// Entry point for assumption methods for different types, which allow to skip test execution on failed assumptions.
+///
+/// @since 2.9.0 / 3.9.0
 @CheckReturnValue
 public class Assumptions {
 
-  /**
-   * This NamingStrategy takes the original class's name and adds a suffix to distinguish it.
-   * The default is ByteBuddy but for debugging purposes, it makes sense to add AssertJ as a name.
-   */
+  /// This NamingStrategy takes the original class's name and adds a suffix to distinguish it.
+  /// The default is ByteBuddy but for debugging purposes, it makes sense to add AssertJ as a name.
   private static final ByteBuddy BYTE_BUDDY = new ByteBuddy().with(TypeValidation.DISABLED)
                                                              .with(new AuxiliaryType.NamingStrategy.SuffixingRandom("Assertj$Assumptions"));
 
@@ -133,990 +130,819 @@ public class Assumptions {
     }
   }
 
-  /**
-   * Creates a new instance of <code>{@link ObjectAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @param <T> the type of the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [ObjectAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @param <T> the type of the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <T> ObjectAssert<T> assumeThat(T actual) {
     return asAssumption(ObjectAssert.class, Object.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link StringAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [StringAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractStringAssert<?> assumeThat(String actual) {
     return asAssumption(StringAssert.class, String.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link BigDecimalAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [BigDecimalAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractBigDecimalAssert<?> assumeThat(BigDecimal actual) {
     return asAssumption(BigDecimalAssert.class, BigDecimal.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link BigIntegerAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [BigIntegerAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractBigIntegerAssert<?> assumeThat(BigInteger actual) {
     return asAssumption(BigIntegerAssert.class, BigInteger.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link UriAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [UriAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractUriAssert<?> assumeThat(URI actual) {
     return asAssumption(UriAssert.class, URI.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link UrlAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [UrlAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractUrlAssert<?> assumeThat(URL actual) {
     return asAssumption(UrlAssert.class, URL.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link BooleanAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [BooleanAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractBooleanAssert<?> assumeThat(boolean actual) {
     return asAssumption(BooleanAssert.class, Boolean.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link BooleanAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [BooleanAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractBooleanAssert<?> assumeThat(Boolean actual) {
     return asAssumption(BooleanAssert.class, Boolean.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link BooleanArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [BooleanArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractBooleanArrayAssert<?> assumeThat(boolean[] actual) {
     return asAssumption(BooleanArrayAssert.class, boolean[].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link Boolean2DArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Boolean2DArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.17.0
   public static Boolean2DArrayAssert assumeThat(boolean[][] actual) {
     return asAssumption(Boolean2DArrayAssert.class, boolean[][].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ByteAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [ByteAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractByteAssert<?> assumeThat(byte actual) {
     return asAssumption(ByteAssert.class, Byte.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ByteAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [ByteAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractByteAssert<?> assumeThat(Byte actual) {
     return asAssumption(ByteAssert.class, Byte.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ByteArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [ByteArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractByteArrayAssert<?> assumeThat(byte[] actual) {
     return asAssumption(ByteArrayAssert.class, byte[].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link Byte2DArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Byte2DArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.17.0
   public static Byte2DArrayAssert assumeThat(byte[][] actual) {
     return asAssumption(Byte2DArrayAssert.class, byte[][].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharacterAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [CharacterAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractCharacterAssert<?> assumeThat(char actual) {
     return asAssumption(CharacterAssert.class, Character.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharacterAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [CharacterAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractCharacterAssert<?> assumeThat(Character actual) {
     return asAssumption(CharacterAssert.class, Character.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [CharArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractCharArrayAssert<?> assumeThat(char[] actual) {
     return asAssumption(CharArrayAssert.class, char[].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link Char2DArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Char2DArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.17.0
   public static Char2DArrayAssert assumeThat(char[][] actual) {
     return asAssumption(Char2DArrayAssert.class, char[][].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharSequenceAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [CharSequenceAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractCharSequenceAssert<?, ? extends CharSequence> assumeThat(CharSequence actual) {
     return asAssumption(CharSequenceAssert.class, CharSequence.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharSequenceAssert}</code> assumption.
-   * <p>
-   * Use this over {@link #assumeThat(CharSequence)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assumeThat</code> for.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.25.0
-   */
+  /// Creates a new instance of [CharSequenceAssert] assumption.
+  ///
+  /// Use this over [#assumeThat(CharSequence)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assumeThat` for.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.25.0
   public static AbstractCharSequenceAssert<?, ? extends CharSequence> assumeThatCharSequence(CharSequence actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharSequenceAssert}</code> assumption from a {@link StringBuilder}.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.11.0
-   */
+  /// Creates a new instance of [CharSequenceAssert] assumption from a [StringBuilder].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.11.0
   public static AbstractCharSequenceAssert<?, ? extends CharSequence> assumeThat(StringBuilder actual) {
     return asAssumption(CharSequenceAssert.class, CharSequence.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link CharSequenceAssert}</code> assumption from a {@link StringBuffer}.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.11.0
-   */
+  /// Creates a new instance of [CharSequenceAssert] assumption from a [StringBuffer].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.11.0
   public static AbstractCharSequenceAssert<?, ? extends CharSequence> assumeThat(StringBuffer actual) {
     return asAssumption(CharSequenceAssert.class, CharSequence.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ShortAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [ShortAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractShortAssert<?> assumeThat(short actual) {
     return asAssumption(ShortAssert.class, Short.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ShortAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [ShortAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractShortAssert<?> assumeThat(Short actual) {
     return asAssumption(ShortAssert.class, Short.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ShortArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [ShortArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractShortArrayAssert<?> assumeThat(short[] actual) {
     return asAssumption(ShortArrayAssert.class, short[].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link Short2DArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Short2DArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.17.0
   public static Short2DArrayAssert assumeThat(short[][] actual) {
     return asAssumption(Short2DArrayAssert.class, short[][].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link IntegerAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [IntegerAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractIntegerAssert<?> assumeThat(int actual) {
     return asAssumption(IntegerAssert.class, Integer.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link IntegerAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [IntegerAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractIntegerAssert<?> assumeThat(Integer actual) {
     return asAssumption(IntegerAssert.class, Integer.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link IntArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [IntArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractIntArrayAssert<?> assumeThat(int[] actual) {
     return asAssumption(IntArrayAssert.class, int[].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link Int2DArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Int2DArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.17.0
   public static Int2DArrayAssert assumeThat(int[][] actual) {
     return asAssumption(Int2DArrayAssert.class, int[][].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link LongAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [LongAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractLongAssert<?> assumeThat(long actual) {
     return asAssumption(LongAssert.class, Long.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link LongAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [LongAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractLongAssert<?> assumeThat(Long actual) {
     return asAssumption(LongAssert.class, Long.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link LongArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [LongArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractLongArrayAssert<?> assumeThat(long[] actual) {
     return asAssumption(LongArrayAssert.class, long[].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link Long2DArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Long2DArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.17.0
   public static Long2DArrayAssert assumeThat(long[][] actual) {
     return asAssumption(Long2DArrayAssert.class, long[][].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link FloatAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [FloatAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractFloatAssert<?> assumeThat(float actual) {
     return asAssumption(FloatAssert.class, Float.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link FloatAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [FloatAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractFloatAssert<?> assumeThat(Float actual) {
     return asAssumption(FloatAssert.class, Float.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link FloatArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [FloatArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractFloatArrayAssert<?> assumeThat(float[] actual) {
     return asAssumption(FloatArrayAssert.class, float[].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link Float2DArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Float2DArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.17.0
   public static Float2DArrayAssert assumeThat(float[][] actual) {
     return asAssumption(Float2DArrayAssert.class, float[][].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link DoubleAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [DoubleAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractDoubleAssert<?> assumeThat(double actual) {
     return asAssumption(DoubleAssert.class, Double.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link DoubleAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [DoubleAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractDoubleAssert<?> assumeThat(Double actual) {
     return asAssumption(DoubleAssert.class, Double.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link DoubleArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [DoubleArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractDoubleArrayAssert<?> assumeThat(double[] actual) {
     return asAssumption(DoubleArrayAssert.class, double[].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link Double2DArrayAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Double2DArrayAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.17.0
   public static Double2DArrayAssert assumeThat(double[][] actual) {
     return asAssumption(Double2DArrayAssert.class, double[][].class, actual);
   }
 
-  /**
-   * Create assumption for {@link AtomicBoolean}.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Create assumption for [AtomicBoolean].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AtomicBooleanAssert assumeThat(AtomicBoolean actual) {
     return asAssumption(AtomicBooleanAssert.class, AtomicBoolean.class, actual);
   }
 
-  /**
-   * Create assumption for {@link AtomicInteger}.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Create assumption for [AtomicInteger].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AtomicIntegerAssert assumeThat(AtomicInteger actual) {
     return asAssumption(AtomicIntegerAssert.class, AtomicInteger.class, actual);
   }
 
-  /**
-   * Creates int[] assumption for {@link AtomicIntegerArray}.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates int[] assumption for [AtomicIntegerArray].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AtomicIntegerArrayAssert assumeThat(AtomicIntegerArray actual) {
     return asAssumption(AtomicIntegerArrayAssert.class, AtomicIntegerArray.class, actual);
   }
 
-  /**
-   * Create assumption for {@link AtomicIntegerFieldUpdater}.
-   *
-   * @param actual the actual value.
-   * @param <OBJECT> the type of the object holding the updatable field.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Create assumption for [AtomicIntegerFieldUpdater].
+  ///
+  /// @param actual the actual value.
+  /// @param <OBJECT> the type of the object holding the updatable field.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <OBJECT> AtomicIntegerFieldUpdaterAssert<OBJECT> assumeThat(AtomicIntegerFieldUpdater<OBJECT> actual) {
     return asAssumption(AtomicIntegerFieldUpdaterAssert.class, AtomicIntegerFieldUpdater.class, actual);
   }
 
-  /**
-   * Create assumption for {@link LongAdder}.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.16.0
-   */
+  /// Create assumption for [LongAdder].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.16.0
   public static LongAdderAssert assumeThat(LongAdder actual) {
     return asAssumption(LongAdderAssert.class, LongAdder.class, actual);
   }
 
-  /**
-   * Create assumption for {@link AtomicLong}.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Create assumption for [AtomicLong].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AtomicLongAssert assumeThat(AtomicLong actual) {
     return asAssumption(AtomicLongAssert.class, AtomicLong.class, actual);
   }
 
-  /**
-   * Create assumption for {@link AtomicLongArray}.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Create assumption for [AtomicLongArray].
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AtomicLongArrayAssert assumeThat(AtomicLongArray actual) {
     return asAssumption(AtomicLongArrayAssert.class, AtomicLongArray.class, actual);
   }
 
-  /**
-   * Create assumption for {@link AtomicLongFieldUpdater}.
-   *
-   * @param actual the actual value.
-   * @param <OBJECT> the type of the object holding the updatable field.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Create assumption for [AtomicLongFieldUpdater].
+  ///
+  /// @param actual the actual value.
+  /// @param <OBJECT> the type of the object holding the updatable field.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <OBJECT> AtomicLongFieldUpdaterAssert<OBJECT> assumeThat(AtomicLongFieldUpdater<OBJECT> actual) {
     return asAssumption(AtomicLongFieldUpdaterAssert.class, AtomicLongFieldUpdater.class, actual);
   }
 
-  /**
-   * Create assumption for {@link AtomicReference}.
-   *
-   * @param actual the actual value.
-   * @param <VALUE> the type of the value contained in the {@link AtomicReference}.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Create assumption for [AtomicReference].
+  ///
+  /// @param actual the actual value.
+  /// @param <VALUE> the type of the value contained in the [AtomicReference].
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <VALUE> AtomicReferenceAssert<VALUE> assumeThat(AtomicReference<VALUE> actual) {
     return asAssumption(AtomicReferenceAssert.class, AtomicReference.class, actual);
   }
 
-  /**
-   * Create assumption for {@link AtomicReferenceArray}.
-   *
-   * @param actual the actual value.
-   * @param <ELEMENT> the type of the value contained in the {@link AtomicReferenceArray}.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Create assumption for [AtomicReferenceArray].
+  ///
+  /// @param actual the actual value.
+  /// @param <ELEMENT> the type of the value contained in the [AtomicReferenceArray].
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <ELEMENT> AtomicReferenceArrayAssert<ELEMENT> assumeThat(AtomicReferenceArray<ELEMENT> actual) {
     return asAssumption(AtomicReferenceArrayAssert.class, AtomicReferenceArray.class, actual);
   }
 
-  /**
-   * Create assumption for {@link AtomicReferenceFieldUpdater}.
-   *
-   * @param actual the actual value.
-   * @param <FIELD> the type of the field which gets updated by the {@link AtomicReferenceFieldUpdater}.
-   * @param <OBJECT> the type of the object holding the updatable field.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Create assumption for [AtomicReferenceFieldUpdater].
+  ///
+  /// @param actual the actual value.
+  /// @param <FIELD> the type of the field which gets updated by the [AtomicReferenceFieldUpdater].
+  /// @param <OBJECT> the type of the object holding the updatable field.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <FIELD, OBJECT> AtomicReferenceFieldUpdaterAssert<FIELD, OBJECT> assumeThat(
                                                                                             AtomicReferenceFieldUpdater<OBJECT, FIELD> actual) {
     return asAssumption(AtomicReferenceFieldUpdaterAssert.class, AtomicReferenceFieldUpdater.class, actual);
   }
 
-  /**
-   * Create assumption for {@link AtomicMarkableReference}.
-   *
-   * @param actual the actual value.
-   * @param <VALUE> the type of the value contained in the {@link AtomicMarkableReference}.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Create assumption for [AtomicMarkableReference].
+  ///
+  /// @param actual the actual value.
+  /// @param <VALUE> the type of the value contained in the [AtomicMarkableReference].
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <VALUE> AtomicMarkableReferenceAssert<VALUE> assumeThat(AtomicMarkableReference<VALUE> actual) {
     return asAssumption(AtomicMarkableReferenceAssert.class, AtomicMarkableReference.class, actual);
   }
 
-  /**
-   * Create assumption for {@link AtomicStampedReference}.
-   *
-   * @param actual the actual value.
-   * @param <VALUE> the type of the value contained in the {@link AtomicStampedReference}.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Create assumption for [AtomicStampedReference].
+  ///
+  /// @param actual the actual value.
+  /// @param <VALUE> the type of the value contained in the [AtomicStampedReference].
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <VALUE> AtomicStampedReferenceAssert<VALUE> assumeThat(AtomicStampedReference<VALUE> actual) {
     return asAssumption(AtomicStampedReferenceAssert.class, AtomicStampedReference.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ClassAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [ClassAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static ClassAssert assumeThat(Class<?> actual) {
     return asAssumption(ClassAssert.class, Class.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link DateAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [DateAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractDateAssert<?> assumeThat(Date actual) {
     return asAssumption(DateAssert.class, Date.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link FileAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [FileAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractFileAssert<?> assumeThat(File actual) {
     return asAssumption(FileAssert.class, File.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link PathAssert} assumption.
-   *
-   * @param actual the path to test
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [PathAssert] assumption.
+  ///
+  /// @param actual the path to test
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractPathAssert<?> assumeThat(Path actual) {
     return asAssumption(PathAssert.class, Path.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link PathAssert}</code> assumption.
-   * <p>
-   * Use this over {@link #assumeThat(Path)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assumeThat</code> for.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [PathAssert] assumption.
+  ///
+  /// Use this over [#assumeThat(Path)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assumeThat` for.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static AbstractPathAssert<?> assumeThatPath(Path actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link InputStreamAssert}</code> assumption.
-   *
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [InputStreamAssert] assumption.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   public static AbstractInputStreamAssert<?, ? extends InputStream> assumeThat(InputStream actual) {
     return asAssumption(InputStreamAssert.class, InputStream.class, actual);
   }
 
-  /**
-   * Create assertion for {@link FutureAssert} assumption.
-   *
-   * @param future the actual value.
-   * @param <RESULT> the type of the value contained in the {@link java.util.concurrent.Future}.
-   *
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Create assertion for [FutureAssert] assumption.
+  ///
+  /// @param future the actual value.
+  /// @param <RESULT> the type of the value contained in the [java.util.concurrent.Future].
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <RESULT> AbstractFutureAssert<?, ? extends Future<? extends RESULT>, RESULT> assumeThat(Future<RESULT> future) {
     return asAssumption(FutureAssert.class, Future.class, future);
   }
 
-  /**
-   * Creates a new instance of <code>{@link IterableAssert}</code> assumption.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [IterableAssert] assumption.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <ELEMENT> IterableAssert<ELEMENT> assumeThat(Iterable<? extends ELEMENT> actual) {
     return asAssumption(IterableAssert.class, Iterable.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link IterableAssert}</code> assumption.
-   * <p>
-   * Use this over {@link #assumeThat(Iterable)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assumeThat</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [IterableAssert] assumption.
+  ///
+  /// Use this over [#assumeThat(Iterable)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assumeThat` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static <ELEMENT> IterableAssert<ELEMENT> assumeThatIterable(Iterable<? extends ELEMENT> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link IteratorAssert}</code> assumption.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [IteratorAssert] assumption.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <ELEMENT> IteratorAssert<ELEMENT> assumeThat(Iterator<? extends ELEMENT> actual) {
     return asAssumption(IteratorAssert.class, Iterator.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link IteratorAssert}</code> assumption.
-   * <p>
-   * Use this over {@link #assumeThat(Iterator)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assumeThat</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [IteratorAssert] assumption.
+  ///
+  /// Use this over [#assumeThat(Iterator)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assumeThat` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static <ELEMENT> IteratorAssert<ELEMENT> assumeThatIterator(Iterator<? extends ELEMENT> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link CollectionAssert}</code> assumption.
-   *
-   * @param <E> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.21.0
-   */
+  /// Creates a new instance of [CollectionAssert] assumption.
+  ///
+  /// @param <E> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.21.0
   @SuppressWarnings("unchecked")
   public static <E> AbstractCollectionAssert<?, Collection<? extends E>, E, ObjectAssert<E>> assumeThat(Collection<? extends E> actual) {
     return asAssumption(CollectionAssert.class, Collection.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link CollectionAssert}</code> assumption.
-   * <p>
-   * Use this over {@link #assumeThat(Collection)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assumeThat</code> for.
-   *
-   * @param <E> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [CollectionAssert] assumption.
+  ///
+  /// Use this over [#assumeThat(Collection)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assumeThat` for.
+  ///
+  /// @param <E> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static <E> AbstractCollectionAssert<?, Collection<? extends E>, E, ObjectAssert<E>> assumeThatCollection(Collection<? extends E> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> assumption.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [ListAssert] assumption.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <ELEMENT> FactoryBasedNavigableListAssert<ListAssert<ELEMENT>, List<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> assumeThat(List<? extends ELEMENT> actual) {
     return asAssumption(ListAssert.class, List.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> assumption.
-   * <p>
-   * Use this over {@link #assumeThat(List)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assumeThat</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [ListAssert] assumption.
+  ///
+  /// Use this over [#assumeThat(List)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assumeThat` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static <ELEMENT> FactoryBasedNavigableListAssert<ListAssert<ELEMENT>, List<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> assumeThatList(List<? extends ELEMENT> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ObjectArrayAssert}</code> assumption.
-   *
-   * @param <T> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [ObjectArrayAssert] assumption.
+  ///
+  /// @param <T> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <T> ObjectArrayAssert<T> assumeThat(T[] actual) {
     return asAssumption(ObjectArrayAssert.class, Object[].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link Object2DArrayAssert}</code> assumption.
-   *
-   * @param <T> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [Object2DArrayAssert] assumption.
+  ///
+  /// @param <T> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.17.0
   @SuppressWarnings("unchecked")
   public static <T> Object2DArrayAssert<T> assumeThat(T[][] actual) {
     return asAssumption(Object2DArrayAssert.class, Object[][].class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link MapAssert}</code> assumption.
-   *
-   * @param <K> the type of keys in the map.
-   * @param <V> the type of values in the map.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [MapAssert] assumption.
+  ///
+  /// @param <K> the type of keys in the map.
+  /// @param <V> the type of values in the map.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <K, V> MapAssert<K, V> assumeThat(Map<K, V> actual) {
     return asAssumption(MapAssert.class, Map.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link GenericComparableAssert}</code> assumption.
-   *
-   * @param <T> the type of actual.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [GenericComparableAssert] assumption.
+  ///
+  /// @param <T> the type of actual.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <T extends Comparable<? super T>> AbstractComparableAssert<?, T> assumeThat(T actual) {
     return asAssumption(GenericComparableAssert.class, Comparable.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link UniversalComparableAssert}</code> assumption.
-   * <p>
-   * Use this over {@link #assumeThat(Comparable)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assumeThat</code> for.
-   *
-   * @param <T> the type of actual.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [UniversalComparableAssert] assumption.
+  ///
+  /// Use this over [#assumeThat(Comparable)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assumeThat` for.
+  ///
+  /// @param <T> the type of actual.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   @SuppressWarnings("unchecked")
   public static <T> AbstractUniversalComparableAssert<?, T> assumeThatComparable(Comparable<T> actual) {
     return asAssumption(UniversalComparableAssert.class, Comparable.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ThrowableAssert}</code> assumption.
-   *
-   * @param <T> the type of the actual throwable.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 2.9.0 / 3.9.0
-   */
+  /// Creates a new instance of [ThrowableAssert] assumption.
+  ///
+  /// @param <T> the type of the actual throwable.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 2.9.0 / 3.9.0
   @SuppressWarnings("unchecked")
   public static <T extends Throwable> AbstractThrowableAssert<?, T> assumeThat(T actual) {
     return asAssumption(ThrowableAssert.class, Throwable.class, actual);
   }
 
-  /**
-   * Entry point to check that an exception of type T is thrown by a given {@code throwingCallable}
-   * which allows to chain assertions on the thrown exception.
-   *
-   * @param <T> the exception type.
-   * @param exceptionType the exception type class.
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Entry point to check that an exception of type T is thrown by a given `throwingCallable`
+  /// which allows to chain assertions on the thrown exception.
+  ///
+  /// @param <T> the exception type.
+  /// @param exceptionType the exception type class.
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   public static <T extends Throwable> ThrowableTypeAssert<T> assumeThatExceptionOfType(final Class<? extends T> exceptionType) {
     return new ThrowableTypeAssert<>(exceptionType);
   }
 
-  /**
-   * Alias for {@link #assumeThatExceptionOfType(Class)} for {@link Exception}.
-   *
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Alias for [#assumeThatExceptionOfType(Class)] for [Exception].
+  ///
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<Exception> assumeThatException() {
     return assumeThatExceptionOfType(Exception.class);
   }
 
-  /**
-   * Alias for {@link #assumeThatExceptionOfType(Class)} for {@link RuntimeException}.
-   *
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Alias for [#assumeThatExceptionOfType(Class)] for [RuntimeException].
+  ///
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<RuntimeException> assumeThatRuntimeException() {
     return assumeThatExceptionOfType(RuntimeException.class);
   }
 
-  /**
-   * Alias for {@link #assumeThatExceptionOfType(Class)} for {@link NullPointerException}.
-   *
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Alias for [#assumeThatExceptionOfType(Class)] for [NullPointerException].
+  ///
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<NullPointerException> assumeThatNullPointerException() {
     return assumeThatExceptionOfType(NullPointerException.class);
   }
 
-  /**
-   * Alias for {@link #assumeThatExceptionOfType(Class)} for {@link IllegalArgumentException}.
-   *
-   * @return the created assumption for assertion object.
-   *
-   * @since 3.23.0
-   */
+  /// Alias for [#assumeThatExceptionOfType(Class)] for [IllegalArgumentException].
+  ///
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<IllegalArgumentException> assumeThatIllegalArgumentException() {
     return assumeThatExceptionOfType(IllegalArgumentException.class);
   }
 
-  /**
-   * Alias for {@link #assumeThatExceptionOfType(Class)} for {@link IOException}.
-   *
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Alias for [#assumeThatExceptionOfType(Class)] for [IOException].
+  ///
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<IOException> assumeThatIOException() {
     return assumeThatExceptionOfType(IOException.class);
   }
 
-  /**
-   * Alias for {@link #assumeThatExceptionOfType(Class)} for {@link IndexOutOfBoundsException}.
-   *
-   * @return the created assumption for assertion object.
-   *
-   * @since 3.23.0
-   */
+  /// Alias for [#assumeThatExceptionOfType(Class)] for [IndexOutOfBoundsException].
+  ///
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<IndexOutOfBoundsException> assumeThatIndexOutOfBoundsException() {
     return assumeThatExceptionOfType(IndexOutOfBoundsException.class);
   }
 
-  /**
-   * Alias for {@link #assumeThatExceptionOfType(Class)} for {@link ReflectiveOperationException}.
-   *
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Alias for [#assumeThatExceptionOfType(Class)] for [ReflectiveOperationException].
+  ///
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<ReflectiveOperationException> assumeThatReflectiveOperationException() {
     return assumeThatExceptionOfType(ReflectiveOperationException.class);
   }
@@ -1140,428 +966,377 @@ public class Assumptions {
     return asAssumption(ThrowableAssert.class, Throwable.class, catchThrowable(shouldRaiseThrowable));
   }
 
-  /**
-   * Allows to capture and then assume on a {@link Throwable} (easier done with lambdas).
-   * <p>
-   * The main difference with {@code assumeThatThrownBy(ThrowingCallable)} is that this method does not fail if no exception was thrown.
-   * <p>
-   * Example :
-   * <pre><code class='java'> ThrowingCallable callable = () -&gt; {
-   *   throw new Exception("boom!");
-   * };
-   *
-   * // assertion succeeds
-   * assumeThatCode(callable).isInstanceOf(Exception.class)
-   *                         .hasMessageContaining("boom");
-   *
-   * // assertion fails
-   * assumeThatCode(callable).doesNotThrowAnyException();</code></pre>
-   * <p>
-   * This method was not named {@code assumeThat} because the java compiler reported it ambiguous when used directly with a lambda :(
-   *
-   * @param shouldRaiseOrNotThrowable The {@link ThrowingCallable} or lambda with the code that should raise the throwable.
-   * @return the created {@link ThrowableAssert}.
-   * @since 3.9.0
-   */
+  /// Allows to capture and then assume on a [Throwable] (easier done with lambdas).
+  ///
+  /// The main difference with `assumeThatThrownBy(ThrowingCallable)` is that this method does not fail if no exception
+  /// was thrown.
+  ///
+  /// Example :
+  /// ```java
+  /// ThrowingCallable callable = () -> {
+  ///   throw new Exception("boom!");
+  /// };
+  ///
+  /// // assertion succeeds
+  /// assumeThatCode(callable).isInstanceOf(Exception.class)
+  ///                         .hasMessageContaining("boom");
+  ///
+  /// // assertion fails
+  /// assumeThatCode(callable).doesNotThrowAnyException();
+  /// ```
+  ///
+  /// This method was not named `assumeThat` because the java compiler reported it ambiguous when used directly with a
+  /// lambda :(
+  ///
+  /// @param shouldRaiseOrNotThrowable The [ThrowingCallable] or lambda with the code that should raise the throwable.
+  /// @return the created [ThrowableAssert].
+  /// @since 3.9.0
   public static AbstractThrowableAssert<?, ? extends Throwable> assumeThatCode(ThrowingCallable shouldRaiseOrNotThrowable) {
     return assumeThat(catchThrowable(shouldRaiseOrNotThrowable));
   }
 
-  /**
-   * Creates a new instance of <code>{@link ObjectAssert}</code> assumption.
-   * <p>
-   * This overload is useful, when an overloaded method of assertThat(...) takes precedence over the generic {@link
-   * #assumeThat(Object)}.
-   * <p>
-   * Example:
-   * <p>
-   * Cast necessary because {@link #assumeThat(List)} "forgets" actual type:
-   * <pre>{@code assumeThat(new LinkedList<>(asList("abc"))).matches(list -> ((Deque<String>) list).getFirst().equals("abc")); }</pre>
-   * No cast needed, but also no additional list assertions:
-   * <pre>{@code assumeThatObject(new LinkedList<>(asList("abc"))).matches(list -> list.getFirst().equals("abc")); }</pre>
-   *
-   * @param <T> the type of the actual value.
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.12.0
-   */
+  /// Creates a new instance of [ObjectAssert] assumption.
+  ///
+  /// This overload is useful, when an overloaded method of assertThat(...) takes precedence over the generic
+  /// [#assumeThat(Object)].
+  ///
+  /// Example:
+  ///
+  /// Cast necessary because [#assumeThat(List)] "forgets" actual type:
+  /// ```text
+  /// assumeThat(new LinkedList<>(asList("abc"))).matches(list -> ((Deque<String>) list).getFirst().equals("abc"));
+  /// ```
+  /// No cast needed, but also no additional list assertions:
+  /// ```text
+  /// assumeThatObject(new LinkedList<>(asList("abc"))).matches(list -> list.getFirst().equals("abc"));
+  /// ```
+  ///
+  /// @param <T> the type of the actual value.
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.12.0
   public static <T> ObjectAssert<T> assumeThatObject(T actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new instance of {@link PredicateAssert} assumption.
-   *
-   * @param <T> the {@link Predicate} type.
-   * @param actual the Predicate to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [PredicateAssert] assumption.
+  ///
+  /// @param <T> the [Predicate] type.
+  /// @param actual the Predicate to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   @SuppressWarnings("unchecked")
   public static <T> PredicateAssert<T> assumeThat(Predicate<T> actual) {
     return asAssumption(PredicateAssert.class, Predicate.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link PredicateAssert}</code> assumption.
-   * <p>
-   * Use this over {@link #assumeThat(Predicate)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assumeThat</code> for.
-   *
-   * @param <T> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [PredicateAssert] assumption.
+  ///
+  /// Use this over [#assumeThat(Predicate)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assumeThat` for.
+  ///
+  /// @param <T> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static <T> PredicateAssert<T> assumeThatPredicate(Predicate<T> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new instance of {@link IntPredicateAssert} assumption.
-   *
-   * @param actual the IntPredicate to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [IntPredicateAssert] assumption.
+  ///
+  /// @param actual the IntPredicate to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   public static IntPredicateAssert assumeThat(IntPredicate actual) {
     return asAssumption(IntPredicateAssert.class, IntPredicate.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link LongPredicateAssert} assumption.
-   *
-   * @param actual the LongPredicate to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [LongPredicateAssert] assumption.
+  ///
+  /// @param actual the LongPredicate to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   public static LongPredicateAssert assumeThat(LongPredicate actual) {
     return asAssumption(LongPredicateAssert.class, LongPredicate.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link DoublePredicateAssert} assumption.
-   *
-   * @param actual the DoublePredicate to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [DoublePredicateAssert] assumption.
+  ///
+  /// @param actual the DoublePredicate to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   public static DoublePredicateAssert assumeThat(DoublePredicate actual) {
     return asAssumption(DoublePredicateAssert.class, DoublePredicate.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link CompletableFutureAssert} assumption.
-   *
-   * @param <RESULT> the CompletableFuture wrapped type.
-   * @param actual the CompletableFuture to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [CompletableFutureAssert] assumption.
+  ///
+  /// @param <RESULT> the CompletableFuture wrapped type.
+  /// @param actual the CompletableFuture to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   @SuppressWarnings("unchecked")
   public static <RESULT> CompletableFutureAssert<RESULT> assumeThat(CompletableFuture<RESULT> actual) {
     return asAssumption(CompletableFutureAssert.class, CompletableFuture.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link CompletableFutureAssert} assumption for a {@link java.util.concurrent.CompletionStage}
-   * by converting it to a {@link CompletableFuture} and returning a {@link CompletableFutureAssert}.
-   * <p>
-   * If the given {@link java.util.concurrent.CompletionStage} is null, the {@link CompletableFuture} in the returned {@link CompletableFutureAssert} will also be null.
-   *
-   * @param <RESULT> the CompletableFuture wrapped type.
-   * @param actual the CompletableFuture to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [CompletableFutureAssert] assumption for a [java.util.concurrent.CompletionStage]
+  /// by converting it to a [CompletableFuture] and returning a [CompletableFutureAssert].
+  ///
+  /// If the given [java.util.concurrent.CompletionStage] is null, the [CompletableFuture] in the returned
+  /// [CompletableFutureAssert] will also be null.
+  ///
+  /// @param <RESULT> the CompletableFuture wrapped type.
+  /// @param actual the CompletableFuture to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   @SuppressWarnings("unchecked")
   public static <RESULT> CompletableFutureAssert<RESULT> assumeThat(CompletionStage<RESULT> actual) {
     return asAssumption(CompletableFutureAssert.class, CompletionStage.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link OptionalAssert} assumption.
-   *
-   * @param <VALUE> the Optional wrapped type.
-   * @param actual the Optional to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [OptionalAssert] assumption.
+  ///
+  /// @param <VALUE> the Optional wrapped type.
+  /// @param actual the Optional to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   @SuppressWarnings("unchecked")
   public static <VALUE> OptionalAssert<VALUE> assumeThat(Optional<VALUE> actual) {
     return asAssumption(OptionalAssert.class, Optional.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link OptionalDoubleAssert} assumption.
-   *
-   * @param actual the OptionalDouble to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [OptionalDoubleAssert] assumption.
+  ///
+  /// @param actual the OptionalDouble to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   public static OptionalDoubleAssert assumeThat(OptionalDouble actual) {
     return asAssumption(OptionalDoubleAssert.class, OptionalDouble.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link MatcherAssert} assumption.
-   *
-   * @param actual the Matcher to test
-   * @return the created assumption for assertion object.
-   */
+  /// Creates a new instance of [MatcherAssert] assumption.
+  ///
+  /// @param actual the Matcher to test
+  /// @return the created assumption for assertion object.
   public static MatcherAssert assumeThat(Matcher actual) {
     return asAssumption(MatcherAssert.class, Matcher.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link OptionalIntAssert} assumption.
-   *
-   * @param actual the OptionalInt to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [OptionalIntAssert] assumption.
+  ///
+  /// @param actual the OptionalInt to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   public static OptionalIntAssert assumeThat(OptionalInt actual) {
     return asAssumption(OptionalIntAssert.class, OptionalInt.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link OptionalLongAssert} assumption.
-   *
-   * @param actual the OptionalLong to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [OptionalLongAssert] assumption.
+  ///
+  /// @param actual the OptionalLong to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   public static OptionalLongAssert assumeThat(OptionalLong actual) {
     return asAssumption(OptionalLongAssert.class, OptionalLong.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link TemporalAssert} assumption.
-   *
-   * @param actual the Temporal to test
-   * @return the created assumption for the given object.
-   * @since 3.26.1
-   */
+  /// Creates a new instance of [TemporalAssert] assumption.
+  ///
+  /// @param actual the Temporal to test
+  /// @return the created assumption for the given object.
+  /// @since 3.26.1
   public static TemporalAssert assumeThatTemporal(Temporal actual) {
     return asAssumption(TemporalAssert.class, Temporal.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link ZonedDateTimeAssert} assumption.
-   *
-   * @param actual the ZonedDateTime to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [ZonedDateTimeAssert] assumption.
+  ///
+  /// @param actual the ZonedDateTime to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   public static AbstractZonedDateTimeAssert<?> assumeThat(ZonedDateTime actual) {
     return asAssumption(ZonedDateTimeAssert.class, ZonedDateTime.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link LocalDateTimeAssert} assumption.
-   *
-   * @param actual the LocalDateTime to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [LocalDateTimeAssert] assumption.
+  ///
+  /// @param actual the LocalDateTime to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   public static AbstractLocalDateTimeAssert<?> assumeThat(LocalDateTime actual) {
     return asAssumption(LocalDateTimeAssert.class, LocalDateTime.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link OffsetDateTimeAssert} assumption.
-   *
-   * @param actual the OffsetDateTime to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [OffsetDateTimeAssert] assumption.
+  ///
+  /// @param actual the OffsetDateTime to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   public static AbstractOffsetDateTimeAssert<?> assumeThat(OffsetDateTime actual) {
     return asAssumption(OffsetDateTimeAssert.class, OffsetDateTime.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link OffsetTimeAssert} assumption.
-   *
-   * @param actual the LocalTime to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [OffsetTimeAssert] assumption.
+  ///
+  /// @param actual the LocalTime to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   public static AbstractOffsetTimeAssert<?> assumeThat(OffsetTime actual) {
     return asAssumption(OffsetTimeAssert.class, OffsetTime.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link LocalTimeAssert} assumption.
-   *
-   * @param actual the LocalTime to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [LocalTimeAssert] assumption.
+  ///
+  /// @param actual the LocalTime to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   public static AbstractLocalTimeAssert<?> assumeThat(LocalTime actual) {
     return asAssumption(LocalTimeAssert.class, LocalTime.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link LocalDateAssert} assumption.
-   *
-   * @param actual the LocalDate to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [LocalDateAssert] assumption.
+  ///
+  /// @param actual the LocalDate to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   public static AbstractLocalDateAssert<?> assumeThat(LocalDate actual) {
     return asAssumption(LocalDateAssert.class, LocalDate.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link YearMonthAssert} assumption.
-   *
-   * @param actual the YearMonth to test
-   * @return the created assumption for assertion object.
-   * @since 3.26.0
-   */
+  /// Creates a new instance of [YearMonthAssert] assumption.
+  ///
+  /// @param actual the YearMonth to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.26.0
   public static AbstractYearMonthAssert<?> assumeThat(YearMonth actual) {
     return asAssumption(YearMonthAssert.class, YearMonth.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link InstantAssert} assumption.
-   *
-   * @param actual the Instant to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [InstantAssert] assumption.
+  ///
+  /// @param actual the Instant to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   public static AbstractInstantAssert<?> assumeThat(Instant actual) {
     return asAssumption(InstantAssert.class, Instant.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link DurationAssert} assumption.
-   *
-   * @param actual the Duration to test
-   * @return the created assumption for assertion object.
-   * @since 3.15.0
-   */
+  /// Creates a new instance of [DurationAssert] assumption.
+  ///
+  /// @param actual the Duration to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.15.0
   public static AbstractDurationAssert<?> assumeThat(Duration actual) {
     return asAssumption(DurationAssert.class, Duration.class, actual);
   }
 
-  /**
-   * Creates a new instance of {@link PeriodAssert} assumption.
-   *
-   * @param actual the Period to test
-   * @return the created assumption for assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new instance of [PeriodAssert] assumption.
+  ///
+  /// @param actual the Period to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.17.0
   public static AbstractPeriodAssert<?> assumeThat(Period actual) {
     return asAssumption(PeriodAssert.class, Period.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> assumption from the given {@link Stream}.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the Stream to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [ListAssert] assumption from the given [Stream].
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the Stream to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   @SuppressWarnings("unchecked")
   public static <ELEMENT> AbstractListAssert<?, List<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> assumeThat(Stream<? extends ELEMENT> actual) {
     return asAssumption(ListAssert.class, Stream.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> assumption from the given {@link Stream}.
-   * <p>
-   * Use this over {@link #assumeThat(Stream)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>assumeThat</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new instance of [ListAssert] assumption from the given [Stream].
+  ///
+  /// Use this over [#assumeThat(Stream)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `assumeThat` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static <ELEMENT> AbstractListAssert<?, List<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> assumeThatStream(Stream<? extends ELEMENT> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> assumption from the given {@link DoubleStream}.
-   *
-   * @param actual the DoubleStream to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [ListAssert] assumption from the given [DoubleStream].
+  ///
+  /// @param actual the DoubleStream to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   @SuppressWarnings("unchecked")
   public static AbstractListAssert<?, List<? extends Double>, Double, ObjectAssert<Double>> assumeThat(DoubleStream actual) {
     return asAssumption(ListAssert.class, DoubleStream.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> assumption from the given {@link LongStream}.
-   *
-   * @param actual the LongStream to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [ListAssert] assumption from the given [LongStream].
+  ///
+  /// @param actual the LongStream to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   @SuppressWarnings("unchecked")
   public static AbstractListAssert<?, List<? extends Long>, Long, ObjectAssert<Long>> assumeThat(LongStream actual) {
     return asAssumption(ListAssert.class, LongStream.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link ListAssert}</code> assumption from the given {@link IntStream}.
-   *
-   * @param actual the LongStream to test
-   * @return the created assumption for assertion object.
-   * @since 3.9.0
-   */
+  /// Creates a new instance of [ListAssert] assumption from the given [IntStream].
+  ///
+  /// @param actual the LongStream to test
+  /// @return the created assumption for assertion object.
+  /// @since 3.9.0
   @SuppressWarnings("unchecked")
   public static AbstractListAssert<?, List<? extends Integer>, Integer, ObjectAssert<Integer>> assumeThat(IntStream actual) {
     return asAssumption(ListAssert.class, IntStream.class, actual);
   }
 
-  /**
-   * Creates a new instance of <code>{@link SpliteratorAssert}</code> assumption from the given {@link Spliterator}.
-   *
-   * @param <ELEMENT> the type of the elements
-   * @param actual the Spliterator to test
-   * @return the created assumption for assertion object.
-   */
+  /// Creates a new instance of [SpliteratorAssert] assumption from the given [Spliterator].
+  ///
+  /// @param <ELEMENT> the type of the elements
+  /// @param actual the Spliterator to test
+  /// @return the created assumption for assertion object.
   @SuppressWarnings("unchecked")
   public static <ELEMENT> AbstractSpliteratorAssert<?, ELEMENT> assumeThat(Spliterator<ELEMENT> actual) {
     return asAssumption(SpliteratorAssert.class, Spliterator.class, actual);
   }
 
-  /**
-   * Sets which exception is thrown if an assumption is not met. 
-   * <p>
-   * This method is useful if you are using a testing framework that supports assumptions and expect a specific exception to be thrown when an assumption is not met. 
-   * <p>
-   * You can choose one of:
-   * <ul>
-   * <li>{@link PreferredAssumptionException#TEST_NG} to throw a {@code org.testng.SkipException} if you are using TestNG</li>
-   * <li>{@link PreferredAssumptionException#JUNIT4} to throw a {@code org.junit.AssumptionViolatedException} if you are using JUnit 4</li>
-   * <li>{@link PreferredAssumptionException#JUNIT5} a {@code org.opentest4j.TestAbortedException} if you are using JUnit 5</li>
-   * <li>{@link PreferredAssumptionException#AUTO_DETECT} to get the default behavior where AssertJ tries different exception (explained later on)</li>
-   * </ul>
-   * <p>
-   * Make sure that the exception you choose can be found in the classpath otherwise AssertJ will throw an {@link IllegalStateException}.
-   * <p>
-   * For example JUnit4 expects {@code org.junit.AssumptionViolatedException}, you can tell AssertJ to use it as shown below:
-   * <pre><code class='java'> // after this call, AssertJ will throw an org.junit.AssumptionViolatedException when an assumption is not met   
-   * Assertions.setPreferredAssumptionExceptions(PreferredAssumptionException.JUNIT4);
-   * </code></pre>
-   * <p>
-   * By default, AssertJ uses the {@link PreferredAssumptionException#AUTO_DETECT AUTO_DETECT} mode and tries to throw one of the following exceptions, in this order:
-   * <ol>
-   * <li>{@code org.testng.SkipException} for TestNG (if available in the classpath)</li>
-   * <li>{@code org.junit.AssumptionViolatedException} for JUnit 4 (if available in the classpath)</li>
-   * <li>{@code org.opentest4j.TestAbortedException} for JUnit 5</li>
-   * </ol> 
-   *
-   * @param preferredAssumptionException the preferred exception to use with {@link Assumptions}.
-   * @since 3.21.0
-   */
+  /// Sets which exception is thrown if an assumption is not met.
+  ///
+  /// This method is useful if you are using a testing framework that supports assumptions and expect a specific
+  /// exception to be thrown when an assumption is not met.
+  ///
+  /// You can choose one of:
+  ///
+  /// - [PreferredAssumptionException#TEST_NG] to throw a `org.testng.SkipException` if you are using TestNG
+  /// - [PreferredAssumptionException#JUNIT4] to throw a `org.junit.AssumptionViolatedException` if you are using JUnit
+  ///   4
+  /// - [PreferredAssumptionException#JUNIT5] a `org.opentest4j.TestAbortedException` if you are using JUnit 5
+  /// - [PreferredAssumptionException#AUTO_DETECT] to get the default behavior where AssertJ tries different exception
+  ///   (explained later on)
+  ///
+  /// Make sure that the exception you choose can be found in the classpath otherwise AssertJ will throw an
+  /// [IllegalStateException].
+  ///
+  /// For example JUnit4 expects `org.junit.AssumptionViolatedException`, you can tell AssertJ to use it as shown below:
+  /// ```java
+  /// // after this call, AssertJ will throw an org.junit.AssumptionViolatedException when an assumption is not met
+  /// Assertions.setPreferredAssumptionExceptions(PreferredAssumptionException.JUNIT4);
+  /// ```
+  ///
+  /// By default, AssertJ uses the [AUTO_DETECT][PreferredAssumptionException#AUTO_DETECT] mode and tries to throw one
+  /// of the following exceptions, in this order:
+  ///
+  /// 1. `org.testng.SkipException` for TestNG (if available in the classpath)
+  /// 2. `org.junit.AssumptionViolatedException` for JUnit 4 (if available in the classpath)
+  /// 3. `org.opentest4j.TestAbortedException` for JUnit 5
+  ///
+  /// @param preferredAssumptionException the preferred exception to use with [Assumptions].
+  /// @since 3.21.0
   public static void setPreferredAssumptionException(PreferredAssumptionException preferredAssumptionException) {
     AssumptionExceptionFactory.setPreferredAssumptionException(preferredAssumptionException);
   }

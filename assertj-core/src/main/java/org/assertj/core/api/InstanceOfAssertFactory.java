@@ -25,40 +25,33 @@ import java.lang.reflect.Type;
 import java.util.Arrays;
 import java.util.Objects;
 
-/**
- * {@link AssertFactory} decorator that casts the input value to the given type before invoking the decorated factory.
- *
- * @param <T>      the type to use for the cast
- * @param <ASSERT> the type of the resulting {@link Assert}
- *
- * @author Stefano Cordio
- * @since 3.13.0
- */
+/// [AssertFactory] decorator that casts the input value to the given type before invoking the decorated factory.
+///
+/// @author Stefano Cordio
+/// @param <T> the type to use for the cast
+/// @param <ASSERT> the type of the resulting [Assert]
+/// @since 3.13.0
 public class InstanceOfAssertFactory<T, ASSERT extends AbstractAssert<?, ?>> implements AssertFactory<Object, ASSERT> {
 
   private final Type type;
   private final Class<T> rawClass;
   private final AssertFactory<T, ASSERT> delegate;
 
-  /**
-   * Instantiates a new {@code InstanceOfAssertFactory} for a given type.
-   *
-   * @param type     the {@link Class} instance of the given type
-   * @param delegate the {@link AssertFactory} to decorate
-   */
+  /// Instantiates a new `InstanceOfAssertFactory` for a given type.
+  ///
+  /// @param type the [Class] instance of the given type
+  /// @param delegate the [AssertFactory] to decorate
   public InstanceOfAssertFactory(Class<T> type, AssertFactory<T, ASSERT> delegate) {
     this(type, type, delegate);
   }
 
-  /**
-   * Instantiates a new {@code InstanceOfAssertFactory} for a given type
-   * with type arguments, usually representing a {@link ParameterizedType}.
-   *
-   * @param rawClass      the raw {@link Class} instance of the given type
-   * @param typeArguments the {@link Type} arguments of the given type
-   * @param delegate      the {@link AssertFactory} to decorate
-   * @since 3.26.0
-   */
+  /// Instantiates a new `InstanceOfAssertFactory` for a given type
+  /// with type arguments, usually representing a [ParameterizedType].
+  ///
+  /// @param rawClass the raw [Class] instance of the given type
+  /// @param typeArguments the [Type] arguments of the given type
+  /// @param delegate the [AssertFactory] to decorate
+  /// @since 3.26.0
   public InstanceOfAssertFactory(Class<T> rawClass, Type[] typeArguments, AssertFactory<T, ASSERT> delegate) {
     this(new SyntheticParameterizedType(rawClass, typeArguments), rawClass, delegate);
   }
@@ -69,35 +62,31 @@ public class InstanceOfAssertFactory<T, ASSERT extends AbstractAssert<?, ?>> imp
     this.delegate = requireNonNull(delegate, shouldNotBeNull("delegate")::create);
   }
 
-  /**
-   * Creates the custom {@link Assert} instance for the given value.
-   * <p>
-   * Before invoking the delegate, the factory casts the value to the raw
-   * {@link Class} defined during instantiation.
-   *
-   * @param actual the input value for the {@code Assert} instance
-   * @return the custom {@code Assert} instance for the given value
-   */
+  /// Creates the custom [Assert] instance for the given value.
+  ///
+  /// Before invoking the delegate, the factory casts the value to the raw
+  /// [Class] defined during instantiation.
+  ///
+  /// @param actual the input value for the `Assert` instance
+  /// @return the custom `Assert` instance for the given value
   @Override
   public ASSERT createAssert(Object actual) {
     return delegate.createAssert(rawClass.cast(actual));
   }
 
-  /**
-   * Creates the custom {@link Assert} instance for the value provided by the
-   * given {@link ValueProvider}.
-   * <p>
-   * The given {@code ValueProvider} can execute type-aware logic before
-   * providing the required value, like type validation or value conversion.
-   * <p>
-   * This implementation requests a value compatible with the {@link Type}
-   * defined during instantiation and casts the provided value to the
-   * corresponding raw {@link Class} before invoking the delegate.
-   *
-   * @param valueProvider the value provider for the {@code Assert} instance
-   * @return the custom {@code Assert} instance for the provided value
-   * @since 3.26.0
-   */
+  /// Creates the custom [Assert] instance for the value provided by the
+  /// given [ValueProvider].
+  ///
+  /// The given `ValueProvider` can execute type-aware logic before
+  /// providing the required value, like type validation or value conversion.
+  ///
+  /// This implementation requests a value compatible with the [Type]
+  /// defined during instantiation and casts the provided value to the
+  /// corresponding raw [Class] before invoking the delegate.
+  ///
+  /// @param valueProvider the value provider for the `Assert` instance
+  /// @return the custom `Assert` instance for the provided value
+  /// @since 3.26.0
   @Override
   public ASSERT createAssert(ValueProvider<?> valueProvider) {
     Object actual = valueProvider.apply(type);

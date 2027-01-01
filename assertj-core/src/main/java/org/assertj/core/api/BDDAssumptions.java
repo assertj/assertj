@@ -1121,16 +1121,14 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link CharSequence} value.
-   * <p>
-   * Use this over {@link #given(CharSequence)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>given</code> for.
-   *
-   * @param actual the actual {@link CharSequence} value to be validated.
-   * @return the {@link AbstractCharSequenceAssert} assertion object to be used for assumptions.
-   * @since 3.25.0
-   */
+  /// Creates a new assumption's instance for a [CharSequence] value.
+  ///
+  /// Use this over [#given(CharSequence)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `given` for.
+  ///
+  /// @param actual the actual [CharSequence] value to be validated.
+  /// @return the [AbstractCharSequenceAssert] assertion object to be used for assumptions.
+  /// @since 3.25.0
   public static AbstractCharSequenceAssert<?, ? extends CharSequence> givenCharSequence(CharSequence actual) {
     return given(actual);
   }
@@ -1345,25 +1343,29 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an object value.
-   * <p>
-   * This overload is useful, when an overloaded method of given(...) takes precedence over the generic {@link #given(Object) given(T)}, and the assumption requires to access some general assertion methods.
-   * <p>
-   * Example:
-   * <p>
-   * {@link #given(List)} takes precedence over the generic {@link #given(Object) given(T)}
-   * <p>
-   * then when using some base general assert methods, e.g. {@link AbstractAssert#matches(Predicate)}, cast is necessary because {@link #given(List)} "forgets" actual type:
-   * <pre>{@code given(new LinkedList<>(asList("abc"))).matches(list -> ((Deque<String>) list).getFirst().equals("abc")); }</pre>
-   * with <b><code>givenObject</code></b>  no cast is needed:
-   * <pre>{@code givenObject(new LinkedList<>(asList("abc"))).matches(list -> list.getFirst().equals("abc")); }</pre>
-   *
-   * @param <T> the type of the actual object.
-   * @param actual the actual object to be validated.
-   * @return the {@link AbstractObjectAssert} assertion object to be used for assumptions.
-   * @since 3.14.0
-   */
+  /// Creates a new assumption's instance for an object value.
+  ///
+  /// This overload is useful, when an overloaded method of given(...) takes precedence over the generic
+  /// [given(T)][#given(Object)], and the assumption requires to access some general assertion methods.
+  ///
+  /// Example:
+  ///
+  /// [#given(List)] takes precedence over the generic [given(T)][#given(Object)]
+  ///
+  /// then when using some base general assert methods, e.g. [AbstractAssert#matches(Predicate)], cast is necessary
+  /// because [#given(List)] "forgets" actual type:
+  /// ```text
+  /// given(new LinkedList<>(asList("abc"))).matches(list -> ((Deque<String>) list).getFirst().equals("abc"));
+  /// ```
+  /// with **`givenObject`** no cast is needed:
+  /// ```text
+  /// givenObject(new LinkedList<>(asList("abc"))).matches(list -> list.getFirst().equals("abc"));
+  /// ```
+  ///
+  /// @param <T> the type of the actual object.
+  /// @param actual the actual object to be validated.
+  /// @return the [AbstractObjectAssert] assertion object to be used for assumptions.
+  /// @since 3.14.0
   public static <T> ObjectAssert<T> givenObject(T actual) {
     return assumeThat(actual);
   }
@@ -1405,17 +1407,15 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance of a <code>{@link Comparable}</code> value.
-   * <p>
-   * Use this over {@link #given(Comparable)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>given</code> for.
-   *
-   * @param <T> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new assumption's instance of a [Comparable] value.
+  ///
+  /// Use this over [#given(Comparable)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `given` for.
+  ///
+  /// @param <T> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static <T extends Comparable<? super T>> AbstractComparableAssert<?, T> givenComparable(T actual) {
     return given(actual);
   }
@@ -1450,85 +1450,68 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Throwable} value.
-   *
-   * @param <T> the exception type.
-   * @param exceptionType the exception type class.
-   * @return the created {@link ThrowableTypeAssert}.
-   * @since 3.23.0
-   */
+  /// Creates a new assumption's instance for a [Throwable] value.
+  ///
+  /// @param <T> the exception type.
+  /// @param exceptionType the exception type class.
+  /// @return the created [ThrowableTypeAssert].
+  /// @since 3.23.0
   public static <T extends Throwable> ThrowableTypeAssert<T> givenExceptionOfType(final Class<? extends T> exceptionType) {
     return assumeThatExceptionOfType(exceptionType);
   }
 
-  /**
-   * Alias for {@link #givenExceptionOfType(Class)} for {@link Exception}.
-   *
-   * @return the {@link ThrowableAssert} assertion object to be used for assumptions.
-   * @since 3.23.0
-   */
+  /// Alias for [#givenExceptionOfType(Class)] for [Exception].
+  ///
+  /// @return the [ThrowableAssert] assertion object to be used for assumptions.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<Exception> givenException() {
     return assumeThatException();
   }
 
-  /**
-   * Alias for {@link #givenExceptionOfType(Class)} for {@link RuntimeException}.
-   *
-   * @return the {@link ThrowableAssert} assertion object to be used for assumptions.
-   * @since 3.23.0
-   */
+  /// Alias for [#givenExceptionOfType(Class)] for [RuntimeException].
+  ///
+  /// @return the [ThrowableAssert] assertion object to be used for assumptions.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<RuntimeException> givenRuntimeException() {
     return assumeThatRuntimeException();
   }
 
-  /**
-   * Alias for {@link #givenExceptionOfType(Class)} for {@link NullPointerException}.
-   *
-   * @return the {@link ThrowableAssert} assertion object to be used for assumptions.
-   *
-   * @since 3.23.0
-   */
+  /// Alias for [#givenExceptionOfType(Class)] for [NullPointerException].
+  ///
+  /// @return the [ThrowableAssert] assertion object to be used for assumptions.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<NullPointerException> givenNullPointerException() {
     return assumeThatNullPointerException();
   }
 
-  /**
-   * Alias for {@link #givenExceptionOfType(Class)} for {@link IllegalArgumentException}.
-   *
-   * @return the {@link ThrowableAssert} assertion object to be used for assumptions.
-   * @since 3.23.0
-   */
+  /// Alias for [#givenExceptionOfType(Class)] for [IllegalArgumentException].
+  ///
+  /// @return the [ThrowableAssert] assertion object to be used for assumptions.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<IllegalArgumentException> givenIllegalArgumentException() {
     return assumeThatIllegalArgumentException();
   }
 
-  /**
-   * Alias for {@link #givenExceptionOfType(Class)} for {@link IOException}.
-   *
-   * @return the {@link ThrowableAssert} assertion object to be used for assumptions.
-   * @since 3.23.0
-   */
+  /// Alias for [#givenExceptionOfType(Class)] for [IOException].
+  ///
+  /// @return the [ThrowableAssert] assertion object to be used for assumptions.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<IOException> givenIOException() {
     return assumeThatIOException();
   }
 
-  /**
-   * Alias for {@link #givenExceptionOfType(Class)} for {@link IndexOutOfBoundsException}.
-   *
-   * @return the {@link ThrowableAssert} assertion object to be used for assumptions.
-   * @since 3.23.0
-   */
+  /// Alias for [#givenExceptionOfType(Class)] for [IndexOutOfBoundsException].
+  ///
+  /// @return the [ThrowableAssert] assertion object to be used for assumptions.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<IndexOutOfBoundsException> givenIndexOutOfBoundsException() {
     return assumeThatIndexOutOfBoundsException();
   }
 
-  /**
-   * Alias for {@link #givenExceptionOfType(Class)} for {@link ReflectiveOperationException}.
-   *
-   * @return the {@link ThrowableAssert} assertion object to be used for assumptions.
-   * @since 3.23.0
-   */
+  /// Alias for [#givenExceptionOfType(Class)] for [ReflectiveOperationException].
+  ///
+  /// @return the [ThrowableAssert] assertion object to be used for assumptions.
+  /// @since 3.23.0
   public static ThrowableTypeAssert<ReflectiveOperationException> givenReflectiveOperationException() {
     return assumeThatReflectiveOperationException();
   }
@@ -1612,17 +1595,15 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance of an <code>{@link Iterable}</code> value.
-   * <p>
-   * Use this over {@link #given(Iterable)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>given</code> for.
-   *
-   * @param <ELEMENT> the type of elements of actual iterable value.
-   * @param actual the actual {@link Iterable} value to be validated.
-   * @return the {@link AbstractIterableAssert} assertion object to be used for assumptions.
-   * @since 3.23.0
-   */
+  /// Creates a new assumption's instance of an [Iterable] value.
+  ///
+  /// Use this over [#given(Iterable)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `given` for.
+  ///
+  /// @param <ELEMENT> the type of elements of actual iterable value.
+  /// @param actual the actual [Iterable] value to be validated.
+  /// @return the [AbstractIterableAssert] assertion object to be used for assumptions.
+  /// @since 3.23.0
   public static <ELEMENT> IterableAssert<ELEMENT> givenIterable(Iterable<? extends ELEMENT> actual) {
     return given(actual);
   }
@@ -1657,45 +1638,39 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance of an <code>{@link Iterator}</code> value.
-   * <p>
-   * Use this over {@link #given(Iterator)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>given</code> for.
-   *
-   * @param <ELEMENT> the type of elements of actual iterable value.
-   * @param actual the actual {@link Iterator} value to be validated.
-   * @return the {@link AbstractIteratorAssert} assertion object to be used for assumptions.
-   * @since 3.23.0
-   */
+  /// Creates a new assumption's instance of an [Iterator] value.
+  ///
+  /// Use this over [#given(Iterator)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `given` for.
+  ///
+  /// @param <ELEMENT> the type of elements of actual iterable value.
+  /// @param actual the actual [Iterator] value to be validated.
+  /// @return the [AbstractIteratorAssert] assertion object to be used for assumptions.
+  /// @since 3.23.0
   public static <ELEMENT> IteratorAssert<ELEMENT> givenIterator(Iterator<? extends ELEMENT> actual) {
     return given(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Collection} value.
-   *
-   * @param <E> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @see Assumptions#assumeThat(Collection)
-   * @since 3.21.0
-   */
+  /// Creates a new assumption's instance for a [Collection] value.
+  ///
+  /// @param <E> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @see Assumptions#assumeThat(Collection)
+  /// @since 3.21.0
   public static <E> AbstractCollectionAssert<?, Collection<? extends E>, E, ObjectAssert<E>> given(Collection<? extends E> actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance of a <code>{@link Collection}</code> value.
-   * <p>
-   * Use this over {@link #given(Collection)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>given</code> for.
-   *
-   * @param <E> the type of elements.
-   * @param actual the actual value.
-   * @return the created assumption for assertion object.
-   * @since 3.23.0
-   */
+  /// Creates a new assumption's instance of a [Collection] value.
+  ///
+  /// Use this over [#given(Collection)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `given` for.
+  ///
+  /// @param <E> the type of elements.
+  /// @param actual the actual value.
+  /// @return the created assumption for assertion object.
+  /// @since 3.23.0
   public static <E> AbstractCollectionAssert<?, Collection<? extends E>, E, ObjectAssert<E>> givenCollection(Collection<? extends E> actual) {
     return given(actual);
   }
@@ -1730,17 +1705,15 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance of a <code>{@link List}</code> value.
-   * <p>
-   * Use this over {@link #given(List)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>given</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual value.
-   * @return the {@link AbstractListAssert} assertion object to be used for assumptions.
-   * @since 3.23.0
-   */
+  /// Creates a new assumption's instance of a [List] value.
+  ///
+  /// Use this over [#given(List)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `given` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual value.
+  /// @return the [AbstractListAssert] assertion object to be used for assumptions.
+  /// @since 3.23.0
   public static <ELEMENT> FactoryBasedNavigableListAssert<ListAssert<ELEMENT>, List<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> givenList(List<? extends ELEMENT> actual) {
     return given(actual);
   }
@@ -1806,17 +1779,15 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance of a <code>{@link Predicate}</code> value.
-   * <p>
-   * Use this over {@link #given(Predicate)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>given</code> for.
-   *
-   * @param <T> the type of elements.
-   * @param actual the actual value.
-   * @return the {@link AbstractPredicateAssert} assertion object to be used for assumptions.
-   * @since 3.23.0
-   */
+  /// Creates a new assumption's instance of a [Predicate] value.
+  ///
+  /// Use this over [#given(Predicate)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `given` for.
+  ///
+  /// @param <T> the type of elements.
+  /// @param actual the actual value.
+  /// @return the [AbstractPredicateAssert] assertion object to be used for assumptions.
+  /// @since 3.23.0
   public static <T> PredicateAssert<T> givenPredicate(Predicate<T> actual) {
     return given(actual);
   }
@@ -1967,13 +1938,10 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for an {@link Matcher}.
-   * <p>
-   *
-   * @param actual the actual {@link Matcher} value to be validated.
-   * @return the {@link Matcher} assertion object to be used for assumptions.
-   */
+  /// Creates a new assumption's instance for an [Matcher].
+  ///
+  /// @param actual the actual [Matcher] value to be validated.
+  /// @return the [Matcher] assertion object to be used for assumptions.
   public static MatcherAssert given(Matcher actual) {
     return assumeThat(actual);
   }
@@ -2066,17 +2034,15 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance of a <code>{@link Stream}</code> value.
-   * <p>
-   * Use this over {@link #given(Stream)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>given</code> for.
-   *
-   * @param <ELEMENT> the type of elements.
-   * @param actual the actual {@link Stream} value to be validated.
-   * @return the {@link AbstractListAssert} assertion object to be used for assumptions.
-   * @since 3.23.0
-   */
+  /// Creates a new assumption's instance of a [Stream] value.
+  ///
+  /// Use this over [#given(Stream)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `given` for.
+  ///
+  /// @param <ELEMENT> the type of elements.
+  /// @param actual the actual [Stream] value to be validated.
+  /// @return the [AbstractListAssert] assertion object to be used for assumptions.
+  /// @since 3.23.0
   public static <ELEMENT> AbstractListAssert<?, List<? extends ELEMENT>, ELEMENT, ObjectAssert<ELEMENT>> givenStream(Stream<? extends ELEMENT> actual) {
     return given(actual);
   }
@@ -2879,24 +2845,20 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link Instant} value.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.15.0
-   */
+  /// Creates a new assumption's instance for a [Instant] value.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.15.0
   public static AbstractDurationAssert<?> given(Duration actual) {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance for a {@link java.time.Period} value.
-   *
-   * @param actual the actual value.
-   * @return the created assertion object.
-   * @since 3.17.0
-   */
+  /// Creates a new assumption's instance for a [java.time.Period] value.
+  ///
+  /// @param actual the actual value.
+  /// @return the created assertion object.
+  /// @since 3.17.0
   public static AbstractPeriodAssert<?> given(Period actual) {
     return assumeThat(actual);
   }
@@ -3046,16 +3008,14 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Creates a new assumption's instance of a <code>{@link Path}</code> value.
-   * <p>
-   * Use this over {@link #given(Path)} in case of ambiguous method resolution when the object under test
-   * implements several interfaces Assertj provides <code>given</code> for.
-   *
-   * @param actual the actual {@link Path} value to be validated.
-   * @return the {@link AbstractPathAssert} assertion object to be used for assumptions.
-   * @since 3.23.0
-   */
+  /// Creates a new assumption's instance of a [Path] value.
+  ///
+  /// Use this over [#given(Path)] in case of ambiguous method resolution when the object under test
+  /// implements several interfaces Assertj provides `given` for.
+  ///
+  /// @param actual the actual [Path] value to be validated.
+  /// @return the [AbstractPathAssert] assertion object to be used for assumptions.
+  /// @since 3.23.0
   public static AbstractPathAssert<?> givenPath(Path actual) {
     return given(actual);
   }
@@ -3118,36 +3078,38 @@ public final class BDDAssumptions extends Assumptions {
     return assumeThat(actual);
   }
 
-  /**
-   * Sets which exception is thrown if an assumption is not met.
-   * <p>
-   * This method is useful if you are using a testing framework that supports assumptions and expect a specific exception to be thrown when an assumption is not met.
-   * <p>
-   * You can choose one of:
-   * <ul>
-   * <li>{@link PreferredAssumptionException#TEST_NG} to throw a {@code org.testng.SkipException} if you are using TestNG</li>
-   * <li>{@link PreferredAssumptionException#JUNIT4} to throw a {@code org.junit.AssumptionViolatedException} if you are using JUnit 4</li>
-   * <li>{@link PreferredAssumptionException#JUNIT5} a {@code org.opentest4j.TestAbortedException} if you are using JUnit 5</li>
-   * <li>{@link PreferredAssumptionException#AUTO_DETECT} to get the default behavior where AssertJ tries different exception (explained later on)</li>
-   * </ul>
-   * <p>
-   * Make sure that the exception you choose can be found in the classpath otherwise AssertJ will throw an {@link IllegalStateException}.
-   * <p>
-   * For example JUnit4 expects {@code org.junit.AssumptionViolatedException}, you can tell AssertJ to use it as shown below:
-   * <pre><code class='java'> // after this call, AssertJ will throw an org.junit.AssumptionViolatedException when an assumption is not met
-   * Assertions.setPreferredAssumptionExceptions(PreferredAssumptionException.JUNIT4);
-   * </code></pre>
-   * <p>
-   * By default, AssertJ uses the {@link PreferredAssumptionException#AUTO_DETECT AUTO_DETECT} mode and tries to throw one of the following exceptions, in this order:
-   * <ol>
-   * <li>{@code org.testng.SkipException} for TestNG (if available in the classpath)</li>
-   * <li>{@code org.junit.AssumptionViolatedException} for JUnit 4 (if available in the classpath)</li>
-   * <li>{@code org.opentest4j.TestAbortedException} for JUnit 5</li>
-   * </ol>
-   *
-   * @param preferredAssumptionException the preferred exception to use with {@link BDDAssumptions}.
-   * @since 3.21.0
-   */
+  /// Sets which exception is thrown if an assumption is not met.
+  ///
+  /// This method is useful if you are using a testing framework that supports assumptions and expect a specific
+  /// exception to be thrown when an assumption is not met.
+  ///
+  /// You can choose one of:
+  ///
+  /// - [PreferredAssumptionException#TEST_NG] to throw a `org.testng.SkipException` if you are using TestNG
+  /// - [PreferredAssumptionException#JUNIT4] to throw a `org.junit.AssumptionViolatedException` if you are using JUnit
+  ///   4
+  /// - [PreferredAssumptionException#JUNIT5] a `org.opentest4j.TestAbortedException` if you are using JUnit 5
+  /// - [PreferredAssumptionException#AUTO_DETECT] to get the default behavior where AssertJ tries different exception
+  ///   (explained later on)
+  ///
+  /// Make sure that the exception you choose can be found in the classpath otherwise AssertJ will throw an
+  /// [IllegalStateException].
+  ///
+  /// For example JUnit4 expects `org.junit.AssumptionViolatedException`, you can tell AssertJ to use it as shown below:
+  /// ```java
+  /// // after this call, AssertJ will throw an org.junit.AssumptionViolatedException when an assumption is not met
+  /// Assertions.setPreferredAssumptionExceptions(PreferredAssumptionException.JUNIT4);
+  /// ```
+  ///
+  /// By default, AssertJ uses the [AUTO_DETECT][PreferredAssumptionException#AUTO_DETECT] mode and tries to throw one
+  /// of the following exceptions, in this order:
+  ///
+  /// 1. `org.testng.SkipException` for TestNG (if available in the classpath)
+  /// 2. `org.junit.AssumptionViolatedException` for JUnit 4 (if available in the classpath)
+  /// 3. `org.opentest4j.TestAbortedException` for JUnit 5
+  ///
+  /// @param preferredAssumptionException the preferred exception to use with [BDDAssumptions].
+  /// @since 3.21.0
   public static void setPreferredAssumptionException(PreferredAssumptionException preferredAssumptionException) {
     Assumptions.setPreferredAssumptionException(preferredAssumptionException);
   }
