@@ -25,19 +25,16 @@ import static org.assertj.core.util.Strings.quote;
 import java.util.function.Supplier;
 
 import org.assertj.core.description.Description;
-import org.assertj.core.description.EmptyTextDescription;
 import org.assertj.core.description.TextDescription;
 import org.assertj.core.presentation.BinaryRepresentation;
 import org.assertj.core.presentation.HexadecimalRepresentation;
 import org.assertj.core.presentation.Representation;
 import org.assertj.core.presentation.UnicodeRepresentation;
 
-/**
- * Writable information about an assertion.
- *
- * @author Alex Ruiz
- * @author Yvonne Wang
- */
+/// Writable information about an assertion.
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
 public class WritableAssertionInfo implements AssertionInfo {
 
   private static final String EMPTY_STRING = "";
@@ -54,91 +51,73 @@ public class WritableAssertionInfo implements AssertionInfo {
     useRepresentation(CONFIGURATION_PROVIDER.representation());
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public String overridingErrorMessage() {
     // at this point we can have only one of overridingErrorMessageSupplier or overridingErrorMessage
     return overridingErrorMessageSupplier != null ? overridingErrorMessageSupplier.get() : overridingErrorMessage;
   }
 
-  /**
-   * Sets the message that will replace the default message of an assertion failure.
-   *
-   * @param newErrorMessage the new message. It can be {@code null}.
-   * @throws IllegalStateException if the message has already been overridden with {@link #overridingErrorMessage(Supplier)}.
-   */
+  /// Sets the message that will replace the default message of an assertion failure.
+  ///
+  /// @param newErrorMessage the new message. It can be `null`.
+  /// @throws IllegalStateException if the message has already been overridden with [#overridingErrorMessage(Supplier)].
   public void overridingErrorMessage(String newErrorMessage) {
     checkState(overridingErrorMessageSupplier == null,
                "An error message has already been set with overridingErrorMessage(Supplier<String> supplier)");
     overridingErrorMessage = newErrorMessage;
   }
 
-  /**
-   * Sets the lazy fail message that will replace the default message of an assertion failure by using a supplier.
-   *
-   * @param supplier the new message by a supplier. It can be {@code null}.
-   * @throws IllegalStateException if the message has already been overridden with {@link #overridingErrorMessage(String)}.
-   */
+  /// Sets the lazy fail message that will replace the default message of an assertion failure by using a supplier.
+  ///
+  /// @param supplier the new message by a supplier. It can be `null`.
+  /// @throws IllegalStateException if the message has already been overridden with [#overridingErrorMessage(String)].
   public void overridingErrorMessage(Supplier<String> supplier) {
     checkState(overridingErrorMessage == null,
                "An error message has already been set with overridingErrorMessage(String newErrorMessage)");
     overridingErrorMessageSupplier = supplier;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public Description description() {
     return description;
   }
 
-  /**
-   * Returns the text of this object's description, it is an empty String if no description was set.
-   *
-   * @return the text of this object's description.
-   */
+  /// Returns the text of this object's description, it is an empty String if no description was set.
+  ///
+  /// @return the text of this object's description.
   public String descriptionText() {
     return description == null ? EMPTY_STRING : description.value();
   }
 
-  /**
-   * Returns whether the text of this object's description was set.
-   *
-   * @return whether the text of this object's description was set.
-   */
+  /// Returns whether the text of this object's description was set.
+  ///
+  /// @return whether the text of this object's description was set.
   public boolean hasDescription() {
     return description != null && !isNullOrEmpty(description.value());
   }
 
-  /**
-   * Sets the description of an assertion, if given null an empty {@link Description} is set.
-   *
-   * @param newDescription the new description.
-   * @param args           if {@code newDescription} is a format String, {@code args} is argument of {@link String#format(String, Object...)}
-   * @see #description(Description)
-   */
+  /// Sets the description of an assertion, if given null an empty [Description] is set.
+  ///
+  /// @param newDescription the new description.
+  /// @param args if `newDescription` is a format String, `args` is argument of [String#format(String, Object...)]
+  /// @see #description(Description)
   public void description(String newDescription, Object... args) {
     description = new TextDescription(newDescription, args);
   }
 
-  /**
-   * Sets the description of an assertion, if given null an empty {@link Description} is set.
-   * <p>
-   * To remove or clear the description, pass a <code>{@link EmptyTextDescription}</code> as
-   * argument.
-   *
-   * @param newDescription the new description.
-   */
+  /// Sets the description of an assertion, if given null an empty [Description] is set.
+  ///
+  /// To remove or clear the description, pass a [org.assertj.core.description.EmptyTextDescription] as
+  /// argument.
+  ///
+  /// @param newDescription the new description.
   public void description(Description newDescription) {
     description = Description.emptyIfNull(newDescription);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public Representation representation() {
     return representation;
@@ -165,9 +144,7 @@ public class WritableAssertionInfo implements AssertionInfo {
     return info.hasDescription() ? info.descriptionText() : newDescription;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public String toString() {
     String format = "%s[overridingErrorMessage=%s, description=%s, representation=%s]";

@@ -16,29 +16,24 @@
 package org.assertj.core.api;
 
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.function.Consumer;
 
-/**
- * Assertion methods for {@link Object}s.
- * <p>
- * To create a new instance of this class, invoke <code>{@link Assertions#assertThat(Object)}</code>.
- * </p>
- * @param <ACTUAL> the type of the "actual" value.
- *
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Nicolas François
- * @author Mikhail Mazursky
- */
+/// Assertion methods for [Object]s.
+///
+/// To create a new instance of this class, invoke [Assertions#assertThat(Object)].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Nicolas François
+/// @author Mikhail Mazursky
+/// @param <ACTUAL> the type of the "actual" value.
 public class ObjectAssert<ACTUAL> extends AbstractObjectAssert<ObjectAssert<ACTUAL>, ACTUAL> {
 
   public ObjectAssert(ACTUAL actual) {
     super(actual, ObjectAssert.class);
   }
 
-  /**
-   * @deprecated use {@code assertThat(actual.get())} or {@link AtomicReferenceAssert#hasValueSatisfying(Consumer)}.
-   */
+  /// @deprecated use `assertThat(actual.get())` or
+  ///             [AtomicReferenceAssert#hasValueSatisfying(java.util.function.Consumer)].
   @Deprecated
   public ObjectAssert(AtomicReference<ACTUAL> actual) {
     this(actual == null ? null : actual.get());

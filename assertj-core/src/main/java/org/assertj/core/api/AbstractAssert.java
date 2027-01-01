@@ -33,7 +33,6 @@ import java.lang.reflect.ParameterizedType;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
@@ -48,7 +47,6 @@ import org.assertj.core.api.recursive.comparison.RecursiveComparisonConfiguratio
 import org.assertj.core.configuration.ConfigurationProvider;
 import org.assertj.core.description.Description;
 import org.assertj.core.error.AssertionErrorCreator;
-import org.assertj.core.error.BasicErrorMessageFactory;
 import org.assertj.core.error.ErrorMessageFactory;
 import org.assertj.core.error.MessageFormatter;
 import org.assertj.core.internal.ComparatorBasedComparisonStrategy;
@@ -60,18 +58,16 @@ import org.assertj.core.presentation.PredicateDescription;
 import org.assertj.core.presentation.Representation;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * Base class for all assertions.
- *
- * @param <SELF>   the "self" type of this assertion class. Please read &quot;<a href="http://bit.ly/1IZIRcY"
- *                 target="_blank">Emulating 'self types' using Java Generics to simplify fluent API implementation</a>&quot;
- *                 for more details.
- * @param <ACTUAL> the type of the "actual" value.
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Base class for all assertions.
+///
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
+/// @param <SELF> the "self" type of this assertion class. Please read
+///          "[Emulating 'self types' using Java Generics to simplify fluent API implementation](http://bit.ly/1IZIRcY)" for
+///          more details.
+/// @param <ACTUAL> the type of the "actual" value.
 public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, ACTUAL> implements Assert<SELF, ACTUAL> {
 
   // https://github.com/assertj/assertj/issues/1128
@@ -114,67 +110,66 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     assertionErrorCreator = new AssertionErrorCreator();
   }
 
-  /**
-   * Exposes the {@link WritableAssertionInfo} used in the current assertion for better extensibility.<br> When writing
-   * your own assertion class, you can use the returned {@link WritableAssertionInfo} to change the error message and
-   * still keep the description set by the assertion user.
-   *
-   * @return the {@link WritableAssertionInfo} used in the current assertion
-   */
+  /// Exposes the [WritableAssertionInfo] used in the current assertion for better extensibility.
+  /// When writing
+  /// your own assertion class, you can use the returned [WritableAssertionInfo] to change the error message and
+  /// still keep the description set by the assertion user.
+  ///
+  /// @return the [WritableAssertionInfo] used in the current assertion
   public WritableAssertionInfo getWritableAssertionInfo() {
     return info;
   }
 
-  /**
-   * Throw an assertion error based on information in this assertion. Equivalent to:
-   * <pre><code class='java'>throw failure(errorMessage, arguments);</code></pre>
-   * <p>
-   * This method is a thin wrapper around {@link #failure(String, Object...) failure()} - see that method for a more detailed
-   * description.
-   * <p>
-   * Note that generally speaking, using {@link #failure(String, Object...) failure()} directly is preferable to using this
-   * wrapper method, as the compiler and other code analysis tools will be able to tell that the statement will never return
-   * normally and respond appropriately.
-   *
-   * @param errorMessage the error message to format
-   * @param arguments    the arguments referenced by the format specifiers in the errorMessage string.
-   * @see #failWithActualExpectedAndMessage(Object, Object, String, Object...)
-   * @see #failure(String, Object...)
-   */
+  /// Throw an assertion error based on information in this assertion. Equivalent to:
+  /// ```java
+  /// throw failure(errorMessage, arguments);
+  /// ```
+  ///
+  /// This method is a thin wrapper around [failure()][#failure(String, Object...)] - see that method for a more
+  /// detailed description.
+  ///
+  /// Note that generally speaking, using [failure()][#failure(String, Object...)] directly is preferable to using this
+  /// wrapper method, as the compiler and other code analysis tools will be able to tell that the statement will never
+  /// return normally and respond appropriately.
+  ///
+  /// @param errorMessage the error message to format
+  /// @param arguments the arguments referenced by the format specifiers in the errorMessage string.
+  /// @see #failWithActualExpectedAndMessage(Object, Object, String, Object...)
+  /// @see #failure(String, Object...)
   @Contract("_, _ -> fail")
   protected void failWithMessage(String errorMessage, Object... arguments) {
     throw failure(errorMessage, arguments);
   }
 
-  /**
-   * Generate a custom assertion error using the information in this assertion.
-   * <p>
-   * This is a utility method to ease writing custom assertions classes using {@link String#format(String, Object...)} specifiers
-   * in error message.
-   * <p>
-   * Moreover, this method honors any description set with {@link #as(String, Object...)} or overridden error message
-   * defined by the user with {@link #overridingErrorMessage(String, Object...)}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> public TolkienCharacterAssert hasName(String name) {
-   *   // check that actual TolkienCharacter we want to make assertions on is not null.
-   *   isNotNull();
-   *
-   *   // check condition
-   *   if (!actual.getName().equals(name)) {
-   *     failWithMessage(&quot;Expected character's name to be &lt;%s&gt; but was &lt;%s&gt;&quot;, name, actual.getName());
-   *   }
-   *
-   *   // return the current assertion for method chaining
-   *   return this;
-   * }</code></pre>
-   *
-   * @param errorMessage the error message to format
-   * @param arguments    the arguments referenced by the format specifiers in the errorMessage string.
-   * @return The generated assertion error.
-   * @see #failureWithActualExpected(Object, Object, String, Object...)
-   * @see #failWithMessage(String, Object...)
-   */
+  /// Generate a custom assertion error using the information in this assertion.
+  ///
+  /// This is a utility method to ease writing custom assertions classes using [String#format(String, Object...)]
+  /// specifiers in error message.
+  ///
+  /// Moreover, this method honors any description set with [#as(String, Object...)] or overridden error message
+  /// defined by the user with [#overridingErrorMessage(String, Object...)].
+  ///
+  /// Example:
+  /// ```java
+  /// public TolkienCharacterAssert hasName(String name) {
+  ///   // check that actual TolkienCharacter we want to make assertions on is not null.
+  ///   isNotNull();
+  ///
+  ///   // check condition
+  ///   if (!actual.getName().equals(name)) {
+  ///     failWithMessage("Expected character's name to be <%s> but was <%s>", name, actual.getName());
+  ///   }
+  ///
+  ///   // return the current assertion for method chaining
+  ///   return this;
+  /// }
+  /// ```
+  ///
+  /// @param errorMessage the error message to format
+  /// @param arguments the arguments referenced by the format specifiers in the errorMessage string.
+  /// @return The generated assertion error.
+  /// @see #failureWithActualExpected(Object, Object, String, Object...)
+  /// @see #failWithMessage(String, Object...)
   protected AssertionError failure(String errorMessage, Object... arguments) {
     AssertionError assertionError = Failures.instance().failureIfErrorMessageIsOverridden(info);
     if (assertionError == null) {
@@ -187,63 +182,66 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return assertionError;
   }
 
-  /**
-   * Throw an assertion error based on information in this assertion. Equivalent to:
-   * <pre><code class='java'>throw failureWithActualExpected(actual, expected, errorMessageFormat, arguments);</code></pre>
-   * <p>
-   * This method is a thin wrapper around {@link #failureWithActualExpected(Object, Object, String, Object...) failureWithActualExpected()} -
-   * see that method for a more detailed description. Note that generally speaking, using
-   * {@link #failureWithActualExpected(Object, Object, String, Object...) failureWithActualExpected()} directly is
-   * preferable to using this wrapper method, as the compiler and other code analysis tools will be able to tell that the
-   * statement will never return normally and respond appropriately.
-   *
-   * @param actual             the actual object that was found during the test
-   * @param expected           the object that was expected
-   * @param errorMessageFormat the error message to format
-   * @param arguments          the arguments referenced by the format specifiers in the errorMessage string.
-   * @see #failWithMessage(String, Object...)
-   * @see #failureWithActualExpected(Object, Object, String, Object...)
-   */
+  /// Throw an assertion error based on information in this assertion. Equivalent to:
+  /// ```java
+  /// throw failureWithActualExpected(actual, expected, errorMessageFormat, arguments);
+  /// ```
+  ///
+  /// This method is a thin wrapper around
+  /// [failureWithActualExpected()][#failureWithActualExpected(Object, Object, String, Object...)] - see that method for
+  /// a more detailed description. Note that generally speaking, using
+  /// [failureWithActualExpected()][#failureWithActualExpected(Object, Object, String, Object...)] directly is
+  /// preferable to using this wrapper method, as the compiler and other code analysis tools will be able to tell that
+  /// the statement will never return normally and respond appropriately.
+  ///
+  /// @param actual the actual object that was found during the test
+  /// @param expected the object that was expected
+  /// @param errorMessageFormat the error message to format
+  /// @param arguments the arguments referenced by the format specifiers in the errorMessage string.
+  /// @see #failWithMessage(String, Object...)
+  /// @see #failureWithActualExpected(Object, Object, String, Object...)
   @Contract("_, _, _, _ -> fail")
   protected void failWithActualExpectedAndMessage(Object actual, Object expected, String errorMessageFormat,
                                                   Object... arguments) {
     throw failureWithActualExpected(actual, expected, errorMessageFormat, arguments);
   }
 
-  /**
-   * Generate a custom assertion error using the information in this assertion, using the given actual and expected values.
-   * <p>
-   * This is a utility method to ease writing custom assertions classes using {@link String#format(String, Object...)} specifiers
-   * in error message with actual and expected values.
-   * <p>
-   * Moreover, this method honors any description set with {@link #as(String, Object...)} or overridden error message
-   * defined by the user with {@link #overridingErrorMessage(String, Object...)}.
-   * <p>
-   * This method also sets the "actual" and "expected" fields of the assertion if available (eg, if OpenTest4J is on the path).
-   * This aids IDEs to produce visual diffs of the resulting values.
-   * <p>
-   * Example:
-   * <pre><code class='java'> public TolkienCharacterAssert hasName(String name) {
-   *   // check that actual TolkienCharacter we want to make assertions on is not null.
-   *   isNotNull();
-   *
-   *   // check condition
-   *   if (!actual.getName().equals(name)) {
-   *     throw failureWithActualExpected(actual.getName(), name, &quot;Expected character's name to be &lt;%s&gt; but was &lt;%s&gt;&quot;, name, actual.getName());
-   *   }
-   *
-   *   // return the current assertion for method chaining
-   *   return this;
-   * }</code></pre>
-   *
-   * @param actual             the actual object that was found during the test
-   * @param expected           the object that was expected
-   * @param errorMessageFormat the error message to format
-   * @param arguments          the arguments referenced by the format specifiers in the errorMessage string.
-   * @return The generated assertion error.
-   * @see #failure(String, Object...)
-   * @see #failWithActualExpectedAndMessage(Object, Object, String, Object...)
-   */
+  /// Generate a custom assertion error using the information in this assertion, using the given actual and expected
+  /// values.
+  ///
+  /// This is a utility method to ease writing custom assertions classes using [String#format(String, Object...)]
+  /// specifiers in error message with actual and expected values.
+  ///
+  /// Moreover, this method honors any description set with [#as(String, Object...)] or overridden error message
+  /// defined by the user with [#overridingErrorMessage(String, Object...)].
+  ///
+  /// This method also sets the "actual" and "expected" fields of the assertion if available (eg, if OpenTest4J is on
+  /// the path). This aids IDEs to produce visual diffs of the resulting values.
+  ///
+  /// Example:
+  /// ```java
+  /// public TolkienCharacterAssert hasName(String name) {
+  ///   // check that actual TolkienCharacter we want to make assertions on is not null.
+  ///   isNotNull();
+  ///
+  ///   // check condition
+  ///   if (!actual.getName().equals(name)) {
+  ///     throw failureWithActualExpected(actual.getName(), name, "Expected character's name to be <%s> but was <%s>", name,
+  ///                                     actual.getName());
+  ///   }
+  ///
+  ///   // return the current assertion for method chaining
+  ///   return this;
+  /// }
+  /// ```
+  ///
+  /// @param actual the actual object that was found during the test
+  /// @param expected the object that was expected
+  /// @param errorMessageFormat the error message to format
+  /// @param arguments the arguments referenced by the format specifiers in the errorMessage string.
+  /// @return The generated assertion error.
+  /// @see #failure(String, Object...)
+  /// @see #failWithActualExpectedAndMessage(Object, Object, String, Object...)
   protected AssertionError failureWithActualExpected(Object actual, Object expected, String errorMessageFormat,
                                                      Object... arguments) {
     String errorMessage = Optional.ofNullable(info.overridingErrorMessage())
@@ -255,19 +253,22 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return assertionError;
   }
 
-  /**
-   * Utility method to throw an {@link AssertionError} given a {@link BasicErrorMessageFactory}.
-   * <p>
-   * Instead of writing ...
-   *
-   * <pre><code class='java'> throw Failures.instance().failure(info, ShouldBePresent.shouldBePresent());</code></pre>
-   * ... you can simply write :
-   *
-   * <pre><code class='java'> throwAssertionError(info, ShouldBePresent.shouldBePresent());</code></pre>
-   *
-   * @param errorMessageFactory used to define the error message.
-   * @throws AssertionError with a message corresponding to the given {@link BasicErrorMessageFactory}.
-   */
+  /// Utility method to throw an [AssertionError] given a [org.assertj.core.error.BasicErrorMessageFactory].
+  ///
+  /// Instead of writing ...
+  ///
+  /// ```java
+  /// throw Failures.instance().failure(info, ShouldBePresent.shouldBePresent());
+  /// ```
+  /// ... you can simply write :
+  ///
+  /// ```java
+  /// throwAssertionError(info, ShouldBePresent.shouldBePresent());
+  /// ```
+  ///
+  /// @param errorMessageFactory used to define the error message.
+  /// @throws AssertionError with a message corresponding to the given
+  ///           [org.assertj.core.error.BasicErrorMessageFactory].
   protected void throwAssertionError(ErrorMessageFactory errorMessageFactory) {
     throw assertionError(errorMessageFactory);
   }
@@ -301,59 +302,59 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return false;
   }
 
-  /**
-   * Use hexadecimal object representation instead of standard representation in error messages.
-   * <p>
-   * It can be useful when comparing UNICODE characters - many unicode chars have duplicate characters assigned, it is
-   * thus impossible to find differences from the standard error message:
-   * <p>
-   * With standard message:
-   * <pre><code class='java'> assertThat("µµµ").contains("μμμ");
-   *
-   * java.lang.AssertionError:
-   * Expecting:
-   *   &lt;"µµµ"&gt;
-   * to contain:
-   *   &lt;"μμμ"&gt;</code></pre>
-   * <p>
-   * With Hexadecimal message:
-   * <pre><code class='java'> assertThat("µµµ").inHexadecimal().contains("μμμ");
-   *
-   * java.lang.AssertionError:
-   * Expecting:
-   *   &lt;"['00B5', '00B5', '00B5']"&gt;
-   * to contain:
-   *   &lt;"['03BC', '03BC', '03BC']"&gt;</code></pre>
-   *
-   * @return {@code this} assertion object.
-   */
+  /// Use hexadecimal object representation instead of standard representation in error messages.
+  ///
+  /// It can be useful when comparing UNICODE characters - many unicode chars have duplicate characters assigned, it is
+  /// thus impossible to find differences from the standard error message:
+  ///
+  /// With standard message:
+  /// ```java
+  /// assertThat("µµµ").contains("μμμ");
+  ///
+  /// java.lang.AssertionError:
+  /// Expecting:
+  ///   <"µµµ">
+  /// to contain:
+  ///   <"μμμ">
+  /// ```
+  ///
+  /// With Hexadecimal message:
+  /// ```java
+  /// assertThat("µµµ").inHexadecimal().contains("μμμ");
+  ///
+  /// java.lang.AssertionError:
+  /// Expecting:
+  ///   <"['00B5', '00B5', '00B5']">
+  /// to contain:
+  ///   <"['03BC', '03BC', '03BC']">
+  /// ```
+  ///
+  /// @return `this` assertion object.
   @CheckReturnValue
   protected SELF inHexadecimal() {
     info.useHexadecimalRepresentation();
     return myself;
   }
 
-  /**
-   * Use binary object representation instead of standard representation in error messages.
-   * <p>
-   * Example:
-   * <pre><code class='java'> assertThat(1).inBinary().isEqualTo(2);
-   *
-   * org.junit.ComparisonFailure:
-   * Expected :0b00000000_00000000_00000000_00000010
-   * Actual   :0b00000000_00000000_00000000_00000001</code></pre>
-   *
-   * @return {@code this} assertion object.
-   */
+  /// Use binary object representation instead of standard representation in error messages.
+  ///
+  /// Example:
+  /// ```java
+  /// assertThat(1).inBinary().isEqualTo(2);
+  ///
+  /// org.junit.ComparisonFailure:
+  /// Expected :0b00000000_00000000_00000000_00000010
+  /// Actual   :0b00000000_00000000_00000000_00000001
+  /// ```
+  ///
+  /// @return `this` assertion object.
   @CheckReturnValue
   protected SELF inBinary() {
     info.useBinaryRepresentation();
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public SELF describedAs(Description description) {
@@ -368,9 +369,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     if (!descriptionText.isEmpty()) System.out.println(descriptionText);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isEqualTo(Object expected) {
     if (actual instanceof AbstractAssert<?, ?> && throwUnsupportedExceptionOnEquals) {
@@ -382,9 +381,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isNotEqualTo(Object other) {
     if (actual instanceof AbstractAssert<?, ?> && throwUnsupportedExceptionOnEquals) {
@@ -396,125 +393,97 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public void isNull() {
     objects.assertNull(info, actual);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isNotNull() {
     objects.assertNotNull(info, actual);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isSameAs(Object expected) {
     objects.assertSame(info, actual, expected);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isNotSameAs(Object other) {
     objects.assertNotSame(info, actual, other);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isIn(Object... values) {
     objects.assertIsIn(info, actual, values);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isNotIn(Object... values) {
     objects.assertIsNotIn(info, actual, values);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isIn(Iterable<?> values) {
     objects.assertIsIn(info, actual, values);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isNotIn(Iterable<?> values) {
     objects.assertIsNotIn(info, actual, values);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF is(Condition<? super ACTUAL> condition) {
     conditions.assertIs(info, actual, condition);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isNot(Condition<? super ACTUAL> condition) {
     conditions.assertIsNot(info, actual, condition);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF has(Condition<? super ACTUAL> condition) {
     conditions.assertHas(info, actual, condition);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF doesNotHave(Condition<? super ACTUAL> condition) {
     conditions.assertDoesNotHave(info, actual, condition);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF satisfies(Condition<? super ACTUAL> condition) {
     conditions.assertSatisfies(info, actual, condition);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @SuppressWarnings("unchecked")
   @Override
   @CheckReturnValue
@@ -535,18 +504,14 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return (ASSERT) instanceOfAssertFactory.createAssert(isInstanceOfValueProvider).withAssertionState(myself);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isInstanceOf(Class<?> type) {
     objects.assertIsInstanceOf(info, actual, type);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @SuppressWarnings("unchecked")
   @Override
   public <T> SELF isInstanceOfSatisfying(Class<T> type, Consumer<T> requirements) {
@@ -556,128 +521,100 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isInstanceOfAny(Class<?>... types) {
     objects.assertIsInstanceOfAny(info, actual, types);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isNotInstanceOf(Class<?> type) {
     objects.assertIsNotInstanceOf(info, actual, type);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isNotInstanceOfAny(Class<?>... types) {
     objects.assertIsNotInstanceOfAny(info, actual, types);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF hasSameClassAs(Object other) {
     objects.assertHasSameClassAs(info, actual, other);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF hasToString(String expectedToString) {
     objects.assertHasToString(info, actual, expectedToString);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF hasToString(String expectedStringTemplate, Object... args) {
     requireNonNull(expectedStringTemplate, "The expectedStringTemplate must not be null");
     return hasToString(format(expectedStringTemplate, args));
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF doesNotHaveToString(String otherToString) {
     objects.assertDoesNotHaveToString(info, actual, otherToString);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF doesNotHaveToString(String expectedStringTemplate, Object... args) {
     requireNonNull(expectedStringTemplate, "The expectedStringTemplate must not be null");
     return doesNotHaveToString(format(expectedStringTemplate, args));
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF doesNotHaveSameClassAs(Object other) {
     objects.assertDoesNotHaveSameClassAs(info, actual, other);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isExactlyInstanceOf(Class<?> type) {
     objects.assertIsExactlyInstanceOf(info, actual, type);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isNotExactlyInstanceOf(Class<?> type) {
     objects.assertIsNotExactlyInstanceOf(info, actual, type);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isOfAnyClassIn(Class<?>... types) {
     objects.assertIsOfAnyClassIn(info, actual, types);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF isNotOfAnyClassIn(Class<?>... types) {
     objects.assertIsNotOfAnyClassIn(info, actual, types);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   *
-   * @deprecated use {@link #asInstanceOf(InstanceOfAssertFactory) asInstanceOf(InstanceOfAssertFactories.LIST)} instead
-   */
+  /// {@inheritDoc}
+  ///
+  /// @deprecated use [asInstanceOf(InstanceOfAssertFactories.LIST)][#asInstanceOf(InstanceOfAssertFactory)] instead
   @Deprecated
   @Override
   @CheckReturnValue
@@ -685,9 +622,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return asInstanceOf(InstanceOfAssertFactories.LIST);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public AbstractStringAssert<?> asString() {
@@ -695,111 +630,107 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return Assertions.assertThat(actual.toString()).withAssertionState(myself);
   }
 
-  /**
-   * The description of this assertion set with {@link #describedAs(String, Object...)} or
-   * {@link #describedAs(Description)}.
-   *
-   * @return the description String representation of this assertion.
-   */
+  /// The description of this assertion set with [#describedAs(String, Object...)] or
+  /// [#describedAs(Description)].
+  ///
+  /// @return the description String representation of this assertion.
   public String descriptionText() {
     return info.descriptionText();
   }
 
-  /**
-   * Overrides AssertJ default error message by the given one.
-   * <p>
-   * You must set it <b>before</b> calling the assertion otherwise it is ignored as the failing assertion breaks
-   * the chained call by throwing an AssertionError.
-   * <p>
-   * The new error message is built using {@link String#format(String, Object...)} if you provide args parameter (if you
-   * don't, the error message is taken as it is).
-   * <p>
-   * Example:
-   * <pre><code class='java'>assertThat(player.isRookie()).overridingErrorMessage(&quot;Expecting Player &lt;%s&gt; to be a rookie but was not.&quot;, player)
-   *                              .isTrue();</code></pre>
-   *
-   * @param newErrorMessage the error message that will replace the default one provided by Assertj.
-   * @param args            the args used to fill error message as in {@link String#format(String, Object...)}.
-   * @return this assertion object.
-   */
+  /// Overrides AssertJ default error message by the given one.
+  ///
+  /// You must set it **before** calling the assertion otherwise it is ignored as the failing assertion breaks
+  /// the chained call by throwing an AssertionError.
+  ///
+  /// The new error message is built using [String#format(String, Object...)] if you provide args parameter (if you
+  /// don't, the error message is taken as it is).
+  ///
+  /// Example:
+  /// ```java
+  /// assertThat(player.isRookie()).overridingErrorMessage("Expecting Player <%s> to be a rookie but was not.", player)
+  ///                              .isTrue();
+  /// ```
+  ///
+  /// @param newErrorMessage the error message that will replace the default one provided by Assertj.
+  /// @param args the args used to fill error message as in [String#format(String, Object...)].
+  /// @return this assertion object.
   @CheckReturnValue
   public SELF overridingErrorMessage(String newErrorMessage, Object... args) {
     info.overridingErrorMessage(formatIfArgs(newErrorMessage, args));
     return myself;
   }
 
-  /**
-   * Overrides AssertJ default error message by the given one.
-   * <p>
-   * The new error message is only built if the assertion fails (by consuming the given supplier), this is useful if building messages is expensive.
-   * <p>
-   * You must set the message <b>before</b> calling the assertion otherwise it is ignored as the failing assertion breaks
-   * the call chain by throwing an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>assertThat(player.isRookie()).overridingErrorMessage(() -&gt; &quot;Expecting Player to be a rookie but was not.&quot;)
-   *                             .isTrue();</code></pre>
-   *
-   * @param supplier the supplier supplies error message that will replace the default one provided by Assertj.
-   * @return this assertion object.
-   */
+  /// Overrides AssertJ default error message by the given one.
+  ///
+  /// The new error message is only built if the assertion fails (by consuming the given supplier), this is useful if
+  /// building messages is expensive.
+  ///
+  /// You must set the message **before** calling the assertion otherwise it is ignored as the failing assertion breaks
+  /// the call chain by throwing an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// assertThat(player.isRookie()).overridingErrorMessage(() -> "Expecting Player to be a rookie but was not.")
+  ///                              .isTrue();
+  /// ```
+  ///
+  /// @param supplier the supplier supplies error message that will replace the default one provided by Assertj.
+  /// @return this assertion object.
   @CheckReturnValue
   public SELF overridingErrorMessage(Supplier<String> supplier) {
     info.overridingErrorMessage(supplier);
     return myself;
   }
 
-  /**
-   * Alternative method for {@link AbstractAssert#overridingErrorMessage}
-   * <p>
-   * You must set it <b>before</b> calling the assertion otherwise it is ignored as the failing assertion breaks
-   * the chained call by throwing an AssertionError.
-   * <p>
-   * Example:
-   * <pre><code class='java'>assertThat(player.isRookie()).withFailMessage(&quot;Expecting Player &lt;%s&gt; to be a rookie but was not.&quot;, player)
-   *                              .isTrue();</code></pre>
-   *
-   * @param newErrorMessage the error message that will replace the default one provided by Assertj.
-   * @param args            the args used to fill error message as in {@link String#format(String, Object...)}.
-   * @return this assertion object.
-   */
+  /// Alternative method for [AbstractAssert#overridingErrorMessage]
+  ///
+  /// You must set it **before** calling the assertion otherwise it is ignored as the failing assertion breaks
+  /// the chained call by throwing an AssertionError.
+  ///
+  /// Example:
+  /// ```java
+  /// assertThat(player.isRookie()).withFailMessage("Expecting Player <%s> to be a rookie but was not.", player)
+  ///                              .isTrue();
+  /// ```
+  ///
+  /// @param newErrorMessage the error message that will replace the default one provided by Assertj.
+  /// @param args the args used to fill error message as in [String#format(String, Object...)].
+  /// @return this assertion object.
   @CheckReturnValue
   public SELF withFailMessage(String newErrorMessage, Object... args) {
     return overridingErrorMessage(newErrorMessage, args);
   }
 
-  /**
-   * Alternative method for {@link AbstractAssert#overridingErrorMessage}
-   * <p>
-   * The new error message is only built if the assertion fails (by consuming the given supplier), this is useful if building messages is expensive.
-   * <p>
-   * You must set the message <b>before</b> calling the assertion otherwise it is ignored as the failing assertion breaks
-   * the call chain by throwing an {@link AssertionError}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>assertThat(player.isRookie()).withFailMessage(() -&gt; &quot;Expecting Player to be a rookie but was not.&quot;)
-   *                              .isTrue();</code></pre>
-   *
-   * @param supplier the supplier supplies error message that will replace the default one provided by Assertj.
-   * @return this assertion object.
-   */
+  /// Alternative method for [AbstractAssert#overridingErrorMessage]
+  ///
+  /// The new error message is only built if the assertion fails (by consuming the given supplier), this is useful if
+  /// building messages is expensive.
+  ///
+  /// You must set the message **before** calling the assertion otherwise it is ignored as the failing assertion breaks
+  /// the call chain by throwing an [AssertionError].
+  ///
+  /// Example:
+  /// ```java
+  /// assertThat(player.isRookie()).withFailMessage(() -> "Expecting Player to be a rookie but was not.")
+  ///                              .isTrue();
+  /// ```
+  ///
+  /// @param supplier the supplier supplies error message that will replace the default one provided by Assertj.
+  /// @return this assertion object.
   @CheckReturnValue
   public SELF withFailMessage(Supplier<String> supplier) {
     return overridingErrorMessage(supplier);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super ACTUAL> customComparator) {
     return usingComparator(customComparator, null);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public SELF usingComparator(Comparator<? super ACTUAL> customComparator, String customComparatorDescription) {
@@ -808,27 +739,21 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public SELF usingEquals(BiPredicate<? super ACTUAL, ? super ACTUAL> predicate) {
     return usingEquals(predicate, null);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public SELF usingEquals(BiPredicate<? super ACTUAL, ? super ACTUAL> predicate, String customEqualsDescription) {
     return usingComparator((o1, o2) -> predicate.test(o1, o2) ? 0 : -1, customEqualsDescription);
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public SELF usingDefaultComparator() {
@@ -837,9 +762,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public SELF withThreadDumpOnError() {
@@ -847,9 +770,7 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public SELF withRepresentation(Representation representation) {
@@ -857,12 +778,10 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   *
-   * @throws UnsupportedOperationException if this method is called.
-   * @deprecated use {@link #isEqualTo} instead
-   */
+  /// {@inheritDoc}
+  ///
+  /// @throws UnsupportedOperationException if this method is called.
+  /// @deprecated use [#isEqualTo] instead
   @Override
   @Deprecated
   public boolean equals(Object obj) {
@@ -872,169 +791,176 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return super.equals(obj);
   }
 
-  /**
-   * Always returns 1.
-   *
-   * @return 1.
-   */
+  /// Always returns 1.
+  ///
+  /// @return `1`.
   @Override
   public int hashCode() {
     return 1;
   }
 
-  /**
-   * Verifies that the actual object matches the given predicate.
-   * <p>
-   * Example:
-   * <pre><code class='java'> assertThat(player).matches(p -&gt; p.isRookie());</code></pre>
-   *
-   * @param predicate the {@link Predicate} to match
-   * @return {@code this} assertion object.
-   * @throws AssertionError       if {@code actual} does not match the given {@link Predicate}.
-   * @throws NullPointerException if given {@link Predicate} is null.
-   */
+  /// Verifies that the actual object matches the given predicate.
+  ///
+  /// Example:
+  /// ```java
+  /// assertThat(player).matches(p -> p.isRookie());
+  /// ```
+  ///
+  /// @param predicate the [Predicate] to match
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` does not match the given [Predicate].
+  /// @throws NullPointerException if given [Predicate] is null.
   public SELF matches(Predicate<? super ACTUAL> predicate) {
     // use default PredicateDescription
     return matches(predicate, PredicateDescription.GIVEN);
   }
 
-  /**
-   * Verifies that the actual object matches the given predicate, the predicate description is used to get an
-   * informative error message.
-   * <p>
-   * Example:
-   * <pre><code class='java'> assertThat(player).matches(p -&gt; p.isRookie(), "is rookie");</code></pre>
-   * <p>
-   * The error message contains the predicate description, in our example, it is:
-   * <pre><code class='java'> Expecting:
-   *   &lt;player&gt;
-   * to match 'is rookie' predicate.</code></pre>
-   *
-   * @param predicate            the {@link Predicate} to match
-   * @param predicateDescription a description of the {@link Predicate} used in the error message
-   * @return {@code this} assertion object.
-   * @throws AssertionError       if {@code actual} does not match the given {@link Predicate}.
-   * @throws NullPointerException if given {@link Predicate} is null.
-   * @throws NullPointerException if given predicateDescription is null.
-   */
+  /// Verifies that the actual object matches the given predicate, the predicate description is used to get an
+  /// informative error message.
+  ///
+  /// Example:
+  /// ```java
+  /// assertThat(player).matches(p -> p.isRookie(), "is rookie");
+  /// ```
+  ///
+  /// The error message contains the predicate description, in our example, it is:
+  /// ```java
+  /// Expecting:
+  ///   <player>
+  /// to match 'is rookie' predicate.
+  /// ```
+  ///
+  /// @param predicate the [Predicate] to match
+  /// @param predicateDescription a description of the [Predicate] used in the error message
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` does not match the given [Predicate].
+  /// @throws NullPointerException if given [Predicate] is null.
+  /// @throws NullPointerException if given predicateDescription is null.
   public SELF matches(Predicate<? super ACTUAL> predicate, String predicateDescription) {
     return matches(predicate, new PredicateDescription(predicateDescription));
   }
 
-  /**
-   * Verifies that the actual object does not match the given predicate.
-   * <p>
-   * Example:
-   *
-   * <pre><code class='java'> assertThat(player).doesNotMatch(p -&gt; p.isRookie());</code></pre>
-   *
-   * @param predicate the {@link Predicate} not to match
-   * @return {@code this} assertion object.
-   * @throws AssertionError       if {@code actual} matches the given {@link Predicate}.
-   * @throws NullPointerException if given {@link Predicate} is null.
-   */
+  /// Verifies that the actual object does not match the given predicate.
+  ///
+  /// Example:
+  ///
+  /// ```java
+  /// assertThat(player).doesNotMatch(p -> p.isRookie());
+  /// ```
+  ///
+  /// @param predicate the [Predicate] not to match
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` matches the given [Predicate].
+  /// @throws NullPointerException if given [Predicate] is null.
   public SELF doesNotMatch(Predicate<? super ACTUAL> predicate) {
     // use default PredicateDescription
     return doesNotMatch(predicate, PredicateDescription.GIVEN);
   }
 
-  /**
-   * Verifies that the actual object does not match the given predicate,
-   * the predicate description is used to get an informative error message.
-   * <p>
-   * Example:
-   *
-   * <pre><code class='java'> assertThat(player).doesNotMatch(p -&gt; p.isRookie(), "is rookie");</code></pre>
-   * <p>
-   * The error message contains the predicate description, in our example, it is:
-   *
-   * <pre><code class='java'> Expecting:
-   *   &lt;player&gt;
-   * not to match 'is rookie' predicate.</code></pre>
-   *
-   * @param predicate            the {@link Predicate} not to match
-   * @param predicateDescription a description of the {@link Predicate} used in the error message
-   * @return {@code this} assertion object.
-   * @throws AssertionError       if {@code actual} matches the given {@link Predicate}.
-   * @throws NullPointerException if given {@link Predicate} is null.
-   * @throws NullPointerException if given predicateDescription is null.
-   */
+  /// Verifies that the actual object does not match the given predicate,
+  /// the predicate description is used to get an informative error message.
+  ///
+  /// Example:
+  ///
+  /// ```java
+  /// assertThat(player).doesNotMatch(p -> p.isRookie(), "is rookie");
+  /// ```
+  ///
+  /// The error message contains the predicate description, in our example, it is:
+  ///
+  /// ```java
+  /// Expecting:
+  ///   <player>
+  /// not to match 'is rookie' predicate.
+  /// ```
+  ///
+  /// @param predicate the [Predicate] not to match
+  /// @param predicateDescription a description of the [Predicate] used in the error message
+  /// @return `this` assertion object.
+  /// @throws AssertionError if `actual` matches the given [Predicate].
+  /// @throws NullPointerException if given [Predicate] is null.
+  /// @throws NullPointerException if given predicateDescription is null.
   public SELF doesNotMatch(Predicate<? super ACTUAL> predicate, String predicateDescription) {
     return doesNotMatch(predicate, new PredicateDescription(predicateDescription));
   }
 
-  /**
-   * Verifies that the actual object satisfied the given requirements expressed as {@link Consumer}s.
-   * <p>
-   * This is useful to perform a group of assertions on a single object, each passed assertion is evaluated and all failures are reported (to be precise each assertion can lead to one failure max).
-   * <p>
-   * Grouping assertions example :
-   * <pre><code class='java'> // second constructor parameter is the light saber color
-   * Jedi yoda = new Jedi("Yoda", "Green");
-   * Jedi luke = new Jedi("Luke Skywalker", "Green");
-   *
-   * Consumer&lt;Jedi&gt; redLightSaber = jedi -&gt; assertThat(jedi.getLightSaberColor()).isEqualTo("Red");
-   * Consumer&lt;Jedi&gt; greenLightSaber = jedi -&gt; assertThat(jedi.getLightSaberColor()).isEqualTo("Green");
-   * Consumer&lt;Jedi&gt; notDarth = jedi -&gt; assertThat(jedi.getName()).doesNotContain("Darth");
-   * Consumer&lt;Jedi&gt; darth = jedi -&gt; assertThat(jedi.getName()).contains("Darth");
-   *
-   * // assertions succeed:
-   * assertThat(yoda).satisfies(greenLightSaber);
-   * assertThat(luke).satisfies(greenLightSaber, notDarth);
-   *
-   * // assertions fail:
-   * Jedi vader = new Jedi("Darth Vader", "Red");
-   * assertThat(vader).satisfies(greenLightSaber);
-   * assertThat(vader).satisfies(darth, greenLightSaber);
-   * assertThat(vader).satisfies(greenLightSaber, notDarth);</code></pre>
-   * <p>
-   * In the following example, {@code satisfies} prevents the need to define a local variable in order to run multiple assertions:
-   * <pre><code class='java'> // no need to define team.getPlayers().get(0).getStats() as a local variable
-   * assertThat(team.getPlayers().get(0).getStats()).satisfies(stats -&gt; assertThat(stats.pointPerGame).isGreaterThan(25.7),
-   *                                                           stats -&gt; assertThat(stats.assistsPerGame).isGreaterThan(7.2),
-   *                                                           stats -&gt; assertThat(stats.reboundsPerGame).isBetween(9, 12));</code></pre>
-   *
-   * @param requirements to assert on the actual object - must not be null.
-   * @return this assertion object.
-   * @throws NullPointerException if any given Consumer is null
-   */
+  /// Verifies that the actual object satisfied the given requirements expressed as [Consumer]s.
+  ///
+  /// This is useful to perform a group of assertions on a single object, each passed assertion is evaluated and all
+  /// failures are reported (to be precise each assertion can lead to one failure max).
+  ///
+  /// Grouping assertions example :
+  /// ```java
+  /// // second constructor parameter is the light saber color
+  /// Jedi yoda = new Jedi("Yoda", "Green");
+  /// Jedi luke = new Jedi("Luke Skywalker", "Green");
+  ///
+  /// Consumer<Jedi> redLightSaber = jedi -> assertThat(jedi.getLightSaberColor()).isEqualTo("Red");
+  /// Consumer<Jedi> greenLightSaber = jedi -> assertThat(jedi.getLightSaberColor()).isEqualTo("Green");
+  /// Consumer<Jedi> notDarth = jedi -> assertThat(jedi.getName()).doesNotContain("Darth");
+  /// Consumer<Jedi> darth = jedi -> assertThat(jedi.getName()).contains("Darth");
+  ///
+  /// // assertions succeed:
+  /// assertThat(yoda).satisfies(greenLightSaber);
+  /// assertThat(luke).satisfies(greenLightSaber, notDarth);
+  ///
+  /// // assertions fail:
+  /// Jedi vader = new Jedi("Darth Vader", "Red");
+  /// assertThat(vader).satisfies(greenLightSaber);
+  /// assertThat(vader).satisfies(darth, greenLightSaber);
+  /// assertThat(vader).satisfies(greenLightSaber, notDarth);
+  /// ```
+  ///
+  /// In the following example, `satisfies` prevents the need to define a local variable in order to run multiple
+  /// assertions:
+  /// ```java
+  /// // no need to define team.getPlayers().get(0).getStats() as a local variable
+  /// assertThat(team.getPlayers().get(0).getStats()).satisfies(stats -> assertThat(stats.pointPerGame).isGreaterThan(25.7),
+  ///                                                           stats -> assertThat(stats.assistsPerGame).isGreaterThan(7.2),
+  ///                                                           stats -> assertThat(stats.reboundsPerGame).isBetween(9, 12));
+  /// ```
+  ///
+  /// @param requirements to assert on the actual object - must not be null.
+  /// @return this assertion object.
+  /// @throws NullPointerException if any given Consumer is null
   @SafeVarargs
   public final SELF satisfies(Consumer<? super ACTUAL>... requirements) {
     return satisfiesForProxy(requirements);
   }
 
-  /**
-   * Verifies that the actual object satisfied the given requirements expressed as {@link ThrowingConsumer}s.
-   * <p>
-   * This is the same assertion as {@link #satisfies(Consumer[])} except that a {@link ThrowingConsumer} rethrows checked exceptions as {@link RuntimeException}.
-   * More precisely, {@link RuntimeException} and {@link AssertionError} are rethrown as they are and {@link Throwable} wrapped in a {@link RuntimeException}.
-   * If each assertion is passed as a separate argument, all of them will be evaluated and assertion error will contain all failures.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // read() throws IOException
-   * ThrowingConsumer&lt;Reader&gt; hasReachedEOF = reader -&gt; assertThat(reader.read()).isEqualTo(-1);
-   * ThrowingConsumer&lt;Reader&gt; nextCharacterA = reader -&gt; assertThat(reader.read()).isEqualTo('a');
-   * ThrowingConsumer&lt;Reader&gt; nextCharacterB = reader -&gt; assertThat(reader.read()).isEqualTo('b');
-   * ThrowingConsumer&lt;Reader&gt; nextCharacterZ = reader -&gt; assertThat(reader.read()).isEqualTo('z');
-   *
-   * // alphabet.txt contains: abcdefghijklmnopqrstuvwxyz
-   * // empty.txt is empty
-   *
-   * // assertion succeeds:
-   * assertThat(new FileReader("empty.txt")).satisfies(hasReachedEOF);
-   * assertThat(new FileReader("alphabet.txt")).satisfies(nextCharacterA, nextCharacterB);
-   *
-   * // assertion fails:
-   * assertThat(new FileReader("alphabet.txt")).satisfies(nextCharacterA, hasReachedEOF);
-   * assertThat(new FileReader("alphabet.txt")).satisfies(nextCharacterB, nextCharacterZ);</code></pre>
-   *
-   * @param assertions the group of assertions to run against the object under test - must not be null.
-   * @return this assertion object.
-   * @throws IllegalArgumentException if any given assertions group is null
-   * @throws RuntimeException         rethrown as is by the given {@link ThrowingConsumer} or wrapping any {@link Throwable}.
-   * @throws AssertionError           rethrown as is by the given {@link ThrowingConsumer}
-   * @since 3.21.0
-   */
+  /// Verifies that the actual object satisfied the given requirements expressed as [ThrowingConsumer]s.
+  ///
+  /// This is the same assertion as [#satisfies(Consumer\[\])] except that a [ThrowingConsumer] rethrows checked
+  /// exceptions as [RuntimeException]. More precisely, [RuntimeException] and [AssertionError] are rethrown as they are
+  /// and [Throwable] wrapped in a [RuntimeException]. If each assertion is passed as a separate argument, all of them
+  /// will be evaluated and assertion error will contain all failures.
+  ///
+  /// Example:
+  /// ```java
+  /// // read() throws IOException
+  /// ThrowingConsumer<Reader> hasReachedEOF = reader -> assertThat(reader.read()).isEqualTo(-1);
+  /// ThrowingConsumer<Reader> nextCharacterA = reader -> assertThat(reader.read()).isEqualTo('a');
+  /// ThrowingConsumer<Reader> nextCharacterB = reader -> assertThat(reader.read()).isEqualTo('b');
+  /// ThrowingConsumer<Reader> nextCharacterZ = reader -> assertThat(reader.read()).isEqualTo('z');
+  ///
+  /// // alphabet.txt contains: abcdefghijklmnopqrstuvwxyz
+  /// // empty.txt is empty
+  ///
+  /// // assertion succeeds:
+  /// assertThat(new FileReader("empty.txt")).satisfies(hasReachedEOF);
+  /// assertThat(new FileReader("alphabet.txt")).satisfies(nextCharacterA, nextCharacterB);
+  ///
+  /// // assertion fails:
+  /// assertThat(new FileReader("alphabet.txt")).satisfies(nextCharacterA, hasReachedEOF);
+  /// assertThat(new FileReader("alphabet.txt")).satisfies(nextCharacterB, nextCharacterZ);
+  /// ```
+  ///
+  /// @param assertions the group of assertions to run against the object under test - must not be null.
+  /// @return this assertion object.
+  /// @throws IllegalArgumentException if any given assertions group is null
+  /// @throws RuntimeException rethrown as is by the given [ThrowingConsumer] or wrapping any [Throwable].
+  /// @throws AssertionError rethrown as is by the given [ThrowingConsumer]
+  /// @since 3.21.0
   @SafeVarargs
   public final SELF satisfies(ThrowingConsumer<? super ACTUAL>... assertions) {
     return satisfiesForProxy(assertions);
@@ -1064,70 +990,73 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     }
   }
 
-  /**
-   * Verifies that the actual object under test satisfies at least one of the given assertions group expressed as {@link Consumer}s.
-   * <p>
-   * This allows users to perform <b>OR like assertions</b> since only one the assertions group has to be met.
-   * <p>
-   * {@link #overridingErrorMessage(String, Object...) Overriding error message} is not supported as it would prevent from
-   * getting the error messages of the failing assertions, these are valuable to figure out what went wrong.<br>
-   * Describing the assertion is supported (for example with {@link #as(String, Object...)}).
-   * <p>
-   * Example:
-   * <pre><code class='java'> TolkienCharacter frodo = new TolkienCharacter("Frodo", HOBBIT);
-   *
-   * Consumer&lt;TolkienCharacter&gt; isHobbit = tolkienCharacter -&gt; assertThat(tolkienCharacter.getRace()).isEqualTo(HOBBIT);
-   * Consumer&lt;TolkienCharacter&gt; isElf = tolkienCharacter -&gt; assertThat(tolkienCharacter.getRace()).isEqualTo(ELF);
-   * Consumer&lt;TolkienCharacter&gt; isDwarf = tolkienCharacter -&gt; assertThat(tolkienCharacter.getRace()).isEqualTo(DWARF);
-   *
-   * // assertion succeeds:
-   * assertThat(frodo).satisfiesAnyOf(isElf, isHobbit, isDwarf);
-   *
-   * // assertion fails:
-   * TolkienCharacter boromir = new TolkienCharacter("Boromir", MAN);
-   * assertThat(boromir).satisfiesAnyOf(isHobbit, isElf, isDwarf);</code></pre>
-   *
-   * @param assertions the group of assertions to run against the object under test - must not be null.
-   * @return this assertion object.
-   * @throws IllegalArgumentException if any given assertions group is null
-   * @since 3.12.0
-   */
+  /// Verifies that the actual object under test satisfies at least one of the given assertions group expressed as
+  /// [Consumer]s.
+  ///
+  /// This allows users to perform **OR like assertions** since only one the assertions group has to be met.
+  ///
+  /// [Overriding error message][#overridingErrorMessage(String, Object...)] is not supported as it would prevent from
+  /// getting the error messages of the failing assertions, these are valuable to figure out what went wrong.
+  /// Describing the assertion is supported (for example with [#as(String, Object...)]).
+  ///
+  /// Example:
+  /// ```java
+  /// TolkienCharacter frodo = new TolkienCharacter("Frodo", HOBBIT);
+  ///
+  /// Consumer<TolkienCharacter> isHobbit = tolkienCharacter -> assertThat(tolkienCharacter.getRace()).isEqualTo(HOBBIT);
+  /// Consumer<TolkienCharacter> isElf = tolkienCharacter -> assertThat(tolkienCharacter.getRace()).isEqualTo(ELF);
+  /// Consumer<TolkienCharacter> isDwarf = tolkienCharacter -> assertThat(tolkienCharacter.getRace()).isEqualTo(DWARF);
+  ///
+  /// // assertion succeeds:
+  /// assertThat(frodo).satisfiesAnyOf(isElf, isHobbit, isDwarf);
+  ///
+  /// // assertion fails:
+  /// TolkienCharacter boromir = new TolkienCharacter("Boromir", MAN);
+  /// assertThat(boromir).satisfiesAnyOf(isHobbit, isElf, isDwarf);
+  /// ```
+  ///
+  /// @param assertions the group of assertions to run against the object under test - must not be null.
+  /// @return this assertion object.
+  /// @throws IllegalArgumentException if any given assertions group is null
+  /// @since 3.12.0
   @SafeVarargs
   public final SELF satisfiesAnyOf(Consumer<? super ACTUAL>... assertions) {
     return satisfiesAnyOfForProxy(assertions);
   }
 
-  /**
-   * Verifies that the actual object under test satisfies at least one of the given assertions group expressed as {@link ThrowingConsumer}s.
-   * <p>
-   * This allows users to perform <b>OR like assertions</b> since only one the assertions group has to be met.
-   * <p>
-   * This is the same assertion as {@link #satisfiesAnyOf(Consumer...)} but the given consumers can throw checked exceptions.<br>
-   * More precisely, {@link RuntimeException} and {@link AssertionError} are rethrown as they are and {@link Throwable} wrapped in a {@link RuntimeException}.
-   * <p>
-   * {@link #overridingErrorMessage(String, Object...) Overriding error message} is not supported as it would prevent from
-   * getting the error messages of the failing assertions, these are valuable to figure out what went wrong.<br>
-   * Describing the assertion is supported (for example with {@link #as(String, Object...)}).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // read() throws IOException
-   * ThrowingConsumer&lt;Reader&gt; hasReachedEOF = reader -&gt; assertThat(reader.read()).isEqualTo(-1);
-   * ThrowingConsumer&lt;Reader&gt; startsWithZ = reader -&gt; assertThat(reader.read()).isEqualTo('Z');
-   *
-   * // assertion succeeds as the file is empty (note that if hasReachedEOF was declared as a Consumer&lt;Reader&gt; the following line would not compile):
-   * assertThat(new FileReader("empty.txt")).satisfiesAnyOf(hasReachedEOF, startsWithZ);
-   *
-   * // alphabet.txt contains: abcdefghijklmnopqrstuvwxyz
-   * // assertion fails as alphabet.txt is not empty and starts with 'a':
-   * assertThat(new FileReader("alphabet.txt")).satisfiesAnyOf(hasReachedEOF, startsWithZ);</code></pre>
-   *
-   * @param assertions the group of assertions to run against the object under test - must not be null.
-   * @return this assertion object.
-   * @throws IllegalArgumentException if any given assertions group is null
-   * @throws RuntimeException         rethrown as is by the given {@link ThrowingConsumer} or wrapping any {@link Throwable}.
-   * @throws AssertionError           rethrown as is by the given {@link ThrowingConsumer}
-   * @since 3.21.0
-   */
+  /// Verifies that the actual object under test satisfies at least one of the given assertions group expressed as
+  /// [ThrowingConsumer]s.
+  ///
+  /// This allows users to perform **OR like assertions** since only one the assertions group has to be met.
+  ///
+  /// This is the same assertion as [#satisfiesAnyOf(Consumer...)] but the given consumers can throw checked exceptions.
+  /// More precisely, [RuntimeException] and [AssertionError] are rethrown as they are and [Throwable] wrapped in a
+  /// [RuntimeException].
+  ///
+  /// [Overriding error message][#overridingErrorMessage(String, Object...)] is not supported as it would prevent from
+  /// getting the error messages of the failing assertions, these are valuable to figure out what went wrong.
+  /// Describing the assertion is supported (for example with [#as(String, Object...)]).
+  ///
+  /// Example:
+  /// ```java
+  /// // read() throws IOException
+  /// ThrowingConsumer<Reader> hasReachedEOF = reader -> assertThat(reader.read()).isEqualTo(-1);
+  /// ThrowingConsumer<Reader> startsWithZ = reader -> assertThat(reader.read()).isEqualTo('Z');
+  ///
+  /// // assertion succeeds as the file is empty (note that if hasReachedEOF was declared as a Consumer<Reader> the following line would not compile):
+  /// assertThat(new FileReader("empty.txt")).satisfiesAnyOf(hasReachedEOF, startsWithZ);
+  ///
+  /// // alphabet.txt contains: abcdefghijklmnopqrstuvwxyz
+  /// // assertion fails as alphabet.txt is not empty and starts with 'a':
+  /// assertThat(new FileReader("alphabet.txt")).satisfiesAnyOf(hasReachedEOF, startsWithZ);
+  /// ```
+  ///
+  /// @param assertions the group of assertions to run against the object under test - must not be null.
+  /// @return this assertion object.
+  /// @throws IllegalArgumentException if any given assertions group is null
+  /// @throws RuntimeException rethrown as is by the given [ThrowingConsumer] or wrapping any [Throwable].
+  /// @throws AssertionError rethrown as is by the given [ThrowingConsumer]
+  /// @since 3.21.0
   @SafeVarargs
   public final SELF satisfiesAnyOf(ThrowingConsumer<? super ACTUAL>... assertions) {
     return satisfiesAnyOfForProxy(assertions);
@@ -1181,33 +1110,27 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     AbstractAssert.descriptionConsumer = descriptionConsumer;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF hasSameHashCodeAs(Object other) {
     objects.assertHasSameHashCodeAs(info, actual, other);
     return myself;
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public SELF doesNotHaveSameHashCodeAs(Object other) {
     objects.assertDoesNotHaveSameHashCodeAs(info, actual, other);
     return myself;
   }
 
-  /**
-   * Create a {@link AbstractListAssert} from the given list.
-   * <p>
-   * this method avoids code duplication when features like extracting/asList need to create a new list assertions.
-   *
-   * @param <E>       the type of elements.
-   * @param newActual new list under test
-   * @return a new {@link AbstractListAssert}.
-   */
+  /// Create a [AbstractListAssert] from the given list.
+  ///
+  /// this method avoids code duplication when features like extracting/asList need to create a new list assertions.
+  ///
+  /// @param <E> the type of elements.
+  /// @param newActual new list under test
+  /// @return a new [AbstractListAssert].
   protected <E> AbstractListAssert<?, List<? extends E>, E, ObjectAssert<E>> newListAssertInstance(List<? extends E> newActual) {
     return new ListAssert<>(newActual);
   }
@@ -1248,26 +1171,25 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return new RecursiveAssertionAssert(actual, RecursiveAssertionConfiguration.builder().build());
   }
 
-  /**
-   * Extracts the value of given field/property from the object under test and creates a new assertion object using the
-   * given assert factory.
-   * <p>
-   * If the object under test is a {@link Map}, the {@code propertyOrField} parameter is used as a key to the map.
-   * <p>
-   * Nested field/property is supported, specifying "address.street.number" is equivalent to get the value
-   * corresponding to actual.getAddress().getStreet().getNumber()
-   * <p>
-   * Private field can be extracted unless you call {@link Assertions#setAllowExtractingPrivateFields(boolean) Assertions.setAllowExtractingPrivateFields(false)}.
-   *
-   * @param <ASSERT>        the type of the resulting {@code Assert}
-   * @param propertyOrField the property/field to extract from the initial object under test
-   * @param assertFactory   the factory for the creation of the new {@code Assert}
-   * @return the new {@code Assert} instance
-   * @throws AssertionError if {@code actual} is {@code null}
-   * @see AbstractObjectAssert#extracting(String)
-   * @see AbstractObjectAssert#extracting(String, InstanceOfAssertFactory)
-   * @since 3.16.0
-   */
+  /// Extracts the value of given field/property from the object under test and creates a new assertion object using the
+  /// given assert factory.
+  ///
+  /// If the object under test is a [java.util.Map], the `propertyOrField` parameter is used as a key to the map.
+  ///
+  /// Nested field/property is supported, specifying "address.street.number" is equivalent to get the value
+  /// corresponding to actual.getAddress().getStreet().getNumber()
+  ///
+  /// Private field can be extracted unless you call
+  /// [Assertions.setAllowExtractingPrivateFields(false)][Assertions#setAllowExtractingPrivateFields(boolean)].
+  ///
+  /// @param <ASSERT> the type of the resulting `Assert`
+  /// @param propertyOrField the property/field to extract from the initial object under test
+  /// @param assertFactory the factory for the creation of the new `Assert`
+  /// @return the new `Assert` instance
+  /// @throws AssertionError if `actual` is `null`
+  /// @see AbstractObjectAssert#extracting(String)
+  /// @see AbstractObjectAssert#extracting(String, InstanceOfAssertFactory)
+  /// @since 3.16.0
   @SuppressWarnings("unchecked")
   @CheckReturnValue
   protected <ASSERT extends AbstractAssert<?, ?>> ASSERT extracting(String propertyOrField,
@@ -1281,20 +1203,18 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return (ASSERT) assertFactory.createAssert(value).withAssertionState(myself).as(description);
   }
 
-  /**
-   * Uses the given {@link Function} to extract a value from the object under test and creates a new assertion object
-   * using the given assert factory.
-   *
-   * @param <T>           the expected extracted value type
-   * @param <ASSERT>      the type of the resulting {@code Assert}
-   * @param extractor     the extractor function used to extract the value from the object under test
-   * @param assertFactory the factory for the creation of the new {@code Assert}
-   * @return the new {@code Assert} instance
-   * @throws AssertionError if {@code actual} is {@code null}
-   * @see AbstractObjectAssert#extracting(Function)
-   * @see AbstractObjectAssert#extracting(Function, InstanceOfAssertFactory)
-   * @since 3.16.0
-   */
+  /// Uses the given [Function] to extract a value from the object under test and creates a new assertion object
+  /// using the given assert factory.
+  ///
+  /// @param <T> the expected extracted value type
+  /// @param <ASSERT> the type of the resulting `Assert`
+  /// @param extractor the extractor function used to extract the value from the object under test
+  /// @param assertFactory the factory for the creation of the new `Assert`
+  /// @return the new `Assert` instance
+  /// @throws AssertionError if `actual` is `null`
+  /// @see AbstractObjectAssert#extracting(Function)
+  /// @see AbstractObjectAssert#extracting(Function, InstanceOfAssertFactory)
+  /// @since 3.16.0
   @SuppressWarnings("unchecked")
   @CheckReturnValue
   protected <T, ASSERT extends AbstractAssert<?, ?>> ASSERT extracting(Function<? super ACTUAL, ? extends T> extractor,
@@ -1306,41 +1226,39 @@ public abstract class AbstractAssert<SELF extends AbstractAssert<SELF, ACTUAL>, 
     return (ASSERT) assertFactory.createAssert(extractedValue).withAssertionState(myself);
   }
 
-  /**
-   * Returns true if actual and other are equal according to the current comparison strategy.
-   *
-   * @param actual the object to compare to other
-   * @param other  the object to compare to actual
-   * @return true if actual and other are equal according to the underlying comparison strategy.
-   * @since 3.23.0
-   * @deprecated {@link org.assertj.core.internal.ComparisonStrategy} will become part of the public API in the next major release and this method
-   * will be removed.
-   */
+  /// Returns true if actual and other are equal according to the current comparison strategy.
+  ///
+  /// @param actual the object to compare to other
+  /// @param other the object to compare to actual
+  /// @return true if actual and other are equal according to the underlying comparison strategy.
+  /// @since 3.23.0
+  /// @deprecated [org.assertj.core.internal.ComparisonStrategy] will become part of the public API in the next major
+  ///             release and this method will be removed.
   @Deprecated
   protected boolean areEqual(Object actual, Object other) {
     return objects.getComparisonStrategy().areEqual(actual, other);
   }
 
-  /**
-   * Returns actual (the object currently under test).
-   * <p>
-   * This can be useful if after chaining assertions, the object under test has changed and you want to get it.
-   * <p>
-   * Examples of method changing actual:
-   * {@link AbstractObjectAssert#extracting(Function) extracting(Function)} or a navigation methods like
-   * {@link AbstractThrowableAssert#rootCause() rootCause()}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> TolkienCharacter frodo = TolkienCharacter.of("Frodo", 33, HOBBIT);
-   *
-   * String newActual = assertThat(frodo).extracting(TolkienCharacter::getName).actual();
-   *
-   * // newActual == frodo.getName()
-   * assertThat(newActual).isSameAs(frodo.name);</code></pre>
-   *
-   * @return actual the object currently under test.
-   * @since 3.27.0
-   */
+  /// Returns actual (the object currently under test).
+  ///
+  /// This can be useful if after chaining assertions, the object under test has changed and you want to get it.
+  ///
+  /// Examples of method changing actual:
+  /// [extracting(Function)][AbstractObjectAssert#extracting(Function)] or a navigation methods like
+  /// [rootCause()][AbstractThrowableAssert#rootCause()].
+  ///
+  /// Example:
+  /// ```java
+  /// TolkienCharacter frodo = TolkienCharacter.of("Frodo", 33, HOBBIT);
+  ///
+  /// String newActual = assertThat(frodo).extracting(TolkienCharacter::getName).actual();
+  ///
+  /// // newActual == frodo.getName()
+  /// assertThat(newActual).isSameAs(frodo.name);
+  /// ```
+  ///
+  /// @return actual the object currently under test.
+  /// @since 3.27.0
   public ACTUAL actual() {
     return actual;
   }

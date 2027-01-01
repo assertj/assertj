@@ -18,24 +18,20 @@ package org.assertj.core.api;
 import org.assertj.core.description.Description;
 import org.assertj.core.presentation.Representation;
 
-/**
- * Information about an assertion.
- * 
- * @author Alex Ruiz
- * @author Yvonne Wang
- */
+/// Information about an assertion.
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
 public interface AssertionInfo {
 
-  /**
-   * Returns the message that, if specified, will replace the default message of an assertion failure.
-   * @return the message that, if specified, will replace the default message of an assertion failure.
-   */
+  /// Returns the message that, if specified, will replace the default message of an assertion failure.
+  ///
+  /// @return the message that, if specified, will replace the default message of an assertion failure.
   String overridingErrorMessage();
 
-  /**
-   * Returns the description of an assertion.
-   * @return the description of an assertion.
-   */
+  /// Returns the description of an assertion.
+  ///
+  /// @return the description of an assertion.
   Description description();
 
   Representation representation();

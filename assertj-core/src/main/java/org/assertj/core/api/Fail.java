@@ -19,47 +19,41 @@ import org.assertj.core.annotation.CanIgnoreReturnValue;
 import org.assertj.core.internal.Failures;
 import org.assertj.core.internal.annotation.Contract;
 
-/**
- * Common failures.
- *
- * @author Alex Ruiz
- * @author Yvonne Wang
- * @author Joel Costigliola
- */
+/// Common failures.
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
+/// @author Joel Costigliola
 public final class Fail {
 
-  /**
-   * Sets whether we remove elements related to AssertJ from assertion error stack trace.
-   *
-   * @param removeAssertJRelatedElementsFromStackTrace flag.
-   */
+  /// Sets whether we remove elements related to AssertJ from assertion error stack trace.
+  ///
+  /// @param removeAssertJRelatedElementsFromStackTrace flag.
   public static void setRemoveAssertJRelatedElementsFromStackTrace(boolean removeAssertJRelatedElementsFromStackTrace) {
     Failures.instance().setRemoveAssertJRelatedElementsFromStackTrace(removeAssertJRelatedElementsFromStackTrace);
   }
 
-  /**
-   * Throws an {@link AssertionError} with the given message.
-   *
-   * @param <T> dummy return value type
-   * @param failureMessage error message.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> fail("boom")));}.
-   * @throws AssertionError with the given message.
-   */
+  /// Throws an [AssertionError] with the given message.
+  ///
+  /// @param <T> dummy return value type
+  /// @param failureMessage error message.
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> fail("boom")));`.
+  /// @throws AssertionError with the given message.
   @CanIgnoreReturnValue
   @Contract("_ -> fail")
   public static <T> T fail(String failureMessage) {
     throw Failures.instance().failure(failureMessage);
   }
 
-  /**
-   * Throws an {@link AssertionError} with an empty message to be used in code like:
-   * <pre><code class='java'> doSomething(optional.orElseGet(() -> fail()));</code></pre>
-   *
-   * @param <T> dummy return value type
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> fail()));}.
-   * @throws AssertionError with an empty message.
-   * @since 3.26.0
-   */
+  /// Throws an [AssertionError] with an empty message to be used in code like:
+  /// ```java
+  /// doSomething(optional.orElseGet(() -> fail()));
+  /// ```
+  ///
+  /// @param <T> dummy return value type
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> fail()));`.
+  /// @throws AssertionError with an empty message.
+  /// @since 3.26.0
   @CanIgnoreReturnValue
   @Contract(" -> fail")
   public static <T> T fail() {
@@ -67,30 +61,26 @@ public final class Fail {
     return fail("");
   }
 
-  /**
-   * Throws an {@link AssertionError} with the given message built as {@link String#format(String, Object...)}.
-   *
-   * @param <T> dummy return value type
-   * @param failureMessage error message.
-   * @param args Arguments referenced by the format specifiers in the format string.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> fail("b%s", ""oom)));}.
-   * @throws AssertionError with the given built message.
-   */
+  /// Throws an [AssertionError] with the given message built as [String#format(String, Object...)].
+  ///
+  /// @param <T> dummy return value type
+  /// @param failureMessage error message.
+  /// @param args Arguments referenced by the format specifiers in the format string.
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> fail("b%s", ""oom)));`.
+  /// @throws AssertionError with the given built message.
   @CanIgnoreReturnValue
   @Contract("_, _ -> fail")
   public static <T> T fail(String failureMessage, Object... args) {
     return fail(String.format(failureMessage, args));
   }
 
-  /**
-   * Throws an {@link AssertionError} with the given message and with the {@link Throwable} that caused the failure.
-   *
-   * @param <T> dummy return value type
-   * @param failureMessage the description of the failed assertion. It can be {@code null}.
-   * @param realCause cause of the error.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> fail("boom", cause)));}.
-   * @throws AssertionError with the given message and with the {@link Throwable} that caused the failure.
-   */
+  /// Throws an [AssertionError] with the given message and with the [Throwable] that caused the failure.
+  ///
+  /// @param <T> dummy return value type
+  /// @param failureMessage the description of the failed assertion. It can be `null`.
+  /// @param realCause cause of the error.
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> fail("boom", cause)));`.
+  /// @throws AssertionError with the given message and with the [Throwable] that caused the failure.
   @CanIgnoreReturnValue
   @Contract("_, _ -> fail")
   public static <T> T fail(String failureMessage, Throwable realCause) {
@@ -99,56 +89,49 @@ public final class Fail {
     throw error;
   }
 
-  /**
-   * Throws an {@link AssertionError} with the {@link Throwable} that caused the failure.
-   *
-   * @param <T> dummy return value type
-   * @param realCause cause of the error.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> fail(cause)));}.
-   * @throws AssertionError with the {@link Throwable} that caused the failure.
-   */
+  /// Throws an [AssertionError] with the [Throwable] that caused the failure.
+  ///
+  /// @param <T> dummy return value type
+  /// @param realCause cause of the error.
+  /// @return nothing, it's just to be used in `doSomething(optional.orElseGet(() -> fail(cause)));`.
+  /// @throws AssertionError with the [Throwable] that caused the failure.
   @CanIgnoreReturnValue
   @Contract("_ -> fail")
   public static <T> T fail(Throwable realCause) {
     return fail(null, realCause);
   }
 
-  /**
-   * Throws an {@link AssertionError} with a message explaining that a {@link Throwable} of given class was expected to be thrown
-   * but had not been.
-   *
-   * @param <T> dummy return value type
-   * @param throwableClass the Throwable class that was expected to be thrown.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> failBecauseExceptionWasNotThrown(IOException.class)));}.
-   * @throws AssertionError with a message explaining that a {@link Throwable} of given class was expected to be thrown but had
-   *           not been.
-   *
-   * @see #shouldHaveThrown(Class)
-   */
+  /// Throws an [AssertionError] with a message explaining that a [Throwable] of given class was expected to be thrown
+  /// but had not been.
+  ///
+  /// @param <T> dummy return value type
+  /// @param throwableClass the Throwable class that was expected to be thrown.
+  /// @return nothing, it's just to be used in
+  ///         `doSomething(optional.orElseGet(() -> failBecauseExceptionWasNotThrown(IOException.class)));`.
+  /// @throws AssertionError with a message explaining that a [Throwable] of given class was expected to be thrown but
+  ///           had not been.
+  /// @see #shouldHaveThrown(Class)
   @CanIgnoreReturnValue
   @Contract("_ -> fail")
   public static <T> T failBecauseExceptionWasNotThrown(Class<? extends Throwable> throwableClass) {
     return shouldHaveThrown(throwableClass);
   }
 
-  /**
-   * Throws an {@link AssertionError} with a message explaining that a {@link Throwable} of given class was expected to be thrown
-   * but had not been.
-   *
-   * @param <T> dummy return value type
-   * @param throwableClass the Throwable class that was expected to be thrown.
-   * @return nothing, it's just to be used in {@code doSomething(optional.orElseGet(() -> shouldHaveThrown(IOException.class)));}.
-   * @throws AssertionError with a message explaining that a {@link Throwable} of given class was expected to be thrown but had
-   *           not been.
-   */
+  /// Throws an [AssertionError] with a message explaining that a [Throwable] of given class was expected to be thrown
+  /// but had not been.
+  ///
+  /// @param <T> dummy return value type
+  /// @param throwableClass the Throwable class that was expected to be thrown.
+  /// @return nothing, it's just to be used in
+  ///         `doSomething(optional.orElseGet(() -> shouldHaveThrown(IOException.class)));`.
+  /// @throws AssertionError with a message explaining that a [Throwable] of given class was expected to be thrown but
+  ///           had not been.
   @CanIgnoreReturnValue
   @Contract("_ -> fail")
   public static <T> T shouldHaveThrown(Class<? extends Throwable> throwableClass) {
     throw Failures.instance().expectedThrowableNotThrown(throwableClass);
   }
 
-  /**
-   * Since all its methods are static and the class is final, there is no point on creating a new instance of it.
-   */
+  /// Since all its methods are static and the class is final, there is no point on creating a new instance of it.
   private Fail() {}
 }

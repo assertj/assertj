@@ -21,33 +21,34 @@ import org.assertj.core.annotation.CheckReturnValue;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.assertj.core.description.Description;
 
-/**
- * Assertion class checking a {@link ThrowingCallable} throws no exception.
- * <p>
- * The class itself does not do much, it delegates the work to {@link ThrowableAssert} after calling {@link #isThrownBy(ThrowingCallable)}.
- *
- * @since 3.17.0
- * @see ThrowableTypeAssert
- */
+/// Assertion class checking a [ThrowingCallable] throws no exception.
+///
+/// The class itself does not do much, it delegates the work to [ThrowableAssert] after calling
+/// [#isThrownBy(ThrowingCallable)].
+///
+/// @see ThrowableTypeAssert
+/// @since 3.17.0
 public class NotThrownAssert implements Descriptable<NotThrownAssert> {
 
   protected Description description;
 
-  /**
-   * Assert that no exception of any type is thrown by the {@code throwingCallable}.
-   * <p>
-   * Example:
-   * <pre><code class='java'>assertThatNoException().isThrownBy(() -&gt; { System.out.println("OK"); });</code></pre>
-   *
-   * @param code code not throwing any exception
-   * @throws AssertionError if the actual statement raised a {@code Throwable}.
-   */
+  /// Assert that no exception of any type is thrown by the `throwingCallable`.
+  ///
+  /// Example:
+  /// ```java
+  /// assertThatNoException().isThrownBy(() -> {
+  ///   System.out.println("OK");
+  /// });
+  /// ```
+  ///
+  /// @param code code not throwing any exception
+  /// @throws AssertionError if the actual statement raised a `Throwable`.
   public void isThrownBy(final ThrowingCallable code) {
     Throwable throwable = ThrowableAssert.catchThrowable(code);
     assertThat(throwable).as(description).doesNotThrowAnyException();
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   @CheckReturnValue
   public NotThrownAssert describedAs(Description description) {
