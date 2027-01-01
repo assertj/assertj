@@ -24,26 +24,22 @@ import java.util.Objects;
 import org.assertj.core.util.Arrays;
 import org.assertj.core.util.VisibleForTesting;
 
-/**
- * A text-based description.
- *
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author William Delanoue
- */
+/// A text-based description.
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author William Delanoue
 public class TextDescription extends Description {
   @VisibleForTesting
   final String value;
 
   final Object[] args;
 
-  /**
-   * Creates a new <code>{@link TextDescription}</code>.
-   *
-   * @param value the value of this description.
-   * @param args the replacements parameters of this description.
-   * @throws NullPointerException if the given value is {@code null}.
-   */
+  /// Creates a new [TextDescription].
+  ///
+  /// @param value the value of this description.
+  /// @param args the replacements parameters of this description.
+  /// @throws NullPointerException if the given value is `null`.
   public TextDescription(String value, Object... args) {
     this.value = value == null ? "" : value;
     this.args = Arrays.isNullOrEmpty(args) ? null : args.clone();

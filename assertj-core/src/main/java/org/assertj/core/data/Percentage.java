@@ -18,23 +18,19 @@ package org.assertj.core.data;
 import static java.lang.String.format;
 import static org.assertj.core.util.Preconditions.checkArgument;
 
-/**
- * A positive percentage value.
- *
- * @author Alexander Bishcof
- */
+/// A positive percentage value.
+///
+/// @author Alexander Bishcof
 public final class Percentage {
 
   public final double value;
 
-  /**
-   * Creates a new {@link org.assertj.core.data.Percentage}.
-   *
-   * @param value the value of the percentage.
-   * @return the created {@code Percentage}.
-   * @throws NullPointerException if the given value is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   */
+  /// Creates a new [org.assertj.core.data.Percentage].
+  ///
+  /// @param value the value of the percentage.
+  /// @return the created `Percentage`.
+  /// @throws NullPointerException if the given value is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
   public static Percentage withPercentage(double value) {
     checkArgument(value >= 0, "The percentage value <%s> should be greater than or equal to zero", value);
     return new Percentage(value);

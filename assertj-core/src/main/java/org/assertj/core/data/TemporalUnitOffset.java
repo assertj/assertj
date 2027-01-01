@@ -25,22 +25,20 @@ import java.time.temporal.Temporal;
 import java.time.temporal.TemporalUnit;
 import java.util.Objects;
 
-/**
- * Base class for {@link TemporalOffset} on basis of {@link TemporalUnit}.
- * @since 3.7.0
- */
+/// Base class for [TemporalOffset] on basis of [TemporalUnit].
+///
+/// @since 3.7.0
 public abstract class TemporalUnitOffset implements TemporalOffset<Temporal> {
 
   protected final TemporalUnit unit;
   protected final long value;
 
-  /**
-   * Creates a new temporal offset for a given temporal unit.
-   * @param value the value of the offset.
-   * @param unit temporal unit of the offset.
-   * @throws NullPointerException if the given unit is {@code null}.
-   * @throws IllegalArgumentException if the given value is negative.
-   */
+  /// Creates a new temporal offset for a given temporal unit.
+  ///
+  /// @param value the value of the offset.
+  /// @param unit temporal unit of the offset.
+  /// @throws NullPointerException if the given unit is `null`.
+  /// @throws IllegalArgumentException if the given value is negative.
   public TemporalUnitOffset(long value, TemporalUnit unit) {
     requireNonNull(unit);
     checkThatValueIsPositive(value);
@@ -52,9 +50,7 @@ public abstract class TemporalUnitOffset implements TemporalOffset<Temporal> {
     checkArgument(value >= 0, "The value of the offset should be greater than zero");
   }
 
-  /**
-   * {@inheritDoc}
-   */
+  /// {@inheritDoc}
   @Override
   public String getBeyondOffsetDifferenceDescription(Temporal temporal1, Temporal temporal2) {
     try {
@@ -64,24 +60,20 @@ public abstract class TemporalUnitOffset implements TemporalOffset<Temporal> {
     }
   }
 
-  /**
-   * Returns absolute value of the difference according to time unit.
-   *
-   * @param temporal1 the first {@link Temporal}
-   * @param temporal2 the second {@link Temporal}
-   * @return absolute value of the difference according to time unit.
-   */
+  /// Returns absolute value of the difference according to time unit.
+  ///
+  /// @param temporal1 the first [Temporal]
+  /// @param temporal2 the second [Temporal]
+  /// @return absolute value of the difference according to time unit.
   protected long getDifference(Temporal temporal1, Temporal temporal2) {
     return abs(unit.between(temporal1, temporal2));
   }
 
-  /**
-   * Returns absolute value of the difference as Duration.
-   *
-   * @param temporal1 the first {@link Temporal}
-   * @param temporal2 the second {@link Temporal}
-   * @return absolute value of the difference as Duration.
-   */
+  /// Returns absolute value of the difference as Duration.
+  ///
+  /// @param temporal1 the first [Temporal]
+  /// @param temporal2 the second [Temporal]
+  /// @return absolute value of the difference as Duration.
   protected Duration getAbsoluteDuration(Temporal temporal1, Temporal temporal2) {
     return Duration.between(temporal1, temporal2).abs();
   }

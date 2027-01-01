@@ -19,9 +19,7 @@ import static org.assertj.core.util.Preconditions.checkState;
 
 import java.util.function.Supplier;
 
-/**
- * A text-based description that is evaluated lazily.
- */
+/// A text-based description that is evaluated lazily.
 public class LazyTextDescription extends Description {
 
   private Supplier<String> descriptionSupplier;

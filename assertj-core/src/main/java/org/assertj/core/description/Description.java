@@ -18,16 +18,12 @@ package org.assertj.core.description;
 import static org.assertj.core.description.EmptyTextDescription.emptyDescription;
 import static org.assertj.core.util.Strings.isNullOrEmpty;
 
-/**
- * The description of a value.
- * 
- * @author Alex Ruiz
- * @author Yvonne Wang
- */
+/// The description of a value.
+///
+/// @author Alex Ruiz
+/// @author Yvonne Wang
 public abstract class Description {
-  /**
-   * @return the value of this description.
-   */
+  /// @return the value of this description.
   public abstract String value();
 
   @Override

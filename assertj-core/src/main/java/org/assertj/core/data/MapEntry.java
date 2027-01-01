@@ -20,28 +20,23 @@ import static org.assertj.core.configuration.ConfigurationProvider.CONFIGURATION
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * Understands an entry in a <code>{@link Map}</code>.
- *
- * @param <K> the type of the key of this entry.
- * @param <V> the type of the value of this entry.
- *
- * @author Yvonne Wang
- */
+/// Understands an entry in a [Map].
+///
+/// @author Yvonne Wang
+/// @param <K> the type of the key of this entry.
+/// @param <V> the type of the value of this entry.
 public final class MapEntry<K, V> implements Map.Entry<K, V> {
 
   public final K key;
   public final V value;
 
-  /**
-   * Creates a new {@link MapEntry}.
-   *
-   * @param <K> the type of the key of this entry.
-   * @param <V> the type of the value of this entry.
-   * @param key the key of the entry to create.
-   * @param value the value of the entry to create.
-   * @return the created {@code MapEntry}.
-   */
+  /// Creates a new [MapEntry].
+  ///
+  /// @param <K> the type of the key of this entry.
+  /// @param <V> the type of the value of this entry.
+  /// @param key the key of the entry to create.
+  /// @param value the value of the entry to create.
+  /// @return the created `MapEntry`.
   public static <K, V> MapEntry<K, V> entry(K key, V value) {
     return new MapEntry<>(key, value);
   }
@@ -79,13 +74,11 @@ public final class MapEntry<K, V> implements Map.Entry<K, V> {
     return value;
   }
 
-  /**
-   * Always throws {@link UnsupportedOperationException} as this class represents an <i>immutable</i> map entry.
-   *
-   * @param value ignored
-   * @return (Does not return)
-   * @throws UnsupportedOperationException always
-   */
+  /// Always throws [UnsupportedOperationException] as this class represents an _immutable_ map entry.
+  ///
+  /// @param value ignored
+  /// @return (Does not return)
+  /// @throws UnsupportedOperationException always
   @Override
   public V setValue(V value) {
     throw new UnsupportedOperationException();
