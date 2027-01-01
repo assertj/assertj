@@ -15,19 +15,16 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for floats.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Float)}</code> or
- * <code>{@link Assertions#assertThat(float)}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Ansgar Konermann
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for floats.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Float)] or
+/// [Assertions#assertThat(float)].
+///
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Ansgar Konermann
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class FloatAssert extends AbstractFloatAssert<FloatAssert> {
 
   /**

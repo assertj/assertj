@@ -17,19 +17,16 @@ package org.assertj.core.api;
 
 import java.math.BigDecimal;
 
-/**
- * Assertion methods for {@link BigDecimal}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(BigDecimal)}</code>.
- * </p>
- *
- * @author David DIDIER
- * @author Ted M. Young
- * @author Yvonne Wang
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Assertion methods for [BigDecimal]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(BigDecimal)].
+///
+/// @author David DIDIER
+/// @author Ted M. Young
+/// @author Yvonne Wang
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
 public class BigDecimalAssert extends AbstractBigDecimalAssert<BigDecimalAssert> {
 
   /**

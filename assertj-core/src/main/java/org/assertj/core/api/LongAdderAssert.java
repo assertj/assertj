@@ -17,12 +17,10 @@ package org.assertj.core.api;
 
 import java.util.concurrent.atomic.LongAdder;
 
-/**
- * Assertions for {@link LongAdder}.
- *
- * @author Grzegorz Piwowarek
- * @since 3.16.0
- */
+/// Assertions for [LongAdder].
+///
+/// @author Grzegorz Piwowarek
+/// @since 3.16.0
 public class LongAdderAssert extends AbstractLongAdderAssert<LongAdderAssert> {
 
   /**

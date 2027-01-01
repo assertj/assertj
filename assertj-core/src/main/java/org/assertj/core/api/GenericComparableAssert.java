@@ -15,10 +15,9 @@
  */
 package org.assertj.core.api;
 
-/**
- * Concrete generic <code>{@link ComparableAssert}</code> to be used through {@link Assertions#assertThat(java.lang.Comparable)}.
- * @param <ACTUAL> the type of the "actual" value.
- */
+/// Concrete generic [ComparableAssert] to be used through [Assertions#assertThat(java.lang.Comparable)].
+///
+/// @param <ACTUAL> the type of the "actual" value.
 public class GenericComparableAssert<ACTUAL extends Comparable<? super ACTUAL>>
     extends AbstractComparableAssert<GenericComparableAssert<ACTUAL>, ACTUAL> {
 

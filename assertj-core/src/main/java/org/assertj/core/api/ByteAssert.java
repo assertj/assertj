@@ -15,20 +15,17 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for {@link Byte}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Byte)}</code> or
- * <code>{@link Assertions#assertThat(byte)}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author David DIDIER
- * @author Ansgar Konermann
- * @author Alex Ruiz
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for [Byte]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Byte)] or
+/// [Assertions#assertThat(byte)].
+///
+/// @author Yvonne Wang
+/// @author David DIDIER
+/// @author Ansgar Konermann
+/// @author Alex Ruiz
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class ByteAssert extends AbstractByteAssert<ByteAssert> {
 
   /**

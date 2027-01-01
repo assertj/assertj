@@ -56,127 +56,127 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the actual value is equal to zero.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(BigInteger.ZERO).isZero();
-   *
-   * // assertion will fail
-   * assertThat(new BigInteger(&quot;8&quot;)).isZero();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual value is equal to zero.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(BigInteger.ZERO).isZero();
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigInteger("8")).isZero();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public SELF isZero() {
     return executeAssertion(() -> assertIsZero(info, NumberType.BIG_INTEGER, actual));
   }
 
-  /**
-   * Verifies that the actual value is not equal to zero.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigInteger(&quot;8&quot;)).isNotZero();
-   *
-   * // assertion will fail
-   * assertThat(BigInteger.ZERO).isNotZero();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual value is not equal to zero.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigInteger("8")).isNotZero();
+  ///
+  /// // assertion will fail
+  /// assertThat(BigInteger.ZERO).isNotZero();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public SELF isNotZero() {
     return executeAssertion(() -> assertIsNotZero(info, NumberType.BIG_INTEGER, actual));
   }
 
-  /**
-   * Verifies that the actual value is equal to one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(BigInteger.ONE).isOne();
-   *
-   * // assertion will fail
-   * assertThat(new BigInteger(&quot;8&quot;)).isOne();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual value is equal to one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(BigInteger.ONE).isOne();
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigInteger("8")).isOne();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public SELF isOne() {
     return executeAssertion(() -> assertIsOne(info, NumberType.BIG_INTEGER, actual));
   }
 
-  /**
-   * Verifies that the actual value is positive.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigInteger(&quot;8&quot;)).isPositive();
-   *
-   * // assertion will fail
-   * assertThat(new BigInteger(&quot;-8&quot;)).isPositive();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual value is positive.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigInteger("8")).isPositive();
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigInteger("-8")).isPositive();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public SELF isPositive() {
     return executeAssertion(() -> assertIsPositive(info, comparisonStrategy, NumberType.BIG_INTEGER, actual));
   }
 
-  /**
-   * Verifies that the actual value is negative.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigInteger(&quot;-8&quot;)).isNegative();
-   *
-   * // assertion will fail
-   * assertThat(new BigInteger(&quot;8&quot;)).isNegative();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual value is negative.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigInteger("-8")).isNegative();
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigInteger("8")).isNegative();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public SELF isNegative() {
     return executeAssertion(() -> assertIsNegative(info, comparisonStrategy, NumberType.BIG_INTEGER, actual));
   }
 
-  /**
-   * Verifies that the actual value is non negative (positive or equal zero).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigInteger(&quot;8&quot;)).isNotNegative();
-   *
-   * // assertion will fail
-   * assertThat(new BigInteger(&quot;-8&quot;)).isNotNegative();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual value is non negative (positive or equal zero).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigInteger("8")).isNotNegative();
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigInteger("-8")).isNotNegative();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public SELF isNotNegative() {
     return executeAssertion(() -> assertIsNotNegative(info, comparisonStrategy, NumberType.BIG_INTEGER, actual));
   }
 
-  /**
-   * Verifies that the actual value is non positive (negative or equal zero).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigInteger(&quot;-8&quot;)).isNotPositive();
-   *
-   * // assertion will fail
-   * assertThat(new BigInteger(&quot;8&quot;)).isNotPositive();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual value is non positive (negative or equal zero).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigInteger("-8")).isNotPositive();
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigInteger("8")).isNotPositive();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public SELF isNotPositive() {
     return executeAssertion(() -> assertIsNotPositive(info, comparisonStrategy, NumberType.BIG_INTEGER, actual));
@@ -332,61 +332,60 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
                                                                percentage));
   }
 
-  /**
-   * Verifies that the actual value is in [start, end] range (start and end included).
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(new BigInteger(&quot;8&quot;)).isBetween(new BigInteger(&quot;7&quot;), new BigInteger(&quot;9&quot;));
-   * assertThat(new BigInteger(&quot;8&quot;)).isBetween(new BigInteger(&quot;8&quot;), new BigInteger(&quot;9&quot;));
-   * assertThat(new BigInteger(&quot;8&quot;)).isBetween(new BigInteger(&quot;7&quot;), new BigInteger(&quot;8&quot;));
-   *
-   * // assertion will fail
-   * assertThat(new BigInteger(&quot;8&quot;)).isBetween(new BigInteger(&quot;6&quot;), new BigInteger(&quot;7&quot;));</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual value is in \[start, end] range (start and end included).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(new BigInteger("8")).isBetween(new BigInteger("7"), new BigInteger("9"));
+  /// assertThat(new BigInteger("8")).isBetween(new BigInteger("8"), new BigInteger("9"));
+  /// assertThat(new BigInteger("8")).isBetween(new BigInteger("7"), new BigInteger("8"));
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigInteger("8")).isBetween(new BigInteger("6"), new BigInteger("7"));
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public SELF isBetween(BigInteger start, BigInteger end) {
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, start, end));
   }
 
-  /**
-   * Verifies that the actual value is in ]start, end[ range (start excluded, end excluded).
-   *
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigInteger(&quot;8&quot;)).isStrictlyBetween(new BigInteger(&quot;7&quot;), new BigInteger(&quot;9&quot;));
-   *
-   * // assertions will fail
-   * assertThat(new BigInteger(&quot;8&quot;)).isStrictlyBetween(new BigInteger(&quot;8&quot;), new BigInteger(&quot;9&quot;));
-   * assertThat(new BigInteger(&quot;8&quot;)).isStrictlyBetween(new BigInteger(&quot;7&quot;), new BigInteger(&quot;8&quot;));</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Verifies that the actual value is in `]start, end[` range (start excluded, end excluded).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigInteger("8")).isStrictlyBetween(new BigInteger("7"), new BigInteger("9"));
+  ///
+  /// // assertions will fail
+  /// assertThat(new BigInteger("8")).isStrictlyBetween(new BigInteger("8"), new BigInteger("9"));
+  /// assertThat(new BigInteger("8")).isStrictlyBetween(new BigInteger("7"), new BigInteger("8"));
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @since 2.7.0 / 3.7.0
   @Override
   public SELF isStrictlyBetween(BigInteger start, BigInteger end) {
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, start, end));
   }
 
-  /**
-   * Same as {@link AbstractAssert#isEqualTo(Object) isEqualTo(BigInteger)} but takes care of converting given String to
-   * {@link BigInteger} for you.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigInteger(&quot;8&quot;)).isEqualTo(&quot;8&quot;);
-   *
-   * // assertion will fail
-   * assertThat(new BigInteger(&quot;8&quot;)).isEqualTo(&quot;2&quot;);</code></pre>
-   *
-   * @param expected the given number to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Same as [isEqualTo(BigInteger)][AbstractAssert#isEqualTo(Object)] but takes care of converting given String to
+  /// [BigInteger] for you.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigInteger("8")).isEqualTo("8");
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigInteger("8")).isEqualTo("2");
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @since 2.7.0 / 3.7.0
   public SELF isEqualTo(String expected) {
     return isEqualTo(new BigInteger(expected));
   }
@@ -429,21 +428,21 @@ public class AbstractBigIntegerAssert<SELF extends AbstractBigIntegerAssert<SELF
     return isEqualTo(new BigInteger(Integer.toString(expected)));
   }
 
-  /**
-   * Same as {@link AbstractAssert#isEqualTo(Object) isEqualTo(BigInteger)} but takes care of converting given int to
-   * {@link BigInteger} for you.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigInteger(&quot;8&quot;)).isEqualTo(8L);
-   *
-   * // assertion will fail
-   * assertThat(new BigInteger(&quot;8&quot;)).isEqualTo(2L);</code></pre>
-   *
-   * @param expected the expected value
-   * @return {@code this} assertion object.
-   * @since 2.7.0 / 3.7.0
-   */
+  /// Same as [isEqualTo(BigInteger)][AbstractAssert#isEqualTo(Object)] but takes care of converting given int to
+  /// [BigInteger] for you.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigInteger("8")).isEqualTo(8L);
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigInteger("8")).isEqualTo(2L);
+  /// ```
+  ///
+  /// @param expected the expected value
+  /// @return `this` assertion object.
+  /// @since 2.7.0 / 3.7.0
   public SELF isEqualTo(long expected) {
     return isEqualTo(new BigInteger(Long.toString(expected)));
   }

@@ -66,113 +66,113 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
     super(actual, selfType);
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(BigDecimal.ZERO).isZero();
-   *
-   * // assertion will fail
-   * assertThat(new BigDecimal(&quot;8.00&quot;)).isZero();</code></pre>
-   *
-   */
+  /// {@inheritDoc}
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(BigDecimal.ZERO).isZero();
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigDecimal("8.00")).isZero();
+  /// ```
+  /// 
   @Override
   public SELF isZero() {
     return executeAssertion(() -> assertIsZero(info, NumberType.BIG_DECIMAL, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigDecimal(&quot;8.00&quot;)).isNotZero();
-   *
-   * // assertion will fail
-   * assertThat(BigDecimal.ZERO).isNotZero();</code></pre>
-   *
-   */
+  /// {@inheritDoc}
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigDecimal("8.00")).isNotZero();
+  ///
+  /// // assertion will fail
+  /// assertThat(BigDecimal.ZERO).isNotZero();
+  /// ```
+  /// 
   @Override
   public SELF isNotZero() {
     return executeAssertion(() -> assertIsNotZero(info, NumberType.BIG_DECIMAL, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(BigDecimal.ONE).isOne();
-   *
-   * // assertion will fail
-   * assertThat(new BigDecimal(&quot;8.00&quot;)).isOne();</code></pre>
-   *
-   */
+  /// {@inheritDoc}
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(BigDecimal.ONE).isOne();
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigDecimal("8.00")).isOne();
+  /// ```
+  /// 
   @Override
   public SELF isOne() {
     return executeAssertion(() -> assertIsOne(info, NumberType.BIG_DECIMAL, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigDecimal(&quot;8.0&quot;)).isPositive();
-   *
-   * // assertion will fail
-   * assertThat(new BigDecimal(&quot;-8.0&quot;)).isPositive();</code></pre>
-   *
-   */
+  /// {@inheritDoc}
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigDecimal("8.0")).isPositive();
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigDecimal("-8.0")).isPositive();
+  /// ```
+  /// 
   @Override
   public SELF isPositive() {
     return executeAssertion(() -> assertIsPositive(info, comparisonStrategy, NumberType.BIG_DECIMAL, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigDecimal(&quot;-8.0&quot;)).isNegative();
-   *
-   * // assertion will fail
-   * assertThat(new BigDecimal(&quot;8.0&quot;)).isNegative();</code></pre>
-   *
-   */
+  /// {@inheritDoc}
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigDecimal("-8.0")).isNegative();
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigDecimal("8.0")).isNegative();
+  /// ```
+  /// 
   @Override
   public SELF isNegative() {
     return executeAssertion(() -> assertIsNegative(info, comparisonStrategy, NumberType.BIG_DECIMAL, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigDecimal(&quot;-8.0&quot;)).isNotPositive();
-   *
-   * // assertion will fail
-   * assertThat(new BigDecimal(&quot;8.0&quot;)).isNotPositive();</code></pre>
-   *
-   */
+  /// {@inheritDoc}
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigDecimal("-8.0")).isNotPositive();
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigDecimal("8.0")).isNotPositive();
+  /// ```
+  /// 
   @Override
   public SELF isNotPositive() {
     return executeAssertion(() -> assertIsNotPositive(info, comparisonStrategy, NumberType.BIG_DECIMAL, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigDecimal(&quot;8.0&quot;)).isNotNegative();
-   *
-   * // assertion will fail
-   * assertThat(new BigDecimal(&quot;-8.0&quot;)).isNotNegative();</code></pre>
-   *
-   */
+  /// {@inheritDoc}
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigDecimal("8.0")).isNotNegative();
+  ///
+  /// // assertion will fail
+  /// assertThat(new BigDecimal("-8.0")).isNotNegative();
+  /// ```
+  /// 
   @Override
   public SELF isNotNegative() {
     return executeAssertion(() -> assertIsNotNegative(info, comparisonStrategy, NumberType.BIG_DECIMAL, actual));
@@ -201,38 +201,37 @@ public abstract class AbstractBigDecimalAssert<SELF extends AbstractBigDecimalAs
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, start, end));
   }
 
-  /**
-   * Verifies that the actual value is in ]start, end[ range (start excluded, end excluded).
-   *
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigDecimal(&quot;8.0&quot;)).isStrictlyBetween(new BigDecimal(&quot;7.0&quot;), new BigDecimal(&quot;9.0&quot;));
-   *
-   * // assertions will fail
-   * assertThat(new BigDecimal(&quot;8.0&quot;)).isStrictlyBetween(new BigDecimal(&quot;8.0&quot;), new BigDecimal(&quot;9.0&quot;));
-   * assertThat(new BigDecimal(&quot;8.0&quot;)).isStrictlyBetween(new BigDecimal(&quot;7.0&quot;), new BigDecimal(&quot;8.0&quot;));</code></pre>
-   *
-   */
+  /// Verifies that the actual value is in `]start, end[` range (start excluded, end excluded).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigDecimal("8.0")).isStrictlyBetween(new BigDecimal("7.0"), new BigDecimal("9.0"));
+  ///
+  /// // assertions will fail
+  /// assertThat(new BigDecimal("8.0")).isStrictlyBetween(new BigDecimal("8.0"), new BigDecimal("9.0"));
+  /// assertThat(new BigDecimal("8.0")).isStrictlyBetween(new BigDecimal("7.0"), new BigDecimal("8.0"));
+  /// ```
+  /// 
   @Override
   public SELF isStrictlyBetween(BigDecimal start, BigDecimal end) {
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, start, end));
   }
 
-  /**
-   * Same as {@link AbstractAssert#isEqualTo(Object) isEqualTo(BigDecimal)} but takes care of converting given String to
-   * {@link BigDecimal} for you.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(new BigDecimal(&quot;8.0&quot;)).isEqualTo(&quot;8.0&quot;);
-   *
-   * // assertion will fail because 8.00 is not equals to 8.0
-   * assertThat(new BigDecimal(&quot;8.00&quot;)).isEqualTo(&quot;8.0&quot;);</code></pre>
-   *
-   * @param expected the given number to compare the actual value to.
-   * @return {@code this} assertion object.
-   */
+  /// Same as [isEqualTo(BigDecimal)][AbstractAssert#isEqualTo(Object)] but takes care of converting given String to
+  /// [BigDecimal] for you.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(new BigDecimal("8.0")).isEqualTo("8.0");
+  ///
+  /// // assertion will fail because 8.00 is not equals to 8.0
+  /// assertThat(new BigDecimal("8.00")).isEqualTo("8.0");
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @return `this` assertion object.
   public SELF isEqualTo(String expected) {
     return isEqualTo(new BigDecimal(expected));
   }

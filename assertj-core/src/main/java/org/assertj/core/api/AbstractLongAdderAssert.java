@@ -74,22 +74,22 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
     super(longAdder, selfType);
   }
 
-  /**
-   * Verifies that the actual sum has the given value.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * LongAdder actual = new LongAdder();
-   * actual.add(42);
-   * assertThat(actual).hasValue(42);
-   *
-   * // assertion will fail
-   * assertThat(actual).hasValue(0);</code></pre>
-   *
-   * @param expected the expected value.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual adder is {@code null}.
-   */
+  /// Verifies that the actual sum has the given value.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// LongAdder actual = new LongAdder();
+  /// actual.add(42);
+  /// assertThat(actual).hasValue(42);
+  ///
+  /// // assertion will fail
+  /// assertThat(actual).hasValue(0);
+  /// ```
+  ///
+  /// @param expected the expected value.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual adder is `null`.
   public SELF hasValue(long expected) {
     return executeAssertion(() -> {
       isNotNull();
@@ -100,23 +100,23 @@ public class AbstractLongAdderAssert<SELF extends AbstractLongAdderAssert<SELF>>
     });
   }
 
-  /**
-   * Verifies that the actual sum has not the given value.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * LongAdder actual = new LongAdder();
-   * actual.add(42);
-   * assertThat(actual).doesNotHaveValue(0);
-   *
-   * // assertion will fail
-   * assertThat(actual).doesNotHaveValue(42);</code></pre>
-   *
-   * @param unexpected the unexpected value.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual adder is {@code null}.
-   * @throws AssertionError if the actual sum is not the given value.
-   */
+  /// Verifies that the actual sum has not the given value.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// LongAdder actual = new LongAdder();
+  /// actual.add(42);
+  /// assertThat(actual).doesNotHaveValue(0);
+  ///
+  /// // assertion will fail
+  /// assertThat(actual).doesNotHaveValue(42);
+  /// ```
+  ///
+  /// @param unexpected the unexpected value.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual adder is `null`.
+  /// @throws AssertionError if the actual sum is not the given value.
   public SELF doesNotHaveValue(long unexpected) {
     return executeAssertion(() -> {
       isNotNull();

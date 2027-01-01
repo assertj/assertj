@@ -47,22 +47,22 @@ public abstract class AbstractBooleanAssert<SELF extends AbstractBooleanAssert<S
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the actual value is {@code true}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions succeed:
-   * assertThat(true).isTrue();
-   * assertThat(Boolean.TRUE).isTrue();
-   *
-   * // assertions fail:
-   * assertThat(false).isTrue();
-   * assertThat(Boolean.FALSE).isTrue();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not {@code true}.
-   */
+  /// Verifies that the actual value is `true`.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat(true).isTrue();
+  /// assertThat(Boolean.TRUE).isTrue();
+  ///
+  /// // assertions fail:
+  /// assertThat(false).isTrue();
+  /// assertThat(Boolean.FALSE).isTrue();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not `true`.
   public SELF isTrue() {
     return executeAssertion(() -> {
       isNotNull();
@@ -71,22 +71,22 @@ public abstract class AbstractBooleanAssert<SELF extends AbstractBooleanAssert<S
     });
   }
 
-  /**
-   * Verifies that the actual value is {@code false}.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions succeed:
-   * assertThat(false).isFalse();
-   * assertThat(Boolean.FALSE).isFalse();
-   *
-   * // assertions fail:
-   * assertThat(true).isFalse();
-   * assertThat(Boolean.TRUE).isFalse();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not {@code false}.
-   */
+  /// Verifies that the actual value is `false`.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat(false).isFalse();
+  /// assertThat(Boolean.FALSE).isFalse();
+  ///
+  /// // assertions fail:
+  /// assertThat(true).isFalse();
+  /// assertThat(Boolean.TRUE).isFalse();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not `false`.
   public SELF isFalse() {
     return executeAssertion(() -> {
       isNotNull();
@@ -95,23 +95,23 @@ public abstract class AbstractBooleanAssert<SELF extends AbstractBooleanAssert<S
     });
   }
 
-  /**
-   * Verifies that the actual value is equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions succeed:
-   * assertThat(true).isEqualTo(true);
-   * assertThat(Boolean.FALSE).isEqualTo(false);
-   *
-   * // assertions fail:
-   * assertThat(true).isEqualTo(false);
-   * assertThat(Boolean.TRUE).isEqualTo(false);</code></pre>
-   *
-   * @param expected the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not equal to the given one.
-   */
+  /// Verifies that the actual value is equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat(true).isEqualTo(true);
+  /// assertThat(Boolean.FALSE).isEqualTo(false);
+  ///
+  /// // assertions fail:
+  /// assertThat(true).isEqualTo(false);
+  /// assertThat(Boolean.TRUE).isEqualTo(false);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not equal to the given one.
   public SELF isEqualTo(boolean expected) {
     return executeAssertion(() -> {
       if (actual == null || actual != expected)
@@ -119,23 +119,23 @@ public abstract class AbstractBooleanAssert<SELF extends AbstractBooleanAssert<S
     });
   }
 
-  /**
-   * Verifies that the actual value is not equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions succeed:
-   * assertThat(true).isNotEqualTo(false);
-   * assertThat(Boolean.FALSE).isNotEqualTo(true);
-   *
-   * // assertions fail:
-   * assertThat(true).isNotEqualTo(true);
-   * assertThat(Boolean.FALSE).isNotEqualTo(false);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is equal to the given one.
-   */
+  /// Verifies that the actual value is not equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat(true).isNotEqualTo(false);
+  /// assertThat(Boolean.FALSE).isNotEqualTo(true);
+  ///
+  /// // assertions fail:
+  /// assertThat(true).isNotEqualTo(true);
+  /// assertThat(Boolean.FALSE).isNotEqualTo(false);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to the given one.
   public SELF isNotEqualTo(boolean other) {
     return executeAssertion(() -> {
       if (actual != null && actual == other) throwAssertionError(shouldNotBeEqual(actual, other));

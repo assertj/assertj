@@ -74,23 +74,23 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the actual value is equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(1).isEqualTo(1);
-   * assertThat(-1).isEqualTo(-1);
-   *
-   * // assertions will fail:
-   * assertThat(1).isEqualTo(2);
-   * assertThat(1).isEqualTo(-1);</code></pre>
-   *
-   * @param expected the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not equal to the given one.
-   */
+  /// Verifies that the actual value is equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(1).isEqualTo(1);
+  /// assertThat(-1).isEqualTo(-1);
+  ///
+  /// // assertions will fail:
+  /// assertThat(1).isEqualTo(2);
+  /// assertThat(1).isEqualTo(-1);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not equal to the given one.
   public SELF isEqualTo(int expected) {
     return executeAssertion(() -> assertEqual(info, comparisonStrategy, actual, expected));
   }
@@ -130,22 +130,22 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
     return expected <= Integer.MAX_VALUE && expected >= Integer.MIN_VALUE;
   }
 
-  /**
-   * Verifies that the actual value is not equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(1).isNotEqualTo(2);
-   * assertThat(1).isNotEqualTo(-1);
-   *
-   * // assertion will fail:
-   * assertThat(1).isNotEqualTo(1);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is equal to the given one.
-   */
+  /// Verifies that the actual value is not equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(1).isNotEqualTo(2);
+  /// assertThat(1).isNotEqualTo(-1);
+  ///
+  /// // assertion will fail:
+  /// assertThat(1).isNotEqualTo(1);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to the given one.
   public SELF isNotEqualTo(int other) {
     return executeAssertion(() -> assertNotEqual(info, comparisonStrategy, actual, other));
   }
@@ -231,65 +231,65 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
     return super.isNotSameAs(other);
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isZero() {
     return executeAssertion(() -> assertIsZero(info, NumberType.INTEGER, actual));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isNotZero() {
     return executeAssertion(() -> assertIsNotZero(info, NumberType.INTEGER, actual));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isOne() {
     return executeAssertion(() -> assertIsOne(info, NumberType.INTEGER, actual));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isPositive() {
     return executeAssertion(() -> assertIsPositive(info, comparisonStrategy, NumberType.INTEGER, actual));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isNegative() {
     return executeAssertion(() -> assertIsNegative(info, comparisonStrategy, NumberType.INTEGER, actual));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isNotNegative() {
     return executeAssertion(() -> assertIsNotNegative(info, comparisonStrategy, NumberType.INTEGER, actual));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isNotPositive() {
     return executeAssertion(() -> assertIsNotPositive(info, comparisonStrategy, NumberType.INTEGER, actual));
   }
 
-  /**
-   * Verifies that the actual value is even.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(12).isEven();
-   * assertThat(-46).isEven();
-   *
-   * // assertions will fail
-   * assertThat(3).isEven();
-   * assertThat(15).isEven();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not even.
-   * @since 3.17.0
-   */
+  /// Verifies that the actual value is even.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(12).isEven();
+  /// assertThat(-46).isEven();
+  ///
+  /// // assertions will fail
+  /// assertThat(3).isEven();
+  /// assertThat(15).isEven();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not even.
+  /// @since 3.17.0
   public SELF isEven() {
     return executeAssertion(() -> {
       isNotNull();
@@ -297,23 +297,23 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
     });
   }
 
-  /**
-   * Verifies that the actual value is odd.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(3).isOdd();
-   * assertThat(-17).isOdd();
-   *
-   * // assertions will fail
-   * assertThat(2).isOdd();
-   * assertThat(-24).isOdd();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not odd.
-   * @since 3.17.0
-   */
+  /// Verifies that the actual value is odd.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(3).isOdd();
+  /// assertThat(-17).isOdd();
+  ///
+  /// // assertions will fail
+  /// assertThat(2).isOdd();
+  /// assertThat(-24).isOdd();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not odd.
+  /// @since 3.17.0
   public SELF isOdd() {
     return executeAssertion(() -> {
       isNotNull();
@@ -321,372 +321,368 @@ public abstract class AbstractIntegerAssert<SELF extends AbstractIntegerAssert<S
     });
   }
 
-  /**
-   * Verifies that the actual value is less than the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(1).isLessThan(2);
-   * assertThat(-2).isLessThan(-1);
-   *
-   * // assertions will fail:
-   * assertThat(1).isLessThan(0);
-   * assertThat(1).isLessThan(1);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is equal to or greater than the given one.
-   */
+  /// Verifies that the actual value is less than the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(1).isLessThan(2);
+  /// assertThat(-2).isLessThan(-1);
+  ///
+  /// // assertions will fail:
+  /// assertThat(1).isLessThan(0);
+  /// assertThat(1).isLessThan(1);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to or greater than the given one.
   public SELF isLessThan(int other) {
     return executeAssertion(() -> assertLessThan(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Verifies that the actual value is less than or equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(1).isLessThanOrEqualTo(2);
-   * assertThat(-1).isLessThanOrEqualTo(-2);
-   * assertThat(1).isLessThanOrEqualTo(1);
-   *
-   * // assertions will fail:
-   * assertThat(1).isLessThanOrEqualTo(2);
-   * assertThat(-1).isLessThanOrEqualTo(-2);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is greater than the given one.
-   */
+  /// Verifies that the actual value is less than or equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(1).isLessThanOrEqualTo(2);
+  /// assertThat(-1).isLessThanOrEqualTo(-2);
+  /// assertThat(1).isLessThanOrEqualTo(1);
+  ///
+  /// // assertions will fail:
+  /// assertThat(1).isLessThanOrEqualTo(2);
+  /// assertThat(-1).isLessThanOrEqualTo(-2);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is greater than the given one.
   public SELF isLessThanOrEqualTo(int other) {
     return executeAssertion(() -> assertLessThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Verifies that the actual value is greater than the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(1).isGreaterThan(0);
-   * assertThat(-1).isGreaterThan(-2);
-   *
-   * // assertions will fail:
-   * assertThat(1).isGreaterThan(2);
-   * assertThat(1).isGreaterThan(1);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is equal to or less than the given one.
-   */
+  /// Verifies that the actual value is greater than the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(1).isGreaterThan(0);
+  /// assertThat(-1).isGreaterThan(-2);
+  ///
+  /// // assertions will fail:
+  /// assertThat(1).isGreaterThan(2);
+  /// assertThat(1).isGreaterThan(1);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to or less than the given one.
   public SELF isGreaterThan(int other) {
     return executeAssertion(() -> assertGreaterThan(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Verifies that the actual value is greater than or equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(2).isGreaterThanOrEqualTo(1);
-   * assertThat(1).isGreaterThanOrEqualTo(1);
-   *
-   * // assertions will fail:
-   * assertThat(1).isGreaterThanOrEqualTo(2);
-   * assertThat(-1).isGreaterThanOrEqualTo(1);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is less than the given one.
-   */
+  /// Verifies that the actual value is greater than or equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(2).isGreaterThanOrEqualTo(1);
+  /// assertThat(1).isGreaterThanOrEqualTo(1);
+  ///
+  /// // assertions will fail:
+  /// assertThat(1).isGreaterThanOrEqualTo(2);
+  /// assertThat(-1).isGreaterThanOrEqualTo(1);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is less than the given one.
   public SELF isGreaterThanOrEqualTo(int other) {
     return executeAssertion(() -> assertGreaterThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Verifies that the actual value is in [start, end] range (start included, end included).
-   *
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat(1).isBetween(-1, 2);
-   * assertThat(1).isBetween(1, 2);
-   * assertThat(1).isBetween(0, 1);
-   *
-   * // assertion will fail
-   * assertThat(1).isBetween(2, 3);</code></pre>
-   */
+  /// Verifies that the actual value is in \[start, end] range (start included, end included).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat(1).isBetween(-1, 2);
+  /// assertThat(1).isBetween(1, 2);
+  /// assertThat(1).isBetween(0, 1);
+  ///
+  /// // assertion will fail
+  /// assertThat(1).isBetween(2, 3);
+  /// ```
+  /// 
   @Override
   public SELF isBetween(Integer start, Integer end) {
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, start, end));
   }
 
-  /**
-   * Verifies that the actual value is in ]start, end[ range (start excluded, end excluded).
-   *
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat(1).isStrictlyBetween(-1, 2);
-   *
-   * // assertions will fail
-   * assertThat(1).isStrictlyBetween(1, 2);
-   * assertThat(1).isStrictlyBetween(0, 1);
-   * assertThat(1).isStrictlyBetween(2, 3);</code></pre>
-   */
+  /// Verifies that the actual value is in `]start, end[` range (start excluded, end excluded).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat(1).isStrictlyBetween(-1, 2);
+  ///
+  /// // assertions will fail
+  /// assertThat(1).isStrictlyBetween(1, 2);
+  /// assertThat(1).isStrictlyBetween(0, 1);
+  /// assertThat(1).isStrictlyBetween(2, 3);
+  /// ```
+  /// 
   @Override
   public SELF isStrictlyBetween(Integer start, Integer end) {
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, start, end));
   }
 
-  /**
-   * Verifies that the actual number is close to the given one within the given offset value.
-   * <p>
-   * When <i>abs(actual - expected) == offset value</i>, the assertion:
-   * <ul>
-   * <li><b>succeeds</b> when using {@link Assertions#within(Integer)}</li>
-   * <li><b>fails</b> when using {@link Assertions#byLessThan(Integer)} or {@link Offset#strictOffset(Number)}</li>
-   * </ul>
-   * <p>
-   * <b>Breaking change</b> since 2.9.0/3.9.0: using {@link Assertions#byLessThan(Integer)} implies a <b>strict</b> comparison,
-   * use {@link Assertions#within(Integer)} to get the old behavior.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(5).isCloseTo(7, within(3));
-   * assertThat(5).isCloseTo(7, byLessThan(3));
-   *
-   * // if difference is exactly equals to the offset, it's ok ...
-   * assertThat(5).isCloseTo(7, within(2));
-   * // ... but not with byLessThan which implies a strict comparison
-   * assertThat(5).isCloseTo(7, byLessThan(2)); // FAIL
-   *
-   * // assertions will fail
-   * assertThat(5).isCloseTo(7, within(1));
-   * assertThat(5).isCloseTo(7, byLessThan(1));
-   * assertThat(5).isCloseTo(7, byLessThan(2));</code></pre>
-   *
-   * @param expected the given int to compare the actual value to.
-   * @param offset the given positive offset.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws AssertionError if the actual value is not close enough to the given one.
-   */
+  /// Verifies that the actual number is close to the given one within the given offset value.
+  ///
+  /// When _abs(actual - expected) == offset value_, the assertion:
+  ///
+  /// - **succeeds** when using [Assertions#within(Integer)]
+  /// - **fails** when using [Assertions#byLessThan(Integer)] or [Offset#strictOffset(Number)]
+  ///
+  /// **Breaking change** since 2.9.0/3.9.0: using [Assertions#byLessThan(Integer)] implies a **strict** comparison,
+  /// use [Assertions#within(Integer)] to get the old behavior.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(5).isCloseTo(7, within(3));
+  /// assertThat(5).isCloseTo(7, byLessThan(3));
+  ///
+  /// // if difference is exactly equals to the offset, it's ok ...
+  /// assertThat(5).isCloseTo(7, within(2));
+  /// // ... but not with byLessThan which implies a strict comparison
+  /// assertThat(5).isCloseTo(7, byLessThan(2)); // FAIL
+  ///
+  /// // assertions will fail
+  /// assertThat(5).isCloseTo(7, within(1));
+  /// assertThat(5).isCloseTo(7, byLessThan(1));
+  /// assertThat(5).isCloseTo(7, byLessThan(2));
+  /// ```
+  ///
+  /// @param expected the given int to compare the actual value to.
+  /// @param offset the given positive offset.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws AssertionError if the actual value is not close enough to the given one.
   public SELF isCloseTo(int expected, Offset<Integer> offset) {
     return executeAssertion(() -> assertIsCloseTo(info, NumberType.INTEGER, actual, expected, offset));
   }
 
-  /**
-   * Verifies that the actual number is not close to the given one by less than the given offset.<br>
-   * <p>
-   * When <i>abs(actual - expected) == offset value</i>, the assertion:
-   * <ul>
-   * <li><b>succeeds</b> when using {@link Assertions#byLessThan(Integer)} or {@link Offset#strictOffset(Number)}</li>
-   * <li><b>fails</b> when using {@link Assertions#within(Integer)}</li>
-   * </ul>
-   * <p>
-   * <b>Breaking change</b> since 2.9.0/3.9.0: using {@link Assertions#byLessThan(Integer)} implies a <b>strict</b> comparison,
-   * use {@link Assertions#within(Integer)} to get the old behavior.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(5).isNotCloseTo(7, byLessThan(1));
-   * assertThat(5).isNotCloseTo(7, within(1));
-   * // diff == offset but isNotCloseTo succeeds as we use byLessThan
-   * assertThat(5).isNotCloseTo(7, byLessThan(2));
-   *
-   * // assertions will fail
-   * assertThat(5).isNotCloseTo(7, within(2));
-   * assertThat(5).isNotCloseTo(7, byLessThan(3));</code></pre>
-   *
-   * @param expected the given int to compare the actual value to.
-   * @param offset the given positive offset.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws AssertionError if the actual value is close to the given one.
-   * @see Assertions#byLessThan(Integer)
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual number is not close to the given one by less than the given offset.
+  ///
+  /// When _abs(actual - expected) == offset value_, the assertion:
+  ///
+  /// - **succeeds** when using [Assertions#byLessThan(Integer)] or [Offset#strictOffset(Number)]
+  /// - **fails** when using [Assertions#within(Integer)]
+  ///
+  /// **Breaking change** since 2.9.0/3.9.0: using [Assertions#byLessThan(Integer)] implies a **strict** comparison,
+  /// use [Assertions#within(Integer)] to get the old behavior.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(5).isNotCloseTo(7, byLessThan(1));
+  /// assertThat(5).isNotCloseTo(7, within(1));
+  /// // diff == offset but isNotCloseTo succeeds as we use byLessThan
+  /// assertThat(5).isNotCloseTo(7, byLessThan(2));
+  ///
+  /// // assertions will fail
+  /// assertThat(5).isNotCloseTo(7, within(2));
+  /// assertThat(5).isNotCloseTo(7, byLessThan(3));
+  /// ```
+  ///
+  /// @param expected the given int to compare the actual value to.
+  /// @param offset the given positive offset.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws AssertionError if the actual value is close to the given one.
+  /// @see Assertions#byLessThan(Integer)
+  /// @since 2.6.0 / 3.6.0
   public SELF isNotCloseTo(int expected, Offset<Integer> offset) {
     return executeAssertion(() -> assertIsNotCloseTo(info, NumberType.INTEGER, actual, expected, offset));
   }
 
-  /**
-   * Verifies that the actual number is close to the given one within the given offset value.
-   * <p>
-   * When <i>abs(actual - expected) == offset value</i>, the assertion:
-   * <ul>
-   * <li><b>succeeds</b> when using {@link Assertions#within(Integer)}</li>
-   * <li><b>fails</b> when using {@link Assertions#byLessThan(Integer)} or {@link Offset#strictOffset(Number)}</li>
-   * </ul>
-   * <p>
-   * <b>Breaking change</b> since 2.9.0/3.9.0: using {@link Assertions#byLessThan(Integer)} implies a <b>strict</b> comparison,
-   * use {@link Assertions#within(Integer)} to get the old behavior.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions succeed:
-   * assertThat(5).isCloseTo(7, within(3));
-   * assertThat(5).isCloseTo(7, byLessThan(3));
-   *
-   * // if difference is exactly equals to the offset, it's ok ...
-   * assertThat(5).isCloseTo(7, within(2));
-   * // ... but not with byLessThan which implies a strict comparison
-   * assertThat(5).isCloseTo(7, byLessThan(2)); // FAIL
-   *
-   * // assertions fail
-   * assertThat(5).isCloseTo(7, within(1));
-   * assertThat(5).isCloseTo(7, byLessThan(1));
-   * assertThat(5).isCloseTo(7, byLessThan(2));</code></pre>
-   *
-   * @param expected the given int to compare the actual value to.
-   * @param offset the given positive offset.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws AssertionError if the actual value is not close enough to the given one.
-   */
+  /// Verifies that the actual number is close to the given one within the given offset value.
+  ///
+  /// When _abs(actual - expected) == offset value_, the assertion:
+  ///
+  /// - **succeeds** when using [Assertions#within(Integer)]
+  /// - **fails** when using [Assertions#byLessThan(Integer)] or [Offset#strictOffset(Number)]
+  ///
+  /// **Breaking change** since 2.9.0/3.9.0: using [Assertions#byLessThan(Integer)] implies a **strict** comparison,
+  /// use [Assertions#within(Integer)] to get the old behavior.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions succeed:
+  /// assertThat(5).isCloseTo(7, within(3));
+  /// assertThat(5).isCloseTo(7, byLessThan(3));
+  ///
+  /// // if difference is exactly equals to the offset, it's ok ...
+  /// assertThat(5).isCloseTo(7, within(2));
+  /// // ... but not with byLessThan which implies a strict comparison
+  /// assertThat(5).isCloseTo(7, byLessThan(2)); // FAIL
+  ///
+  /// // assertions fail
+  /// assertThat(5).isCloseTo(7, within(1));
+  /// assertThat(5).isCloseTo(7, byLessThan(1));
+  /// assertThat(5).isCloseTo(7, byLessThan(2));
+  /// ```
+  ///
+  /// @param expected the given int to compare the actual value to.
+  /// @param offset the given positive offset.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws AssertionError if the actual value is not close enough to the given one.
   @Override
   public SELF isCloseTo(Integer expected, Offset<Integer> offset) {
     return executeAssertion(() -> assertIsCloseTo(info, NumberType.INTEGER, actual, expected, offset));
   }
 
-  /**
-   * Verifies that the actual number is not close to the given one by less than the given offset.<br>
-   * <p>
-   * When <i>abs(actual - expected) == offset value</i>, the assertion:
-   * <ul>
-   * <li><b>succeeds</b> when using {@link Assertions#byLessThan(Integer)} or {@link Offset#strictOffset(Number)}</li>
-   * <li><b>fails</b> when using {@link Assertions#within(Integer)}</li>
-   * </ul>
-   * <p>
-   * <b>Breaking change</b> since 2.9.0/3.9.0: using {@link Assertions#byLessThan(Integer)} implies a <b>strict</b> comparison,
-   * use {@link Assertions#within(Integer)} to get the old behavior.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(5).isNotCloseTo(7, byLessThan(1));
-   * assertThat(5).isNotCloseTo(7, within(1));
-   * // diff == offset but isNotCloseTo succeeds as we use byLessThan
-   * assertThat(5).isNotCloseTo(7, byLessThan(2));
-   *
-   * // assertions will fail
-   * assertThat(5).isNotCloseTo(7, within(2));
-   * assertThat(5).isNotCloseTo(7, byLessThan(3));</code></pre>
-   *
-   * @param expected the given int to compare the actual value to.
-   * @param offset the given positive offset.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws AssertionError if the actual value is close to the given one.
-   * @see Assertions#byLessThan(Integer)
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual number is not close to the given one by less than the given offset.
+  ///
+  /// When _abs(actual - expected) == offset value_, the assertion:
+  ///
+  /// - **succeeds** when using [Assertions#byLessThan(Integer)] or [Offset#strictOffset(Number)]
+  /// - **fails** when using [Assertions#within(Integer)]
+  ///
+  /// **Breaking change** since 2.9.0/3.9.0: using [Assertions#byLessThan(Integer)] implies a **strict** comparison,
+  /// use [Assertions#within(Integer)] to get the old behavior.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(5).isNotCloseTo(7, byLessThan(1));
+  /// assertThat(5).isNotCloseTo(7, within(1));
+  /// // diff == offset but isNotCloseTo succeeds as we use byLessThan
+  /// assertThat(5).isNotCloseTo(7, byLessThan(2));
+  ///
+  /// // assertions will fail
+  /// assertThat(5).isNotCloseTo(7, within(2));
+  /// assertThat(5).isNotCloseTo(7, byLessThan(3));
+  /// ```
+  ///
+  /// @param expected the given int to compare the actual value to.
+  /// @param offset the given positive offset.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws AssertionError if the actual value is close to the given one.
+  /// @see Assertions#byLessThan(Integer)
+  /// @since 2.6.0 / 3.6.0
   @Override
   public SELF isNotCloseTo(Integer expected, Offset<Integer> offset) {
     return executeAssertion(() -> assertIsNotCloseTo(info, NumberType.INTEGER, actual, expected, offset));
   }
 
-  /**
-   * Verifies that the actual number is close to the given one within the given percentage.<br>
-   * If difference is equal to the percentage value, assertion is considered valid.
-   * <p>
-   * Example with integer:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(11).isCloseTo(Integer.valueOf(10), withinPercentage(20));
-   *
-   * // if difference is exactly equals to the computed offset (1), it's ok
-   * assertThat(11).isCloseTo(Integer.valueOf(10), withinPercentage(10));
-   *
-   * // assertion will fail
-   * assertThat(11).isCloseTo(Integer.valueOf(10), withinPercentage(5));</code></pre>
-   *
-   * @param expected the given number to compare the actual value to.
-   * @param percentage the given positive percentage.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws NullPointerException if the expected number is {@code null}.
-   * @throws AssertionError if the actual value is not equal to the given one.
-   */
+  /// Verifies that the actual number is close to the given one within the given percentage.
+  /// If difference is equal to the percentage value, assertion is considered valid.
+  ///
+  /// Example with integer:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(11).isCloseTo(Integer.valueOf(10), withinPercentage(20));
+  ///
+  /// // if difference is exactly equals to the computed offset (1), it's ok
+  /// assertThat(11).isCloseTo(Integer.valueOf(10), withinPercentage(10));
+  ///
+  /// // assertion will fail
+  /// assertThat(11).isCloseTo(Integer.valueOf(10), withinPercentage(5));
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @param percentage the given positive percentage.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws NullPointerException if the expected number is `null`.
+  /// @throws AssertionError if the actual value is not equal to the given one.
   @Override
   public SELF isCloseTo(Integer expected, Percentage percentage) {
     return executeAssertion(() -> assertIsCloseToPercentage(info, NumberType.INTEGER, actual, expected,
                                                             percentage));
   }
 
-  /**
-   * Verifies that the actual number is not close to the given one by the given percentage.<br>
-   * If difference is equal to the percentage value, the assertion fails.
-   * <p>
-   * Example with integer:
-   * <pre><code class='java'> // assertion will pass:
-   * assertThat(11).isNotCloseTo(Integer.valueOf(10), withinPercentage(5));
-   *
-   * // assertions will fail
-   * assertThat(11).isNotCloseTo(Integer.valueOf(10), withinPercentage(10));
-   * assertThat(11).isNotCloseTo(Integer.valueOf(10), withinPercentage(20));</code></pre>
-   *
-   * @param expected the given number to compare the actual value to.
-   * @param percentage the given positive percentage.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws NullPointerException if the expected number is {@code null}.
-   * @throws AssertionError if the actual value is close to the given one.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual number is not close to the given one by the given percentage.
+  /// If difference is equal to the percentage value, the assertion fails.
+  ///
+  /// Example with integer:
+  /// ```java
+  /// // assertion will pass:
+  /// assertThat(11).isNotCloseTo(Integer.valueOf(10), withinPercentage(5));
+  ///
+  /// // assertions will fail
+  /// assertThat(11).isNotCloseTo(Integer.valueOf(10), withinPercentage(10));
+  /// assertThat(11).isNotCloseTo(Integer.valueOf(10), withinPercentage(20));
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @param percentage the given positive percentage.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws NullPointerException if the expected number is `null`.
+  /// @throws AssertionError if the actual value is close to the given one.
+  /// @since 2.6.0 / 3.6.0
   @Override
   public SELF isNotCloseTo(Integer expected, Percentage percentage) {
     return executeAssertion(() -> assertIsNotCloseToPercentage(info, NumberType.INTEGER, actual, expected,
                                                                percentage));
   }
 
-  /**
-   * Verifies that the actual number is close to the given one within the given percentage.<br>
-   * If difference is equal to the percentage value, assertion is considered valid.
-   * <p>
-   * Example with integer:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat(11).isCloseTo(10, withinPercentage(20));
-   *
-   * // if difference is exactly equals to the computed offset (1), it's ok
-   * assertThat(11).isCloseTo(10, withinPercentage(10));
-   *
-   * // assertion will fail
-   * assertThat(11).isCloseTo(10, withinPercentage(5));</code></pre>
-   *
-   * @param expected the given number to compare the actual value to.
-   * @param percentage the given positive percentage.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws NullPointerException if the expected number is {@code null}.
-   * @throws AssertionError if the actual value is not close enough to the given one.
-   */
+  /// Verifies that the actual number is close to the given one within the given percentage.
+  /// If difference is equal to the percentage value, assertion is considered valid.
+  ///
+  /// Example with integer:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat(11).isCloseTo(10, withinPercentage(20));
+  ///
+  /// // if difference is exactly equals to the computed offset (1), it's ok
+  /// assertThat(11).isCloseTo(10, withinPercentage(10));
+  ///
+  /// // assertion will fail
+  /// assertThat(11).isCloseTo(10, withinPercentage(5));
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @param percentage the given positive percentage.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws NullPointerException if the expected number is `null`.
+  /// @throws AssertionError if the actual value is not close enough to the given one.
   public SELF isCloseTo(int expected, Percentage percentage) {
     return executeAssertion(() -> assertIsCloseToPercentage(info, NumberType.INTEGER, actual, expected,
                                                             percentage));
   }
 
-  /**
-   * Verifies that the actual number is not close to the given one by the given percentage.<br>
-   * If difference is equal to the percentage value, the assertion fails.
-   * <p>
-   * Example with integer:
-   * <pre><code class='java'> // assertion will pass:
-   * assertThat(11).isNotCloseTo(10, withinPercentage(5));
-   *
-   * // assertions will fail
-   * assertThat(11).isNotCloseTo(10, withinPercentage(10));
-   * assertThat(11).isNotCloseTo(10, withinPercentage(20));</code></pre>
-   *
-   * @param expected the given number to compare the actual value to.
-   * @param percentage the given positive percentage.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given {@link Percentage} is {@code null}.
-   * @throws NullPointerException if the expected number is {@code null}.
-   * @throws AssertionError if the actual value is close to the given one.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual number is not close to the given one by the given percentage.
+  /// If difference is equal to the percentage value, the assertion fails.
+  ///
+  /// Example with integer:
+  /// ```java
+  /// // assertion will pass:
+  /// assertThat(11).isNotCloseTo(10, withinPercentage(5));
+  ///
+  /// // assertions will fail
+  /// assertThat(11).isNotCloseTo(10, withinPercentage(10));
+  /// assertThat(11).isNotCloseTo(10, withinPercentage(20));
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @param percentage the given positive percentage.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given [Percentage] is `null`.
+  /// @throws NullPointerException if the expected number is `null`.
+  /// @throws AssertionError if the actual value is close to the given one.
+  /// @since 2.6.0 / 3.6.0
   public SELF isNotCloseTo(int expected, Percentage percentage) {
     return executeAssertion(() -> assertIsNotCloseToPercentage(info, NumberType.INTEGER, actual, expected,
                                                                percentage));

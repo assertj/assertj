@@ -52,49 +52,49 @@ public abstract class AbstractComparableAssert<SELF extends AbstractComparableAs
     super(actual, selfType);
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isEqualByComparingTo(ACTUAL other) {
     return executeAssertion(() -> assertEqualByComparison(info, actual, other));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isNotEqualByComparingTo(ACTUAL other) {
     return executeAssertion(() -> assertNotEqualByComparison(info, actual, other));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isLessThan(ACTUAL other) {
     return executeAssertion(() -> assertLessThan(info, comparisonStrategy, actual, other));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isLessThanOrEqualTo(ACTUAL other) {
     return executeAssertion(() -> assertLessThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isGreaterThan(ACTUAL other) {
     return executeAssertion(() -> assertGreaterThan(info, comparisonStrategy, actual, other));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isGreaterThanOrEqualTo(ACTUAL other) {
     return executeAssertion(() -> assertGreaterThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isBetween(ACTUAL startInclusive, ACTUAL endInclusive) {
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, startInclusive, endInclusive));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isStrictlyBetween(ACTUAL startExclusive, ACTUAL endExclusive) {
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, startExclusive, endExclusive));

@@ -73,23 +73,23 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the actual value is equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat((byte) 1).isEqualTo((byte) 1);
-   * assertThat((byte) 0).isEqualTo(Byte.valueOf("0"));
-   *
-   * // assertions will fail
-   * assertThat((byte) 1).isEqualTo((byte) 0);
-   * assertThat(Byte.valueOf("1")).isEqualTo((byte) 0);</code></pre>
-   *
-   * @param expected the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not equal to the given one.
-   */
+  /// Verifies that the actual value is equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat((byte) 1).isEqualTo((byte) 1);
+  /// assertThat((byte) 0).isEqualTo(Byte.valueOf("0"));
+  ///
+  /// // assertions will fail
+  /// assertThat((byte) 1).isEqualTo((byte) 0);
+  /// assertThat(Byte.valueOf("1")).isEqualTo((byte) 0);
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not equal to the given one.
   public SELF isEqualTo(byte expected) {
     return executeAssertion(() -> assertEqual(info, comparisonStrategy, actual, expected));
   }
@@ -128,23 +128,23 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
     return value >= Byte.MIN_VALUE && value <= Byte.MAX_VALUE;
   }
 
-  /**
-   * Verifies that the actual value is not equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat((byte) 0).isNotEqualTo((byte) 1);
-   * assertThat(Byte.valueOf("1")).isNotEqualTo((byte) 0);
-   *
-   * // assertions will fail
-   * assertThat((byte) 0).isNotEqualTo((byte) 0);
-   * assertThat(Byte.valueOf("0")).isNotEqualTo((byte) 0);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is equal to the given one.
-   */
+  /// Verifies that the actual value is not equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat((byte) 0).isNotEqualTo((byte) 1);
+  /// assertThat(Byte.valueOf("1")).isNotEqualTo((byte) 0);
+  ///
+  /// // assertions will fail
+  /// assertThat((byte) 0).isNotEqualTo((byte) 0);
+  /// assertThat(Byte.valueOf("0")).isNotEqualTo((byte) 0);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to the given one.
   public SELF isNotEqualTo(byte other) {
     return executeAssertion(() -> assertNotEqual(info, comparisonStrategy, actual, other));
   }
@@ -233,105 +233,105 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
     return super.isNotSameAs(other);
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isZero() {
     return executeAssertion(() -> assertIsZero(info, NumberType.BYTE, actual));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isNotZero() {
     return executeAssertion(() -> assertIsNotZero(info, NumberType.BYTE, actual));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isOne() {
     return executeAssertion(() -> assertIsOne(info, NumberType.BYTE, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat((byte) 1).isPositive();
-   *
-   * // assertion will fail
-   * assertThat((byte) -1).isPositive();</code></pre>
-   *
-   */
+  /// {@inheritDoc}
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat((byte) 1).isPositive();
+  ///
+  /// // assertion will fail
+  /// assertThat((byte) -1).isPositive();
+  /// ```
+  /// 
   @Override
   public SELF isPositive() {
     return executeAssertion(() -> assertIsPositive(info, comparisonStrategy, NumberType.BYTE, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat((byte) -1).isNegative();
-   *
-   * // assertion will fail
-   * assertThat((byte) 1).isNegative();</code></pre>
-   *
-   */
+  /// {@inheritDoc}
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat((byte) -1).isNegative();
+  ///
+  /// // assertion will fail
+  /// assertThat((byte) 1).isNegative();
+  /// ```
+  /// 
   @Override
   public SELF isNegative() {
     return executeAssertion(() -> assertIsNegative(info, comparisonStrategy, NumberType.BYTE, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat((byte) 1).isNotNegative();
-   *
-   * // assertion will fail
-   * assertThat((byte) -1).isNotNegative();</code></pre>
-   *
-   */
+  /// {@inheritDoc}
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat((byte) 1).isNotNegative();
+  ///
+  /// // assertion will fail
+  /// assertThat((byte) -1).isNotNegative();
+  /// ```
+  /// 
   @Override
   public SELF isNotNegative() {
     return executeAssertion(() -> assertIsNotNegative(info, comparisonStrategy, NumberType.BYTE, actual));
   }
 
-  /**
-   * {@inheritDoc}
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat((byte) -1).isNotPositive();
-   *
-   * // assertion will fail
-   * assertThat((byte) 1).isNotPositive();</code></pre>
-   *
-   */
+  /// {@inheritDoc}
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat((byte) -1).isNotPositive();
+  ///
+  /// // assertion will fail
+  /// assertThat((byte) 1).isNotPositive();
+  /// ```
+  /// 
   @Override
   public SELF isNotPositive() {
     return executeAssertion(() -> assertIsNotPositive(info, comparisonStrategy, NumberType.BYTE, actual));
   }
 
-  /**
-   * Verifies that the actual value is even.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat((byte) 12).isEven();
-   * assertThat((byte) -46).isEven();
-   *
-   * // assertions will fail
-   * assertThat((byte) 3).isEven();
-   * assertThat((byte) 15).isEven();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not even.
-   * @since 3.17.0
-   */
+  /// Verifies that the actual value is even.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat((byte) 12).isEven();
+  /// assertThat((byte) -46).isEven();
+  ///
+  /// // assertions will fail
+  /// assertThat((byte) 3).isEven();
+  /// assertThat((byte) 15).isEven();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not even.
+  /// @since 3.17.0
   public SELF isEven() {
     return executeAssertion(() -> {
       isNotNull();
@@ -339,23 +339,23 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
     });
   }
 
-  /**
-   * Verifies that the actual value is odd.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat((byte) 3).isOdd();
-   * assertThat((byte) -17).isOdd();
-   *
-   * // assertions will fail
-   * assertThat((byte) 2).isOdd();
-   * assertThat((byte) -24).isOdd();</code></pre>
-   *
-   * @return this assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not odd.
-   * @since 3.17.0
-   */
+  /// Verifies that the actual value is odd.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat((byte) 3).isOdd();
+  /// assertThat((byte) -17).isOdd();
+  ///
+  /// // assertions will fail
+  /// assertThat((byte) 2).isOdd();
+  /// assertThat((byte) -24).isOdd();
+  /// ```
+  ///
+  /// @return this assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not odd.
+  /// @since 3.17.0
   public SELF isOdd() {
     return executeAssertion(() -> {
       isNotNull();
@@ -363,367 +363,361 @@ public abstract class AbstractByteAssert<SELF extends AbstractByteAssert<SELF>> 
     });
   }
 
-  /**
-   * Verifies that the actual value is less than the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat((byte) 1).isLessThan((byte) 2);
-   *
-   * // assertion will fail
-   * assertThat((byte) 1).isLessThan((byte) 0);
-   * assertThat((byte) 1).isLessThan((byte) 1);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is equal to or greater than the given one.
-   */
+  /// Verifies that the actual value is less than the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat((byte) 1).isLessThan((byte) 2);
+  ///
+  /// // assertion will fail
+  /// assertThat((byte) 1).isLessThan((byte) 0);
+  /// assertThat((byte) 1).isLessThan((byte) 1);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to or greater than the given one.
   public SELF isLessThan(byte other) {
     return executeAssertion(() -> assertLessThan(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Verifies that the actual value is less than or equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat((byte) 1).isLessThanOrEqualTo((byte) 2);
-   * assertThat((byte) 1).isLessThanOrEqualTo((byte) 1);
-   *
-   * // assertion will fail
-   * assertThat((byte) 1).isLessThanOrEqualTo((byte) 0);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is greater than the given one.
-   */
+  /// Verifies that the actual value is less than or equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat((byte) 1).isLessThanOrEqualTo((byte) 2);
+  /// assertThat((byte) 1).isLessThanOrEqualTo((byte) 1);
+  ///
+  /// // assertion will fail
+  /// assertThat((byte) 1).isLessThanOrEqualTo((byte) 0);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is greater than the given one.
   public SELF isLessThanOrEqualTo(byte other) {
     return executeAssertion(() -> assertLessThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Verifies that the actual value is greater than the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat((byte) 2).isGreaterThan((byte) 1);
-   *
-   * // assertion will fail
-   * assertThat((byte) 2).isGreaterThan((byte) 3);
-   * assertThat((byte) 2).isGreaterThan((byte) 2);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is equal to or less than the given one.
-   */
+  /// Verifies that the actual value is greater than the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat((byte) 2).isGreaterThan((byte) 1);
+  ///
+  /// // assertion will fail
+  /// assertThat((byte) 2).isGreaterThan((byte) 3);
+  /// assertThat((byte) 2).isGreaterThan((byte) 2);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to or less than the given one.
   public SELF isGreaterThan(byte other) {
     return executeAssertion(() -> assertGreaterThan(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Verifies that the actual value is greater than or equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat((byte) 2).isGreaterThanOrEqualTo((byte) 1);
-   * assertThat((byte) 2).isGreaterThanOrEqualTo((byte) 2);
-   *
-   * // assertion will fail
-   * assertThat((byte) 2).isGreaterThanOrEqualTo((byte) 3);</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is less than the given one.
-   */
+  /// Verifies that the actual value is greater than or equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat((byte) 2).isGreaterThanOrEqualTo((byte) 1);
+  /// assertThat((byte) 2).isGreaterThanOrEqualTo((byte) 2);
+  ///
+  /// // assertion will fail
+  /// assertThat((byte) 2).isGreaterThanOrEqualTo((byte) 3);
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is less than the given one.
   public SELF isGreaterThanOrEqualTo(byte other) {
     return executeAssertion(() -> assertGreaterThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Verifies that the actual value is in [start, end] range (start included, end included).
-   *
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat((byte) 1).isBetween((byte) -1, (byte) 2);
-   * assertThat((byte) 1).isBetween((byte) 1, (byte) 2);
-   * assertThat((byte) 1).isBetween((byte) 0, (byte) 1);
-   *
-   * // assertion will fail
-   * assertThat((byte) 1).isBetween((byte) 2, (byte) 3);</code></pre>
-   *
-   */
+  /// Verifies that the actual value is in \[start, end] range (start included, end included).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat((byte) 1).isBetween((byte) -1, (byte) 2);
+  /// assertThat((byte) 1).isBetween((byte) 1, (byte) 2);
+  /// assertThat((byte) 1).isBetween((byte) 0, (byte) 1);
+  ///
+  /// // assertion will fail
+  /// assertThat((byte) 1).isBetween((byte) 2, (byte) 3);
+  /// ```
+  /// 
   @Override
   public SELF isBetween(Byte start, Byte end) {
     return executeAssertion(() -> assertIsBetween(info, comparisonStrategy, actual, start, end));
   }
 
-  /**
-   * Verifies that the actual value is in ]start, end[ range (start excluded, end excluded).
-   *
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat((byte) 1).isStrictlyBetween((byte) -1, (byte) 2);
-   *
-   * // assertions will fail
-   * assertThat((byte) 1).isStrictlyBetween((byte) 1, (byte) 2);
-   * assertThat((byte) 1).isStrictlyBetween((byte) 0, (byte) 1);
-   * assertThat((byte) 1).isStrictlyBetween((byte) 2, (byte) 3);</code></pre>
-   *
-   */
+  /// Verifies that the actual value is in `]start, end[` range (start excluded, end excluded).
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat((byte) 1).isStrictlyBetween((byte) -1, (byte) 2);
+  ///
+  /// // assertions will fail
+  /// assertThat((byte) 1).isStrictlyBetween((byte) 1, (byte) 2);
+  /// assertThat((byte) 1).isStrictlyBetween((byte) 0, (byte) 1);
+  /// assertThat((byte) 1).isStrictlyBetween((byte) 2, (byte) 3);
+  /// ```
+  /// 
   @Override
   public SELF isStrictlyBetween(Byte start, Byte end) {
     return executeAssertion(() -> assertIsStrictlyBetween(info, comparisonStrategy, actual, start, end));
   }
 
-  /**
-   * Verifies that the actual number is close to the given one within the given offset value.
-   * <p>
-   * When <i>abs(actual - expected) == offset value</i>, the assertion:
-   * <ul>
-   * <li><b>succeeds</b> when using {@link Assertions#within(Byte)}</li>
-   * <li><b>fails</b> when using {@link Assertions#byLessThan(Byte)} or {@link Offset#strictOffset(Number)}</li>
-   * </ul>
-   * <p>
-   * <b>Breaking change</b> since 2.9.0/3.9.0: using {@link Assertions#byLessThan(Byte)} implies a <b>strict</b> comparison,
-   * use {@link Assertions#within(Byte)} to get the old behavior.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat((byte) 5).isCloseTo((byte) 7, within((byte) 3));
-   * assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 3));
-   *
-   * // if difference is exactly equals to the offset, it's ok ...
-   * assertThat((byte) 5).isCloseTo((byte) 7, within((byte) 2));
-   * // ... but not with byLessThan which implies a strict comparison
-   * assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 2)); // FAIL
-   *
-   * // assertions will fail
-   * assertThat((byte) 5).isCloseTo((byte) 7, within((byte) 1));
-   * assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 1));
-   * assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 2));</code></pre>
-   *
-   * @param expected the given int to compare the actual value to.
-   * @param offset the given positive offset.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws AssertionError if the actual value is not close enough to the given one.
-   */
+  /// Verifies that the actual number is close to the given one within the given offset value.
+  ///
+  /// When _abs(actual - expected) == offset value_, the assertion:
+  ///
+  /// - **succeeds** when using [Assertions#within(Byte)]
+  /// - **fails** when using [Assertions#byLessThan(Byte)] or [Offset#strictOffset(Number)]
+  ///
+  /// **Breaking change** since 2.9.0/3.9.0: using [Assertions#byLessThan(Byte)] implies a **strict** comparison,
+  /// use [Assertions#within(Byte)] to get the old behavior.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((byte) 5).isCloseTo((byte) 7, within((byte) 3));
+  /// assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 3));
+  ///
+  /// // if difference is exactly equals to the offset, it's ok ...
+  /// assertThat((byte) 5).isCloseTo((byte) 7, within((byte) 2));
+  /// // ... but not with byLessThan which implies a strict comparison
+  /// assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 2)); // FAIL
+  ///
+  /// // assertions will fail
+  /// assertThat((byte) 5).isCloseTo((byte) 7, within((byte) 1));
+  /// assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 1));
+  /// assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 2));
+  /// ```
+  ///
+  /// @param expected the given int to compare the actual value to.
+  /// @param offset the given positive offset.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws AssertionError if the actual value is not close enough to the given one.
   public SELF isCloseTo(byte expected, Offset<Byte> offset) {
     return executeAssertion(() -> assertIsCloseTo(info, NumberType.BYTE, actual, expected, offset));
   }
 
-  /**
-   * Verifies that the actual number is not close to the given one by less than the given offset.<br>
-   * <p>
-   * When <i>abs(actual - expected) == offset value</i>, the assertion:
-   * <ul>
-   * <li><b>succeeds</b> when using {@link Assertions#byLessThan(Byte)} or {@link Offset#strictOffset(Number)}</li>
-   * <li><b>fails</b> when using {@link Assertions#within(Byte)}</li>
-   * </ul>
-   * <p>
-   * <b>Breaking change</b> since 2.9.0/3.9.0: using {@link Assertions#byLessThan(Byte)} implies a <b>strict</b> comparison,
-   * use {@link Assertions#within(Byte)} to get the old behavior.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat((byte) 5).isNotCloseTo((byte) 7, byLessThan((byte) 1));
-   * assertThat((byte) 5).isNotCloseTo((byte) 7, within((byte) 1));
-   * // diff == offset but isNotCloseTo succeeds as we use byLessThan
-   * assertThat((byte) 5).isNotCloseTo((byte) 7, byLessThan((byte) 2));
-   *
-   * // assertions will fail
-   * assertThat((byte) 5).isNotCloseTo((byte) 7, within((byte) 2));
-   * assertThat((byte) 5).isNotCloseTo((byte) 7, byLessThan((byte) 3));</code></pre>
-   *
-   * @param expected the given int to compare the actual value to.
-   * @param offset the given positive offset.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws AssertionError if the actual value is close to the given one.
-   * @see Assertions#byLessThan(Byte)
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual number is not close to the given one by less than the given offset.
+  ///
+  /// When _abs(actual - expected) == offset value_, the assertion:
+  ///
+  /// - **succeeds** when using [Assertions#byLessThan(Byte)] or [Offset#strictOffset(Number)]
+  /// - **fails** when using [Assertions#within(Byte)]
+  ///
+  /// **Breaking change** since 2.9.0/3.9.0: using [Assertions#byLessThan(Byte)] implies a **strict** comparison,
+  /// use [Assertions#within(Byte)] to get the old behavior.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((byte) 5).isNotCloseTo((byte) 7, byLessThan((byte) 1));
+  /// assertThat((byte) 5).isNotCloseTo((byte) 7, within((byte) 1));
+  /// // diff == offset but isNotCloseTo succeeds as we use byLessThan
+  /// assertThat((byte) 5).isNotCloseTo((byte) 7, byLessThan((byte) 2));
+  ///
+  /// // assertions will fail
+  /// assertThat((byte) 5).isNotCloseTo((byte) 7, within((byte) 2));
+  /// assertThat((byte) 5).isNotCloseTo((byte) 7, byLessThan((byte) 3));
+  /// ```
+  ///
+  /// @param expected the given int to compare the actual value to.
+  /// @param offset the given positive offset.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws AssertionError if the actual value is close to the given one.
+  /// @see Assertions#byLessThan(Byte)
+  /// @since 2.6.0 / 3.6.0
   public SELF isNotCloseTo(byte expected, Offset<Byte> offset) {
     return executeAssertion(() -> assertIsNotCloseTo(info, NumberType.BYTE, actual, expected, offset));
   }
 
-  /**
-   * Verifies that the actual number is close to the given one within the given offset value.
-   * <p>
-   * When <i>abs(actual - expected) == offset value</i>, the assertion:
-   * <ul>
-   * <li><b>succeeds</b> when using {@link Assertions#within(Byte)}</li>
-   * <li><b>fails</b> when using {@link Assertions#byLessThan(Byte)} or {@link Offset#strictOffset(Number)}</li>
-   * </ul>
-   * <p>
-   * <b>Breaking change</b> since 2.9.0/3.9.0: using {@link Assertions#byLessThan(Byte)} implies a <b>strict</b> comparison,
-   * use {@link Assertions#within(Byte)} to get the old behavior.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat((byte) 5).isCloseTo((byte) 7, within((byte) 3));
-   * assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 3));
-   *
-   * // if difference is exactly equals to the offset, it's ok ...
-   * assertThat((byte) 5).isCloseTo((byte) 7, within((byte) 2));
-   * // ... but not with byLessThan which implies a strict comparison
-   * assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 2)); // FAIL
-   *
-   * // assertions will fail
-   * assertThat((byte) 5).isCloseTo((byte) 7, within((byte) 1));
-   * assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 1));
-   * assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 2));</code></pre>
-   *
-   * @param expected the given int to compare the actual value to.
-   * @param offset the given positive offset.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws AssertionError if the actual value is not close enough to the given one.
-   */
+  /// Verifies that the actual number is close to the given one within the given offset value.
+  ///
+  /// When _abs(actual - expected) == offset value_, the assertion:
+  ///
+  /// - **succeeds** when using [Assertions#within(Byte)]
+  /// - **fails** when using [Assertions#byLessThan(Byte)] or [Offset#strictOffset(Number)]
+  ///
+  /// **Breaking change** since 2.9.0/3.9.0: using [Assertions#byLessThan(Byte)] implies a **strict** comparison,
+  /// use [Assertions#within(Byte)] to get the old behavior.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((byte) 5).isCloseTo((byte) 7, within((byte) 3));
+  /// assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 3));
+  ///
+  /// // if difference is exactly equals to the offset, it's ok ...
+  /// assertThat((byte) 5).isCloseTo((byte) 7, within((byte) 2));
+  /// // ... but not with byLessThan which implies a strict comparison
+  /// assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 2)); // FAIL
+  ///
+  /// // assertions will fail
+  /// assertThat((byte) 5).isCloseTo((byte) 7, within((byte) 1));
+  /// assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 1));
+  /// assertThat((byte) 5).isCloseTo((byte) 7, byLessThan((byte) 2));
+  /// ```
+  ///
+  /// @param expected the given int to compare the actual value to.
+  /// @param offset the given positive offset.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws AssertionError if the actual value is not close enough to the given one.
   @Override
   public SELF isCloseTo(Byte expected, Offset<Byte> offset) {
     return executeAssertion(() -> assertIsCloseTo(info, NumberType.BYTE, actual, expected, offset));
   }
 
-  /**
-   * Verifies that the actual number is not close to the given one by less than the given offset.<br>
-   * <p>
-   * When <i>abs(actual - expected) == offset value</i>, the assertion:
-   * <ul>
-   * <li><b>succeeds</b> when using {@link Assertions#byLessThan(Byte)} or {@link Offset#strictOffset(Number)}</li>
-   * <li><b>fails</b> when using {@link Assertions#within(Byte)}</li>
-   * </ul>
-   * <p>
-   * <b>Breaking change</b> since 2.9.0/3.9.0: using {@link Assertions#byLessThan(Byte)} implies a <b>strict</b> comparison,
-   * use {@link Assertions#within(Byte)} to get the old behavior.
-   * <p>
-   * Examples:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat((byte) 5).isNotCloseTo((byte) 7, byLessThan((byte) 1));
-   * assertThat((byte) 5).isNotCloseTo((byte) 7, within((byte) 1));
-   * // diff == offset but isNotCloseTo succeeds as we use byLessThan
-   * assertThat((byte) 5).isNotCloseTo((byte) 7, byLessThan((byte) 2));
-   *
-   * // assertions will fail
-   * assertThat((byte) 5).isNotCloseTo((byte) 7, within((byte) 2));
-   * assertThat((byte) 5).isNotCloseTo((byte) 7, byLessThan((byte) 3));</code></pre>
-   *
-   * @param expected the given int to compare the actual value to.
-   * @param offset the given positive offset.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws AssertionError if the actual value is close to the given one.
-   * @see Assertions#byLessThan(Byte)
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual number is not close to the given one by less than the given offset.
+  ///
+  /// When _abs(actual - expected) == offset value_, the assertion:
+  ///
+  /// - **succeeds** when using [Assertions#byLessThan(Byte)] or [Offset#strictOffset(Number)]
+  /// - **fails** when using [Assertions#within(Byte)]
+  ///
+  /// **Breaking change** since 2.9.0/3.9.0: using [Assertions#byLessThan(Byte)] implies a **strict** comparison,
+  /// use [Assertions#within(Byte)] to get the old behavior.
+  ///
+  /// Examples:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((byte) 5).isNotCloseTo((byte) 7, byLessThan((byte) 1));
+  /// assertThat((byte) 5).isNotCloseTo((byte) 7, within((byte) 1));
+  /// // diff == offset but isNotCloseTo succeeds as we use byLessThan
+  /// assertThat((byte) 5).isNotCloseTo((byte) 7, byLessThan((byte) 2));
+  ///
+  /// // assertions will fail
+  /// assertThat((byte) 5).isNotCloseTo((byte) 7, within((byte) 2));
+  /// assertThat((byte) 5).isNotCloseTo((byte) 7, byLessThan((byte) 3));
+  /// ```
+  ///
+  /// @param expected the given int to compare the actual value to.
+  /// @param offset the given positive offset.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws AssertionError if the actual value is close to the given one.
+  /// @see Assertions#byLessThan(Byte)
+  /// @since 2.6.0 / 3.6.0
   @Override
   public SELF isNotCloseTo(Byte expected, Offset<Byte> offset) {
     return executeAssertion(() -> assertIsNotCloseTo(info, NumberType.BYTE, actual, expected, offset));
   }
 
-  /**
-   * Verifies that the actual number is close to the given one within the given percentage.<br>
-   * If difference is equal to the percentage value, assertion is considered valid.
-   * <p>
-   * Example with byte:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat((byte) 11).isCloseTo(Byte.valueOf(10), withinPercentage((byte) 20));
-   *
-   * // if difference is exactly equals to the computed offset (1), it's ok
-   * assertThat((byte) 11).isCloseTo(Byte.valueOf(10), withinPercentage((byte) 10));
-   *
-   * // assertion will fail
-   * assertThat((byte) 11).isCloseTo(Byte.valueOf(10), withinPercentage((byte) 5));</code></pre>
-   *
-   * @param expected the given number to compare the actual value to.
-   * @param percentage the given positive percentage.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws NullPointerException if the expected number is {@code null}.
-   * @throws AssertionError if the actual value is not close to the given one.
-   */
+  /// Verifies that the actual number is close to the given one within the given percentage.
+  /// If difference is equal to the percentage value, assertion is considered valid.
+  ///
+  /// Example with byte:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((byte) 11).isCloseTo(Byte.valueOf(10), withinPercentage((byte) 20));
+  ///
+  /// // if difference is exactly equals to the computed offset (1), it's ok
+  /// assertThat((byte) 11).isCloseTo(Byte.valueOf(10), withinPercentage((byte) 10));
+  ///
+  /// // assertion will fail
+  /// assertThat((byte) 11).isCloseTo(Byte.valueOf(10), withinPercentage((byte) 5));
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @param percentage the given positive percentage.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws NullPointerException if the expected number is `null`.
+  /// @throws AssertionError if the actual value is not close to the given one.
   @Override
   public SELF isCloseTo(Byte expected, Percentage percentage) {
     return executeAssertion(() -> assertIsCloseToPercentage(info, NumberType.BYTE, actual, expected,
                                                             percentage));
   }
 
-  /**
-   * Verifies that the actual number is not close to the given one b the given percentage.<br>
-   * If difference is equal to the percentage value, the assertion fails.
-   * <p>
-   * Example with byte:
-   * <pre><code class='java'> // assertion will pass:
-   * assertThat((byte) 11).isNotCloseTo(Byte.valueOf(10), withinPercentage((byte) 5));
-   *
-   * // assertions will fail
-   * assertThat((byte) 11).isNotCloseTo(Byte.valueOf(10), withinPercentage((byte) 10));
-   * assertThat((byte) 11).isNotCloseTo(Byte.valueOf(10), withinPercentage((byte) 20));</code></pre>
-   *
-   * @param expected the given number to compare the actual value to.
-   * @param percentage the given positive percentage.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws NullPointerException if the expected number is {@code null}.
-   * @throws AssertionError if the actual value is close to the given one.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual number is not close to the given one b the given percentage.
+  /// If difference is equal to the percentage value, the assertion fails.
+  ///
+  /// Example with byte:
+  /// ```java
+  /// // assertion will pass:
+  /// assertThat((byte) 11).isNotCloseTo(Byte.valueOf(10), withinPercentage((byte) 5));
+  ///
+  /// // assertions will fail
+  /// assertThat((byte) 11).isNotCloseTo(Byte.valueOf(10), withinPercentage((byte) 10));
+  /// assertThat((byte) 11).isNotCloseTo(Byte.valueOf(10), withinPercentage((byte) 20));
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @param percentage the given positive percentage.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws NullPointerException if the expected number is `null`.
+  /// @throws AssertionError if the actual value is close to the given one.
+  /// @since 2.6.0 / 3.6.0
   @Override
   public SELF isNotCloseTo(Byte expected, Percentage percentage) {
     return executeAssertion(() -> assertIsNotCloseToPercentage(info, NumberType.BYTE, actual, expected,
                                                                percentage));
   }
 
-  /**
-   * Verifies that the actual number is close to the given one within the given percentage.<br>
-   * If difference is equal to the percentage value, assertion is considered valid.
-   * <p>
-   * Example with byte:
-   * <pre><code class='java'> // assertions will pass:
-   * assertThat((byte) 11).isCloseTo((byte) 10, withinPercentage((byte) 20));
-   *
-   * // assertions will fail
-   * assertThat((byte) 11).isCloseTo((byte) 10, withinPercentage((byte) 10));
-   * assertThat((byte) 11).isCloseTo((byte) 10, withinPercentage((byte) 5));</code></pre>
-   *
-   * @param expected the given number to compare the actual value to.
-   * @param percentage the given positive percentage.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws NullPointerException if the expected number is {@code null}.
-   * @throws AssertionError if the actual value is close to the given one.
-   */
+  /// Verifies that the actual number is close to the given one within the given percentage.
+  /// If difference is equal to the percentage value, assertion is considered valid.
+  ///
+  /// Example with byte:
+  /// ```java
+  /// // assertions will pass:
+  /// assertThat((byte) 11).isCloseTo((byte) 10, withinPercentage((byte) 20));
+  ///
+  /// // assertions will fail
+  /// assertThat((byte) 11).isCloseTo((byte) 10, withinPercentage((byte) 10));
+  /// assertThat((byte) 11).isCloseTo((byte) 10, withinPercentage((byte) 5));
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @param percentage the given positive percentage.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws NullPointerException if the expected number is `null`.
+  /// @throws AssertionError if the actual value is close to the given one.
   public SELF isCloseTo(byte expected, Percentage percentage) {
     return executeAssertion(() -> assertIsCloseToPercentage(info, NumberType.BYTE, actual, expected,
                                                             percentage));
   }
 
-  /**
-   * Verifies that the actual number is not close to the given one by the given percentage.<br>
-   * If difference is equal to the percentage value, the assertion fails.
-   * <p>
-   * Example with byte:
-   * <pre><code class='java'> // assertion will pass:
-   * assertThat((byte) 11).isNotCloseTo((byte) 10, withinPercentage((byte) 5));
-   *
-   * // assertions will fail
-   * assertThat((byte) 11).isNotCloseTo((byte) 10, withinPercentage((byte) 10));
-   * assertThat((byte) 11).isNotCloseTo((byte) 10, withinPercentage((byte) 20));</code></pre>
-   *
-   * @param expected the given number to compare the actual value to.
-   * @param percentage the given positive percentage.
-   * @return {@code this} assertion object.
-   * @throws NullPointerException if the given offset is {@code null}.
-   * @throws NullPointerException if the expected number is {@code null}.
-   * @throws AssertionError if the actual value is close to the given one.
-   * @since 2.6.0 / 3.6.0
-   */
+  /// Verifies that the actual number is not close to the given one by the given percentage.
+  /// If difference is equal to the percentage value, the assertion fails.
+  ///
+  /// Example with byte:
+  /// ```java
+  /// // assertion will pass:
+  /// assertThat((byte) 11).isNotCloseTo((byte) 10, withinPercentage((byte) 5));
+  ///
+  /// // assertions will fail
+  /// assertThat((byte) 11).isNotCloseTo((byte) 10, withinPercentage((byte) 10));
+  /// assertThat((byte) 11).isNotCloseTo((byte) 10, withinPercentage((byte) 20));
+  /// ```
+  ///
+  /// @param expected the given number to compare the actual value to.
+  /// @param percentage the given positive percentage.
+  /// @return `this` assertion object.
+  /// @throws NullPointerException if the given offset is `null`.
+  /// @throws NullPointerException if the expected number is `null`.
+  /// @throws AssertionError if the actual value is close to the given one.
+  /// @since 2.6.0 / 3.6.0
   public SELF isNotCloseTo(byte expected, Percentage percentage) {
     return executeAssertion(() -> assertIsNotCloseToPercentage(info, NumberType.BYTE, actual, expected,
                                                                percentage));

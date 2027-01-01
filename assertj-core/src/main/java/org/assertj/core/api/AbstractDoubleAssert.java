@@ -94,13 +94,13 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
     super(actual, selfType);
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isNaN() {
     return executeAssertion(() -> assertIsNaN(info, NumberType.DOUBLE, actual));
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isNotNaN() {
     return executeAssertion(() -> assertIsNotNaN(info, NumberType.DOUBLE, actual));
@@ -166,7 +166,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
     });
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isOne() {
     return executeAssertion(() -> assertIsOne(info, NumberType.DOUBLE, actual));
@@ -639,7 +639,7 @@ public abstract class AbstractDoubleAssert<SELF extends AbstractDoubleAssert<SEL
     return super.isEqualTo(expected);
   }
 
-  /** {@inheritDoc} */
+  /// {@inheritDoc}
   @Override
   public SELF isEqualTo(Double expected, Offset<Double> offset) {
     return isCloseTo(expected, offset);

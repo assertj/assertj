@@ -17,21 +17,18 @@ package org.assertj.core.api;
 
 import java.util.concurrent.atomic.AtomicLong;
 
-/**
- * Assertion methods for {@link Long}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Long)}</code> or
- * <code>{@link Assertions#assertThat(long)}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author David DIDIER
- * @author Ansgar Konermann
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- * @author Nicolas François
- */
+/// Assertion methods for [Long]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Long)] or
+/// [Assertions#assertThat(long)].
+///
+/// @author Yvonne Wang
+/// @author David DIDIER
+/// @author Ansgar Konermann
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
+/// @author Nicolas François
 public class LongAssert extends AbstractLongAssert<LongAssert> {
 
   /**

@@ -15,20 +15,17 @@
  */
 package org.assertj.core.api;
 
-/**
- * Assertion methods for {@link Character}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(Character)}</code> or
- * <code>{@link Assertions#assertThat(char)}</code>.
- * </p>
- * 
- * @author Yvonne Wang
- * @author David DIDIER
- * @author Ansgar Konermann
- * @author Alex Ruiz
- * @author Joel Costigliola
- * @author Mikhail Mazursky
- */
+/// Assertion methods for [Character]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(Character)] or
+/// [Assertions#assertThat(char)].
+///
+/// @author Yvonne Wang
+/// @author David DIDIER
+/// @author Ansgar Konermann
+/// @author Alex Ruiz
+/// @author Joel Costigliola
+/// @author Mikhail Mazursky
 public class CharacterAssert extends AbstractCharacterAssert<CharacterAssert> {
 
   /**

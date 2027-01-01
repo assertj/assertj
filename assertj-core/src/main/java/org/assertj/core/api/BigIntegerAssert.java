@@ -17,13 +17,11 @@ package org.assertj.core.api;
 
 import java.math.BigInteger;
 
-/**
- * Assertion methods for {@link BigInteger}s.
- * <p>
- * To create an instance of this class, invoke <code>{@link Assertions#assertThat(BigInteger)}</code>.
- * </p>
- * @since 2.7.0 / 3.7.0
- */
+/// Assertion methods for [BigInteger]s.
+///
+/// To create an instance of this class, invoke [Assertions#assertThat(BigInteger)].
+///
+/// @since 2.7.0 / 3.7.0
 public class BigIntegerAssert extends AbstractBigIntegerAssert<BigIntegerAssert> {
 
   /**

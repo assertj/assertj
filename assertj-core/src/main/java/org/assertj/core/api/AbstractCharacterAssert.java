@@ -55,42 +55,42 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
     super(actual, selfType);
   }
 
-  /**
-   * Verifies that the actual value is equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat('a').isEqualTo('a');
-   *
-   * // assertions will fail
-   * assertThat('a').isEqualTo('b');
-   * assertThat('a').isEqualTo('A');</code></pre>
-   *
-   * @param expected the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not equal to the given one.
-   */
+  /// Verifies that the actual value is equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat('a').isEqualTo('a');
+  ///
+  /// // assertions will fail
+  /// assertThat('a').isEqualTo('b');
+  /// assertThat('a').isEqualTo('A');
+  /// ```
+  ///
+  /// @param expected the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not equal to the given one.
   public SELF isEqualTo(char expected) {
     return executeAssertion(() -> assertEqual(info, comparisonStrategy, actual, expected));
   }
 
-  /**
-   * Verifies that the actual value is not equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat('a').isNotEqualTo('b');
-   * assertThat('a').isNotEqualTo('A');
-   *
-   * // assertion will fail
-   * assertThat('a').isNotEqualTo('a');</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is equal to the given one.
-   */
+  /// Verifies that the actual value is not equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat('a').isNotEqualTo('b');
+  /// assertThat('a').isNotEqualTo('A');
+  ///
+  /// // assertion will fail
+  /// assertThat('a').isNotEqualTo('a');
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to the given one.
   public SELF isNotEqualTo(char other) {
     return executeAssertion(() -> assertNotEqual(info, comparisonStrategy, actual, other));
   }
@@ -147,66 +147,66 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
     return super.isNotSameAs(other);
   }
 
-  /**
-   * Verifies that the actual value is less than the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat('A').isLessThan('a');
-   * assertThat('a').isLessThan('b');
-   *
-   * // assertions will fail
-   * assertThat('a').isLessThan('A');
-   * assertThat('b').isLessThan('a');
-   * assertThat('a').isLessThan('a');</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is equal to or greater than the given one.
-   */
+  /// Verifies that the actual value is less than the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat('A').isLessThan('a');
+  /// assertThat('a').isLessThan('b');
+  ///
+  /// // assertions will fail
+  /// assertThat('a').isLessThan('A');
+  /// assertThat('b').isLessThan('a');
+  /// assertThat('a').isLessThan('a');
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to or greater than the given one.
   public SELF isLessThan(char other) {
     return executeAssertion(() -> assertLessThan(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Verifies that the actual value is less than or equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat('A').isLessThanOrEqualTo('a');
-   * assertThat('A').isLessThanOrEqualTo('A');
-   *
-   * // assertion will fail
-   * assertThat('b').isLessThanOrEqualTo('a');</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is greater than the given one.
-   */
+  /// Verifies that the actual value is less than or equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat('A').isLessThanOrEqualTo('a');
+  /// assertThat('A').isLessThanOrEqualTo('A');
+  ///
+  /// // assertion will fail
+  /// assertThat('b').isLessThanOrEqualTo('a');
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is greater than the given one.
   public SELF isLessThanOrEqualTo(char other) {
     return executeAssertion(() -> assertLessThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Verifies that the actual value is greater than the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat('a').isGreaterThan('A');
-   * assertThat('b').isGreaterThan('a');
-   *
-   * // assertions will fail
-   * assertThat('A').isGreaterThan('a');
-   * assertThat('a').isGreaterThan('b');
-   * assertThat('a').isGreaterThan('a');</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is equal to or less than the given one.
-   */
+  /// Verifies that the actual value is greater than the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat('a').isGreaterThan('A');
+  /// assertThat('b').isGreaterThan('a');
+  ///
+  /// // assertions will fail
+  /// assertThat('A').isGreaterThan('a');
+  /// assertThat('a').isGreaterThan('b');
+  /// assertThat('a').isGreaterThan('a');
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is equal to or less than the given one.
   public SELF isGreaterThan(char other) {
     return executeAssertion(() -> assertGreaterThan(info, comparisonStrategy, actual, other));
   }
@@ -239,43 +239,43 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
     return myself;
   }
 
-  /**
-   * Verifies that the actual value is greater than or equal to the given one.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertions will pass
-   * assertThat('A').isGreaterThanOrEqualTo('A');
-   * assertThat('b').isGreaterThanOrEqualTo('a');
-   *
-   * // assertion will fail
-   * assertThat('a').isGreaterThanOrEqualTo('b');</code></pre>
-   *
-   * @param other the given value to compare the actual value to.
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is less than the given one.
-   */
+  /// Verifies that the actual value is greater than or equal to the given one.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertions will pass
+  /// assertThat('A').isGreaterThanOrEqualTo('A');
+  /// assertThat('b').isGreaterThanOrEqualTo('a');
+  ///
+  /// // assertion will fail
+  /// assertThat('a').isGreaterThanOrEqualTo('b');
+  /// ```
+  ///
+  /// @param other the given value to compare the actual value to.
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is less than the given one.
   public SELF isGreaterThanOrEqualTo(char other) {
     return executeAssertion(() -> assertGreaterThanOrEqualTo(info, comparisonStrategy, actual, other));
   }
 
-  /**
-   * Verifies that the actual value is a lowercase character.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat('a').isLowerCase();
-   *
-   * // assertions will fail
-   * assertThat('A').isLowerCase();
-   * assertThat(' ').isLowerCase();
-   * assertThat('.').isLowerCase();
-   * assertThat('1').isLowerCase();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not a lowercase character.
-   */
+  /// Verifies that the actual value is a lowercase character.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat('a').isLowerCase();
+  ///
+  /// // assertions will fail
+  /// assertThat('A').isLowerCase();
+  /// assertThat(' ').isLowerCase();
+  /// assertThat('.').isLowerCase();
+  /// assertThat('1').isLowerCase();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not a lowercase character.
 
   public SELF isLowerCase() {
     return executeAssertion(() -> {
@@ -284,23 +284,23 @@ public abstract class AbstractCharacterAssert<SELF extends AbstractCharacterAsse
     });
   }
 
-  /**
-   * Verifies that the actual value is a uppercase character.
-   * <p>
-   * Example:
-   * <pre><code class='java'> // assertion will pass
-   * assertThat('A').isUpperCase();
-   *
-   * // assertions will fail
-   * assertThat('a').isUpperCase();
-   * assertThat(' ').isUpperCase();
-   * assertThat('.').isUpperCase();
-   * assertThat('1').isUpperCase();</code></pre>
-   *
-   * @return {@code this} assertion object.
-   * @throws AssertionError if the actual value is {@code null}.
-   * @throws AssertionError if the actual value is not a uppercase character.
-   */
+  /// Verifies that the actual value is a uppercase character.
+  ///
+  /// Example:
+  /// ```java
+  /// // assertion will pass
+  /// assertThat('A').isUpperCase();
+  ///
+  /// // assertions will fail
+  /// assertThat('a').isUpperCase();
+  /// assertThat(' ').isUpperCase();
+  /// assertThat('.').isUpperCase();
+  /// assertThat('1').isUpperCase();
+  /// ```
+  ///
+  /// @return `this` assertion object.
+  /// @throws AssertionError if the actual value is `null`.
+  /// @throws AssertionError if the actual value is not a uppercase character.
   public SELF isUpperCase() {
     return executeAssertion(() -> {
       isNotNull();
