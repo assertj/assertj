@@ -87,7 +87,7 @@ public abstract class AbstractTemporalAssert<SELF extends AbstractTemporalAssert
   /// Same assertion as [#isCloseTo(Temporal, TemporalOffset)] but the `TEMPORAL` is built from a given String that
   /// follows predefined ISO date format
   /// [Predefined Formatters](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html) to
-  /// allow calling [#parse(String)])} method.
+  /// allow calling [#parse(String)] method.
   ///
   /// Example :
   /// ```java

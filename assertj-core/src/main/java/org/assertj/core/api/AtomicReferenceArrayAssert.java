@@ -2831,10 +2831,10 @@ public class AtomicReferenceArrayAssert<T>
   /// This assertion fails if given an empty array as the predicate would never be evaluated, this is to avoid
   /// confusing behavior as in the example below:
   /// ```java
-  /// AtomicReferenceArray<String> emptyArray  = new AtomicReferenceArray<>(new String[0]);
+  /// AtomicReferenceArray<String> emptyArray = new AtomicReferenceArray<>(new String[0]);
   /// // assertion fails, it would be confusing if it succeeded as it actually does not perform any check.
-  /// assertThat(emptyArray).allMatch(s -> s.contains(“error”))
-  ///                       .allMatch(s -> s.doesNotContain(“error”));
+  /// assertThat(emptyArray).allMatch(s -> s.contains("error"))
+  ///                       .allMatch(s -> !s.contains("error"));
   /// ```
   ///
   /// Note that you can achieve the same result with [are(Condition)][#are(Condition)] or
@@ -2878,10 +2878,10 @@ public class AtomicReferenceArrayAssert<T>
   /// This assertion fails if given an empty array as the predicate would never be evaluated, this is to avoid
   /// confusing behavior as in the example below:
   /// ```java
-  /// AtomicReferenceArray<String> emptyArray  = new AtomicReferenceArray<>(new String[0]);
+  /// AtomicReferenceArray<String> emptyArray = new AtomicReferenceArray<>(new String[0]);
   /// // assertion fails, it would be confusing if it succeeded as it actually does not perform any check.
-  /// assertThat(emptyArray).allMatch(s -> s.contains(“error”), "has error")
-  ///                       .allMatch(s -> s.doesNotContain(“error”), "has no error");
+  /// assertThat(emptyArray).allMatch(s -> s.contains("error"), "has error")
+  ///                       .allMatch(s -> !s.contains("error"), "has no error");
   /// ```
   ///
   /// @param predicate the given [Predicate].
@@ -2913,9 +2913,9 @@ public class AtomicReferenceArrayAssert<T>
   /// This assertion fails if given an empty array as the requirements would never be evaluated, this is to avoid
   /// confusing behavior as in the example below:
   /// ```java
-  /// AtomicReferenceArray<String> emptyArray  = new AtomicReferenceArray<>(new String[0]);
+  /// AtomicReferenceArray<String> emptyArray = new AtomicReferenceArray<>(new String[0]);
   /// // assertion fails, it would be confusing if it succeeded as it actually does not perform any check.
-  /// assertThat(emptyArray).allSatisfy(s -> assertThat(s).contains(“error”).doesNotContain(“error”));
+  /// assertThat(emptyArray).allSatisfy(s -> assertThat(s).contains("error").doesNotContain("error"));
   /// ```
   ///
   /// @param requirements the given [Consumer].
@@ -2958,9 +2958,9 @@ public class AtomicReferenceArrayAssert<T>
   /// This assertion fails if given an empty array as the requirements would never be evaluated, this is to avoid
   /// confusing behavior as in the example below:
   /// ```java
-  /// AtomicReferenceArray<String> emptyArray  = new AtomicReferenceArray<>(new String[0]);
+  /// AtomicReferenceArray<String> emptyArray = new AtomicReferenceArray<>(new String[0]);
   /// // assertion fails, it would be confusing if it succeeded as it actually does not perform any check.
-  /// assertThat(emptyArray).allSatisfy(s -> assertThat(s).contains(“error”).doesNotContain(“error”));
+  /// assertThat(emptyArray).allSatisfy(s -> assertThat(s).contains("error").doesNotContain("error"));
   /// ```
   ///
   /// @param requirements the given [ThrowingConsumer].

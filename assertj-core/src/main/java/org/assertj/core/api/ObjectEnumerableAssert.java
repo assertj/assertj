@@ -1185,10 +1185,10 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
   /// This assertion fails if given an empty iterable as the predicate would never be evaluated, this is to avoid
   /// confusing behavior as in the example below:
   /// ```java
-  /// Iterable<String> emptyList  = new ArrayList<>();
+  /// Iterable<String> emptyList = new ArrayList<>();
   /// // assertion fails, it would be confusing if it succeeded as it actually does not perform any check.
-  /// assertThat(emptyList).allMatch(s -> s.contains(“error”))
-  ///                      .allMatch(s -> s.doesNotContain(“error”));
+  /// assertThat(emptyList).allMatch(s -> s.contains("error"))
+  ///                      .allMatch(s -> !s.contains("error"));
   /// ```
   ///
   /// Note that you can achieve the same result with [are(Condition)][#are(Condition)] or
@@ -1227,10 +1227,10 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
   /// This assertion fails if given an empty iterable as the predicate would never be evaluated, this is to avoid
   /// confusing behavior as in the example below:
   /// ```java
-  /// Iterable<String> emptyList  = new ArrayList<>();
+  /// Iterable<String> emptyList = new ArrayList<>();
   /// // assertion fails, it would be confusing if it succeeded as it actually does not perform any check.
-  /// assertThat(emptyList).allMatch(s -> s.contains(“error”), "has error")
-  ///                      .allMatch(s -> s.doesNotContain(“error”), "has no error");
+  /// assertThat(emptyList).allMatch(s -> s.contains("error"), "has error")
+  ///                      .allMatch(s -> !s.contains("error"), "has no error");
   /// ```
   ///
   /// @param predicate the given [Predicate].
@@ -1257,9 +1257,9 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
   /// This assertion fails if given an empty iterable as the requirements would never be evaluated, this is to avoid
   /// confusing behavior as in the example below:
   /// ```java
-  /// Iterable<String> emptyList  = new ArrayList<>();
+  /// Iterable<String> emptyList = new ArrayList<>();
   /// // assertion fails, it would be confusing if it succeeded as it actually does not perform any check.
-  /// assertThat(emptyList).allSatisfy(s -> assertThat(s).contains(“error”).doesNotContain(“error”));
+  /// assertThat(emptyList).allSatisfy(s -> assertThat(s).contains("error").doesNotContain("error"));
   /// ```
   ///
   /// @param requirements the given [Consumer].
@@ -1298,9 +1298,9 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
   /// This assertion fails if given an empty iterable as the requirements would never be evaluated, this is to avoid
   /// confusing behavior as in the example below:
   /// ```java
-  /// Iterable<String> emptyList  = new ArrayList<>();
+  /// Iterable<String> emptyList = new ArrayList<>();
   /// // assertion fails, it would be confusing if it succeeded as it actually does not perform any check.
-  /// assertThat(emptyList).allSatisfy(s -> assertThat(s).contains(“error”).doesNotContain(“error”));
+  /// assertThat(emptyList).allSatisfy(s -> assertThat(s).contains("error").doesNotContain("error"));
   /// ```
   ///
   /// @param requirements the given [ThrowingConsumer].

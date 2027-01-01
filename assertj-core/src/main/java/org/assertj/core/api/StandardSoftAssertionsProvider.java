@@ -764,7 +764,7 @@ public interface StandardSoftAssertionsProvider extends SoftAssertionsProvider {
   /// Java 8 example :
   /// ```java annotated
   ///  @Test
-  ///  default void testException() {
+  ///  public void testException() {
   ///    SoftAssertions softly = new SoftAssertions();
   ///    softly.assertThatThrownBy(() -> { throw new Exception("boom!"); }).isInstanceOf(Exception.class)
   ///                                                                      .hasMessageContaining("boom");
@@ -777,7 +777,7 @@ public interface StandardSoftAssertionsProvider extends SoftAssertionsProvider {
   /// softly.assertThatThrownBy(new ThrowingCallable() {
   ///
   ///   @Override
-  ///   default Void call() throws Exception {
+  ///   public void call() throws Exception {
   ///     throw new Exception("boom!");
   ///   }
   ///
@@ -859,7 +859,7 @@ public interface StandardSoftAssertionsProvider extends SoftAssertionsProvider {
   /// Example:
   /// ```java annotated
   /// @Test
-  /// default void testException() {
+  /// public void testException() {
   ///   SoftAssertions softly = new SoftAssertions();
   ///   // if this assertion failed (but it doesn't), the error message would start with [Test explosive code]
   ///   softly.assertThatThrownBy(() -> { throw new IOException("boom!") }, "Test explosive code")
