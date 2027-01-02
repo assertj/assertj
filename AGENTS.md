@@ -74,7 +74,9 @@ Existing comments should also be converted to Markdown whenever they are updated
   * Exception: external links in `@see` tags must use `<a href="url">label</a>`, as `@see` does not support Markdown links.
 * **Line Breaks**: Use plain newlines to separate consecutive sentences or paragraphs in documentation comments. Do not use `<br>`; if you need a new paragraph, insert a blank line instead.
 * **Code Blocks**: Enclose code examples in fenced `java` code blocks. Do not use `<pre><code>` or inline `{@code ...}` for multi-line snippets.
-  * Exception: use ```` ```java annotated ```` when a line of the example starts with an annotation (e.g., `@Test`), as the formatter replaces the leading `@` with `&#64;` in `java` code blocks. The formatter ignores these blocks, so format the example by hand.
+  * Exception: use ```` ```java annotated ```` in the following cases. The formatter ignores these blocks, so format the example by hand.
+    * A line of the example starts with an annotation (e.g., `@Test`), as the formatter replaces the leading `@` with `&#64;` in `java` code blocks.
+    * The formatter wraps a long line in a way that makes the example harder to read.
 * **Lists**: Create lists using standard Markdown lists (`-` or `1.`).
 * **Tags**: Place standard Javadoc tags at the end of the comment block, formatting their accompanying descriptions in Markdown. Tags should appear following Oracle's standard order:
   1. `@author` (classes and interfaces only)
