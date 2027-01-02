@@ -3286,12 +3286,12 @@ public class AtomicReferenceArrayAssert<T>
   ///
   /// // these assertions succeed:
   /// assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Y"), // matches "Yoda"
-  ///                                                               name -> assertThat(name).contains("L"), // matches "Luke" and
-  ///                                                                                                       // "Leia"
+  ///                                                               // matches "Luke" and "Leia"
+  ///                                                               name -> assertThat(name).contains("L"),
   ///                                                               name -> {
   ///                                                                 assertThat(name).hasSize(4);
-  ///                                                                 assertThat(name).doesNotContain("a"); // matches "Luke" but
-  ///                                                                                                       // not "Leia"
+  ///                                                                 // matches "Luke" but not "Leia"
+  ///                                                                 assertThat(name).doesNotContain("a");
   ///                                                               })
   ///                                   .satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Yo"),
   ///                                                               name -> assertThat(name).contains("Lu"),
@@ -3346,12 +3346,12 @@ public class AtomicReferenceArrayAssert<T>
   ///
   /// // these assertions succeed:
   /// assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Y"), // matches "Yoda"
-  ///                                                               name -> assertThat(name).contains("L"), // matches "Luke" and
-  ///                                                                                                       // "Leia"
+  ///                                                               // matches "Luke" and "Leia"
+  ///                                                               name -> assertThat(name).contains("L"),
   ///                                                               name -> {
   ///                                                                 assertThat(name).hasSize(4);
-  ///                                                                 assertThat(name).doesNotContain("a"); // matches "Luke" but
-  ///                                                                                                       // not "Leia"
+  ///                                                                 // matches "Luke" but not "Leia"
+  ///                                                                 assertThat(name).doesNotContain("a");
   ///                                                               })
   ///                                   .satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Yo"),
   ///                                                               name -> assertThat(name).contains("Lu"),
