@@ -1051,7 +1051,7 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
   /// the given iterable only once.
   ///
   /// Examples :
-  /// ```java
+  /// ```java annotated
   /// // assertions succeed:
   /// assertThat(list("winter", "is", "coming")).containsOnlyOnceElementsOf(list("winter"))
   ///                                           .containsOnlyOnceElementsOf(list("coming", "winter"));
