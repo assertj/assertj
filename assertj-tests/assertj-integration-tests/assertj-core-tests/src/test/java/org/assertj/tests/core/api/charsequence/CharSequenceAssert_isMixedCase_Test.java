@@ -64,6 +64,20 @@ class CharSequenceAssert_isMixedCase_Test {
 
   @ParameterizedTest
   @ValueSource(strings = {
+      "I AM GROOT!",
+      "please be quiet",
+  })
+  void should_fail_if_actual_is_a_single_case_char_sequence_other_than_string(String value) {
+    // GIVEN
+    CharSequence actual = new StringBuilder(value);
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).isMixedCase());
+    // THEN
+    then(assertionError).hasMessage(shouldBeMixedCase(actual).create());
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {
       "",
       " ",
       "anExampleOfCamelCaseString",
@@ -71,6 +85,14 @@ class CharSequenceAssert_isMixedCase_Test {
       "@$#24^", // only numbers and special characters
   })
   void should_pass_if_actual_is_mixed_case(String actual) {
+    // WHEN/THEN
+    then(actual).isMixedCase();
+  }
+
+  @Test
+  void should_pass_if_actual_is_a_mixed_case_char_sequence_other_than_string() {
+    // GIVEN
+    CharSequence actual = new StringBuilder("anExampleOfCamelCaseString");
     // WHEN/THEN
     then(actual).isMixedCase();
   }
