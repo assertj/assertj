@@ -48,7 +48,16 @@ class ThrowableAssert_hasMessageEndingWith_Test {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(actual).hasMessageEndingWith("expected end"));
     // THEN
-    then(assertionError).hasMessage(shouldEndWith(actual.getMessage(), "expected end").create());
+    then(assertionError).hasMessage(shouldEndWith(actual, "expected end").create());
   }
 
+  @Test
+  void should_fail_if_actual_has_null_message() {
+    // GIVEN
+    Throwable actual = new Throwable((String) null);
+    // WHEN
+    var assertionError = expectAssertionError(() -> assertThat(actual).hasMessageEndingWith("expected end"));
+    // THEN
+    then(assertionError).hasMessage(shouldEndWith(actual, "expected end").create());
+  }
 }

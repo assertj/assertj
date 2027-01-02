@@ -48,7 +48,7 @@ class ThrowableAssert_hasMessageEndingWith_with_String_format_syntax_Test {
     // WHEN
     var assertionError = expectAssertionError(() -> assertThat(actual).hasMessageEndingWith("expected %s", "end"));
     // THEN
-    then(assertionError).hasMessage(shouldEndWith(actual.getMessage(), "expected end").create());
+    then(assertionError).hasMessage(shouldEndWith(actual, "expected end").create());
   }
 
 }

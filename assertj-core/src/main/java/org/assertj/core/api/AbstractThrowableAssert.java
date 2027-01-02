@@ -1105,7 +1105,7 @@ public abstract class AbstractThrowableAssert<SELF extends AbstractThrowableAsse
   private void assertHasMessageEndingWith(String description) {
     isNotNull();
     if (actual.getMessage() != null && actual.getMessage().endsWith(description)) return;
-    throw assertionError(shouldEndWith(actual.getMessage(), description));
+    throw assertionError(shouldEndWith(actual, description));
   }
 
   private void assertHasCauseInstanceOf(Class<? extends Throwable> type) {

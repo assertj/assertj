@@ -18,8 +18,10 @@ package org.assertj.core.error;
 import org.assertj.core.api.comparisonstrategy.ComparisonStrategy;
 import org.assertj.core.api.comparisonstrategy.StandardComparisonStrategy;
 
-/// Creates an error message indicating that an assertion that verifies that a group of elements ends with a given value
-/// or sequence of values failed. A group of elements can be a collection, an array or a `String`.
+/// Creates an error message indicating that an assertion verifying that a group of elements or a throwable message
+/// ends with a given value or sequence of values failed.
+///
+/// A group of elements can be a collection, an array or a `String`.
 ///
 /// @author Alex Ruiz
 /// @author Joel Costigliola
@@ -32,7 +34,7 @@ public class ShouldEndWith extends BasicErrorMessageFactory {
   /// @param comparisonStrategy the [ComparisonStrategy] used to evaluate assertion.
   /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldEndWith(Object actual, Object expected, ComparisonStrategy comparisonStrategy) {
-    return new ShouldEndWith(actual, expected, comparisonStrategy);
+    return new ShouldEndWith("%nExpecting actual:%n  %s%nto end with:%n  %s%n%s", actual, expected, comparisonStrategy);
   }
 
   /// Creates a new [ShouldEndWith].
@@ -41,11 +43,32 @@ public class ShouldEndWith extends BasicErrorMessageFactory {
   /// @param expected the value or sequence of values that `actual` is expected to end with.
   /// @return the created `ErrorMessageFactory`.
   public static ErrorMessageFactory shouldEndWith(Object actual, Object expected) {
-    return new ShouldEndWith(actual, expected, StandardComparisonStrategy.instance());
+    return new ShouldEndWith("%nExpecting actual:%n  %s%nto end with:%n  %s%n%s", actual, expected,
+                             StandardComparisonStrategy.instance());
   }
 
-  private ShouldEndWith(Object actual, Object expected, ComparisonStrategy comparisonStrategy) {
-    super("%nExpecting actual:%n  %s%nto end with:%n  %s%n%s",
-          IndentWrapper.of(actual), IndentWrapper.of(expected), comparisonStrategy);
+  /// Creates an error for a throwable message not ending with the expected text.
+  ///
+  /// @param actual the actual throwable
+  /// @param sequence the expected text
+  /// @return the error message factory
+  public static ErrorMessageFactory shouldEndWith(Throwable actual, CharSequence sequence) {
+    String format = "%n" +
+                    "Expecting throwable message:%n" +
+                    "  %s%n" +
+                    "to end with:%n" +
+                    "  %s%n" +
+                    "Throwable that failed the check:%n" +
+                    "%n%s";
+
+    return new ShouldEndWith(format, actual, sequence);
+  }
+
+  private ShouldEndWith(String format, Object actual, Object expected, ComparisonStrategy comparisonStrategy) {
+    super(format, IndentWrapper.of(actual), IndentWrapper.of(expected), comparisonStrategy);
+  }
+
+  private ShouldEndWith(String format, Throwable actual, CharSequence sequence) {
+    super(format, IndentWrapper.of(actual.getMessage()), IndentWrapper.of(sequence), stackTraceOf(actual));
   }
 }
