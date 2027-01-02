@@ -844,7 +844,7 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
   /// assertThat(frodo).extracting("name")
   ///                  .startsWith("Fro");
   ///
-  /// // To get String assertions, use #extracting(String, InstanceOfAssertFactory):
+  /// // To get String assertions, use extracting(String, InstanceOfAssertFactory):
   /// assertThat(frodo).extracting("name", as(InstanceOfAssertFactories.STRING))
   ///                  .startsWith("Fro");
   /// ```

@@ -1148,16 +1148,15 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
   /// the given iterable only once.
   ///
   /// Examples :
-  /// ```java
-  /// // assertions will pass
+  /// ```java annotated
+  /// // assertions succeed:
   /// assertThat(list("winter", "is", "coming")).containsOnlyOnceElementsOf(list("winter"))
   ///                                           .containsOnlyOnceElementsOf(list("coming", "winter"));
   ///
-  /// // assertions will fail
+  /// // assertions fail:
   /// assertThat(list("winter", "is", "coming")).containsOnlyOnceElementsOf(list("Lannister"));
   /// assertThat(list("Arya", "Stark", "daughter", "of", "Ned", "Stark")).containsOnlyOnceElementsOf(list("Stark"));
-  /// assertThat(list("Arya", "Stark", "daughter", "of", "Ned", "Stark")).containsOnlyOnceElementsOf(list("Stark", "Lannister",
-  ///                                                                                                     "Arya"));
+  /// assertThat(list("Arya", "Stark", "daughter", "of", "Ned", "Stark")).containsOnlyOnceElementsOf(list("Stark", "Lannister", "Arya"));
   /// ```
   ///
   /// If you want to directly specify the elements to check with, use [#containsOnlyOnce(Object...)] instead.
@@ -1485,12 +1484,12 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
   ///
   /// // these assertions succeed:
   /// assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Y"), // matches "Yoda"
-  ///                                                               name -> assertThat(name).contains("L"), // matches "Luke" and
-  ///                                                                                                       // "Leia"
+  ///                                                               // matches "Luke" and "Leia"
+  ///                                                               name -> assertThat(name).contains("L"),
   ///                                                               name -> {
   ///                                                                 assertThat(name).hasSize(4);
-  ///                                                                 assertThat(name).doesNotContain("a"); // matches "Luke" but
-  ///                                                                                                       // not "Leia"
+  ///                                                                 // matches "Luke" but not "Leia"
+  ///                                                                 assertThat(name).doesNotContain("a");
   ///                                                               })
   ///                                   .satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Yo"),
   ///                                                               name -> assertThat(name).contains("Lu"),
@@ -1542,12 +1541,12 @@ public interface ObjectEnumerableAssert<SELF extends ObjectEnumerableAssert<SELF
   ///
   /// // these assertions succeed:
   /// assertThat(starWarsCharacterNames).satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Y"), // matches "Yoda"
-  ///                                                               name -> assertThat(name).contains("L"), // matches "Luke" and
-  ///                                                                                                       // "Leia"
+  ///                                                               // matches "Luke" and "Leia"
+  ///                                                               name -> assertThat(name).contains("L"),
   ///                                                               name -> {
   ///                                                                 assertThat(name).hasSize(4);
-  ///                                                                 assertThat(name).doesNotContain("a"); // matches "Luke" but
-  ///                                                                                                       // not "Leia"
+  ///                                                                 // matches "Luke" but not "Leia"
+  ///                                                                 assertThat(name).doesNotContain("a");
   ///                                                               })
   ///                                   .satisfiesExactlyInAnyOrder(name -> assertThat(name).contains("Yo"),
   ///                                                               name -> assertThat(name).contains("Lu"),
