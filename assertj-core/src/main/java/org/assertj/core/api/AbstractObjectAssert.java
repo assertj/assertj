@@ -74,8 +74,6 @@ public abstract class AbstractObjectAssert<SELF extends AbstractObjectAssert<SEL
     return super.as(description, args);
   }
 
-  /// [ignoringExpectedNullFields()][RecursiveComparisonAssert#ignoringExpectedNullFields()].
-  ///
   /// This method is deprecated because it only compares the first level of fields while the recursive comparison
   /// traverses all fields recursively (only stopping at java types).
   ///
